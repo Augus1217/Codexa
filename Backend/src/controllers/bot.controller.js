@@ -7,14 +7,14 @@ const BotMessage = require("../models/botMessage");
 
 // Reuse the same Groq/OpenAI-compat client pattern as aiWork.js
 const groq = new OpenAI({
-    apiKey: process.env.GROQ_API_KEY,
-    baseURL: "https://api.groq.com/openai/v1",
+    apiKey: process.env.GROQ_CHAT_API_KEY,
+    baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
 });
 
 const CACHE_TTL_SECONDS = 60 * 60 * 24; // 24 hours
-const MAX_TOKENS = 600;
-const MODEL = "llama-3.3-70b-versatile"; // High capacity model for deep reasoning & knowledge
-const FAST_MODEL = "llama-3.1-8b-instant"; // Ultra-fast lightweight model for title generation
+const MAX_TOKENS = 400;
+const MODEL = "gemini-3.5-flash-lite"; // High capacity model for deep reasoning & knowledge
+const FAST_MODEL = "gemini-3.5-flash-lite"; // Ultra-fast lightweight model for title generation
 
 /**
  * Normalize a question for cache keying:

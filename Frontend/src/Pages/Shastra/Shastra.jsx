@@ -417,6 +417,18 @@ export default function AetherAI() {
         return () => window.removeEventListener("resize", checkMobile);
     }, []);
 
+    useEffect(() => {
+        const handleMainSidebarOpen = () => {
+            if (isMobile) {
+                setIsMobileSidebarOpen(false);
+            } else {
+                setIsSidebarCollapsed(true);
+            }
+        };
+        window.addEventListener("mainSidebarOpened", handleMainSidebarOpen);
+        return () => window.removeEventListener("mainSidebarOpened", handleMainSidebarOpen);
+    }, [isMobile]);
+
     return (
         <div className="relative flex h-[calc(100vh-53px)] sm:h-[94vh] overflow-hidden bg-[#090909] text-zinc-100 font-sans">
             <Background />

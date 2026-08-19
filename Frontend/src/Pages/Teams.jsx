@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { useLocation } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import BASE_URL from "./auth/baseURL";
 import { setTeams, addTeam } from "../utils/projectSlice";
@@ -15,7 +15,33 @@ const Projects = () => {
     const { teams, isTeamsFetched } = useSelector((store) => store.projects || { teams: [], isTeamsFetched: false });
     const [loading, setLoading] = useState(!isTeamsFetched);
     const [createModalOpen, setCreateModalOpen] = useState(false);
+    const [initialTeamName, setInitialTeamName] = useState("");
     const [selectedTeamId, setSelectedTeamId] = useState(location.state?.teamId || null);
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    useEffect(() => {
+        const action = searchParams.get('action');
+        const name = searchParams.get('name');
+        
+        if (action === 'create-team' && name) {
+            setSearchParams({});
+            const autoCreateTeam = async () => {
+                try {
+                    const res = await axios.post(`${BASE_URL}/teams`, { name, description: "Auto-created by Shastra AI" }, { withCredentials: true });
+                    dispatch(addTeam(res.data.team));
+                    setSelectedTeamId(res.data.team._id);
+                } catch (err) {
+                    console.error("Failed to auto-create team", err);
+                    setCreateModalOpen(true);
+                    setInitialTeamName(name);
+                }
+            };
+            autoCreateTeam();
+        } else if (action === 'create-team') {
+            setCreateModalOpen(true);
+            setSearchParams({});
+        }
+    }, [searchParams, setSearchParams, dispatch]);
 
     useEffect(() => {
         if (!selectedTeamId && !isTeamsFetched) {
@@ -143,7 +169,11 @@ const Projects = () => {
 
             <CreateTeamModal
                 isOpen={createModalOpen}
-                onClose={() => setCreateModalOpen(false)}
+                initialName={initialTeamName}
+                onClose={() => {
+                    setCreateModalOpen(false);
+                    setInitialTeamName("");
+                }}
                 onSuccess={(newTeam) => {
                     dispatch(addTeam(newTeam));
                     setSelectedTeamId(newTeam._id);

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import axios from 'axios'
 import { useSelector, useDispatch } from 'react-redux'
 import BASE_URL from '../../Pages/auth/baseURL'
@@ -19,6 +20,41 @@ const Goal = () => {
 
     const [selectedStatus, setSelectedStatus] = useState('All');
     const [selectedPriority, setSelectedPriority] = useState('All');
+
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [initialGoalName, setInitialGoalName] = useState("");
+    const [initialOpenModal, setInitialOpenModal] = useState(false);
+
+    useEffect(() => {
+        const action = searchParams.get('action');
+        const title = searchParams.get('title');
+        
+        if (action === 'create-goal' && title) {
+            setSearchParams({});
+            const autoCreateGoal = async () => {
+                try {
+                    const res = await axios.post(`${BASE_URL}/goals`, { 
+                        name: title, 
+                        description: "Auto-created by Shastra AI",
+                        targetDate: new Date(new Date().setDate(new Date().getDate() + 7)).toISOString().split('T')[0], // Next week
+                        priority: 'Low',
+                        category: '',
+                        status: 'Not Started',
+                        tags: []
+                    }, { withCredentials: true });
+                    dispatch(addGoal(res.data));
+                } catch (err) {
+                    console.error("Failed to auto-create goal", err);
+                    setInitialOpenModal(true);
+                    setInitialGoalName(title);
+                }
+            };
+            autoCreateGoal();
+        } else if (action === 'create-goal') {
+            setInitialOpenModal(true);
+            setSearchParams({});
+        }
+    }, [searchParams, setSearchParams, dispatch]);
 
     const fetchGoals = async () => {
         try {
@@ -84,6 +120,9 @@ const Goal = () => {
                     loading={loading}
                     onGoalAdded={handleGoalAdded}
                     viewMode={viewMode}
+                    initialOpenModal={initialOpenModal}
+                    initialGoalName={initialGoalName}
+                    onModalClose={() => setInitialOpenModal(false)}
                 />
             </div>
         </div>

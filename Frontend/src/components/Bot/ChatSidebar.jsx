@@ -167,7 +167,7 @@ const ConversationItem = ({
     return (
         <div
             onClick={() => onSelect(convo._id)}
-            className={`group relative flex items-center gap-2.5 px-3 py-2.5 my-0.5 rounded-xl cursor-pointer transition-all duration-200 select-none ${isActive
+            className={`group relative flex items-center gap-2.5 px-3 py-2.5 my-0.5 rounded-xl cursor-pointer transition-all duration-200 select-none overflow-x-hidden ${isActive
                 ? "bg-[#212121] text-white "
                 : "bg-transparent border border-transparent text-zinc-300 hover:bg-white/[0.04] hover:text-zinc-100"
                 }`}
@@ -354,7 +354,7 @@ export default function ChatSidebar({
                         onNewChat();
                         if (isMobile) setIsCollapsed(true);
                     }}
-                    className="flex items-center justify-start gap-2.5 w-full py-2.5  rounded-2xl   text-white font-semibold text-xs sm:text-sm transition-all duration-300  cursor-pointer"
+                    className="flex items-center justify-start gap-2.5 w-full py-2.5 rounded-2xl text-white font-semibold text-xs sm:text-sm transition-all duration-300 cursor-pointer overflow-x-hidden"
                 >
                     <div className="bg-[#212121] text-white rounded-full p-1.5">
                         <Plus className="w-4 h-4" />
@@ -386,7 +386,7 @@ export default function ChatSidebar({
             <div className="px-3.5 py-1 flex items-center gap-1.5">
                 <button
                     onClick={() => setShowArchived?.(false)}
-                    className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-[12px] font-semibold transition-all duration-200 cursor-pointer ${!showArchived
+                    className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-[12px] font-semibold transition-all duration-200 cursor-pointer overflow-x-hidden ${!showArchived
                         ? "bg-white text-blue-200"
                         : "bg-[#212121] text-zinc-400 hover:text-zinc-200 border border-white/[0.06] hover:bg-white/[0.06]"
                         }`}
@@ -396,7 +396,7 @@ export default function ChatSidebar({
                 </button>
                 <button
                     onClick={() => setShowArchived?.(true)}
-                    className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-[12px] font-semibold transition-all duration-200 cursor-pointer ${showArchived
+                    className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-[12px] font-semibold transition-all duration-200 cursor-pointer overflow-x-hidden ${showArchived
                         ? "bg-white text-blue-200"
                         : "bg-[#212121] text-zinc-400 hover:text-zinc-200 border border-white/[0.06] hover:bg-white/[0.06]"
                         }`}

@@ -1,19 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { Plus, Calendar, ChevronRight, X, Sparkles, Folder, AlertCircle, Camera, Image as ImageIcon, Trash2, ExternalLink, Loader2 } from 'lucide-react';
 import BASE_URL from '../../Pages/auth/baseURL';
 
-const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid' }) => {
+const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialOpenModal = false, initialGoalName = "", onModalClose }) => {
     const navigate = useNavigate();
-    const [showModal, setShowModal] = useState(false);
+    const [showModal, setShowModal] = useState(initialOpenModal);
     const [errorModal, setErrorModal] = useState({ show: false, message: '' });
     const [uploadingBlocks, setUploadingBlocks] = useState([]);
     const [lightboxImage, setLightboxImage] = useState(null);
 
     // Modal Form State
     const [formData, setFormData] = useState({
-        name: '',
+        name: initialGoalName,
         description: '',
         targetDate: '',
         priority: 'Low',
@@ -22,6 +22,13 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid' }) => {
         tags: '',
         photos: []
     });
+
+    useEffect(() => {
+        if (initialOpenModal) {
+            setShowModal(true);
+            setFormData(prev => ({ ...prev, name: initialGoalName }));
+        }
+    }, [initialOpenModal, initialGoalName]);
 
     const statusColors = {
         "Completed": "bg-green-500/20 text-green-400",
@@ -62,7 +69,7 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid' }) => {
 
             const res = await axios.post(`${BASE_URL}/goals`, dataToSubmit, { withCredentials: true });
             onGoalAdded(res.data);
-            setShowModal(false);
+            handleCloseModal();
             setFormData({ name: '', description: '', targetDate: '', priority: 'Low', category: '', status: 'Not Started', tags: '', photos: [] });
             setUploadingBlocks([]);
         } catch (error) {
@@ -133,6 +140,11 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid' }) => {
         const d = new Date();
         d.setDate(d.getDate() + daysToAdd);
         setFormData({ ...formData, targetDate: d.toISOString().split('T')[0] });
+    };
+
+    const handleCloseModal = () => {
+        setShowModal(false);
+        if (onModalClose) onModalClose();
     };
 
     return (
@@ -547,7 +559,7 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid' }) => {
                                 <Sparkles className="w-5 h-5 text-white" />
                                 Create New Goal
                             </h3>
-                            <button onClick={() => setShowModal(false)} className="text-zinc-400 hover:text-white transition-colors bg-[#212121] hover:bg-zinc-800 p-1.5 rounded-lg">
+                            <button onClick={handleCloseModal} className="text-zinc-400 hover:text-white transition-colors bg-[#212121] hover:bg-zinc-800 p-1.5 rounded-lg">
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
@@ -726,7 +738,7 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid' }) => {
                             </div>
 
                             <div className="pt-4 border-t border-[#212121] flex justify-end gap-3">
-                                <button type="button" onClick={() => setShowModal(false)} className="px-5 py-2.5 rounded-xl font-medium text-zinc-400 hover:text-white hover:bg-[#212121] transition-colors">
+                                <button type="button" onClick={handleCloseModal} className="px-5 py-2.5 rounded-xl font-medium text-zinc-400 hover:text-white hover:bg-[#212121] transition-colors">
                                     Cancel
                                 </button>
                                 <button type="submit" className="bg-white hover:bg-zinc-200 text-black font-bold px-6 py-2.5 rounded-xl transition-all shadow-sm">

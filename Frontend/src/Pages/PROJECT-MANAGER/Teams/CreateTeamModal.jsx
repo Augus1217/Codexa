@@ -1,13 +1,19 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 
-const CreateTeamModal = ({ isOpen, onClose, onSuccess }) => {
-    const [name, setName] = useState('');
+const CreateTeamModal = ({ isOpen, onClose, onSuccess, initialName = '' }) => {
+    const [name, setName] = useState(initialName);
     const [description, setDescription] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
+
+    useEffect(() => {
+        if (isOpen) {
+            setName(initialName);
+        }
+    }, [isOpen, initialName]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();

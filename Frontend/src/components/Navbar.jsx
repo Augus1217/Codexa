@@ -38,6 +38,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
     // Sidebar functions
     const openSidebar = () => {
         setShowSidebar(true);
+        window.dispatchEvent(new Event("mainSidebarOpened"));
         // Animate in after render
         setTimeout(() => {
             if (sidebarRef.current && sidebarOverlayRef.current) {

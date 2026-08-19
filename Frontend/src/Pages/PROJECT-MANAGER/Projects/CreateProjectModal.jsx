@@ -3,8 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 
-const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSuccess }) => {
-    const [title, setTitle] = useState('');
+const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSuccess, initialName = '' }) => {
+    const [title, setTitle] = useState(initialName);
     const [description, setDescription] = useState('');
     const [status, setStatus] = useState('planning');
     const [priority, setPriority] = useState('medium');
@@ -18,6 +18,12 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
     const [githubLoading, setGithubLoading] = useState(false);
     const [githubError, setGithubError] = useState(null);
     const [githubSuccess, setGithubSuccess] = useState(false);
+
+    useEffect(() => {
+        if (isOpen) {
+            setTitle(initialName);
+        }
+    }, [isOpen, initialName]);
 
     useEffect(() => {
         if (teamId) {

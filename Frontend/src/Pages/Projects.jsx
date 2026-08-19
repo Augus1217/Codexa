@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import BASE_URL from './auth/baseURL';
 import { setTeams } from '../utils/projectSlice';
@@ -18,6 +18,8 @@ const Projects = () => {
     const [loading, setLoading] = useState(true);
     const [selectedProject, setSelectedProject] = useState(null);
     const [createModalOpen, setCreateModalOpen] = useState(false);
+    const [initialProjectName, setInitialProjectName] = useState("");
+    const [searchParams, setSearchParams] = useSearchParams();
 
     // Filters
     const [searchQuery, setSearchQuery] = useState('');
@@ -27,7 +29,44 @@ const Projects = () => {
 
     useEffect(() => {
         fetchData();
-    }, []);
+        const action = searchParams.get('action');
+        const name = searchParams.get('name');
+        
+        if (action === 'create-project' && name) {
+            setSearchParams({});
+            const autoCreateProject = async () => {
+                try {
+                    let targetTeamId = teams.length > 0 ? teams[0]._id : null;
+                    if (!targetTeamId) {
+                        const teamsRes = await axios.get(`${BASE_URL}/teams/mine`, { withCredentials: true });
+                        const currentTeams = teamsRes.data.teams || [];
+                        dispatch(setTeams(currentTeams));
+                        targetTeamId = currentTeams.length > 0 ? currentTeams[0]._id : null;
+                    }
+                    if (!targetTeamId) throw new Error("No team available");
+                    
+                    const res = await axios.post(`${BASE_URL}/teams/${targetTeamId}/projects`, {
+                        title: name,
+                        description: "Auto-created by Shastra AI",
+                        status: 'planning',
+                        priority: 'medium'
+                    }, { withCredentials: true });
+                    
+                    // Route directly to the newly created project
+                    const username = loggedInUser?.username || loggedInUser?._id || 'user';
+                    navigate(`/app/projects/${username}/${res.data.project._id}`);
+                } catch (err) {
+                    console.error("Failed to auto-create project", err);
+                    setCreateModalOpen(true);
+                    setInitialProjectName(name);
+                }
+            };
+            autoCreateProject();
+        } else if (action === 'create-project') {
+            setCreateModalOpen(true);
+            setSearchParams({});
+        }
+    }, [searchParams, setSearchParams]);
 
     useEffect(() => {
         if (projectId && allProjects.length > 0) {
@@ -466,7 +505,11 @@ const Projects = () => {
             {/* Create Project Modal */}
             <CreateProjectModal
                 isOpen={createModalOpen}
-                onClose={() => setCreateModalOpen(false)}
+                initialName={initialProjectName}
+                onClose={() => {
+                    setCreateModalOpen(false);
+                    setInitialProjectName("");
+                }}
                 availableTeams={teams}
                 onSuccess={handleCreateSuccess}
             />
