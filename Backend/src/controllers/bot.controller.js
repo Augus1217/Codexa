@@ -428,9 +428,9 @@ const postMessage = async (req, res) => {
     } catch (err) {
         console.error("❌ postMessage error:", err.message);
         if (!res.headersSent) {
-            res.status(500).json({ error: "Something went wrong. Please try again." });
+            res.status(500).json({ error: "Something went wrong: " + err.message });
         } else {
-            res.write(`data: ${JSON.stringify({ error: "Stream interrupted. Please try again." })}\n\n`);
+            res.write(`data: ${JSON.stringify({ error: "Stream interrupted: " + err.message })}\n\n`);
             res.end();
         }
     }
@@ -532,9 +532,9 @@ const regenerateMessage = async (req, res) => {
     } catch (err) {
         console.error("❌ regenerateMessage error:", err.message);
         if (!res.headersSent) {
-            res.status(500).json({ error: "Failed to regenerate message." });
+            res.status(500).json({ error: "Failed to regenerate message: " + err.message });
         } else {
-            res.write(`data: ${JSON.stringify({ error: "Stream interrupted." })}\n\n`);
+            res.write(`data: ${JSON.stringify({ error: "Stream interrupted: " + err.message })}\n\n`);
             res.end();
         }
     }
@@ -622,9 +622,9 @@ const editMessage = async (req, res) => {
     } catch (err) {
         console.error("❌ editMessage error:", err.message);
         if (!res.headersSent) {
-            res.status(500).json({ error: "Failed to edit message." });
+            res.status(500).json({ error: "Failed to edit message: " + err.message });
         } else {
-            res.write(`data: ${JSON.stringify({ error: "Stream interrupted." })}\n\n`);
+            res.write(`data: ${JSON.stringify({ error: "Stream interrupted: " + err.message })}\n\n`);
             res.end();
         }
     }
