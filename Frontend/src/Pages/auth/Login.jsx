@@ -12,16 +12,7 @@ import Toast from '../CARRER-PROFILE-CREATION/2/Toast';
 import { useState } from 'react';
 
 import CrediRight from "./CrediRight";
-
-
-
-
-
-
-
-
-
-
+import ForgotPassword from "./ForgotPassword";
 
 const Login = () => {
 
@@ -44,6 +35,7 @@ const Login = () => {
 
     const [isLoginStart, setIsLoginStart] = useState(false);
     const [showWelcome, setShowWelcome] = useState(false);
+    const [isForgotModalOpen, setIsForgotModalOpen] = useState(false);
 
     //redux management
     const dispatch = useDispatch();
@@ -133,6 +125,9 @@ const Login = () => {
     return (
         <div data-theme="caramellatte" className="min-h-screen w-full flex items-center justify-center bg-gray-300   p-1">
             <ToastContainer toasts={toasts} removeToast={removeToast} />
+            {isForgotModalOpen && (
+                <ForgotPassword onClose={() => setIsForgotModalOpen(false)} addToast={addToast} />
+            )}
             <div className="relative w-full min-h-[98vh] bg-black  rounded-2xl  flex flex-col md:flex-row gap-6 overflow-hidden border border-accent  ">
                 <div className="
 absolute inset-0
@@ -240,9 +235,9 @@ bg-[size:100%_100%,130px_130px,130px_130px]
                                 </Link>
                             </div>
                             <div>
-                                <a href="#" className="text-[#919191] hover:text-accent-content transition-colors font-medium">
+                                <button type="button" onClick={() => setIsForgotModalOpen(true)} className="text-[#919191] hover:text-accent-content transition-colors font-medium">
                                     Forgot your password?
-                                </a>
+                                </button>
                             </div>
                         </div>
 
