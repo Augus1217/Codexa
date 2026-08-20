@@ -2,8 +2,10 @@ const OpenAI = require("openai");
 const crypto = require("crypto");
 const redis = require("../configs/redis");
 const { BOT_SYSTEM_PROMPT } = require("../config/botKnowledge");
+const mongoose = require("mongoose");
 const BotConversation = require("../models/botConversation");
 const BotMessage = require("../models/botMessage");
+const TeamMember = require("../models/teamMember");
 
 // Reuse the same Groq/OpenAI-compat client pattern as aiWork.js
 const groq = new OpenAI({
@@ -369,6 +371,23 @@ const postMessage = async (req, res) => {
         if (userName) {
             userContext += `\n• USER GREETING: The user speaking to you is named "${userName}".`;
         }
+        
+        // Fetch user's active teams to provide context for project/team creation
+        try {
+            const memberships = await TeamMember.find({ userId, status: 'active' }).populate('teamId', 'name');
+            const activeTeams = memberships.map(m => m.teamId).filter(Boolean);
+            if (activeTeams.length > 0) {
+                userContext += `\n\n=====================================================\nUSER ACTIVE TEAMS CONTEXT\n=====================================================\nThe user is currently a member of the following teams:\n`;
+                activeTeams.forEach(t => {
+                    userContext += `- Team Name: "${t.name}" (ID: ${t._id})\n`;
+                });
+                userContext += `\nWhen the user wants to create a project, ALWAYS ask if it should be an "Independent Project" or "Part of a Team". If they say it is part of a team, display these teams and ask them to choose one. If they want it independent, do not attach a team.`;
+            } else {
+                userContext += `\n\n=====================================================\nUSER ACTIVE TEAMS CONTEXT\n=====================================================\nThe user is not currently in any teams. If they ask to create a project, default to creating an Independent Project, or advise them to create a Team first.`;
+            }
+        } catch (err) {
+            console.warn("⚠️ Could not fetch user teams for bot context:", err.message);
+        }
 
         const chatMessages = [{ role: "system", content: BOT_SYSTEM_PROMPT + userContext }];
         pastMessages.forEach((pm) => {
@@ -443,6 +462,10 @@ const postMessage = async (req, res) => {
 const updateMessageReaction = async (req, res) => {
     try {
         const { id } = req.params;
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({ error: "Invalid message ID format." });
+        }
+        
         const { reaction, feedbackNote } = req.body;
 
         const updateObj = {
@@ -472,6 +495,9 @@ const updateMessageReaction = async (req, res) => {
 const regenerateMessage = async (req, res) => {
     try {
         const { id } = req.params;
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({ error: "Cannot regenerate a message that hasn't finished saving. Please refresh or try again later." });
+        }
         const userId = req.user._id;
 
         const assistantMsg = await BotMessage.findById(id);
@@ -547,6 +573,9 @@ const regenerateMessage = async (req, res) => {
 const editMessage = async (req, res) => {
     try {
         const { id } = req.params;
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({ error: "Cannot edit a message that hasn't finished saving." });
+        }
         const userId = req.user._id;
         const { content, stream: doStream = false } = req.body;
 

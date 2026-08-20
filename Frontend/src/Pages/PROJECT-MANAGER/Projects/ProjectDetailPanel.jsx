@@ -9,7 +9,7 @@ import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
 import ProjectLinksModal from './ProjectLinksModal';
 
-const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole }) => {
+const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId }) => {
     const dispatch = useDispatch();
     const cachedDetail = useSelector(store => store.projects?.projectDetails?.[projectId]);
     const [project, setProject] = useState(cachedDetail?.project || null);
@@ -26,7 +26,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole }) => {
     const menuRef = useRef(null);
 
     // Settings tab states
-    const [activeTab, setActiveTab] = useState('issues');
+    const [activeTab, setActiveTab] = useState(initialIssueId ? 'issues' : 'issues');
     const [githubUrl, setGithubUrl] = useState('');
     const [connecting, setConnecting] = useState(false);
     const [disconnecting, setDisconnecting] = useState(false);
@@ -500,8 +500,15 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole }) => {
 
             {/* Tab Contents */}
             {activeTab === 'issues' ? (
-                <div className="space-y-4">
-                    <IssueListView teamId={teamId} projectId={projectId} myRole={myRole} />
+                <div className="bg-[#0a0a0a] border border-white/5 rounded-3xl p-8 min-h-[500px]">
+                    <IssueListView 
+                        teamId={teamId} 
+                        projectId={projectId} 
+                        myRole={myRole} 
+                        initialIssueId={initialIssueId} 
+                        projectTitle={project?.title} 
+                        teamName={project?.teamName || 'Independent'} 
+                    />
                 </div>
             ) : (
                 <div className="space-y-6 max-w-3xl">

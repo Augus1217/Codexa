@@ -30,7 +30,8 @@ const Goal = () => {
         const title = searchParams.get('title');
         
         if (action === 'create-goal' && title) {
-            setSearchParams({});
+            window.history.replaceState(null, '', window.location.pathname);
+            setSearchParams({}, { replace: true });
             const autoCreateGoal = async () => {
                 try {
                     const res = await axios.post(`${BASE_URL}/goals`, { 
@@ -51,8 +52,9 @@ const Goal = () => {
             };
             autoCreateGoal();
         } else if (action === 'create-goal') {
+            window.history.replaceState(null, '', window.location.pathname);
             setInitialOpenModal(true);
-            setSearchParams({});
+            setSearchParams({}, { replace: true });
         }
     }, [searchParams, setSearchParams, dispatch]);
 

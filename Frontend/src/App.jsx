@@ -196,7 +196,14 @@ const App = () => {
               <Route path="shastraAI" element={<Shastra />} />
               <Route path="teams" element={<Teams />} />
               <Route path="projects" element={<Projects />} />
+              {/* Fallback for legacy links */}
               <Route path="projects/:username/:projectId" element={<Projects />} />
+              {/* Vanity Project Routes */}
+              <Route path="projects/:teamName/:projectName/:projectId" element={<Projects />} />
+              <Route path="projects/:projectName/:projectId" element={<Projects />} />
+              {/* Vanity Issue Routes */}
+              <Route path="projects/:teamName/:projectName/issue/:issueName/:issueId" element={<Projects />} />
+              <Route path="projects/:projectName/issue/:issueName/:issueId" element={<Projects />} />
               <Route path="manager" element={<ProjectManager />} />
               <Route path="scheduler" element={<Scheduler />} />
               <Route path="study" element={<Study />} />

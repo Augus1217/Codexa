@@ -21,7 +21,9 @@ import {
 import { useBotStream } from "../../hooks/useBotStream";
 import MessageList from "../../components/Bot/MessageList";
 import ChatSidebar from "../../components/Bot/ChatSidebar";
-
+import { useSpeechToText } from "../../hooks/useSpeechToText";
+import VoiceInputButton from "../../components/Bot/VoiceInputButton";
+import AudioRecordingBar from "../../components/Bot/AudioRecordingBar";
 /* ---------------------------------------------------------
    Constants (Gemini & ChatGPT style starter cards)
 --------------------------------------------------------- */
@@ -225,11 +227,97 @@ const Hero = () => {
 
 const PromptCard = ({ onSend, onStop, isStreaming, inChat = false }) => {
     const [value, setValue] = useState("");
+    
+    // New states for Audio Recording UI
+    const [isRecordingUI, setIsRecordingUI] = useState(false);
+    const [recordingBuffer, setRecordingBuffer] = useState("");
+    const [isSTTPaused, setIsSTTPaused] = useState(false);
+
+    const { 
+        isListening, 
+        isSupported, 
+        interimTranscript, 
+        startListening, 
+        stopListening, 
+        error: speechError 
+    } = useSpeechToText({
+        language: "en-IN",
+        onFinal: (text) => {
+            if (isRecordingUI) {
+                setRecordingBuffer(prev => {
+                    const separator = prev && !prev.endsWith(' ') ? ' ' : '';
+                    return prev + separator + text;
+                });
+            } else {
+                setValue(prev => {
+                    const separator = prev && !prev.endsWith(' ') ? ' ' : '';
+                    return prev + separator + text;
+                });
+            }
+        }
+    });
 
     const handleSend = () => {
         if (!value.trim() || isStreaming) return;
         onSend(value);
         setValue("");
+        if (isListening) stopListening();
+    };
+
+    // Auto-close recording UI and preserve text if a fatal STT error occurs
+    useEffect(() => {
+        if (speechError && isRecordingUI) {
+            setTimeout(() => {
+                setIsRecordingUI(false);
+                setIsSTTPaused(false);
+                if (recordingBuffer) {
+                    setValue(prev => {
+                        const separator = prev && !prev.endsWith(' ') ? ' ' : '';
+                        return prev + separator + recordingBuffer;
+                    });
+                    setRecordingBuffer("");
+                }
+            }, 0);
+        }
+    }, [speechError, isRecordingUI, recordingBuffer]);
+
+    const handleAudioSend = () => {
+        const finalBuffer = recordingBuffer + (interimTranscript ? (recordingBuffer && !recordingBuffer.endsWith(' ') ? ' ' : '') + interimTranscript : '');
+        const fullMessage = value + (value && finalBuffer && !value.endsWith(' ') && !finalBuffer.startsWith(' ') ? ' ' : '') + finalBuffer;
+        
+        stopListening();
+        setIsRecordingUI(false);
+        setRecordingBuffer("");
+        setIsSTTPaused(false);
+
+        if (!fullMessage.trim() || isStreaming) return;
+        
+        onSend(fullMessage);
+        setValue("");
+    };
+
+    const handleAudioCancel = () => {
+        stopListening();
+        setIsRecordingUI(false);
+        setRecordingBuffer("");
+        setIsSTTPaused(false);
+    };
+
+    const handleTogglePause = () => {
+        if (isSTTPaused) {
+            setIsSTTPaused(false);
+            startListening();
+        } else {
+            setIsSTTPaused(true);
+            stopListening();
+        }
+    };
+
+    const handleStartAudio = () => {
+        setRecordingBuffer("");
+        setIsSTTPaused(false);
+        setIsRecordingUI(true);
+        startListening();
     };
 
     const handleKeyDown = (e) => {
@@ -239,7 +327,12 @@ const PromptCard = ({ onSend, onStop, isStreaming, inChat = false }) => {
         }
     };
 
-    const hasText = value.trim().length > 0;
+    const hasText = value.trim().length > 0 || (!isRecordingUI && interimTranscript.length > 0);
+    
+    const displayValue = value + (!isRecordingUI && interimTranscript ? (value && !value.endsWith(' ') ? ' ' : '') + interimTranscript : '');
+    
+    // In audio recording mode, the live text is what we've spoken so far.
+    const audioLiveText = recordingBuffer + (interimTranscript ? (recordingBuffer && !recordingBuffer.endsWith(' ') ? ' ' : '') + interimTranscript : '');
 
     return (
         <motion.div
@@ -265,36 +358,69 @@ const PromptCard = ({ onSend, onStop, isStreaming, inChat = false }) => {
                 )}
             </AnimatePresence>
 
-            <div
-                className={`relative w-full overflow-hidden rounded-[28px] border border-white/15 bg-[#18181c]/90 backdrop-blur-2xl transition-all duration-300 shadow-[0_8px_32px_rgba(0,0,0,0.5)] hover:border-white/25 focus-within:border-purple-500/50 focus-within:shadow-[0_0_40px_rgba(168,85,247,0.15)] ${inChat ? "py-2 px-3 sm:px-4" : "py-2.5 px-4 sm:px-5"
-                    }`}
-            >
-                {/* Input Controls Row */}
-                <div className="flex items-center gap-2 sm:gap-3">
-                    <input
-                        value={value}
-                        onChange={(e) => setValue(e.target.value)}
-                        onKeyDown={handleKeyDown}
-                        disabled={isStreaming}
-                        placeholder={inChat ? "Message Shastra AI..." : "Ask Shastra anything..."}
-                        className="min-w-0 flex-1 bg-transparent py-2 text-sm sm:text-base text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
-                    />
+            {isRecordingUI ? (
+                <AudioRecordingBar 
+                    isListening={isListening && !isSTTPaused}
+                    isPaused={isSTTPaused}
+                    onCancel={handleAudioCancel}
+                    onSend={handleAudioSend}
+                    onTogglePause={handleTogglePause}
+                    interimText={audioLiveText}
+                />
+            ) : (
+                <div
+                    className={`relative w-full overflow-hidden rounded-[28px] border border-white/15 bg-[#18181c]/90 backdrop-blur-2xl transition-all duration-300 shadow-[0_8px_32px_rgba(0,0,0,0.5)] hover:border-white/25 focus-within:border-purple-500/50 focus-within:shadow-[0_0_40px_rgba(168,85,247,0.15)] ${inChat ? "py-2 px-3 sm:px-4" : "py-2.5 px-4 sm:px-5"}`}
+                >
+                    {/* Input Controls Row */}
+                    <div className="flex items-center gap-2 sm:gap-3">
+                        <input
+                            value={displayValue}
+                            onChange={(e) => {
+                                if (isListening) stopListening();
+                                setValue(e.target.value);
+                            }}
+                            onKeyDown={handleKeyDown}
+                            disabled={isStreaming}
+                            placeholder={inChat ? "Message Shastra AI..." : "Ask Shastra anything..."}
+                            className="min-w-0 flex-1 bg-transparent py-2 text-sm sm:text-base text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
+                        />
 
-                    <div className="flex items-center gap-1.5">
-                        <button
-                            onClick={handleSend}
-                            disabled={!hasText || isStreaming}
-                            className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl transition-all duration-200 p-2 ${hasText && !isStreaming
-                                ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:scale-105 cursor-pointer"
-                                : "bg-white/[0.05] text-zinc-600 cursor-not-allowed"
-                                }`}
-                            aria-label="Send message"
-                        >
-                            <Send className="w-full" />
-                        </button>
+                        <div className="flex items-center gap-1.5">
+                            <VoiceInputButton 
+                                isListening={false}
+                                isSupported={isSupported}
+                                startListening={handleStartAudio}
+                                stopListening={stopListening}
+                            />
+                            <button
+                                onClick={handleSend}
+                                disabled={!hasText || isStreaming}
+                                className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl transition-all duration-200 p-2 ${hasText && !isStreaming
+                                    ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:scale-105 cursor-pointer"
+                                    : "bg-white/[0.05] text-zinc-600 cursor-not-allowed"
+                                    }`}
+                                aria-label="Send message"
+                            >
+                                <Send className="w-full" />
+                            </button>
+                        </div>
                     </div>
                 </div>
-            </div>
+            )}
+
+            {/* Error messaging for STT */}
+            <AnimatePresence>
+                {speechError && (
+                    <motion.div 
+                        initial={{ opacity: 0, height: 0 }} 
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="w-full mt-2 text-center text-[12px] text-red-400 font-medium px-4"
+                    >
+                        {speechError}
+                    </motion.div>
+                )}
+            </AnimatePresence>
 
             {/* Disclaimer subtitle */}
             <div className="mt-2 text-center text-[12px] text-zinc-500 font-normal px-4">

@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
 const ProjectSchema = new Schema({
-  teamId: { type: Schema.Types.ObjectId, ref: 'Team', required: true },
+  teamId: { type: Schema.Types.ObjectId, ref: 'Team', default: null },
   title: { type: String, required: true, trim: true, maxlength: 100 },
   description: { type: String, maxlength: 1000, default: '' },
   status: {

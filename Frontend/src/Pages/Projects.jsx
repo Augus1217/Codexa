@@ -7,10 +7,12 @@ import { setTeams } from '../utils/projectSlice';
 import CreateProjectModal from './PROJECT-MANAGER/Projects/CreateProjectModal';
 import ProjectDetailPanel from './PROJECT-MANAGER/Projects/ProjectDetailPanel';
 
+import { getVanityProjectUrl } from '../utils/vanityUrls';
+
 const Projects = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const { projectId } = useParams();
+    const { projectId, issueId } = useParams();
     const loggedInUser = useSelector(store => store.user?.user);
     const { teams, isTeamsFetched } = useSelector((store) => store.projects || { teams: [], isTeamsFetched: false });
 
@@ -33,7 +35,8 @@ const Projects = () => {
         const name = searchParams.get('name');
         
         if (action === 'create-project' && name) {
-            setSearchParams({});
+            window.history.replaceState(null, '', window.location.pathname);
+            setSearchParams({}, { replace: true });
             const autoCreateProject = async () => {
                 try {
                     let targetTeamId = teams.length > 0 ? teams[0]._id : null;
@@ -52,9 +55,10 @@ const Projects = () => {
                         priority: 'medium'
                     }, { withCredentials: true });
                     
-                    // Route directly to the newly created project
-                    const username = loggedInUser?.username || loggedInUser?._id || 'user';
-                    navigate(`/app/projects/${username}/${res.data.project._id}`);
+                    // Route directly to the newly created project using vanity URL
+                    const newProject = res.data.project;
+                    const fullProject = { ...newProject, teamName: currentTeams.find(t => t._id === targetTeamId)?.name || 'Independent' };
+                    navigate(getVanityProjectUrl(fullProject));
                 } catch (err) {
                     console.error("Failed to auto-create project", err);
                     setCreateModalOpen(true);
@@ -63,8 +67,9 @@ const Projects = () => {
             };
             autoCreateProject();
         } else if (action === 'create-project') {
+            window.history.replaceState(null, '', window.location.pathname);
             setCreateModalOpen(true);
-            setSearchParams({});
+            setSearchParams({}, { replace: true });
         }
     }, [searchParams, setSearchParams]);
 
@@ -134,8 +139,8 @@ const Projects = () => {
             }
             return [enrichedProject, ...prev];
         });
-        const username = loggedInUser?.username || loggedInUser?._id || 'user';
-        navigate(`/app/projects/${username}/${enrichedProject._id}`);
+        setSelectedProject(enrichedProject);
+        navigate(getVanityProjectUrl(enrichedProject));
     };
 
     const getStatusColor = (status = '') => {
@@ -198,9 +203,10 @@ const Projects = () => {
                         teamId={selectedProject.teamId}
                         projectId={selectedProject._id}
                         myRole={selectedProject.myRole}
+                        initialIssueId={issueId}
                         onBack={() => {
+                            setSelectedProject(null);
                             navigate('/app/projects');
-                            fetchData();
                         }}
                     />
                 </div>
@@ -428,8 +434,7 @@ const Projects = () => {
                                 <div
                                     key={project._id}
                                     onClick={() => {
-                                        const username = loggedInUser?.username || loggedInUser?._id || 'user';
-                                        navigate(`/app/projects/${username}/${project._id}`);
+                                        navigate(getVanityProjectUrl(project));
                                     }}
                                     className="group relative bg-[#0a0a0a] hover:bg-[#111111] border border-white/[0.05] hover:border-white/[0.12] rounded-2xl p-6 cursor-pointer transition-all duration-300 flex flex-col justify-between overflow-hidden min-h-[260px]"
                                 >

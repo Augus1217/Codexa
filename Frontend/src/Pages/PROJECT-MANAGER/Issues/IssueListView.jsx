@@ -6,7 +6,9 @@ import IssueDetailPanel from './IssueDetailPanel';
 import AssignmentBadge from './AssignmentBadge';
 import AssignIssueDropdown from './AssignIssueDropdown';
 import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import AlertModal from '../AlertModal';
+import { getVanityIssueUrl, getVanityProjectUrl } from '../../../utils/vanityUrls';
 
 const getDeadlineSlang = (deadline, status) => {
     if (!deadline) return { text: "No rush... for now 👀", color: "text-zinc-500 bg-zinc-500/10 border-zinc-500/20" };
@@ -61,12 +63,13 @@ const getDeadlineSlang = (deadline, status) => {
     return { text: `${diffDays} days left. Cool 😎`, color: "text-zinc-400 bg-zinc-400/10 border-zinc-400/20" };
 };
 
-const IssueListView = ({ teamId, projectId, myRole }) => {
+const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle, teamName }) => {
     const user = useSelector(store => store.user);
+    const navigate = useNavigate();
     const [issues, setIssues] = useState([]);
     const [loading, setLoading] = useState(true);
     const [createModalOpen, setCreateModalOpen] = useState(false);
-    const [selectedIssueId, setSelectedIssueId] = useState(null);
+    const [selectedIssueId, setSelectedIssueId] = useState(initialIssueId || null);
     const [alertData, setAlertData] = useState(null);
 
     // Filters
@@ -157,7 +160,11 @@ const IssueListView = ({ teamId, projectId, myRole }) => {
                 teamId={teamId}
                 issueId={selectedIssueId}
                 myRole={myRole}
-                onBack={() => setSelectedIssueId(null)}
+                onBack={() => {
+                    setSelectedIssueId(null);
+                    navigate(getVanityProjectUrl({ _id: projectId, title: projectTitle, teamName: teamName }), { replace: true });
+                    fetchIssues();
+                }}
             />
         );
     }
@@ -221,7 +228,10 @@ const IssueListView = ({ teamId, projectId, myRole }) => {
                     {issues.map(issue => (
                         <div
                             key={issue._id}
-                            onClick={() => setSelectedIssueId(issue._id)}
+                            onClick={() => {
+                                setSelectedIssueId(issue._id);
+                                navigate(getVanityIssueUrl({ _id: projectId, title: projectTitle, teamName: teamName }, issue), { replace: true });
+                            }}
                             className="bg-[#0a0a0a] hover:bg-[#111111] border border-white/[0.05] hover:border-white/[0.12] rounded-xl p-4 cursor-pointer transition-all duration-300 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between group"
                         >
                             <div className="flex items-start gap-4 flex-1 min-w-0">

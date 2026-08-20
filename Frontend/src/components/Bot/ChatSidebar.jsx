@@ -167,7 +167,7 @@ const ConversationItem = ({
     return (
         <div
             onClick={() => onSelect(convo._id)}
-            className={`group relative flex items-center gap-2.5 px-3 py-2.5 my-0.5 rounded-xl cursor-pointer transition-all duration-200 select-none overflow-x-hidden ${isActive
+            className={`group relative flex items-center gap-2.5 px-3 py-2.5 my-0.5 rounded-xl cursor-pointer transition-all duration-200 select-none ${isActive
                 ? "bg-[#212121] text-white "
                 : "bg-transparent border border-transparent text-zinc-300 hover:bg-white/[0.04] hover:text-zinc-100"
                 }`}

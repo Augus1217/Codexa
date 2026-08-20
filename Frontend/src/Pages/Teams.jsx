@@ -22,9 +22,9 @@ const Projects = () => {
     useEffect(() => {
         const action = searchParams.get('action');
         const name = searchParams.get('name');
-        
         if (action === 'create-team' && name) {
-            setSearchParams({});
+            window.history.replaceState(null, '', window.location.pathname);
+            setSearchParams({}, { replace: true });
             const autoCreateTeam = async () => {
                 try {
                     const res = await axios.post(`${BASE_URL}/teams`, { name, description: "Auto-created by Shastra AI" }, { withCredentials: true });
@@ -38,8 +38,9 @@ const Projects = () => {
             };
             autoCreateTeam();
         } else if (action === 'create-team') {
+            window.history.replaceState(null, '', window.location.pathname);
             setCreateModalOpen(true);
-            setSearchParams({});
+            setSearchParams({}, { replace: true });
         }
     }, [searchParams, setSearchParams, dispatch]);
 
