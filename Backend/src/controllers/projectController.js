@@ -388,7 +388,7 @@ const getGithubRepositories = async (req, res) => {
     console.error("Failed to load repositories:", error);
     return res.status(500).json({
       success: false,
-      message: "Failed to load GitHub repositories",
+      message: error.message || "Failed to load GitHub repositories",
     });
   }
 };
@@ -517,7 +517,7 @@ const connectProjectRepository = async (req, res) => {
     console.error("Failed to connect repository:", error);
     return res.status(500).json({
       success: false,
-      message: "Failed to connect repository",
+      message: error.message || "Failed to connect repository",
     });
   }
 };
