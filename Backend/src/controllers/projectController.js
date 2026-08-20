@@ -345,18 +345,28 @@ const getGithubRepositories = async (req, res) => {
       });
     }
 
-    // Verify team membership
-    const TeamMember = require("../models/teamMember");
-    const membership = await TeamMember.findOne({
-      teamId: project.teamId,
-      userId: req.user._id,
-      status: 'active'
-    });
-    if (!membership) {
-      return res.status(403).json({
-        success: false,
-        message: "Not authorized to access this project",
+    // Verify authorization
+    if (project.teamId) {
+      const TeamMember = require("../models/teamMember");
+      const membership = await TeamMember.findOne({
+        teamId: project.teamId,
+        userId: req.user._id,
+        status: 'active'
       });
+      if (!membership) {
+        return res.status(403).json({
+          success: false,
+          message: "Not authorized to access this project",
+        });
+      }
+    } else {
+      // Independent project
+      if (project.createdBy.toString() !== req.user._id.toString()) {
+        return res.status(403).json({
+          success: false,
+          message: "Not authorized to access this independent project",
+        });
+      }
     }
 
     if (!project.githubInstallationId) {
@@ -411,18 +421,28 @@ const connectProjectRepository = async (req, res) => {
       });
     }
 
-    // Verify team membership
-    const TeamMember = require("../models/teamMember");
-    const membership = await TeamMember.findOne({
-      teamId: project.teamId,
-      userId: req.user._id,
-      status: 'active'
-    });
-    if (!membership) {
-      return res.status(403).json({
-        success: false,
-        message: "Not authorized to access this project",
+    // Verify authorization
+    if (project.teamId) {
+      const TeamMember = require("../models/teamMember");
+      const membership = await TeamMember.findOne({
+        teamId: project.teamId,
+        userId: req.user._id,
+        status: 'active'
       });
+      if (!membership) {
+        return res.status(403).json({
+          success: false,
+          message: "Not authorized to access this project",
+        });
+      }
+    } else {
+      // Independent project
+      if (project.createdBy.toString() !== req.user._id.toString()) {
+        return res.status(403).json({
+          success: false,
+          message: "Not authorized to access this independent project",
+        });
+      }
     }
 
     if (!project.githubInstallationId && !repositoryUrl) {
