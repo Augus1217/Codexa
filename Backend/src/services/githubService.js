@@ -17,6 +17,10 @@ function generateAppJwt() {
   }
 
   const appId = process.env.GITHUB_APP_ID;
+  if (!appId || appId === "GITHUB_APP_ID") {
+    throw new Error("GITHUB_APP_ID is not configured in .env. Please add your GitHub App ID.");
+  }
+
   const payload = {
     iat: Math.floor(Date.now() / 1000) - 60,
     exp: Math.floor(Date.now() / 1000) + (10 * 60),
@@ -43,6 +47,9 @@ async function getInstallationAccessToken(installationId) {
     return response.data.token;
   } catch (error) {
     console.error("Failed to get installation access token:", error.message);
+    if (error.response && error.response.status === 401) {
+      throw new Error("GitHub rejected the request (401 Unauthorized). Please verify that your GITHUB_APP_ID and GITHUB_APP_PRIVATE_KEY in .env are correct and match each other.");
+    }
     throw error;
   }
 }

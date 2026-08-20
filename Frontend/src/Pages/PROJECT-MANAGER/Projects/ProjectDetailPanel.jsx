@@ -239,7 +239,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
             );
 
             if (res.data.url) {
-                setAlertData({ type: 'success', message: 'Redirecting to GitHub installation...' });
+                setAlertData({ type: 'github', message: 'Redirecting to GitHub installation...' });
                 window.location.href = res.data.url;
             } else {
                 setAlertData({ type: 'error', message: 'Failed to retrieve GitHub installation link' });
@@ -501,13 +501,13 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
             {/* Tab Contents */}
             {activeTab === 'issues' ? (
                 <div className="bg-[#0a0a0a] border border-white/5 rounded-3xl p-8 min-h-[500px]">
-                    <IssueListView 
-                        teamId={teamId} 
-                        projectId={projectId} 
-                        myRole={myRole} 
-                        initialIssueId={initialIssueId} 
-                        projectTitle={project?.title} 
-                        teamName={project?.teamName || 'Independent'} 
+                    <IssueListView
+                        teamId={teamId}
+                        projectId={projectId}
+                        myRole={myRole}
+                        initialIssueId={initialIssueId}
+                        projectTitle={project?.title}
+                        teamName={project?.teamName || 'Independent'}
                     />
                 </div>
             ) : (
@@ -563,13 +563,12 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                                         <span className="text-xs font-bold text-zinc-400 block">Repository Synchronization</span>
                                         <div className="flex items-center gap-2">
                                             <span className="text-sm font-semibold text-zinc-200">Status:</span>
-                                            <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                                                repository?.syncStatus === 'COMPLETED' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
-                                                repository?.syncStatus === 'SYNCING' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20 animate-pulse' :
-                                                repository?.syncStatus === 'QUEUED' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20 animate-pulse' :
-                                                repository?.syncStatus === 'FAILED' ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
-                                                'bg-zinc-500/10 text-zinc-400 border border-zinc-500/20'
-                                            }`}>
+                                            <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${repository?.syncStatus === 'COMPLETED' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
+                                                    repository?.syncStatus === 'SYNCING' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20 animate-pulse' :
+                                                        repository?.syncStatus === 'QUEUED' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20 animate-pulse' :
+                                                            repository?.syncStatus === 'FAILED' ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
+                                                                'bg-zinc-500/10 text-zinc-400 border border-zinc-500/20'
+                                                }`}>
                                                 {repository?.syncStatus || 'NOT_STARTED'}
                                             </span>
                                         </div>
