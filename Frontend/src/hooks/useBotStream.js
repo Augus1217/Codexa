@@ -1,6 +1,9 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import BASE_URL from "../Pages/auth/baseURL";
+import { useShastraPreferences } from "./useShastraPreferences";
+import { useTextToSpeech } from "./useTextToSpeech";
 
 /**
  * useBotStream
@@ -11,7 +14,8 @@ import BASE_URL from "../Pages/auth/baseURL";
  * - Listens for dynamic title and topic `meta` events to update sidebar in real time.
  * - Supports Tier 1 capabilities: Stop generation, Like/Dislike feedback notes, response regeneration, user turn editing, and search.
  */
-export function useBotStream() {
+export function useBotStream(urlConversationId) {
+    const navigate = useNavigate();
     const [conversations, setConversations] = useState([]);
     const [activeId, setActiveId] = useState(null);
     const [messages, setMessages] = useState([]);
@@ -19,6 +23,8 @@ export function useBotStream() {
     const [isLoadingHistory, setIsLoadingHistory] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [showArchived, setShowArchived] = useState(false);
+    const { preferences } = useShastraPreferences();
+    const { play } = useTextToSpeech();
 
     const abortRef = useRef(null);
 
@@ -53,8 +59,7 @@ export function useBotStream() {
     }, [authUser, searchQuery, showArchived, fetchConversations]);
 
     // ── Select and load a historical thread ───────────────────────────────
-    const selectConversation = useCallback(async (id) => {
-        if (id === activeId && messages.length > 0) return;
+    const loadConversationHistory = useCallback(async (id) => {
         if (abortRef.current) abortRef.current.abort();
         setIsStreaming(false);
         setActiveId(id);
@@ -77,24 +82,46 @@ export function useBotStream() {
                 setMessages(mappedMessages);
             } else {
                 setMessages([]);
+                navigate("/app/shastraAI", { replace: true });
             }
         } catch (err) {
             console.error("Failed to load conversation history:", err);
             setMessages([]);
+            navigate("/app/shastraAI", { replace: true });
         } finally {
             setIsLoadingHistory(false);
         }
-    }, [activeId, messages.length]);
+    }, [navigate]);
+
+    const selectConversation = useCallback((id) => {
+        navigate(`/app/shastraAI/c/${id}`);
+    }, [navigate]);
 
     // ── Start a fresh new chat ─────────────────────────────────────────────
-    const newChat = useCallback(() => {
+    const resetToNewChat = useCallback(() => {
         if (abortRef.current) abortRef.current.abort();
         setActiveId(null);
         setMessages([]);
         setIsStreaming(false);
     }, []);
 
+    const newChat = useCallback(() => {
+        navigate(`/app/shastraAI`);
+    }, [navigate]);
+
     const clearMessages = newChat; // Alias for compatibility with existing UI
+
+    useEffect(() => {
+        if (urlConversationId) {
+            if (activeId !== urlConversationId) {
+                loadConversationHistory(urlConversationId);
+            }
+        } else {
+            if (activeId !== null) {
+                resetToNewChat();
+            }
+        }
+    }, [urlConversationId, loadConversationHistory, resetToNewChat, activeId]);
 
     // ── Stop in-flight generation ──────────────────────────────────────────
     const stopStreaming = useCallback(() => {
@@ -124,6 +151,8 @@ export function useBotStream() {
                     currentConvoId = data.conversation._id;
                     setActiveId(currentConvoId);
                     setConversations((prev) => [data.conversation, ...prev]);
+                    // Update URL silently
+                    navigate(`/app/shastraAI/c/${currentConvoId}`, { replace: true });
                 }
             } catch (err) {
                 console.error("Failed to create thread, falling back to standalone stream:", err);
@@ -151,7 +180,7 @@ export function useBotStream() {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
-                body: JSON.stringify({ message: text.trim(), userName }),
+                body: JSON.stringify({ message: text.trim(), userName, language: preferences.language }),
                 signal: controller.signal,
             });
 
@@ -163,6 +192,8 @@ export function useBotStream() {
             const reader = response.body.getReader();
             const decoder = new TextDecoder();
             let buffer = "";
+            let fullBotText = "";
+            let finalMessageId = tempBotId;
 
             while (true) {
                 const { done, value } = await reader.read();
@@ -196,12 +227,14 @@ export function useBotStream() {
                         }
 
                         if (parsed.messageId) {
+                            finalMessageId = parsed.messageId;
                             setMessages((prev) =>
                                 prev.map((m) => (m.id === tempBotId ? { ...m, _id: parsed.messageId, id: parsed.messageId } : m))
                             );
                         }
 
                         if (parsed.token) {
+                            fullBotText += parsed.token;
                             setMessages((prev) =>
                                 prev.map((m) => (m.id === tempBotId || m._id === parsed.messageId ? { ...m, text: m.text + parsed.token } : m))
                             );
@@ -233,6 +266,10 @@ export function useBotStream() {
                     });
                 });
             }
+            
+            if (preferences.autoPlay && fullBotText) {
+                play(finalMessageId, fullBotText, { language: preferences.language, speed: preferences.voiceSpeed });
+            }
         } catch (err) {
             if (err.name === "AbortError") return;
             setMessages((prev) =>
@@ -241,7 +278,7 @@ export function useBotStream() {
         } finally {
             setIsStreaming(false);
         }
-    }, [activeId, isStreaming, userName]);
+    }, [activeId, isStreaming, userName, preferences.language, preferences.autoPlay, preferences.voiceSpeed, play]);
 
     // ── Message Reactions & Dislike feedback notes ─────────────────────────
     const toggleReaction = useCallback(async (msgId, reaction, feedbackNote) => {
@@ -277,6 +314,7 @@ export function useBotStream() {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
+                body: JSON.stringify({ language: preferences.language }),
                 signal: controller.signal,
             });
 
@@ -284,6 +322,7 @@ export function useBotStream() {
             const reader = res.body.getReader();
             const decoder = new TextDecoder();
             let buffer = "";
+            let fullBotText = "";
 
             while (true) {
                 const { done, value } = await reader.read();
@@ -298,6 +337,7 @@ export function useBotStream() {
                     try {
                         const parsed = JSON.parse(payload);
                         if (parsed.token) {
+                            fullBotText += parsed.token;
                             setMessages((prev) =>
                                 prev.map((m) => ((m._id === msgId || m.id === msgId) ? { ...m, text: m.text + parsed.token } : m))
                             );
@@ -307,12 +347,16 @@ export function useBotStream() {
                     }
                 }
             }
+            
+            if (preferences.autoPlay && fullBotText) {
+                play(msgId, fullBotText, { language: preferences.language, speed: preferences.voiceSpeed });
+            }
         } catch (err) {
             if (err.name !== "AbortError") console.error("Regeneration error:", err);
         } finally {
             setIsStreaming(false);
         }
-    }, [isStreaming]);
+    }, [isStreaming, preferences.language]);
 
     // ── Edit User Message & regenerate sequence ────────────────────────────
     const editUserMessage = useCallback(async (msgId, newText) => {
@@ -337,7 +381,7 @@ export function useBotStream() {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
-                body: JSON.stringify({ content: newText.trim(), stream: true }),
+                body: JSON.stringify({ content: newText.trim(), stream: true, language: preferences.language }),
                 signal: controller.signal,
             });
 
@@ -345,6 +389,8 @@ export function useBotStream() {
             const reader = res.body.getReader();
             const decoder = new TextDecoder();
             let buffer = "";
+            let fullBotText = "";
+            let finalMessageId = tempBotId;
 
             while (true) {
                 const { done, value } = await reader.read();
@@ -359,9 +405,11 @@ export function useBotStream() {
                     try {
                         const parsed = JSON.parse(payload);
                         if (parsed.messageId) {
+                            finalMessageId = parsed.messageId;
                             setMessages((prev) => prev.map((m) => (m.id === tempBotId ? { ...m, _id: parsed.messageId, id: parsed.messageId } : m)));
                         }
                         if (parsed.token) {
+                            fullBotText += parsed.token;
                             setMessages((prev) => prev.map((m) => (m.id === tempBotId || m._id === parsed.messageId ? { ...m, text: m.text + parsed.token } : m)));
                         }
                     } catch {
@@ -369,12 +417,16 @@ export function useBotStream() {
                     }
                 }
             }
+            
+            if (preferences.autoPlay && fullBotText) {
+                play(finalMessageId, fullBotText, { language: preferences.language, speed: preferences.voiceSpeed });
+            }
         } catch (err) {
             if (err.name !== "AbortError") console.error("Edit message error:", err);
         } finally {
             setIsStreaming(false);
         }
-    }, [isStreaming]);
+    }, [isStreaming, preferences.language, preferences.autoPlay, preferences.voiceSpeed, play]);
 
     // ── Sidebar Thread Management (Rename, Pin, Archive, Delete) ───────────
     const renameConversation = useCallback(async (id, newTitle) => {

@@ -17,7 +17,10 @@ import {
     PanelLeftClose,
     PanelLeftOpen,
     MoreVertical,
+    Settings,
 } from "lucide-react";
+
+import ShastraSettings from "./ShastraSettings";
 
 /**
  * Helper: topic badge color coding
@@ -299,6 +302,7 @@ export default function ChatSidebar({
     setIsCollapsed,
     isMobile,
 }) {
+    const [isSettingsOpen, setIsSettingsOpen] = useState(false);
     const grouped = useMemo(() => groupConversations(conversations), [conversations]);
     const hasConversations = conversations && conversations.length > 0;
 
@@ -490,7 +494,19 @@ export default function ChatSidebar({
                 )}
             </div>
 
+            {/* Sidebar Footer: Settings Button */}
+            <div className="p-3 border-t border-white/[0.08]">
+                <button
+                    onClick={() => setIsSettingsOpen(true)}
+                    className="flex items-center gap-3 w-full p-2.5 rounded-xl hover:bg-white/[0.04] text-zinc-400 hover:text-zinc-200 transition-colors"
+                >
+                    <Settings className="w-4 h-4 text-purple-400/80" />
+                    <span className="text-sm font-medium tracking-wide">Settings</span>
+                </button>
+            </div>
 
+            {/* Settings Panel */}
+            <ShastraSettings isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
         </div>
     );
 }

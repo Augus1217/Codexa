@@ -19,6 +19,9 @@ import {
     Sparkles,
 } from "lucide-react";
 
+import TTSButton from "./TTSButton";
+import { ShastraThinking } from "./loaders/Loaders";
+
 /**
  * Helper function: Parse inline markdown links, route navigation commands, bold text, and code chips
  * into vibrant, interactive UI elements with direct React Router navigation.
@@ -198,6 +201,7 @@ const MessageBubble = React.memo(function MessageBubble({
     onToggleReaction,
     onRegenerate,
     onEditUserMessage,
+    isReadOnly = false,
 }) {
     const navigate = useNavigate();
     const isUser = message.role === "user";
@@ -308,7 +312,7 @@ const MessageBubble = React.memo(function MessageBubble({
                     ) : null}
 
                     {/* Edit Hover Trigger */}
-                    {!isStreaming && (
+                    {!isStreaming && !isReadOnly && (
                         <button
                             onClick={() => setIsEditing(true)}
                             className="absolute -left-9 top-1/2 -translate-y-1/2 p-2 rounded-xl bg-[#1e1e24] text-zinc-400 hover:text-white border border-white/10 shadow-md opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all duration-200 hover:scale-105"
@@ -383,12 +387,7 @@ const MessageBubble = React.memo(function MessageBubble({
             {/* Message Canvas */}
             <div className="w-full pl-1 sm:pl-11 text-[15px] sm:text-[16px] leading-7 text-zinc-200 selection:bg-purple-500/30 font-normal">
                 {isThinking ? (
-                    <div className="flex items-center gap-2.5 py-2 text-zinc-400 font-medium">
-                        <span className="inline-block w-2.5 h-2.5 rounded-full bg-purple-400 animate-ping" />
-                        <span className="bg-gradient-to-r from-zinc-300 via-purple-300 to-zinc-500 bg-clip-text text-transparent animate-pulse">
-                            Shastra is reasoning...
-                        </span>
-                    </div>
+                    <ShastraThinking />
                 ) : (
                     <div className="space-y-3">
                         {formattedBotReply}
@@ -400,8 +399,12 @@ const MessageBubble = React.memo(function MessageBubble({
             </div>
 
             {/* Action Toolbar */}
-            {!isThinking && !isStreaming && (
+            {!isThinking && !isStreaming && !isReadOnly && (
                 <div className="flex flex-wrap items-center gap-1.5 mt-4 pl-1 sm:pl-11 text-zinc-400">
+                    <TTSButton messageId={message._id || message.id} text={message.text} />
+
+                    <div className="w-px h-3.5 bg-white/10 mx-1" />
+
                     <button
                         onClick={handleCopy}
                         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl hover:bg-white/10 text-xs font-medium transition-colors duration-200 hover:text-zinc-200"
@@ -509,7 +512,8 @@ const MessageBubble = React.memo(function MessageBubble({
         prevProps.message.reaction === nextProps.message.reaction &&
         prevProps.message._id === nextProps.message._id &&
         prevProps.message.id === nextProps.message.id &&
-        prevProps.isStreaming === nextProps.isStreaming
+        prevProps.isStreaming === nextProps.isStreaming &&
+        prevProps.isReadOnly === nextProps.isReadOnly
     );
 });
 

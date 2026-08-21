@@ -13,6 +13,8 @@ const {
     updateMessageReaction,
     regenerateMessage,
     editMessage,
+    shareConversation,
+    getSharedConversation,
 } = require("../controllers/bot.controller");
 
 // Per-IP rate limit: 30 requests per 10 minutes
@@ -40,6 +42,11 @@ botRouter.post("/conversations", userAuth, createConversation);
 botRouter.get("/conversations/:id", userAuth, getConversation);
 botRouter.patch("/conversations/:id", userAuth, updateConversation);
 botRouter.delete("/conversations/:id", userAuth, deleteConversation);
+
+// Public share read-only endpoint (no auth required)
+botRouter.get("/share/:shareId", getSharedConversation);
+// Share generation endpoint (auth required)
+botRouter.post("/conversations/:id/share", userAuth, botRateLimiter, shareConversation);
 
 // Conversational turn streaming & feedback reactions
 botRouter.post("/conversations/:id/messages", userAuth, botRateLimiter, postMessage);

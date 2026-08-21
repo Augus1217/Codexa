@@ -16,11 +16,13 @@ import {
     Bot,
     Square,
     PanelLeftOpen,
+    Share2,
 } from "lucide-react";
 
 import { useBotStream } from "../../hooks/useBotStream";
 import MessageList from "../../components/Bot/MessageList";
 import ChatSidebar from "../../components/Bot/ChatSidebar";
+import ShareConversationModal from "../../components/Bot/ShareConversationModal";
 import { useSpeechToText } from "../../hooks/useSpeechToText";
 import VoiceInputButton from "../../components/Bot/VoiceInputButton";
 import AudioRecordingBar from "../../components/Bot/AudioRecordingBar";
@@ -505,7 +507,11 @@ const Footer = () => (
    Root component — Fullscreen ChatGPT / Gemini experience with Sidebar
 --------------------------------------------------------- */
 
+import { useParams } from "react-router-dom";
+
 export default function AetherAI() {
+    const { conversationId } = useParams();
+    
     const {
         conversations,
         activeId,
@@ -527,11 +533,12 @@ export default function AetherAI() {
         deleteConversation,
         showArchived,
         setShowArchived,
-    } = useBotStream();
+    } = useBotStream(conversationId);
 
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
+    const [isShareModalOpen, setIsShareModalOpen] = useState(false);
 
     useEffect(() => {
         const checkMobile = () => {
@@ -624,19 +631,38 @@ export default function AetherAI() {
                     </div>
                 ) : (
                     <div className="relative flex-1 flex flex-col w-full overflow-hidden">
-                        {/* Floating New Chat button on conversational feed */}
-                        <motion.button
-                            initial={{ opacity: 0, scale: 0.9, y: -10 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            onClick={clearMessages}
-                            whileHover={{ scale: 1.04 }}
-                            whileTap={{ scale: 0.96 }}
-                            className="absolute top-3.5 right-4 sm:top-5 sm:right-6 z-30 flex items-center gap-2 rounded-full border border-white/15 bg-[#18181c]/80 px-4 py-2 text-xs sm:text-sm text-zinc-200 backdrop-blur-xl shadow-lg transition-all hover:bg-white/10 hover:border-white/25 hover:text-white"
-                            title="Start a new chat"
-                        >
-                            <Plus className="h-4 w-4 text-purple-400" />
-                            <span className="font-semibold tracking-wide">New Chat</span>
-                        </motion.button>
+                        <div className="absolute top-3.5 right-4 sm:top-5 sm:right-6 z-30 flex items-center gap-2">
+                            <motion.button
+                                initial={{ opacity: 0, scale: 0.9, y: -10 }}
+                                animate={{ opacity: 1, scale: 1, y: 0 }}
+                                onClick={() => setIsShareModalOpen(true)}
+                                whileHover={{ scale: 1.04 }}
+                                whileTap={{ scale: 0.96 }}
+                                className="flex items-center gap-2 rounded-full border border-white/15 bg-[#18181c]/80 px-4 py-2 text-xs sm:text-sm text-zinc-200 backdrop-blur-xl shadow-lg transition-all hover:bg-white/10 hover:border-white/25 hover:text-white"
+                                title="Share chat"
+                            >
+                                <Share2 className="h-4 w-4 text-emerald-400" />
+                                <span className="font-semibold tracking-wide hidden sm:inline">Share</span>
+                            </motion.button>
+                            <motion.button
+                                initial={{ opacity: 0, scale: 0.9, y: -10 }}
+                                animate={{ opacity: 1, scale: 1, y: 0 }}
+                                onClick={clearMessages}
+                                whileHover={{ scale: 1.04 }}
+                                whileTap={{ scale: 0.96 }}
+                                className="flex items-center gap-2 rounded-full border border-white/15 bg-[#18181c]/80 px-4 py-2 text-xs sm:text-sm text-zinc-200 backdrop-blur-xl shadow-lg transition-all hover:bg-white/10 hover:border-white/25 hover:text-white"
+                                title="Start a new chat"
+                            >
+                                <Plus className="h-4 w-4 text-purple-400" />
+                                <span className="font-semibold tracking-wide hidden sm:inline">New Chat</span>
+                            </motion.button>
+                        </div>
+
+                        <ShareConversationModal 
+                            isOpen={isShareModalOpen} 
+                            onClose={() => setIsShareModalOpen(false)} 
+                            conversationId={conversationId} 
+                        />
 
                         {/* Scrollable message feed */}
                         <div className="flex-1 overflow-y-auto scrollbar-none w-full pb-40 pt-16 sm:pt-14">

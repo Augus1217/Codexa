@@ -13,6 +13,7 @@ export default function MessageList({
     onToggleReaction,
     onRegenerate,
     onEditUserMessage,
+    isReadOnly = false,
 }) {
     const bottomRef = useRef(null);
 
@@ -33,6 +34,7 @@ export default function MessageList({
                             onToggleReaction={onToggleReaction}
                             onRegenerate={onRegenerate}
                             onEditUserMessage={onEditUserMessage}
+                            isReadOnly={isReadOnly}
                         />
                     );
                 })}

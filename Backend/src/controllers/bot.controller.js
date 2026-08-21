@@ -35,6 +35,22 @@ function hashQuestion(normalized, userName = "") {
 }
 
 /**
+ * Helper: Get Language Instruction
+ */
+function getLanguageInstruction(language = 'hinglish') {
+    const lang = (language || 'hinglish').toLowerCase();
+    let instruction = `\n\n=====================================================\nLANGUAGE INSTRUCTION\n=====================================================\n`;
+    if (lang === 'english') {
+        instruction += `Respond in natural English.`;
+    } else if (lang === 'hindi') {
+        instruction += `Respond in natural Hindi while preserving standard English technical terminology. Do not translate programming terminology awkwardly.`;
+    } else {
+        instruction += `Respond naturally in Hinglish (a natural mix of Hindi and English). Use English technical terminology where appropriate. Do not translate programming terminology awkwardly. Maintain the same intelligence, reasoning quality, formatting and feature behavior regardless of language.`;
+    }
+    return instruction;
+}
+
+/**
  * Stream a plain string back to the client as SSE chunks.
  * Used for cache hits — identical UX to a live Groq call.
  */
@@ -330,7 +346,7 @@ const postMessage = async (req, res) => {
     try {
         const { id } = req.params;
         const userId = req.user._id;
-        const { message } = req.body;
+        const { message, language = 'hinglish' } = req.body;
 
         if (!message || typeof message !== "string" || message.trim().length === 0) {
             return res.status(400).json({ error: "Message is required." });
@@ -388,6 +404,8 @@ const postMessage = async (req, res) => {
         } catch (err) {
             console.warn("⚠️ Could not fetch user teams for bot context:", err.message);
         }
+        
+        userContext += getLanguageInstruction(language);
 
         const chatMessages = [{ role: "system", content: BOT_SYSTEM_PROMPT + userContext }];
         pastMessages.forEach((pm) => {
@@ -495,6 +513,7 @@ const updateMessageReaction = async (req, res) => {
 const regenerateMessage = async (req, res) => {
     try {
         const { id } = req.params;
+        const { language = 'hinglish' } = req.body;
         if (!mongoose.Types.ObjectId.isValid(id)) {
             return res.status(400).json({ error: "Cannot regenerate a message that hasn't finished saving. Please refresh or try again later." });
         }
@@ -528,8 +547,10 @@ const regenerateMessage = async (req, res) => {
         res.setHeader("Connection", "keep-alive");
         res.setHeader("X-Accel-Buffering", "no");
         res.flushHeaders();
+        
+        const formatInstruct = `\n\n=====================================================\nMANDATORY FORMATTING & STRUCTURING INSTRUCTIONS\n=====================================================\n• NEAT PARAGRAPH BREAKDOWN: You MUST format your reply cleanly with well-defined paragraphs separated by line breaks (double newlines). Avoid dense, single-paragraph responses.\n• BREAK ON TOPIC CLOSURE: Once an opening greeting or a specific topic/feature description is finished, break the line immediately before introducing the next thought or question.`;
 
-        const chatMessages = [{ role: "system", content: BOT_SYSTEM_PROMPT + `\n\n=====================================================\nMANDATORY FORMATTING & STRUCTURING INSTRUCTIONS\n=====================================================\n• NEAT PARAGRAPH BREAKDOWN: You MUST format your reply cleanly with well-defined paragraphs separated by line breaks (double newlines). Avoid dense, single-paragraph responses.\n• BREAK ON TOPIC CLOSURE: Once an opening greeting or a specific topic/feature description is finished, break the line immediately before introducing the next thought or question.` }];
+        const chatMessages = [{ role: "system", content: BOT_SYSTEM_PROMPT + formatInstruct + getLanguageInstruction(language) }];
         earlierMsgs.forEach((pm) => chatMessages.push({ role: pm.role, content: pm.content }));
 
         const stream = await groq.chat.completions.create({
@@ -577,7 +598,7 @@ const editMessage = async (req, res) => {
             return res.status(400).json({ error: "Cannot edit a message that hasn't finished saving." });
         }
         const userId = req.user._id;
-        const { content, stream: doStream = false } = req.body;
+        const { content, stream: doStream = false, language = 'hinglish' } = req.body;
 
         const userMsg = await BotMessage.findById(id);
         if (!userMsg || userMsg.role !== "user") {
@@ -618,8 +639,10 @@ const editMessage = async (req, res) => {
             createdAt: { $lte: userMsg.createdAt },
         }).sort({ createdAt: -1 }).limit(6).lean();
         earlierMsgs.reverse();
+        
+        const formatInstruct = `\n\n=====================================================\nMANDATORY FORMATTING & STRUCTURING INSTRUCTIONS\n=====================================================\n• NEAT PARAGRAPH BREAKDOWN: You MUST format your reply cleanly with well-defined paragraphs separated by line breaks (double newlines). Avoid dense, single-paragraph responses.\n• BREAK ON TOPIC CLOSURE: Once an opening greeting or a specific topic/feature description is finished, break the line immediately before introducing the next thought or question.`;
 
-        const chatMessages = [{ role: "system", content: BOT_SYSTEM_PROMPT + `\n\n=====================================================\nMANDATORY FORMATTING & STRUCTURING INSTRUCTIONS\n=====================================================\n• NEAT PARAGRAPH BREAKDOWN: You MUST format your reply cleanly with well-defined paragraphs separated by line breaks (double newlines). Avoid dense, single-paragraph responses.\n• BREAK ON TOPIC CLOSURE: Once an opening greeting or a specific topic/feature description is finished, break the line immediately before introducing the next thought or question.` }];
+        const chatMessages = [{ role: "system", content: BOT_SYSTEM_PROMPT + formatInstruct + getLanguageInstruction(language) }];
         earlierMsgs.forEach((pm) => chatMessages.push({ role: pm.role, content: pm.content }));
 
         const completionStream = await groq.chat.completions.create({
@@ -658,6 +681,80 @@ const editMessage = async (req, res) => {
         }
     }
 };
+/**
+ * POST /api/conversations/:id/share
+ * Share a conversation publicly
+ */
+const shareConversation = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const userId = req.user._id;
+        const { enable = true } = req.body;
+
+        const conversation = await BotConversation.findOne({ _id: id, userId });
+        if (!conversation) {
+            return res.status(404).json({ error: "Conversation not found or access denied." });
+        }
+
+        if (!conversation.share) {
+            conversation.share = {};
+        }
+
+        if (enable) {
+            conversation.share.enabled = true;
+            if (!conversation.share.shareId) {
+                conversation.share.shareId = crypto.randomBytes(12).toString("hex");
+                conversation.share.createdAt = new Date();
+            }
+        } else {
+            conversation.share.enabled = false;
+        }
+
+        await conversation.save();
+
+        res.json({
+            success: true,
+            share: conversation.share,
+            shareUrl: conversation.share.enabled ? `/shastra/share/${conversation.share.shareId}` : null,
+        });
+    } catch (err) {
+        console.error("❌ shareConversation error:", err.message);
+        res.status(500).json({ error: "Failed to update sharing settings." });
+    }
+};
+
+/**
+ * GET /api/share/:shareId
+ * Retrieve a public read-only conversation
+ */
+const getSharedConversation = async (req, res) => {
+    try {
+        const { shareId } = req.params;
+
+        const conversation = await BotConversation.findOne({ 
+            "share.shareId": shareId, 
+            "share.enabled": true 
+        }).lean();
+
+        if (!conversation) {
+            return res.status(404).json({ error: "Shared conversation not found or is no longer available." });
+        }
+
+        const messages = await BotMessage.find({ conversationId: conversation._id })
+            .sort({ createdAt: 1 })
+            .select("role content reaction createdAt") // Omit feedback notes and previous content for public viewing
+            .lean();
+
+        // Remove sensitive fields from conversation
+        delete conversation.userId;
+        delete conversation.contextRefs;
+
+        res.json({ conversation, messages });
+    } catch (err) {
+        console.error("❌ getSharedConversation error:", err.message);
+        res.status(500).json({ error: "Failed to retrieve shared conversation." });
+    }
+};
 
 module.exports = {
     botChat,
@@ -670,4 +767,6 @@ module.exports = {
     updateMessageReaction,
     regenerateMessage,
     editMessage,
+    shareConversation,
+    getSharedConversation,
 };

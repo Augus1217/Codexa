@@ -101,6 +101,9 @@ import Projects from "./Pages/Projects";
 import CompleteProfile from "./Pages/auth/CompleteProfile";
 // import CustomCursor from "./Cursor"
 
+import SharedConversation from "./Pages/Shastra/SharedConversation";
+
+// ... existing imports ...
 const App = () => {
 
   const [searchOpen, setSearchOpen] = useState(false);
@@ -134,6 +137,7 @@ const App = () => {
         <Routes>
 
           {/* 🌐 PUBLIC ROUTES */}
+          <Route path="/shastra/share/:shareId" element={<SharedConversation />} />
 
           {/* Route "/" is means the user simple type the domain link example : www.codesarthi.in or the default route of the project */}
           <Route path="/" element={<Hero />} />
@@ -194,6 +198,7 @@ const App = () => {
               <Route path="explore" element={<Explore />} />
 
               <Route path="shastraAI" element={<Shastra />} />
+              <Route path="shastraAI/c/:conversationId" element={<Shastra />} />
               <Route path="teams" element={<Teams />} />
               <Route path="projects" element={<Projects />} />
               {/* Fallback for legacy links */}

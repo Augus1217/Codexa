@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const CodeSarthi = require("./configs/Database");
 const app = express();
+app.set("trust proxy", 1);
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 
@@ -42,6 +43,7 @@ const teamRoutes = require("./routes/teamRoutes");
 const noteRoutes = require("./routes/noteRoutes");
 const folderRoutes = require("./routes/folderRoutes");
 const githubRouter = require("./routes/githubRoutes");
+const ttsRouter = require("./routes/tts.routes");
 cloudinary.config({
     cloud_name: process.env.CLOUD_NAME,
     api_key: process.env.CLOUD_KEY,
@@ -66,6 +68,7 @@ app.use("/api", schedulesRouter);
 app.use("/api", noteRoutes);
 app.use("/api", folderRoutes);
 app.use("/api", githubRouter);
+app.use("/api", ttsRouter);
 app.use("/api/teams", teamRoutes);
 
 
@@ -87,6 +90,7 @@ app.use("/", schedulesRouter);
 app.use("/", noteRoutes);
 app.use("/", folderRoutes);
 app.use("/", githubRouter);
+app.use("/", ttsRouter);
 app.use("/teams", teamRoutes);
 const PORT = process.env.PORT || 8000;
 
@@ -97,6 +101,22 @@ const PORT = process.env.PORT || 8000;
 
         await redis.connect();
         console.log("✅ Redis connected successfully");
+
+        if (process.env.ELEVENLABS_API_KEY) {
+            console.log("✅ ElevenLabs API key: configured");
+        } else {
+            console.log("⚠️ ElevenLabs API key: NOT configured");
+        }
+
+        ['HINGLISH', 'ENGLISH', 'HINDI'].forEach(lang => {
+            if (process.env[`ELEVENLABS_${lang}_VOICE_ID`]) {
+                console.log(`✅ ElevenLabs ${lang} voice ID: configured`);
+            } else {
+                console.log(`⚠️ ElevenLabs ${lang} voice ID: NOT configured`);
+            }
+        });
+
+        console.log(`✅ ElevenLabs model: ${process.env.ELEVENLABS_MODEL_ID || 'eleven_flash_v2_5'}`);
 
         server.listen(PORT, () => {
             console.log(`🚀 Server running at http://localhost:${PORT}`);

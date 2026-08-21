@@ -46,14 +46,20 @@ const BotConversationSchema = new Schema(
                 refId: { type: mongoose.Schema.Types.ObjectId },
             },
         ],
-        isPublic: {
-            type: Boolean,
-            default: false,
-        },
-        shareSlug: {
-            type: String,
-            sparse: true,
-            unique: true,
+        share: {
+            enabled: {
+                type: Boolean,
+                default: false,
+            },
+            shareId: {
+                type: String,
+                sparse: true,
+                unique: true,
+                index: true,
+            },
+            createdAt: {
+                type: Date,
+            },
         },
     },
     { timestamps: true }
