@@ -176,9 +176,11 @@ const ConversationItem = ({
                 }`}
         >
             <div className={`w-2 h-2 rounded-full flex-shrink-0 shadow-sm ${dotClass.split(" ")[0]}`} />
-            <span className="flex-1 min-w-0 text-xs sm:text-[13px] font-medium truncate tracking-wide">
-                {convo.title || "New Chat"}
-            </span>
+            <div className="chat-title-container text-xs sm:text-[13px] font-medium tracking-wide">
+                <span className="chat-title-scroll">
+                    {convo.title || "New Chat"}
+                </span>
+            </div>
             {convo.isPinned && (
                 <Pin className="w-3 h-3 text-purple-400 flex-shrink-0 opacity-70 group-hover:opacity-0 transition-opacity duration-200" />
             )}

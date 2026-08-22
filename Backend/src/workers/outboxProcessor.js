@@ -58,6 +58,20 @@ async function processOutbox() {
                     event.processedAt = new Date();
                     await event.save();
                     continue;
+                } else if (event.type === 'VERIFICATION_CONTRACT_GENERATE') {
+                    const { issueId } = event.payload;
+                    const { generateContractForIssue } = require('../services/contractGenerationService');
+                    
+                    try {
+                        await generateContractForIssue(issueId);
+                        event.status = 'processed';
+                        event.processedAt = new Date();
+                    } catch (err) {
+                        event.status = 'failed';
+                        event.error = err.message;
+                    }
+                    await event.save();
+                    continue;
                 } else {
                     event.status = 'processed'; // Unknown type, just skip
                     await event.save();
@@ -97,7 +111,7 @@ async function processOutbox() {
 /**
  * Starts the outbox processor interval
  */
-function startOutboxProcessor(intervalMs = 60000) {
+function startOutboxProcessor(intervalMs = 5000) {
     console.log(`Starting Outbox Processor with interval ${intervalMs}ms`);
     setInterval(processOutbox, intervalMs);
     // run immediately on start

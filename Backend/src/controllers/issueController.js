@@ -88,6 +88,13 @@ async function createIssue(req, res) {
       issue
     });
 
+    // Enqueue Verification Contract generation
+    const EventOutbox = require("../models/eventOutbox");
+    await EventOutbox.create({
+      type: 'VERIFICATION_CONTRACT_GENERATE',
+      payload: { issueId: issue._id }
+    });
+
     res.status(201).json({ issue });
   } catch (err) {
     return handleRouteError(err, res);

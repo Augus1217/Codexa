@@ -9,7 +9,7 @@ import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
 import IssueLinksModal from './IssueLinksModal';
 import IssueComments from './IssueComments';
-
+import VerificationContractView from '../../../components/Issues/VerificationContract/VerificationContractView';
 const getDeadlineSlang = (deadline, status) => {
     if (!deadline) return { text: "No rush... for now 👀", color: "text-zinc-500 bg-zinc-500/10 border-zinc-500/20" };
     if (status === 'done') return { text: "Done & dusted! ✅", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20" };
@@ -470,6 +470,10 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                 </div>
                             )}
                         </div>
+                    </div>
+
+                    <div className="mt-8 mb-8">
+                        <VerificationContractView teamId={teamId} issueId={issueId} />
                     </div>
 
                     <IssueComments issueId={issueId} teamId={teamId} currentUserId={user?._id} />

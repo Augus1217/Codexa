@@ -218,7 +218,11 @@ const IssueComments = ({ issueId, teamId, currentUserId }) => {
                 
                 // Only process events meant for this issue
                 if (payload.does === 'comment:new' && payload.comment?.issueId === issueId) {
-                    setComments(prev => [...prev, payload.comment]);
+                    setComments(prev => {
+                        // Prevent duplicates if optimistic update was faster
+                        if (prev.some(c => c._id === payload.comment._id)) return prev;
+                        return [...prev, payload.comment];
+                    });
                     setTimeout(scrollToBottom, 100);
                 } else if (payload.does === 'comment:updated' && payload.comment?.issueId === issueId) {
                     setComments(prev => prev.map(c => c._id === payload.comment._id ? payload.comment : c));
@@ -242,9 +246,18 @@ const IssueComments = ({ issueId, teamId, currentUserId }) => {
 
         setIsPosting(true);
         try {
-            await axios.post(`${BASE_URL}/teams/${teamId}/issues/${issueId}/comments`, { body }, { withCredentials: true });
+            const res = await axios.post(`${BASE_URL}/teams/${teamId}/issues/${issueId}/comments`, { body }, { withCredentials: true });
             setBody('');
-            // the new comment comes via socket, but we could also optimistically append
+            
+            // Immediately append the newly created comment from the API response
+            if (res.data && res.data.comment) {
+                setComments(prev => {
+                    // Prevent duplicates if WebSocket was faster
+                    if (prev.some(c => c._id === res.data.comment._id)) return prev;
+                    return [...prev, res.data.comment];
+                });
+                setTimeout(scrollToBottom, 100);
+            }
         } catch (error) {
             console.error("Failed to post comment", error);
         } finally {
@@ -255,7 +268,10 @@ const IssueComments = ({ issueId, teamId, currentUserId }) => {
     const handleUpdate = async (commentId, editBody) => {
         if (!editBody.trim()) return;
         try {
-            await axios.patch(`${BASE_URL}/teams/${teamId}/issues/${issueId}/comments/${commentId}`, { body: editBody }, { withCredentials: true });
+            const res = await axios.patch(`${BASE_URL}/teams/${teamId}/issues/${issueId}/comments/${commentId}`, { body: editBody }, { withCredentials: true });
+            if (res.data && res.data.comment) {
+                setComments(prev => prev.map(c => c._id === commentId ? res.data.comment : c));
+            }
         } catch (error) {
             console.error("Failed to update comment", error);
         }
@@ -264,6 +280,7 @@ const IssueComments = ({ issueId, teamId, currentUserId }) => {
     const handleDelete = async (commentId) => {
         try {
             await axios.delete(`${BASE_URL}/teams/${teamId}/issues/${issueId}/comments/${commentId}`, { withCredentials: true });
+            setComments(prev => prev.map(c => c._id === commentId ? { ...c, deletedAt: new Date() } : c));
         } catch (error) {
             console.error("Failed to delete comment", error);
         }

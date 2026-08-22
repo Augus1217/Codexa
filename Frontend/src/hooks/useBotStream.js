@@ -121,7 +121,8 @@ export function useBotStream(urlConversationId) {
                 resetToNewChat();
             }
         }
-    }, [urlConversationId, loadConversationHistory, resetToNewChat, activeId]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [urlConversationId, loadConversationHistory, resetToNewChat]);
 
     // ── Stop in-flight generation ──────────────────────────────────────────
     const stopStreaming = useCallback(() => {

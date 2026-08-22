@@ -37,8 +37,8 @@ export const getVanityIssueUrl = (project, issue) => {
     
     if (project.teamName && project.teamName !== 'Independent') {
         const teamSlug = sluggify(project.teamName);
-        return `/app/projects/${teamSlug}/${projSlug}/issue/${issueSlug}/${issue._id}`;
+        return `/app/projects/${teamSlug}/${projSlug}/${project._id}/issue/${issueSlug}/${issue._id}`;
     }
     
-    return `/app/projects/${projSlug}/issue/${issueSlug}/${issue._id}`;
+    return `/app/projects/${projSlug}/${project._id}/issue/${issueSlug}/${issue._id}`;
 };

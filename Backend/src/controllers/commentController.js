@@ -1,14 +1,14 @@
 const Comment = require('../models/comment');
 const Issue = require('../models/issue');
 const TeamMember = require('../models/teamMember');
-const { getSocket, getOnlineUsers } = require('../Socket/Services/OnlineUserManager');
+const { getSockets, getOnlineUsers } = require('../Socket/Services/OnlineUserManager');
 
 // Helper to broadcast WS events to team members online
 const broadcastToTeam = async (teamId, eventName, payload) => {
     try {
         const teamMembers = await TeamMember.find({ teamId, status: 'active' }).select('userId');
         teamMembers.forEach(member => {
-            const sockets = getSocket(member.userId.toString());
+            const sockets = getSockets(member.userId.toString());
             if (sockets) {
                 sockets.forEach(ws => {
                     if (ws.readyState === 1) { // WebSocket.OPEN

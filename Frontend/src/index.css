@@ -158,3 +158,40 @@ input:-webkit-autofill:active {
     /* Matches your existing input font styling */
     transition: background-color 5000s ease-in-out 0s;
 }
+
+/* Chat Sidebar Premium Hover Scroll Effect */
+.chat-title-container {
+    container-type: inline-size;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    position: relative;
+    /* Soft fade at the end for text-ellipsis-like effect without actual ellipsis */
+    mask-image: linear-gradient(to right, black 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+    transition: mask-image 0.3s ease, -webkit-mask-image 0.3s ease;
+}
+
+/* When hovering, reveal the start and end slightly if it's scrolling */
+.group:hover .chat-title-container {
+    mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+.chat-title-scroll {
+    display: inline-block;
+    white-space: nowrap;
+    /* Smooth and premium scrolling duration */
+    transition: transform 2.5s cubic-bezier(0.25, 1, 0.5, 1); 
+    transition-delay: 0.15s;
+}
+
+.group:hover .chat-title-scroll {
+    /* 
+      Magic trick: 
+      calc(100cqi - 100%) = container width - text width.
+      If text is longer, it's negative (scrolls left).
+      If text is shorter, it's positive. min(0px, ...) ensures it doesn't move right.
+    */
+    transform: translateX(min(0px, calc(100cqi - 100%)));
+}

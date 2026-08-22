@@ -22,6 +22,8 @@ const {
   deleteIssueComment
 } = require('../controllers/commentController');
 
+const verificationContractRoutes = require('./verificationContractRoutes');
+
 // Mounted at /api/teams/:teamId/issues
 router.get('/', userAuth, listIssues);
 router.get('/:issueId', userAuth, getIssueDetails);
@@ -39,5 +41,8 @@ router.get('/:issueId/comments', userAuth, getIssueComments);
 router.post('/:issueId/comments', userAuth, createIssueComment);
 router.patch('/:issueId/comments/:commentId', userAuth, updateIssueComment);
 router.delete('/:issueId/comments/:commentId', userAuth, deleteIssueComment);
+
+// Verification Contract
+router.use('/:issueId/verification-contract', verificationContractRoutes);
 
 module.exports = router;

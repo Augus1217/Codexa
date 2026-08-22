@@ -17,6 +17,10 @@ import {
     Square,
     PanelLeftOpen,
     Share2,
+    Target,
+    FileSearch,
+    Mic2,
+    Code2,
 } from "lucide-react";
 
 import { useBotStream } from "../../hooks/useBotStream";
@@ -29,14 +33,35 @@ import AudioRecordingBar from "../../components/Bot/AudioRecordingBar";
 /* ---------------------------------------------------------
    Constants (Gemini & ChatGPT style starter cards)
 --------------------------------------------------------- */
-
 const SUGGESTIONS = [
-    { id: 1, label: "Explain quantum computing simply", icon: Zap, sub: "Complex topics in plain words" },
-    { id: 2, label: "Help me debug my React app", icon: Terminal, sub: "Code optimization & error hunting" },
-    { id: 3, label: "Give me YouTube video ideas", icon: Youtube, sub: "Trending content creation" },
-    { id: 4, label: "Life lessons from Kratos", icon: BookOpen, sub: "Philosophy & character deep dives" },
-];
+    {
+        id: 1,
+        label: "Help me build a roadmap for becoming a software developer",
+        icon: Target,
+        sub: "Get the right skills, projects & milestones"
+    },
 
+    {
+        id: 2,
+        label: "Analyze my resume and tell me what to improve",
+        icon: FileSearch,
+        sub: "ATS score, weak sections & actionable fixes"
+    },
+
+    {
+        id: 3,
+        label: "Take a mock technical interview with me",
+        icon: Mic2,
+        sub: "Practice questions with real interview feedback"
+    },
+
+    {
+        id: 4,
+        label: "Review my project and help me make it production-ready",
+        icon: Code2,
+        sub: "Code quality, architecture & improvement ideas"
+    },
+];
 /* ---------------------------------------------------------
    Background layers — near-black base with soft radial glows
 --------------------------------------------------------- */
@@ -229,19 +254,19 @@ const Hero = () => {
 
 const PromptCard = ({ onSend, onStop, isStreaming, inChat = false }) => {
     const [value, setValue] = useState("");
-    
+
     // New states for Audio Recording UI
     const [isRecordingUI, setIsRecordingUI] = useState(false);
     const [recordingBuffer, setRecordingBuffer] = useState("");
     const [isSTTPaused, setIsSTTPaused] = useState(false);
 
-    const { 
-        isListening, 
-        isSupported, 
-        interimTranscript, 
-        startListening, 
-        stopListening, 
-        error: speechError 
+    const {
+        isListening,
+        isSupported,
+        interimTranscript,
+        startListening,
+        stopListening,
+        error: speechError
     } = useSpeechToText({
         language: "en-IN",
         onFinal: (text) => {
@@ -286,14 +311,14 @@ const PromptCard = ({ onSend, onStop, isStreaming, inChat = false }) => {
     const handleAudioSend = () => {
         const finalBuffer = recordingBuffer + (interimTranscript ? (recordingBuffer && !recordingBuffer.endsWith(' ') ? ' ' : '') + interimTranscript : '');
         const fullMessage = value + (value && finalBuffer && !value.endsWith(' ') && !finalBuffer.startsWith(' ') ? ' ' : '') + finalBuffer;
-        
+
         stopListening();
         setIsRecordingUI(false);
         setRecordingBuffer("");
         setIsSTTPaused(false);
 
         if (!fullMessage.trim() || isStreaming) return;
-        
+
         onSend(fullMessage);
         setValue("");
     };
@@ -330,9 +355,9 @@ const PromptCard = ({ onSend, onStop, isStreaming, inChat = false }) => {
     };
 
     const hasText = value.trim().length > 0 || (!isRecordingUI && interimTranscript.length > 0);
-    
+
     const displayValue = value + (!isRecordingUI && interimTranscript ? (value && !value.endsWith(' ') ? ' ' : '') + interimTranscript : '');
-    
+
     // In audio recording mode, the live text is what we've spoken so far.
     const audioLiveText = recordingBuffer + (interimTranscript ? (recordingBuffer && !recordingBuffer.endsWith(' ') ? ' ' : '') + interimTranscript : '');
 
@@ -361,7 +386,7 @@ const PromptCard = ({ onSend, onStop, isStreaming, inChat = false }) => {
             </AnimatePresence>
 
             {isRecordingUI ? (
-                <AudioRecordingBar 
+                <AudioRecordingBar
                     isListening={isListening && !isSTTPaused}
                     isPaused={isSTTPaused}
                     onCancel={handleAudioCancel}
@@ -388,7 +413,7 @@ const PromptCard = ({ onSend, onStop, isStreaming, inChat = false }) => {
                         />
 
                         <div className="flex items-center gap-1.5">
-                            <VoiceInputButton 
+                            <VoiceInputButton
                                 isListening={false}
                                 isSupported={isSupported}
                                 startListening={handleStartAudio}
@@ -413,8 +438,8 @@ const PromptCard = ({ onSend, onStop, isStreaming, inChat = false }) => {
             {/* Error messaging for STT */}
             <AnimatePresence>
                 {speechError && (
-                    <motion.div 
-                        initial={{ opacity: 0, height: 0 }} 
+                    <motion.div
+                        initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
                         className="w-full mt-2 text-center text-[12px] text-red-400 font-medium px-4"
@@ -511,7 +536,7 @@ import { useParams } from "react-router-dom";
 
 export default function AetherAI() {
     const { conversationId } = useParams();
-    
+
     const {
         conversations,
         activeId,
@@ -658,10 +683,10 @@ export default function AetherAI() {
                             </motion.button>
                         </div>
 
-                        <ShareConversationModal 
-                            isOpen={isShareModalOpen} 
-                            onClose={() => setIsShareModalOpen(false)} 
-                            conversationId={conversationId} 
+                        <ShareConversationModal
+                            isOpen={isShareModalOpen}
+                            onClose={() => setIsShareModalOpen(false)}
+                            conversationId={conversationId}
                         />
 
                         {/* Scrollable message feed */}
