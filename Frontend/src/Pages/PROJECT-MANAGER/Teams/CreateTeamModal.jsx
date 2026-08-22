@@ -8,19 +8,50 @@ const CreateTeamModal = ({ isOpen, onClose, onSuccess, initialName = '' }) => {
     const [description, setDescription] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
+    const [personalProjects, setPersonalProjects] = useState([]);
+    const [selectedProjectIds, setSelectedProjectIds] = useState([]);
+    const [fetchingProjects, setFetchingProjects] = useState(false);
 
     useEffect(() => {
         if (isOpen) {
             setName(initialName);
+            fetchPersonalProjects();
+        } else {
+            setSelectedProjectIds([]);
+            setPersonalProjects([]);
         }
     }, [isOpen, initialName]);
+
+    const fetchPersonalProjects = async () => {
+        setFetchingProjects(true);
+        try {
+            const res = await axios.get(`${BASE_URL}/personal-projects`, { withCredentials: true });
+            setPersonalProjects(res.data.projects || []);
+        } catch (err) {
+            console.error("Failed to fetch personal projects", err);
+        } finally {
+            setFetchingProjects(false);
+        }
+    };
+
+    const toggleProject = (projectId) => {
+        setSelectedProjectIds(prev => 
+            prev.includes(projectId) 
+                ? prev.filter(id => id !== projectId) 
+                : [...prev, projectId]
+        );
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
         setError(null);
         try {
-            const res = await axios.post(`${BASE_URL}/teams`, { name, description }, { withCredentials: true });
+            const res = await axios.post(`${BASE_URL}/teams`, { 
+                name, 
+                description, 
+                projectIds: selectedProjectIds 
+            }, { withCredentials: true });
             onSuccess(res.data.team);
             setName('');
             setDescription('');
@@ -83,6 +114,27 @@ const CreateTeamModal = ({ isOpen, onClose, onSuccess, initialName = '' }) => {
                                     {error}
                                 </div>
                             )}
+
+                            {fetchingProjects ? (
+                                <div className="text-xs text-zinc-500 animate-pulse">Loading personal projects...</div>
+                            ) : personalProjects.length > 0 ? (
+                                <div className="pt-2">
+                                    <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-2">Import Personal Projects</label>
+                                    <div className="max-h-32 overflow-y-auto space-y-2 pr-2 custom-scrollbar">
+                                        {personalProjects.map(project => (
+                                            <label key={project._id} className="flex items-center gap-3 p-2 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:bg-white/[0.05] cursor-pointer transition-colors">
+                                                <input 
+                                                    type="checkbox" 
+                                                    checked={selectedProjectIds.includes(project._id)}
+                                                    onChange={() => toggleProject(project._id)}
+                                                    className="w-4 h-4 rounded bg-[#0a0a0a] border-white/10 text-white focus:ring-white focus:ring-offset-0 focus:ring-offset-[#0a0a0a]"
+                                                />
+                                                <span className="text-sm font-semibold text-white line-clamp-1">{project.title}</span>
+                                            </label>
+                                        ))}
+                                    </div>
+                                </div>
+                            ) : null}
 
                             <div className="flex gap-3 pt-4">
                                 <button

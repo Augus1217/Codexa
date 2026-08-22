@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useSelector } from 'react-redux';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
+import TitleImprover from './TitleImprover';
+import DescriptionGenerator from './DescriptionGenerator';
 
 const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], onSuccess }) => {
     const [type, setType] = useState('issue');
@@ -106,7 +108,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full max-w-md bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-6 shadow-2xl overflow-hidden"
+                        className="relative w-full max-w-2xl bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar"
                     >
                         <div className="absolute top-0 left-0 right-0 h-px bg-white/20" />
 
@@ -174,28 +176,23 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                                 </div>
                             )}
 
-                            <div>
-                                <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Title *</label>
-                                <input
-                                    type="text"
-                                    required
-                                    value={title}
-                                    onChange={(e) => setTitle(e.target.value)}
-                                    maxLength={150}
-                                    placeholder="Brief summary..."
-                                    className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-all"
-                                />
-                            </div>
+                            <TitleImprover title={title} setTitle={setTitle} />
+
+                            <DescriptionGenerator 
+                                title={title} 
+                                currentDescription={description} 
+                                onGenerated={(newDesc) => setDescription(newDesc)} 
+                            />
 
                             <div>
                                 <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Description</label>
                                 <textarea
                                     value={description}
                                     onChange={(e) => setDescription(e.target.value)}
-                                    maxLength={2000}
-                                    placeholder="Provide more details..."
-                                    rows={4}
-                                    className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-all resize-none"
+                                    maxLength={10000}
+                                    placeholder="Provide more details or generate one automatically..."
+                                    rows={8}
+                                    className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-all resize-y"
                                 />
                             </div>
 

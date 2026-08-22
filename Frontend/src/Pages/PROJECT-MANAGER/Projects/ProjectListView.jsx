@@ -120,7 +120,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                     {projects.map(project => (
                         <div
                             key={project._id}
-                            onClick={() => onProjectSelect(project._id)}
+                            onClick={() => onProjectSelect(project)}
                             className="bg-[#0a0a0a] hover:bg-[#111111] border border-white/[0.05] hover:border-white/[0.12] rounded-2xl p-5 cursor-pointer transition-all duration-300 group flex flex-col justify-between"
                         >
                             <div>

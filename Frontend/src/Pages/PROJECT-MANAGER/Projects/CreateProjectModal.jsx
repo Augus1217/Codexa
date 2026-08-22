@@ -8,7 +8,7 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
     const [description, setDescription] = useState('');
     const [status, setStatus] = useState('planning');
     const [priority, setPriority] = useState('medium');
-    const [selectedTeamId, setSelectedTeamId] = useState(teamId || availableTeams[0]?._id || '');
+    const [selectedTeamId, setSelectedTeamId] = useState(teamId || (availableTeams.length > 0 ? availableTeams[0]._id : 'personal'));
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
 
@@ -28,8 +28,8 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
     useEffect(() => {
         if (teamId) {
             setSelectedTeamId(teamId);
-        } else if (availableTeams.length > 0 && !selectedTeamId) {
-            setSelectedTeamId(availableTeams[0]._id);
+        } else if (!selectedTeamId) {
+            setSelectedTeamId(availableTeams.length > 0 ? availableTeams[0]._id : 'personal');
         }
     }, [teamId, availableTeams]);
 
@@ -43,12 +43,14 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
         setLoading(true);
         setError(null);
         try {
-            const res = await axios.post(`${BASE_URL}/teams/${targetTeamId}/projects`, {
+            const isPersonal = targetTeamId === 'personal';
+            const endpoint = isPersonal ? `${BASE_URL}/personal-projects` : `${BASE_URL}/teams/${targetTeamId}/projects`;
+            const res = await axios.post(endpoint, {
                 title, description, status, priority
             }, { withCredentials: true });
             
             // Notify parent list of the newly created project
-            onSuccess(res.data.project, targetTeamId);
+            onSuccess(res.data.project, isPersonal ? null : targetTeamId);
             
             // Clear normal project input state
             setTitle('');
@@ -195,7 +197,7 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                 <h2 className="text-2xl font-bold text-white mb-2 font-sans tracking-tight">Create a Project</h2>
                                 <p className="text-sm text-zinc-400 mb-6">Define a new initiative for your team.</p>
                                 <form onSubmit={handleSubmit} className="space-y-4">
-                                    {!teamId && availableTeams.length > 0 && (
+                                    {!teamId && (
                                         <div>
                                             <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Target Team *</label>
                                             <select
@@ -204,6 +206,7 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                                 className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/[0.2] transition-all"
                                                 required
                                             >
+                                                <option value="personal">Personal Project (No Team)</option>
                                                 {availableTeams.map((t) => (
                                                     <option key={t._id} value={t._id}>
                                                         {t.name} ({t.myRole ? t.myRole.toUpperCase() : 'MEMBER'})

@@ -12,6 +12,7 @@ const VerificationContractView = ({ teamId, issueId }) => {
   const [cooldown, setCooldown] = useState(0);
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [isApproving, setIsApproving] = useState(false);
 
   useEffect(() => {
     if (cooldown > 0) {
@@ -90,12 +91,13 @@ const VerificationContractView = ({ teamId, issueId }) => {
 
   const handleApprove = async () => {
     try {
-      setLoading(true);
+      setIsApproving(true);
       await approveContract(teamId, issueId);
       await fetchContract();
     } catch (err) {
       setError("Failed to approve contract.");
-      setLoading(false);
+    } finally {
+      setIsApproving(false);
     }
   };
 
@@ -351,10 +353,15 @@ const VerificationContractView = ({ teamId, issueId }) => {
           {(status === 'DRAFT' || status === 'REVIEW_REQUIRED') && (
             <button
               onClick={handleApprove}
-              disabled={loading}
-              className="px-4 py-1.5 rounded-lg text-sm font-medium bg-zinc-100 text-zinc-900 hover:bg-white transition-colors"
+              disabled={isApproving}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${isApproving ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-zinc-100 text-zinc-900 hover:bg-white'}`}
             >
-              {contract.version > 1 ? "Approve Changes" : "Approve Draft"}
+              {isApproving ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  Approving...
+                </>
+              ) : contract.version > 1 ? "Approve Changes" : "Approve Draft"}
             </button>
           )}
         </div>

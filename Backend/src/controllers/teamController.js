@@ -16,7 +16,7 @@ const getDataUrl = require("../utils/buffer");
 
 // Create team
 async function createTeam(req, res) {
-  const { name, description } = req.body;
+  const { name, description, projectIds } = req.body;
   const session = await mongoose.startSession();
   session.startTransaction();
   try {
@@ -47,6 +47,14 @@ async function createTeam(req, res) {
 
     team.generalConversationId = convo._id;
     await team.save({ session });
+
+    if (projectIds && Array.isArray(projectIds) && projectIds.length > 0) {
+      await Project.updateMany(
+        { _id: { $in: projectIds }, createdBy: req.user._id, teamId: null },
+        { teamId: team._id },
+        { session }
+      );
+    }
 
     await session.commitTransaction();
     const populatedTeam = await Team.findById(team._id).populate('ownerId', 'firstName lastName photoUrl');

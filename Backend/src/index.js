@@ -42,6 +42,8 @@ const schedulesRouter = require("./routes/schedulesRoute");
 const teamRoutes = require("./routes/teamRoutes");
 const noteRoutes = require("./routes/noteRoutes");
 const folderRoutes = require("./routes/folderRoutes");
+const descriptionRoutes = require("./routes/description.routes");
+const personalProjectRoutes = require("./routes/personalProjectRoutes");
 const githubRouter = require("./routes/githubRoutes");
 const ttsRouter = require("./routes/tts.routes");
 cloudinary.config({
@@ -70,6 +72,8 @@ app.use("/api", folderRoutes);
 app.use("/api", githubRouter);
 app.use("/api", ttsRouter);
 app.use("/api/teams", teamRoutes);
+app.use("/api/issues", descriptionRoutes);
+app.use("/api/personal-projects", personalProjectRoutes);
 
 
 app.use("/", authRouter);
@@ -92,6 +96,8 @@ app.use("/", folderRoutes);
 app.use("/", githubRouter);
 app.use("/", ttsRouter);
 app.use("/teams", teamRoutes);
+app.use("/issues", descriptionRoutes);
+app.use("/personal-projects", personalProjectRoutes);
 const PORT = process.env.PORT || 8000;
 
 (async () => {

@@ -1,26 +1,27 @@
 import { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import { setTeamDetail, removeTeam } from '../../../utils/projectSlice';
 import TeamMembersPanel from './TeamMembersPanel';
 import TeamSettingsPanel from './TeamSettingsPanel';
 import ProjectListView from '../Projects/ProjectListView';
-import ProjectDetailPanel from '../Projects/ProjectDetailPanel';
 import ProjectManager from '../../Project-Manager';
 import TimerWidget from '../TimerWidget';
 import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
+import { getVanityProjectUrl } from '../../../utils/vanityUrls';
 
 const TeamDetail = ({ teamId, onBack }) => {
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     const cachedDetail = useSelector(store => store.projects?.teamDetails?.[teamId]);
     const [team, setTeam] = useState(cachedDetail?.team || null);
     const [membership, setMembership] = useState(cachedDetail?.membership || null);
     const [loading, setLoading] = useState(!cachedDetail?.isFetched);
     const [error, setError] = useState(null);
     const [activeTab, setActiveTab] = useState('projects');
-    const [selectedProjectId, setSelectedProjectId] = useState(null);
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
     const [deleting, setDeleting] = useState(false);
     const [isArchiveModalOpen, setIsArchiveModalOpen] = useState(false);
@@ -137,76 +138,68 @@ const TeamDetail = ({ teamId, onBack }) => {
             </div>
 
             {/* Tabs */}
-            {!selectedProjectId && (
-                <div className="flex gap-6 border-b border-white/10 mb-8">
-                    <button
-                        onClick={() => setActiveTab('projects')}
-                        className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'projects' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
-                    >
-                        Projects
-                        {activeTab === 'projects' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
-                    </button>
-                    <button
-                        onClick={() => setActiveTab('members')}
-                        className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'members' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
-                    >
-                        Members
-                        {activeTab === 'members' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
-                    </button>
-                    <button
-                        onClick={() => setActiveTab('analytics')}
-                        className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'analytics' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
-                    >
-                        Analytics
-                        {activeTab === 'analytics' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
-                    </button>
-                    <button
-                        onClick={() => setActiveTab('settings')}
-                        className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'settings' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
-                    >
-                        Settings
-                        {activeTab === 'settings' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
-                    </button>
-                </div>
-            )}
+            <div className="flex gap-6 border-b border-white/10 mb-8">
+                <button
+                    onClick={() => setActiveTab('projects')}
+                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'projects' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
+                >
+                    Projects
+                    {activeTab === 'projects' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
+                </button>
+                <button
+                    onClick={() => setActiveTab('members')}
+                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'members' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
+                >
+                    Members
+                    {activeTab === 'members' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
+                </button>
+                <button
+                    onClick={() => setActiveTab('analytics')}
+                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'analytics' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
+                >
+                    Analytics
+                    {activeTab === 'analytics' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
+                </button>
+                <button
+                    onClick={() => setActiveTab('settings')}
+                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'settings' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
+                >
+                    Settings
+                    {activeTab === 'settings' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
+                </button>
+            </div>
 
             {/* Content */}
-            {selectedProjectId ? (
-                <ProjectDetailPanel 
-                    teamId={teamId} 
-                    projectId={selectedProjectId} 
-                    myRole={membership.role}
-                    onBack={() => setSelectedProjectId(null)} 
-                />
-            ) : (
-                <div className="min-h-[400px]">
-                    {activeTab === 'projects' && (
-                        <ProjectListView 
-                            teamId={teamId} 
-                            onProjectSelect={setSelectedProjectId} 
-                        />
-                    )}
-                    {activeTab === 'members' && (
-                        <TeamMembersPanel 
-                            teamId={teamId} 
-                            myRole={membership.role} 
-                            ownerId={team.ownerId?._id || team.ownerId} 
-                        />
-                    )}
-                    {activeTab === 'settings' && (
-                        <TeamSettingsPanel 
-                            team={team} 
-                            myRole={membership.role} 
-                            onUpdate={fetchTeam} 
-                            onArchive={() => setIsArchiveModalOpen(true)}
-                            onDelete={() => setIsDeleteModalOpen(true)}
-                        />
-                    )}
-                    {activeTab === 'analytics' && (
-                        <ProjectManager teamId={teamId} />
-                    )}
-                </div>
-            )}
+            <div className="min-h-[400px]">
+                {activeTab === 'projects' && (
+                    <ProjectListView 
+                        teamId={teamId} 
+                        onProjectSelect={(project) => {
+                            const enrichedProject = { ...project, teamName: team.name };
+                            navigate(getVanityProjectUrl(enrichedProject));
+                        }} 
+                    />
+                )}
+                {activeTab === 'members' && (
+                    <TeamMembersPanel 
+                        teamId={teamId} 
+                        myRole={membership.role} 
+                        ownerId={team.ownerId?._id || team.ownerId} 
+                    />
+                )}
+                {activeTab === 'settings' && (
+                    <TeamSettingsPanel 
+                        team={team} 
+                        myRole={membership.role} 
+                        onUpdate={fetchTeam} 
+                        onArchive={() => setIsArchiveModalOpen(true)}
+                        onDelete={() => setIsDeleteModalOpen(true)}
+                    />
+                )}
+                {activeTab === 'analytics' && (
+                    <ProjectManager teamId={teamId} />
+                )}
+            </div>
             <TimerWidget teamId={teamId} inline={false} />
             <DeleteConfirmModal
                 isOpen={isDeleteModalOpen}

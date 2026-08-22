@@ -9,6 +9,8 @@ import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
 import IssueLinksModal from './IssueLinksModal';
 import IssueComments from './IssueComments';
+import TitleImprover from './TitleImprover';
+import DescriptionGenerator from './DescriptionGenerator';
 import VerificationContractView from '../../../components/Issues/VerificationContract/VerificationContractView';
 const getDeadlineSlang = (deadline, status) => {
     if (!deadline) return { text: "No rush... for now 👀", color: "text-zinc-500 bg-zinc-500/10 border-zinc-500/20" };
@@ -309,18 +311,28 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
 
             {isEditing ? (
                 <div className="space-y-4 max-w-2xl">
-                    <input
-                        type="text"
-                        value={editData.title}
-                        onChange={e => setEditData({ ...editData, title: e.target.value })}
-                        className="w-full bg-[#000000] border border-white/[0.08] rounded-xl px-4 py-2.5 text-white font-bold text-xl focus:outline-none focus:border-white/[0.2] transition-colors"
+                    <TitleImprover 
+                        title={editData.title} 
+                        setTitle={val => setEditData({ ...editData, title: val })}
+                        inputClassName="w-full bg-[#000000] border border-white/[0.08] rounded-xl px-4 py-2.5 text-white font-bold text-xl focus:outline-none focus:border-white/[0.2] transition-colors"
                     />
-                    <textarea
-                        value={editData.description}
-                        onChange={e => setEditData({ ...editData, description: e.target.value })}
-                        rows={4}
-                        className="w-full bg-[#000000] border border-white/[0.08] rounded-xl px-4 py-2.5 text-white text-sm resize-none focus:outline-none focus:border-white/[0.2] transition-colors"
+                    
+                    <DescriptionGenerator 
+                        title={editData.title} 
+                        currentDescription={editData.description} 
+                        onGenerated={(newDesc) => setEditData({ ...editData, description: newDesc })} 
                     />
+                    
+                    <div>
+                        <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Description</label>
+                        <textarea
+                            value={editData.description}
+                            onChange={e => setEditData({ ...editData, description: e.target.value })}
+                            rows={8}
+                            placeholder="Provide more details or generate one automatically..."
+                            className="w-full bg-[#000000] border border-white/[0.08] rounded-xl px-4 py-2.5 text-white text-sm resize-y focus:outline-none focus:border-white/[0.2] transition-colors"
+                        />
+                    </div>
                     <div className="flex flex-wrap gap-3 items-end">
                         <div className="flex flex-col gap-1">
                             <label className="text-[10px] text-zinc-500 uppercase font-semibold">Status</label>

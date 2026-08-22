@@ -112,7 +112,22 @@ const Projects = () => {
             });
 
             const projectsArrays = await Promise.all(projectPromises);
-            const combinedProjects = projectsArrays.flat().sort((a, b) => {
+            
+            // 3. Fetch personal projects
+            let personalProjects = [];
+            try {
+                const res = await axios.get(`${BASE_URL}/personal-projects`, { withCredentials: true });
+                personalProjects = (res.data.projects || []).map(p => ({
+                    ...p,
+                    teamId: null,
+                    teamName: 'Personal',
+                    myRole: 'leader'
+                }));
+            } catch (err) {
+                console.error("Failed to fetch personal projects", err);
+            }
+
+            const combinedProjects = [...projectsArrays.flat(), ...personalProjects].sort((a, b) => {
                 return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
             });
 
@@ -125,13 +140,23 @@ const Projects = () => {
     };
 
     const handleCreateSuccess = (newProject, targetTeamId) => {
-        const targetTeam = teams.find(t => t._id === targetTeamId);
-        const enrichedProject = {
-            ...newProject,
-            teamId: targetTeamId,
-            teamName: targetTeam ? targetTeam.name : 'Team',
-            myRole: targetTeam ? targetTeam.myRole : 'member'
-        };
+        let enrichedProject;
+        if (!targetTeamId) {
+            enrichedProject = {
+                ...newProject,
+                teamId: null,
+                teamName: 'Personal',
+                myRole: 'leader'
+            };
+        } else {
+            const targetTeam = teams.find(t => t._id === targetTeamId);
+            enrichedProject = {
+                ...newProject,
+                teamId: targetTeamId,
+                teamName: targetTeam ? targetTeam.name : 'Team',
+                myRole: targetTeam ? targetTeam.myRole : 'member'
+            };
+        }
         setAllProjects(prev => {
             const exists = prev.some(p => p._id === enrichedProject._id);
             if (exists) {
@@ -237,8 +262,7 @@ const Projects = () => {
                     <div className="flex items-center gap-4 w-full md:w-auto">
                         <button
                             onClick={() => setCreateModalOpen(true)}
-                            disabled={teams.length === 0}
-                            title={teams.length === 0 ? "You must join or create a team before creating a project" : "Create a new project"}
+                            title="Create a new project"
                             className="w-full sm:w-auto bg-white hover:bg-zinc-200 text-black font-bold py-2.5 px-5 rounded-xl transition-all duration-200 shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_25px_rgba(255,255,255,0.25)] active:scale-95 disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-2 text-sm"
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4" /></svg>
@@ -415,7 +439,6 @@ const Projects = () => {
                         ) : (
                             <button
                                 onClick={() => setCreateModalOpen(true)}
-                                disabled={teams.length === 0}
                                 className="bg-white hover:bg-zinc-200 text-black text-xs font-bold px-6 py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)] active:scale-95 disabled:opacity-50"
                             >
                                 + Create Your First Project

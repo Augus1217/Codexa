@@ -83,7 +83,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
         if (repository && (repository.syncStatus === 'SYNCING' || repository.syncStatus === 'QUEUED')) {
             timer = setInterval(async () => {
                 try {
-                    const res = await axios.get(`${BASE_URL}/teams/${teamId}/projects/${projectId}`, { withCredentials: true });
+                    const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}` : `${BASE_URL}/personal-projects/${projectId}`;
+                    const res = await axios.get(endpoint, { withCredentials: true });
                     if (res.data.repository) {
                         setRepository(res.data.repository);
                         dispatch(setProjectDetail({ projectId, project: res.data.project, repository: res.data.repository }));
@@ -99,7 +100,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
     const fetchProject = async () => {
         setLoading(true);
         try {
-            const res = await axios.get(`${BASE_URL}/teams/${teamId}/projects/${projectId}`, { withCredentials: true });
+            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}` : `${BASE_URL}/personal-projects/${projectId}`;
+            const res = await axios.get(endpoint, { withCredentials: true });
             setProject(res.data.project);
             setRepository(res.data.repository || null);
             setEditData({
@@ -140,7 +142,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
     const handleSave = async () => {
         setSaving(true);
         try {
-            const res = await axios.patch(`${BASE_URL}/teams/${teamId}/projects/${projectId}`, editData, { withCredentials: true });
+            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}` : `${BASE_URL}/personal-projects/${projectId}`;
+            const res = await axios.patch(endpoint, editData, { withCredentials: true });
             setProject(res.data.project);
             setIsEditing(false);
             dispatch(setProjectDetail({ projectId, project: res.data.project }));
@@ -155,8 +158,12 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
     const handleArchive = async () => {
         setArchiving(true);
         try {
-            await axios.patch(`${BASE_URL}/teams/${teamId}/projects/${projectId}/archive`, {}, { withCredentials: true });
-            dispatch(removeProjectFromTeam({ teamId, projectId }));
+            if (teamId && teamId !== 'null') {
+                await axios.patch(`${BASE_URL}/teams/${teamId}/projects/${projectId}/archive`, {}, { withCredentials: true });
+            } else {
+                // Personal projects don't have archive currently, can just delete or ignore
+            }
+            if (teamId && teamId !== 'null') dispatch(removeProjectFromTeam({ teamId, projectId }));
             setIsArchiveModalOpen(false);
             onBack();
         } catch (err) {
@@ -168,8 +175,9 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
     const handleDelete = async () => {
         setDeleting(true);
         try {
-            await axios.delete(`${BASE_URL}/teams/${teamId}/projects/${projectId}`, { withCredentials: true });
-            dispatch(removeProjectFromTeam({ teamId, projectId }));
+            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}` : `${BASE_URL}/personal-projects/${projectId}`;
+            await axios.delete(endpoint, { withCredentials: true });
+            if (teamId && teamId !== 'null') dispatch(removeProjectFromTeam({ teamId, projectId }));
             setIsDeleteModalOpen(false);
             onBack();
         } catch (err) {
@@ -182,7 +190,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
         setAddingLink(true);
         try {
             const updatedLinks = [...(project.links || []), linkData];
-            const res = await axios.patch(`${BASE_URL}/teams/${teamId}/projects/${projectId}`, { links: updatedLinks }, { withCredentials: true });
+            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}` : `${BASE_URL}/personal-projects/${projectId}`;
+            const res = await axios.patch(endpoint, { links: updatedLinks }, { withCredentials: true });
             setProject(res.data.project);
             dispatch(setProjectDetail({ projectId, project: res.data.project }));
             dispatch(updateProjectInTeam({ teamId, project: res.data.project }));
@@ -199,7 +208,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
     const handleRemoveLink = async (indexToRemove) => {
         try {
             const updatedLinks = project.links.filter((_, i) => i !== indexToRemove);
-            const res = await axios.patch(`${BASE_URL}/teams/${teamId}/projects/${projectId}`, { links: updatedLinks }, { withCredentials: true });
+            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}` : `${BASE_URL}/personal-projects/${projectId}`;
+            const res = await axios.patch(endpoint, { links: updatedLinks }, { withCredentials: true });
             setProject(res.data.project);
             dispatch(setProjectDetail({ projectId, project: res.data.project }));
             dispatch(updateProjectInTeam({ teamId, project: res.data.project }));
@@ -214,7 +224,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
         try {
             const updatedLinks = [...(project.links || [])];
             updatedLinks[indexToEdit] = updatedLinkData;
-            const res = await axios.patch(`${BASE_URL}/teams/${teamId}/projects/${projectId}`, { links: updatedLinks }, { withCredentials: true });
+            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}` : `${BASE_URL}/personal-projects/${projectId}`;
+            const res = await axios.patch(endpoint, { links: updatedLinks }, { withCredentials: true });
             setProject(res.data.project);
             dispatch(setProjectDetail({ projectId, project: res.data.project }));
             dispatch(updateProjectInTeam({ teamId, project: res.data.project }));
@@ -233,10 +244,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
         setConnecting(true);
 
         try {
-            const res = await axios.get(
-                `${BASE_URL}/teams/${teamId}/projects/github/install?projectId=${projectId}`,
-                { withCredentials: true }
-            );
+            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/github/install?projectId=${projectId}` : `${BASE_URL}/projects/github/install?projectId=${projectId}`;
+            const res = await axios.get(endpoint, { withCredentials: true });
 
             if (res.data.url) {
                 setAlertData({ type: 'github', message: 'Redirecting to GitHub installation...' });
@@ -320,7 +329,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
     const handleDisconnectGitHub = async () => {
         setDisconnecting(true);
         try {
-            const res = await axios.patch(`${BASE_URL}/teams/${teamId}/projects/${projectId}`, {
+            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}` : `${BASE_URL}/personal-projects/${projectId}`;
+            const res = await axios.patch(endpoint, {
                 githubRepo: null
             }, { withCredentials: true });
 
@@ -337,6 +347,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
     };
 
     const handleNotifyLeader = async () => {
+        if (!teamId || teamId === 'null') return;
         setNotifying(true);
         try {
             await axios.post(`${BASE_URL}/teams/${teamId}/projects/${projectId}/notify-leader`, {}, { withCredentials: true });
@@ -462,6 +473,9 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                             </button>
                         </div>
                         <div className="flex items-center gap-2 mb-4">
+                            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border bg-white/[0.06] text-zinc-300 border-white/[0.08]">
+                                {project.teamName || (teamId && teamId !== 'null' ? 'Team Project' : 'Personal')}
+                            </span>
                             <span className={`text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border ${getStatusColor(project.status)}`}>
                                 {project.status.replace('_', ' ')}
                             </span>

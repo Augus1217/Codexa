@@ -6,7 +6,7 @@ const IssueSchema = new Schema({
   projectId: { type: Schema.Types.ObjectId, ref: 'Project', required: true },
   type: { type: String, enum: ['feature', 'problem', 'issue'], required: true },
   title: { type: String, required: true, trim: true, maxlength: 150 },
-  description: { type: String, maxlength: 2000, default: '' },
+  description: { type: String, maxlength: 10000, default: '' },
   status: { type: String, enum: ['open', 'in_progress', 'done'], default: 'open' },
   priority: {
     type: String,
