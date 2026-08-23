@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import BASE_URL from './auth/baseURL';
+import AlertModal from './PROJECT-MANAGER/AlertModal';
 
 const InvitePage = () => {
     const { code } = useParams();
@@ -10,6 +11,7 @@ const InvitePage = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [accepting, setAccepting] = useState(false);
+    const [alertData, setAlertData] = useState(null);
 
     useEffect(() => {
         const fetchInviteDetails = async () => {
@@ -53,7 +55,7 @@ const InvitePage = () => {
             if (err.response?.status === 401) {
                 navigate('/login', { state: { returnTo: `/invite/${code}` } });
             } else {
-                alert(err.response?.data?.error || 'Failed to join team.');
+                setAlertData({ type: 'error', message: err.response?.data?.error || 'Failed to join team.' });
                 setAccepting(false);
             }
         }
@@ -152,6 +154,13 @@ const InvitePage = () => {
                     </button>
                 </div>
             </div>
+            
+            <AlertModal
+                isOpen={!!alertData}
+                onClose={() => setAlertData(null)}
+                type={alertData?.type || 'error'}
+                message={alertData?.message}
+            />
         </div>
     );
 };

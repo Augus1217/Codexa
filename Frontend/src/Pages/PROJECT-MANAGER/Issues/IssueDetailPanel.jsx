@@ -4,7 +4,6 @@ import BASE_URL from '../../auth/baseURL';
 import { useSelector } from 'react-redux';
 import AssignmentBadge from './AssignmentBadge';
 import AssignIssueDropdown from './AssignIssueDropdown';
-import TimerWidget from '../TimerWidget';
 import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
 import IssueLinksModal from './IssueLinksModal';
@@ -13,6 +12,8 @@ import TitleImprover from './TitleImprover';
 import DescriptionGenerator from './DescriptionGenerator';
 import VerificationContractView from '../../../components/Issues/VerificationContract/VerificationContractView';
 import EvidenceSubmissionSection from '../../../components/Issues/Evidence/EvidenceSubmissionSection';
+import ProjectMarkdownRenderer from '../../../components/ProjectMarkdown/ProjectMarkdownRenderer';
+import ProjectMarkdownEditor from '../../../components/ProjectMarkdown/ProjectMarkdownEditor';
 const getDeadlineSlang = (deadline, status) => {
     if (!deadline) return { text: "No rush... for now 👀", color: "text-zinc-500 bg-zinc-500/10 border-zinc-500/20" };
     if (status === 'done') return { text: "Done & dusted! ✅", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20" };
@@ -313,27 +314,25 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
             </div>
 
             {isEditing ? (
-                <div className="space-y-4 max-w-2xl">
-                    <TitleImprover 
-                        title={editData.title} 
+                <div className="space-y-4 ">
+                    <TitleImprover
+                        title={editData.title}
                         setTitle={val => setEditData({ ...editData, title: val })}
                         inputClassName="w-full bg-[#000000] border border-white/[0.08] rounded-xl px-4 py-2.5 text-white font-bold text-xl focus:outline-none focus:border-white/[0.2] transition-colors"
                     />
-                    
-                    <DescriptionGenerator 
-                        title={editData.title} 
-                        currentDescription={editData.description} 
-                        onGenerated={(newDesc) => setEditData({ ...editData, description: newDesc })} 
+
+                    <DescriptionGenerator
+                        title={editData.title}
+                        currentDescription={editData.description}
+                        onGenerated={(newDesc) => setEditData({ ...editData, description: newDesc })}
                     />
-                    
+
                     <div>
                         <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Description</label>
-                        <textarea
+                        <ProjectMarkdownEditor
                             value={editData.description}
-                            onChange={e => setEditData({ ...editData, description: e.target.value })}
-                            rows={8}
+                            onChange={(val) => setEditData({ ...editData, description: val })}
                             placeholder="Provide more details or generate one automatically..."
-                            className="w-full bg-[#000000] border border-white/[0.08] rounded-xl px-4 py-2.5 text-white text-sm resize-y focus:outline-none focus:border-white/[0.2] transition-colors"
                         />
                     </div>
                     <div className="flex flex-wrap gap-3 items-end">
@@ -385,9 +384,6 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                 <div>
                     <div className="mb-4 flex items-center justify-between">
                         {getTypeIcon(issue.type)}
-                        <div className="pr-16">
-                            <TimerWidget teamId={teamId} issueId={issueId} issueTitle={issue.title} inline={true} />
-                        </div>
                     </div>
                     <div className="flex items-center gap-3 mb-3">
                         <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{issue.title}</h2>
@@ -408,13 +404,20 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                         </span>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4 border-t border-white/[0.06]">
-                        <div className="md:col-span-2">
+                    <div className="pt-4 border-t border-white/[0.06]">
+                        <div className="overflow-hidden">
                             <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2.5">Description</h3>
-                            <div className="bg-[#000000] border border-white/[0.05] rounded-xl p-5 text-sm text-zinc-300 whitespace-pre-wrap leading-relaxed min-h-[120px]">
-                                {issue.description || <span className="text-zinc-600 italic">No description provided for this issue.</span>}
+                            <div className="bg-[#000000] border border-white/[0.05] rounded-xl p-5 sm:p-6 shadow-sm overflow-x-auto overflow-y-auto max-h-[600px] scrollbar-none">
+                                <ProjectMarkdownRenderer content={issue.description} />
                             </div>
                         </div>
+                    </div>
+                    
+                    <div className="mt-8 mb-8">
+                        <VerificationContractView teamId={teamId} issueId={issueId} myRole={myRole} />
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 mb-8">
                         <div>
                             <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2.5">Assignment</h3>
 
@@ -456,7 +459,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                     </div>
                                 </div>
                             ) : (
-                                <div className="bg-[#000000] border border-dashed border-white/[0.08] rounded-xl p-6 text-center">
+                                <div className="bg-[#000000] border border-dashed border-white/[0.08] rounded-xl p-6 text-center h-full flex flex-col justify-center">
                                     <div className="w-10 h-10 mx-auto rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center mb-2.5">
                                         <span className="text-zinc-400 text-sm font-bold">?</span>
                                     </div>
@@ -467,11 +470,10 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                         <button
                                             onClick={handleClaim}
                                             disabled={!hasActiveContract}
-                                            className={`w-full text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all ${
-                                                hasActiveContract 
-                                                    ? "text-white hover:text-black bg-white/10 hover:bg-white border border-white/20 active:scale-95" 
-                                                    : "text-zinc-600 bg-white/5 border border-white/10 cursor-not-allowed"
-                                            }`}
+                                            className={`w-full text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all ${hasActiveContract
+                                                ? "text-white hover:text-black bg-white/10 hover:bg-white border border-white/20 active:scale-95"
+                                                : "text-zinc-600 bg-white/5 border border-white/10 cursor-not-allowed"
+                                                }`}
                                         >
                                             {hasActiveContract ? "Claim this Issue" : "Awaiting Verification Contract"}
                                         </button>
@@ -490,20 +492,16 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                 </div>
                             )}
                         </div>
-                    </div>
 
-                    <div className="mt-8 mb-8">
-                        <VerificationContractView teamId={teamId} issueId={issueId} myRole={myRole} />
-                    </div>
-
-                    <div className="mt-8 mb-8">
-                        <EvidenceSubmissionSection 
-                            teamId={teamId} 
-                            issueId={issueId} 
-                            contractVersion={issue.contractVersion || 1} 
-                            projectId={issue.projectId}
-                            hasActiveContract={hasActiveContract}
-                        />
+                        <div>
+                            <EvidenceSubmissionSection
+                                teamId={teamId}
+                                issueId={issueId}
+                                contractVersion={issue.contractVersion || 1}
+                                projectId={issue.projectId}
+                                hasActiveContract={hasActiveContract}
+                            />
+                        </div>
                     </div>
 
                     <IssueComments issueId={issueId} teamId={teamId} currentUserId={user?._id} />

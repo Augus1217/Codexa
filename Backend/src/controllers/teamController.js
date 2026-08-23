@@ -3,7 +3,6 @@ const Team = require("../models/team");
 const TeamMember = require("../models/teamMember");
 const Project = require("../models/project");
 const Issue = require("../models/issue");
-const ContributionLog = require("../models/contributionLog");
 const AssignmentEvent = require("../models/assignmentEvent");
 const Conversation = require("../models/conversation");
 const Message = require("../models/message");
@@ -391,7 +390,6 @@ async function deleteTeam(req, res) {
     await TeamMember.deleteMany({ teamId });
     await Project.deleteMany({ teamId });
     await Issue.deleteMany({ teamId });
-    await ContributionLog.deleteMany({ teamId });
     await AssignmentEvent.deleteMany({ teamId });
     res.json({ success: true });
   } catch (err) {

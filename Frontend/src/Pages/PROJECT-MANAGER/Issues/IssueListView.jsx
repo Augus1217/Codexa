@@ -5,10 +5,11 @@ import CreateIssueModal from './CreateIssueModal';
 import IssueDetailPanel from './IssueDetailPanel';
 import AssignmentBadge from './AssignmentBadge';
 import AssignIssueDropdown from './AssignIssueDropdown';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import AlertModal from '../AlertModal';
 import { getVanityIssueUrl, getVanityProjectUrl } from '../../../utils/vanityUrls';
+import { setProjectIssues, updateIssueInProject, addIssueToProject } from '../../../utils/projectSlice';
 
 const getDeadlineSlang = (deadline, status) => {
     if (!deadline) return { text: "No rush... for now 👀", color: "text-zinc-500 bg-zinc-500/10 border-zinc-500/20" };
@@ -65,9 +66,12 @@ const getDeadlineSlang = (deadline, status) => {
 
 const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle, teamName }) => {
     const user = useSelector(store => store.user);
+    const dispatch = useDispatch();
     const navigate = useNavigate();
-    const [issues, setIssues] = useState([]);
-    const [loading, setLoading] = useState(true);
+    
+    const cachedIssues = useSelector(store => store.projects?.issuesByProject?.[projectId]);
+    const [issues, setIssues] = useState(cachedIssues?.issues || []);
+    const [loading, setLoading] = useState(!cachedIssues?.isFetched);
     const [createModalOpen, setCreateModalOpen] = useState(false);
     const [selectedIssueId, setSelectedIssueId] = useState(initialIssueId || null);
     const [alertData, setAlertData] = useState(null);
@@ -78,10 +82,22 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
     const [priorityFilter, setPriorityFilter] = useState('');
 
     useEffect(() => {
-        if (!selectedIssueId) {
+        if (selectedIssueId) return;
+
+        if (!typeFilter && !statusFilter && !priorityFilter && cachedIssues?.isFetched) {
+            setIssues(cachedIssues.issues);
+            setLoading(false);
+        } else if (cachedIssues?.isFetched) {
+            let filtered = cachedIssues.issues;
+            if (typeFilter) filtered = filtered.filter(i => i.type === typeFilter);
+            if (statusFilter) filtered = filtered.filter(i => i.status === statusFilter);
+            if (priorityFilter) filtered = filtered.filter(i => i.priority === priorityFilter);
+            setIssues(filtered);
+            setLoading(false);
+        } else {
             fetchIssues();
         }
-    }, [teamId, projectId, typeFilter, statusFilter, priorityFilter, selectedIssueId]);
+    }, [teamId, projectId, typeFilter, statusFilter, priorityFilter, selectedIssueId, cachedIssues?.isFetched, cachedIssues?.issues]);
 
     const fetchIssues = async () => {
         setLoading(true);
@@ -93,6 +109,9 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
 
             const res = await axios.get(`${BASE_URL}/teams/${teamId}/projects/${projectId}/issues?${params.toString()}`, { withCredentials: true });
             setIssues(res.data.issues);
+            if (!typeFilter && !statusFilter && !priorityFilter) {
+                dispatch(setProjectIssues({ projectId, issues: res.data.issues }));
+            }
         } catch (err) {
             console.error("Failed to fetch issues", err);
         } finally {
@@ -104,8 +123,9 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
         e.stopPropagation();
         try {
             const res = await axios.post(`${BASE_URL}/teams/${teamId}/issues/${issueId}/claim`, {}, { withCredentials: true });
-            setIssues(issues.map(i => i._id === issueId ? res.data.issue : i));
-            fetchIssues(); // Refresh to get populated assignedTo
+            const updatedIssue = res.data.issue;
+            setIssues(issues.map(i => i._id === issueId ? updatedIssue : i));
+            dispatch(updateIssueInProject({ projectId, issue: updatedIssue }));
         } catch (err) {
             setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to claim issue" });
         }
@@ -115,8 +135,9 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
         e.stopPropagation();
         try {
             const res = await axios.post(`${BASE_URL}/teams/${teamId}/issues/${issueId}/unclaim`, {}, { withCredentials: true });
-            setIssues(issues.map(i => i._id === issueId ? res.data.issue : i));
-            fetchIssues(); // Refresh
+            const updatedIssue = res.data.issue;
+            setIssues(issues.map(i => i._id === issueId ? updatedIssue : i));
+            dispatch(updateIssueInProject({ projectId, issue: updatedIssue }));
         } catch (err) {
             setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to unclaim issue" });
         }
@@ -124,7 +145,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
 
     const handleAssign = (updatedIssue) => {
         setIssues(issues.map(i => i._id === updatedIssue._id ? updatedIssue : i));
-        fetchIssues(); // Refresh to get populated assignedTo
+        dispatch(updateIssueInProject({ projectId, issue: updatedIssue }));
     };
 
     const getTypeIcon = (type) => {
@@ -319,9 +340,12 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                 onClose={() => setCreateModalOpen(false)}
                 teamId={teamId}
                 projectId={projectId}
-                onSuccess={() => {
+                onSuccess={(newIssue) => {
                     setCreateModalOpen(false);
-                    fetchIssues();
+                    dispatch(addIssueToProject({ projectId, issue: newIssue }));
+                    if (!typeFilter && !statusFilter && !priorityFilter) {
+                        setIssues([newIssue, ...issues]);
+                    }
                 }}
             />
             <AlertModal

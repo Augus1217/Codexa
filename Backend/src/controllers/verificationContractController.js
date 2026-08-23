@@ -1,6 +1,7 @@
 const VerificationContract = require("../models/verificationContract");
 const Issue = require("../models/issue");
 const EventOutbox = require("../models/eventOutbox");
+const TeamMember = require('../models/teamMember');
 const { handleRouteError } = require("../utils/handleRouteError");
 
 // Generate contract (queue background job)
@@ -10,7 +11,6 @@ async function generateContract(req, res) {
         const issue = await Issue.findOne({ _id: issueId, teamId, archivedAt: null });
         if (!issue) return res.status(404).json({ error: 'Issue not found' });
 
-        const TeamMember = require('../models/teamMember');
         const membership = await TeamMember.findOne({ teamId, userId: req.user._id, status: 'active' });
         if (!membership || (membership.role !== 'leader' && membership.role !== 'admin')) {
             return res.status(403).json({ error: 'Only Project Managers (Admin/Leader) can generate the Verification Contract.' });
@@ -40,16 +40,59 @@ async function generateContract(req, res) {
     }
 }
 
+// Create a blank contract manually
+async function createManualContract(req, res) {
+    try {
+        const { teamId, issueId } = req.params;
+        const issue = await Issue.findOne({ _id: issueId, teamId, archivedAt: null });
+        if (!issue) return res.status(404).json({ error: 'Issue not found' });
+
+        const membership = await TeamMember.findOne({ teamId, userId: req.user._id, status: 'active' });
+        if (!membership || (membership.role !== 'leader' && membership.role !== 'admin')) {
+            return res.status(403).json({ error: 'Only Project Managers (Admin/Leader) can create the Verification Contract.' });
+        }
+
+        const existingContract = await VerificationContract.findOne({ issueId }).sort({ version: -1 });
+        if (existingContract) {
+            return res.status(400).json({ error: 'A contract already exists for this issue.' });
+        }
+
+        const contract = new VerificationContract({
+            issueId: issue._id,
+            version: 1,
+            status: 'DRAFT',
+            source: 'human',
+            summary: "Manually created contract",
+            createdBy: req.user._id,
+            confidence: 100
+        });
+
+        await contract.save();
+        res.status(201).json({ contract });
+    } catch (err) {
+        return handleRouteError(err, res);
+    }
+}
+
 // Get current active contract (or draft)
 async function getCurrentContract(req, res) {
     try {
-        const { issueId } = req.params;
+        const { issueId, teamId } = req.params;
         const contract = await VerificationContract.findOne({ issueId })
             .sort({ version: -1 })
             .populate('approvedBy', 'firstName lastName')
             .populate('createdBy', 'firstName lastName');
 
         if (!contract) return res.json({ contract: null });
+
+        // Enforce visibility
+        if (contract.status !== 'APPROVED' && contract.status !== 'ACTIVE') {
+            const membership = await TeamMember.findOne({ teamId, userId: req.user._id, status: 'active' });
+            if (!membership || (membership.role !== 'admin' && membership.role !== 'leader')) {
+                return res.json({ contract: null, notIssued: true });
+            }
+        }
+
         res.json({ contract });
     } catch (err) {
         return handleRouteError(err, res);
@@ -136,10 +179,36 @@ async function approveContract(req, res) {
     }
 }
 
+// Delete contract
+async function deleteContract(req, res) {
+    try {
+        const { teamId, issueId } = req.params;
+        
+        const membership = await TeamMember.findOne({ teamId, userId: req.user._id, status: 'active' });
+        if (!membership || (membership.role !== 'leader' && membership.role !== 'admin')) {
+            return res.status(403).json({ error: 'Only Project Managers can delete contracts.' });
+        }
+
+        const contract = await VerificationContract.findOne({ issueId }).sort({ version: -1 });
+        if (!contract) return res.status(404).json({ error: 'Contract not found' });
+
+        if (contract.status === 'APPROVED' || contract.status === 'ACTIVE') {
+            return res.status(400).json({ error: 'Approved or Active contracts cannot be deleted.' });
+        }
+
+        await VerificationContract.deleteMany({ issueId });
+        res.json({ message: 'Contract deleted successfully' });
+    } catch (err) {
+        return handleRouteError(err, res);
+    }
+}
+
 module.exports = {
     generateContract,
+    createManualContract,
     getCurrentContract,
     getContractVersions,
     updateContract,
-    approveContract
+    approveContract,
+    deleteContract
 };

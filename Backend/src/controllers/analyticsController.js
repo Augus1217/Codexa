@@ -1,62 +1,8 @@
 const mongoose = require("mongoose");
-const ContributionLog = require("../models/contributionLog");
 const Issue = require("../models/issue");
 const Project = require("../models/project");
 const TeamMember = require("../models/teamMember");
 const { handleRouteError } = require("../utils/handleRouteError");
-
-async function getMemberActivity(req, res) {
-  try {
-    const { teamId } = req.params;
-    const { since } = req.query;
-
-    const match = { teamId: new mongoose.Types.ObjectId(teamId), endedAt: { $ne: null } };
-    if (since) match.startedAt = { $gte: new Date(since) };
-
-    const results = await ContributionLog.aggregate([
-      { $match: match },
-      { $group: { _id: '$userId', totalSeconds: { $sum: '$durationSeconds' }, sessionCount: { $sum: 1 } } },
-      { $sort: { totalSeconds: -1 } },
-      { $lookup: { from: 'Users', localField: '_id', foreignField: '_id', as: 'user' } },
-      { $unwind: '$user' },
-      { $project: { userId: '$_id', name: { $concat: ['$user.firstName', ' ', '$user.lastName'] }, totalSeconds: 1, sessionCount: 1, _id: 0 } }
-    ]);
-
-    res.json({ results });
-  } catch (err) {
-    return handleRouteError(err, res);
-  }
-}
-
-async function getContributionTrend(req, res) {
-  try {
-    const { teamId } = req.params;
-    const { userId, days = 30 } = req.query;
-    const since = new Date(Date.now() - Number(days) * 24 * 60 * 60 * 1000);
-
-    const match = {
-      teamId: new mongoose.Types.ObjectId(teamId),
-      endedAt: { $ne: null },
-      startedAt: { $gte: since }
-    };
-    if (userId && userId !== 'all') match.userId = new mongoose.Types.ObjectId(userId);
-
-    const results = await ContributionLog.aggregate([
-      { $match: match },
-      {
-        $group: {
-          _id: { day: { $dateToString: { format: '%Y-%m-%d', date: '$startedAt' } }, userId: '$userId' },
-          totalSeconds: { $sum: '$durationSeconds' }
-        }
-      },
-      { $sort: { '_id.day': 1 } }
-    ]);
-
-    res.json({ results });
-  } catch (err) {
-    return handleRouteError(err, res);
-  }
-}
 
 async function getCompletionRate(req, res) {
   try {
@@ -136,9 +82,9 @@ async function getIdleMembers(req, res) {
 
     const activeMembers = await TeamMember.find({ teamId, status: 'active' }).populate('userId', 'firstName lastName gmail photoUrl');
 
-    const recentContributors = await ContributionLog.distinct('userId', {
+    const recentContributors = await Issue.distinct('assignedTo', {
       teamId,
-      startedAt: { $gte: since }
+      updatedAt: { $gte: since }
     });
     const recentContributorIds = new Set(recentContributors.map(String));
 
@@ -189,8 +135,6 @@ async function getProjectBreakdown(req, res) {
 }
 
 module.exports = {
-  getMemberActivity,
-  getContributionTrend,
   getCompletionRate,
   getAssignmentSplit,
   getIdleMembers,

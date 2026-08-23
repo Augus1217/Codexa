@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const Issue = require('../models/issue');
 const Goals = require('../models/goals');
-const ContributionLog = require('../models/contributionLog');
+const VerificationContract = require('../models/verificationContract');
 
 const W1 = 2.0; // Issues closed
 const W2 = 1.0; // Comments/Reviews (approx by chat messages if we had them, or general contributions)
@@ -30,20 +30,12 @@ async function calculateScore(teamId, userId) {
         });
         score += goalsCompleted * W3;
 
-        // 3. Recency-weighted activity (last 30 days duration in hours)
-        const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-        const activity = await ContributionLog.aggregate([
-            { $match: { teamId: new mongoose.Types.ObjectId(teamId), userId: new mongoose.Types.ObjectId(userId), startedAt: { $gte: thirtyDaysAgo } } },
-            { $group: { _id: null, totalSeconds: { $sum: '$durationSeconds' } } }
-        ]);
-        
-        if (activity.length > 0 && activity[0].totalSeconds) {
-            const hours = activity[0].totalSeconds / 3600;
-            score += hours * W4;
-        }
+        // 3. Issue Resolution Speed (Mocked to 0 for now as timer is deleted)
+        let totalHoursLogged = 0;
+        score += totalHoursLogged * W4;
 
-        // 4. Comments or Reviews (approximate using total ContributionLog sessions as a proxy for engagement)
-        const sessions = await ContributionLog.countDocuments({ teamId, userId });
+        // 4. Comments or Reviews (approximate using another metric, for now 0)
+        const sessions = 0;
         score += sessions * W2;
 
     } catch (err) {

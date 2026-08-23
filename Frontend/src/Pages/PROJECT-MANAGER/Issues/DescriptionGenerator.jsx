@@ -28,45 +28,45 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
 
     const formatToMarkdown = (data) => {
         let md = ``;
-        if (data.type) md += `**TYPE**\n${data.type}\n\n`;
-        if (data.context) md += `**CONTEXT**\n${data.context}\n\n`;
-        if (data.problem) md += `**PROBLEM**\n${data.problem}\n\n`;
-        if (data.objective) md += `**OBJECTIVE**\n${data.objective}\n\n`;
-        if (data.currentBehavior) md += `**CURRENT BEHAVIOR**\n${data.currentBehavior}\n\n`;
-        if (data.expectedBehavior) md += `**EXPECTED BEHAVIOR**\n${data.expectedBehavior}\n\n`;
-        
-        if (data.scope?.length) md += `**SCOPE**\n${data.scope.map(s => `- ${s}`).join('\n')}\n\n`;
-        if (data.outOfScope?.length) md += `**OUT OF SCOPE**\n${data.outOfScope.map(s => `- ${s}`).join('\n')}\n\n`;
-        
+        if (data.type) md += `### TYPE\n${data.type}\n\n`;
+        if (data.context) md += `### CONTEXT\n${data.context}\n\n`;
+        if (data.problem) md += `### PROBLEM\n${data.problem}\n\n`;
+        if (data.objective) md += `### OBJECTIVE\n${data.objective}\n\n`;
+        if (data.currentBehavior) md += `### CURRENT BEHAVIOR\n${data.currentBehavior}\n\n`;
+        if (data.expectedBehavior) md += `### EXPECTED BEHAVIOR\n${data.expectedBehavior}\n\n`;
+
+        if (data.scope?.length) md += `### SCOPE\n${data.scope.map(s => `- ${s}`).join('\n')}\n\n`;
+        if (data.outOfScope?.length) md += `### OUT OF SCOPE\n${data.outOfScope.map(s => `- ${s}`).join('\n')}\n\n`;
+
         if (data.functionalRequirements?.length) {
-            md += `**FUNCTIONAL REQUIREMENTS**\n`;
+            md += `### FUNCTIONAL REQUIREMENTS\n`;
             data.functionalRequirements.forEach((r, i) => {
-                md += `${i + 1}. ${r.text} *(Source: ${r.source})*\n`;
-            });
-            md += `\n`;
-        }
-        
-        if (data.edgeCases?.length) {
-            md += `**EDGE CASES**\n`;
-            data.edgeCases.forEach((e, i) => {
-                md += `${i + 1}. ${e.text} ${e.type === 'suggested' ? '*(Suggested)*' : ''}\n`;
+                md += `- [ ] **${r.text}** *(Source: ${r.source})*\n`;
             });
             md += `\n`;
         }
 
-        if (data.technicalConstraints?.length) md += `**TECHNICAL CONSTRAINTS**\n${data.technicalConstraints.join('\n')}\n\n`;
-        if (data.acceptanceConditions?.length) md += `**ACCEPTANCE CONDITIONS**\n${data.acceptanceConditions.map(a => `- ${a}`).join('\n')}\n\n`;
-        if (data.testExpectations?.length) md += `**TEST EXPECTATIONS**\n${data.testExpectations.map(t => `- ${t}`).join('\n')}\n\n`;
-        
+        if (data.edgeCases?.length) {
+            md += `### EDGE CASES\n`;
+            data.edgeCases.forEach((e, i) => {
+                md += `- [ ] ${e.text} ${e.type === 'suggested' ? '*(Suggested)*' : ''}\n`;
+            });
+            md += `\n`;
+        }
+
+        if (data.technicalConstraints?.length) md += `### TECHNICAL CONSTRAINTS\n${data.technicalConstraints.map(c => `- ${c}`).join('\n')}\n\n`;
+        if (data.acceptanceConditions?.length) md += `### ACCEPTANCE CONDITIONS\n${data.acceptanceConditions.map(a => `- [ ] ${a}`).join('\n')}\n\n`;
+        if (data.testExpectations?.length) md += `### TEST EXPECTATIONS\n${data.testExpectations.map(t => `- [ ] ${t}`).join('\n')}\n\n`;
+
         if (data.dependencies?.length) {
-            md += `**DEPENDENCIES**\n`;
+            md += `### DEPENDENCIES\n`;
             data.dependencies.forEach(d => {
                 md += `- ${d.text} ${d.type === 'suggested' ? '*(Suggested)*' : ''}\n`;
             });
             md += `\n`;
         }
 
-        if (data.notes?.length) md += `**NOTES**\n${data.notes.join('\n')}\n\n`;
+        if (data.notes?.length) md += `### NOTES\n${data.notes.map(n => `> ${n}`).join('\n')}\n\n`;
 
         return md.trim();
     };
@@ -96,25 +96,25 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
         setShowBroadTitleModal(false);
         setIsGenerating(true);
         setGenerationError(null);
-        
+
         const controller = new AbortController();
         activeRequestRef.current = controller;
 
         const requestTitle = latestTitleRef.current.trim();
 
         try {
-            const res = await axios.post(`${BASE_URL}/api/issues/generate-description`, { 
+            const res = await axios.post(`${BASE_URL}/api/issues/generate-description`, {
                 title: requestTitle,
                 forceGenerate: force
-            }, { 
+            }, {
                 withCredentials: true,
                 signal: controller.signal
             });
-            
+
             // Stale response protection
             if (latestTitleRef.current.trim() !== requestTitle) {
                 console.log("Ignoring stale AI response.");
-                return; 
+                return;
             }
 
             if (res.data?.success) {
@@ -162,7 +162,7 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
                 </button>
-                
+
                 {draftStatus === 'draft' && (
                     <span className="text-xs text-zinc-500 font-medium tracking-wide">by Shastra Ai</span>
                 )}
@@ -174,11 +174,11 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
             {/* Inline Loading State */}
             <AnimatePresence>
                 {isGenerating && (
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="overflow-hidden mt-3"
+                        className="overflow-hidden mt-3 "
                     >
                         <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-xl p-4 flex justify-between items-center">
                             <div className="space-y-2 text-sm text-zinc-400">
@@ -195,8 +195,8 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                                     <li>Identifying ambiguity</li>
                                 </ul>
                             </div>
-                            <button 
-                                type="button" 
+                            <button
+                                type="button"
                                 onClick={cancelGeneration}
                                 className="text-xs text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg bg-white/[0.05]"
                             >

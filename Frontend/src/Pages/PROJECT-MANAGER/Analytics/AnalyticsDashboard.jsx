@@ -1,5 +1,3 @@
-import MemberActivityChart from './MemberActivityChart';
-import ContributionTrendChart from './ContributionTrendChart';
 import CompletionRateChart from './CompletionRateChart';
 import AssignmentSplitChart from './AssignmentSplitChart';
 import IdleMembersList from './IdleMembersList';
@@ -21,10 +19,6 @@ const AnalyticsDashboard = ({ teamId }) => {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* View 1 & View 2: Time Contribution Intelligence */}
-                <MemberActivityChart teamId={teamId} />
-                <ContributionTrendChart teamId={teamId} />
-
                 {/* View 3 & View 4: Output & Initiative Intelligence */}
                 <CompletionRateChart teamId={teamId} />
                 <AssignmentSplitChart teamId={teamId} />

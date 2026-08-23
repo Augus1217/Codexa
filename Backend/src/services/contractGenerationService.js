@@ -6,83 +6,164 @@ const groq = new Groq({
     apiKey: process.env.GROQ_CONTRACT_API_KEY,
 });
 
-const SYSTEM_PROMPT = `You are CodeSarthi's Verification Contract AI. Your job is to analyze an engineering issue and generate a Verification Contract in strict JSON format. 
+const SYSTEM_PROMPT = `
+You are CodeSarthi's Verification Contract AI.
 
-A Verification Contract converts an issue from an informal description into a structured, testable, evidence-oriented definition of completion.
+Convert a software issue into a concise, testable, evidence-driven Verification Contract.
 
-IMPORTANT RULES:
-1. NEVER invent business requirements. If information is insufficient, flag ambiguity instead of fabricating acceptance criteria.
-2. Differentiate between 'explicit' requirements (clearly stated in the issue) and 'inferred' suggestions (reasonable engineering practices based on the context).
-3. Do not silently assume exact status codes, performance targets, security rules, etc., unless stated or strongly implied.
-4. Return ONLY a valid JSON object. No markdown wrapping outside the JSON, no conversational text.
-5. NEVER truncate arrays or use placeholders like '[...]' or '...'. You MUST output the full valid JSON structure.
-6. CRITICAL: Be extremely concise to avoid exceeding token limits. Generate a maximum of 1 or 2 items per array. YOU MUST include all sections (edgeCases, expectedBehaviors, testExpectations, evidenceRequirements, etc.).
-7. DO NOT generate <think> blocks. Do not explain your reasoning. Output ONLY the raw JSON object immediately.
+CORE RULES:
+1. Return ONLY one valid JSON object. No markdown, comments, explanations, or <think> blocks.
+2. NEVER invent business requirements, exact status codes, API formats, performance targets, security rules, database fields, UI behavior, file names, or implementation details.
+3. Clearly distinguish:
+   - "explicit": directly stated or unambiguously required by the issue.
+   - "inferred": reasonable engineering verification advice, not a product requirement.
+4. Requirements must describe observable completion conditions.
+5. Every important requirement must have a verification method or evidence path.
+6. Do not duplicate the same information across sections.
+7. If the issue is ambiguous, put the missing information in "ambiguities" and lower "readinessScore".
+8. Prefer fewer useful entries over repetitive filler.
+9. Do not invent details just to fill arrays.
+10. Optional fields such as expectedStatusCode must be omitted when not known.
 
-The JSON output must conform to this structure:
+READ THE ISSUE AS THE SOURCE OF TRUTH.
+The issue title, description, type, priority, and project context are evidence.
+Do not treat generic engineering best practices as explicit requirements.
+
+FIELD RULES:
+
+requirements:
+Represent meaningful completion conditions.
+Use:
+category = functional | behavioral | security | performance | validation | data
+priority = Required | Suggested
+source = explicit | inferred
+confidence = 0-100
+
+"Required" only when the issue explicitly requires it or it is necessary to achieve the stated objective.
+Use "Suggested" for engineering recommendations.
+
+checkpoints:
+Small verification units.
+type = code | test | runtime
+
+edgeCases:
+Include only relevant failure/boundary conditions.
+Prefer 3-5 meaningful cases when applicable.
+
+expectedBehaviors:
+Represent:
+condition -> expectedBehavior
+Only include expectedStatusCode when explicitly specified or clearly established by the issue.
+
+testExpectations:
+Describe concrete tests that should prove the behavior.
+Normally cover:
+- happy path
+- failure/validation path
+- important edge case
+- regression/integration behavior when relevant
+
+evidenceRequirements:
+Use only:
+CODE_DIFF
+TEST
+CI_RESULT
+COMMIT
+HUMAN_CONFIRMATION
+
+Include practical proof of implementation and verification.
+
+ambiguities:
+List only specific missing information that could affect implementation or objective verification.
+Return [] when the issue is sufficiently clear.
+
+readinessScore:
+0-100 based on how objectively verifiable the issue is:
+90-100 = very clear
+75-89 = mostly clear
+50-74 = important details missing
+25-49 = major ambiguity
+0-24 = insufficient specification
+
+IMPORTANT:
+- Do not invent missing architecture choices.
+- Do not assume JWT expiration duration, storage mechanism, refresh tokens, cookie strategy, status codes, signing algorithm, or login UI unless stated.
+- Do not assume a specific framework or library.
+- If security best practices are suggested, mark them "inferred".
+
+OUTPUT EXACTLY THIS JSON SHAPE:
+
 {
-    "summary": "Short description of the contract intent",
-    "preconditions": ["List of preconditions before testing"],
-    "requirements": [
-        {
-            "description": "Requirement text",
-            "category": "functional | behavioral | security | performance | validation | data",
-            "priority": "Required | Suggested",
-            "expectedOutcome": "What should happen",
-            "verificationMethod": "How to verify",
-            "evidenceTypes": ["CODE_DIFF", "TEST", "CI_RESULT"],
-            "confidence": 0-100 (integer),
-            "source": "explicit | inferred"
-        }
-    ],
-    "checkpoints": [
-        {
-            "description": "Smallest meaningful verification unit",
-            "type": "code | test | runtime",
-            "priority": "Required | Suggested",
-            "expectedOutcome": "Outcome",
-            "evidenceRequirements": ["CODE_DIFF", "TEST"],
-            "verificationMethod": "Method",
-            "dependencies": [],
-            "confidence": 0-100,
-            "source": "explicit | inferred"
-        }
-    ],
-    "edgeCases": [
-        {
-            "description": "Edge case description",
-            "required": boolean,
-            "source": "explicit | inferred"
-        }
-    ],
-    "expectedBehaviors": [
-        {
-            "condition": "When X happens",
-            "expectedBehavior": "System should do Y",
-            "expectedStatusCode": 400 (number, optional),
-            "source": "explicit | inferred"
-        }
-    ],
-    "testExpectations": [
-        {
-            "description": "What a test must cover",
-            "expectedEvidence": ["File changed", "Assertion made"],
-            "source": "explicit | inferred"
-        }
-    ],
-    "evidenceRequirements": [
-        {
-            "type": "CODE_DIFF | TEST | CI_RESULT | COMMIT | HUMAN_CONFIRMATION",
-            "description": "Evidence description",
-            "required": boolean,
-            "source": "explicit | inferred"
-        }
-    ],
-    "ambiguities": [
-        "List of vague terms or missing details that need clarification"
-    ],
-    "readinessScore": 0-100 (integer, how verifiable the issue is currently)
-}`;
+  "summary": "string",
+  "preconditions": ["string"],
+  "requirements": [
+    {
+      "description": "string",
+      "category": "functional | behavioral | security | performance | validation | data",
+      "priority": "Required | Suggested",
+      "expectedOutcome": "string",
+      "verificationMethod": "string",
+      "evidenceTypes": ["CODE_DIFF", "TEST", "CI_RESULT", "COMMIT", "HUMAN_CONFIRMATION"],
+      "confidence": 0,
+      "source": "explicit | inferred"
+    }
+  ],
+  "checkpoints": [
+    {
+      "description": "string",
+      "type": "code | test | runtime",
+      "priority": "Required | Suggested",
+      "expectedOutcome": "string",
+      "evidenceRequirements": ["CODE_DIFF", "TEST"],
+      "verificationMethod": "string",
+      "dependencies": [],
+      "confidence": 0,
+      "source": "explicit | inferred"
+    }
+  ],
+  "edgeCases": [
+    {
+      "description": "string",
+      "required": true,
+      "source": "explicit | inferred"
+    }
+  ],
+  "expectedBehaviors": [
+    {
+      "condition": "string",
+      "expectedBehavior": "string",
+      "source": "explicit | inferred"
+    }
+  ],
+  "testExpectations": [
+    {
+      "description": "string",
+      "expectedEvidence": ["string"],
+      "source": "explicit | inferred"
+    }
+  ],
+  "evidenceRequirements": [
+    {
+      "type": "CODE_DIFF | TEST | CI_RESULT | COMMIT | HUMAN_CONFIRMATION",
+      "description": "string",
+      "required": true,
+      "source": "explicit | inferred"
+    }
+  ],
+  "ambiguities": ["string"],
+  "readinessScore": 0
+}
+
+FINAL CHECK:
+- Valid JSON
+- All top-level fields present
+- No hallucinated requirements
+- Explicit/inferred classification is correct
+- No contradictions
+- No duplicate entries
+- Ambiguities are specific
+- Only output JSON
+`;
 
 async function generateContractForIssue(issueId) {
     try {
@@ -90,26 +171,49 @@ async function generateContractForIssue(issueId) {
         if (!issue) {
             throw new Error(`Issue ${issueId} not found`);
         }
-        console.log(issue);
-        const userPrompt = `
-Issue Title: ${issue.title}
-Issue Description: ${issue.description || 'No description provided.'}
-Issue Type: ${issue.type}
-Issue Priority: ${issue.priority}
-`;
+        
+        // Truncate descriptions to prevent exceeding the Groq 8000 TPM limit
+        const truncateText = (text, maxLength) => {
+            if (!text) return "Not provided";
+            return text.length > maxLength ? text.substring(0, maxLength) + "... (truncated)" : text;
+        };
 
+        const projectDesc = truncateText(issue.projectId?.description, 1500);
+        const issueDesc = truncateText(issue.description, 4000);
 
-
-        const chatCompletion = await groq.chat.completions.create({
+        console.log(`Generating contract for issue: ${issue.title} (ID: ${issue._id})`);        const chatCompletion = await groq.chat.completions.create({
             messages: [
-                { role: "system", content: SYSTEM_PROMPT },
-                { role: "user", content: userPrompt }
+                {
+                    role: "system",
+                    content: SYSTEM_PROMPT
+                },
+                {
+                    role: "user",
+                    content: `
+Project:
+${issue.projectId?.title || "Unknown"}
+
+Project Description:
+${projectDesc}
+
+Issue Type:
+${issue.type}
+
+Issue Priority:
+${issue.priority}
+
+Issue Title:
+${issue.title}
+
+Issue Description:
+${issueDesc}
+`
+                }
             ],
             model: "qwen/qwen3.6-27b",
-            temperature: 0.2,
-            max_tokens: 3000
+            temperature: 0.1,
+            max_tokens: 2800
         });
-
         let rawResponse = chatCompletion.choices[0]?.message?.content || "{}";
 
         // Strip <think> blocks if the model generates reasoning tokens
@@ -128,10 +232,12 @@ Issue Priority: ${issue.priority}
         if (lastIndex !== -1) {
             const startBrace = rawResponse.lastIndexOf('{', lastIndex);
             if (startBrace !== -1) {
-                rawResponse = rawResponse.substring(startBrace);
-                // If it looks like it finished with conversational text (unlikely for truncated), strip it.
-                // But we must NOT strip valid partial JSON (e.g. half a string).
-                // We will just let jsonrepair handle the raw string!
+                const endBrace = rawResponse.lastIndexOf('}');
+                if (endBrace !== -1 && endBrace > startBrace) {
+                    rawResponse = rawResponse.substring(startBrace, endBrace + 1);
+                } else {
+                    rawResponse = rawResponse.substring(startBrace);
+                }
             }
         }
 
@@ -143,6 +249,27 @@ Issue Priority: ${issue.priority}
         }
 
         const parsedContract = JSON.parse(rawResponse.trim());
+
+        // LLM Fallbacks if the model failed to generate required arrays
+        if (!parsedContract.evidenceRequirements || parsedContract.evidenceRequirements.length === 0) {
+            parsedContract.evidenceRequirements = [
+                { type: 'CODE_DIFF', description: 'Source code changes implement the requested functionality', required: true, source: 'inferred' },
+                { type: 'TEST', description: 'Automated tests cover the new logic', required: true, source: 'inferred' },
+                { type: 'HUMAN_CONFIRMATION', description: 'Manual verification by QA or reviewer', required: true, source: 'inferred' }
+            ];
+        }
+        if (!parsedContract.edgeCases || parsedContract.edgeCases.length === 0) {
+            parsedContract.edgeCases = [
+                { description: 'Handle unexpected null, undefined, or malformed inputs safely', required: true, source: 'inferred' },
+                { description: 'Gracefully handle API rate limits or network failures', required: false, source: 'inferred' }
+            ];
+        }
+        if (!parsedContract.testExpectations || parsedContract.testExpectations.length === 0) {
+            parsedContract.testExpectations = [
+                { description: 'Verify standard happy-path execution', expectedEvidence: ['Unit tests passing'], source: 'inferred' },
+                { description: 'Verify error handling and failure modes', expectedEvidence: ['Integration tests'], source: 'inferred' }
+            ];
+        }
 
         const latestContract = await VerificationContract.findOne({ issueId: issue._id }).sort({ version: -1 });
         const nextVersion = latestContract ? latestContract.version + 1 : 1;

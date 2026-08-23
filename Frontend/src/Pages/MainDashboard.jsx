@@ -59,12 +59,9 @@ const MainDashboard = () => {
     const [allGoals, setAllGoals] = useState([]);
     const [allSchedules, setAllSchedules] = useState([]);
     const [teamIssues, setTeamIssues] = useState([]);
-    const [activeTimer, setActiveTimer] = useState(null);
-    const [elapsedSeconds, setElapsedSeconds] = useState(0);
     const [activityFeed, setActivityFeed] = useState([]);
 
     // Aggregated real analytics state
-    const [dailySecondsMap, setDailySecondsMap] = useState({});
     const [selectedLeaderTeamId, setSelectedLeaderTeamId] = useState('');
     const [leaderAnalytics, setLeaderAnalytics] = useState({ activeMembers: 0, idleMembers: 0, totalMembers: 0, activityTrend: [] });
     const [rawStatusCounts, setRawStatusCounts] = useState({ completed: 0, active: 0, on_hold: 0, planning: 0 });
@@ -108,13 +105,11 @@ const MainDashboard = () => {
                 setAllGoals(loadedGoals);
                 setAllSchedules(loadedSchedules);
 
-                // For all teams, fetch issues, active timer, project breakdown, and 7-day contribution trends in parallel
+                // For all teams, fetch issues and project breakdown in parallel
                 const teamSubRequests = loadedTeams.map(team =>
                     Promise.all([
                         axios.get(`${BASE_URL}/teams/${team._id}/issues`, { withCredentials: true }).catch(() => ({ data: { issues: [] } })),
-                        axios.get(`${BASE_URL}/teams/${team._id}/contributions/active`, { withCredentials: true }).catch(() => ({ data: { contributionLog: null } })),
-                        axios.get(`${BASE_URL}/teams/${team._id}/analytics/project-breakdown`, { withCredentials: true }).catch(() => ({ data: { byStatus: [] } })),
-                        axios.get(`${BASE_URL}/teams/${team._id}/analytics/contribution-trend?days=7`, { withCredentials: true }).catch(() => ({ data: { results: [] } }))
+                        axios.get(`${BASE_URL}/teams/${team._id}/analytics/project-breakdown`, { withCredentials: true }).catch(() => ({ data: { byStatus: [] } }))
                     ])
                 );
 
@@ -122,18 +117,12 @@ const MainDashboard = () => {
                 if (!isMounted) return;
 
                 let mergedIssues = [];
-                let foundActiveTimer = null;
                 let statusCounts = { completed: 0, active: 0, on_hold: 0, planning: 0 };
-                let dailySecMap = {};
 
-                teamSubResults.forEach(([issuesRes, timerRes, breakdownRes, trendRes], index) => {
+                teamSubResults.forEach(([issuesRes, breakdownRes], index) => {
                     const tId = loadedTeams[index]?._id;
                     const issues = issuesRes.data.issues || issuesRes.data || [];
                     issues.forEach(i => mergedIssues.push({ ...i, teamId: tId, teamName: loadedTeams[index]?.name }));
-
-                    if (!foundActiveTimer && timerRes.data?.contributionLog) {
-                        foundActiveTimer = { ...timerRes.data.contributionLog, teamId: tId, issueTitle: timerRes.data?.contributionLog?.issue?.title || "Active Contribution" };
-                    }
 
                     const breakdown = breakdownRes.data?.byStatus || [];
                     breakdown.forEach(item => {
@@ -141,20 +130,10 @@ const MainDashboard = () => {
                         if (statusCounts[key] !== undefined) statusCounts[key] += (item.count || 0);
                         else statusCounts.planning += (item.count || 0);
                     });
-
-                    const trends = trendRes.data?.results || [];
-                    trends.forEach(item => {
-                        const dayStr = item._id?.day || item.day;
-                        if (dayStr) {
-                            dailySecMap[dayStr] = (dailySecMap[dayStr] || 0) + (item.totalSeconds || 0);
-                        }
-                    });
                 });
 
                 setTeamIssues(mergedIssues);
-                setActiveTimer(foundActiveTimer);
                 setRawStatusCounts(statusCounts);
-                setDailySecondsMap(dailySecMap);
 
                 // Prepare Activity & Recommendations Feed
                 let compiledFeed = [];
@@ -222,7 +201,7 @@ const MainDashboard = () => {
         return () => { isMounted = false; };
     }, []);
 
-    // Fetch team leader analytics when selected leader team changes (100% Dynamic)
+    // Fetch team leader analytics when selected leader team changes
     useEffect(() => {
         if (!selectedLeaderTeamId) return;
 
@@ -239,7 +218,6 @@ const MainDashboard = () => {
                 const idleCount = idleRes.data?.idleMembers?.length || 0;
                 const activeCount = Math.max(0, totalMembers - idleCount);
 
-                // Build dynamic daily trend over last 7 days from actual team contribution logs
                 const teamResults = trendRes.data?.results || [];
                 const dayActivityMap = {};
                 teamResults.forEach(item => {
@@ -267,41 +245,6 @@ const MainDashboard = () => {
 
         fetchLeaderAnalytics();
     }, [selectedLeaderTeamId, teams]);
-
-    // Active contribution timer interval
-    useEffect(() => {
-        let interval = null;
-        if (activeTimer && activeTimer.startedAt) {
-            const updateTimer = () => {
-                const start = new Date(activeTimer.startedAt).getTime();
-                const diff = Math.max(0, Math.floor((Date.now() - start) / 1000));
-                setElapsedSeconds(diff);
-            };
-            updateTimer();
-            interval = setInterval(updateTimer, 1000);
-        } else {
-            setElapsedSeconds(0);
-        }
-        return () => { if (interval) clearInterval(interval); };
-    }, [activeTimer]);
-
-    const formatTimer = (totalSec) => {
-        const h = Math.floor(totalSec / 3600);
-        const m = Math.floor((totalSec % 3600) / 60);
-        const s = totalSec % 60;
-        return `${h > 0 ? `${h.toString().padStart(2, '0')}:` : ''}${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-    };
-
-    const handleStopTimer = async (logId) => {
-        if (!logId || !activeTimer?.teamId) return;
-        try {
-            await axios.post(`${BASE_URL}/teams/${activeTimer.teamId}/contributions/stop`, { contributionLogId: logId }, { withCredentials: true });
-            setActiveTimer(null);
-            setElapsedSeconds(0);
-        } catch (err) {
-            console.error("Failed to stop contribution timer:", err);
-        }
-    };
 
     // Today's focus checklist items
     const todayItems = useMemo(() => {
@@ -356,7 +299,6 @@ const MainDashboard = () => {
         }
     };
 
-    // 100% Dynamic Project Coverage Comparison (Monochrome chart 1)
     const projectCoverageData = useMemo(() => {
         const completedCount = allGoals.filter(g => ['Completed', 'completed', 'Done'].includes(g.status)).length +
             teamIssues.filter(i => ['done', 'Completed', 'closed'].includes(i.status)).length +
@@ -379,16 +321,10 @@ const MainDashboard = () => {
         return result;
     }, [allGoals, teamIssues, rawStatusCounts]);
 
-    // 100% Dynamic Weekly Contribution vs Goal Completion Data (Monochrome chart 2)
     const weeklyProgressData = useMemo(() => {
         const pastDays = getLast7Days();
         return pastDays.map(d => {
-            const dateStr = d.dateStr; // YYYY-MM-DD
-            // Calculate real hours contributed on this specific date
-            const seconds = dailySecondsMap[dateStr] || 0;
-            const hours = parseFloat((seconds / 3600).toFixed(1));
-
-            // Count real goals, issues, or schedules completed on this day
+            const dateStr = d.dateStr;
             const doneGoals = allGoals.filter(g => {
                 if (!['Completed', 'completed', 'Done'].includes(g.status)) return false;
                 const matchDate = g.updatedAt || g.targetDate || g.dueDate;
@@ -410,13 +346,11 @@ const MainDashboard = () => {
             return {
                 day: d.dayLabel,
                 date: dateStr,
-                goals: doneGoals + doneSchedules + doneIssues,
-                hours: hours
+                goals: doneGoals + doneSchedules + doneIssues
             };
         });
-    }, [dailySecondsMap, allGoals, allSchedules, teamIssues]);
+    }, [allGoals, allSchedules, teamIssues]);
 
-    // 100% Dynamic Issue Resolution Snapshot (Monochrome chart 3)
     const issueResolutionData = useMemo(() => {
         const open = teamIssues.filter(i => ['open', 'todo', 'planning', 'backlog'].includes(i.status) || !i.status).length;
         const inProg = teamIssues.filter(i => ['in_progress', 'In Progress', 'active', 'in progress'].includes(i.status)).length;
@@ -429,7 +363,6 @@ const MainDashboard = () => {
         ];
     }, [teamIssues]);
 
-    // Loading Skeleton (Solid gray placeholders, NO shimmer, NO glow)
     if (loading) {
         return (
             <div className="bg-[#212121] min-h-screen lg:h-screen lg:overflow-hidden p-4 lg:p-6 flex flex-col gap-6 text-white font-sans">
@@ -463,12 +396,10 @@ const MainDashboard = () => {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="bg-[#0.5a0.5a0.5a] min-h-screen lg:h-screen lg:overflow-hidden p-4 lg:p-6 flex flex-col gap-6 text-white font-sans"
+            className="bg-[#000000] min-h-screen lg:h-screen lg:overflow-hidden p-4 lg:p-6 flex flex-col gap-6 text-white font-sans"
         >
-            {/* UPPER ZONE: 3 Columns fixed height on desktop, smart responsive ordering on mobile */}
             <div className="shrink-0 grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-                {/* Box 1: Team Growth Analytics (Mobile Order 3, Desktop Order 1) */}
                 <div className="order-3 lg:order-1 bg-[#000000] border border-white/[0.06] rounded-2xl p-5 h-80 flex flex-col justify-between overflow-hidden">
                     <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] pb-3 mb-3 shrink-0">
                         <div>
@@ -496,7 +427,6 @@ const MainDashboard = () => {
                         </div>
                     ) : (
                         <div className="flex flex-col flex-1 min-h-0 justify-between">
-                            {/* Key Stat Numbers Row */}
                             <div className="grid grid-cols-3 gap-2 py-1 shrink-0">
                                 <div className="bg-white/[0.02] border border-white/5 rounded-xl p-2.5 text-center">
                                     <span className="text-xl font-bold text-white tracking-tight block">
@@ -518,7 +448,6 @@ const MainDashboard = () => {
                                 </div>
                             </div>
 
-                            {/* Compact Monochrome Activity Chart */}
                             <div className="flex-1 min-h-0 pt-2 w-full">
                                 {leaderAnalytics.activityTrend.every(d => d.activeHours === 0) ? (
                                     <div className="h-full flex items-center justify-center">
@@ -539,7 +468,6 @@ const MainDashboard = () => {
                     )}
                 </div>
 
-                {/* Box 2: Today's Focus (Mobile Order 1, Desktop Order 2 - Highest Priority) */}
                 <div className="order-1 lg:order-2 bg-[#000000] border border-white/[0.06] rounded-2xl p-5 h-80 flex flex-col justify-between overflow-hidden">
                     <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] pb-3 mb-3 shrink-0">
                         <h2 className="text-sm font-semibold text-white">Today's Focus</h2>
@@ -548,26 +476,6 @@ const MainDashboard = () => {
                         </span>
                     </div>
 
-                    {/* Active Contribution Timer (NO glow, NO pulse animation) */}
-                    {activeTimer && (
-                        <div className="flex items-center justify-between bg-white/[0.04] border border-white/10 rounded-xl px-3 py-2 mb-3 shrink-0">
-                            <div className="flex items-center gap-2 truncate">
-                                <span className="w-2 h-2 rounded-full bg-white shrink-0" />
-                                <span className="text-xs font-bold text-white truncate">Live: {activeTimer.issueTitle || "Contribution"}</span>
-                            </div>
-                            <div className="flex items-center gap-2.5 shrink-0">
-                                <span className="text-xs font-mono text-zinc-300 font-bold">{formatTimer(elapsedSeconds)}</span>
-                                <button
-                                    onClick={() => handleStopTimer(activeTimer._id)}
-                                    className="bg-white text-black font-bold text-xs px-2.5 py-1 rounded-lg hover:bg-zinc-200 transition-colors"
-                                >
-                                    Stop
-                                </button>
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Checklist Items - using scrollbar-none */}
                     <div className="flex-1 overflow-y-auto scrollbar-none space-y-1.5 pr-0.5 min-h-0">
                         {todayItems.length === 0 ? (
                             <div className="h-full flex items-center justify-center text-center">
@@ -609,7 +517,6 @@ const MainDashboard = () => {
                     </div>
                 </div>
 
-                {/* Box 3: Notifications & Recommendations (Mobile Order 2, Desktop Order 3) */}
                 <div className="order-2 lg:order-3 bg-[#000000] border border-white/[0.06] rounded-2xl p-5 h-80 flex flex-col justify-between overflow-hidden">
                     <div className="border-b border-white/[0.06] pb-3 mb-3 shrink-0">
                         <h2 className="text-sm font-semibold text-white">Activity & Recommendations</h2>
@@ -649,10 +556,8 @@ const MainDashboard = () => {
                 </div>
             </div>
 
-            {/* LOWER ZONE: Fills remaining viewport height on desktop, standard stacked flow on mobile */}
             <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:min-h-0">
 
-                {/* Lower Zone Left: Upgraded Scheduler (7 columns on desktop) */}
                 <div className="lg:col-span-7 bg-[#000000] border border-white/[0.06] rounded-2xl p-5 overflow-y-auto scrollbar-none flex flex-col min-h-[500px] lg:min-h-0">
                     <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-3 shrink-0">
                         <div>
@@ -669,14 +574,12 @@ const MainDashboard = () => {
                     </div>
                 </div>
 
-                {/* Lower Zone Right: Key Analysis Graphs (5 columns on desktop) */}
                 <div className="lg:col-span-5 bg-[#000000] border border-white/[0.06] rounded-2xl p-5 overflow-y-auto scrollbar-none flex flex-col gap-6 min-h-[500px] lg:min-h-0">
                     <div className="border-b border-white/[0.06] pb-3 shrink-0">
                         <h2 className="text-sm font-semibold text-white">Performance & Coverage</h2>
                         <span className="text-[11px] text-zinc-500">Monochrome cross-team analytics</span>
                     </div>
 
-                    {/* Chart 1: Project Coverage Comparison (Donut Chart - 100% Dynamic) */}
                     <div className="bg-white/[0.02] border border-white/[0.05] rounded-xl p-4 flex flex-col shrink-0">
                         <h3 className="text-xs font-semibold text-zinc-300 mb-2">Project Coverage Comparison</h3>
                         {projectCoverageData.length === 0 ? (
@@ -717,19 +620,14 @@ const MainDashboard = () => {
                         )}
                     </div>
 
-                    {/* Chart 2: Weekly Contribution vs Goal Completion (100% Dynamic) */}
                     <div className="bg-white/[0.02] border border-white/[0.05] rounded-xl p-4 flex flex-col shrink-0">
                         <div className="flex items-center justify-between mb-3">
-                            <h3 className="text-xs font-semibold text-zinc-300">Weekly Progress Overlap</h3>
-                            <div className="flex items-center gap-3 text-[10px] text-zinc-400">
-                                <span className="flex items-center gap-1"><span className="w-2 h-2 bg-white rounded-full" /> Goals Done</span>
-                                <span className="flex items-center gap-1"><span className="w-2 h-2 bg-zinc-600 rounded-full" /> Hours Contributed</span>
-                            </div>
+                            <h3 className="text-xs font-semibold text-zinc-300">Weekly Goal Completions</h3>
                         </div>
                         <div className="h-36 w-full">
-                            {weeklyProgressData.every(d => d.goals === 0 && d.hours === 0) ? (
+                            {weeklyProgressData.every(d => d.goals === 0) ? (
                                 <div className="h-full flex items-center justify-center text-center">
-                                    <span className="text-xs text-zinc-500 italic">No completions or contribution hours recorded this week.</span>
+                                    <span className="text-xs text-zinc-500 italic">No goal completions recorded this week.</span>
                                 </div>
                             ) : (
                                 <ResponsiveContainer width="100%" height="100%">
@@ -738,14 +636,12 @@ const MainDashboard = () => {
                                         <YAxis stroke="#71717A" fontSize={10} tickLine={false} axisLine={false} />
                                         <Tooltip content={<CustomTooltip />} />
                                         <Line type="monotone" dataKey="goals" name="Goals Completed" stroke="#FFFFFF" strokeWidth={2.5} dot={{ fill: '#FFF', r: 3 }} />
-                                        <Line type="monotone" dataKey="hours" name="Hours Contributed" stroke="#52525B" strokeWidth={2} dot={false} />
                                     </LineChart>
                                 </ResponsiveContainer>
                             )}
                         </div>
                     </div>
 
-                    {/* Chart 3: Issue Resolution Snapshot (100% Dynamic) */}
                     <div className="bg-white/[0.02] border border-white/[0.05] rounded-xl p-4 flex flex-col shrink-0">
                         <h3 className="text-xs font-semibold text-zinc-300 mb-3">Issue Resolution Snapshot</h3>
                         {teamIssues.length === 0 ? (

@@ -7,8 +7,10 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
     summary: contract.summary || '',
     checkpoints: [...(contract.checkpoints || [])],
     requirements: [...(contract.requirements || [])],
+    expectedBehaviors: [...(contract.expectedBehaviors || [])],
     edgeCases: [...(contract.edgeCases || [])],
     evidenceRequirements: [...(contract.evidenceRequirements || [])],
+    customFields: [...(contract.customFields || [])],
   });
 
   const [expandedSection, setExpandedSection] = useState({});
@@ -155,6 +157,44 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
           </div>
         </section>
 
+        {/* Expected Behaviors */}
+        <section>
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Expected Behaviors</h3>
+            <button
+              onClick={() => handleAddArrayItem('expectedBehaviors', { condition: '', expectedBehavior: '' })}
+              className="text-xs flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+            >
+              <Plus className="w-3 h-3" /> Add Behavior
+            </button>
+          </div>
+          <div className="space-y-4">
+            {draft.expectedBehaviors.map((eb, idx) => (
+              <div key={idx} className="bg-zinc-900/30 rounded-lg border border-zinc-800/30 p-4 flex gap-4">
+                <div className="flex-1 space-y-3">
+                  <input
+                    type="text"
+                    value={eb.condition}
+                    onChange={(e) => handleArrayChange('expectedBehaviors', idx, 'condition', e.target.value)}
+                    className="w-full bg-[#0D0D0E] border border-zinc-800 rounded-md p-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600"
+                    placeholder="Condition (When X happens...)"
+                  />
+                  <input
+                    type="text"
+                    value={eb.expectedBehavior || ''}
+                    onChange={(e) => handleArrayChange('expectedBehaviors', idx, 'expectedBehavior', e.target.value)}
+                    className="w-full bg-[#0D0D0E] border border-zinc-800 rounded-md p-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600"
+                    placeholder="Expected Behavior (System should do Y)"
+                  />
+                </div>
+                <button onClick={() => handleRemoveArrayItem('expectedBehaviors', idx)} className="text-zinc-600 hover:text-red-400 p-1 self-start transition-colors">
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <div className="grid grid-cols-2 gap-8">
           {/* Edge Cases */}
           <section>
@@ -214,6 +254,45 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
             </div>
           </section>
         </div>
+
+        {/* Custom Fields */}
+        <section>
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Custom Fields</h3>
+            <button
+              onClick={() => handleAddArrayItem('customFields', { key: '', value: '' })}
+              className="text-xs flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+            >
+              <Plus className="w-3 h-3" /> Add Field
+            </button>
+          </div>
+          <div className="space-y-4">
+            {draft.customFields.map((cf, idx) => (
+              <div key={idx} className="bg-zinc-900/30 rounded-lg border border-zinc-800/30 p-4 flex gap-4">
+                <div className="flex-1 space-y-3">
+                  <input
+                    type="text"
+                    value={cf.key}
+                    onChange={(e) => handleArrayChange('customFields', idx, 'key', e.target.value)}
+                    className="w-full bg-[#0D0D0E] border border-zinc-800 rounded-md p-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600"
+                    placeholder="Field Name (e.g., Target Load)"
+                  />
+                  <textarea
+                    value={cf.value}
+                    onChange={(e) => handleArrayChange('customFields', idx, 'value', e.target.value)}
+                    rows={2}
+                    className="w-full bg-[#0D0D0E] border border-zinc-800 rounded-md p-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600 resize-y"
+                    placeholder="Field Value (e.g., 500 requests per second)"
+                  />
+                </div>
+                <button onClick={() => handleRemoveArrayItem('customFields', idx)} className="text-zinc-600 hover:text-red-400 p-1 self-start transition-colors">
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+
       </div>
 
       {/* Footer Actions */}

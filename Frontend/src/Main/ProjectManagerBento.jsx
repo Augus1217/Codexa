@@ -28,28 +28,20 @@ const ProjectManagerBento = () => {
         <div className="flex flex-col gap-6">
 
           {/* ================= CARD 1: MAIN DASHBOARD ================= */}
-          <div className="bg-[#0a0a0a] border border-white/10 rounded-[2rem] p-6 sm:p-10 relative overflow-hidden group shadow-2xl flex flex-col justify-between">
-            {/* Ambient Glow */}
-            <div className="absolute -top-32 -right-32 w-96 h-96 bg-indigo-500/10 blur-[100px] rounded-full pointer-events-none transition-all group-hover:bg-indigo-500/20" />
+          <div className="bg-[#0a0a0a] border border-white/10  p-5 relative overflow-hidden group shadow-2xl flex flex-col justify-between">
 
-            <div className="relative z-20 flex flex-col sm:flex-row sm:items-start justify-between gap-6 mb-10">
-              <div className="max-w-xl">
-                <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2">
-                  Personal Project Hub
-                </h3>
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  Oversee all your active repositories. Initialize new projects, monitor status, and maintain a bird's-eye view of your entire development ecosystem.
-                </p>
-              </div>
+            <div className="absolute border border-white/15 h-[20px]  w-[20px] top-0 right-0"></div>
+            <div className="absolute border border-white/15 h-[20px]  w-[20px] top-0 left-0"></div>
+            <div className="absolute border border-white/15 h-[20px]  w-[20px] bottom-0 right-0"></div>
+            <div className="absolute border border-white/15 h-[20px]  w-[20px] bottom-0 left-0"></div>
 
-            </div>
 
             {/* Dashboard Image */}
-            <div className="relative z-10 w-full rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] transform group-hover:-translate-y-2 transition-transform duration-700">
+            <div className="relative z-10 w-full overflow-hidden border border-white/10 ">
               {/* Top fade overlay */}
               <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#0a0a0a]/50 to-transparent pointer-events-none" />
               <img
-                src="https://res.cloudinary.com/dj0ivep44/image/upload/v1785956396/Screenshot_2026-08-06_at_12.29.49_AM_iawhhm.png"
+                src="https://res.cloudinary.com/dj0ivep44/image/upload/v1787489385/ChatGPT_Image_Aug_23_2026_06_18_16_PM_cmveed.png"
                 alt="Personal Project Management Dashboard"
                 className="w-full h-auto object-cover"
               />
@@ -57,7 +49,7 @@ const ProjectManagerBento = () => {
           </div>
 
           {/* ================= CARD 2: STATS & ANALYTICS ================= */}
-          <div className="bg-[#0a0a0a] border border-white/10 rounded-[2rem] p-6 sm:p-10 relative overflow-hidden group shadow-2xl flex flex-col justify-between">
+          {/* <div className="bg-[#0a0a0a] border border-white/10 rounded-[2rem] p-6 sm:p-10 relative overflow-hidden group shadow-2xl flex flex-col justify-between">
             <div className="absolute -top-32 -left-32 w-96 h-96 bg-blue-500/10 blur-[100px] rounded-full pointer-events-none transition-all group-hover:bg-blue-500/20" />
 
             <div className="relative z-20 mb-8 max-w-xl">
@@ -69,7 +61,7 @@ const ProjectManagerBento = () => {
               </p>
             </div>
 
-            {/* Stats Image */}
+
             <div className="relative z-10 w-full rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] transform group-hover:scale-[1.01] transition-transform duration-700">
               <img
                 src="https://res.cloudinary.com/dj0ivep44/image/upload/v1786027775/Screenshot_2026-08-06_at_8.19.25_PM_wjt4pq.png"
@@ -77,7 +69,7 @@ const ProjectManagerBento = () => {
                 className="w-full h-auto object-cover"
               />
             </div>
-          </div>
+          </div> */}
 
         </div>
       </div>

@@ -41,3 +41,13 @@ export const regenerateContract = async (teamId, issueId) => {
   const res = await axios.post(`${BASE_URL}/teams/${teamId}/issues/${issueId}/verification-contract/regenerate`, {}, getAuthHeaders());
   return res.data;
 };
+
+export const createManualContract = async (teamId, issueId) => {
+  const res = await axios.post(`${BASE_URL}/teams/${teamId}/issues/${issueId}/verification-contract/manual`, {}, getAuthHeaders());
+  return res.data;
+};
+
+export const deleteContract = async (teamId, issueId) => {
+  const res = await axios.delete(`${BASE_URL}/teams/${teamId}/issues/${issueId}/verification-contract`, getAuthHeaders());
+  return res.data;
+};

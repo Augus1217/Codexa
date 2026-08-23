@@ -5,6 +5,7 @@ import BASE_URL from "../auth/baseURL";
 import { useDispatch, useSelector } from "react-redux";
 import { updateMessage, removeMessage } from "../../utils/messageSlice";
 import { useTeamChat } from './TeamChatContext';
+import DeleteConfirmModal from '../PROJECT-MANAGER/DeleteConfirmModal';
 
 const MsgClickedTab = ({ setForwardTabOpen, forwardTabOpen, senderId, msg, setMessageTab, messageTab, setReplyHandeler, replyHandeler, selectedChatUser, addToast }) => {
 
@@ -17,6 +18,7 @@ const MsgClickedTab = ({ setForwardTabOpen, forwardTabOpen, senderId, msg, setMe
         isCopied: false,
         idx: null
     })
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
     const buttons = [
         {
@@ -106,22 +108,25 @@ const MsgClickedTab = ({ setForwardTabOpen, forwardTabOpen, senderId, msg, setMe
         setMessageTab(prev => ({ ...prev, isOpen: false, idx: null }));
     };
 
-    const handleDelete = async () => {
-        if (window.confirm("Are you sure you want to delete this message?")) {
-            try {
-                const res = await axios.delete(BASE_URL + "/api/messages/" + msgObject._id, {
-                    withCredentials: true
-                });
-                if (res.data.success) {
-                    dispatch(removeMessage({
-                        conversation_id: msgObject.conversation_id,
-                        _id: msgObject._id
-                    }));
-                }
-            } catch (err) {
-                console.error("Failed to delete message", err);
+    const handleDelete = () => {
+        setShowDeleteConfirm(true);
+    };
+
+    const confirmDelete = async () => {
+        try {
+            const res = await axios.delete(BASE_URL + "/api/messages/" + msgObject._id, {
+                withCredentials: true
+            });
+            if (res.data.success) {
+                dispatch(removeMessage({
+                    conversation_id: msgObject.conversation_id,
+                    _id: msgObject._id
+                }));
             }
+        } catch (err) {
+            console.error("Failed to delete message", err);
         }
+        setShowDeleteConfirm(false);
         setMessageTab(prev => ({ ...prev, isOpen: false, idx: null }));
     };
 
@@ -220,6 +225,14 @@ const MsgClickedTab = ({ setForwardTabOpen, forwardTabOpen, senderId, msg, setMe
                 </React.Fragment>
             ))
             }
+
+            <DeleteConfirmModal
+                isOpen={showDeleteConfirm}
+                onClose={() => setShowDeleteConfirm(false)}
+                onConfirm={confirmDelete}
+                itemType="Message"
+                itemName="this message"
+            />
         </motion.div >
     );
 };

@@ -18,6 +18,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { addMessage } from "@/utils/messageSlice";
 import ForwardTab from './ForwardTab';
 import { useTeamChat } from './TeamChatContext';
+import DeleteConfirmModal from '../PROJECT-MANAGER/DeleteConfirmModal';
 
 
 const useLongPress = (callback, ms = 500, setClassLongPress) => {
@@ -112,6 +113,21 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
         y: 0,
         setMsg: ""
     });
+
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+
+    const handleClearSavedMessages = async () => {
+        try {
+            const res = await axios.delete(BASE_URL + "/api/saved-messages/clear", { withCredentials: true });
+            if (res.data.success) {
+                dispatch({ type: 'messages/clearConversation', payload: selectedChatUser.info._id });
+                if (addToast) addToast({ type: "success", title: "Cleared", message: "Saved messages cleared" });
+            }
+        } catch (err) {
+            console.error(err);
+        }
+        setShowDeleteConfirm(false);
+    };
 
 
 
@@ -281,19 +297,7 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
                             <MoreVertical size={18} className="text-zinc-400 hover:text-white transition-colors" />
                             <div className="absolute right-0 top-full mt-1 hidden group-hover:flex flex-col bg-[#212121] rounded-xl shadow-xl overflow-hidden z-50 w-48 border border-white/10">
                                 <button
-                                    onClick={async () => {
-                                        if (window.confirm("Delete all saved messages? This cannot be undone.")) {
-                                            try {
-                                                const res = await axios.delete(BASE_URL + "/api/saved-messages/clear", { withCredentials: true });
-                                                if (res.data.success) {
-                                                    dispatch({ type: 'messages/clearConversation', payload: selectedChatUser.info._id });
-                                                    if (addToast) addToast({ type: "success", title: "Cleared", message: "Saved messages cleared" });
-                                                }
-                                            } catch (err) {
-                                                console.error(err);
-                                            }
-                                        }
-                                    }}
+                                    onClick={() => setShowDeleteConfirm(true)}
                                     className="px-4 py-3 text-sm text-red-500 hover:bg-white/5 text-left flex items-center gap-2"
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg>
@@ -470,6 +474,17 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
             </div>
 
 
+            <DeleteConfirmModal
+                isOpen={showDeleteConfirm}
+                onClose={() => setShowDeleteConfirm(false)}
+                onConfirm={handleClearSavedMessages}
+                itemType="Saved Messages"
+                itemName="All Saved Messages"
+                title="Clear Saved Messages"
+                requiredText="CLEAR"
+                warning="This action will clear all your saved messages and cannot be undone."
+                buttonText="Clear Messages"
+            />
         </div >
     );
 };

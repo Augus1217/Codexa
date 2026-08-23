@@ -5,6 +5,8 @@ const initialState = {
     isTeamsFetched: false,
     teamDetails: {},
     teamProjects: {},
+    allProjects: [],
+    isAllProjectsFetched: false,
     projectDetails: {},
     issuesByProject: {},
     error: null
@@ -82,6 +84,15 @@ const projectSlice = createSlice({
             }
         },
 
+        // All Projects
+        setAllProjects: (state, action) => {
+            state.allProjects = action.payload;
+            state.isAllProjectsFetched = true;
+        },
+        invalidateAllProjects: (state) => {
+            state.isAllProjectsFetched = false;
+        },
+
         // Project Detail
         setProjectDetail: (state, action) => {
             const { projectId, project, repository } = action.payload;
@@ -131,6 +142,8 @@ const projectSlice = createSlice({
             state.isTeamsFetched = false;
             state.teamDetails = {};
             state.teamProjects = {};
+            state.allProjects = [];
+            state.isAllProjectsFetched = false;
             state.projectDetails = {};
             state.issuesByProject = {};
             state.error = null;
@@ -151,6 +164,8 @@ export const {
     updateProjectInTeam,
     removeProjectFromTeam,
     invalidateTeamProjects,
+    setAllProjects,
+    invalidateAllProjects,
     setProjectDetail,
     invalidateProjectDetail,
     setProjectIssues,

@@ -5,6 +5,7 @@ import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import TitleImprover from './TitleImprover';
 import DescriptionGenerator from './DescriptionGenerator';
+import ProjectMarkdownEditor from '../../../components/ProjectMarkdown/ProjectMarkdownEditor';
 
 const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], onSuccess }) => {
     const [type, setType] = useState('issue');
@@ -108,7 +109,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full max-w-2xl bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar"
+                        className="relative w-full max-w-2xl bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto scrollbar-none"
                     >
                         <div className="absolute top-0 left-0 right-0 h-px bg-white/20" />
 
@@ -186,13 +187,10 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
 
                             <div>
                                 <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Description</label>
-                                <textarea
+                                <ProjectMarkdownEditor
                                     value={description}
-                                    onChange={(e) => setDescription(e.target.value)}
-                                    maxLength={10000}
+                                    onChange={setDescription}
                                     placeholder="Provide more details or generate one automatically..."
-                                    rows={8}
-                                    className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-all resize-y"
                                 />
                             </div>
 

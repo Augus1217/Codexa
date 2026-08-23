@@ -77,6 +77,10 @@ const VerificationContractSchema = new Schema({
     evidenceRequirements: [EvidenceRequirementSchema],
     verificationRules: [VerificationRuleSchema],
     ambiguities: [{ type: String }],
+    customFields: [{
+        key: { type: String, required: true },
+        value: { type: String, required: true }
+    }],
     confidence: { type: Number },
     approvedBy: { type: Schema.Types.ObjectId, ref: 'Users' },
     approvedAt: { type: Date },

@@ -383,7 +383,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6  ">
             <button onClick={onBack} className="text-zinc-400 hover:text-white flex items-center gap-2 text-sm font-semibold transition-colors">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m15 18l-6-6l6-6" /></svg>
                 Back to Projects
@@ -578,10 +578,10 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                                         <div className="flex items-center gap-2">
                                             <span className="text-sm font-semibold text-zinc-200">Status:</span>
                                             <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${repository?.syncStatus === 'COMPLETED' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
-                                                    repository?.syncStatus === 'SYNCING' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20 animate-pulse' :
-                                                        repository?.syncStatus === 'QUEUED' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20 animate-pulse' :
-                                                            repository?.syncStatus === 'FAILED' ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
-                                                                'bg-zinc-500/10 text-zinc-400 border border-zinc-500/20'
+                                                repository?.syncStatus === 'SYNCING' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20 animate-pulse' :
+                                                    repository?.syncStatus === 'QUEUED' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20 animate-pulse' :
+                                                        repository?.syncStatus === 'FAILED' ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
+                                                            'bg-zinc-500/10 text-zinc-400 border border-zinc-500/20'
                                                 }`}>
                                                 {repository?.syncStatus || 'NOT_STARTED'}
                                             </span>

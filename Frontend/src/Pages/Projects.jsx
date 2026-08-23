@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import BASE_URL from './auth/baseURL';
-import { setTeams } from '../utils/projectSlice';
+import { setTeams, setAllProjects } from '../utils/projectSlice';
 import CreateProjectModal from './PROJECT-MANAGER/Projects/CreateProjectModal';
 import ProjectDetailPanel from './PROJECT-MANAGER/Projects/ProjectDetailPanel';
 
@@ -14,10 +14,10 @@ const Projects = () => {
     const navigate = useNavigate();
     const { projectId, issueId } = useParams();
     const loggedInUser = useSelector(store => store.user?.user);
-    const { teams, isTeamsFetched } = useSelector((store) => store.projects || { teams: [], isTeamsFetched: false });
+    const { teams, isTeamsFetched, allProjects: cachedProjects, isAllProjectsFetched } = useSelector((store) => store.projects || { teams: [], isTeamsFetched: false, allProjects: [], isAllProjectsFetched: false });
 
-    const [allProjects, setAllProjects] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [allProjects, setAllProjectsState] = useState(cachedProjects || []);
+    const [loading, setLoading] = useState(!isAllProjectsFetched);
     const [selectedProject, setSelectedProject] = useState(null);
     const [createModalOpen, setCreateModalOpen] = useState(false);
     const [initialProjectName, setInitialProjectName] = useState("");
@@ -30,10 +30,16 @@ const Projects = () => {
     const [priorityFilter, setPriorityFilter] = useState('');
 
     useEffect(() => {
-        fetchData();
+        if (!isAllProjectsFetched) {
+            fetchData();
+        } else {
+            setAllProjectsState(cachedProjects);
+            setLoading(false);
+        }
+
         const action = searchParams.get('action');
         const name = searchParams.get('name');
-        
+
         if (action === 'create-project' && name) {
             window.history.replaceState(null, '', window.location.pathname);
             setSearchParams({}, { replace: true });
@@ -47,14 +53,14 @@ const Projects = () => {
                         targetTeamId = currentTeams.length > 0 ? currentTeams[0]._id : null;
                     }
                     if (!targetTeamId) throw new Error("No team available");
-                    
+
                     const res = await axios.post(`${BASE_URL}/teams/${targetTeamId}/projects`, {
                         title: name,
                         description: "Auto-created by Shastra AI",
                         status: 'planning',
                         priority: 'medium'
                     }, { withCredentials: true });
-                    
+
                     // Route directly to the newly created project using vanity URL
                     const newProject = res.data.project;
                     const fullProject = { ...newProject, teamName: currentTeams.find(t => t._id === targetTeamId)?.name || 'Independent' };
@@ -112,7 +118,7 @@ const Projects = () => {
             });
 
             const projectsArrays = await Promise.all(projectPromises);
-            
+
             // 3. Fetch personal projects
             let personalProjects = [];
             try {
@@ -131,7 +137,8 @@ const Projects = () => {
                 return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
             });
 
-            setAllProjects(combinedProjects);
+            setAllProjectsState(combinedProjects);
+            dispatch(setAllProjects(combinedProjects));
         } catch (err) {
             console.error("Error fetching projects dashboard data:", err);
         } finally {
@@ -157,13 +164,16 @@ const Projects = () => {
                 myRole: targetTeam ? targetTeam.myRole : 'member'
             };
         }
-        setAllProjects(prev => {
-            const exists = prev.some(p => p._id === enrichedProject._id);
+        const updatedProjects = (() => {
+            const exists = allProjects.some(p => p._id === enrichedProject._id);
             if (exists) {
-                return prev.map(p => p._id === enrichedProject._id ? enrichedProject : p);
+                return allProjects.map(p => p._id === enrichedProject._id ? enrichedProject : p);
             }
-            return [enrichedProject, ...prev];
-        });
+            return [enrichedProject, ...allProjects];
+        })();
+
+        setAllProjectsState(updatedProjects);
+        dispatch(setAllProjects(updatedProjects));
         setSelectedProject(enrichedProject);
         navigate(getVanityProjectUrl(enrichedProject));
     };
@@ -223,7 +233,7 @@ const Projects = () => {
     if (selectedProject) {
         return (
             <div className="w-full min-h-screen bg-[#000000] text-white p-6 md:p-12 overflow-y-auto font-sans">
-                <div className="mx-auto max-w-6xl">
+                <div className="">
                     <ProjectDetailPanel
                         teamId={selectedProject.teamId}
                         projectId={selectedProject._id}

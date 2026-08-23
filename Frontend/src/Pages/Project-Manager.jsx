@@ -179,14 +179,11 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
     const [refreshing, setRefreshing] = useState(false);
     const [error, setError] = useState(null);
     const [timeRange, setTimeRange] = useState('30'); // '7', '30', 'all'
-    const [selectedTrendUser, setSelectedTrendUser] = useState('all');
 
     // API Data state
     const [teamInfo, setTeamInfo] = useState(null);
     const [projectInfo, setProjectInfo] = useState(null);
-    const [members, setMembers] = useState([]);
-    const [memberActivity, setMemberActivity] = useState([]);
-    const [trendRaw, setTrendRaw] = useState([]);
+    const [teamMembers, setTeamMembers] = useState([]);
     const [idleMembers, setIdleMembers] = useState([]);
     const [completionRate, setCompletionRate] = useState([]);
     const [assignmentSplit, setAssignmentSplit] = useState([]);
@@ -220,19 +217,15 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
 
     const fetchAllData = async (isRefresh = false) => {
         if (isRefresh) setRefreshing(true);
-        else if (!memberActivity.length) setLoading(true);
+        else setLoading(true);
         setError(null);
 
         try {
             const days = timeRange === 'all' ? 3650 : Number(timeRange);
-            const since = timeRange === 'all' ? '' : new Date(Date.now() - days * 24 * 3600 * 1000).toISOString();
 
-            // Fetch all required data concurrently using Promise.all
             const [
                 teamRes,
                 membersRes,
-                activityRes,
-                trendRes,
                 idleRes,
                 completionRes,
                 splitRes,
@@ -241,8 +234,6 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
             ] = await Promise.all([
                 axios.get(`${BASE_URL}/teams/${activeTeamId}`, { withCredentials: true }).catch(() => null),
                 axios.get(`${BASE_URL}/teams/${activeTeamId}/members`, { withCredentials: true }).catch(() => ({ data: { members: [] } })),
-                axios.get(`${BASE_URL}/teams/${activeTeamId}/analytics/member-activity?since=${since}`, { withCredentials: true }).catch(() => ({ data: { results: [] } })),
-                axios.get(`${BASE_URL}/teams/${activeTeamId}/analytics/contribution-trend?days=${days}`, { withCredentials: true }).catch(() => ({ data: { results: [] } })),
                 axios.get(`${BASE_URL}/teams/${activeTeamId}/analytics/idle-members?days=${days === 3650 ? 30 : days}`, { withCredentials: true }).catch(() => ({ data: { idleMembers: [] } })),
                 axios.get(`${BASE_URL}/teams/${activeTeamId}/analytics/completion-rate`, { withCredentials: true }).catch(() => ({ data: { results: [] } })),
                 axios.get(`${BASE_URL}/teams/${activeTeamId}/analytics/assignment-split`, { withCredentials: true }).catch(() => ({ data: { results: [] } })),
@@ -251,9 +242,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
             ]);
 
             if (teamRes?.data?.team) setTeamInfo(teamRes.data.team);
-            setMembers(membersRes.data.members || []);
-            setMemberActivity(activityRes.data.results || []);
-            setTrendRaw(trendRes.data.results || []);
+            setTeamMembers(membersRes.data.members || []);
             setIdleMembers(idleRes.data.idleMembers || []);
             setCompletionRate(completionRes.data.results || []);
             setAssignmentSplit(splitRes.data.results || []);
@@ -291,42 +280,6 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
             setRefreshing(false);
         }
     };
-
-    // --- DATA TRANSFORMATION FOR SECTION A ---
-    const memberActivityData = useMemo(() => {
-        return (memberActivity || []).map(item => ({
-            name: item.name || 'Anonymous',
-            userId: item.userId,
-            hours: secondsToHoursDecimal(item.totalSeconds),
-            formattedTime: formatTimeFromSeconds(item.totalSeconds),
-            sessions: item.sessionCount || 0
-        })).sort((a, b) => b.hours - a.hours);
-    }, [memberActivity]);
-
-    const contributionTrendData = useMemo(() => {
-        if (!trendRaw || trendRaw.length === 0) return [];
-        const dayMap = {};
-
-        trendRaw.forEach(item => {
-            const day = item._id?.day || 'Unknown';
-            const itemUserId = item._id?.userId;
-            const sec = item.totalSeconds || 0;
-
-            if (selectedTrendUser === 'all' || String(itemUserId) === String(selectedTrendUser)) {
-                if (!dayMap[day]) dayMap[day] = { date: day, seconds: 0 };
-                dayMap[day].seconds += sec;
-            }
-        });
-
-        return Object.values(dayMap)
-            .sort((a, b) => a.date.localeCompare(b.date))
-            .map(row => ({
-                date: row.date.slice(5), // MM-DD display
-                fullDate: row.date,
-                hours: secondsToHoursDecimal(row.seconds),
-                formattedTime: formatTimeFromSeconds(row.seconds)
-            }));
-    }, [trendRaw, selectedTrendUser]);
 
     // --- DATA TRANSFORMATION FOR SECTION B ---
     const issuesOverTimeData = useMemo(() => {
@@ -441,19 +394,10 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
 
     // --- SUMMARY STAT CARDS CALCULATION ---
     const stats = useMemo(() => {
-        const totalSecs = memberActivity.reduce((acc, curr) => acc + (curr.totalSeconds || 0), 0);
         const totalIssues = allIssues.length;
         const completedIssues = allIssues.filter(i => (i.status || '').toLowerCase() === 'done' || (i.status || '').toLowerCase() === 'completed').length;
-        const activeCount = memberActivity.filter(m => m.totalSeconds > 0).length;
 
         return [
-            {
-                label: "Total Hours Logged",
-                value: formatTimeFromSeconds(totalSecs),
-                subText: `${secondsToHoursDecimal(totalSecs)}h decimal equv.`,
-                icon: <svg className="w-5 h-5 text-[#A7A0F8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>,
-                color: "from-[#534AB7]/20 to-transparent border-[#534AB7]/40"
-            },
             {
                 label: "Total Issues Raised",
                 value: totalIssues,
@@ -467,16 +411,9 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                 subText: `${totalIssues > 0 ? ((completedIssues / totalIssues) * 100).toFixed(1) : 0}% success rate`,
                 icon: <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>,
                 color: "from-emerald-500/10 to-transparent border-emerald-500/30"
-            },
-            {
-                label: "Active Contributors",
-                value: activeCount,
-                subText: `In selected ${timeRange === 'all' ? 'all-time' : `${timeRange}d`} range`,
-                icon: <svg className="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>,
-                color: "from-amber-500/10 to-transparent border-amber-500/30"
             }
         ];
-    }, [memberActivity, allIssues, projectId, timeRange]);
+    }, [allIssues, projectId]);
 
     // --- INITIAL LOADING SKELETON ---
     if (loading) {
@@ -633,148 +570,55 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                 </div>
             ) : (
                 <>
-                    {/* 3. CHARTS GRID — SECTION A: CONTRIBUTION ANALYSIS */}
-                    <div className="space-y-4">
-                        <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-[#A7A0F8] font-mono pl-1 border-l-2 border-[#534AB7]">
-                            Section A — Contribution Analysis
-                        </div>
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-                            {/* A1. MEMBER ACTIVITY RANKING */}
-                            <ChartCard
-                                title="Member Activity Ranking"
-                                category="Time Contribution"
-                                index={0}
-                                extraHeader={
-                                    <span className="text-[10px] text-zinc-500 font-mono italic">Click bar to filter Trend →</span>
-                                }
-                            >
-                                {memberActivityData.length > 0 ? (
-                                    <ResponsiveContainer width="100%" height={260}>
-                                        <BarChart
-                                            data={memberActivityData}
-                                            layout="vertical"
-                                            margin={{ top: 10, right: 30, left: 40, bottom: 5 }}
-                                        >
-                                            <CartesianGrid strokeDasharray="3 3" stroke="#27272A" horizontal={false} />
-                                            <XAxis type="number" stroke="#71717A" fontSize={11} unit="h" />
-                                            <YAxis dataKey="name" type="category" stroke="#E4E4E7" fontSize={11} width={80} tick={{ fill: '#E4E4E7' }} />
-                                            <Tooltip content={<CustomTimeTooltip />} />
-                                            <Bar
-                                                dataKey="hours"
-                                                name="Working Duration"
-                                                radius={[0, 6, 6, 0]}
-                                                cursor="pointer"
-                                                onClick={(data) => {
-                                                    if (data?.payload?.userId) setSelectedTrendUser(String(data.payload.userId));
-                                                }}
-                                            >
-                                                {memberActivityData.map((entry, index) => (
-                                                    <Cell
-                                                        key={`cell-${index}`}
-                                                        fill={String(entry.userId) === String(selectedTrendUser) ? COLORS.secondary : index === 0 ? COLORS.primary : '#3F3F4E'}
-                                                    />
-                                                ))}
-                                            </Bar>
-                                        </BarChart>
-                                    </ResponsiveContainer>
-                                ) : (
-                                    <ChartEmptyState message="No recorded contribution hours in this time window" />
-                                )}
-                            </ChartCard>
-
-                            {/* A2. CONTRIBUTION TREND OVER TIME */}
-                            <ChartCard
-                                title="Contribution Trend Over Time"
-                                category="Timeline Analytics"
-                                index={1}
-                                extraHeader={
-                                    <select
-                                        value={selectedTrendUser}
-                                        onChange={(e) => setSelectedTrendUser(e.target.value)}
-                                        className="bg-black text-xs text-white font-bold px-3 py-1.5 rounded-lg focus:outline-none shadow-sm cursor-pointer"
-                                    >
-                                        <option value="all">Team Total</option>
-                                        {memberActivityData.map(m => (
-                                            <option key={m.userId || m.name} value={m.userId}>{m.name}</option>
-                                        ))}
-                                    </select>
-                                }
-                            >
-                                {contributionTrendData.length > 0 ? (
-                                    <ResponsiveContainer width="100%" height={260}>
-                                        <LineChart data={contributionTrendData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
-                                            <CartesianGrid strokeDasharray="3 3" stroke="#1f1f23" />
-                                            <XAxis dataKey="date" stroke="#71717A" fontSize={11} />
-                                            <YAxis stroke="#71717A" fontSize={11} unit="h" />
-                                            <Tooltip content={<CustomTimeTooltip />} />
-                                            <Line
-                                                type="monotone"
-                                                dataKey="hours"
-                                                name="Time Logged"
-                                                stroke={selectedTrendUser === 'all' ? COLORS.primary : COLORS.secondary}
-                                                strokeWidth={3}
-                                                dot={{ r: 4, fill: '#0a0a0a', strokeWidth: 2 }}
-                                                activeDot={{ r: 6, fill: COLORS.secondary, stroke: '#fff' }}
-                                            />
-                                        </LineChart>
-                                    </ResponsiveContainer>
-                                ) : (
-                                    <ChartEmptyState message="No trend data points found for selected filter" />
-                                )}
-                            </ChartCard>
-                        </div>
-
-                        {/* A3. IDLE MEMBER WATCHLIST (DISTINCT FLAGGED TABLE COMPONENT) */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.3, delay: 0.1 }}
-                            className="bg-[#0a0a0a] rounded-2xl p-6 shadow-2xl relative overflow-hidden"
-                        >
-                            <div className="flex items-center justify-between mb-5 pb-2">
-                                <div>
-                                    <span className="text-[10px] uppercase tracking-widest font-extrabold text-[#D9A441] font-mono">Risk & Engagement</span>
-                                    <h3 className="text-base font-bold text-white mt-1">Idle Member Watchlist</h3>
-                                </div>
-                                <span className="px-3 py-1.5 rounded-lg bg-black text-[#D9A441] text-xs font-mono font-bold shadow-inner">
-                                    Threshold: {timeRange === 'all' ? '30+ Days Inactive' : `${timeRange} Days Inactive`}
-                                </span>
+                    {/* IDLE MEMBER WATCHLIST */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3, delay: 0.1 }}
+                        className="bg-[#0a0a0a] rounded-2xl p-6 shadow-2xl relative overflow-hidden"
+                    >
+                        <div className="flex items-center justify-between mb-5 pb-2">
+                            <div>
+                                <span className="text-[10px] uppercase tracking-widest font-extrabold text-[#D9A441] font-mono">Risk & Engagement</span>
+                                <h3 className="text-base font-bold text-white mt-1">Idle Member Watchlist</h3>
                             </div>
-                            {idleMembers.length > 0 ? (
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                                    {idleMembers.map((member, idx) => {
-                                        const daysIdle = member.lastActive
-                                            ? Math.floor((Date.now() - new Date(member.lastActive).getTime()) / (1000 * 3600 * 24))
-                                            : null;
-                                        return (
-                                            <div
-                                                key={member.userId || idx}
-                                                className="bg-black hover:bg-[#121212] p-5 rounded-xl flex items-center justify-between gap-3 transition-colors shadow-sm"
-                                            >
-                                                <div className="min-w-0">
-                                                    <div className="text-sm font-bold text-white truncate">{member.name || 'Member'}</div>
-                                                    <div className="text-xs text-zinc-500 capitalize font-medium mt-0.5">{member.role || 'Contributor'} • {member.email}</div>
+                            <span className="px-3 py-1.5 rounded-lg bg-black text-[#D9A441] text-xs font-mono font-bold shadow-inner">
+                                Threshold: {timeRange === 'all' ? '30+ Days Inactive' : `${timeRange} Days Inactive`}
+                            </span>
+                        </div>
+                        {idleMembers.length > 0 ? (
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                {idleMembers.map((member, idx) => {
+                                    const daysIdle = member.lastActive
+                                        ? Math.floor((Date.now() - new Date(member.lastActive).getTime()) / (1000 * 3600 * 24))
+                                        : null;
+                                    return (
+                                        <div
+                                            key={member.userId || idx}
+                                            className="bg-black hover:bg-[#121212] p-5 rounded-xl flex items-center justify-between gap-3 transition-colors shadow-sm"
+                                        >
+                                            <div className="min-w-0">
+                                                <div className="text-sm font-bold text-white truncate">{member.name || 'Member'}</div>
+                                                <div className="text-xs text-zinc-500 capitalize font-medium mt-0.5">{member.role || 'Contributor'} • {member.email}</div>
+                                            </div>
+                                            <div className="text-right shrink-0">
+                                                <div className="text-xs font-black font-mono text-[#D9A441]">
+                                                    {daysIdle !== null ? `Idle ${daysIdle}d` : 'No history'}
                                                 </div>
-                                                <div className="text-right shrink-0">
-                                                    <div className="text-xs font-black font-mono text-[#D9A441]">
-                                                        {daysIdle !== null ? `Idle ${daysIdle}d` : 'No history'}
-                                                    </div>
-                                                    <div className="text-[10px] text-zinc-600 mt-0.5">
-                                                        {member.lastActive ? new Date(member.lastActive).toLocaleDateString() : 'Never logged'}
-                                                    </div>
+                                                <div className="text-[10px] text-zinc-600 mt-0.5">
+                                                    {member.lastActive ? new Date(member.lastActive).toLocaleDateString() : 'Never logged'}
                                                 </div>
                                             </div>
-                                        );
-                                    })}
-                                </div>
-                            ) : (
-                                <div className="w-full py-8 text-center bg-black rounded-xl text-emerald-400 font-medium text-xs shadow-inner">
-                                    ✓ All active team members have recorded contributions within this operational window. Zero idle anomalies detected.
-                                </div>
-                            )}
-                        </motion.div>
-                    </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        ) : (
+                            <div className="w-full py-8 text-center bg-black rounded-xl text-emerald-400 font-medium text-xs shadow-inner">
+                                ✓ All active team members have recorded contributions within this operational window. Zero idle anomalies detected.
+                            </div>
+                        )}
+                    </motion.div>
 
                     {/* 4. CHARTS GRID — SECTION B: ISSUE ANALYSIS */}
                     <div className="space-y-4 pt-4">

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import BASE_URL from '../../Pages/auth/baseURL';
+import AlertModal from '../PROJECT-MANAGER/AlertModal';
+import DeleteConfirmModal from '../PROJECT-MANAGER/DeleteConfirmModal';
 
 const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, onScheduleAdded, onScheduleUpdated, onScheduleDeleted }) => {
 
@@ -35,6 +37,8 @@ const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, on
     });
 
     const [loading, setLoading] = useState(false);
+    const [alertData, setAlertData] = useState(null);
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
     useEffect(() => {
         // If they select a goal but haven't typed a title, auto-fill title
@@ -60,22 +64,26 @@ const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, on
             onClose();
         } catch (error) {
             console.error("Failed to save schedule", error);
-            alert("Failed to save schedule. Please check the inputs.");
+            setAlertData({ type: 'error', message: "Failed to save schedule. Please check the inputs." });
         } finally {
             setLoading(false);
         }
     };
 
-    const handleDelete = async () => {
-        if (!window.confirm("Are you sure you want to delete this schedule?")) return;
+    const handleDelete = () => {
+        setShowDeleteConfirm(true);
+    };
+
+    const confirmDelete = async () => {
         setLoading(true);
         try {
             await axios.delete(`${BASE_URL}/schedules/${scheduleToEdit._id}`, { withCredentials: true });
             onScheduleDeleted(scheduleToEdit._id);
+            setShowDeleteConfirm(false);
             onClose();
         } catch (error) {
             console.error("Failed to delete schedule", error);
-            alert("Failed to delete schedule.");
+            setAlertData({ type: 'error', message: "Failed to delete schedule." });
             setLoading(false);
         }
     };
@@ -209,6 +217,22 @@ const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, on
                     </div>
                 </div>
             </div>
+            
+            <AlertModal
+                isOpen={!!alertData}
+                onClose={() => setAlertData(null)}
+                type={alertData?.type || 'error'}
+                message={alertData?.message}
+            />
+
+            <DeleteConfirmModal
+                isOpen={showDeleteConfirm}
+                onClose={() => setShowDeleteConfirm(false)}
+                onConfirm={confirmDelete}
+                itemType="Schedule"
+                itemName={scheduleToEdit?.title}
+                loading={loading}
+            />
         </div>
     );
 };

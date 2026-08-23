@@ -8,7 +8,6 @@ import TeamMembersPanel from './TeamMembersPanel';
 import TeamSettingsPanel from './TeamSettingsPanel';
 import ProjectListView from '../Projects/ProjectListView';
 import ProjectManager from '../../Project-Manager';
-import TimerWidget from '../TimerWidget';
 import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
 import { getVanityProjectUrl } from '../../../utils/vanityUrls';
@@ -200,7 +199,6 @@ const TeamDetail = ({ teamId, onBack }) => {
                     <ProjectManager teamId={teamId} />
                 )}
             </div>
-            <TimerWidget teamId={teamId} inline={false} />
             <DeleteConfirmModal
                 isOpen={isDeleteModalOpen}
                 onClose={() => setIsDeleteModalOpen(false)}

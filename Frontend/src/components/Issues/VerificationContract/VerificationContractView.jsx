@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { generateContract, getCurrentContract, approveContract, updateContract } from "../../../api/verificationContract.api";
+import { generateContract, getCurrentContract, approveContract, updateContract, createManualContract, deleteContract } from "../../../api/verificationContract.api";
 import { motion, AnimatePresence } from 'framer-motion';
-import { Loader2, CheckCircle2, AlertTriangle, ChevronDown, ChevronUp, History, PenLine } from 'lucide-react';
+import { Loader2, CheckCircle2, AlertTriangle, ChevronDown, ChevronUp, History, PenLine, Trash2 } from 'lucide-react';
 import ContractEditor from "./ContractEditor";
+import DeleteConfirmModal from "../../../Pages/PROJECT-MANAGER/DeleteConfirmModal";
 
 const VerificationContractView = ({ teamId, issueId, myRole }) => {
   const [contract, setContract] = useState(null);
@@ -13,6 +14,8 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isApproving, setIsApproving] = useState(false);
+  const [notIssued, setNotIssued] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   useEffect(() => {
     if (cooldown > 0) {
@@ -25,7 +28,13 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
     try {
       setLoading(true);
       const data = await getCurrentContract(teamId, issueId);
-      setContract(data.contract || null);
+      if (data.notIssued) {
+        setNotIssued(true);
+        setContract(null);
+      } else {
+        setNotIssued(false);
+        setContract(data.contract || null);
+      }
       setError(null);
     } catch (err) {
       setError("Failed to fetch contract.");
@@ -59,9 +68,9 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
             setContract(data.contract);
             setError(null);
             setLoading(false);
-          } else if (attempts < 10) {
+          } else if (attempts < 15) {
             attempts++;
-            setTimeout(poll, 3000); // Poll every 3s up to 10 times
+            setTimeout(poll, 3000); // Poll every 3s up to 15 times (45s total)
           } else {
             setContract(null);
             setLoading(false);
@@ -110,11 +119,49 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
     }
   };
 
+  const handleCreateManual = async () => {
+    try {
+      setLoading(true);
+      await createManualContract(teamId, issueId);
+      await fetchContract();
+    } catch (err) {
+      setError(err.response?.data?.error || "Failed to create manual contract.");
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = () => {
+    setShowDeleteConfirm(true);
+  };
+
+  const confirmDelete = async () => {
+    try {
+      setLoading(true);
+      await deleteContract(teamId, issueId);
+      await fetchContract();
+      setShowDeleteConfirm(false);
+    } catch (err) {
+      setError(err.response?.data?.error || "Failed to delete contract.");
+      setLoading(false);
+    }
+  };
+
   if (loading && !contract) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-zinc-400">
         <Loader2 className="w-6 h-6 animate-spin mb-4 text-zinc-500" />
         <p className="text-sm">Retrieving Verification Contract...</p>
+      </div>
+    );
+  }
+
+  if (notIssued || (!contract && myRole !== 'admin' && myRole !== 'leader')) {
+    return (
+      <div className="bg-zinc-900/50 rounded-xl p-8 border border-zinc-800/50 flex flex-col items-center text-center">
+        <h3 className="text-lg font-medium text-zinc-200 mb-2">Verification Contract Not Issued</h3>
+        <p className="text-sm text-zinc-400 max-w-md">
+          The verification contract for this issue has not been issued or approved yet.
+        </p>
       </div>
     );
   }
@@ -126,19 +173,22 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
         <p className="text-sm text-zinc-400 max-w-md mb-6">
           A verification contract defines exactly what must be true for this issue to be considered complete.
         </p>
-        {myRole === 'admin' || myRole === 'leader' ? (
+        <div className="flex gap-4">
           <button
             onClick={handleGenerate}
             disabled={loading || cooldown > 0}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${loading || cooldown > 0 ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-zinc-100 text-zinc-900 hover:bg-white'}`}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${loading || cooldown > 0 ? 'bg-[#0a0a0a] text-zinc-500 cursor-not-allowed' : 'bg-white text-black hover:bg-zinc-200'}`}
           >
-            {loading ? "Generating..." : cooldown > 0 ? `Wait ${cooldown}s...` : "Generate Contract"}
+            {loading ? "Generating..." : cooldown > 0 ? `Wait ${cooldown}s...` : "Generate with AI"}
           </button>
-        ) : (
-          <p className="text-sm font-medium text-amber-500/80 bg-amber-500/10 px-4 py-2 rounded-lg border border-amber-500/20">
-            Only Project Managers (Admin/Leader) can generate the Verification Contract.
-          </p>
-        )}
+          <button
+            onClick={handleCreateManual}
+            disabled={loading}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${loading ? 'bg-[#0a0a0a] text-zinc-500 cursor-not-allowed border-none' : 'bg-[#0a0a0a] text-white hover:bg-zinc-800 border-none'}`}
+          >
+            Create Blank Contract
+          </button>
+        </div>
       </div>
     );
   }
@@ -160,12 +210,18 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
     version,
     status,
     readinessScore,
+    confidence,
+    summary,
+    preconditions,
     requirements,
     checkpoints,
     edgeCases,
-    evidenceRequirements,
+    expectedBehaviors,
     testExpectations,
-    ambiguities
+    evidenceRequirements,
+    verificationRules,
+    ambiguities,
+    customFields
   } = contract;
 
   return (
@@ -186,13 +242,19 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
             </span>
           </div>
           <p className="text-sm text-zinc-500">
-            Defines the exact requirements and evidence needed to verify this issue.
+            {summary || "Defines the exact requirements and evidence needed to verify this issue."}
           </p>
         </div>
 
-        <div className="flex flex-col items-end">
-          <div className="text-3xl font-light text-zinc-100 mb-1">{readinessScore}%</div>
-          <div className="text-xs text-zinc-500 uppercase tracking-wider">Readiness</div>
+        <div className="flex gap-6 items-end">
+          <div className="flex flex-col items-end">
+            <div className="text-3xl font-light text-zinc-100 mb-1">{confidence || 0}%</div>
+            <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Confidence</div>
+          </div>
+          <div className="flex flex-col items-end">
+            <div className="text-3xl font-light text-zinc-100 mb-1">{readinessScore || 0}%</div>
+            <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Readiness</div>
+          </div>
         </div>
       </div>
 
@@ -213,6 +275,73 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
               ))}
             </ul>
           </div>
+        )}
+
+        {/* Preconditions */}
+        {preconditions && preconditions.length > 0 && (
+          <section>
+            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-4">Preconditions</h3>
+            <ul className="list-disc list-inside space-y-1">
+              {preconditions.map((pc, idx) => (
+                <li key={idx} className="text-sm text-zinc-300">{pc}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* Requirements */}
+        {requirements && requirements.length > 0 && (
+          <section>
+            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-4">Requirements</h3>
+            <div className="space-y-3">
+              {requirements.map((req, idx) => (
+                <div key={idx} className="bg-zinc-900/30 rounded-lg p-4 border border-zinc-800/30">
+                  <div className="flex justify-between items-start mb-2">
+                    <span className="text-sm font-medium text-zinc-200">{req.description}</span>
+                    <span className={`text-xs px-2 py-0.5 rounded-full ${req.priority === 'Required' ? 'bg-red-500/10 text-red-400' : 'bg-zinc-800 text-zinc-400'}`}>
+                      {req.priority || 'Suggested'}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 mt-3 text-xs">
+                    {req.expectedOutcome && (
+                      <div>
+                        <span className="text-zinc-500 block mb-1">Expected Outcome</span>
+                        <span className="text-zinc-300">{req.expectedOutcome}</span>
+                      </div>
+                    )}
+                    {req.verificationMethod && (
+                      <div>
+                        <span className="text-zinc-500 block mb-1">Verification Method</span>
+                        <span className="text-zinc-300">{req.verificationMethod}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Expected Behaviors */}
+        {expectedBehaviors && expectedBehaviors.length > 0 && (
+          <section>
+            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-4">Expected Behaviors</h3>
+            <div className="grid gap-3">
+              {expectedBehaviors.map((eb, idx) => (
+                <div key={idx} className="flex gap-4 p-3 bg-zinc-900/40 rounded-lg border border-zinc-800/50 text-sm">
+                  <div className="flex-1">
+                    <span className="text-zinc-500 block text-xs mb-1">Condition</span>
+                    <span className="text-zinc-300">{eb.condition}</span>
+                  </div>
+                  <div className="w-px bg-zinc-800"></div>
+                  <div className="flex-1">
+                    <span className="text-zinc-500 block text-xs mb-1">Expected Behavior</span>
+                    <span className="text-zinc-300">{eb.expectedBehavior}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
         )}
 
         {/* Checkpoints */}
@@ -319,6 +448,38 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
           </div>
         </section>
 
+        {/* Verification Rules */}
+        {verificationRules && verificationRules.length > 0 && (
+          <section>
+            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-4">Verification Rules</h3>
+            <div className="space-y-2">
+              {verificationRules.map((vr, idx) => (
+                <div key={idx} className="flex justify-between items-center py-2 px-4 bg-zinc-900/30 rounded-lg border border-zinc-800/30 text-sm">
+                  <span className="text-zinc-300 font-mono text-xs">{vr.type}</span>
+                  <span className={`text-xs ${vr.mandatory ? 'text-red-400' : 'text-zinc-500'}`}>
+                    {vr.mandatory ? 'Mandatory' : 'Optional'}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Custom Fields */}
+        {customFields && customFields.length > 0 && (
+          <section>
+            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-4">Custom Fields</h3>
+            <div className="grid grid-cols-2 gap-4">
+              {customFields.map((cf, idx) => (
+                <div key={idx} className="bg-zinc-900/30 rounded-lg p-4 border border-zinc-800/30">
+                  <span className="block text-xs text-zinc-500 mb-1">{cf.key}</span>
+                  <span className="block text-sm text-zinc-300">{cf.value}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
       </div>
 
       {/* Footer Actions */}
@@ -342,6 +503,17 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
           >
             <PenLine className="w-4 h-4" />
           </button>
+          
+          {(myRole === 'admin' || myRole === 'leader') && (status === 'DRAFT' || status === 'REVIEW_REQUIRED') && (
+            <button 
+              onClick={handleDelete}
+              className="p-2 text-zinc-400 hover:text-red-400 hover:bg-red-500/10 rounded transition-colors"
+              title="Delete Contract"
+            >
+              <Trash2 className="w-4 h-4" />
+            </button>
+          )}
+
           {(myRole === 'admin' || myRole === 'leader') && (
             <button 
               onClick={handleGenerate}
@@ -370,6 +542,15 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
           )}
         </div>
       </div>
+      
+      <DeleteConfirmModal
+        isOpen={showDeleteConfirm}
+        onClose={() => setShowDeleteConfirm(false)}
+        onConfirm={confirmDelete}
+        itemType="Verification Contract"
+        itemName="Draft Contract"
+        loading={loading}
+      />
     </div>
   );
 };

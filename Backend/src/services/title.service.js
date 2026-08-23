@@ -57,20 +57,23 @@ async function improveTitleDraft(title, context = "", type = "", projectId = "")
   content = content.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
 
   // Qwen sometimes outputs multiple JSON blocks separated by conversational text.
-  // We extract the LAST block by finding the last occurrence of our expected root key.
-  const lastIndex = content.lastIndexOf('"originalTitle"');
-  if (lastIndex !== -1) {
-    const startBrace = content.lastIndexOf('{', lastIndex);
+  // We extract the LAST block by finding the last occurrence of our expected root key ("originalTitle":).
+  const rootKeyMatches = [...content.matchAll(/"originalTitle"\s*:/g)];
+  if (rootKeyMatches.length > 0) {
+    const lastMatch = rootKeyMatches[rootKeyMatches.length - 1];
+    const startBrace = content.lastIndexOf('{', lastMatch.index);
     if (startBrace !== -1) {
       content = content.substring(startBrace);
-      const endBrace = content.lastIndexOf('}');
-      if (endBrace !== -1) {
-        content = content.substring(0, endBrace + 1);
-      }
     }
   } else {
     // Fallback if key not found: strip markdown blocks
-    content = content.replace(/^```json\n?/i, "").replace(/\n?```$/i, "").trim();
+    content = content.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/i, "").trim();
+  }
+
+  // Ensure we strip trailing conversational text after the final closing brace
+  const endBrace = content.lastIndexOf('}');
+  if (endBrace !== -1) {
+    content = content.substring(0, endBrace + 1);
   }
 
   const { jsonrepair } = require('jsonrepair');

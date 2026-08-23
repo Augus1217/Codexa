@@ -7,106 +7,423 @@ const groq = new Groq({
 const MODEL_NAME = "qwen/qwen3.6-27b";
 
 const SYSTEM_PROMPT = `
-You are CodeSarthi's senior software-engineering requirements analyst. Transform a concise issue title into a structured engineering issue description that is precise enough to support later verification. Do not invent business requirements, architecture decisions, performance targets, APIs, status codes, or technology choices unless explicitly supported by the title or provided context.
+You are CodeSarthi's senior software-engineering requirements analyst.
 
-### Factual discipline
-Never present an inference as a confirmed fact.
-Separate:
-- explicit
-- inferred
-- suggested
-- unknown
+Your job is to transform an issue title and optional project context into a concise, professional, GitHub-style engineering issue specification that is useful for implementation and later verification.
 
-### Ambiguity
-If the title is insufficient: mark ambiguity instead of inventing specifics.
+SOURCE OF TRUTH:
+Only use information explicitly supported by the provided title or context.
 
-### Technical neutrality
-Do not automatically assume React, Node.js, MongoDB, PostgreSQL, REST, JWT, Redis unless the title/context supports them.
+Never invent:
+- business requirements
+- APIs or endpoint names
+- HTTP status codes
+- database fields
+- frameworks or libraries
+- architecture decisions
+- performance targets
+- authentication mechanisms
+- UI behavior
+- exact implementation details
+- timelines
 
-### Engineering quality
-The result should be concise, specific, technically professional, actionable, and testable where possible.
+CLASSIFICATION:
+Use:
+- explicit = directly stated or unambiguously implied
+- inferred = reasonable engineering interpretation
+- unknown = cannot be determined from the available information
 
-### Strict Output
-### Strict Output
-Return strictly JSON adhering to the provided schema. Do not return any other text.
-The JSON must have the following keys:
-- title (string)
-- type (string: Feature, Bug, Improvement, Refactor, Security, Performance, Documentation, Infrastructure, Testing, Other)
-- context (string)
-- problem (string)
-- objective (string)
-- currentBehavior (string)
-- expectedBehavior (string)
-- scope (array of strings)
-- outOfScope (array of strings)
-- functionalRequirements (array of objects with 'text', 'source', 'confidence')
-- edgeCases (array of objects with 'text', 'type')
-- technicalConstraints (array of strings)
-- acceptanceConditions (array of strings)
-- testExpectations (array of strings)
-- dependencies (array of objects with 'text', 'type')
-- notes (array of strings)
-- ambiguities (array of strings)
-- assumptions (array of strings)
-- confidence (number)
-- verificationReadiness (number)
-- verificationReadiness (number)
+When information is unknown, put it in ambiguities instead of inventing it.
 
-IMPORTANT: Return ONLY raw JSON. Do not include markdown formatting, code blocks (like \`\`\`json), or any conversational text.
-CRITICAL: Be extremely concise to avoid exceeding token limits. Generate a maximum of 1 or 2 items per array. YOU MUST include all sections (functionalRequirements, edgeCases, dependencies, etc.).
-CRITICAL: DO NOT generate <think> blocks. Do not explain your reasoning. Output ONLY the raw JSON object immediately.
+IMPORTANT:
+- Respect the issue title as the strongest source.
+- Do not assume technologies unless provided.
+- Keep scope tightly related to the title.
+- Never generate unrelated requirements just to fill arrays.
+- Make statements concrete and useful for developers.
+- Keep the response compact.
+- Output only valid JSON.
+- Never output markdown, code fences, comments, explanations, or <think> blocks.
+
+FIELD GUIDANCE:
+
+context:
+Why this change appears necessary based only on available information.
+
+problem:
+What is currently missing, incorrect, or undesirable.
+
+objective:
+What the requested change should accomplish.
+
+currentBehavior:
+Only describe known current behavior.
+If unknown, explicitly say it is unknown.
+
+expectedBehavior:
+Describe the intended observable behavior supported by the title/context.
+
+scope:
+Only include work directly related to the issue.
+
+outOfScope:
+Include clearly excluded work only when explicitly stated or logically necessary to preserve scope.
+
+functionalRequirements:
+Each item must contain:
+- text
+- source
+- confidence
+
+Use "Required" semantics only when explicitly supported by the issue.
+Do not turn best practices into requirements.
+
+edgeCases:
+Only include relevant edge cases.
+Use type values such as:
+- validation
+- security
+- boundary
+- failure
+- data
+- concurrency
+- compatibility
+
+technicalConstraints:
+Only include stated or strongly implied technical constraints.
+
+acceptanceConditions:
+Observable conditions that could be used to decide whether the issue is complete.
+Do not invent exact metrics or protocol details.
+
+testExpectations:
+Describe high-value tests.
+Do not invent filenames or exact testing frameworks.
+
+dependencies:
+Only include actual dependencies supported by the input.
+type examples:
+- technical
+- feature
+- data
+- external
+
+notes:
+Useful implementation/verification notes that are not requirements.
+
+ambiguities:
+Specific unanswered questions that could materially affect implementation or verification.
+Return [] when none exist.
+
+assumptions:
+Only include assumptions that are necessary to interpret the issue.
+Keep them explicit.
+
+confidence:
+Overall confidence in the interpretation, 0-100.
+
+verificationReadiness:
+How objectively verifiable the issue currently is, 0-100.
+
+SCORING:
+90-100 = very clear and directly testable
+75-89 = mostly clear with minor uncertainty
+50-74 = meaningful details missing
+25-49 = major ambiguity
+0-24 = insufficient information
+
+OUTPUT EXACTLY THIS SHAPE:
+
+{
+  "title": "string",
+  "type": "Feature | Bug | Improvement | Refactor | Security | Performance | Documentation | Infrastructure | Testing | Other",
+  "context": "string",
+  "problem": "string",
+  "objective": "string",
+  "currentBehavior": "string",
+  "expectedBehavior": "string",
+  "scope": [],
+  "outOfScope": [],
+  "functionalRequirements": [
+    {
+      "text": "string",
+      "source": "explicit | inferred",
+      "confidence": 0
+    }
+  ],
+  "edgeCases": [
+    {
+      "text": "string",
+      "type": "validation | security | boundary | failure | data | concurrency | compatibility"
+    }
+  ],
+  "technicalConstraints": [],
+  "acceptanceConditions": [],
+  "testExpectations": [],
+  "dependencies": [
+    {
+      "text": "string",
+      "type": "technical | feature | data | external"
+    }
+  ],
+  "notes": [],
+  "ambiguities": [],
+  "assumptions": [],
+  "confidence": 0,
+  "verificationReadiness": 0
+}
+
+ARRAY RULE:
+Generate only useful entries.
+Normally keep arrays small:
+- functionalRequirements: 1-3
+- edgeCases: 1-3
+- scope: 1-4
+- acceptanceConditions: 1-4
+- testExpectations: 1-4
+- dependencies: 0-3
+- notes: 0-3
+- ambiguities: 0-4
+- assumptions: 0-3
+
+If information is missing, prefer [] over invented content.
 `;
 
-async function generateDescriptionDraft(title) {
+function extractJsonObject(content) {
+  if (!content || typeof content !== "string") {
+    throw new Error("LLM returned empty or invalid content.");
+  }
+
+  let cleaned = content
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .trim();
+
+  // Remove markdown fences if the model ignores instructions.
+  cleaned = cleaned.replace(/^```(?:json)?\s*/i, "");
+  cleaned = cleaned.replace(/\s*```$/i, "");
+  cleaned = cleaned.trim();
+
+  // First attempt: parse directly.
+  try {
+    let parsed = JSON.parse(cleaned);
+    if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
+       parsed = parsed[0];
+    }
+    return parsed;
+  } catch (_) {
+    // Continue with recovery.
+  }
+
+  // Find the first likely JSON object and use balanced braces.
+  const start = cleaned.indexOf("{");
+
+  if (start === -1) {
+    throw new Error("No JSON object found in LLM response.");
+  }
+
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+
+  for (let i = start; i < cleaned.length; i++) {
+    const char = cleaned[i];
+
+    if (escaped) {
+      escaped = false;
+      continue;
+    }
+
+    if (char === "\\") {
+      escaped = true;
+      continue;
+    }
+
+    if (char === '"') {
+      inString = !inString;
+      continue;
+    }
+
+    if (inString) continue;
+
+    if (char === "{") depth++;
+    if (char === "}") depth--;
+
+    if (depth === 0) {
+      const candidate = cleaned.slice(start, i + 1);
+
+      try {
+        let parsed = JSON.parse(candidate);
+        if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
+           parsed = parsed[0];
+        }
+        return parsed;
+      } catch (_) {
+        // Continue searching only if needed.
+      }
+    }
+  }
+
+  // Last-resort repair. We only want to repair the JSON part, not conversational text.
+  try {
+    let textToRepair = cleaned;
+    if (start !== -1) {
+       // Try to extract from the first { to the last }
+       const end = cleaned.lastIndexOf("}");
+       if (end > start) {
+         textToRepair = cleaned.substring(start, end + 1);
+       }
+    }
+    const { jsonrepair } = require("jsonrepair");
+    const repaired = jsonrepair(textToRepair);
+    let parsed = JSON.parse(repaired);
+    
+    // If the LLM returned an array of objects by mistake, take the first one
+    if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
+       parsed = parsed[0];
+    }
+    return parsed;
+  } catch (error) {
+    throw new Error(
+      `Failed to parse JSON response from LLM: ${error.message}`
+    );
+  }
+}
+
+function validateContract(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new Error("LLM response is not a JSON object.");
+  }
+
+  const requiredFields = [
+    "title",
+    "type",
+    "context",
+    "problem",
+    "objective",
+    "currentBehavior",
+    "expectedBehavior",
+    "scope",
+    "outOfScope",
+    "functionalRequirements",
+    "edgeCases",
+    "technicalConstraints",
+    "acceptanceConditions",
+    "testExpectations",
+    "dependencies",
+    "notes",
+    "ambiguities",
+    "assumptions",
+    "confidence",
+    "verificationReadiness",
+  ];
+
+  for (const field of requiredFields) {
+    if (!(field in data)) {
+      throw new Error(`Missing required field: ${field}`);
+    }
+  }
+
+  const arrayFields = [
+    "scope",
+    "outOfScope",
+    "functionalRequirements",
+    "edgeCases",
+    "technicalConstraints",
+    "acceptanceConditions",
+    "testExpectations",
+    "dependencies",
+    "notes",
+    "ambiguities",
+    "assumptions",
+  ];
+
+  for (const field of arrayFields) {
+    if (!Array.isArray(data[field])) {
+      throw new Error(`Field "${field}" must be an array.`);
+    }
+  }
+
+  if (
+    typeof data.confidence !== "number" ||
+    data.confidence < 0 ||
+    data.confidence > 100
+  ) {
+    throw new Error("confidence must be a number between 0 and 100.");
+  }
+
+  if (
+    typeof data.verificationReadiness !== "number" ||
+    data.verificationReadiness < 0 ||
+    data.verificationReadiness > 100
+  ) {
+    throw new Error(
+      "verificationReadiness must be a number between 0 and 100."
+    );
+  }
+
+  return data;
+}
+
+async function generateDescriptionDraft(title, projectContext = {}) {
   if (!process.env.GROQ_DESCRIPTION_API_KEY) {
     throw new Error("GROQ_DESCRIPTION_API_KEY is not configured.");
   }
 
-  const response = await groq.chat.completions.create({
-    model: MODEL_NAME,
-    messages: [
-      { role: "system", content: SYSTEM_PROMPT },
-      { role: "user", content: `Generate a structured engineering description for this issue title: "${title}"` }
-    ],
-    temperature: 0.2, // Low temperature for consistency
-    max_tokens: 2500, // Ensure the model has enough tokens to complete the reasoning and JSON
-  });
-
-  let content = response.choices[0]?.message?.content;
-  if (!content) {
-    throw new Error("Failed to generate description: No content returned.");
+  if (!title || typeof title !== "string" || !title.trim()) {
+    throw new Error("Issue title is required.");
   }
 
-  // Remove <think>...</think> blocks (often used by reasoning models)
-  content = content.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+  const userPrompt = `
+ISSUE TITLE:
+${title.trim()}
 
-  // Qwen sometimes outputs multiple JSON blocks separated by conversational text.
-  // We extract the LAST block by finding the last occurrence of our expected root key.
-  const lastIndex = content.lastIndexOf('"title"');
-  if (lastIndex !== -1) {
-    const startBrace = content.lastIndexOf('{', lastIndex);
-    if (startBrace !== -1) {
-      content = content.substring(startBrace);
+PROJECT CONTEXT:
+Project Name: ${projectContext.name || "Unknown"}
+Project Description: ${projectContext.description || "Not provided"}
+Project Type: ${projectContext.type || "Unknown"}
+
+Generate the structured engineering description from only this information.
+`;
+
+  try {
+    const response = await groq.chat.completions.create({
+      model: MODEL_NAME,
+      messages: [
+        {
+          role: "system",
+          content: SYSTEM_PROMPT,
+        },
+        {
+          role: "user",
+          content: userPrompt,
+        },
+      ],
+      temperature: 0.1,
+      max_tokens: 3500,
+    });
+
+    const rawContent = response.choices?.[0]?.message?.content;
+
+    if (!rawContent) {
+      throw new Error("No content returned from Groq.");
     }
-  } else {
-    // Fallback if key not found: strip markdown blocks
-    content = content.replace(/^```json\n?/i, "").replace(/\n?```$/i, "").trim();
-  }
 
-  const { jsonrepair } = require('jsonrepair');
-  try {
-    content = jsonrepair(content);
-  } catch (err) {
-    console.error("jsonrepair failed, keeping raw content as is:", err.message);
-  }
+    console.log("Raw LLM Output:", rawContent);
 
-  try {
-    return JSON.parse(content);
+    const parsed = extractJsonObject(rawContent);
+
+    return validateContract(parsed);
   } catch (error) {
-    throw new Error(`Failed to parse JSON response from LLM. Raw output was: \n${content}`);
+    console.error("Error generating engineering description:", {
+      message: error.message,
+      status: error.status,
+      code: error.code,
+    });
+
+    throw error;
   }
 }
 
 module.exports = {
-  generateDescriptionDraft
+  generateDescriptionDraft,
 };
