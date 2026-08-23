@@ -128,7 +128,7 @@ async function getTeamDetails(req, res) {
 async function updateTeam(req, res) {
   try {
     const { name, description, logo } = req.body;
-    const team = await Team.findByIdAndUpdate(req.params.teamId, { name, description, logo }, { new: true });
+    const team = await Team.findByIdAndUpdate(req.params.teamId, { name, description, logo }, { returnDocument: 'after' });
     res.json({ team });
   } catch (err) {
     return handleRouteError(err, res);
@@ -149,7 +149,7 @@ async function archiveTeam(req, res) {
 async function generateInviteCode(req, res) {
   try {
     const newCode = nanoid(8);
-    const team = await Team.findByIdAndUpdate(req.params.teamId, { inviteCode: newCode }, { new: true });
+    const team = await Team.findByIdAndUpdate(req.params.teamId, { inviteCode: newCode }, { returnDocument: 'after' });
     res.json({ inviteCode: team.inviteCode });
   } catch (err) {
     return handleRouteError(err, res);
@@ -415,7 +415,7 @@ async function updateMemberRole(req, res) {
     const member = await TeamMember.findOneAndUpdate(
       { teamId, userId, status: 'active' },
       { role },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!member) {
       return res.status(404).json({ error: 'Active member not found.' });
@@ -501,7 +501,7 @@ async function uploadTeamLogo(req, res) {
     const team = await Team.findByIdAndUpdate(
       teamId,
       { logo: cloud.secure_url },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     res.json({

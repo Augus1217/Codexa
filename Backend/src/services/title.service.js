@@ -45,7 +45,7 @@ async function improveTitleDraft(title, context = "", type = "", projectId = "")
       { role: "user", content: userContent }
     ],
     temperature: 0.2,
-    max_tokens: 8000,
+    max_tokens: 2000,
   });
 
   let content = response.choices[0]?.message?.content;
@@ -56,13 +56,28 @@ async function improveTitleDraft(title, context = "", type = "", projectId = "")
   // Remove <think>...</think> blocks (often used by reasoning models)
   content = content.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
 
-  // Extract JSON object bounded by first { and last }
-  const jsonMatch = content.match(/\{[\s\S]*\}/);
-  if (jsonMatch) {
-    content = jsonMatch[0];
+  // Qwen sometimes outputs multiple JSON blocks separated by conversational text.
+  // We extract the LAST block by finding the last occurrence of our expected root key.
+  const lastIndex = content.lastIndexOf('"originalTitle"');
+  if (lastIndex !== -1) {
+    const startBrace = content.lastIndexOf('{', lastIndex);
+    if (startBrace !== -1) {
+      content = content.substring(startBrace);
+      const endBrace = content.lastIndexOf('}');
+      if (endBrace !== -1) {
+        content = content.substring(0, endBrace + 1);
+      }
+    }
   } else {
-    // Fallback: strip markdown blocks if regex fails
+    // Fallback if key not found: strip markdown blocks
     content = content.replace(/^```json\n?/i, "").replace(/\n?```$/i, "").trim();
+  }
+
+  const { jsonrepair } = require('jsonrepair');
+  try {
+    content = jsonrepair(content);
+  } catch (err) {
+    console.error("jsonrepair failed, keeping raw content as is:", err.message);
   }
 
   try {

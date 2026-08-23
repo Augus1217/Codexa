@@ -37,7 +37,7 @@ async function recordGitMergeConflict(pullRequestId, conflictFiles = []) {
         affectedFiles: conflictFiles,
         severity: 'high'
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
 
     return { pr, conflict };

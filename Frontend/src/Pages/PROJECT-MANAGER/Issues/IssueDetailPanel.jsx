@@ -12,6 +12,7 @@ import IssueComments from './IssueComments';
 import TitleImprover from './TitleImprover';
 import DescriptionGenerator from './DescriptionGenerator';
 import VerificationContractView from '../../../components/Issues/VerificationContract/VerificationContractView';
+import EvidenceSubmissionSection from '../../../components/Issues/Evidence/EvidenceSubmissionSection';
 const getDeadlineSlang = (deadline, status) => {
     if (!deadline) return { text: "No rush... for now 👀", color: "text-zinc-500 bg-zinc-500/10 border-zinc-500/20" };
     if (status === 'done') return { text: "Done & dusted! ✅", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20" };
@@ -75,6 +76,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
     const [isArchiveModalOpen, setIsArchiveModalOpen] = useState(false);
     const [archiving, setArchiving] = useState(false);
     const [alertData, setAlertData] = useState(null);
+    const [hasActiveContract, setHasActiveContract] = useState(false);
     const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
     const [addingLink, setAddingLink] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -147,6 +149,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
         try {
             const res = await axios.get(`${BASE_URL}/teams/${teamId}/issues/${issueId}`, { withCredentials: true });
             setIssue(res.data.issue);
+            setHasActiveContract(res.data.hasActiveContract || false);
             setEditData({
                 title: res.data.issue.title,
                 description: res.data.issue.description,
@@ -463,9 +466,14 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                     <div className="flex flex-col gap-2.5">
                                         <button
                                             onClick={handleClaim}
-                                            className="w-full text-sm font-bold text-white hover:text-black bg-white/10 hover:bg-white border border-white/20 transition-all px-4 py-2.5 rounded-xl shadow-sm active:scale-95"
+                                            disabled={!hasActiveContract}
+                                            className={`w-full text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all ${
+                                                hasActiveContract 
+                                                    ? "text-white hover:text-black bg-white/10 hover:bg-white border border-white/20 active:scale-95" 
+                                                    : "text-zinc-600 bg-white/5 border border-white/10 cursor-not-allowed"
+                                            }`}
                                         >
-                                            Claim this Issue
+                                            {hasActiveContract ? "Claim this Issue" : "Awaiting Verification Contract"}
                                         </button>
 
                                         {(myRole === 'leader' || myRole === 'admin') && (
@@ -485,7 +493,17 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                     </div>
 
                     <div className="mt-8 mb-8">
-                        <VerificationContractView teamId={teamId} issueId={issueId} />
+                        <VerificationContractView teamId={teamId} issueId={issueId} myRole={myRole} />
+                    </div>
+
+                    <div className="mt-8 mb-8">
+                        <EvidenceSubmissionSection 
+                            teamId={teamId} 
+                            issueId={issueId} 
+                            contractVersion={issue.contractVersion || 1} 
+                            projectId={issue.projectId}
+                            hasActiveContract={hasActiveContract}
+                        />
                     </div>
 
                     <IssueComments issueId={issueId} teamId={teamId} currentUserId={user?._id} />

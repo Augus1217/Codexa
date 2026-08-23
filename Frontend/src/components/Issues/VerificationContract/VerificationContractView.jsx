@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Loader2, CheckCircle2, AlertTriangle, ChevronDown, ChevronUp, History, PenLine } from 'lucide-react';
 import ContractEditor from "./ContractEditor";
 
-const VerificationContractView = ({ teamId, issueId }) => {
+const VerificationContractView = ({ teamId, issueId, myRole }) => {
   const [contract, setContract] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -25,14 +25,10 @@ const VerificationContractView = ({ teamId, issueId }) => {
     try {
       setLoading(true);
       const data = await getCurrentContract(teamId, issueId);
-      setContract(data.contract);
+      setContract(data.contract || null);
       setError(null);
     } catch (err) {
-      if (err.response?.status === 404) {
-        setContract(null); // No contract exists yet
-      } else {
-        setError("Failed to fetch contract.");
-      }
+      setError("Failed to fetch contract.");
     } finally {
       setLoading(false);
     }
@@ -59,21 +55,21 @@ const VerificationContractView = ({ teamId, issueId }) => {
       const poll = async () => {
         try {
           const data = await getCurrentContract(teamId, issueId);
-          setContract(data.contract);
-          setError(null);
-          setLoading(false);
-        } catch (err) {
-          if (err.response?.status === 404 && attempts < 10) {
+          if (data.contract) {
+            setContract(data.contract);
+            setError(null);
+            setLoading(false);
+          } else if (attempts < 10) {
             attempts++;
             setTimeout(poll, 3000); // Poll every 3s up to 10 times
-          } else if (err.response?.status === 404) {
+          } else {
             setContract(null);
             setLoading(false);
             setError("Generation timed out or failed. Please try again.");
-          } else {
-            setError("Failed to fetch contract.");
-            setLoading(false);
           }
+        } catch (err) {
+          setError("Failed to fetch contract.");
+          setLoading(false);
         }
       };
       
@@ -130,13 +126,19 @@ const VerificationContractView = ({ teamId, issueId }) => {
         <p className="text-sm text-zinc-400 max-w-md mb-6">
           A verification contract defines exactly what must be true for this issue to be considered complete.
         </p>
-        <button
-          onClick={handleGenerate}
-          disabled={loading || cooldown > 0}
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${loading || cooldown > 0 ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-zinc-100 text-zinc-900 hover:bg-white'}`}
-        >
-          {loading ? "Generating..." : cooldown > 0 ? `Wait ${cooldown}s...` : "Generate Contract"}
-        </button>
+        {myRole === 'admin' || myRole === 'leader' ? (
+          <button
+            onClick={handleGenerate}
+            disabled={loading || cooldown > 0}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${loading || cooldown > 0 ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-zinc-100 text-zinc-900 hover:bg-white'}`}
+          >
+            {loading ? "Generating..." : cooldown > 0 ? `Wait ${cooldown}s...` : "Generate Contract"}
+          </button>
+        ) : (
+          <p className="text-sm font-medium text-amber-500/80 bg-amber-500/10 px-4 py-2 rounded-lg border border-amber-500/20">
+            Only Project Managers (Admin/Leader) can generate the Verification Contract.
+          </p>
+        )}
       </div>
     );
   }
@@ -340,15 +342,17 @@ const VerificationContractView = ({ teamId, issueId }) => {
           >
             <PenLine className="w-4 h-4" />
           </button>
-          <button 
-            onClick={handleGenerate}
-            disabled={loading || cooldown > 0}
-            className={`p-2 rounded transition-colors ${cooldown > 0 ? 'text-zinc-600 cursor-not-allowed' : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'}`}
-            title={cooldown > 0 ? `Wait ${cooldown}s` : "Regenerate"}
-          >
-            <History className="w-4 h-4" />
-            {cooldown > 0 && <span className="absolute -mt-8 -ml-2 text-[10px] bg-black px-1.5 rounded text-amber-400">{cooldown}s</span>}
-          </button>
+          {(myRole === 'admin' || myRole === 'leader') && (
+            <button 
+              onClick={handleGenerate}
+              disabled={loading || cooldown > 0}
+              className={`p-2 rounded transition-colors ${cooldown > 0 ? 'text-zinc-600 cursor-not-allowed' : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'}`}
+              title={cooldown > 0 ? `Wait ${cooldown}s` : "Regenerate"}
+            >
+              <History className="w-4 h-4" />
+              {cooldown > 0 && <span className="absolute -mt-8 -ml-2 text-[10px] bg-black px-1.5 rounded text-amber-400">{cooldown}s</span>}
+            </button>
+          )}
           
           {(status === 'DRAFT' || status === 'REVIEW_REQUIRED') && (
             <button

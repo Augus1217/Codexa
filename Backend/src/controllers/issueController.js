@@ -124,10 +124,14 @@ async function listIssues(req, res) {
 async function getIssueDetails(req, res) {
   try {
     const { issueId, teamId } = req.params;
-    const issue = await Issue.findOne({ _id: issueId, teamId, archivedAt: null })
-      .populate('assignedTo', 'firstName lastName photoUrl email');
+    const issue = await Issue.findOne({ _id: issueId, teamId, archivedAt: null }).populate('assignedTo', 'firstName lastName photoUrl email');
     if (!issue) return res.status(404).json({ error: 'Issue not found' });
-    res.json({ issue });
+
+    const VerificationContract = require('../models/verificationContract');
+    const contract = await VerificationContract.findOne({ issueId });
+    const hasActiveContract = contract && (contract.status === 'ACTIVE' || contract.status === 'APPROVED');
+    
+    res.json({ issue, hasActiveContract });
   } catch (err) {
     return handleRouteError(err, res);
   }
@@ -145,7 +149,7 @@ async function updateIssue(req, res) {
     const issue = await Issue.findOneAndUpdate(
       { _id: issueId, teamId, archivedAt: null },
       updates,
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ).populate('assignedTo', 'firstName lastName photoUrl email');
     if (!issue) return res.status(404).json({ error: 'Issue not found' });
 
@@ -172,7 +176,7 @@ async function archiveIssue(req, res) {
     const issue = await Issue.findOneAndUpdate(
       { _id: issueId, teamId, archivedAt: null },
       { archivedAt: new Date() },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!issue) return res.status(404).json({ error: 'Issue not found' });
 
@@ -202,6 +206,14 @@ async function claimIssue(req, res) {
   try {
     const { teamId, issueId } = req.params;
 
+    const VerificationContract = require('../models/verificationContract');
+    const contract = await VerificationContract.findOne({ issueId });
+    if (!contract || (contract.status !== 'ACTIVE' && contract.status !== 'APPROVED')) {
+      await session.abortTransaction();
+      session.endSession();
+      return res.status(400).json({ error: 'Cannot claim an issue until its Verification Contract is issued' });
+    }
+
     const issue = await Issue.findOneAndUpdate(
       { _id: issueId, teamId, archivedAt: null, assignedTo: null },
       {
@@ -209,7 +221,7 @@ async function claimIssue(req, res) {
         assignmentSource: 'self_claimed',
         assignedAt: new Date()
       },
-      { new: true, session }
+      { returnDocument: 'after', session }
     );
 
     if (!issue) {
@@ -281,7 +293,7 @@ async function assignIssue(req, res) {
         assignmentSource: 'leader_assigned',
         assignedAt: new Date()
       },
-      { new: true, session }
+      { returnDocument: 'after', session }
     );
 
     await createLinkedGoal(issue, userId, session);
@@ -316,7 +328,7 @@ async function unclaimIssue(req, res) {
         assignmentSource: 'unassigned',
         assignedAt: null
       },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     if (!issue) {

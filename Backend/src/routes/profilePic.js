@@ -61,7 +61,7 @@ profilePic.post(
                         id: cloud.public_id,
                     },
                 },
-                { new: true }
+                { returnDocument: 'after' }
             );
 
             res.json({
@@ -108,7 +108,7 @@ profilePic.post(
                         id: "",
                     },
                 },
-                { new: true }
+                { returnDocument: 'after' }
             );
 
             res.json({

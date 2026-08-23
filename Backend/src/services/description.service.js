@@ -53,6 +53,8 @@ The JSON must have the following keys:
 - verificationReadiness (number)
 
 IMPORTANT: Return ONLY raw JSON. Do not include markdown formatting, code blocks (like \`\`\`json), or any conversational text.
+CRITICAL: Be extremely concise to avoid exceeding token limits. Generate a maximum of 1 or 2 items per array. YOU MUST include all sections (functionalRequirements, edgeCases, dependencies, etc.).
+CRITICAL: DO NOT generate <think> blocks. Do not explain your reasoning. Output ONLY the raw JSON object immediately.
 `;
 
 async function generateDescriptionDraft(title) {
@@ -67,7 +69,7 @@ async function generateDescriptionDraft(title) {
       { role: "user", content: `Generate a structured engineering description for this issue title: "${title}"` }
     ],
     temperature: 0.2, // Low temperature for consistency
-    max_tokens: 8000, // Ensure the model has enough tokens to complete the reasoning and JSON
+    max_tokens: 2500, // Ensure the model has enough tokens to complete the reasoning and JSON
   });
 
   let content = response.choices[0]?.message?.content;
@@ -78,13 +80,24 @@ async function generateDescriptionDraft(title) {
   // Remove <think>...</think> blocks (often used by reasoning models)
   content = content.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
 
-  // Extract JSON object bounded by first { and last }
-  const jsonMatch = content.match(/\{[\s\S]*\}/);
-  if (jsonMatch) {
-    content = jsonMatch[0];
+  // Qwen sometimes outputs multiple JSON blocks separated by conversational text.
+  // We extract the LAST block by finding the last occurrence of our expected root key.
+  const lastIndex = content.lastIndexOf('"title"');
+  if (lastIndex !== -1) {
+    const startBrace = content.lastIndexOf('{', lastIndex);
+    if (startBrace !== -1) {
+      content = content.substring(startBrace);
+    }
   } else {
-    // Fallback: strip markdown blocks if regex fails
+    // Fallback if key not found: strip markdown blocks
     content = content.replace(/^```json\n?/i, "").replace(/\n?```$/i, "").trim();
+  }
+
+  const { jsonrepair } = require('jsonrepair');
+  try {
+    content = jsonrepair(content);
+  } catch (err) {
+    console.error("jsonrepair failed, keeping raw content as is:", err.message);
   }
 
   try {

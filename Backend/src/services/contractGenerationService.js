@@ -3,8 +3,7 @@ const VerificationContract = require("../models/verificationContract");
 const Issue = require("../models/issue");
 
 const groq = new Groq({
-    apiKey: process.env.GROQ_API_KEY,
-    baseURL: process.env.GROQ_BASE_URL || undefined,
+    apiKey: process.env.GROQ_CONTRACT_API_KEY,
 });
 
 const SYSTEM_PROMPT = `You are CodeSarthi's Verification Contract AI. Your job is to analyze an engineering issue and generate a Verification Contract in strict JSON format. 
@@ -17,6 +16,8 @@ IMPORTANT RULES:
 3. Do not silently assume exact status codes, performance targets, security rules, etc., unless stated or strongly implied.
 4. Return ONLY a valid JSON object. No markdown wrapping outside the JSON, no conversational text.
 5. NEVER truncate arrays or use placeholders like '[...]' or '...'. You MUST output the full valid JSON structure.
+6. CRITICAL: Be extremely concise to avoid exceeding token limits. Generate a maximum of 1 or 2 items per array. YOU MUST include all sections (edgeCases, expectedBehaviors, testExpectations, evidenceRequirements, etc.).
+7. DO NOT generate <think> blocks. Do not explain your reasoning. Output ONLY the raw JSON object immediately.
 
 The JSON output must conform to this structure:
 {
@@ -89,7 +90,7 @@ async function generateContractForIssue(issueId) {
         if (!issue) {
             throw new Error(`Issue ${issueId} not found`);
         }
-
+        console.log(issue);
         const userPrompt = `
 Issue Title: ${issue.title}
 Issue Description: ${issue.description || 'No description provided.'}
@@ -97,17 +98,20 @@ Issue Type: ${issue.type}
 Issue Priority: ${issue.priority}
 `;
 
+
+
         const chatCompletion = await groq.chat.completions.create({
             messages: [
                 { role: "system", content: SYSTEM_PROMPT },
                 { role: "user", content: userPrompt }
             ],
             model: "qwen/qwen3.6-27b",
-            temperature: 0.2
+            temperature: 0.2,
+            max_tokens: 3000
         });
 
         let rawResponse = chatCompletion.choices[0]?.message?.content || "{}";
-        
+
         // Strip <think> blocks if the model generates reasoning tokens
         rawResponse = rawResponse.replace(/<think>[\s\S]*?<\/think>/g, '');
 
@@ -117,12 +121,25 @@ Issue Priority: ${issue.priority}
         } else if (rawResponse.includes('```')) {
             rawResponse = rawResponse.split('```')[1].split('```')[0];
         }
-        
-        // Final fallback: extract strictly from first { to last }
-        const firstBrace = rawResponse.indexOf('{');
-        const lastBrace = rawResponse.lastIndexOf('}');
-        if (firstBrace !== -1 && lastBrace !== -1 && lastBrace >= firstBrace) {
-            rawResponse = rawResponse.substring(firstBrace, lastBrace + 1);
+
+        // Qwen sometimes outputs multiple JSON blocks separated by conversational text.
+        // We extract the LAST block by finding the last occurrence of our expected root key.
+        const lastIndex = rawResponse.lastIndexOf('"summary"');
+        if (lastIndex !== -1) {
+            const startBrace = rawResponse.lastIndexOf('{', lastIndex);
+            if (startBrace !== -1) {
+                rawResponse = rawResponse.substring(startBrace);
+                // If it looks like it finished with conversational text (unlikely for truncated), strip it.
+                // But we must NOT strip valid partial JSON (e.g. half a string).
+                // We will just let jsonrepair handle the raw string!
+            }
+        }
+
+        const { jsonrepair } = require('jsonrepair');
+        try {
+            rawResponse = jsonrepair(rawResponse);
+        } catch (err) {
+            console.error("jsonrepair failed, keeping rawResponse as is:", err.message);
         }
 
         const parsedContract = JSON.parse(rawResponse.trim());

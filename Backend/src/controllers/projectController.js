@@ -83,7 +83,7 @@ async function updateProject(req, res) {
     const project = await Project.findOneAndUpdate(
       { _id: projectId, teamId, archivedAt: null },
       updates,
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ).populate('createdBy', 'firstName lastName photoUrl');
 
     res.json({ project });
@@ -98,7 +98,7 @@ async function archiveProject(req, res) {
     const project = await Project.findOneAndUpdate(
       { _id: projectId, teamId, archivedAt: null },
       { archivedAt: new Date() },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!project) return res.status(404).json({ error: 'Project not found' });
     res.json({ success: true });
@@ -500,7 +500,7 @@ const connectProjectRepository = async (req, res) => {
         defaultBranch: selectedRepo.default_branch || 'main',
         installationId: project.githubInstallationId || 99999
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
 
     // Save Project <-> Repository connection

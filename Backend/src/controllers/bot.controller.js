@@ -301,7 +301,7 @@ const updateConversation = async (req, res) => {
         const conversation = await BotConversation.findOneAndUpdate(
             { _id: id, userId },
             { $set: updateFields },
-            { new: true }
+            { returnDocument: 'after' }
         ).lean();
 
         if (!conversation) {
@@ -494,7 +494,7 @@ const updateMessageReaction = async (req, res) => {
             updateObj.feedbackNote = feedbackNote;
         }
 
-        const message = await BotMessage.findByIdAndUpdate(id, { $set: updateObj }, { new: true }).lean();
+        const message = await BotMessage.findByIdAndUpdate(id, { $set: updateObj }, { returnDocument: 'after' }).lean();
         if (!message) {
             return res.status(404).json({ error: "Message not found." });
         }

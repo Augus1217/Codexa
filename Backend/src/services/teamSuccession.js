@@ -40,10 +40,10 @@ async function executeSuccession(teamId, departingUserId, triggerEvent) {
 
         if (isOwner) {
             // CASE A: Owner is leaving
-            
+
             // 1. Find all remaining admins
-            const remainingAdmins = await TeamMember.find({ 
-                teamId, 
+            const remainingAdmins = await TeamMember.find({
+                teamId,
                 userId: { $ne: departingUserId },
                 role: { $in: ['admin', 'leader'] }
             }).session(session);
@@ -52,11 +52,11 @@ async function executeSuccession(teamId, departingUserId, triggerEvent) {
 
             // 2. If no admins exist, find remaining members
             if (!successorMember) {
-                const remainingMembers = await TeamMember.find({ 
-                    teamId, 
+                const remainingMembers = await TeamMember.find({
+                    teamId,
                     userId: { $ne: departingUserId }
                 }).session(session);
-                
+
                 successorMember = await getSuccessor(teamId, remainingMembers);
             }
 
@@ -102,7 +102,7 @@ async function executeSuccession(teamId, departingUserId, triggerEvent) {
         } else if (isAdmin) {
             // CASE B: Admin (non-owner) is leaving
             // Transfer their active responsibilities back to the Owner to avoid orphaned items.
-            
+
             await Issue.updateMany(
                 { teamId, assignedTo: departingUserId, status: { $ne: 'done' } },
                 { $set: { assignedTo: team.ownerId, assignmentSource: 'leader_assigned' } },

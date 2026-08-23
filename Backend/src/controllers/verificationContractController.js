@@ -10,6 +10,12 @@ async function generateContract(req, res) {
         const issue = await Issue.findOne({ _id: issueId, teamId, archivedAt: null });
         if (!issue) return res.status(404).json({ error: 'Issue not found' });
 
+        const TeamMember = require('../models/teamMember');
+        const membership = await TeamMember.findOne({ teamId, userId: req.user._id, status: 'active' });
+        if (!membership || (membership.role !== 'leader' && membership.role !== 'admin')) {
+            return res.status(403).json({ error: 'Only Project Managers (Admin/Leader) can generate the Verification Contract.' });
+        }
+
         // Rate limiting: prevent triggering another generation if one was queued within the last 60 seconds
         const oneMinuteAgo = new Date(Date.now() - 60000);
         const recentEvent = await EventOutbox.findOne({
@@ -43,7 +49,7 @@ async function getCurrentContract(req, res) {
             .populate('approvedBy', 'firstName lastName')
             .populate('createdBy', 'firstName lastName');
 
-        if (!contract) return res.status(404).json({ error: 'Contract not found' });
+        if (!contract) return res.json({ contract: null });
         res.json({ contract });
     } catch (err) {
         return handleRouteError(err, res);
