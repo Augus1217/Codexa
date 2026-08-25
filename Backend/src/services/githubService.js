@@ -344,31 +344,62 @@ async function getInstallationBranches(installationId, owner, repo) {
   }
 }
 
-async function getInstallationCommits(installationId, owner, repo, sha = "main", perPage = 30) {
+async function getInstallationCommits(installationId, owner, repo, sha, page = 1, perPage = 30) {
   const privateKey = getPrivateKey();
-  if (!privateKey) {
-    console.warn("Using mock commits because GITHUB_APP_PRIVATE_KEY is not configured.");
-    return getMockDataForRepo(repo).commits;
+  const pageNum = Number(page) || 1;
+  const pageSize = Number(perPage) || 30;
+
+  // 1. Try with GitHub App installation token if available
+  if (privateKey && installationId && Number(installationId) !== 99999) {
+    try {
+      const token = await getInstallationAccessToken(installationId);
+      const params = { page: pageNum, per_page: pageSize };
+      if (sha && sha !== 'All' && sha !== 'main') {
+        params.sha = sha;
+      }
+      const response = await axios.get(
+        `https://api.github.com/repos/${owner}/${repo}/commits`,
+        {
+          params,
+          headers: {
+            Authorization: `token ${token}`,
+            Accept: "application/vnd.github+json",
+            "User-Agent": "CodeSarthi-App"
+          }
+        }
+      );
+      if (Array.isArray(response.data) && response.data.length > 0) {
+        return response.data;
+      }
+    } catch (authErr) {
+      console.warn(`Authenticated GitHub commit fetch failed for ${owner}/${repo}: ${authErr.message}. Trying public API...`);
+    }
   }
 
+  // 2. Try public GitHub API
   try {
-    const token = await getInstallationAccessToken(installationId);
+    const params = { page: pageNum, per_page: pageSize };
+    if (sha && sha !== 'All' && sha !== 'main') {
+      params.sha = sha;
+    }
     const response = await axios.get(
       `https://api.github.com/repos/${owner}/${repo}/commits`,
       {
-        params: { sha, per_page: perPage },
+        params,
         headers: {
-          Authorization: `token ${token}`,
           Accept: "application/vnd.github+json",
-          "User-Agent": "CodeSarthi-App",
-        },
+          "User-Agent": "CodeSarthi-App"
+        }
       }
     );
-    return response.data || [];
-  } catch (error) {
-    console.error(`Failed to fetch commits for ${owner}/${repo}:`, error.message);
-    throw error;
+    if (Array.isArray(response.data) && response.data.length > 0) {
+      return response.data;
+    }
+  } catch (publicErr) {
+    console.error(`Public GitHub API fetch error for ${owner}/${repo}:`, publicErr.message);
   }
+
+  return [];
 }
 
 async function getInstallationPullRequests(installationId, owner, repo, state = "open", perPage = 30) {

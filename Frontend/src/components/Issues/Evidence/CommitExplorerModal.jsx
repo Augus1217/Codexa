@@ -39,7 +39,7 @@ const CommitExplorerModal = ({ isOpen, onClose, issueId, projectId, contractVers
         try {
             const params = {
                 page: targetPage,
-                limit: 15,
+                limit: 30,
                 branch: branch !== 'All' ? branch : undefined,
                 author: author !== 'All' ? author : undefined,
                 search: search || undefined

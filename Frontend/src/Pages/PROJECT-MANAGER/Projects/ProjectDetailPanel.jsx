@@ -706,28 +706,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                             </div>
                         )}
 
-                        {!project.githubRepo && myRole === 'leader' && (
-                            <div className="mt-4 border-t border-white/[0.06] pt-4">
-                                <div className="text-zinc-500 text-[10px] font-extrabold uppercase tracking-wider mb-2">Or Link Repository Directly</div>
-                                <form onSubmit={handleConnectManualRepository} className="flex gap-2">
-                                    <input
-                                        type="text"
-                                        value={manualRepoUrl}
-                                        onChange={(e) => setManualRepoUrl(e.target.value)}
-                                        placeholder="e.g. https://github.com/username/repository"
-                                        className="flex-1 bg-[#000000] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/[0.2] transition-colors"
-                                        disabled={connectingRepo}
-                                    />
-                                    <button
-                                        type="submit"
-                                        disabled={connectingRepo || !manualRepoUrl}
-                                        className="bg-white hover:bg-zinc-200 disabled:opacity-50 text-black font-bold px-4 py-2 rounded-xl text-xs transition-opacity shrink-0 shadow-[0_0_10px_rgba(255,255,255,0.05)]"
-                                    >
-                                        {connectingRepo ? 'Linking...' : 'Link Directly'}
-                                    </button>
-                                </form>
-                            </div>
-                        )}
+
                     </div>
 
                     {/* Danger Zone (Leader Only) */}

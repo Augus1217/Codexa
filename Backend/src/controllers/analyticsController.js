@@ -2,6 +2,8 @@ const mongoose = require("mongoose");
 const Issue = require("../models/issue");
 const Project = require("../models/project");
 const TeamMember = require("../models/teamMember");
+const AssignmentEvent = require("../models/assignmentEvent");
+const EvidenceSubmission = require("../models/evidenceSubmission");
 const { handleRouteError } = require("../utils/handleRouteError");
 
 async function getCompletionRate(req, res) {
@@ -98,12 +100,31 @@ async function getIdleMembers(req, res) {
       }));
 
     const idleMembers = await Promise.all(idleRaw.map(async (member) => {
-      const lastLog = await ContributionLog.findOne({ teamId, userId: member.userId })
-        .sort({ startedAt: -1 })
-        .select('startedAt');
+      const [lastEvent, lastIssue, lastEvidence] = await Promise.all([
+        AssignmentEvent.findOne({ teamId, userId: member.userId })
+          .sort({ timestamp: -1 })
+          .select('timestamp'),
+        Issue.findOne({ teamId, assignedTo: member.userId })
+          .sort({ updatedAt: -1 })
+          .select('updatedAt'),
+        EvidenceSubmission.findOne({ submittedBy: member.userId })
+          .sort({ createdAt: -1 })
+          .select('createdAt')
+      ]);
+
+      const dates = [
+        lastEvent?.timestamp,
+        lastIssue?.updatedAt,
+        lastEvidence?.createdAt
+      ].filter(Boolean);
+
+      const lastActive = dates.length > 0
+        ? new Date(Math.max(...dates.map(d => new Date(d).getTime())))
+        : null;
+
       return {
         ...member,
-        lastActive: lastLog ? lastLog.startedAt : null
+        lastActive
       };
     }));
 

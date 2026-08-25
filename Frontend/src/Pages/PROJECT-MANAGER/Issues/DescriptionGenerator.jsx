@@ -67,6 +67,7 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
         }
 
         if (data.notes?.length) md += `### NOTES\n${data.notes.map(n => `> ${n}`).join('\n')}\n\n`;
+        if (data.implementationDetails?.length) md += `### IMPLEMENTATION DETAILS\n${data.implementationDetails.join('\n\n')}\n\n`;
 
         return md.trim();
     };

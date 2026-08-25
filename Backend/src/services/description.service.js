@@ -43,7 +43,7 @@ IMPORTANT:
 - Make statements concrete and useful for developers.
 - Keep the response compact.
 - Output only valid JSON.
-- Never output markdown, code fences, comments, explanations, or <think> blocks.
+- Never output markdown, code fences, comments, explanations, or <think> blocks OUTSIDE of the JSON strings. You MAY use markdown, including code blocks and mermaid flowcharts, INSIDE the string values of the JSON, specifically in implementationDetails.
 
 FIELD GUIDANCE:
 
@@ -167,6 +167,7 @@ OUTPUT EXACTLY THIS SHAPE:
     }
   ],
   "notes": [],
+  "implementationDetails": [],
   "ambiguities": [],
   "assumptions": [],
   "confidence": 0,
@@ -183,6 +184,7 @@ Normally keep arrays small:
 - testExpectations: 1-4
 - dependencies: 0-3
 - notes: 0-3
+- implementationDetails: 0-3
 - ambiguities: 0-4
 - assumptions: 0-3
 
@@ -311,6 +313,7 @@ function validateContract(data) {
     "testExpectations",
     "dependencies",
     "notes",
+    "implementationDetails",
     "ambiguities",
     "assumptions",
     "confidence",
@@ -333,6 +336,7 @@ function validateContract(data) {
     "testExpectations",
     "dependencies",
     "notes",
+    "implementationDetails",
     "ambiguities",
     "assumptions",
   ];

@@ -5,7 +5,7 @@ import { Loader2, CheckCircle2, AlertTriangle, ChevronDown, ChevronUp, History, 
 import ContractEditor from "./ContractEditor";
 import DeleteConfirmModal from "../../../Pages/PROJECT-MANAGER/DeleteConfirmModal";
 
-const VerificationContractView = ({ teamId, issueId, myRole }) => {
+const VerificationContractView = ({ teamId, issueId, myRole, onContractChange }) => {
   const [contract, setContract] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -28,12 +28,14 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
     try {
       setLoading(true);
       const data = await getCurrentContract(teamId, issueId);
-      if (data.notIssued) {
-        setNotIssued(true);
+      if (data.notIssued || !data.contract) {
+        setNotIssued(Boolean(data.notIssued));
         setContract(null);
+        onContractChange?.(false);
       } else {
         setNotIssued(false);
         setContract(data.contract || null);
+        onContractChange?.(Boolean(data.contract));
       }
       setError(null);
     } catch (err) {
@@ -66,6 +68,7 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
           const data = await getCurrentContract(teamId, issueId);
           if (data.contract) {
             setContract(data.contract);
+            onContractChange?.(true);
             setError(null);
             setLoading(false);
           } else if (attempts < 15) {
@@ -98,6 +101,7 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
     try {
       setIsApproving(true);
       await approveContract(teamId, issueId);
+      onContractChange?.(true);
       await fetchContract();
     } catch (err) {
       setError("Failed to approve contract.");
@@ -111,6 +115,7 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
       setIsSaving(true);
       await updateContract(teamId, issueId, updates);
       setIsEditing(false);
+      onContractChange?.(true);
       await fetchContract();
     } catch (err) {
       setError("Failed to save changes.");
@@ -123,6 +128,7 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
     try {
       setLoading(true);
       await createManualContract(teamId, issueId);
+      onContractChange?.(true);
       await fetchContract();
     } catch (err) {
       setError(err.response?.data?.error || "Failed to create manual contract.");
@@ -138,6 +144,7 @@ const VerificationContractView = ({ teamId, issueId, myRole }) => {
     try {
       setLoading(true);
       await deleteContract(teamId, issueId);
+      onContractChange?.(false);
       await fetchContract();
       setShowDeleteConfirm(false);
     } catch (err) {

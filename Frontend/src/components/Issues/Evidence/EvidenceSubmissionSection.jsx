@@ -3,10 +3,22 @@ import axios from 'axios';
 import BASE_URL from '../../../Pages/auth/baseURL';
 import CommitExplorerModal from './CommitExplorerModal';
 
-const EvidenceSubmissionSection = ({ teamId, issueId, contractVersion, projectId, hasActiveContract }) => {
+const EvidenceSubmissionSection = ({ teamId, issueId, contractVersion, projectId, hasActiveContract, isAssigned }) => {
     const [submissions, setSubmissions] = useState([]);
     const [loading, setLoading] = useState(true);
     const [isExplorerOpen, setIsExplorerOpen] = useState(false);
+
+    const isReadyToSubmit = Boolean(hasActiveContract && isAssigned);
+
+    const getButtonText = (isPrimary = true) => {
+        if (!hasActiveContract) {
+            return isPrimary ? "Awaiting Verification Contract" : "Awaiting Contract";
+        }
+        if (!isAssigned) {
+            return isPrimary ? "Awaiting Issue Assignment" : "Issue Unassigned";
+        }
+        return isPrimary ? "Submit for Verification" : "Submit New Evidence";
+    };
 
     useEffect(() => {
         fetchSubmissions();
@@ -58,14 +70,14 @@ const EvidenceSubmissionSection = ({ teamId, issueId, contractVersion, projectId
                         </p>
                         <button 
                             onClick={() => setIsExplorerOpen(true)}
-                            disabled={!hasActiveContract}
+                            disabled={!isReadyToSubmit}
                             className={`font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-[0_0_15px_rgba(255,255,255,0.15)] ${
-                                hasActiveContract
-                                    ? "bg-white hover:bg-zinc-200 text-black active:scale-95"
+                                isReadyToSubmit
+                                    ? "bg-white hover:bg-zinc-200 text-black active:scale-95 cursor-pointer"
                                     : "bg-white/10 text-zinc-500 cursor-not-allowed shadow-none"
                             }`}
                         >
-                            {hasActiveContract ? "Submit for Verification" : "Awaiting Verification Contract"}
+                            {getButtonText(true)}
                         </button>
                     </div>
                 ) : (
@@ -76,14 +88,14 @@ const EvidenceSubmissionSection = ({ teamId, issueId, contractVersion, projectId
                             </p>
                             <button 
                                 onClick={() => setIsExplorerOpen(true)}
-                                disabled={!hasActiveContract}
+                                disabled={!isReadyToSubmit}
                                 className={`font-bold px-4 py-2 rounded-xl text-xs transition-all border ${
-                                    hasActiveContract
-                                        ? "bg-white/10 hover:bg-white text-white hover:text-black border-white/20 active:scale-95"
+                                    isReadyToSubmit
+                                        ? "bg-white/10 hover:bg-white text-white hover:text-black border-white/20 active:scale-95 cursor-pointer"
                                         : "bg-white/5 text-zinc-600 border-white/10 cursor-not-allowed"
                                 }`}
                             >
-                                {hasActiveContract ? "Submit New Evidence" : "Awaiting Contract"}
+                                {getButtonText(false)}
                             </button>
                         </div>
                         <div className="space-y-4">

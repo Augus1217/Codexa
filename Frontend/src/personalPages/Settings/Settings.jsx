@@ -61,401 +61,356 @@ const Settings = () => {
     const dispatch = useDispatch();
     const [isSignOuting, setIsSignOuting] = useState(false);
     const [active, setActive] = useState(UserSettings[0].name);
-    const [isOpen, setIsOpen] = useState(false);
+    const [isCollapsed, setIsCollapsed] = useState(false);
+    const [isMobileOpen, setIsMobileOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const navigate = useNavigate();
+
     const filteredUserSettings = useMemo(() => {
         return UserSettings.filter(item =>
             item.name.toLowerCase().includes(searchTerm.toLowerCase())
         );
-    }, [searchTerm, UserSettings]);
+    }, [searchTerm]);
+
     const filteredAppSettings = useMemo(() => {
         return AppSettings.filter(item =>
             item.name.toLowerCase().includes(searchTerm.toLowerCase())
         );
-    }, [searchTerm, AppSettings]);
+    }, [searchTerm]);
+
     const filteredActivitySettings = useMemo(() => {
         return ActivitySettings.filter(item =>
             item.name.toLowerCase().includes(searchTerm.toLowerCase())
         );
-    }, [searchTerm, ActivitySettings]);
+    }, [searchTerm]);
+
     const filteredLogoutPart = useMemo(() => {
         return LogoutPart.filter(item =>
             item.name.toLowerCase().includes(searchTerm.toLowerCase())
         );
-    }, [searchTerm, LogoutPart]);
+    }, [searchTerm]);
+
     const filteredSupport = useMemo(() => {
         return Support.filter(item =>
             item.name.toLowerCase().includes(searchTerm.toLowerCase())
         );
-    }, [searchTerm, Support]);
+    }, [searchTerm]);
 
     const handleLogout = async () => {
-
         try {
             setIsSignOuting(true);
             await axios.post(`${BASE_URL}/auth/signout`, {}, { withCredentials: true });
             dispatch(removeUser());
-
-        }
-        catch (err) {
+        } catch (err) {
             console.error("Logout failed:", err);
         } finally {
             setIsSignOuting(false);
             window.location.href = "/login";
         }
-    }
+    };
 
-    return (
-        <div data-theme="caramellatte " className="bg-black min-h-screen flex text-white relative overflow-hidden">
-            <AnimatePresence>
-                {/* LEFT SIDEBAR */}
-                {isOpen && (
-                    <motion.div
-                        initial={{ x: -400 }}
-                        animate={{ x: 0 }}
-                        exit={{ x: -400 }}
-                        transition={{ duration: 0.35 }}
+    const renderSettingItem = (item, isLogout = false) => {
+        const isActive = active === item.name;
 
-                        className="h-full w-[85%] sm:w-[320px] lg:w-[340px] p-4 bg-base-100 border-r border-secondary 
- flex flex-col gap-2 absolute z-20 left-0 top-0 border-r-[2px]"
+        const handleClick = () => {
+            if (isLogout) {
+                handleLogout();
+            } else if (contentMap[item.name]) {
+                setActive(item.name);
+            } else if (item.path) {
+                navigate(item.path);
+            } else {
+                setActive(item.name);
+            }
+            if (isMobileOpen) setIsMobileOpen(false);
+        };
 
+        return (
+            <div key={item.id || item.name} className="relative group">
+                <button
+                    role="tab"
+                    aria-selected={isActive}
+                    id={`tab-${item.name}`}
+                    onClick={handleClick}
+                    className={`w-full relative rounded-xl cursor-pointer transition-all duration-200 flex items-center ${
+                        isCollapsed
+                            ? "justify-center p-3"
+                            : "px-3.5 py-2.5 gap-3 text-left"
+                    } ${
+                        isLogout
+                            ? "bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20"
+                            : isActive
+                            ? "bg-gradient-to-r from-white/15 to-white/5 border border-white/20 text-white shadow-sm"
+                            : "text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent"
+                    }`}
+                >
+                    {/* SVG Icon */}
+                    <span className={`shrink-0 flex items-center justify-center transition-transform duration-200 ${
+                        isActive ? "scale-110 text-white [&_path]:fill-white" : "text-zinc-400 [&_path]:fill-zinc-400 group-hover:[&_path]:fill-white"
+                    }`}>
+                        {item.globalSVG}
+                    </span>
 
+                    {/* Text Label - Hidden when collapsed */}
+                    {!isCollapsed && (
+                        <span className="truncate text-sm font-medium tracking-wide flex-1">
+                            {item.name}
+                        </span>
+                    )}
+
+                    {/* Active indicator when expanded */}
+                    {!isCollapsed && isActive && !isLogout && (
+                        <span className="text-[10px] text-white/80 shrink-0">
+                            ▶
+                        </span>
+                    )}
+                </button>
+
+                {/* Floating Tooltip in Collapsed Mode */}
+                {isCollapsed && (
+                    <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-zinc-900 border border-white/10 text-white text-xs font-semibold rounded-lg shadow-2xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50">
+                        {item.name}
+                    </div>
+                )}
+            </div>
+        );
+    };
+
+    const sidebarContent = (
+        <div className="flex flex-col h-full">
+            {/* Sidebar Header */}
+            <div className="p-3.5 border-b border-secondary flex items-center justify-between shrink-0">
+                {isCollapsed ? (
+                    /* When Minimized: Clickable card to expand */
+                    <button
+                        onClick={() => setIsCollapsed(false)}
+                        className="w-full flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-all group"
+                        title="Expand sidebar"
                     >
-                        <div className="flex gap-6 justify-between mt-3 mb-3 items-center w-full">
-                            <h2
-                                className="text-xl sm:text-2xl lg:text-3xl font-bold text-transparent bg-gradient-to-r from-neutral to-secondary bg-clip-text flex items-center gap-5 group"
-
-                            >
-                                <span className=" text-xl sm:text-2xl lg:text-3xl group-hover:animate-[spin_2s_linear_infinite]"><svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10" viewBox="0 0 24 24">
-                                    <path fill="#fff" fillRule="evenodd" d="M14.279 2.152C13.909 2 13.439 2 12.5 2s-1.408 0-1.779.152a2 2 0 0 0-1.09 1.083c-.094.223-.13.484-.145.863a1.62 1.62 0 0 1-.796 1.353a1.64 1.64 0 0 1-1.579.008c-.338-.178-.583-.276-.825-.308a2.03 2.03 0 0 0-1.49.396c-.318.242-.553.646-1.022 1.453c-.47.807-.704 1.21-.757 1.605c-.07.526.074 1.058.4 1.479c.148.192.357.353.68.555c.477.297.783.803.783 1.361s-.306 1.064-.782 1.36c-.324.203-.533.364-.682.556a2 2 0 0 0-.399 1.479c.053.394.287.798.757 1.605s.704 1.21 1.022 1.453c.424.323.96.465 1.49.396c.242-.032.487-.13.825-.308a1.64 1.64 0 0 1 1.58.008c.486.28.774.795.795 1.353c.015.38.051.64.145.863c.204.49.596.88 1.09 1.083c.37.152.84.152 1.779.152s1.409 0 1.779-.152a2 2 0 0 0 1.09-1.083c.094-.223.13-.483.145-.863c.02-.558.309-1.074.796-1.353a1.64 1.64 0 0 1 1.579-.008c.338.178.583.276.825.308c.53.07 1.066-.073 1.49-.396c.318-.242.553-.646 1.022-1.453c.47-.807.704-1.21.757-1.605a2 2 0 0 0-.4-1.479c-.148-.192-.357-.353-.68-.555c-.477-.297-.783-.803-.783-1.361s.306-1.064.782-1.36c.324-.203.533-.364.682-.556a2 2 0 0 0 .399-1.479c-.053-.394-.287-.798-.757-1.605s-.704-1.21-1.022-1.453a2.03 2.03 0 0 0-1.49-.396c-.242.032-.487.13-.825.308a1.64 1.64 0 0 1-1.58-.008a1.62 1.62 0 0 1-.795-1.353c-.015-.38-.051-.64-.145-.863a2 2 0 0 0-1.09-1.083" clipRule="evenodd" opacity="0.3" />
-                                    <path fill="#fff" d="M15.523 12c0 1.657-1.354 3-3.023 3s-3.023-1.343-3.023-3S10.83 9 12.5 9s3.023 1.343 3.023 3" />
-                                </svg></span>
+                        <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 animate-[spin_4s_linear_infinite]" viewBox="0 0 24 24">
+                                <path fill="currentColor" fillRule="evenodd" d="M14.279 2.152C13.909 2 13.439 2 12.5 2s-1.408 0-1.779.152a2 2 0 0 0-1.09 1.083c-.094.223-.13.484-.145.863a1.62 1.62 0 0 1-.796 1.353a1.64 1.64 0 0 1-1.579.008c-.338-.178-.583-.276-.825-.308a2.03 2.03 0 0 0-1.49.396c-.318.242-.553.646-1.022 1.453c-.47.807-.704 1.21-.757 1.605c-.07.526.074 1.058.4 1.479c.148.192.357.353.68.555c.477.297.783.803.783 1.361s-.306 1.064-.782 1.36c-.324.203-.533.364-.682.556a2 2 0 0 0-.399 1.479c.053.394.287.798.757 1.605s.704 1.21 1.022 1.453c.424.323.96.465 1.49.396c.242-.032.487-.13.825-.308a1.64 1.64 0 0 1 1.58.008c.486.28.774.795.795 1.353c.015.38.051.64.145.863c.204.49.596.88 1.09 1.083c.37.152.84.152 1.779.152s1.409 0 1.779-.152a2 2 0 0 0 1.09-1.083c.094-.223.13-.483.145-.863c.02-.558.309-1.074.796-1.353a1.64 1.64 0 0 1 1.579-.008c.338.178.583.276.825.308c.53.07 1.066-.073 1.49-.396c.318-.242.553-.646 1.022-1.453c.47-.807.704-1.21.757-1.605a2 2 0 0 0-.4-1.479c-.148-.192-.357-.353-.68-.555c-.477-.297-.783-.803-.783-1.361s.306-1.064.782-1.36c.324-.203.533-.364.682-.556a2 2 0 0 0 .399-1.479c-.053-.394-.287-.798-.757-1.605s-.704-1.21-1.022-1.453a2.03 2.03 0 0 0-1.49-.396c-.242.032-.487.13-.825.308a1.64 1.64 0 0 1-1.58-.008a1.62 1.62 0 0 1-.795-1.353c-.015-.38-.051-.64-.145-.863a2 2 0 0 0-1.09-1.083" clipRule="evenodd" opacity="0.3" />
+                                <path fill="currentColor" d="M15.523 12c0 1.657-1.354 3-3.023 3s-3.023-1.343-3.023-3S10.83 9 12.5 9s3.023 1.343 3.023 3" />
+                            </svg>
+                        </div>
+                        <svg className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                ) : (
+                    /* When Expanded: Show title and Minimize Button */
+                    <>
+                        <div className="flex items-center gap-3 overflow-hidden">
+                            <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 animate-[spin_4s_linear_infinite]" viewBox="0 0 24 24">
+                                    <path fill="currentColor" fillRule="evenodd" d="M14.279 2.152C13.909 2 13.439 2 12.5 2s-1.408 0-1.779.152a2 2 0 0 0-1.09 1.083c-.094.223-.13.484-.145.863a1.62 1.62 0 0 1-.796 1.353a1.64 1.64 0 0 1-1.579.008c-.338-.178-.583-.276-.825-.308a2.03 2.03 0 0 0-1.49.396c-.318.242-.553.646-1.022 1.453c-.47.807-.704 1.21-.757 1.605c-.07.526.074 1.058.4 1.479c.148.192.357.353.68.555c.477.297.783.803.783 1.361s-.306 1.064-.782 1.36c-.324.203-.533.364-.682.556a2 2 0 0 0-.399 1.479c.053.394.287.798.757 1.605s.704 1.21 1.022 1.453c.424.323.96.465 1.49.396c.242-.032.487-.13.825-.308a1.64 1.64 0 0 1 1.58.008c.486.28.774.795.795 1.353c.015.38.051.64.145.863c.204.49.596.88 1.09 1.083c.37.152.84.152 1.779.152s1.409 0 1.779-.152a2 2 0 0 0 1.09-1.083c.094-.223.13-.483.145-.863c.02-.558.309-1.074.796-1.353a1.64 1.64 0 0 1 1.579-.008c.338.178.583.276.825.308c.53.07 1.066-.073 1.49-.396c.318-.242.553-.646 1.022-1.453c.47-.807.704-1.21.757-1.605a2 2 0 0 0-.4-1.479c-.148-.192-.357-.353-.68-.555c-.477-.297-.783-.803-.783-1.361s.306-1.064.782-1.36c.324-.203.533-.364.682-.556a2 2 0 0 0 .399-1.479c-.053-.394-.287-.798-.757-1.605s-.704-1.21-1.022-1.453a2.03 2.03 0 0 0-1.49-.396c-.242.032-.487.13-.825.308a1.64 1.64 0 0 1-1.58-.008a1.62 1.62 0 0 1-.795-1.353c-.015-.38-.051-.64-.145-.863a2 2 0 0 0-1.09-1.083" clipRule="evenodd" opacity="0.3" />
+                                    <path fill="currentColor" d="M15.523 12c0 1.657-1.354 3-3.023 3s-3.023-1.343-3.023-3S10.83 9 12.5 9s3.023 1.343 3.023 3" />
+                                </svg>
+                            </div>
+                            <h2 className="text-lg font-bold text-white tracking-tight">
                                 Settings
                             </h2>
-
-                            {isOpen && (<div className="bg-base-300 p-2 rounded-xl " onClick={() => setIsOpen(false)}>
-                                <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20">
-                                    <path fill="#fff" d="m3.219 2.154l6.778 6.773l6.706-6.705c.457-.407.93-.164 1.119.04a.777.777 0 0 1-.044 1.035l-6.707 6.704l6.707 6.702c.298.25.298.74.059 1.014c-.24.273-.68.431-1.095.107l-6.745-6.749l-6.753 6.752c-.296.265-.784.211-1.025-.052c-.242-.264-.334-.72-.025-1.042l6.729-6.732l-6.701-6.704c-.245-.27-.33-.764 0-1.075s.822-.268.997-.068"></path>
-                                </svg>
-                            </div>)}
                         </div>
 
-                        <div className="relative mb-4">
-
-                            {/* ICON */}
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                            >
-                                <g fill="none">
-                                    <path fill="#00eaff33" d="M12 19a7 7 0 1 0 0-14a7 7 0 0 0 0 14" />
-                                    <path stroke="#fff" strokeLinecap="round" d="M20.5 20.5L17 17" />
-                                    <circle cx="11" cy="11" r="8.5" stroke="#fff" />
-                                </g>
-                            </svg>
-
-                            {/* INPUT */}
-                            <input
-                                type="text"
-                                placeholder=">  Search settings..."
-                                value={searchTerm}
-                                onChange={(e) => setSearchTerm(e.target.value)}
-                                className="w-full pl-4 pr-12 py-3 bg-base-200 border border-neutral rounded-xl
-      focus:outline-none focus:border-accent text-accent
-      transition-all text-sm  placeholder:text-accent"
-                            />
-
-                        </div>
-
-                        {/* Settings list */}
-                        <div className="flex-1 overflow-y-auto space-y-1 scrollbar-thin scrollbar-track-cyan-500/10 scrollbar-thumb-cyan-500/30">
-                            {!searchTerm && (
-                                <span className="text-xs sm:text-sm uppercase tracking-wider text-secondary mt-4 mb-2 ">User Settings</span>
-                            )}
-                            {filteredUserSettings.map((item, index) => (
-                                <div>
-
-                                    <div>
-                                        {/* <span className={`w-1 h-6 rounded-md transition-all duration-200 ${active === item.name ? "bg-blue-700" : "bg-transparent "} `}></span> */}
-                                        <button
-                                            role="tab"
-                                            aria-selected={active === item.name}
-                                            aria-controls={`setting-panel-${item.name}`}
-                                            id={`tab-${item.name}`}
-                                            onClick={() => { setActive(item.name); setIsOpen(false) }}
-
-                                            className={`w-full relative px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl cursor-pointer
-                  transition-all duration-300 group overflow-hidden text-primary
-                  ${active === item.name
-                                                    ? "bg-gradient-to-r from-primary/20 to-secondary/20 border-2 border-dashed border-secondary "
-                                                    : "hover:bg-white/5 border border-transparent"
-                                                }`}
-                                        >
-
-
-                                            <span className="relative z-10  text-sm tracking-wide flex items-center gap-3 text-primary">
-                                                <span className="text-primary text-lg">{item.globalSVG}</span>
-                                                {item.name}
-                                                {active === item.name && (
-                                                    <span
-
-                                                    >
-                                                        ▶
-                                                    </span>
-                                                )}
-                                            </span>
-                                        </button>
-                                    </div>
-                                </div>
-
-
-                            ))}
-                            {!searchTerm && (<span className="text-xs sm:text-sm uppercase tracking-wider text-secondary mt-4 mb-2 text-accent">App Settings</span>)}
-
-                            {filteredAppSettings.map((item, index) => (
-                                <div
-
-                                >
-                                    <button
-                                        role="tab"
-                                        aria-selected={active === item.name}
-                                        aria-controls={`setting-panel-${item.name}`}
-                                        id={`tab-${item.name}`}
-                                        onClick={() => { setActive(item.name); setIsOpen(false) }}
-                                        className={`w-full relative px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl cursor-pointer
-                  transition-all duration-300 group overflow-hidden text-primary
-                  ${active === item.name
-                                                ? "bg-gradient-to-r from-primary/20 to-secondary/20  border-2 border-dashed border-secondary "
-                                                : "hover:bg-white/5 border border-transparent"
-                                            }`}
-                                    >
-
-
-                                        <span className="relative z-10  text-sm tracking-wide flex items-center gap-3">
-                                            <span className="text-primary text-lg">{item.globalSVG}</span>
-                                            {item.name}
-                                            {active === item.name && (
-                                                <span
-                                                    className="ml-auto text-primary"
-
-                                                >
-                                                    ▶
-                                                </span>
-                                            )}
-                                        </span>
-                                    </button>
-                                </div>
-                            ))}
-                            {!searchTerm && (
-                                <span className="text-xs sm:text-sm uppercase tracking-wider text-secondary mt-4 mb-2 ">Activity Settings</span>
-                            )}
-                            {filteredActivitySettings.map((item, index) => (
-                                <div
-
-                                >
-                                    <button
-                                        role="tab"
-                                        aria-selected={active === item.name}
-                                        aria-controls={`setting-panel-${item.name}`}
-                                        id={`tab-${item.name}`}
-                                        onClick={() => { setActive(item.name); setIsOpen(true) }}
-                                        className={`w-full relative px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl cursor-pointer
-                  transition-all duration-300 group overflow-hidden text-primary
-                  ${active === item.name
-                                                ? "bg-gradient-to-r from-primary/20 to-secondary/20 border-2 border-dashed border-secondary "
-                                                : "hover:bg-white/5 border border-transparent"
-                                            }`}
-                                    >
-
-
-                                        <span className="relative z-10  text-sm tracking-wide flex items-center gap-3">
-                                            <span className="text-primary text-lg">{item.globalSVG}</span>
-                                            {item.name}
-                                            {active === item.name && (
-                                                <motion.span
-                                                    className="ml-auto text-primary"
-                                                    initial={{ scale: 0 }}
-                                                    animate={{ scale: 1 }}
-                                                >
-                                                    ▶
-                                                </motion.span>
-                                            )}
-                                        </span>
-                                    </button>
-                                </div>
-                            ))}
-                            {!searchTerm && (
-                                <span className="text-xs sm:text-sm uppercase tracking-wider text-secondary mt-4 mb-2 ">Necessity</span>
-                            )}
-                            {filteredSupport.map((item, index) => (
-                                <div
-
-                                >
-                                    <button
-                                        role="tab"
-                                        aria-selected={active === item.name}
-                                        aria-controls={`setting-panel-${item.name}`}
-                                        id={`tab-${item.name}`}
-                                        onClick={() => { navigate(`${item.path}`); setIsOpen(false) }}
-                                        className={`w-full relative px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl cursor-pointer
-                  transition-all duration-300 group overflow-hidden text-primary
-                  ${active === item.name
-                                                ? "bg-gradient-to-r from-primary/20 to-secondary/20 border-2 border-accent/50 "
-                                                : "hover:bg-white/5 border border-transparent"
-                                            }`}
-                                    >
-
-
-                                        <span className="relative z-10  text-sm tracking-wide flex items-center gap-3">
-                                            <span className="text-primary text-lg">{item.globalSVG}</span>
-                                            {item.name}
-                                            {active === item.name && (
-                                                <motion.span
-                                                    className="ml-auto text-accent"
-                                                    initial={{ scale: 0 }}
-                                                    animate={{ scale: 1 }}
-                                                >
-                                                    ▶
-                                                </motion.span>
-                                            )}
-                                        </span>
-                                    </button>
-                                </div>
-                            ))}
-
-                            {filteredLogoutPart.map((item, index) => (
-                                <div
-
-                                >
-                                    <button
-                                        role="tab"
-                                        aria-selected={active === item.name}
-                                        aria-controls={`setting-panel-${item.name}`}
-                                        id={`tab-${item.name}`}
-                                        onClick={() => { handleLogout(); setIsOpen(false) }}
-                                        className={`w-full relative px-3 sm:px-4 py-2.5 sm:py-3 mt-5 bg-primary rounded-xl cursor-pointer
-                  transition-all duration-300 group overflow-hidden text-white"
-                                            }`}
-                                    >
-
-                                        <span className="relative z-10  text-xl font-bold tracking-wide flex items-center gap-3">
-                                            <span className="text-white text-base">{item.globalSVG}</span>
-                                            {item.name}
-                                            {active === item.name && (
-                                                <motion.span
-                                                    className="ml-auto text-accent"
-                                                    initial={{ scale: 0 }}
-                                                    animate={{ scale: 1 }}
-                                                >
-                                                    ▶
-                                                </motion.span>
-                                            )}
-                                        </span>
-                                    </button>
-                                </div>
-                            ))}
-                        </div>
-
-
-
-                    </motion.div>
-                )}
-            </AnimatePresence>
-            {/* RIGHT PANEL */}
-            <div
-                className="flex-1 py-2 sm:py-4 lg:py-4 px-2 sm:px-4 lg:px-8    "
-
-            >
-                <div className="flex gap-2 items-center mb-3  bg-white w-fit px-3 py-2 rounded-3xl" >
-                    <div className=" bg-white w-14 h-14 rounded-3xl flex  items-center justify-center ">
-
-                        <div className="w-14 h-14  absolute z-10 ">
-                            {!isOpen && (<div className="p-2 rounded-3xl w-full h-full flex items-center cursor-pointer justify-center border border-secondary border-[2px] bg-black/10" onClick={() => setIsOpen(true)}>
-                                <svg xmlns="http://www.w3.org/2000/svg" width={28} height={28} viewBox="0 0 16 16">
-                                    <path fill="#000" fillRule="evenodd" d="M0 3.75A.75.75 0 0 1 .75 3h14.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 3.75M0 8a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 8m.75 3.5a.75.75 0 0 0 0 1.5h14.5a.75.75 0 0 0 0-1.5z" clipRule="evenodd"></path>
-                                </svg>
-                            </div>)}
-                        </div>
-                    </div>
-                    <div className="h-full w-full flex items-center" onClick={() => setIsOpen(false)}>
-                        <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold 
-                flex items-center gap-1 text-black">
-                            {/* <span className="text-accent">{settingIcons[active]?.localSVG}</span> */}
-                            <svg className="rotate-90" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-                                <path fill="#000" d="M3 19h18a1.002 1.002 0 0 0 .823-1.569l-9-13c-.373-.539-1.271-.539-1.645 0l-9 13A.999.999 0 0 0 3 19"></path>
-                            </svg> {active}
-                        </h1>
-                    </div>
-                </div>
-                <div
-
-                >
-
-
-
-
-                    <AnimatePresence mode="wait">
-                        <div
-                            key={active}
-
+                        {/* Minimize Button - only shown in expanded desktop mode */}
+                        <button
+                            onClick={() => setIsCollapsed(true)}
+                            className="hidden md:flex p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+                            title="Minimize sidebar"
                         >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+                            </svg>
+                        </button>
 
-
-                            <SettingContent activeSetting={active} />
-                        </div>
-                    </AnimatePresence>
-
-                </div>
+                        {/* Mobile Close Button */}
+                        <button
+                            onClick={() => setIsMobileOpen(false)}
+                            className="md:hidden p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white"
+                        >
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </>
+                )}
             </div>
 
-            {/* Add global styles for animations */}
-            <style jsx global>{`
-        @keyframes glitch-1 {
-          0%, 100% { transform: translate(0); }
-          20% { transform: translate(-2px, 2px); }
-          40% { transform: translate(-2px, -2px); }
-          60% { transform: translate(2px, 2px); }
-          80% { transform: translate(2px, -2px); }
-        }
-        
-        @keyframes glitch-2 {
-          0%, 100% { transform: translate(0); }
-          20% { transform: translate(2px, -2px); }
-          40% { transform: translate(2px, 2px); }
-          60% { transform: translate(-2px, -2px); }
-          80% { transform: translate(-2px, 2px); }
-        }
-        
-        .animate-glitch-1 {
-          animation: glitch-1 0.3s infinite;
-        }
-        
-        .animate-glitch-2 {
-          animation: glitch-2 0.3s infinite;
-        }
-        
-        .scrollbar-thin::-webkit-scrollbar {
-          width: 4px;
-        }
-        
-        .scrollbar-thin::-webkit-scrollbar-track {
-          background: rgba(0, 255, 255, 0.1);
-        }
-        
-        .scrollbar-thin::-webkit-scrollbar-thumb {
-          background: rgba(0, 255, 255, 0.3);
-          border-radius: 10px;
-        }
-        
-        .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-          background: rgba(0, 255, 255, 0.5);
-        }
-      `}</style>
-        </div >
+            {/* Search Bar - Hidden when Collapsed */}
+            {!isCollapsed && (
+                <div className="p-3 border-b border-secondary/50 shrink-0">
+                    <div className="relative">
+                        <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input
+                            type="text"
+                            placeholder="Search settings..."
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                            className="w-full pl-9 pr-3 py-2 bg-base-200 border border-secondary rounded-xl text-xs text-white focus:outline-none focus:border-white/30 transition-colors placeholder:text-zinc-500"
+                        />
+                    </div>
+                </div>
+            )}
+
+            {/* Scrollable Navigation List */}
+            <div className="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar p-2 space-y-4">
+                {/* User Settings */}
+                {filteredUserSettings.length > 0 && (
+                    <div>
+                        {!isCollapsed && (
+                            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                                User Settings
+                            </div>
+                        )}
+                        <div className="space-y-1">
+                            {filteredUserSettings.map(item => renderSettingItem(item))}
+                        </div>
+                    </div>
+                )}
+
+                {/* App Settings */}
+                {filteredAppSettings.length > 0 && (
+                    <div>
+                        {!isCollapsed && (
+                            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                                App Settings
+                            </div>
+                        )}
+                        <div className="space-y-1">
+                            {filteredAppSettings.map(item => renderSettingItem(item))}
+                        </div>
+                    </div>
+                )}
+
+                {/* Activity Settings */}
+                {filteredActivitySettings.length > 0 && (
+                    <div>
+                        {!isCollapsed && (
+                            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                                Activity Settings
+                            </div>
+                        )}
+                        <div className="space-y-1">
+                            {filteredActivitySettings.map(item => renderSettingItem(item))}
+                        </div>
+                    </div>
+                )}
+
+                {/* Support & Necessity */}
+                {filteredSupport.length > 0 && (
+                    <div>
+                        {!isCollapsed && (
+                            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                                Necessity
+                            </div>
+                        )}
+                        <div className="space-y-1">
+                            {filteredSupport.map(item => renderSettingItem(item))}
+                        </div>
+                    </div>
+                )}
+
+                {/* Logout */}
+                {filteredLogoutPart.length > 0 && (
+                    <div className="pt-2 border-t border-secondary/50">
+                        <div className="space-y-1">
+                            {filteredLogoutPart.map(item => renderSettingItem(item, true))}
+                        </div>
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+
+    return (
+        <div data-theme="caramellatte" className="bg-black min-h-screen flex text-white relative overflow-hidden font-sans">
+            {/* Desktop Docked Sidebar */}
+            <aside className={`hidden md:block h-screen sticky top-0 border-r border-secondary bg-base-100 transition-all duration-300 z-20 shrink-0 ${
+                isCollapsed ? "w-20" : "w-72 lg:w-80"
+            }`}>
+                {sidebarContent}
+            </aside>
+
+            {/* Mobile Drawer Sidebar */}
+            <AnimatePresence>
+                {isMobileOpen && (
+                    <div className="fixed inset-0 z-50 md:hidden">
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setIsMobileOpen(false)}
+                            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+                        />
+                        <motion.aside
+                            initial={{ x: -320 }}
+                            animate={{ x: 0 }}
+                            exit={{ x: -320 }}
+                            transition={{ duration: 0.25 }}
+                            className="absolute left-0 top-0 h-full w-72 bg-base-100 border-r border-secondary shadow-2xl z-10"
+                        >
+                            {sidebarContent}
+                        </motion.aside>
+                    </div>
+                )}
+            </AnimatePresence>
+
+            {/* Main Content Area */}
+            <main className="flex-1 h-screen overflow-y-auto custom-scrollbar flex flex-col min-w-0">
+                {/* Content Header */}
+                <div className="sticky top-0 z-10 bg-black/80 backdrop-blur-md border-b border-white/[0.06] p-4 sm:p-6 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                        {/* Mobile Toggle Button */}
+                        <button
+                            onClick={() => setIsMobileOpen(true)}
+                            className="md:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10"
+                            aria-label="Open settings menu"
+                        >
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+
+                        {/* Desktop Expand Button if Collapsed */}
+                        {isCollapsed && (
+                            <button
+                                onClick={() => setIsCollapsed(false)}
+                                className="hidden md:flex p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 transition-colors"
+                                title="Expand Settings Sidebar"
+                            >
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                        )}
+
+                        <div>
+                            <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+                                <span className="text-white/40 font-normal hidden sm:inline">Settings /</span>
+                                {active}
+                            </h1>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Setting Panel Content */}
+                <div className="flex-1 p-4 sm:p-6 lg:p-8">
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={active}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            transition={{ duration: 0.2 }}
+                        >
+                            <SettingContent activeSetting={active} />
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
+            </main>
+        </div>
     );
 };
 

@@ -60,7 +60,9 @@ async function createManualContract(req, res) {
         const contract = new VerificationContract({
             issueId: issue._id,
             version: 1,
-            status: 'DRAFT',
+            status: 'ACTIVE',
+            approvedBy: req.user._id,
+            approvedAt: new Date(),
             source: 'human',
             summary: "Manually created contract",
             createdBy: req.user._id,
@@ -132,7 +134,9 @@ async function updateContract(req, res) {
                 createdAt: undefined,
                 updatedAt: undefined,
                 version: newVersion,
-                status: 'DRAFT',
+                status: 'ACTIVE',
+                approvedBy: req.user._id,
+                approvedAt: new Date(),
                 source: 'hybrid', // since human is editing it
                 ...updates
             };
@@ -145,8 +149,11 @@ async function updateContract(req, res) {
 
             contract = newContract;
         } else {
-            // Update draft in place
+            // Update draft in place and activate it
             contract.source = 'hybrid';
+            contract.status = 'ACTIVE';
+            contract.approvedBy = req.user._id;
+            contract.approvedAt = new Date();
             Object.assign(contract, updates);
             await contract.save();
         }

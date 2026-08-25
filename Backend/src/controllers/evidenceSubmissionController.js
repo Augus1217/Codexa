@@ -17,11 +17,16 @@ exports.submitEvidence = async (req, res) => {
         const issue = await Issue.findById(issueId);
         if (!issue) return res.status(404).json({ error: "Issue not found" });
 
-        // Verify contract exists and is active/approved
-        const contract = await VerificationContract.findOne({ issueId });
+        // Verify issue is assigned
+        if (!issue.assignedTo) {
+            return res.status(400).json({ error: "Cannot submit evidence for an unassigned issue. The issue must be claimed or assigned first." });
+        }
+
+        // Verify contract exists and is active/approved/draft
+        const contract = await VerificationContract.findOne({ issueId }).sort({ version: -1 });
         if (!contract) return res.status(400).json({ error: "No verification contract found for this issue" });
-        if (contract.status !== 'ACTIVE' && contract.status !== 'APPROVED') {
-            return res.status(400).json({ error: "Cannot submit evidence until the verification contract is issued (ACTIVE or APPROVED)" });
+        if (contract.status !== 'ACTIVE' && contract.status !== 'APPROVED' && contract.status !== 'DRAFT') {
+            return res.status(400).json({ error: "Cannot submit evidence until the verification contract is issued" });
         }
 
         // Basic authorization check - you must be a member of the team to submit evidence

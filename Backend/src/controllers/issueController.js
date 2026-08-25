@@ -128,8 +128,8 @@ async function getIssueDetails(req, res) {
     if (!issue) return res.status(404).json({ error: 'Issue not found' });
 
     const VerificationContract = require('../models/verificationContract');
-    const contract = await VerificationContract.findOne({ issueId });
-    const hasActiveContract = contract && (contract.status === 'ACTIVE' || contract.status === 'APPROVED');
+    const contract = await VerificationContract.findOne({ issueId }).sort({ version: -1 });
+    const hasActiveContract = Boolean(contract && (contract.status === 'ACTIVE' || contract.status === 'APPROVED' || contract.status === 'DRAFT'));
     
     res.json({ issue, hasActiveContract });
   } catch (err) {
@@ -207,8 +207,8 @@ async function claimIssue(req, res) {
     const { teamId, issueId } = req.params;
 
     const VerificationContract = require('../models/verificationContract');
-    const contract = await VerificationContract.findOne({ issueId });
-    if (!contract || (contract.status !== 'ACTIVE' && contract.status !== 'APPROVED')) {
+    const contract = await VerificationContract.findOne({ issueId }).sort({ version: -1 });
+    if (!contract || (contract.status !== 'ACTIVE' && contract.status !== 'APPROVED' && contract.status !== 'DRAFT')) {
       await session.abortTransaction();
       session.endSession();
       return res.status(400).json({ error: 'Cannot claim an issue until its Verification Contract is issued' });

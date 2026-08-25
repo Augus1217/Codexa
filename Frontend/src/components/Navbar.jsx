@@ -205,13 +205,13 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                 {/* Sidebar */}
                                 <div
                                     ref={sidebarRef}
-                                    className="absolute left-0 top-0 h-full w-[85%] sm:w-72 lg:w-80 bg-base-100    z-50 rounded-r-3xl border border-secondary"
+                                    className="absolute left-0 top-0 h-full w-[85%] sm:w-72 lg:w-80 bg-base-100 z-50 rounded-r-3xl border border-secondary flex flex-col overflow-hidden"
                                     role="dialog"
                                     aria-modal="true"
                                     aria-label="Navigation menu"
                                 >
                                     {/* Sidebar header */}
-                                    <div className="flex justify-between items-center p-3 border-b mb-5 pb-5 relative top-3 border-secondary" >
+                                    <div className="flex justify-between items-center p-3 border-b mb-2 pb-4 relative top-1 border-secondary shrink-0" >
                                         <div className="top flex gap-3">
                                             <div className="flex items-center gap-2">
 
@@ -246,54 +246,56 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                         </button>
                                     </div>
 
-                                    {/* Navigation links */}
-                                    <nav className="p-1 space-y-1 border-b mb-5  pb-5 border-secondary">
-                                        {Pages.map((item, index) => (
-                                            <button
-                                                key={item.id}
-                                                onClick={() => {
-                                                    setActivePage(item.name); closeSidebar(); navigate(`/app/${item.path}`)
-                                                }}
-                                                className={`group relative flex items-center gap-3 py-2.5 px-4 w-full text-left   ${activePage === item.name
-                                                    ? "bg-gradient-to-r from-gray-600/20 to-gray-500/10 rounded-l-xl text-white "
-                                                    : "text-white hover:text-white hover:bg-white/5 rounded-l-xl"
-                                                    }
+                                    {/* Scrollable Navigation links */}
+                                    <div className="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar p-2 pb-6">
+                                        <nav className="p-1 space-y-1 border-b mb-5 pb-5 border-secondary">
+                                            {Pages.map((item, index) => (
+                                                <button
+                                                    key={item.id}
+                                                    onClick={() => {
+                                                        setActivePage(item.name); closeSidebar(); navigate(`/app/${item.path}`)
+                                                    }}
+                                                    className={`group relative flex items-center gap-3 py-2.5 px-4 w-full text-left ${activePage === item.name
+                                                        ? "bg-gradient-to-r from-gray-600/20 to-gray-500/10 rounded-l-xl text-white "
+                                                        : "text-white hover:text-white hover:bg-white/5 rounded-l-xl"
+                                                        }
 `}
 
-                                            >
+                                                >
 
-                                                <span className={`w-1 h-6 rounded-md transition-all duration-200 ${activePage === item.name ? "bg-blue-700" : "bg-transparent "} `}></span>
+                                                    <span className={`w-1 h-6 rounded-md transition-all duration-200 ${activePage === item.name ? "bg-blue-700" : "bg-transparent "} `}></span>
 
-                                                <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
-                                                    {item.icon}
-                                                </span>
-                                                <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
-                                                    {item.name}
-                                                </span>
-                                            </button>
-                                        ))}
+                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
+                                                        {item.icon}
+                                                    </span>
+                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
+                                                        {item.name}
+                                                    </span>
+                                                </button>
+                                            ))}
 
-                                    </nav>
-                                    <nav className="p-1 space-y-1 border-b mb-5 pb-5 border-secondary">
-                                        {NextPages.map((item, index) => (
-                                            <button
-                                                key={item.id}
-                                                onClick={() => { setActivePage(item.name); closeSidebar(); navigate(`/app/${item.path}`) }}
-                                                className={`group relative flex items-center gap-3 py-2.5 px-4 w-full text-left   ${activePage === item.name ? "bg-gradient-to-r from-gray-600/20 to-gray-500/10 rounded-l-xl text-white " : "text-white hover:text-white hover:bg-white/5 rounded-l-xl"}`}
-                                            >
+                                        </nav>
+                                        <nav className="p-1 space-y-1 border-b mb-5 pb-5 border-secondary">
+                                            {NextPages.map((item, index) => (
+                                                <button
+                                                    key={item.id}
+                                                    onClick={() => { setActivePage(item.name); closeSidebar(); navigate(`/app/${item.path}`) }}
+                                                    className={`group relative flex items-center gap-3 py-2.5 px-4 w-full text-left ${activePage === item.name ? "bg-gradient-to-r from-gray-600/20 to-gray-500/10 rounded-l-xl text-white " : "text-white hover:text-white hover:bg-white/5 rounded-l-xl"}`}
+                                                >
 
-                                                <span className={`w-1 h-6 rounded-md transition-all duration-200 ${activePage === item.name ? "bg-pink-400" : "bg-transparent "} `}></span>
+                                                    <span className={`w-1 h-6 rounded-md transition-all duration-200 ${activePage === item.name ? "bg-pink-400" : "bg-transparent "} `}></span>
 
-                                                <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
-                                                    {item.icon}
-                                                </span>
-                                                <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
-                                                    {item.name}
-                                                </span>
-                                            </button>
-                                        ))}
+                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
+                                                        {item.icon}
+                                                    </span>
+                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
+                                                        {item.name}
+                                                    </span>
+                                                </button>
+                                            ))}
 
-                                    </nav>
+                                        </nav>
+                                    </div>
 
 
 
@@ -430,13 +432,13 @@ group-hover:after:w-full font-bold font-poppins">
                                 {/* Profile sidebar */}
                                 <div
                                     ref={profileRef}
-                                    className="absolute right-0 top-0   bg-base-100   rounded-l-3xl border border-secondary z-50"
+                                    className="absolute right-0 top-0 h-full w-[85%] sm:w-72 lg:w-80 bg-base-100 rounded-l-3xl border border-secondary z-50 flex flex-col overflow-hidden"
                                     role="dialog"
                                     aria-modal="true"
                                     aria-label="Profile menu"
                                 >
                                     {/* Profile header */}
-                                    <div className="flex items-center justify-between p-6 border-b border-secondary">
+                                    <div className="flex items-center justify-between p-6 border-b border-secondary shrink-0">
                                         <div className="flex items-center gap-3">
                                             <div className="h-[55px] w-[55px] rounded-full overflow-hidden border-secondary border-[2px]">
                                                 <img
@@ -470,69 +472,71 @@ group-hover:after:w-full font-bold font-poppins">
                                     </div>
 
                                     {/* Profile menu */}
-                                    <nav className="p-1 space-y-1 border-b mb-5  pb-5 border-secondary">
-                                        {ProfilePlace.map((item, index) => (
-                                            <button
-                                                key={item.id}
-                                                onClick={() => { setActivePage(item.name); closeProfile(); navigate(`/app/${item.path}`) }}
-                                                className={`flex items-center gap-3 py-2 px-3 sm:px-4 w-full text-left rounded-lg transition-all duration-200 ${activePage === item.name ? "bg-white/20 text-white" : "text-white hover:bg-white/20 hover:text-white"}`}
-                                                style={{ animationDelay: `${index * 0.05}s` }}
-                                            >
+                                    <div className="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar p-2 pb-6">
+                                        <nav className="p-1 space-y-1 border-b mb-5 pb-5 border-secondary">
+                                            {ProfilePlace.map((item, index) => (
+                                                <button
+                                                    key={item.id}
+                                                    onClick={() => { setActivePage(item.name); closeProfile(); navigate(`/app/${item.path}`) }}
+                                                    className={`flex items-center gap-3 py-2 px-3 sm:px-4 w-full text-left rounded-lg transition-all duration-200 ${activePage === item.name ? "bg-white/20 text-white" : "text-white hover:bg-white/20 hover:text-white"}`}
+                                                    style={{ animationDelay: `${index * 0.05}s` }}
+                                                >
 
 
-                                                <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-white" : "font-normal"}`}>
-                                                    {item.icon}
-                                                </span>
-                                                <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-white" : "font-normal"}`}>
-                                                    {item.name}
-                                                </span>
-                                            </button>
-                                        ))}
+                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-white" : "font-normal"}`}>
+                                                        {item.icon}
+                                                    </span>
+                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-white" : "font-normal"}`}>
+                                                        {item.name}
+                                                    </span>
+                                                </button>
+                                            ))}
 
-                                    </nav>
-                                    <nav className="p-1 space-y-1 border-b mb-5 pb-5 border-secondary">
-                                        {SettingPlace.map((item, index) => (
-                                            <button
-                                                key={item.id}
-                                                onClick={() => { setActivePage(item.name); closeProfile(); navigate(`/app/${item.path}`) }}
-                                                className={`flex items-center gap-3 py-2 px-3 sm:px-4 w-full text-left rounded-lg transition-all duration-200 ${activePage === item.name ? "font-semibold bg-white/20 text-white" : "text-white hover:bg-white/20 hover:text-white"}`}
-                                                style={{ animationDelay: `${index * 0.05}s` }}
-                                            >
+                                        </nav>
+                                        <nav className="p-1 space-y-1 border-b mb-5 pb-5 border-secondary">
+                                            {SettingPlace.map((item, index) => (
+                                                <button
+                                                    key={item.id}
+                                                    onClick={() => { setActivePage(item.name); closeProfile(); navigate(`/app/${item.path}`) }}
+                                                    className={`flex items-center gap-3 py-2 px-3 sm:px-4 w-full text-left rounded-lg transition-all duration-200 ${activePage === item.name ? "font-semibold bg-white/20 text-white" : "text-white hover:bg-white/20 hover:text-white"}`}
+                                                    style={{ animationDelay: `${index * 0.05}s` }}
+                                                >
 
 
 
-                                                <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-white" : "font-normal"}`}>
-                                                    {item.icon}
-                                                </span>
-                                                <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-white" : "font-normal"}`}>
-                                                    {item.name}
-                                                </span>
-                                            </button>
-                                        ))}
+                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-white" : "font-normal"}`}>
+                                                        {item.icon}
+                                                    </span>
+                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-white" : "font-normal"}`}>
+                                                        {item.name}
+                                                    </span>
+                                                </button>
+                                            ))}
 
-                                    </nav>
-                                    <nav className="p-1 space-y-1  pb-5">
-                                        {ByePlace.map((item, index) => (
-                                            <button
-                                                key={item.id}
-                                                onClick={() => { setActivePage(item.name); closeProfile(); handelLogout(); navigate(`/login`) }}
-                                                className={`flex items-center gap-3 py-2 px-3 sm:px-4 w-full text-left rounded-lg transition-all duration-200 ${activePage === item.name ? "bg-white/20 text-white" : "text-white hover:bg-red-800/20 hover:text-white"}`}
-                                                style={{ animationDelay: `${index * 0.05}s` }}
+                                        </nav>
+                                        <nav className="p-1 space-y-1  pb-5">
+                                            {ByePlace.map((item, index) => (
+                                                <button
+                                                    key={item.id}
+                                                    onClick={() => { setActivePage(item.name); closeProfile(); handelLogout(); navigate(`/login`) }}
+                                                    className={`flex items-center gap-3 py-2 px-3 sm:px-4 w-full text-left rounded-lg transition-all duration-200 ${activePage === item.name ? "bg-white/20 text-white" : "text-white hover:bg-red-800/20 hover:text-white"}`}
+                                                    style={{ animationDelay: `${index * 0.05}s` }}
 
-                                            >
+                                                >
 
-                                                <span className={`w-1 h-8 rounded-md transition-all duration-200 ${activePage === item.name ? "bg-red-700" : "bg-transparent "} `}></span>
+                                                    <span className={`w-1 h-8 rounded-md transition-all duration-200 ${activePage === item.name ? "bg-red-700" : "bg-transparent "} `}></span>
 
-                                                <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
-                                                    {item.icon}
-                                                </span>
-                                                <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
-                                                    {item.name}
-                                                </span>
-                                            </button>
-                                        ))}
+                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
+                                                        {item.icon}
+                                                    </span>
+                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
+                                                        {item.name}
+                                                    </span>
+                                                </button>
+                                            ))}
 
-                                    </nav>
+                                        </nav>
+                                    </div>
 
                                 </div>
                             </div>

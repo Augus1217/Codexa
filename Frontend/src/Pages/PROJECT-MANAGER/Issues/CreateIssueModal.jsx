@@ -109,7 +109,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full max-w-2xl bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto scrollbar-none"
+                        className="relative w-full md:w-3/4 bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto scrollbar-none"
                     >
                         <div className="absolute top-0 left-0 right-0 h-px bg-white/20" />
 

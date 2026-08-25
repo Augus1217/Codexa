@@ -414,7 +414,12 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                     </div>
                     
                     <div className="mt-8 mb-8">
-                        <VerificationContractView teamId={teamId} issueId={issueId} myRole={myRole} />
+                        <VerificationContractView 
+                            teamId={teamId} 
+                            issueId={issueId} 
+                            myRole={myRole} 
+                            onContractChange={(hasContract) => setHasActiveContract(Boolean(hasContract))}
+                        />
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 mb-8">
@@ -498,8 +503,9 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                 teamId={teamId}
                                 issueId={issueId}
                                 contractVersion={issue.contractVersion || 1}
-                                projectId={issue.projectId}
+                                projectId={issue.projectId?._id || issue.projectId}
                                 hasActiveContract={hasActiveContract}
+                                isAssigned={Boolean(issue.assignedTo)}
                             />
                         </div>
                     </div>

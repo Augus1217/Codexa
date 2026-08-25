@@ -45,7 +45,7 @@ async function improveTitleDraft(title, context = "", type = "", projectId = "")
       { role: "user", content: userContent }
     ],
     temperature: 0.2,
-    max_tokens: 2000,
+    max_tokens: 6000,
   });
 
   let content = response.choices[0]?.message?.content;
@@ -53,45 +53,107 @@ async function improveTitleDraft(title, context = "", type = "", projectId = "")
     throw new Error("Failed to generate title improvement: No content returned.");
   }
 
-  // Remove <think>...</think> blocks (often used by reasoning models)
-  content = content.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
-
-  // Qwen sometimes outputs multiple JSON blocks separated by conversational text.
-  // We extract the LAST block by finding the last occurrence of our expected root key ("originalTitle":).
-  const rootKeyMatches = [...content.matchAll(/"originalTitle"\s*:/g)];
-  if (rootKeyMatches.length > 0) {
-    const lastMatch = rootKeyMatches[rootKeyMatches.length - 1];
-    const startBrace = content.lastIndexOf('{', lastMatch.index);
-    if (startBrace !== -1) {
-      content = content.substring(startBrace);
+  function extractJsonObject(content) {
+    if (!content || typeof content !== "string") {
+      throw new Error("LLM returned empty or invalid content.");
     }
-  } else {
-    // Fallback if key not found: strip markdown blocks
-    content = content.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/i, "").trim();
-  }
-
-  // Ensure we strip trailing conversational text after the final closing brace
-  const endBrace = content.lastIndexOf('}');
-  if (endBrace !== -1) {
-    content = content.substring(0, endBrace + 1);
-  }
-
-  const { jsonrepair } = require('jsonrepair');
-  try {
-    content = jsonrepair(content);
-  } catch (err) {
-    console.error("jsonrepair failed, keeping raw content as is:", err.message);
-  }
-
-  try {
-    const parsed = JSON.parse(content);
-    // Basic validation
-    if (!parsed.suggestedTitle || !parsed.quality) {
-       throw new Error("Missing required fields in model response");
+  
+    let cleaned = content
+      .replace(/<think>[\s\S]*?<\/think>/gi, "")
+      .trim();
+  
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, "");
+    cleaned = cleaned.replace(/\s*```$/i, "");
+    cleaned = cleaned.trim();
+  
+    try {
+      let parsed = JSON.parse(cleaned);
+      if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
+         parsed = parsed[0];
+      }
+      return parsed;
+    } catch (_) {}
+  
+    const start = cleaned.indexOf("{");
+    if (start === -1) {
+      throw new Error("No JSON object found in LLM response.");
     }
+  
+    let depth = 0;
+    let inString = false;
+    let escaped = false;
+  
+    for (let i = start; i < cleaned.length; i++) {
+      const char = cleaned[i];
+  
+      if (escaped) {
+        escaped = false;
+        continue;
+      }
+      if (char === "\\") {
+        escaped = true;
+        continue;
+      }
+      if (char === '"') {
+        inString = !inString;
+        continue;
+      }
+      if (inString) continue;
+  
+      if (char === "{") depth++;
+      if (char === "}") depth--;
+  
+      if (depth === 0) {
+        const candidate = cleaned.slice(start, i + 1);
+        try {
+          let parsed = JSON.parse(candidate);
+          if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
+             parsed = parsed[0];
+          }
+          return parsed;
+        } catch (_) {}
+      }
+    }
+  
+    try {
+      let textToRepair = cleaned;
+      if (start !== -1) {
+         const end = cleaned.lastIndexOf("}");
+         if (end > start) {
+           textToRepair = cleaned.substring(start, end + 1);
+         }
+      }
+      const { jsonrepair } = require("jsonrepair");
+      const repaired = jsonrepair(textToRepair);
+      let parsed = JSON.parse(repaired);
+      if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
+         parsed = parsed[0];
+      }
+      return parsed;
+    } catch (error) {
+      throw new Error(`Failed to parse JSON response from LLM: ${error.message}. Raw output was: \n${content}`);
+    }
+  }
+
+  try {
+    const parsed = extractJsonObject(content);
+    
+    // Fallbacks for truncated responses
+    if (!parsed.suggestedTitle && parsed.alternatives?.length > 0) {
+        parsed.suggestedTitle = parsed.alternatives[0];
+    }
+    
+    if (!parsed.suggestedTitle) {
+       parsed.suggestedTitle = title;
+    }
+    
+    if (!parsed.quality) {
+       parsed.quality = 'acceptable';
+    }
+    
     return parsed;
   } catch (error) {
-    throw new Error(`Failed to parse JSON response from LLM. Raw output was: \n${content}`);
+    throw new Error(`Failed to parse JSON response from LLM. ${error.message}`);
   }
 }
 
