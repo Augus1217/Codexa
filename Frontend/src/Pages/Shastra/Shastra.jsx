@@ -642,7 +642,7 @@ export default function AetherAI() {
                     <div className="flex-1 overflow-y-auto scrollbar-none flex flex-col items-center justify-between px-4 sm:px-6 py-8 sm:py-12 w-full max-w-5xl mx-auto">
                         <div className="w-full flex flex-col items-center my-auto pt-10 sm:pt-0">
                             <Hero />
-                            <div className="w-full max-w-[760px] mx-auto mt-8">
+                            <div className="w-[95%] sm:w-[90%] max-w-[1400px] mx-auto mt-8">
                                 <PromptCard
                                     onSend={sendMessage}
                                     onStop={stopStreaming}
@@ -689,9 +689,8 @@ export default function AetherAI() {
                             conversationId={conversationId}
                         />
 
-                        {/* Scrollable message feed */}
                         <div className="flex-1 overflow-y-auto scrollbar-none w-full pb-40 pt-16 sm:pt-14">
-                            <div className="w-full max-w-[800px] mx-auto px-4 sm:px-6">
+                            <div className="w-[95%] sm:w-[90%] max-w-[1400px] mx-auto">
                                 <MessageList
                                     messages={messages}
                                     isStreaming={isStreaming}
@@ -702,9 +701,8 @@ export default function AetherAI() {
                             </div>
                         </div>
 
-                        {/* Docked bottom input bar with gradient fade */}
                         <div className="absolute bottom-0 inset-x-0 z-20 pb-5 pt-8 bg-gradient-to-t from-[#090909] via-[#090909]/95 to-transparent pointer-events-none">
-                            <div className="w-full max-w-[800px] mx-auto px-4 sm:px-6 pointer-events-auto">
+                            <div className="w-[95%] sm:w-[90%] max-w-[1400px] mx-auto pointer-events-auto">
                                 <PromptCard
                                     onSend={sendMessage}
                                     onStop={stopStreaming}

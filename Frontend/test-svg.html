@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body>
+<div id="container" style="width: 800px; height: 600px; overflow: hidden; background: #333; position: relative;">
+  <div id="camera" style="transform-origin: 0 0;">
+    <svg id="svg" viewBox="0 0 1000 1000" style="max-width: 100%; background: white;">
+      <g id="root">
+        <rect x="100" y="200" width="400" height="300" fill="red" />
+      </g>
+    </svg>
+  </div>
+</div>
+<script>
+  const svg = document.getElementById('svg');
+  const g = document.getElementById('root');
+  const bbox = g.getBBox();
+  console.log('bbox:', bbox);
+  
+  // To make 1:1 pixel mapping:
+  // get viewBox
+  const vb = svg.getAttribute('viewBox').split(' ');
+  svg.style.maxWidth = 'none';
+  svg.style.width = vb[2] + 'px';
+  svg.style.height = vb[3] + 'px';
+  
+  const camera = document.getElementById('camera');
+  // Fit bbox into 800x600 container
+  const scale = Math.min(800 * 0.9 / bbox.width, 600 * 0.9 / bbox.height);
+  const x = (800 - bbox.width * scale) / 2 - bbox.x * scale;
+  const y = (600 - bbox.height * scale) / 2 - bbox.y * scale;
+  
+  camera.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+</script>
+</body>
+</html>

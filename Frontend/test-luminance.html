@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<body>
+<div id="container">
+  <svg id="svg" viewBox="0 0 1000 1000" style="max-width: 100%; background: #222;">
+    <g class="node" id="node1" transform="translate(100, 100)">
+      <rect width="200" height="100" fill="#f9a8d4"></rect>
+      <text fill="#ffffff" y="50" x="100" text-anchor="middle">Low Contrast Text</text>
+    </g>
+    <g class="node" id="node2" transform="translate(400, 100)">
+      <rect width="200" height="100" fill="#1e1b4b"></rect>
+      <text fill="#ffffff" y="50" x="100" text-anchor="middle">Good Contrast Text</text>
+    </g>
+  </svg>
+</div>
+<script>
+  function getLuminance(r, g, b) {
+    const a = [r, g, b].map(function (v) {
+        v /= 255;
+        return v <= 0.03928
+            ? v / 12.92
+            : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+  }
+
+  function hexToRgb(hex) {
+      if (!hex) return null;
+      if (hex.startsWith('rgb')) {
+          const m = hex.match(/\d+/g);
+          if (m && m.length >= 3) return {r: parseInt(m[0]), g: parseInt(m[1]), b: parseInt(m[2])};
+          return null;
+      }
+      let h = hex.replace('#', '');
+      if (h.length === 3) h = h.split('').map(c => c+c).join('');
+      if (h.length !== 6) return null;
+      return {
+          r: parseInt(h.substring(0,2), 16),
+          g: parseInt(h.substring(2,4), 16),
+          b: parseInt(h.substring(4,6), 16)
+      };
+  }
+
+  const svg = document.getElementById('svg');
+  const texts = svg.querySelectorAll('text');
+  
+  texts.forEach(textEl => {
+      // Find nearest preceding rect, circle, polygon, or path in the same group
+      const parent = textEl.parentElement;
+      if (parent) {
+          const bgEl = parent.querySelector('rect, polygon, circle, path');
+          if (bgEl) {
+              const fill = bgEl.getAttribute('fill') || window.getComputedStyle(bgEl).fill;
+              const rgb = hexToRgb(fill);
+              if (rgb) {
+                  const lum = getLuminance(rgb.r, rgb.g, rgb.b);
+                  console.log(textEl.textContent, 'Lum:', lum);
+                  if (lum > 0.4) {
+                      // Background is light, text should be dark
+                      textEl.setAttribute('fill', '#18181b');
+                      const tspans = textEl.querySelectorAll('tspan');
+                      tspans.forEach(ts => ts.setAttribute('fill', '#18181b'));
+                  }
+              }
+          }
+      }
+  });
+</script>
+</body>
+</html>

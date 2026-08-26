@@ -11,7 +11,7 @@ const DEFAULT_STAGES = [
 ];
 
 /**
- * CodeSarthiThinkingLoader — Gemini-style 3-dot triangular organic reasoning loader.
+ * ShastraThinkingLoader — Gemini-style 3-dot triangular organic reasoning loader.
  * Features:
  * - Pure 60fps GPU-accelerated CSS transforms (translate3d/scale/opacity).
  * - Continuous triangular morphing motion (separate -> compress -> triangle -> invert -> expand).
@@ -20,7 +20,7 @@ const DEFAULT_STAGES = [
  * - 100% independent visual loop that NEVER freezes during slow network/API calls or streaming.
  * - Full prefers-reduced-motion accessibility support.
  */
-export const CodeSarthiThinking = ({ stages = DEFAULT_STAGES, customStatus }) => {
+export const ShastraThinking = ({ stages = DEFAULT_STAGES, customStatus }) => {
     const [stageIndex, setStageIndex] = useState(0);
     const [isFading, setIsFading] = useState(false);
 
@@ -41,7 +41,7 @@ export const CodeSarthiThinking = ({ stages = DEFAULT_STAGES, customStatus }) =>
     const currentText = customStatus || stages[stageIndex];
 
     return (
-        <div 
+        <div
             className="codeSarthi-thinking-container flex items-center gap-3.5 py-2 select-none"
             role="status"
             aria-live="polite"
@@ -178,27 +178,26 @@ export const CodeSarthiThinking = ({ stages = DEFAULT_STAGES, customStatus }) =>
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-indigo-500/20 to-cyan-500/20 rounded-full blur-md opacity-70 pointer-events-none animate-pulse" />
 
                 {/* Dot 1: Left / Top Apex */}
-                <div 
+                <div
                     className="codeSarthi-dot-item-1 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-purple-400 to-indigo-300 shadow-[0_0_8px_rgba(168,85,247,0.7)]"
                 />
 
                 {/* Dot 2: Center / Bottom-Left */}
-                <div 
+                <div
                     className="codeSarthi-dot-item-2 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-indigo-300 to-cyan-300 shadow-[0_0_8px_rgba(99,102,241,0.7)]"
                 />
 
                 {/* Dot 3: Right / Bottom-Right */}
-                <div 
+                <div
                     className="codeSarthi-dot-item-3 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-purple-300 via-pink-300 to-indigo-300 shadow-[0_0_8px_rgba(236,72,153,0.7)]"
                 />
             </div>
 
             {/* Dynamic Status Text with Smooth Fade/Slide */}
             <div className="flex items-center gap-2 min-w-0">
-                <span 
-                    className={`text-[13px] font-medium tracking-wide bg-gradient-to-r from-zinc-200 via-purple-200 to-indigo-300 bg-clip-text text-transparent transition-all duration-300 transform ${
-                        isFading ? 'opacity-0 -translate-y-1' : 'opacity-100 translate-y-0'
-                    }`}
+                <span
+                    className={`text-[13px] font-medium tracking-wide bg-gradient-to-r from-zinc-200 via-purple-200 to-indigo-300 bg-clip-text text-transparent transition-all duration-300 transform ${isFading ? 'opacity-0 -translate-y-1' : 'opacity-100 translate-y-0'
+                        }`}
                 >
                     {currentText}
                 </span>
@@ -207,7 +206,7 @@ export const CodeSarthiThinking = ({ stages = DEFAULT_STAGES, customStatus }) =>
     );
 };
 
-export const CodeSarthiThinkingLoader = CodeSarthiThinking;
+export const ShastraThinkingLoader = ShastraThinking;
 
 export const CodeSarthiAudioLoader = () => {
     return (
@@ -242,4 +241,4 @@ export const CodeSarthiSkeleton = () => {
     );
 };
 
-export default CodeSarthiThinking;
+export default ShastraThinking;

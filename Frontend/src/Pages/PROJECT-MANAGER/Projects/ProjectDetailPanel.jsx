@@ -8,6 +8,7 @@ import IssueListView from '../Issues/IssueListView';
 import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
 import ProjectLinksModal from './ProjectLinksModal';
+import ProjectDashboard from './ProjectDashboard';
 
 const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId }) => {
     const dispatch = useDispatch();
@@ -26,7 +27,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
     const menuRef = useRef(null);
 
     // Settings tab states
-    const [activeTab, setActiveTab] = useState(initialIssueId ? 'issues' : 'issues');
+    const [activeTab, setActiveTab] = useState(initialIssueId ? 'issues' : 'dashboard');
     const [githubUrl, setGithubUrl] = useState('');
     const [connecting, setConnecting] = useState(false);
     const [disconnecting, setDisconnecting] = useState(false);
@@ -493,6 +494,15 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
             {/* Tab Navigation */}
             <div className="flex border-b border-white/[0.06] gap-6 mt-8 mb-6 relative">
                 <button
+                    onClick={() => setActiveTab('dashboard')}
+                    className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'dashboard' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
+                >
+                    Dashboard
+                    {activeTab === 'dashboard' && (
+                        <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
+                    )}
+                </button>
+                <button
                     onClick={() => setActiveTab('issues')}
                     className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'issues' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
                 >
@@ -513,7 +523,18 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
             </div>
 
             {/* Tab Contents */}
-            {activeTab === 'issues' ? (
+            {activeTab === 'dashboard' ? (
+                <div className="bg-[#0a0a0a] border border-white/5 rounded-3xl p-8 min-h-[500px]">
+                    <ProjectDashboard 
+                        teamId={teamId}
+                        projectId={projectId}
+                        repository={repository}
+                        setActiveTab={setActiveTab}
+                        projectTitle={project?.title}
+                        teamName={project?.teamName || (teamId && teamId !== 'null' ? 'Team Project' : 'Personal')}
+                    />
+                </div>
+            ) : activeTab === 'issues' ? (
                 <div className="bg-[#0a0a0a] border border-white/5 rounded-3xl p-8 min-h-[500px]">
                     <IssueListView
                         teamId={teamId}

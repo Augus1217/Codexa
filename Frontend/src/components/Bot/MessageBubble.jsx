@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 
 import TTSButton from "./TTSButton";
-import { CodeSarthiThinking } from "./loaders/Loaders";
+import { ShastraThinking } from "./loaders/Loaders";
 
 // Rich Technical Blocks
 import CodeBlock from "./blocks/CodeBlock";
@@ -31,7 +31,7 @@ import PromptBlock from "./blocks/PromptBlock";
 import TechnicalTable from "./blocks/TechnicalTable";
 
 // Import Markdown Styles
-import "./CodeSarthiMarkdown.css";
+import "./ShastraMarkdown.css";
 
 /**
  * MessageBubble Component
@@ -95,7 +95,7 @@ const MessageBubble = React.memo(function MessageBubble({
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                 >
-                    <div className="w-full max-w-[85%] sm:max-w-[75%] rounded-3xl p-4 bg-[#1f1f25] border border-purple-500/40 shadow-2xl space-y-3">
+                    <div className="w-full max-w-[85%] sm:max-w-[75%] lg:max-w-4xl xl:max-w-5xl rounded-3xl p-4 bg-[#1f1f25] border border-purple-500/40 shadow-2xl space-y-3">
                         <textarea
                             value={editText}
                             onChange={(e) => setEditText(e.target.value)}
@@ -139,7 +139,7 @@ const MessageBubble = React.memo(function MessageBubble({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
             >
-                <div className="relative max-w-[85%] sm:max-w-[75%] rounded-[26px] px-5 py-3.5 text-[15px] sm:text-[16px] leading-relaxed text-zinc-100 bg-[#212126] border border-white/[0.08] shadow-lg selection:bg-purple-500/30">
+                <div className="relative max-w-[85%] sm:max-w-[75%] lg:max-w-4xl xl:max-w-5xl rounded-[26px] px-5 py-3.5 text-[15px] sm:text-[16px] leading-relaxed text-zinc-100 bg-[#212126] border border-white/[0.08] shadow-lg selection:bg-purple-500/30">
                     {message.text ? (
                         message.text.split("\n").map((line, i, arr) => (
                             <React.Fragment key={i}>
@@ -247,13 +247,15 @@ const MessageBubble = React.memo(function MessageBubble({
             pre: ({ node }) => {
                 if (node.children && node.children.length === 1 && node.children[0].tagName === "code") {
                     const codeNode = node.children[0];
-                    let textContent = "";
-                    if (codeNode.children && codeNode.children.length > 0) {
-                        const first = codeNode.children[0];
-                        if (first.type === "text") {
-                            textContent = first.value;
-                        }
-                    }
+                    
+                    // Recursive function to extract all text properly
+                    const extractText = (astNode) => {
+                        if (astNode.type === "text") return astNode.value;
+                        if (astNode.children) return astNode.children.map(extractText).join("");
+                        return "";
+                    };
+                    
+                    const textContent = extractText(codeNode);
 
                     const classNames = codeNode.properties?.className || [];
                     const match = /language-(\w+)/.exec(classNames.join(" ") || "");
@@ -278,7 +280,7 @@ const MessageBubble = React.memo(function MessageBubble({
 
                     return <CodeBlock rawCode={codeContent} language={lang} />;
                 }
-                
+
                 // Fallback for non-standard pre blocks
                 return <pre className="bg-[#121216] p-3 rounded-lg overflow-x-auto my-3 text-zinc-300 font-mono text-sm border border-white/5">{node.children}</pre>;
             },
@@ -330,7 +332,7 @@ const MessageBubble = React.memo(function MessageBubble({
             {/* Message Canvas */}
             <div className="w-full pl-1 sm:pl-11 text-[14.5px] sm:text-[15.5px] leading-7 text-zinc-200 selection:bg-purple-500/30 font-normal">
                 {isThinking ? (
-                    <CodeSarthiThinking />
+                    <ShastraThinking />
                 ) : (
                     <div className="space-y-3">
                         <div className={`codeSarthi-markdown-prose ${isRoadmap ? 'codeSarthi-roadmap-layout' : ''}`}>
@@ -390,11 +392,10 @@ const MessageBubble = React.memo(function MessageBubble({
                     {/* Like Reaction */}
                     <button
                         onClick={() => handleReactionClick("like")}
-                        className={`p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-200 cursor-pointer ${
-                            message.reaction === "like"
-                                ? "text-purple-400 bg-purple-500/15 border border-purple-500/30"
-                                : "hover:text-zinc-200"
-                        }`}
+                        className={`p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-200 cursor-pointer ${message.reaction === "like"
+                            ? "text-purple-400 bg-purple-500/15 border border-purple-500/30"
+                            : "hover:text-zinc-200"
+                            }`}
                         title="Good response"
                     >
                         <ThumbsUp className="w-3.5 h-3.5" />
@@ -403,11 +404,10 @@ const MessageBubble = React.memo(function MessageBubble({
                     {/* Dislike Reaction */}
                     <button
                         onClick={() => handleReactionClick("dislike")}
-                        className={`p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-200 cursor-pointer ${
-                            message.reaction === "dislike"
-                                ? "text-rose-400 bg-rose-500/15 border border-rose-500/30"
-                                : "hover:text-zinc-200"
-                        }`}
+                        className={`p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-200 cursor-pointer ${message.reaction === "dislike"
+                            ? "text-rose-400 bg-rose-500/15 border border-rose-500/30"
+                            : "hover:text-zinc-200"
+                            }`}
                         title="Needs improvement"
                     >
                         <ThumbsDown className="w-3.5 h-3.5" />
