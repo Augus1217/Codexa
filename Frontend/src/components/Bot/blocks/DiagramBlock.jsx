@@ -99,8 +99,13 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
 
         const renderDiagram = async () => {
             try {
+                // Preprocess Mermaid code to auto-fix common syntax errors (like unquoted labels with parentheses)
+                let preprocessedCode = cleanCode;
+                // Fix unquoted square bracket nodes: ID[Text with (parens)] -> ID["Text with (parens)"]
+                preprocessedCode = preprocessedCode.replace(/([a-zA-Z0-9_-]+)\[([^"\]]+)\]/g, '$1["$2"]');
+
                 // Ensure mermaid can parse the syntax
-                const parseResult = await mermaid.parse(cleanCode).catch((err) => err);
+                const parseResult = await mermaid.parse(preprocessedCode).catch((err) => err);
                 
                 if (parseResult instanceof Error || !parseResult || (typeof parseResult === 'object' && !parseResult.diagramType && !parseResult.config)) {
                     if (isMounted) {
@@ -110,7 +115,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                 }
 
                 // Render diagram to SVG
-                const { svg } = await mermaid.render(uniqueId, cleanCode);
+                const { svg } = await mermaid.render(uniqueId, preprocessedCode);
                 
                 // CRITICAL SVG MATH FIX: 
                 // Force SVG to map 1:1 internal units to CSS pixels.
