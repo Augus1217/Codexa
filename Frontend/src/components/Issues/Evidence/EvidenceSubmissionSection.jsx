@@ -1,28 +1,60 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import BASE_URL from '../../../Pages/auth/baseURL';
 import CommitExplorerModal from './CommitExplorerModal';
+import CommitDiffDrawer from './CommitDiffDrawer';
+import VerificationReportView from './VerificationReportView';
+import { 
+    ShieldCheck, 
+    GitCommit, 
+    ExternalLink, 
+    Sparkles, 
+    FolderGit2, 
+    FileCheck2, 
+    CheckCircle2, 
+    AlertTriangle, 
+    Clock, 
+    RefreshCw,
+    X,
+    FileText,
+    Layers
+} from 'lucide-react';
 
-const EvidenceSubmissionSection = ({ teamId, issueId, contractVersion, projectId, hasActiveContract, isAssigned }) => {
+const EvidenceSubmissionSection = ({ 
+    teamId, 
+    issueId, 
+    contractVersion, 
+    projectId, 
+    hasActiveContract, 
+    isAssigned,
+    onCreateContract 
+}) => {
     const [submissions, setSubmissions] = useState([]);
     const [loading, setLoading] = useState(true);
     const [isExplorerOpen, setIsExplorerOpen] = useState(false);
+    const [diffCommitSha, setDiffCommitSha] = useState(null);
+    const [selectedSubmissionId, setSelectedSubmissionId] = useState(null);
+    const [showMissingContractModal, setShowMissingContractModal] = useState(false);
 
     const isReadyToSubmit = Boolean(hasActiveContract && isAssigned);
-
-    const getButtonText = (isPrimary = true) => {
-        if (!hasActiveContract) {
-            return isPrimary ? "Awaiting Verification Contract" : "Awaiting Contract";
-        }
-        if (!isAssigned) {
-            return isPrimary ? "Awaiting Issue Assignment" : "Issue Unassigned";
-        }
-        return isPrimary ? "Submit for Verification" : "Submit New Evidence";
-    };
 
     useEffect(() => {
         fetchSubmissions();
     }, [issueId]);
+
+    // Auto-poll if any submission is actively processing
+    useEffect(() => {
+        const hasProcessing = submissions.some(s => 
+            s.status === 'QUEUED' || s.status === 'COLLECTING_EVIDENCE' || s.status === 'ANALYZING'
+        );
+
+        if (hasProcessing) {
+            const timer = setTimeout(() => {
+                fetchSubmissions();
+            }, 3500);
+            return () => clearTimeout(timer);
+        }
+    }, [submissions]);
 
     const fetchSubmissions = async () => {
         try {
@@ -35,33 +67,89 @@ const EvidenceSubmissionSection = ({ teamId, issueId, contractVersion, projectId
         }
     };
 
+    const handleOpenSubmit = () => {
+        if (!hasActiveContract) {
+            setShowMissingContractModal(true);
+            return;
+        }
+        if (!isAssigned) {
+            return;
+        }
+        setIsExplorerOpen(true);
+    };
+
     const getStatusDisplay = (status) => {
         switch (status) {
             case 'QUEUED':
-                return <span className="text-blue-400 bg-blue-400/10 border border-blue-400/20 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider">Verification Queued</span>;
+                return (
+                    <span className="text-blue-400 bg-blue-400/10 border border-blue-400/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 animate-pulse">
+                        <RefreshCw className="w-3 h-3 animate-spin" />
+                        <span>Queued</span>
+                    </span>
+                );
+            case 'COLLECTING_EVIDENCE':
+                return (
+                    <span className="text-purple-400 bg-purple-400/10 border border-purple-400/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 animate-pulse">
+                        <RefreshCw className="w-3 h-3 animate-spin" />
+                        <span>Collecting Evidence</span>
+                    </span>
+                );
             case 'ANALYZING':
-                return <span className="text-purple-400 bg-purple-400/10 border border-purple-400/20 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider animate-pulse">Analyzing Changes...</span>;
+                return (
+                    <span className="text-indigo-400 bg-indigo-400/10 border border-indigo-400/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 animate-pulse">
+                        <Sparkles className="w-3 h-3 animate-spin" />
+                        <span>Analyzing Checkpoints...</span>
+                    </span>
+                );
             case 'VERIFIED':
-                return <span className="text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider">Verified</span>;
+                return (
+                    <span className="text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3 h-3" />
+                        <span>Verified</span>
+                    </span>
+                );
+            case 'PARTIALLY_VERIFIED':
+                return (
+                    <span className="text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                        <AlertTriangle className="w-3 h-3" />
+                        <span>Partially Verified</span>
+                    </span>
+                );
+            case 'NEEDS_HUMAN_REVIEW':
+            case 'NEEDS_REVIEW':
+                return (
+                    <span className="text-purple-300 bg-purple-500/10 border border-purple-500/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                        <span>Needs Review</span>
+                    </span>
+                );
+            case 'NOT_VERIFIED':
             case 'FAILED':
-                return <span className="text-red-400 bg-red-400/10 border border-red-400/20 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider">Failed</span>;
+                return (
+                    <span className="text-rose-400 bg-rose-400/10 border border-rose-400/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider">
+                        Not Verified
+                    </span>
+                );
             default:
-                return <span className="text-zinc-400 bg-white/5 border border-white/10 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider">{status}</span>;
+                return (
+                    <span className="text-zinc-400 bg-white/5 border border-white/10 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider">
+                        {status || 'Unknown'}
+                    </span>
+                );
         }
     };
 
     return (
         <div className="mt-12">
             <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-4 flex items-center gap-2">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                Engineering Evidence
+                <ShieldCheck className="w-4 h-4 text-zinc-400" />
+                <span>Engineering Evidence</span>
             </h3>
             
             <div className="bg-[#000000] border border-white/[0.05] rounded-xl p-6">
                 {submissions.length === 0 ? (
                     <div className="text-center py-6">
-                        <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-3">
-                            <svg className="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                        <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-3 text-zinc-400">
+                            <FolderGit2 className="w-6 h-6" />
                         </div>
                         <h4 className="text-white font-bold mb-1">Claim your implementation</h4>
                         <p className="text-sm text-zinc-400 max-w-md mx-auto mb-5">
@@ -69,65 +157,116 @@ const EvidenceSubmissionSection = ({ teamId, issueId, contractVersion, projectId
                             CodeSarthi will verify them against the active contract.
                         </p>
                         <button 
-                            onClick={() => setIsExplorerOpen(true)}
-                            disabled={!isReadyToSubmit}
+                            onClick={handleOpenSubmit}
                             className={`font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-[0_0_15px_rgba(255,255,255,0.15)] ${
                                 isReadyToSubmit
                                     ? "bg-white hover:bg-zinc-200 text-black active:scale-95 cursor-pointer"
-                                    : "bg-white/10 text-zinc-500 cursor-not-allowed shadow-none"
+                                    : !hasActiveContract 
+                                        ? "bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                                        : "bg-white/10 text-zinc-500 cursor-not-allowed shadow-none"
                             }`}
                         >
-                            {getButtonText(true)}
+                            {!hasActiveContract 
+                                ? "Verification Contract Required" 
+                                : !isAssigned 
+                                    ? "Awaiting Issue Assignment" 
+                                    : "Submit for Verification"}
                         </button>
                     </div>
                 ) : (
                     <div>
                         <div className="flex justify-between items-center mb-6 border-b border-white/[0.06] pb-4">
-                            <p className="text-sm text-zinc-400">
-                                Previous submissions for this issue
-                            </p>
+                            <div>
+                                <h4 className="text-sm font-bold text-white">Truth Ledger & Verification History</h4>
+                                <p className="text-xs text-zinc-400 mt-0.5">
+                                    Immutable historical claims evaluated against contract specifications
+                                </p>
+                            </div>
                             <button 
-                                onClick={() => setIsExplorerOpen(true)}
-                                disabled={!isReadyToSubmit}
-                                className={`font-bold px-4 py-2 rounded-xl text-xs transition-all border ${
-                                    isReadyToSubmit
-                                        ? "bg-white/10 hover:bg-white text-white hover:text-black border-white/20 active:scale-95 cursor-pointer"
-                                        : "bg-white/5 text-zinc-600 border-white/10 cursor-not-allowed"
-                                }`}
+                                onClick={handleOpenSubmit}
+                                className="bg-white/10 hover:bg-white text-white hover:text-black font-bold px-4 py-2 rounded-xl text-xs transition-all border border-white/20 active:scale-95 cursor-pointer"
                             >
-                                {getButtonText(false)}
+                                Submit Additional Evidence
                             </button>
                         </div>
+
                         <div className="space-y-4">
-                            {submissions.map(sub => (
-                                <div key={sub._id} className="bg-[#0a0a0a] border border-white/[0.06] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                                    <div>
-                                        <div className="flex items-center gap-3 mb-2">
-                                            {getStatusDisplay(sub.status)}
-                                            <span className="text-xs text-zinc-500 font-semibold">Contract v{sub.contractVersion}</span>
+                            {submissions.map((sub, sIdx) => {
+                                const isLatest = sIdx === 0;
+                                const summary = sub.verdictSummary || {};
+                                return (
+                                    <div 
+                                        key={sub._id} 
+                                        className="bg-[#0a0a0a] border border-white/[0.06] hover:border-white/[0.12] rounded-xl p-4.5 transition-all space-y-3"
+                                    >
+                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                            <div className="flex items-center gap-3 flex-wrap">
+                                                {getStatusDisplay(sub.status)}
+                                                <span className="text-xs text-zinc-400 font-mono font-bold bg-white/5 px-2 py-0.5 rounded">
+                                                    Contract v{sub.contractVersion}
+                                                </span>
+                                                {summary.totalCheckpoints > 0 && (
+                                                    <span className="text-xs font-mono font-bold text-white bg-white/5 border border-white/10 px-2 py-0.5 rounded">
+                                                        {summary.verifiedCount} / {summary.totalCheckpoints} Checkpoints Verified
+                                                    </span>
+                                                )}
+                                            </div>
+
+                                            <div className="flex items-center gap-2">
+                                                <button
+                                                    onClick={() => setSelectedSubmissionId(sub._id)}
+                                                    className="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-black hover:bg-zinc-200 transition-colors inline-flex items-center gap-1.5 shadow-sm"
+                                                >
+                                                    <FileText className="w-3.5 h-3.5" />
+                                                    <span>View Report</span>
+                                                </button>
+                                            </div>
                                         </div>
-                                        <div className="text-sm text-white font-semibold flex items-center gap-2">
-                                            {sub.artifacts?.length || 0} commit{sub.artifacts?.length !== 1 ? 's' : ''} submitted
+
+                                        {/* Summary Narrative or Note */}
+                                        {summary.summary ? (
+                                            <p className="text-xs text-zinc-300 leading-relaxed bg-white/[0.02] p-2.5 rounded-lg border border-white/[0.04]">
+                                                {summary.summary}
+                                            </p>
+                                        ) : sub.notes ? (
+                                            <p className="text-xs text-zinc-400 italic">
+                                                "{sub.notes}"
+                                            </p>
+                                        ) : null}
+
+                                        {/* Artifact Commits list */}
+                                        <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-white/[0.03]">
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <span className="text-[11px] text-zinc-500 font-semibold">Commits:</span>
+                                                {(sub.artifacts || []).map((art, aIdx) => (
+                                                    <button
+                                                        key={aIdx}
+                                                        onClick={() => setDiffCommitSha(art.sha)}
+                                                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white transition-colors"
+                                                        title="Inspect full commit diff"
+                                                    >
+                                                        <GitCommit className="w-3.5 h-3.5 text-zinc-400" />
+                                                        <span>{art.sha.substring(0, 7)}</span>
+                                                        <ExternalLink className="w-2.5 h-2.5 text-zinc-500" />
+                                                    </button>
+                                                ))}
+                                            </div>
+
+                                            <div className="text-right text-[11px] text-zinc-500 flex items-center gap-2">
+                                                <span>{sub.submittedBy?.firstName} {sub.submittedBy?.lastName}</span>
+                                                <span>•</span>
+                                                <span>{new Date(sub.createdAt).toLocaleString()}</span>
+                                            </div>
                                         </div>
-                                        {sub.notes && (
-                                            <div className="text-xs text-zinc-400 mt-1 italic max-w-lg line-clamp-1">"{sub.notes}"</div>
-                                        )}
                                     </div>
-                                    <div className="text-right">
-                                        <div className="text-xs text-zinc-400 mb-1">
-                                            Submitted by {sub.submittedBy?.firstName} {sub.submittedBy?.lastName}
-                                        </div>
-                                        <div className="text-xs text-zinc-500">
-                                            {new Date(sub.createdAt).toLocaleString()}
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     </div>
                 )}
             </div>
 
+            {/* Commit Explorer Modal */}
             {isExplorerOpen && (
                 <CommitExplorerModal 
                     isOpen={isExplorerOpen}
@@ -140,6 +279,72 @@ const EvidenceSubmissionSection = ({ teamId, issueId, contractVersion, projectId
                         fetchSubmissions();
                     }}
                 />
+            )}
+
+            {/* Commit Diff Drawer */}
+            {diffCommitSha && projectId && (
+                <CommitDiffDrawer 
+                    sha={diffCommitSha} 
+                    projectId={projectId}
+                    onClose={() => setDiffCommitSha(null)} 
+                />
+            )}
+
+            {/* Verification Report View Modal */}
+            {selectedSubmissionId && (
+                <VerificationReportView 
+                    submissionId={selectedSubmissionId}
+                    issueId={issueId}
+                    projectId={projectId}
+                    onClose={() => setSelectedSubmissionId(null)}
+                    onResubmit={() => {
+                        setSelectedSubmissionId(null);
+                        setIsExplorerOpen(true);
+                    }}
+                />
+            )}
+
+            {/* Missing Verification Contract Modal */}
+            {showMissingContractModal && (
+                <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 font-sans" onClick={() => setShowMissingContractModal(false)}>
+                    <div className="bg-[#09090b] border border-white/[0.1] w-full max-w-md rounded-2xl shadow-2xl p-6 space-y-4" onClick={e => e.stopPropagation()}>
+                        <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
+                            <AlertTriangle className="w-6 h-6" />
+                        </div>
+                        <div>
+                            <h3 className="text-base font-bold text-white mb-1">Verification Contract Required</h3>
+                            <p className="text-xs text-zinc-400 leading-relaxed">
+                                This issue does not have an active contract. CodeSarthi needs a formal definition of what "done" means before it can verify your submitted code.
+                            </p>
+                        </div>
+                        <div className="flex items-center justify-end gap-2.5 pt-2">
+                            <button
+                                onClick={() => setShowMissingContractModal(false)}
+                                className="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
+                            >
+                                Cancel
+                            </button>
+                            {onCreateContract ? (
+                                <button
+                                    onClick={() => {
+                                        setShowMissingContractModal(false);
+                                        onCreateContract();
+                                    }}
+                                    className="bg-white hover:bg-zinc-200 text-black font-bold px-4 py-2 rounded-xl text-xs transition-colors"
+                                >
+                                    Create Contract
+                                </button>
+                            ) : (
+                                <button
+                                    onClick={() => setShowMissingContractModal(false)}
+                                    className="bg-white hover:bg-zinc-200 text-black font-bold px-4 py-2 rounded-xl text-xs transition-colors"
+                                >
+                                    Understood
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                </div>
             )}
         </div>
     );

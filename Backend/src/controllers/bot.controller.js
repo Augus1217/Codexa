@@ -9,14 +9,14 @@ const TeamMember = require("../models/teamMember");
 
 // Reuse the same Groq/OpenAI-compat client pattern as aiWork.js
 const groq = new OpenAI({
-    apiKey: process.env.GROQ_CHAT_API_KEY,
+    apiKey: process.env.GEMINI_CHAT_API_KEY || process.env.GROQ_CHAT_API_KEY,
     baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
 });
 
 const CACHE_TTL_SECONDS = 60 * 60 * 24; // 24 hours
-const MAX_TOKENS = 400;
-const MODEL = "gemini-3.5-flash-lite"; // High capacity model for deep reasoning & knowledge
-const FAST_MODEL = "gemini-3.5-flash-lite"; // Ultra-fast lightweight model for title generation
+const MAX_TOKENS = 3500;
+const MODEL = "gemini-2.5-flash"; // High capacity model for deep reasoning & knowledge
+const FAST_MODEL = "gemini-2.5-flash"; // Ultra-fast lightweight model for title generation
 
 /**
  * Normalize a question for cache keying:
@@ -75,11 +75,11 @@ async function streamCachedResponse(res, text, metaData = {}) {
 }
 
 /**
- * Helper: Generate auto-title and topic using fast 8B model without huge system prompt
+ * Helper: Generate auto-title and topic using fast model
  */
 async function generateTitleAndTopic(userText) {
     try {
-        const prompt = `You are a helpful conversation categorizer. For the user message below, create a short 3-5 word concise title and classify it into exactly one of these topics: ["Resume", "Interview", "DevConnect", "ProjectManager", "DevToolkit", "General"]. Return pure valid JSON only in this exact format: {"title": "...", "topic": "..."}. Do not include markdown formatting or quotes around the JSON object.\n\nUser Message: "${userText.slice(0, 300)}"`;
+        const prompt = `You are a helpful conversation categorizer for a technical engineering copilot. For the user message below, create a short 3-5 word concise title and classify it into exactly one of these topics: ["Coding", "Architecture", "DSA", "Roadmap", "Debugging", "DevConnect", "ProjectManager", "DevToolkit", "Resume", "Interview", "General"]. Return pure valid JSON only in this exact format: {"title": "...", "topic": "..."}. Do not include markdown formatting or quotes around the JSON object.\n\nUser Message: "${userText.slice(0, 300)}"`;
         const resp = await groq.chat.completions.create({
             model: FAST_MODEL,
             temperature: 0.3,
@@ -89,7 +89,7 @@ async function generateTitleAndTopic(userText) {
         });
         const parsed = JSON.parse(resp.choices[0].message.content);
         const title = parsed.title || userText.slice(0, 30) + "...";
-        const validTopics = ["Resume", "Interview", "DevConnect", "ProjectManager", "DevToolkit", "General"];
+        const validTopics = ["Coding", "Architecture", "DSA", "Roadmap", "Debugging", "DevConnect", "ProjectManager", "DevToolkit", "Resume", "Interview", "General"];
         const topic = validTopics.includes(parsed.topic) ? parsed.topic : "General";
         return { title, topic };
     } catch (err) {
@@ -149,7 +149,7 @@ const botChat = async (req, res) => {
 
         const stream = await groq.chat.completions.create({
             model: MODEL,
-            temperature: 0.7,
+
             max_tokens: MAX_TOKENS,
             stream: true,
             messages: [
@@ -387,7 +387,7 @@ const postMessage = async (req, res) => {
         if (userName) {
             userContext += `\n• USER GREETING: The user speaking to you is named "${userName}".`;
         }
-        
+
         // Fetch user's active teams to provide context for project/team creation
         try {
             const memberships = await TeamMember.find({ userId, status: 'active' }).populate('teamId', 'name');
@@ -404,7 +404,7 @@ const postMessage = async (req, res) => {
         } catch (err) {
             console.warn("⚠️ Could not fetch user teams for bot context:", err.message);
         }
-        
+
         userContext += getLanguageInstruction(language);
 
         const chatMessages = [{ role: "system", content: BOT_SYSTEM_PROMPT + userContext }];
@@ -416,7 +416,7 @@ const postMessage = async (req, res) => {
         // Stream from Groq with optimized temperature for rapid inference
         const stream = await groq.chat.completions.create({
             model: MODEL,
-            temperature: 0.6,
+
             max_tokens: MAX_TOKENS,
             stream: true,
             messages: chatMessages,
@@ -483,7 +483,7 @@ const updateMessageReaction = async (req, res) => {
         if (!mongoose.Types.ObjectId.isValid(id)) {
             return res.status(400).json({ error: "Invalid message ID format." });
         }
-        
+
         const { reaction, feedbackNote } = req.body;
 
         const updateObj = {
@@ -547,7 +547,7 @@ const regenerateMessage = async (req, res) => {
         res.setHeader("Connection", "keep-alive");
         res.setHeader("X-Accel-Buffering", "no");
         res.flushHeaders();
-        
+
         const formatInstruct = `\n\n=====================================================\nMANDATORY FORMATTING & STRUCTURING INSTRUCTIONS\n=====================================================\n• NEAT PARAGRAPH BREAKDOWN: You MUST format your reply cleanly with well-defined paragraphs separated by line breaks (double newlines). Avoid dense, single-paragraph responses.\n• BREAK ON TOPIC CLOSURE: Once an opening greeting or a specific topic/feature description is finished, break the line immediately before introducing the next thought or question.`;
 
         const chatMessages = [{ role: "system", content: BOT_SYSTEM_PROMPT + formatInstruct + getLanguageInstruction(language) }];
@@ -555,7 +555,7 @@ const regenerateMessage = async (req, res) => {
 
         const stream = await groq.chat.completions.create({
             model: MODEL,
-            temperature: 0.65, // Slightly varied temperature for quick regeneration
+
             max_tokens: MAX_TOKENS,
             stream: true,
             messages: chatMessages,
@@ -639,7 +639,7 @@ const editMessage = async (req, res) => {
             createdAt: { $lte: userMsg.createdAt },
         }).sort({ createdAt: -1 }).limit(6).lean();
         earlierMsgs.reverse();
-        
+
         const formatInstruct = `\n\n=====================================================\nMANDATORY FORMATTING & STRUCTURING INSTRUCTIONS\n=====================================================\n• NEAT PARAGRAPH BREAKDOWN: You MUST format your reply cleanly with well-defined paragraphs separated by line breaks (double newlines). Avoid dense, single-paragraph responses.\n• BREAK ON TOPIC CLOSURE: Once an opening greeting or a specific topic/feature description is finished, break the line immediately before introducing the next thought or question.`;
 
         const chatMessages = [{ role: "system", content: BOT_SYSTEM_PROMPT + formatInstruct + getLanguageInstruction(language) }];
@@ -715,7 +715,7 @@ const shareConversation = async (req, res) => {
         res.json({
             success: true,
             share: conversation.share,
-            shareUrl: conversation.share.enabled ? `/shastra/share/${conversation.share.shareId}` : null,
+            shareUrl: conversation.share.enabled ? `/codeSarthi/share/${conversation.share.shareId}` : null,
         });
     } catch (err) {
         console.error("❌ shareConversation error:", err.message);
@@ -731,9 +731,9 @@ const getSharedConversation = async (req, res) => {
     try {
         const { shareId } = req.params;
 
-        const conversation = await BotConversation.findOne({ 
-            "share.shareId": shareId, 
-            "share.enabled": true 
+        const conversation = await BotConversation.findOne({
+            "share.shareId": shareId,
+            "share.enabled": true
         }).lean();
 
         if (!conversation) {

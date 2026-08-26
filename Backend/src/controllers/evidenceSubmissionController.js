@@ -1,7 +1,8 @@
 const EvidenceSubmission = require("../models/evidenceSubmission");
+const VerificationResult = require("../models/verificationResult");
 const Issue = require("../models/issue");
 const VerificationContract = require("../models/verificationContract");
-const Commit = require("../models/commit");
+const Repository = require("../models/repository");
 const { Queue } = require('bullmq');
 const { connection } = require('../configs/queue');
 
@@ -10,11 +11,15 @@ const evidenceQueue = new Queue('evidence-collection', { connection });
 exports.submitEvidence = async (req, res) => {
     try {
         const { issueId } = req.params;
-        const { contractVersion, artifacts, note } = req.body;
+        const { contractVersion, artifacts = [], note = '' } = req.body;
         const userId = req.user._id;
 
+        if (!artifacts || artifacts.length === 0) {
+            return res.status(400).json({ error: "At least one commit artifact must be selected as evidence" });
+        }
+
         // Verify issue exists
-        const issue = await Issue.findById(issueId);
+        const issue = await Issue.findById(issueId).populate('projectId');
         if (!issue) return res.status(404).json({ error: "Issue not found" });
 
         // Verify issue is assigned
@@ -24,44 +29,60 @@ exports.submitEvidence = async (req, res) => {
 
         // Verify contract exists and is active/approved/draft
         const contract = await VerificationContract.findOne({ issueId }).sort({ version: -1 });
-        if (!contract) return res.status(400).json({ error: "No verification contract found for this issue" });
-        if (contract.status !== 'ACTIVE' && contract.status !== 'APPROVED' && contract.status !== 'DRAFT') {
-            return res.status(400).json({ error: "Cannot submit evidence until the verification contract is issued" });
+        if (!contract) {
+            return res.status(400).json({ error: "No verification contract found for this issue. A contract is required to define 'done'." });
         }
 
-        // Basic authorization check - you must be a member of the team to submit evidence
-        // For now, we trust the auth middleware, but we can enforce it strictly later
+        // Determine repositoryId
+        let repositoryId = artifacts[0].repositoryId;
+        if (!repositoryId && issue.projectId?.githubRepositoryId) {
+            repositoryId = issue.projectId.githubRepositoryId;
+        }
+        if (!repositoryId) {
+            const fallbackRepo = await Repository.findOne().sort({ createdAt: -1 });
+            repositoryId = fallbackRepo?._id;
+        }
 
-        // Create the submission
+        // Format artifacts with parent SHAs if available
+        const normalizedArtifacts = artifacts.map(art => ({
+            type: 'commit',
+            sha: art.sha,
+            repositoryId: art.repositoryId || repositoryId,
+            parentSha: art.parentSha || null
+        }));
+
+        // Create the submission snapshotting the contract version and commit SHAs
         const submission = new EvidenceSubmission({
             issueId,
             contractId: contract._id,
-            contractVersion,
+            contractVersion: contractVersion || contract.version,
             submittedBy: userId,
-            repositoryId: artifacts.length > 0 ? artifacts[0].repositoryId : null,
-            artifacts,
+            repositoryId,
+            artifacts: normalizedArtifacts,
             status: 'QUEUED',
             notes: note
         });
 
         await submission.save();
 
-        // Enqueue the worker job
+        // Enqueue the background BullMQ worker job
         await evidenceQueue.add('collect-evidence', {
             submissionId: submission._id,
             issueId,
-            artifacts
+            artifacts: normalizedArtifacts,
+            note
         });
 
         res.status(201).json({
             success: true,
             status: 'QUEUED',
-            submissionId: submission._id
+            submissionId: submission._id,
+            contractVersion: submission.contractVersion
         });
 
     } catch (error) {
         console.error("Submit evidence error:", error);
-        res.status(500).json({ error: "Internal server error" });
+        res.status(500).json({ error: error.message || "Internal server error" });
     }
 };
 
@@ -69,7 +90,8 @@ exports.getEvidenceSubmissions = async (req, res) => {
     try {
         const { issueId } = req.params;
         const submissions = await EvidenceSubmission.find({ issueId })
-            .populate('submittedBy', 'firstName lastName photoUrl')
+            .populate('submittedBy', 'firstName lastName photoUrl gmail')
+            .populate('verificationResultId')
             .sort({ createdAt: -1 });
 
         res.json({ success: true, submissions });
@@ -83,13 +105,83 @@ exports.getEvidenceSubmissionDetails = async (req, res) => {
     try {
         const { submissionId } = req.params;
         const submission = await EvidenceSubmission.findById(submissionId)
-            .populate('submittedBy', 'firstName lastName photoUrl');
+            .populate('submittedBy', 'firstName lastName photoUrl gmail')
+            .populate('contractId')
+            .populate('verificationResultId');
 
         if (!submission) return res.status(404).json({ error: "Submission not found" });
 
-        res.json({ success: true, submission });
+        // If verification result is stored separately, populate it
+        let verificationResult = null;
+        if (submission.verificationResultId) {
+            verificationResult = submission.verificationResultId;
+        } else {
+            verificationResult = await VerificationResult.findOne({ submissionId });
+        }
+
+        res.json({ 
+            success: true, 
+            submission,
+            verificationResult
+        });
     } catch (error) {
         console.error("Get submission details error:", error);
+        res.status(500).json({ error: "Internal server error" });
+    }
+};
+
+exports.getLatestVerification = async (req, res) => {
+    try {
+        const { issueId } = req.params;
+        const latestResult = await VerificationResult.findOne({ issueId })
+            .sort({ createdAt: -1 })
+            .populate('submissionId');
+
+        if (!latestResult) {
+            return res.json({ 
+                success: true, 
+                hasVerification: false,
+                message: "No verification runs yet for this issue." 
+            });
+        }
+
+        res.json({ 
+            success: true, 
+            hasVerification: true,
+            verificationResult: latestResult 
+        });
+    } catch (error) {
+        console.error("Get latest verification error:", error);
+        res.status(500).json({ error: "Internal server error" });
+    }
+};
+
+exports.runVerification = async (req, res) => {
+    try {
+        const { issueId } = req.params;
+        const latestSubmission = await EvidenceSubmission.findOne({ issueId }).sort({ createdAt: -1 });
+        if (!latestSubmission) {
+            return res.status(400).json({ error: "No evidence submission available to verify. Please submit evidence first." });
+        }
+
+        latestSubmission.status = 'QUEUED';
+        await latestSubmission.save();
+
+        await evidenceQueue.add('collect-evidence', {
+            submissionId: latestSubmission._id,
+            issueId,
+            artifacts: latestSubmission.artifacts,
+            note: latestSubmission.notes
+        });
+
+        res.json({ 
+            success: true, 
+            status: 'QUEUED',
+            message: "Verification queued successfully", 
+            submissionId: latestSubmission._id 
+        });
+    } catch (error) {
+        console.error("Run verification error:", error);
         res.status(500).json({ error: "Internal server error" });
     }
 };

@@ -1,0 +1,193 @@
+const Issue = require('../models/issue');
+const VerificationContract = require('../models/verificationContract');
+const Repository = require('../models/repository');
+const Commit = require('../models/commit');
+const githubService = require('./githubService');
+
+/**
+ * Normalizes and collects all evidence for an EvidenceSubmission.
+ * Gathers authentic Git diffs, test files, repository context, and contract checkpoints.
+ */
+async function collectEvidencePackage({ submissionId, issueId, artifacts = [], developerNote = '', submittedBy = null }) {
+    // 1. Fetch Issue and Project
+    const issue = await Issue.findById(issueId).populate('projectId');
+    if (!issue) {
+        throw new Error(`Issue not found: ${issueId}`);
+    }
+
+    // 2. Fetch Active Verification Contract
+    const contract = await VerificationContract.findOne({ issueId }).sort({ version: -1 });
+    if (!contract) {
+        throw new Error(`Verification contract not found for issue: ${issueId}`);
+    }
+
+    // 3. Fetch Repository
+    let repository = null;
+    if (artifacts.length > 0 && artifacts[0].repositoryId) {
+        repository = await Repository.findById(artifacts[0].repositoryId);
+    }
+    if (!repository && issue.projectId?.githubRepositoryId) {
+        repository = await Repository.findById(issue.projectId.githubRepositoryId);
+    }
+    if (!repository) {
+        repository = await Repository.findOne().sort({ createdAt: -1 });
+    }
+
+    // 4. Collect Commit Evidences
+    const commitsEvidence = [];
+    let totalAdditions = 0;
+    let totalDeletions = 0;
+    const changedFilesSet = new Set();
+    const testFilesSet = new Set();
+
+    for (const artifact of artifacts) {
+        const sha = artifact.sha;
+        let commitPayload = null;
+
+        if (repository && repository.owner && repository.name) {
+            try {
+                commitPayload = await githubService.getCommitDetails(
+                    repository.installationId,
+                    repository.owner,
+                    repository.name,
+                    sha
+                );
+            } catch (err) {
+                console.warn(`[EvidencePackage] Failed fetching live commit ${sha} from GitHub API:`, err.message);
+            }
+        }
+
+        // Fallback to local Commit collection if GitHub API is offline or rate-limited
+        if (!commitPayload) {
+            const localCommit = await Commit.findOne({ sha });
+            if (localCommit) {
+                commitPayload = {
+                    sha: localCommit.sha,
+                    message: localCommit.message,
+                    author: localCommit.author,
+                    timestamp: localCommit.timestamp,
+                    files: []
+                };
+            }
+        }
+
+        if (commitPayload) {
+            const commitFiles = (commitPayload.files || []).map(f => {
+                const isTest = /(test|spec|\btests\b|\b__tests__\b)/i.test(f.filename) || 
+                               f.filename.endsWith('.test.js') || 
+                               f.filename.endsWith('.spec.js') || 
+                               f.filename.endsWith('.test.ts') || 
+                               f.filename.endsWith('.spec.ts') || 
+                               f.filename.endsWith('_test.go') || 
+                               f.filename.startsWith('test_');
+
+                changedFilesSet.add(f.filename);
+                if (isTest) testFilesSet.add(f.filename);
+
+                totalAdditions += (f.additions || 0);
+                totalDeletions += (f.deletions || 0);
+
+                // Token-reduction: Truncate excessively huge diffs (> 3000 chars per file) to prevent Groq token limits
+                let patch = f.patch || '';
+                if (patch.length > 4000) {
+                    patch = patch.substring(0, 4000) + '\n... [DIFF TRUNCATED FOR TOKEN OPTIMIZATION]';
+                }
+
+                return {
+                    filename: f.filename,
+                    status: f.status || 'modified',
+                    previousFilename: f.previous_filename || null,
+                    additions: f.additions || 0,
+                    deletions: f.deletions || 0,
+                    isTest,
+                    patch
+                };
+            });
+
+            commitsEvidence.push({
+                sha: commitPayload.sha || sha,
+                message: commitPayload.commit?.message || commitPayload.message || 'No commit message',
+                author: commitPayload.commit?.author?.name || commitPayload.author?.name || 'Developer',
+                authorUsername: commitPayload.author?.login || null,
+                timestamp: commitPayload.commit?.author?.date || commitPayload.timestamp || new Date().toISOString(),
+                stats: {
+                    additions: commitPayload.stats?.additions || 0,
+                    deletions: commitPayload.stats?.deletions || 0,
+                    total: commitPayload.stats?.total || 0
+                },
+                parents: (commitPayload.parents || []).map(p => p.sha),
+                files: commitFiles
+            });
+        }
+    }
+
+    // 5. Normalize Contract Checkpoints for AI Evaluation
+    const normalizedCheckpoints = (contract.checkpoints || []).map((cp, idx) => ({
+        id: cp._id ? cp._id.toString() : `cp_${idx + 1}`,
+        description: cp.description,
+        type: cp.type || 'code',
+        priority: cp.priority || 'NORMAL',
+        expectedOutcome: cp.expectedOutcome || '',
+        evidenceRequirements: cp.evidenceRequirements || [],
+        verificationMethod: cp.verificationMethod || ''
+    }));
+
+    // 6. Build the Final Normalized Evidence Package
+    const evidencePackage = {
+        submissionId: submissionId ? submissionId.toString() : null,
+        issue: {
+            id: issue._id.toString(),
+            title: issue.title,
+            description: issue.description || '',
+            type: issue.type || 'feature',
+            priority: issue.priority || 'normal'
+        },
+        contract: {
+            id: contract._id.toString(),
+            version: contract.version,
+            summary: contract.summary || '',
+            readinessScore: contract.readinessScore || 80,
+            checkpoints: normalizedCheckpoints,
+            expectedBehaviors: (contract.expectedBehaviors || []).map(eb => ({
+                condition: eb.condition,
+                expectedBehavior: eb.expectedBehavior,
+                expectedStatusCode: eb.expectedStatusCode || null
+            })),
+            testExpectations: (contract.testExpectations || []).map(te => ({
+                description: te.description,
+                expectedEvidence: te.expectedEvidence || []
+            })),
+            edgeCases: (contract.edgeCases || []).map(ec => ({
+                description: ec.description,
+                required: ec.required || false
+            }))
+        },
+        repository: repository ? {
+            id: repository._id ? repository._id.toString() : null,
+            owner: repository.owner,
+            name: repository.name,
+            defaultBranch: repository.defaultBranch || 'main'
+        } : null,
+        commits: commitsEvidence,
+        summaryStats: {
+            totalCommits: commitsEvidence.length,
+            totalFilesChanged: changedFilesSet.size,
+            totalAdditions,
+            totalDeletions,
+            testFilesCount: testFilesSet.size,
+            changedFiles: Array.from(changedFilesSet),
+            testFiles: Array.from(testFilesSet)
+        },
+        humanContext: {
+            developerNote: developerNote || '',
+            submittedBy: submittedBy ? submittedBy.toString() : null
+        },
+        collectedAt: new Date().toISOString()
+    };
+
+    return evidencePackage;
+}
+
+module.exports = {
+    collectEvidencePackage
+};

@@ -1,6 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import remarkBreaks from "remark-breaks";
 import {
     Copy,
     Check,
@@ -9,191 +12,31 @@ import {
     Share2,
     RotateCcw,
     Edit3,
-    Send,
-    X,
-    Code,
-    Navigation2,
     ExternalLink,
-    Compass,
     ArrowRight,
     Sparkles,
 } from "lucide-react";
 
 import TTSButton from "./TTSButton";
-import { ShastraThinking } from "./loaders/Loaders";
+import { CodeSarthiThinking } from "./loaders/Loaders";
+
+// Rich Technical Blocks
+import CodeBlock from "./blocks/CodeBlock";
+import DiagramBlock from "./blocks/DiagramBlock";
+import TerminalBlock from "./blocks/TerminalBlock";
+import DiffBlock from "./blocks/DiffBlock";
+import FileTreeBlock from "./blocks/FileTreeBlock";
+import AlertBlock from "./blocks/AlertBlock";
+import PromptBlock from "./blocks/PromptBlock";
+import TechnicalTable from "./blocks/TechnicalTable";
+
+// Import Markdown Styles
+import "./CodeSarthiMarkdown.css";
 
 /**
- * Helper function: Parse inline markdown links, route navigation commands, bold text, and code chips
- * into vibrant, interactive UI elements with direct React Router navigation.
- */
-const parseInlineHighlights = (text, navigate) => {
-    if (!text) return null;
-
-    // Master Regex matching:
-    // 1) Markdown link: \[([^\]]+)\]\(([^)]+)\)
-    // 3) Raw route or URL wrapped in optional asterisks/backticks
-    // 4) Bold emphasis: \*\*([^*]+)\*\*
-    // 6) Inline backtick code: `([^`]+)`
-    const regex = /(\[[^\]]+\]\(([^)]+)\))|((?:[*_`]+)?(?:https?:\/\/|\/(?:app|blogs|engineering|new-updates|how-to-use|smart-scheduler---lakshya|support|help-center|feedback|submit-a-request|review|safety|privacy-center|book-session|fuel-my-next-commit|editProfile|connections|requestedUser|requestreceived|settings))[A-Za-z0-9\-_%#.:/?&=]*(?:[*_`]+)?)|(\*\*([^*]+)\*\*)|(`([^`]+)`)/g;
-
-    const result = [];
-    let lastIndex = 0;
-    let match;
-
-    while ((match = regex.exec(text)) !== null) {
-        if (match.index > lastIndex) {
-            result.push(text.slice(lastIndex, match.index));
-        }
-
-        // Case 1: Markdown Link [Label](Dest)
-        if (match[1]) {
-            const labelMatch = match[1].match(/\[([^\]]+)\]/);
-            const label = labelMatch ? labelMatch[1] : match[1];
-            const dest = match[2] ? match[2].trim() : "";
-            const isExternal = dest.startsWith("http");
-
-            result.push(
-                <span
-                    key={`${match.index}-mdlink`}
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        if (isExternal) {
-                            window.open(dest, "_blank", "noopener,noreferrer");
-                        } else {
-                            navigate(dest.replace(/[.,;!"']+$/, ""));
-                        }
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 my-0.5 mx-1 rounded-xl bg-gradient-to-r from-purple-500/25 via-pink-500/25 to-indigo-500/25 hover:from-purple-500/45 hover:via-pink-500/45 hover:to-indigo-500/45 border border-purple-400/50 hover:border-pink-400/90 text-purple-200 hover:text-white font-mono text-xs sm:text-[13px] tracking-wide shadow-[0_0_12px_rgba(168,85,247,0.25)] hover:shadow-[0_0_20px_rgba(236,72,153,0.5)] transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer group/nav align-middle font-semibold select-none"
-                    title={`Click to open ${dest}`}
-                >
-                    <Navigation2 className="w-3.5 h-3.5 text-pink-400 group-hover/nav:text-pink-300 group-hover/nav:rotate-45 transition-transform duration-200 flex-shrink-0 animate-pulse" />
-                    <span className="font-sans font-bold border-b border-purple-400/40 group-hover/nav:border-white transition-colors">
-                        {label}
-                    </span>
-                    <ExternalLink className="w-3 h-3 text-purple-300/70 group-hover/nav:text-white group-hover/nav:translate-x-0.5 transition-all duration-200 flex-shrink-0" />
-                </span>
-            );
-        }
-        // Case 2: Raw Route or URL (possibly surrounded by **, `, etc.)
-        else if (match[3]) {
-            let cleanPath = match[3].replace(/^[*_`]+|[*_`]+$/g, "").replace(/[.,;!"')\]]+$/, "").trim();
-            const isExternal = cleanPath.startsWith("http");
-
-            result.push(
-                <span
-                    key={`${match.index}-route`}
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        if (isExternal) {
-                            window.open(cleanPath, "_blank", "noopener,noreferrer");
-                        } else {
-                            navigate(cleanPath);
-                        }
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 my-0.5 mx-1 rounded-xl bg-gradient-to-r from-purple-600/25 via-fuchsia-600/25 to-pink-600/25 hover:from-purple-600/45 hover:via-fuchsia-600/45 hover:to-pink-600/45 border border-purple-400/50 hover:border-pink-400/90 text-purple-200 hover:text-white font-mono text-xs sm:text-[13px] tracking-wide shadow-[0_0_12px_rgba(192,132,252,0.3)] hover:shadow-[0_0_22px_rgba(236,72,153,0.6)] transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer group/nav align-middle font-semibold select-none"
-                    title={`Click to navigate directly to ${cleanPath}`}
-                >
-                    <Compass className="w-3.5 h-3.5 text-pink-400 group-hover/nav:text-pink-200 group-hover/nav:rotate-45 transition-transform duration-200 flex-shrink-0 animate-pulse" />
-                    <span className="font-sans font-bold border-b border-purple-400/40 group-hover/nav:border-white transition-colors">
-                        {cleanPath}
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-pink-300/80 group-hover/nav:text-white group-hover/nav:translate-x-1 transition-all duration-200 flex-shrink-0" />
-                </span>
-            );
-        }
-        // Case 3: Bold text (**Text**) -> render as premium highlighted badge
-        else if (match[4]) {
-            const boldContent = match[5] || match[4].replace(/\*\*/g, "");
-            result.push(
-                <strong
-                    key={`${match.index}-bold`}
-                    className="font-semibold text-purple-200 bg-purple-500/15 border border-purple-500/30 px-2 py-0.5 rounded-lg shadow-sm mx-0.5 inline-block text-[14.5px] sm:text-[15.5px] tracking-wide align-baseline"
-                >
-                    {boldContent}
-                </strong>
-            );
-        }
-        // Case 4: Inline Code (`Code`)
-        else if (match[6]) {
-            const codeContent = match[7] || match[6].replace(/`/g, "");
-            result.push(
-                <code
-                    key={`${match.index}-code`}
-                    className="px-2 py-0.5 rounded-lg bg-[#121216] text-pink-300 border border-pink-500/35 font-mono text-xs sm:text-sm selection:bg-pink-500/30 mx-0.5 shadow-inner align-baseline"
-                >
-                    {codeContent}
-                </code>
-            );
-        }
-
-        lastIndex = regex.lastIndex;
-    }
-
-    if (lastIndex < text.length) {
-        result.push(text.slice(lastIndex));
-    }
-
-    return result.length ? result : text;
-};
-
-/**
- * Helper component: Styled Markdown Code Block with Copy button
- */
-const CodeBlock = ({ rawCode }) => {
-    const [copied, setCopied] = useState(false);
-    const lines = rawCode.trim().split("\n");
-    let lang = "code";
-    let codeContent = rawCode.trim();
-
-    // Detect language identifier on first line if present without spaces
-    if (lines[0] && !lines[0].includes(" ") && lines.length > 1) {
-        lang = lines[0];
-        codeContent = lines.slice(1).join("\n");
-    }
-
-    const handleCopyCode = () => {
-        navigator.clipboard.writeText(codeContent);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
-
-    return (
-        <div className="my-3 rounded-2xl overflow-hidden bg-[#121216] border border-white/15 shadow-xl font-mono text-xs sm:text-sm">
-            <div className="flex items-center justify-between px-4 py-2 bg-[#1a1a20] border-b border-white/10 text-zinc-400 text-xs">
-                <div className="flex items-center gap-2 font-semibold text-purple-300 uppercase tracking-wider">
-                    <Code className="w-3.5 h-3.5" />
-                    <span>{lang}</span>
-                </div>
-                <button
-                    onClick={handleCopyCode}
-                    className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white/[0.05] hover:bg-white/10 text-zinc-300 transition-colors"
-                >
-                    {copied ? (
-                        <>
-                            <Check className="w-3.5 h-3.5 text-emerald-400" />
-                            <span className="text-emerald-400 font-medium">Copied</span>
-                        </>
-                    ) : (
-                        <>
-                            <Copy className="w-3.5 h-3.5" />
-                            <span>Copy code</span>
-                        </>
-                    )}
-                </button>
-            </div>
-            <pre className="p-4 overflow-x-auto text-zinc-200 leading-relaxed selection:bg-purple-500/30">
-                <code>{codeContent}</code>
-            </pre>
-        </div>
-    );
-};
-
-/**
- * MessageBubble
- *
- * Responsive conversational turn bubble supporting:
- * - Bot responses with markdown code block formatting, copy, regenerate, like, dislike, and feedback reason collection.
- * - User responses with inline editable textarea to regenerate downstream replies.
+ * MessageBubble Component
+ * Overhauled to use an AST-based Markdown renderer (ReactMarkdown)
+ * Replaces fragile regex/string splitting with semantic component mapping.
  */
 const MessageBubble = React.memo(function MessageBubble({
     message,
@@ -231,12 +74,7 @@ const MessageBubble = React.memo(function MessageBubble({
         const currentReaction = message.reaction;
         const targetReaction = currentReaction === newReaction ? null : newReaction;
 
-        if (targetReaction === "dislike") {
-            setShowFeedbackInput(true);
-        } else {
-            setShowFeedbackInput(false);
-        }
-
+        setShowFeedbackInput(targetReaction === "dislike");
         onToggleReaction?.(msgId, targetReaction, message.feedbackNote);
     };
 
@@ -248,7 +86,7 @@ const MessageBubble = React.memo(function MessageBubble({
         setTimeout(() => setFeedbackSubmitted(false), 3000);
     };
 
-    // ── User Message Rendering ──────────────────────────────────────────────
+    // --- User Message Rendering ---
     if (isUser) {
         if (isEditing) {
             return (
@@ -326,41 +164,147 @@ const MessageBubble = React.memo(function MessageBubble({
         );
     }
 
-    // ── Assistant Bot Message Rendering ─────────────────────────────────────
+    // --- Assistant Bot Message Rendering ---
     const isThinking = isStreaming && !message.text;
 
-    // Memoized Parse Markdown code blocks and interactive navigation highlights for rapid rendering
-    const formattedBotReply = React.useMemo(() => {
-        if (!message.text) return null;
-        const parts = message.text.split(/(```[\s\S]*?```)/g);
+    // Detect if this is a Roadmap
+    const isRoadmap = useMemo(() => {
+        if (!message.text) return false;
+        const lower = message.text.toLowerCase();
+        return lower.includes("roadmap") && (lower.includes("milestone") || lower.includes("phase") || lower.includes("step"));
+    }, [message.text]);
 
-        return parts.map((part, index) => {
-            if (part.startsWith("```") && part.endsWith("```")) {
-                const inner = part.slice(3, -3);
-                return <CodeBlock key={index} rawCode={inner} />;
-            }
+    // Markdown AST Components mapping
+    const markdownComponents = useMemo(() => {
+        return {
+            p: ({ node, children }) => {
+                let textContent = "";
+                if (node.children && node.children.length > 0) {
+                    const firstChild = node.children[0];
+                    if (firstChild.type === "text") {
+                        textContent = firstChild.value.trim();
+                    }
+                }
 
-            // Standard prose: neat paragraphs with clean topic line breaking
-            return (
-                <div key={index} className="space-y-4 whitespace-pre-wrap word-break flex flex-col gap-1.5">
-                    {part
-                        .trim()
-                        .split("\n\n")
-                        .filter(Boolean)
-                        .map((para, pIdx) => (
-                            <p key={pIdx} className="leading-relaxed">
-                                {para.split("\n").map((line, lIdx, arr) => (
-                                    <React.Fragment key={lIdx}>
-                                        {parseInlineHighlights(line, navigate)}
-                                        {lIdx < arr.length - 1 && <br />}
-                                    </React.Fragment>
-                                ))}
-                            </p>
-                        ))}
+                // Callout Alert Check
+                if (textContent.startsWith("⚠️")) {
+                    return <AlertBlock type="warning" title="Security & Critical Consideration">{children}</AlertBlock>;
+                }
+                if (textContent.startsWith("💡")) {
+                    return <AlertBlock type="tip" title="Performance & Architecture Tip">{children}</AlertBlock>;
+                }
+                if (textContent.startsWith("✅")) {
+                    return <AlertBlock type="success" title="Recommended Best Practice">{children}</AlertBlock>;
+                }
+                if (textContent.startsWith("❌")) {
+                    return <AlertBlock type="error" title="Common Pitfall / Anti-Pattern">{children}</AlertBlock>;
+                }
+                if (textContent.startsWith("ℹ️")) {
+                    return <AlertBlock type="info" title="Engineering Note">{children}</AlertBlock>;
+                }
+
+                return <p>{children}</p>;
+            },
+            blockquote: ({ node, children }) => {
+                let textContent = "";
+                if (node.children && node.children.length > 0 && node.children[0].type === "element" && node.children[0].tagName === "p") {
+                    const p = node.children[0];
+                    if (p.children && p.children.length > 0 && p.children[0].type === "text") {
+                        textContent = p.children[0].value.trim();
+                    }
+                }
+
+                if (textContent.startsWith("[!WARNING]")) return <AlertBlock type="warning" title="Security & Critical Consideration">{children}</AlertBlock>;
+                if (textContent.startsWith("[!TIP]")) return <AlertBlock type="tip" title="Performance & Architecture Tip">{children}</AlertBlock>;
+                if (textContent.startsWith("[!RECOMMENDED]")) return <AlertBlock type="success" title="Recommended Best Practice">{children}</AlertBlock>;
+                if (textContent.startsWith("[!CAUTION]")) return <AlertBlock type="error" title="Common Pitfall / Anti-Pattern">{children}</AlertBlock>;
+                if (textContent.startsWith("[!NOTE]")) return <AlertBlock type="info" title="Engineering Note">{children}</AlertBlock>;
+
+                return <blockquote className="border-l-2 border-purple-500/50 pl-4 py-1.5 my-3 bg-purple-500/5 text-zinc-300 italic rounded-r-lg">{children}</blockquote>;
+            },
+            a: ({ href, children }) => {
+                const isExternal = href && href.startsWith("http");
+                return (
+                    <a
+                        href={href}
+                        onClick={(e) => {
+                            e.preventDefault();
+                            if (isExternal) window.open(href, "_blank", "noopener,noreferrer");
+                            else navigate(href);
+                        }}
+                        className="inline-flex items-center gap-1 font-semibold text-purple-400 hover:text-pink-400 transition-colors border-b border-purple-400/30 hover:border-pink-400 cursor-pointer group/link align-baseline"
+                    >
+                        {children}
+                        {isExternal ? (
+                            <ExternalLink className="w-3 h-3 text-purple-400/70 group-hover/link:text-pink-400" />
+                        ) : (
+                            <ArrowRight className="w-3.5 h-3.5 opacity-70 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 transition-all" />
+                        )}
+                    </a>
+                );
+            },
+            strong: ({ children }) => <strong className="font-semibold text-purple-100 drop-shadow-sm">{children}</strong>,
+            pre: ({ node }) => {
+                if (node.children && node.children.length === 1 && node.children[0].tagName === "code") {
+                    const codeNode = node.children[0];
+                    let textContent = "";
+                    if (codeNode.children && codeNode.children.length > 0) {
+                        const first = codeNode.children[0];
+                        if (first.type === "text") {
+                            textContent = first.value;
+                        }
+                    }
+
+                    const classNames = codeNode.properties?.className || [];
+                    const match = /language-(\w+)/.exec(classNames.join(" ") || "");
+                    const lang = match ? match[1].toLowerCase() : "code";
+                    const codeContent = textContent.replace(/\n$/, "");
+
+                    if (lang === "mermaid") {
+                        return <DiagramBlock rawCode={codeContent} isStreaming={isStreaming} />;
+                    }
+                    if (["bash", "sh", "zsh", "shell", "cmd", "terminal"].includes(lang)) {
+                        return <TerminalBlock rawCode={codeContent} />;
+                    }
+                    if (lang === "diff") {
+                        return <DiffBlock rawCode={codeContent} />;
+                    }
+                    if (lang === "tree" || codeContent.includes("├──") || codeContent.includes("└──")) {
+                        return <FileTreeBlock rawCode={codeContent} />;
+                    }
+                    if (lang === "prompt" || (lang === "text" && codeContent.startsWith("PROMPT"))) {
+                        return <PromptBlock rawPrompt={codeContent} />;
+                    }
+
+                    return <CodeBlock rawCode={codeContent} language={lang} />;
+                }
+                
+                // Fallback for non-standard pre blocks
+                return <pre className="bg-[#121216] p-3 rounded-lg overflow-x-auto my-3 text-zinc-300 font-mono text-sm border border-white/5">{node.children}</pre>;
+            },
+            code: ({ className, children, ...props }) => {
+                // Since block code is intercepted by `pre`, anything reaching `code` is strictly inline code.
+                return (
+                    <code className="px-1.5 py-0.5 rounded-md bg-[#121216] text-pink-300 border border-pink-500/20 font-mono text-[13px] shadow-sm mx-0.5 align-baseline" {...props}>
+                        {children}
+                    </code>
+                );
+            },
+            table: ({ children }) => (
+                <div className="w-full overflow-x-auto my-4 scrollbar-thin scrollbar-thumb-zinc-700 scrollbar-track-transparent">
+                    <table className="w-full text-sm text-left border-collapse">
+                        {children}
+                    </table>
                 </div>
-            );
-        });
-    }, [message.text, navigate]);
+            ),
+            thead: ({ children }) => <thead className="bg-[#1e1e24] text-zinc-300 border-b border-white/10 uppercase text-xs">{children}</thead>,
+            tbody: ({ children }) => <tbody className="divide-y divide-white/5">{children}</tbody>,
+            tr: ({ children }) => <tr className="hover:bg-white/[0.02] transition-colors">{children}</tr>,
+            th: ({ children }) => <th className="px-4 py-3 font-semibold">{children}</th>,
+            td: ({ children }) => <td className="px-4 py-3 text-zinc-400">{children}</td>,
+            hr: () => <hr className="border-t border-white/10 my-6" />
+        };
+    }, [navigate, isStreaming]);
 
     return (
         <motion.div
@@ -371,26 +315,32 @@ const MessageBubble = React.memo(function MessageBubble({
         >
             {/* Header / Avatar Row */}
             <div className="flex items-center gap-2.5 mb-3">
-                <div className="flex items-center justify-center w-8 h-8 rounded-[10px] overflow-hidden border border-white/20 shadow-[0_0_15px_rgba(168,85,247,0.3)] bg-black/40 flex-shrink-0">
-                    <img
-                        src="https://res.cloudinary.com/dj0ivep44/image/upload/v1785554092/ChatGPT_Image_Aug_1_2026_08_44_21_AM_d8tjso.webp"
-                        alt="Shastra AI"
-                        className="w-full h-full object-cover"
-                    />
+                <div className="flex items-center justify-center w-8 h-8 rounded-[10px] overflow-hidden border border-white/20 shadow-[0_0_15px_rgba(168,85,247,0.3)] bg-black/40 flex-shrink-0 text-white p-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
+                        <path fill="currentColor" d="m77.85 11.848l9.535 70.648l-69.418-11.174l41.508 56.07l-11.127 322.715c-11.712 13.235-20.716 28.85-25.823 47.914c74.198-55.834 152.88-71.602 223.606-101.383l-35.913-35.914c-53.122 25.232-105.774 42.49-142.547 71.347l9.674-280.54l8.06 10.888l2.2 4.47h71.304L358.723 394.03c15.618-13.627 29.605-28.41 42.66-44.645l-229.877-193.78V84.226l-11.86-9.165l273.594-10.66c-29.99 36.36-46.84 89.07-71.39 142.416l36.558 36.56c29.22-70.24 45.014-148.09 100.262-221.507c-18.54 4.97-33.69 13.015-46.604 23.603l-.02-.506l-315.437 12.29zm24.613 42.638l50.355 38.916v54.795H99.236l-.607-.146l-38.357-50.988l49 7.89l-6.81-50.466zm248.103 167.48a369 369 0 0 1-26.586 37.727l30.727 25.903c11.16-8.75 22.568-17.176 34.06-25.432l-38.2-38.2zm100.006 89.74C414.826 368.52 375.184 412.43 315.88 447.67c59.143 20.683 118.488 37.302 178.8 43.98c-8.706-60.66-23.977-120.562-44.108-179.94zm-184.08 5.774c-13.42 10.98-27.58 21.186-42.414 30.674l37.47 37.47c8.748-14.57 18.62-27.954 29.327-40.43z"></path>
+                    </svg>
                 </div>
-                <span className="font-semibold text-[15px] text-zinc-100 tracking-wide">Shastra AI</span>
-                <span className="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded-full bg-gradient-to-r from-purple-500/20 to-indigo-500/20 border border-purple-500/30 text-purple-300 shadow-sm">
-                    Pro
+                <span className="font-semibold text-[15px] text-zinc-100 tracking-wide">CodeSarthi AI</span>
+                <span className="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded-full bg-gradient-to-r from-purple-500/20 to-indigo-500/20 border border-purple-500/30 text-purple-300 shadow-sm flex items-center gap-1">
+                    <Sparkles className="w-2.5 h-2.5" />
+                    Copilot
                 </span>
             </div>
 
             {/* Message Canvas */}
-            <div className="w-full pl-1 sm:pl-11 text-[15px] sm:text-[16px] leading-7 text-zinc-200 selection:bg-purple-500/30 font-normal">
+            <div className="w-full pl-1 sm:pl-11 text-[14.5px] sm:text-[15.5px] leading-7 text-zinc-200 selection:bg-purple-500/30 font-normal">
                 {isThinking ? (
-                    <ShastraThinking />
+                    <CodeSarthiThinking />
                 ) : (
                     <div className="space-y-3">
-                        {formattedBotReply}
+                        <div className={`codeSarthi-markdown-prose ${isRoadmap ? 'codeSarthi-roadmap-layout' : ''}`}>
+                            <ReactMarkdown
+                                remarkPlugins={[remarkGfm, remarkBreaks]}
+                                components={markdownComponents}
+                            >
+                                {message.text || ""}
+                            </ReactMarkdown>
+                        </div>
                         {isStreaming && (
                             <span className="inline-block w-2.5 h-5 ml-1 bg-purple-400 align-middle animate-pulse rounded-full shadow-[0_0_8px_rgba(192,132,252,0.8)]" />
                         )}
@@ -407,7 +357,7 @@ const MessageBubble = React.memo(function MessageBubble({
 
                     <button
                         onClick={handleCopy}
-                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl hover:bg-white/10 text-xs font-medium transition-colors duration-200 hover:text-zinc-200"
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl hover:bg-white/10 text-xs font-medium transition-colors duration-200 hover:text-zinc-200 cursor-pointer"
                         title="Copy response"
                     >
                         {copied ? (
@@ -428,7 +378,7 @@ const MessageBubble = React.memo(function MessageBubble({
                     {/* Regenerate Action */}
                     <button
                         onClick={() => onRegenerate?.(message._id || message.id)}
-                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl hover:bg-white/10 text-xs font-medium transition-colors duration-200 hover:text-zinc-200"
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl hover:bg-white/10 text-xs font-medium transition-colors duration-200 hover:text-zinc-200 cursor-pointer"
                         title="Regenerate response"
                     >
                         <RotateCcw className="w-3.5 h-3.5 text-zinc-400" />
@@ -440,8 +390,10 @@ const MessageBubble = React.memo(function MessageBubble({
                     {/* Like Reaction */}
                     <button
                         onClick={() => handleReactionClick("like")}
-                        className={`p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-200 ${
-                            message.reaction === "like" ? "text-purple-400 bg-purple-500/15 border border-purple-500/30" : "hover:text-zinc-200"
+                        className={`p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-200 cursor-pointer ${
+                            message.reaction === "like"
+                                ? "text-purple-400 bg-purple-500/15 border border-purple-500/30"
+                                : "hover:text-zinc-200"
                         }`}
                         title="Good response"
                     >
@@ -451,8 +403,10 @@ const MessageBubble = React.memo(function MessageBubble({
                     {/* Dislike Reaction */}
                     <button
                         onClick={() => handleReactionClick("dislike")}
-                        className={`p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-200 ${
-                            message.reaction === "dislike" ? "text-rose-400 bg-rose-500/15 border border-rose-500/30" : "hover:text-zinc-200"
+                        className={`p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-200 cursor-pointer ${
+                            message.reaction === "dislike"
+                                ? "text-rose-400 bg-rose-500/15 border border-rose-500/30"
+                                : "hover:text-zinc-200"
                         }`}
                         title="Needs improvement"
                     >
@@ -462,7 +416,8 @@ const MessageBubble = React.memo(function MessageBubble({
                     <div className="w-px h-3.5 bg-white/10 mx-1" />
 
                     <button
-                        className="p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-200 hover:text-zinc-200"
+                        onClick={handleCopy}
+                        className="p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-200 hover:text-zinc-200 cursor-pointer"
                         title="Share discussion"
                     >
                         <Share2 className="w-3.5 h-3.5" />
@@ -470,7 +425,7 @@ const MessageBubble = React.memo(function MessageBubble({
                 </div>
             )}
 
-            {/* Dislike Optional Feedback Note Input */}
+            {/* Dislike Feedback Note Input */}
             <AnimatePresence>
                 {showFeedbackInput && !isStreaming && (
                     <motion.form
@@ -483,19 +438,23 @@ const MessageBubble = React.memo(function MessageBubble({
                         <div className="p-3 rounded-2xl bg-white/[0.03] border border-rose-500/25 shadow-lg space-y-2">
                             <div className="flex items-center justify-between text-xs font-semibold text-rose-300">
                                 <span>What was unsatisfying about this answer? (Optional)</span>
-                                {feedbackSubmitted && <span className="text-emerald-400 text-[11px] font-medium animate-pulse">Thank you for your feedback!</span>}
+                                {feedbackSubmitted && (
+                                    <span className="text-emerald-400 text-[11px] font-medium animate-pulse">
+                                        Thank you for your feedback!
+                                    </span>
+                                )}
                             </div>
                             <div className="flex gap-2">
                                 <input
                                     type="text"
                                     value={feedbackNoteText}
                                     onChange={(e) => setFeedbackNoteText(e.target.value)}
-                                    placeholder="E.g., Inaccurate information, too repetitive..."
+                                    placeholder="E.g., Inaccurate code, too repetitive..."
                                     className="flex-1 bg-[#151519] text-xs text-zinc-200 placeholder:text-zinc-600 rounded-xl px-3 py-2 border border-white/10 focus:outline-none focus:border-rose-500/50"
                                 />
                                 <button
                                     type="submit"
-                                    className="px-3 py-2 bg-rose-600/80 hover:bg-rose-600 text-white rounded-xl font-bold text-xs transition-colors"
+                                    className="px-3 py-2 bg-rose-600/80 hover:bg-rose-600 text-white rounded-xl font-bold text-xs transition-colors cursor-pointer"
                                 >
                                     Submit
                                 </button>

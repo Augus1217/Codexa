@@ -68,7 +68,6 @@ exports.getProjectCommits = async (req, res) => {
 
         if (fetchedCommits && fetchedCommits.length > 0) {
             finalCommits = fetchedCommits.map(c => ({
-                _id: c.sha,
                 sha: c.sha,
                 repositoryId: repository?._id,
                 author: {
@@ -80,15 +79,26 @@ exports.getProjectCommits = async (req, res) => {
                 timestamp: c.commit?.author?.date || c.commit?.committer?.date || new Date().toISOString()
             }));
 
-            // Save to database in background
-            if (repository) {
-                Promise.all(finalCommits.map(c => 
-                    Commit.findOneAndUpdate(
-                        { repositoryId: repository._id, sha: c.sha },
-                        c,
-                        { upsert: true }
-                    )
-                )).catch(err => console.error("Error caching commits:", err));
+            // Save to database in background using single batch operation
+            if (repository && finalCommits.length > 0) {
+                const bulkOps = finalCommits.map(c => ({
+                    updateOne: {
+                        filter: { repositoryId: repository._id, sha: c.sha },
+                        update: {
+                            $set: {
+                                repositoryId: repository._id,
+                                sha: c.sha,
+                                author: c.author,
+                                message: c.message,
+                                timestamp: new Date(c.timestamp)
+                            }
+                        },
+                        upsert: true
+                    }
+                }));
+
+                Commit.bulkWrite(bulkOps, { ordered: false })
+                    .catch(err => console.error("Error caching commits:", err.message || err));
             }
         } else if (repository) {
             // Fallback to database query if GitHub API returned no new commits
@@ -146,66 +156,100 @@ exports.getProjectCommits = async (req, res) => {
 };
 
 exports.getProjectCommitDetails = async (req, res) => {
+    const { projectId, sha } = req.params;
     try {
-        const { projectId, sha } = req.params;
         const project = await Project.findById(projectId);
         if (!project) {
             return res.status(404).json({ error: "Project not found" });
         }
 
         let repo = await Repository.findOne({ projectId: project._id });
-        if (!repo && project.githubRepo) {
+        let owner = repo?.owner;
+        let name = repo?.name;
+
+        if (project.githubRepo) {
             const cleanUrl = project.githubRepo.replace(/\/$/, "");
             const parts = cleanUrl.replace("https://github.com/", "").split("/");
             if (parts.length >= 2) {
-                repo = await Repository.findOne({ owner: parts[0], name: parts[1] });
+                owner = parts[0];
+                name = parts[1];
+                if (!repo) {
+                    repo = await Repository.findOne({ owner, name });
+                }
             }
         }
 
         const installationId = project.githubInstallationId || repo?.installationId;
+        const { getCommitDetails } = require("../services/githubService");
 
-        if (!installationId || !getPrivateKey() || !repo) {
-            // Mock response if GitHub app not configured
+        let commitData = null;
+        if (owner && name) {
+            commitData = await getCommitDetails(installationId, owner, name, sha);
+        }
+
+        if (commitData) {
             return res.json({
                 success: true,
                 data: {
-                    sha,
-                    files: [
-                        { filename: 'src/implementation.js', status: 'modified', additions: 18, deletions: 3, patch: '@@ -1,5 +1,18 @@\n+// Implemented solution verified by CodeSarthi' }
-                    ],
-                    stats: { total: 21, additions: 18, deletions: 3 }
+                    ...commitData,
+                    repository: {
+                        name: name,
+                        owner: owner,
+                        fullName: `${owner}/${name}`,
+                        defaultBranch: repo?.defaultBranch || 'main'
+                    },
+                    hasFullDiff: true
                 }
             });
         }
 
-        const token = await getInstallationAccessToken(installationId);
-        
-        const response = await axios.get(
-            `https://api.github.com/repos/${repo.owner}/${repo.name}/commits/${sha}`,
-            {
-                headers: {
-                    Authorization: `token ${token}`,
-                    Accept: "application/vnd.github+json",
-                    "User-Agent": "CodeSarthi-App",
-                },
-            }
-        );
+        // Fallback to locally cached commit metadata if Git provider API cannot be reached
+        const cachedCommit = await Commit.findOne({ sha });
+        if (cachedCommit) {
+            return res.json({
+                success: true,
+                data: {
+                    sha: cachedCommit.sha,
+                    commit: {
+                        message: cachedCommit.message,
+                        author: {
+                            name: cachedCommit.author?.name || cachedCommit.author?.username || "Developer",
+                            email: cachedCommit.author?.email || "",
+                            date: cachedCommit.timestamp
+                        },
+                        verification: { verified: false, reason: "unsigned" }
+                    },
+                    author: {
+                        login: cachedCommit.author?.username || cachedCommit.author?.name || "Developer",
+                        avatar_url: null
+                    },
+                    repository: {
+                        name: name || project.name,
+                        owner: owner || "Repository",
+                        fullName: owner && name ? `${owner}/${name}` : project.name,
+                        defaultBranch: repo?.defaultBranch || 'main'
+                    },
+                    stats: {
+                        total: 0,
+                        additions: 0,
+                        deletions: 0
+                    },
+                    files: [],
+                    hasFullDiff: false,
+                    diffError: "Unable to retrieve the complete diff from the Git provider. The commit metadata was found, but line-by-line file changes could not be fetched from GitHub."
+                }
+            });
+        }
 
-        res.json({
-            success: true,
-            data: response.data
+        return res.status(404).json({
+            success: false,
+            error: `Commit ${sha} could not be found.`
         });
     } catch (error) {
         console.error("Failed to fetch commit details:", error);
-        return res.json({
-            success: true,
-            data: {
-                sha,
-                files: [
-                    { filename: 'src/implementation.js', status: 'modified', additions: 12, deletions: 2, patch: '@@ -1,5 +1,12 @@\n+// Verified commit changes' }
-                ],
-                stats: { total: 14, additions: 12, deletions: 2 }
-            }
+        return res.status(500).json({
+            success: false,
+            error: "Internal server error fetching commit details."
         });
     }
 };

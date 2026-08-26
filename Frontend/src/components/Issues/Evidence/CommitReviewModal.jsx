@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import axios from 'axios';
 import BASE_URL from '../../../Pages/auth/baseURL';
+import CommitDiffDrawer from './CommitDiffDrawer';
+import { GitCommit, X, Info, Check, ExternalLink, Loader2 } from 'lucide-react';
 
-const CommitReviewModal = ({ isOpen, onClose, selectedCommits, issueId, contractVersion, onSubmissionComplete }) => {
+const CommitReviewModal = ({ isOpen, onClose, selectedCommits, issueId, projectId, contractVersion, onSubmissionComplete }) => {
     const [note, setNote] = useState('');
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState('');
+    const [diffCommitSha, setDiffCommitSha] = useState(null);
 
     const handleSubmit = async () => {
         setSubmitting(true);
@@ -37,20 +40,25 @@ const CommitReviewModal = ({ isOpen, onClose, selectedCommits, issueId, contract
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 font-sans">
             <div className="bg-[#0a0a0a] border border-white/[0.08] w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col max-h-[90vh]">
                 <div className="flex items-center justify-between p-5 border-b border-white/[0.06]">
-                    <div>
-                        <h2 className="text-lg font-bold text-white">Review Engineering Evidence</h2>
-                        <p className="text-xs text-zinc-400">Final check before queuing verification</p>
+                    <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white shrink-0">
+                            <GitCommit className="w-4 h-4 text-zinc-200" />
+                        </div>
+                        <div>
+                            <h2 className="text-lg font-bold text-white">Review Engineering Evidence</h2>
+                            <p className="text-xs text-zinc-400">Final check before queuing verification</p>
+                        </div>
                     </div>
-                    <button onClick={onClose} className="text-zinc-500 hover:text-white p-1 rounded-lg hover:bg-white/5 transition-colors">
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    <button onClick={onClose} className="text-zinc-500 hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition-colors">
+                        <X className="w-5 h-5" />
                     </button>
                 </div>
 
                 <div className="p-5 overflow-y-auto space-y-6 custom-scrollbar">
                     {/* Contract Info */}
                     <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 flex gap-3">
-                        <div className="mt-0.5">
-                            <svg className="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <div className="mt-0.5 shrink-0">
+                            <Info className="w-5 h-5 text-blue-400" />
                         </div>
                         <div>
                             <h4 className="text-sm font-bold text-blue-400 mb-1">Contract Version Snapshot</h4>
@@ -66,13 +74,23 @@ const CommitReviewModal = ({ isOpen, onClose, selectedCommits, issueId, contract
                         <h4 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-3">Selected Commits ({selectedCommits.length})</h4>
                         <div className="space-y-2">
                             {selectedCommits.map(commit => (
-                                <div key={commit.sha} className="bg-[#000000] border border-white/[0.05] rounded-xl p-3 flex items-center gap-3">
-                                    <div className="text-emerald-400">
-                                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" /></svg>
+                                <div 
+                                    key={commit.sha} 
+                                    onClick={() => projectId && setDiffCommitSha(commit.sha)}
+                                    className="bg-[#000000] border border-white/[0.05] hover:border-white/10 rounded-xl p-3 flex items-center justify-between gap-3 cursor-pointer group transition-colors"
+                                >
+                                    <div className="flex items-center gap-3 min-w-0">
+                                        <div className="w-5 h-5 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+                                            <Check className="w-3 h-3" />
+                                        </div>
+                                        <div className="flex-1 min-w-0">
+                                            <div className="text-sm font-bold text-white truncate">{commit.message}</div>
+                                            <div className="text-[10px] text-zinc-500 font-mono mt-0.5">{commit.sha}</div>
+                                        </div>
                                     </div>
-                                    <div className="flex-1 min-w-0">
-                                        <div className="text-sm font-bold text-white truncate">{commit.message}</div>
-                                        <div className="text-[10px] text-zinc-500 font-mono mt-0.5">{commit.sha}</div>
+                                    <div className="text-xs text-zinc-400 group-hover:text-white font-medium flex items-center gap-1 shrink-0">
+                                        <span>Diff</span>
+                                        <ExternalLink className="w-3 h-3" />
                                     </div>
                                 </div>
                             ))}
@@ -113,8 +131,8 @@ const CommitReviewModal = ({ isOpen, onClose, selectedCommits, issueId, contract
                     >
                         {submitting ? (
                             <>
-                                <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-                                Submitting...
+                                <Loader2 className="w-4 h-4 animate-spin" />
+                                <span>Submitting...</span>
                             </>
                         ) : (
                             'Submit for Verification'
@@ -122,6 +140,14 @@ const CommitReviewModal = ({ isOpen, onClose, selectedCommits, issueId, contract
                     </button>
                 </div>
             </div>
+
+            {diffCommitSha && projectId && (
+                <CommitDiffDrawer 
+                    sha={diffCommitSha} 
+                    projectId={projectId}
+                    onClose={() => setDiffCommitSha(null)} 
+                />
+            )}
         </div>
     );
 };

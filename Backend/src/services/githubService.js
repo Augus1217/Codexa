@@ -457,6 +457,52 @@ async function getInstallationWorkflowRuns(installationId, owner, repo, perPage 
   }
 }
 
+async function getCommitDetails(installationId, owner, repo, sha) {
+  const privateKey = getPrivateKey();
+
+  // 1. Try with GitHub App installation token
+  if (privateKey && installationId && Number(installationId) !== 99999) {
+    try {
+      const token = await getInstallationAccessToken(installationId);
+      const response = await axios.get(
+        `https://api.github.com/repos/${owner}/${repo}/commits/${sha}`,
+        {
+          headers: {
+            Authorization: `token ${token}`,
+            Accept: "application/vnd.github+json",
+            "User-Agent": "CodeSarthi-App",
+          },
+        }
+      );
+      if (response.data && response.data.sha) {
+        return response.data;
+      }
+    } catch (authErr) {
+      console.warn(`Authenticated commit fetch failed for ${owner}/${repo} (${sha}): ${authErr.message}. Trying public API...`);
+    }
+  }
+
+  // 2. Try public GitHub API
+  try {
+    const response = await axios.get(
+      `https://api.github.com/repos/${owner}/${repo}/commits/${sha}`,
+      {
+        headers: {
+          Accept: "application/vnd.github+json",
+          "User-Agent": "CodeSarthi-App",
+        },
+      }
+    );
+    if (response.data && response.data.sha) {
+      return response.data;
+    }
+  } catch (publicErr) {
+    console.warn(`Public GitHub API fetch error for commit ${owner}/${repo} (${sha}):`, publicErr.message);
+  }
+
+  return null;
+}
+
 module.exports = {
   generateAppJwt,
   getInstallationAccessToken,
@@ -465,5 +511,6 @@ module.exports = {
   getInstallationBranches,
   getInstallationCommits,
   getInstallationPullRequests,
-  getInstallationWorkflowRuns
+  getInstallationWorkflowRuns,
+  getCommitDetails
 };

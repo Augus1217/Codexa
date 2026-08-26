@@ -1,49 +1,238 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
 
-export const ShastraThinking = () => {
+const DEFAULT_STAGES = [
+    "CodeSarthi is thinking...",
+    "Analyzing the request...",
+    "Inspecting relevant context...",
+    "Comparing engineering patterns...",
+    "Evaluating logic & edge cases...",
+    "Synthesizing findings...",
+    "Preparing response..."
+];
+
+/**
+ * CodeSarthiThinkingLoader — Gemini-style 3-dot triangular organic reasoning loader.
+ * Features:
+ * - Pure 60fps GPU-accelerated CSS transforms (translate3d/scale/opacity).
+ * - Continuous triangular morphing motion (separate -> compress -> triangle -> invert -> expand).
+ * - Staggered micro-timing for organic living feel.
+ * - Smoothly transitioning multi-action status messages.
+ * - 100% independent visual loop that NEVER freezes during slow network/API calls or streaming.
+ * - Full prefers-reduced-motion accessibility support.
+ */
+export const CodeSarthiThinking = ({ stages = DEFAULT_STAGES, customStatus }) => {
+    const [stageIndex, setStageIndex] = useState(0);
+    const [isFading, setIsFading] = useState(false);
+
+    useEffect(() => {
+        if (customStatus) return;
+
+        const interval = setInterval(() => {
+            setIsFading(true);
+            setTimeout(() => {
+                setStageIndex((prev) => (prev + 1) % stages.length);
+                setIsFading(false);
+            }, 300);
+        }, 3200);
+
+        return () => clearInterval(interval);
+    }, [stages, customStatus]);
+
+    const currentText = customStatus || stages[stageIndex];
+
     return (
-        <div className="flex items-center gap-3 py-1">
-            <div className="relative flex items-center justify-center w-6 h-6">
-                <motion.div
-                    animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute inset-0 bg-purple-500/30 rounded-full blur-sm"
+        <div 
+            className="codeSarthi-thinking-container flex items-center gap-3.5 py-2 select-none"
+            role="status"
+            aria-live="polite"
+            aria-label={currentText}
+        >
+            {/* Embedded GPU-accelerated CSS Keyframes */}
+            <style>{`
+                @keyframes codeSarthi-dot-1 {
+                    0% {
+                        transform: translate3d(-10px, 0px, 0) scale(1);
+                        opacity: 0.85;
+                    }
+                    18% {
+                        transform: translate3d(-4px, -2px, 0) scale(0.9);
+                        opacity: 0.95;
+                    }
+                    36% {
+                        transform: translate3d(0px, -7px, 0) scale(1.18);
+                        opacity: 1;
+                        filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.7));
+                    }
+                    54% {
+                        transform: translate3d(0px, 0px, 0) scale(0.8);
+                        opacity: 0.75;
+                    }
+                    72% {
+                        transform: translate3d(-7px, 5px, 0) scale(1.05);
+                        opacity: 0.95;
+                    }
+                    88% {
+                        transform: translate3d(-5px, 2px, 0) scale(0.92);
+                        opacity: 0.9;
+                    }
+                    100% {
+                        transform: translate3d(-10px, 0px, 0) scale(1);
+                        opacity: 0.85;
+                    }
+                }
+
+                @keyframes codeSarthi-dot-2 {
+                    0% {
+                        transform: translate3d(0px, 0px, 0) scale(1.1);
+                        opacity: 1;
+                    }
+                    18% {
+                        transform: translate3d(2px, 2px, 0) scale(0.95);
+                        opacity: 0.9;
+                    }
+                    36% {
+                        transform: translate3d(-7px, 5px, 0) scale(1.05);
+                        opacity: 0.95;
+                    }
+                    54% {
+                        transform: translate3d(0px, 0px, 0) scale(0.8);
+                        opacity: 0.75;
+                    }
+                    72% {
+                        transform: translate3d(0px, -7px, 0) scale(1.18);
+                        opacity: 1;
+                        filter: drop-shadow(0 0 6px rgba(129, 140, 248, 0.7));
+                    }
+                    88% {
+                        transform: translate3d(3px, -2px, 0) scale(0.95);
+                        opacity: 0.9;
+                    }
+                    100% {
+                        transform: translate3d(0px, 0px, 0) scale(1.1);
+                        opacity: 1;
+                    }
+                }
+
+                @keyframes codeSarthi-dot-3 {
+                    0% {
+                        transform: translate3d(10px, 0px, 0) scale(1);
+                        opacity: 0.85;
+                    }
+                    18% {
+                        transform: translate3d(4px, -1px, 0) scale(0.9);
+                        opacity: 0.95;
+                    }
+                    36% {
+                        transform: translate3d(7px, 5px, 0) scale(1.05);
+                        opacity: 0.95;
+                    }
+                    54% {
+                        transform: translate3d(0px, 0px, 0) scale(0.8);
+                        opacity: 0.75;
+                    }
+                    72% {
+                        transform: translate3d(7px, 5px, 0) scale(1.05);
+                        opacity: 0.95;
+                    }
+                    88% {
+                        transform: translate3d(5px, 2px, 0) scale(0.92);
+                        opacity: 0.9;
+                    }
+                    100% {
+                        transform: translate3d(10px, 0px, 0) scale(1);
+                        opacity: 0.85;
+                    }
+                }
+
+                .codeSarthi-dot-item-1 {
+                    animation: codeSarthi-dot-1 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+                    will-change: transform, opacity;
+                }
+
+                .codeSarthi-dot-item-2 {
+                    animation: codeSarthi-dot-2 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+                    animation-delay: 0.12s;
+                    will-change: transform, opacity;
+                }
+
+                .codeSarthi-dot-item-3 {
+                    animation: codeSarthi-dot-3 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+                    animation-delay: 0.24s;
+                    will-change: transform, opacity;
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    .codeSarthi-dot-item-1,
+                    .codeSarthi-dot-item-2,
+                    .codeSarthi-dot-item-3 {
+                        animation: none !important;
+                        opacity: 0.9 !important;
+                        transform: none !important;
+                    }
+                }
+            `}</style>
+
+            {/* 3-Dot Motion Stage */}
+            <div className="relative w-8 h-6 flex items-center justify-center shrink-0">
+                {/* Ambient Soft Glow Behind Dots */}
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-indigo-500/20 to-cyan-500/20 rounded-full blur-md opacity-70 pointer-events-none animate-pulse" />
+
+                {/* Dot 1: Left / Top Apex */}
+                <div 
+                    className="codeSarthi-dot-item-1 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-purple-400 to-indigo-300 shadow-[0_0_8px_rgba(168,85,247,0.7)]"
                 />
-                <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                    className="w-4 h-4 rounded-full border-2 border-transparent border-t-purple-400 border-r-purple-400"
+
+                {/* Dot 2: Center / Bottom-Left */}
+                <div 
+                    className="codeSarthi-dot-item-2 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-indigo-300 to-cyan-300 shadow-[0_0_8px_rgba(99,102,241,0.7)]"
+                />
+
+                {/* Dot 3: Right / Bottom-Right */}
+                <div 
+                    className="codeSarthi-dot-item-3 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-purple-300 via-pink-300 to-indigo-300 shadow-[0_0_8px_rgba(236,72,153,0.7)]"
                 />
             </div>
-            <span className="text-sm font-medium bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent animate-pulse">
-                Thinking...
-            </span>
+
+            {/* Dynamic Status Text with Smooth Fade/Slide */}
+            <div className="flex items-center gap-2 min-w-0">
+                <span 
+                    className={`text-[13px] font-medium tracking-wide bg-gradient-to-r from-zinc-200 via-purple-200 to-indigo-300 bg-clip-text text-transparent transition-all duration-300 transform ${
+                        isFading ? 'opacity-0 -translate-y-1' : 'opacity-100 translate-y-0'
+                    }`}
+                >
+                    {currentText}
+                </span>
+            </div>
         </div>
     );
 };
 
-export const ShastraAudioLoader = () => {
+export const CodeSarthiThinkingLoader = CodeSarthiThinking;
+
+export const CodeSarthiAudioLoader = () => {
     return (
         <div className="flex items-center gap-1 h-3">
-            {[...Array(4)].map((_, i) => (
-                <motion.div
+            {[0, 1, 2, 3].map((i) => (
+                <div
                     key={i}
-                    animate={{ height: ['40%', '100%', '40%'] }}
-                    transition={{
-                        duration: 0.8,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                        delay: i * 0.15
+                    style={{
+                        animation: `codeSarthi-audio-wave 0.8s ease-in-out infinite alternate`,
+                        animationDelay: `${i * 0.15}s`
                     }}
-                    className="w-0.5 bg-purple-400 rounded-full"
+                    className="w-0.5 h-full bg-purple-400 rounded-full"
                 />
             ))}
+            <style>{`
+                @keyframes codeSarthi-audio-wave {
+                    0% { transform: scaleY(0.4); }
+                    100% { transform: scaleY(1); }
+                }
+            `}</style>
         </div>
     );
 };
 
-export const ShastraSkeleton = () => {
+export const CodeSarthiSkeleton = () => {
     return (
         <div className="space-y-3 w-full max-w-lg mt-2">
             <div className="h-4 bg-white/5 rounded-md w-3/4 animate-pulse" />
@@ -52,3 +241,5 @@ export const ShastraSkeleton = () => {
         </div>
     );
 };
+
+export default CodeSarthiThinking;
