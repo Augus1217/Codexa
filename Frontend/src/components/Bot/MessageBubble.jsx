@@ -15,6 +15,8 @@ import {
     ExternalLink,
     ArrowRight,
     Sparkles,
+    Code2,
+    AlignLeft,
 } from "lucide-react";
 
 import TTSButton from "./TTSButton";
@@ -29,6 +31,7 @@ import FileTreeBlock from "./blocks/FileTreeBlock";
 import AlertBlock from "./blocks/AlertBlock";
 import PromptBlock from "./blocks/PromptBlock";
 import TechnicalTable from "./blocks/TechnicalTable";
+import BlockInspectorModal from "./composer/BlockInspectorModal";
 
 // Import Markdown Styles
 import "./ShastraMarkdown.css";
@@ -54,6 +57,7 @@ const MessageBubble = React.memo(function MessageBubble({
     const [feedbackNoteText, setFeedbackNoteText] = useState(message.feedbackNote || "");
     const [showFeedbackInput, setShowFeedbackInput] = useState(message.reaction === "dislike");
     const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
+    const [inspectedBlock, setInspectedBlock] = useState(null);
 
     const handleCopy = () => {
         if (!message.text) return;
@@ -86,8 +90,34 @@ const MessageBubble = React.memo(function MessageBubble({
         setTimeout(() => setFeedbackSubmitted(false), 3000);
     };
 
+    // --- User Message Parsing ---
+    const parseUserMessage = (text) => {
+        if (!text) return { cleanText: "", blocks: [] };
+        
+        const blocks = [];
+        const regex = /\[\/\/\]: # \(ATTACHMENT\|([^|]*)\|([^|]*)\|([^)]*)\)\n```[a-z]*\n([\s\S]*?)```\n*/g;
+        
+        let match;
+        while ((match = regex.exec(text)) !== null) {
+            blocks.push({
+                id: Math.random().toString(36).substr(2, 9),
+                type: match[1],
+                title: match[2],
+                language: match[3],
+                content: match[4].trim()
+            });
+        }
+
+        const cleanText = text.replace(regex, "").trim();
+        return { cleanText, blocks };
+    };
+
     // --- User Message Rendering ---
     if (isUser) {
+        const { cleanText, blocks: parsedBlocks } = parseUserMessage(message.text);
+        // Use message.promptBlocks if available (current session), otherwise parsed blocks (history reload)
+        const displayBlocks = message.promptBlocks || parsedBlocks;
+        const textToEdit = message.promptBlocks ? message.text.replace(/\[\/\/\]: # \(ATTACHMENT[\s\S]*/, '').trim() : cleanText;
         if (isEditing) {
             return (
                 <motion.div
@@ -101,6 +131,8 @@ const MessageBubble = React.memo(function MessageBubble({
                             onChange={(e) => setEditText(e.target.value)}
                             onKeyDown={(e) => {
                                 if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                                    // If we are editing, we just submit the new text. 
+                                    // In a full implementation, we'd preserve the attachments, but for now just send editText.
                                     handleEditSubmit();
                                 }
                                 if (e.key === "Escape") setIsEditing(false);
@@ -133,22 +165,56 @@ const MessageBubble = React.memo(function MessageBubble({
         }
 
         return (
+            <>
+            <BlockInspectorModal 
+                isOpen={!!inspectedBlock} 
+                onClose={() => setInspectedBlock(null)} 
+                block={inspectedBlock} 
+            />
             <motion.div
                 className="group flex justify-end w-full pl-6 sm:pl-12"
                 initial={{ opacity: 0, y: 12, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
             >
-                <div className="relative max-w-[85%] sm:max-w-[75%] lg:max-w-4xl xl:max-w-5xl rounded-[26px] px-5 py-3.5 text-[15px] sm:text-[16px] leading-relaxed text-zinc-100 bg-[#212126]/90 backdrop-blur-md shadow-lg selection:bg-purple-500/30">
-                    {message.text ? (
-                        message.text.split("\n").map((line, i, arr) => (
-                            <React.Fragment key={i}>
-                                {line}
-                                {i < arr.length - 1 && <br />}
-                            </React.Fragment>
-                        ))
-                    ) : null}
-
+                <div className="flex flex-col items-end w-full max-w-[85%] sm:max-w-[75%] lg:max-w-4xl xl:max-w-5xl">
+                    {/* Main text bubble */}
+                    {cleanText && (
+                        <div className="relative rounded-[26px] px-5 py-3.5 text-[15px] sm:text-[16px] leading-relaxed text-zinc-100 bg-[#212126]/90 backdrop-blur-md shadow-lg selection:bg-purple-500/30">
+                            {cleanText.split("\n").map((line, i, arr) => (
+                                <React.Fragment key={i}>
+                                    {line}
+                                    {i < arr.length - 1 && <br />}
+                                </React.Fragment>
+                            ))}
+                        </div>
+                    )}
+                    
+                    {/* Render Prompt Attachments below text */}
+                    {displayBlocks.length > 0 && (
+                        <div className="flex flex-wrap gap-2 justify-end mt-2 w-full">
+                            {displayBlocks.map((block) => (
+                                <div 
+                                    key={block.id} 
+                                    onClick={() => setInspectedBlock(block)}
+                                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 hover:bg-white/[0.06] hover:shadow-[0_0_15px_rgba(255,255,255,0.05)] shadow-sm max-w-sm transition-all cursor-pointer"
+                                >
+                                    <div className="w-8 h-8 rounded-lg bg-white/[0.05] flex items-center justify-center shrink-0">
+                                        {block.type === 'code' ? (
+                                            <Code2 className="w-4 h-4 text-purple-400" />
+                                        ) : (
+                                            <AlignLeft className="w-4 h-4 text-blue-400" />
+                                        )}
+                                    </div>
+                                    <div className="flex flex-col min-w-0">
+                                        <span className="text-xs font-semibold text-zinc-200 truncate pr-2">{block.title || block.language}</span>
+                                        <span className="text-[10px] text-zinc-500">{block.language || 'text'} • {block.content?.split('\n').length || 0} lines</span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                    
                     {/* Edit Hover Trigger */}
                     {!isStreaming && !isReadOnly && (
                         <button
@@ -161,6 +227,7 @@ const MessageBubble = React.memo(function MessageBubble({
                     )}
                 </div>
             </motion.div>
+            </>
         );
     }
 

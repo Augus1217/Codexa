@@ -30,6 +30,8 @@ import ShareConversationModal from "../../components/Bot/ShareConversationModal"
 import { useSpeechToText } from "../../hooks/useSpeechToText";
 import VoiceInputButton from "../../components/Bot/VoiceInputButton";
 import AudioRecordingBar from "../../components/Bot/AudioRecordingBar";
+import SystemAIComposer from "../../components/Bot/composer/SystemAIComposer";
+
 /* ---------------------------------------------------------
    Constants (Gemini & ChatGPT style starter cards)
 --------------------------------------------------------- */
@@ -248,214 +250,6 @@ const Hero = () => {
     );
 };
 
-/* ---------------------------------------------------------
-   Prompt Card — ChatGPT / Gemini style capsule input + Stop Button
---------------------------------------------------------- */
-
-const PromptCard = ({ onSend, onStop, isStreaming, inChat = false }) => {
-    const [value, setValue] = useState("");
-
-    // New states for Audio Recording UI
-    const [isRecordingUI, setIsRecordingUI] = useState(false);
-    const [recordingBuffer, setRecordingBuffer] = useState("");
-    const [isSTTPaused, setIsSTTPaused] = useState(false);
-
-    const {
-        isListening,
-        isSupported,
-        interimTranscript,
-        startListening,
-        stopListening,
-        error: speechError
-    } = useSpeechToText({
-        language: "en-IN",
-        onFinal: (text) => {
-            if (isRecordingUI) {
-                setRecordingBuffer(prev => {
-                    const separator = prev && !prev.endsWith(' ') ? ' ' : '';
-                    return prev + separator + text;
-                });
-            } else {
-                setValue(prev => {
-                    const separator = prev && !prev.endsWith(' ') ? ' ' : '';
-                    return prev + separator + text;
-                });
-            }
-        }
-    });
-
-    const handleSend = () => {
-        if (!value.trim() || isStreaming) return;
-        onSend(value);
-        setValue("");
-        if (isListening) stopListening();
-    };
-
-    // Auto-close recording UI and preserve text if a fatal STT error occurs
-    useEffect(() => {
-        if (speechError && isRecordingUI) {
-            setTimeout(() => {
-                setIsRecordingUI(false);
-                setIsSTTPaused(false);
-                if (recordingBuffer) {
-                    setValue(prev => {
-                        const separator = prev && !prev.endsWith(' ') ? ' ' : '';
-                        return prev + separator + recordingBuffer;
-                    });
-                    setRecordingBuffer("");
-                }
-            }, 0);
-        }
-    }, [speechError, isRecordingUI, recordingBuffer]);
-
-    const handleAudioSend = () => {
-        const finalBuffer = recordingBuffer + (interimTranscript ? (recordingBuffer && !recordingBuffer.endsWith(' ') ? ' ' : '') + interimTranscript : '');
-        const fullMessage = value + (value && finalBuffer && !value.endsWith(' ') && !finalBuffer.startsWith(' ') ? ' ' : '') + finalBuffer;
-
-        stopListening();
-        setIsRecordingUI(false);
-        setRecordingBuffer("");
-        setIsSTTPaused(false);
-
-        if (!fullMessage.trim() || isStreaming) return;
-
-        onSend(fullMessage);
-        setValue("");
-    };
-
-    const handleAudioCancel = () => {
-        stopListening();
-        setIsRecordingUI(false);
-        setRecordingBuffer("");
-        setIsSTTPaused(false);
-    };
-
-    const handleTogglePause = () => {
-        if (isSTTPaused) {
-            setIsSTTPaused(false);
-            startListening();
-        } else {
-            setIsSTTPaused(true);
-            stopListening();
-        }
-    };
-
-    const handleStartAudio = () => {
-        setRecordingBuffer("");
-        setIsSTTPaused(false);
-        setIsRecordingUI(true);
-        startListening();
-    };
-
-    const handleKeyDown = (e) => {
-        if (e.key === "Enter" && !e.shiftKey) {
-            e.preventDefault();
-            handleSend();
-        }
-    };
-
-    const hasText = value.trim().length > 0 || (!isRecordingUI && interimTranscript.length > 0);
-
-    const displayValue = value + (!isRecordingUI && interimTranscript ? (value && !value.endsWith(' ') ? ' ' : '') + interimTranscript : '');
-
-    // In audio recording mode, the live text is what we've spoken so far.
-    const audioLiveText = recordingBuffer + (interimTranscript ? (recordingBuffer && !recordingBuffer.endsWith(' ') ? ' ' : '') + interimTranscript : '');
-
-    return (
-        <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: inChat ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full flex flex-col items-center"
-        >
-            {/* Stop Generation Floating Action Button */}
-            <AnimatePresence>
-                {inChat && isStreaming && (
-                    <motion.button
-                        initial={{ opacity: 0, y: 10, scale: 0.9 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 10, scale: 0.9 }}
-                        onClick={onStop}
-                        className="mb-3 px-4 py-2 rounded-full bg-[#18181f] border border-purple-500/40 text-xs sm:text-sm font-semibold text-zinc-200 hover:bg-white/10 flex items-center gap-2 shadow-[0_4px_20px_rgba(0,0,0,0.6)] transition-all hover:scale-105 cursor-pointer"
-                        title="Stop generating response"
-                    >
-                        <Square className="w-3.5 h-3.5 fill-current text-purple-400" />
-                        <span>Stop Generating</span>
-                    </motion.button>
-                )}
-            </AnimatePresence>
-
-            {isRecordingUI ? (
-                <AudioRecordingBar
-                    isListening={isListening && !isSTTPaused}
-                    isPaused={isSTTPaused}
-                    onCancel={handleAudioCancel}
-                    onSend={handleAudioSend}
-                    onTogglePause={handleTogglePause}
-                    interimText={audioLiveText}
-                />
-            ) : (
-                <div
-                    className={`relative w-full overflow-hidden rounded-[28px] border border-white/15 bg-[#18181c]/90 backdrop-blur-2xl transition-all duration-300 shadow-[0_8px_32px_rgba(0,0,0,0.5)] hover:border-white/25 focus-within:border-purple-500/50 focus-within:shadow-[0_0_40px_rgba(168,85,247,0.15)] ${inChat ? "py-2 px-3 sm:px-4" : "py-2.5 px-4 sm:px-5"}`}
-                >
-                    {/* Input Controls Row */}
-                    <div className="flex items-center gap-2 sm:gap-3">
-                        <input
-                            value={displayValue}
-                            onChange={(e) => {
-                                if (isListening) stopListening();
-                                setValue(e.target.value);
-                            }}
-                            onKeyDown={handleKeyDown}
-                            disabled={isStreaming}
-                            placeholder={inChat ? "Message Shastra AI..." : "Ask Shastra anything..."}
-                            className="min-w-0 flex-1 bg-transparent py-2 text-sm sm:text-base text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
-                        />
-
-                        <div className="flex items-center gap-1.5">
-                            <VoiceInputButton
-                                isListening={false}
-                                isSupported={isSupported}
-                                startListening={handleStartAudio}
-                                stopListening={stopListening}
-                            />
-                            <button
-                                onClick={handleSend}
-                                disabled={!hasText || isStreaming}
-                                className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl transition-all duration-200 p-2 ${hasText && !isStreaming
-                                    ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:scale-105 cursor-pointer"
-                                    : "bg-white/[0.05] text-zinc-600 cursor-not-allowed"
-                                    }`}
-                                aria-label="Send message"
-                            >
-                                <Send className="w-full" />
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            )}
-
-            {/* Error messaging for STT */}
-            <AnimatePresence>
-                {speechError && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="w-full mt-2 text-center text-[12px] text-red-400 font-medium px-4"
-                    >
-                        {speechError}
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            {/* Disclaimer subtitle */}
-            <div className="mt-2 text-center text-[12px] text-zinc-500 font-normal px-4">
-                Shastra AI can make mistakes. Check important info before use.
-            </div>
-        </motion.div>
-    );
-};
 
 /* ---------------------------------------------------------
    Suggestion cards (Gemini & ChatGPT starter prompts)
@@ -643,7 +437,7 @@ export default function AetherAI() {
                         <div className="w-full flex flex-col items-center my-auto pt-10 sm:pt-0">
                             <Hero />
                             <div className="w-[95%] sm:w-[90%] max-w-[1400px] mx-auto mt-8">
-                                <PromptCard
+                                <SystemAIComposer
                                     onSend={sendMessage}
                                     onStop={stopStreaming}
                                     isStreaming={isStreaming}
@@ -703,7 +497,7 @@ export default function AetherAI() {
 
                         <div className="absolute bottom-0 inset-x-0 z-20 pb-5 pt-8 bg-gradient-to-t from-[#090909] via-[#090909]/95 to-transparent pointer-events-none">
                             <div className="w-[95%] sm:w-[90%] max-w-[1400px] mx-auto pointer-events-auto">
-                                <PromptCard
+                                <SystemAIComposer
                                     onSend={sendMessage}
                                     onStop={stopStreaming}
                                     isStreaming={isStreaming}

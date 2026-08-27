@@ -133,8 +133,8 @@ export function useBotStream(urlConversationId) {
     }, []);
 
     // ── Send message & stream LLaMA response over SSE ──────────────────────
-    const sendMessage = useCallback(async (text) => {
-        if (!text.trim() || isStreaming) return;
+    const sendMessage = useCallback(async (text, promptBlocks = []) => {
+        if ((!text.trim() && promptBlocks.length === 0) || isStreaming) return;
 
         let currentConvoId = activeId;
 
@@ -162,7 +162,18 @@ export function useBotStream(urlConversationId) {
 
         const tempUserId = Date.now();
         const tempBotId = tempUserId + 1;
-        const userMsg = { id: tempUserId, role: "user", text: text.trim() };
+        
+        // Format payload for AI
+        let combinedTextForAI = text.trim();
+        if (promptBlocks.length > 0) {
+            if (combinedTextForAI) combinedTextForAI += "\n\n";
+            promptBlocks.forEach((block) => {
+                combinedTextForAI += `[//]: # (ATTACHMENT|${block.type}|${block.title}|${block.language || ''})\n`;
+                combinedTextForAI += `\`\`\`${block.language || ''}\n${block.content}\n\`\`\`\n\n`;
+            });
+        }
+
+        const userMsg = { id: tempUserId, role: "user", text: combinedTextForAI, promptBlocks };
         const botMsg = { id: tempBotId, role: "bot", text: "" };
 
         setMessages((prev) => [...prev, userMsg, botMsg]);
@@ -181,7 +192,7 @@ export function useBotStream(urlConversationId) {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
-                body: JSON.stringify({ message: text.trim(), userName, language: preferences.language }),
+                body: JSON.stringify({ message: combinedTextForAI, userName, language: preferences.language }),
                 signal: controller.signal,
             });
 
