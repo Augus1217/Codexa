@@ -37,7 +37,7 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
         activeRequestRef.current = controller;
 
         try {
-            const res = await axios.post(`${BASE_URL}/api/issues/improve-title`, {
+            const res = await axios.post(`${BASE_URL}/issues/improve-title`, {
                 title: title.trim()
             }, {
                 withCredentials: true,

@@ -104,7 +104,7 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
         const requestTitle = latestTitleRef.current.trim();
 
         try {
-            const res = await axios.post(`${BASE_URL}/api/issues/generate-description`, {
+            const res = await axios.post(`${BASE_URL}/issues/generate-description`, {
                 title: requestTitle,
                 forceGenerate: force
             }, {

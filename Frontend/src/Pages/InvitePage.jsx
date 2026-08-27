@@ -17,7 +17,7 @@ const InvitePage = () => {
         const fetchInviteDetails = async () => {
             try {
                 setLoading(true);
-                const res = await axios.get(`${BASE_URL}/api/teams/invite/${code}`, {
+                const res = await axios.get(`${BASE_URL}/teams/invite/${code}`, {
                     withCredentials: true
                 });
                 
@@ -41,7 +41,7 @@ const InvitePage = () => {
     const handleAcceptInvite = async () => {
         try {
             setAccepting(true);
-            const res = await axios.post(`${BASE_URL}/api/teams/join`, {
+            const res = await axios.post(`${BASE_URL}/teams/join`, {
                 code
             }, {
                 withCredentials: true

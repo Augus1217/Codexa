@@ -74,7 +74,7 @@ app.use("/api", folderRoutes);
 app.use("/api", githubRouter);
 app.use("/api", ttsRouter);
 app.use("/api/teams", teamRoutes);
-app.use("/issues", descriptionRoutes);
+app.use("/api/issues", descriptionRoutes);
 app.use("/api/issues", evidenceSubmissionRoutes);
 app.use("/api/personal-projects", personalProjectRoutes);
 
