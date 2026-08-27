@@ -70,9 +70,9 @@ export default function CodeBlock({ rawCode, language = "code", filename = null 
         : codeContent;
 
     return (
-        <div className="my-3.5 rounded-2xl overflow-hidden bg-[#111116] border border-white/[0.12] shadow-[0_8px_30px_rgba(0,0,0,0.4)] font-mono text-xs sm:text-[13px] group/code transition-all duration-200 hover:border-purple-500/30">
+        <div className="my-3.5 rounded-2xl overflow-hidden bg-[#111116]/90 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.4)] font-mono text-xs sm:text-[13px] group/code transition-all duration-200">
             {/* Code Block Header */}
-            <div className="flex items-center justify-between px-3.5 py-2 bg-[#17171e] border-b border-white/[0.08] text-zinc-400 select-none">
+            <div className="flex items-center justify-between px-3.5 py-2 bg-[#17171e]/80 text-zinc-400 select-none">
                 <div className="flex items-center gap-2 min-w-0">
                     {detectedFilename ? (
                         <div className="flex items-center gap-1.5 text-zinc-200 font-sans text-xs font-medium truncate">
@@ -147,7 +147,7 @@ export default function CodeBlock({ rawCode, language = "code", filename = null 
                     <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-[#111116] via-[#111116]/90 to-transparent flex items-end justify-center pb-2">
                         <button
                             onClick={() => setIsExpanded(true)}
-                            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 hover:text-white text-xs font-semibold shadow-lg backdrop-blur-md transition-all cursor-pointer"
+                            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 hover:text-white text-xs font-semibold shadow-lg backdrop-blur-md transition-all cursor-pointer"
                         >
                             <ChevronDown className="w-3.5 h-3.5" />
                             <span>Expand {lineCount - 25} more lines</span>
@@ -158,7 +158,7 @@ export default function CodeBlock({ rawCode, language = "code", filename = null 
 
             {/* Collapse footer when expanded */}
             {isLongCode && isExpanded && (
-                <div className="flex justify-center py-1.5 bg-[#14141a] border-t border-white/[0.05]">
+                <div className="flex justify-center py-1.5 bg-[#14141a]">
                     <button
                         onClick={() => setIsExpanded(false)}
                         className="flex items-center gap-1 text-[11px] text-zinc-400 hover:text-purple-300 transition-colors font-medium cursor-pointer"

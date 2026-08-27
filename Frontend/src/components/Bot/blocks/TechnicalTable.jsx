@@ -30,8 +30,8 @@ export default function TechnicalTable({ rawMarkdownTable }) {
     };
 
     return (
-        <div className="my-4 rounded-2xl overflow-hidden bg-[#0e0e13] border border-white/[0.12] shadow-xl text-xs sm:text-[13px] font-sans">
-            <div className="flex items-center justify-between px-4 py-2 bg-[#16161e] border-b border-white/[0.08] text-zinc-400 select-none">
+        <div className="my-4 rounded-2xl overflow-hidden bg-[#0e0e13]/90 backdrop-blur-md shadow-xl text-xs sm:text-[13px] font-sans">
+            <div className="flex items-center justify-between px-4 py-2 bg-[#16161e]/80 text-zinc-400 select-none">
                 <div className="flex items-center gap-2">
                     <Table className="w-3.5 h-3.5 text-purple-400" />
                     <span className="font-semibold text-zinc-300 text-xs uppercase tracking-wider">

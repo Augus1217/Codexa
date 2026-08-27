@@ -12,9 +12,9 @@ export default function DiffBlock({ rawCode }) {
     };
 
     return (
-        <div className="my-3.5 rounded-2xl overflow-hidden bg-[#0d0d12] border border-white/[0.12] shadow-[0_8px_25px_rgba(0,0,0,0.5)] font-mono text-xs sm:text-[13px] transition-all hover:border-white/20">
+        <div className="my-3.5 rounded-2xl overflow-hidden bg-[#0d0d12]/90 backdrop-blur-md shadow-[0_8px_25px_rgba(0,0,0,0.5)] font-mono text-xs sm:text-[13px] transition-all">
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-2 bg-[#16161f] border-b border-white/[0.08] select-none">
+            <div className="flex items-center justify-between px-4 py-2 bg-[#16161f]/80 select-none">
                 <div className="flex items-center gap-2">
                     <GitCompare className="w-3.5 h-3.5 text-purple-400" />
                     <span className="font-semibold text-zinc-300 text-xs uppercase tracking-wider">

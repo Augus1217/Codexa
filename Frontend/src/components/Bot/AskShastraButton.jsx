@@ -171,13 +171,13 @@ export default function AskShastraButton() {
                                         <div className="mt-6 w-full space-y-2 text-left">
                                             <button
                                                 onClick={() => sendMessage("Give me 3 quick tips to improve my resume formatting.")}
-                                                className="w-full p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 text-xs text-zinc-300 transition-all text-left font-medium hover:border-purple-500/40"
+                                                className="w-full p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] text-xs text-zinc-300 transition-all text-left font-medium shadow-sm"
                                             >
                                                 💡 Give me 3 quick tips to improve my resume formatting
                                             </button>
                                             <button
                                                 onClick={() => sendMessage("How do I fix common React useEffect rendering loops?")}
-                                                className="w-full p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 text-xs text-zinc-300 transition-all text-left font-medium hover:border-purple-500/40"
+                                                className="w-full p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] text-xs text-zinc-300 transition-all text-left font-medium shadow-sm"
                                             >
                                                 ⚡ How do I fix common React useEffect rendering loops?
                                             </button>

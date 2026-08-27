@@ -95,7 +95,7 @@ const MessageBubble = React.memo(function MessageBubble({
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                 >
-                    <div className="w-full max-w-[85%] sm:max-w-[75%] lg:max-w-4xl xl:max-w-5xl rounded-3xl p-4 bg-[#1f1f25] border border-purple-500/40 shadow-2xl space-y-3">
+                    <div className="w-full max-w-[85%] sm:max-w-[75%] lg:max-w-4xl xl:max-w-5xl rounded-3xl p-4 bg-[#1f1f25]/90 backdrop-blur-lg shadow-2xl space-y-3">
                         <textarea
                             value={editText}
                             onChange={(e) => setEditText(e.target.value)}
@@ -139,7 +139,7 @@ const MessageBubble = React.memo(function MessageBubble({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
             >
-                <div className="relative max-w-[85%] sm:max-w-[75%] lg:max-w-4xl xl:max-w-5xl rounded-[26px] px-5 py-3.5 text-[15px] sm:text-[16px] leading-relaxed text-zinc-100 bg-[#212126] border border-white/[0.08] shadow-lg selection:bg-purple-500/30">
+                <div className="relative max-w-[85%] sm:max-w-[75%] lg:max-w-4xl xl:max-w-5xl rounded-[26px] px-5 py-3.5 text-[15px] sm:text-[16px] leading-relaxed text-zinc-100 bg-[#212126]/90 backdrop-blur-md shadow-lg selection:bg-purple-500/30">
                     {message.text ? (
                         message.text.split("\n").map((line, i, arr) => (
                             <React.Fragment key={i}>
@@ -153,7 +153,7 @@ const MessageBubble = React.memo(function MessageBubble({
                     {!isStreaming && !isReadOnly && (
                         <button
                             onClick={() => setIsEditing(true)}
-                            className="absolute -left-9 top-1/2 -translate-y-1/2 p-2 rounded-xl bg-[#1e1e24] text-zinc-400 hover:text-white border border-white/10 shadow-md opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all duration-200 hover:scale-105"
+                            className="absolute -left-9 top-1/2 -translate-y-1/2 p-2 rounded-xl bg-[#1e1e24] text-zinc-400 hover:text-white shadow-md opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all duration-200 hover:scale-105"
                             title="Edit message & regenerate"
                         >
                             <Edit3 className="w-4 h-4" />
@@ -282,12 +282,12 @@ const MessageBubble = React.memo(function MessageBubble({
                 }
 
                 // Fallback for non-standard pre blocks
-                return <pre className="bg-[#121216] p-3 rounded-lg overflow-x-auto my-3 text-zinc-300 font-mono text-sm border border-white/5">{node.children}</pre>;
+                return <pre className="bg-[#121216]/80 backdrop-blur-md p-3 rounded-lg overflow-x-auto my-3 text-zinc-300 font-mono text-sm shadow-sm">{node.children}</pre>;
             },
             code: ({ className, children, ...props }) => {
                 // Since block code is intercepted by `pre`, anything reaching `code` is strictly inline code.
                 return (
-                    <code className="px-1.5 py-0.5 rounded-md bg-[#121216] text-pink-300 border border-pink-500/20 font-mono text-[13px] shadow-sm mx-0.5 align-baseline" {...props}>
+                    <code className="px-1.5 py-0.5 rounded-md bg-[#121216] text-pink-300 font-mono text-[13px] shadow-sm mx-0.5 align-baseline" {...props}>
                         {children}
                     </code>
                 );
@@ -317,13 +317,13 @@ const MessageBubble = React.memo(function MessageBubble({
         >
             {/* Header / Avatar Row */}
             <div className="flex items-center gap-2.5 mb-3">
-                <div className="flex items-center justify-center w-8 h-8 rounded-[10px] overflow-hidden border border-white/20 shadow-[0_0_15px_rgba(168,85,247,0.3)] bg-black/40 flex-shrink-0 text-white p-1.5">
+                <div className="flex items-center justify-center w-8 h-8 rounded-[10px] overflow-hidden shadow-[0_4px_15px_rgba(168,85,247,0.25)] bg-black/60 flex-shrink-0 text-white p-1.5">
                     <svg className="-rotate-45" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
                         <path fill="currentColor" d="m77.85 11.848l9.535 70.648l-69.418-11.174l41.508 56.07l-11.127 322.715c-11.712 13.235-20.716 28.85-25.823 47.914c74.198-55.834 152.88-71.602 223.606-101.383l-35.913-35.914c-53.122 25.232-105.774 42.49-142.547 71.347l9.674-280.54l8.06 10.888l2.2 4.47h71.304L358.723 394.03c15.618-13.627 29.605-28.41 42.66-44.645l-229.877-193.78V84.226l-11.86-9.165l273.594-10.66c-29.99 36.36-46.84 89.07-71.39 142.416l36.558 36.56c29.22-70.24 45.014-148.09 100.262-221.507c-18.54 4.97-33.69 13.015-46.604 23.603l-.02-.506l-315.437 12.29zm24.613 42.638l50.355 38.916v54.795H99.236l-.607-.146l-38.357-50.988l49 7.89l-6.81-50.466zm248.103 167.48a369 369 0 0 1-26.586 37.727l30.727 25.903c11.16-8.75 22.568-17.176 34.06-25.432l-38.2-38.2zm100.006 89.74C414.826 368.52 375.184 412.43 315.88 447.67c59.143 20.683 118.488 37.302 178.8 43.98c-8.706-60.66-23.977-120.562-44.108-179.94zm-184.08 5.774c-13.42 10.98-27.58 21.186-42.414 30.674l37.47 37.47c8.748-14.57 18.62-27.954 29.327-40.43z"></path>
                     </svg>
                 </div>
                 <span className="font-semibold text-[15px] text-zinc-100 tracking-wide">Shastra AI</span>
-                <span className="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded-full bg-gradient-to-r from-purple-500/20 to-indigo-500/20 border border-purple-500/30 text-purple-300 shadow-sm flex items-center gap-1">
+                <span className="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded-full bg-gradient-to-r from-purple-500/20 to-indigo-500/20 text-purple-300 shadow-sm flex items-center gap-1">
                     <Sparkles className="w-2.5 h-2.5" />
                     Copilot
                 </span>
@@ -393,7 +393,7 @@ const MessageBubble = React.memo(function MessageBubble({
                     <button
                         onClick={() => handleReactionClick("like")}
                         className={`p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-200 cursor-pointer ${message.reaction === "like"
-                            ? "text-purple-400 bg-purple-500/15 border border-purple-500/30"
+                            ? "text-purple-400 bg-purple-500/15"
                             : "hover:text-zinc-200"
                             }`}
                         title="Good response"
@@ -405,7 +405,7 @@ const MessageBubble = React.memo(function MessageBubble({
                     <button
                         onClick={() => handleReactionClick("dislike")}
                         className={`p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-200 cursor-pointer ${message.reaction === "dislike"
-                            ? "text-rose-400 bg-rose-500/15 border border-rose-500/30"
+                            ? "text-rose-400 bg-rose-500/15"
                             : "hover:text-zinc-200"
                             }`}
                         title="Needs improvement"
@@ -435,7 +435,7 @@ const MessageBubble = React.memo(function MessageBubble({
                         exit={{ opacity: 0, y: -6, height: 0 }}
                         className="mt-3 pl-1 sm:pl-11 w-full max-w-lg overflow-hidden"
                     >
-                        <div className="p-3 rounded-2xl bg-white/[0.03] border border-rose-500/25 shadow-lg space-y-2">
+                        <div className="p-3 rounded-2xl bg-white/[0.03] shadow-lg space-y-2">
                             <div className="flex items-center justify-between text-xs font-semibold text-rose-300">
                                 <span>What was unsatisfying about this answer? (Optional)</span>
                                 {feedbackSubmitted && (

@@ -17,9 +17,9 @@ export default function TerminalBlock({ rawCode }) {
     };
 
     return (
-        <div className="my-3.5 rounded-2xl overflow-hidden bg-[#0c0c11] border border-white/[0.12] shadow-[0_8px_25px_rgba(0,0,0,0.5)] font-mono text-xs sm:text-[13px] transition-all hover:border-white/20">
+        <div className="my-3.5 rounded-2xl overflow-hidden bg-[#0c0c11]/90 backdrop-blur-md shadow-[0_8px_25px_rgba(0,0,0,0.5)] font-mono text-xs sm:text-[13px] transition-all">
             {/* Terminal Window Chrome */}
-            <div className="flex items-center justify-between px-4 py-2.5 bg-[#16161d] border-b border-white/[0.08] select-none">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-[#16161d]/80 select-none">
                 <div className="flex items-center gap-3">
                     <div className="flex items-center gap-1.5">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/90 inline-block shadow-sm" />

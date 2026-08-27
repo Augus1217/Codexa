@@ -12,9 +12,9 @@ export default function PromptBlock({ rawPrompt }) {
     };
 
     return (
-        <div className="my-3.5 rounded-2xl overflow-hidden bg-[#121018] border border-purple-500/30 shadow-[0_8px_30px_rgba(147,51,234,0.15)] font-sans text-xs sm:text-[13px] transition-all hover:border-purple-500/50">
+        <div className="my-3.5 rounded-2xl overflow-hidden bg-[#121018]/90 backdrop-blur-md shadow-[0_8px_30px_rgba(147,51,234,0.15)] font-sans text-xs sm:text-[13px] transition-all">
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-2.5 bg-[#1a1526] border-b border-purple-500/20 select-none">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-[#1a1526]/80 select-none">
                 <div className="flex items-center gap-2">
                     <div className="p-1 rounded-lg bg-purple-500/20 text-purple-300">
                         <Sparkles className="w-3.5 h-3.5" />

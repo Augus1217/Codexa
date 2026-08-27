@@ -409,9 +409,9 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
     }, [isFullscreen]);
 
     return (
-        <div className="my-4 rounded-2xl overflow-hidden bg-[#0d0d12] border border-purple-500/25 shadow-[0_10px_35px_rgba(0,0,0,0.5)] font-sans text-xs transition-all duration-300 hover:border-purple-500/40">
+        <div className="my-4 rounded-2xl overflow-hidden bg-[#0d0d12]/90 backdrop-blur-md shadow-[0_10px_35px_rgba(0,0,0,0.5)] font-sans text-xs transition-all duration-300">
             {/* Standard Header / Toolbar */}
-            <div className="flex items-center justify-between px-4 py-2.5 bg-[#14141d] border-b border-white/[0.08] text-zinc-400 select-none">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-[#14141d]/80 text-zinc-400 select-none">
                 <div className="flex items-center gap-2">
                     <div className="p-1 rounded-lg bg-purple-500/20 text-purple-300">
                         <Network className="w-3.5 h-3.5" />
@@ -423,7 +423,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
 
                 <div className="flex items-center gap-1 sm:gap-2">
                     {/* Preview / Source Tab Switcher */}
-                    <div className="flex items-center bg-black/40 p-0.5 rounded-lg border border-white/10">
+                    <div className="flex items-center bg-black/40 p-0.5 rounded-lg">
                         <button
                             onClick={() => setViewMode("preview")}
                             className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium transition-all ${
@@ -481,7 +481,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
             {/* Standard Content Display */}
             <div className="p-4 overflow-x-auto min-h-[140px] flex items-center justify-center relative bg-gradient-to-b from-[#0e0e14] to-[#0a0a0e]">
                 {viewMode === "source" ? (
-                    <pre className="w-full text-zinc-300 font-mono text-xs leading-relaxed p-3 bg-black/40 rounded-xl border border-white/10 overflow-x-auto selection:bg-purple-500/30">
+                    <pre className="w-full text-zinc-300 font-mono text-xs leading-relaxed p-3 bg-black/40 rounded-xl overflow-x-auto selection:bg-purple-500/30">
                         <code>{cleanCode}</code>
                     </pre>
                 ) : renderError ? (
@@ -496,7 +496,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                         <div className="flex gap-2 pt-2">
                             <button
                                 onClick={() => setViewMode("source")}
-                                className="px-3 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 text-xs font-semibold transition-all cursor-pointer"
+                                className="px-3 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 text-xs font-semibold transition-all cursor-pointer"
                             >
                                 View Source
                             </button>
@@ -546,7 +546,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                         >
                             {viewMode === "source" ? (
                                 <div className="absolute inset-0 flex items-center justify-center p-8 sm:p-24 bg-[#0a0a0f] cursor-default" onPointerDown={e => e.stopPropagation()}>
-                                    <pre className="w-full h-full max-w-5xl text-zinc-300 font-mono text-sm leading-relaxed p-6 bg-black/60 rounded-2xl border border-white/10 overflow-auto selection:bg-purple-500/30">
+                                    <pre className="w-full h-full max-w-5xl text-zinc-300 font-mono text-sm leading-relaxed p-6 bg-black/60 rounded-2xl overflow-auto selection:bg-purple-500/30">
                                         <code>{cleanCode}</code>
                                     </pre>
                                 </div>
@@ -573,7 +573,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                         </div>
                         
                         {/* Premium Floating Toolbar (Bottom Center) */}
-                        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-3 py-2 bg-[#12121a]/85 backdrop-blur-xl border border-white/15 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-3 py-2 bg-[#12121a]/85 backdrop-blur-xl rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
                             {/* Zoom Controls */}
                             {viewMode === "preview" && (
                                 <div className="flex items-center gap-1 border-r border-white/10 pr-2">
