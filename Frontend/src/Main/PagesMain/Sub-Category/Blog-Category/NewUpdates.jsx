@@ -1,8 +1,13 @@
 import React from 'react'
+import SEO from '@/seo/SEO'
+import seoConfig from '@/seo/seoConfig'
 
 const NewUpdates = () => {
     return (
-        <div>NewUpdates</div>
+        <>
+            <SEO {...seoConfig.newUpdates} />
+            <div>NewUpdates</div>
+        </>
     )
 }
 

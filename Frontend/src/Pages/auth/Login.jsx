@@ -1,5 +1,7 @@
 
 import axios from "axios";
+import SEO from "@/seo/SEO";
+import seoConfig from "@/seo/seoConfig";
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -124,6 +126,7 @@ const Login = () => {
 
     return (
         <div data-theme="caramellatte" className="min-h-screen w-full flex items-center justify-center bg-gray-300   p-1">
+            <SEO {...seoConfig.login} />
             <ToastContainer toasts={toasts} removeToast={removeToast} />
             {isForgotModalOpen && (
                 <ForgotPassword onClose={() => setIsForgotModalOpen(false)} addToast={addToast} />

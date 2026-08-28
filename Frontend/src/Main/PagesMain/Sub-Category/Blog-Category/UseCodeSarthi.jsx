@@ -1,8 +1,13 @@
 import React from 'react'
+import SEO from '@/seo/SEO'
+import seoConfig from '@/seo/seoConfig'
 
 const UseCodeSarthi = () => {
     return (
-        <div>UseCodeSarthi</div>
+        <>
+            <SEO {...seoConfig.howToUse} />
+            <div>UseCodeSarthi</div>
+        </>
     )
 }
 

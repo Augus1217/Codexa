@@ -1,8 +1,13 @@
 import React from 'react'
+import SEO from '@/seo/SEO'
+import seoConfig from '@/seo/seoConfig'
 
 const Blogs = () => {
     return (
-        <div>Blogs</div>
+        <>
+            <SEO {...seoConfig.blogs} />
+            <div>Blogs</div>
+        </>
     )
 }
 

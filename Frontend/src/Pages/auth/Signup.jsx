@@ -1,5 +1,7 @@
 
 import axios from 'axios';
+import SEO from '@/seo/SEO';
+import seoConfig from '@/seo/seoConfig';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { addUser } from '../../utils/userSlice';
@@ -455,6 +457,7 @@ const Signup = () => {
   }
   return (
     <div data-theme="caramellatte" className="min-h-screen w-full flex items-center justify-center bg-gray-300   p-1">
+      <SEO {...seoConfig.signup} />
       <ToastContainer toasts={toasts} removeToast={removeToast} />
       <div className="relative w-full min-h-[98vh] bg-black  rounded-2xl  flex flex-col md:flex-row gap-6 overflow-hidden border border-secondary">
         <div className="

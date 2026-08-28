@@ -2,6 +2,8 @@ import React, { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { Home, ArrowLeft } from 'lucide-react';
+import SEO from '@/seo/SEO';
+import seoConfig from '@/seo/seoConfig';
 
 const PageNotFound = () => {
     const navigate = useNavigate();
@@ -53,6 +55,7 @@ const PageNotFound = () => {
 
     return (
         <div className="min-h-[100dvh] bg-gray-50 flex flex-col items-center justify-center p-6 text-center font-['Outfit',sans-serif]" style={{ perspective: "1000px" }}>
+            <SEO {...seoConfig.notFound} />
             <motion.div 
                 ref={cardRef}
                 className="max-w-2xl w-full flex flex-col items-center justify-center p-12 py-20 bg-white rounded-[3rem] border-4 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] hover:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] transition-shadow duration-300"
@@ -77,9 +80,9 @@ const PageNotFound = () => {
                     404
                 </motion.h1>
                 
-                <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-12 tracking-wide" style={{ transform: "translateZ(50px)" }}>
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-12 tracking-wide" style={{ transform: "translateZ(50px)" }}>
                     Sorry! Something happened.
-                </h1>
+                </h2>
 
                 <div className="flex flex-col sm:flex-row items-center gap-6 mt-2" style={{ transform: "translateZ(60px)" }}>
                     <button

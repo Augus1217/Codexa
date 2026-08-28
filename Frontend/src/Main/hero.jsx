@@ -23,6 +23,9 @@ import Ropes from "./Ropes";
 import DashboardBento from "./DashboardBento";
 import GoalTrackerBento from "./GoalTrackerBento";
 import ProjectManagerBento from "./ProjectManagerBento";
+import SEO from "@/seo/SEO";
+import seoConfig from "@/seo/seoConfig";
+import { organizationSchema, websiteSchema, softwareApplicationSchema, webPageSchema } from "@/seo/structuredData";
 
 const Hero = () => {
 
@@ -79,6 +82,19 @@ const Hero = () => {
 
     return (
         <div className="h-screen bg-gray-200 overflow-y-auto scrollbar-none">
+            <SEO
+                {...seoConfig.home}
+                structuredData={[
+                    organizationSchema(),
+                    websiteSchema(),
+                    softwareApplicationSchema(),
+                    webPageSchema({
+                        name: seoConfig.home.title,
+                        description: seoConfig.home.description,
+                        url: 'https://codesarthi.in/',
+                    }),
+                ]}
+            />
             {loading && <Preloader />}
 
 

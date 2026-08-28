@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import Nav from '../../../../Nav';
 import Footer from '../../../../Footer';
 import { ShieldCheck, Mail, MapPin, AlertTriangle, ArrowRight, ExternalLink, FileText, CheckCircle, HelpCircle } from 'lucide-react';
+import SEO from '@/seo/SEO';
+import seoConfig from '@/seo/seoConfig';
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 
@@ -380,6 +382,7 @@ const PrivacyPolicyHub = () => {
 
     return (
         <div className="min-h-screen w-full bg-black text-white selection:bg-white selection:text-black font-sans overflow-x-hidden relative">
+            <SEO {...seoConfig.privacyPolicy} />
             
             {/* Ambient background depth */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] bg-radial from-neutral-900/40 via-black to-black pointer-events-none -z-10" />

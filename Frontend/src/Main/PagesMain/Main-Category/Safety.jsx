@@ -1,8 +1,13 @@
 import React from 'react'
+import SEO from '@/seo/SEO'
+import seoConfig from '@/seo/seoConfig'
 
 const Safety = () => {
     return (
-        <div className='text-black'>Safety</div>
+        <>
+            <SEO {...seoConfig.safety} />
+            <div className='text-black'>Safety</div>
+        </>
     )
 }
 

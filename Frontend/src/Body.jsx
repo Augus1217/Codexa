@@ -1,4 +1,6 @@
 import { Outlet } from "react-router-dom";
+import SEO from "./seo/SEO";
+import seoConfig from "./seo/seoConfig";
 import NavBar from "./components/Navbar";
 import axios from "axios";
 import { useDispatch } from "react-redux";
@@ -158,6 +160,7 @@ const Body = () => {
     return (
         <SocketProvider>
             <div data-theme="caramellatte" className="bg-base-200 h-screen flex flex-col scrollbar-none">
+                <SEO {...seoConfig.appShell} />
                 <InternetPopup />
                 <div className="shrink-0 h-[53px]">
                     <NavBar selectedChatUser={selectedChatUser} setSelectedChatUser={setSelectedChatUser} />

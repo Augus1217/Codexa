@@ -4,6 +4,8 @@ import Nav from '../../../Nav';
 import { Bug, Lightbulb, Palette, Zap, BookOpen, MessageCircle, ArrowRight, ArrowLeft, Paperclip, Star, CheckCircle, X, Maximize2, Loader2, AlertCircle } from 'lucide-react';
 import axios from 'axios';
 import BASE_URL from '../../../../Pages/auth/baseURL';
+import SEO from '@/seo/SEO';
+import seoConfig from '@/seo/seoConfig';
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
@@ -488,6 +490,7 @@ const Feedback = () => {
 
     return (
         <div className="min-h-screen w-full bg-black relative font-sans selection:bg-white selection:text-black">
+            <SEO {...seoConfig.feedback} />
             <Nav />
             <Scenery />
 

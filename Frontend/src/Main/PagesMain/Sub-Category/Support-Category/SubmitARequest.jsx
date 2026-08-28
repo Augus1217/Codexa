@@ -4,6 +4,8 @@ import Nav from '../../../Nav';
 import { Bug, Lightbulb, Shield, Briefcase, ArrowRight, ArrowLeft, CheckCircle, Loader2, AlertCircle, Activity, Zap, Server, Palette, FileCode, CreditCard } from 'lucide-react';
 import axios from 'axios';
 import BASE_URL from '../../../../Pages/auth/baseURL';
+import SEO from '@/seo/SEO';
+import seoConfig from '@/seo/seoConfig';
 
 // ─── STYLES ──────────────────────────────────────────────────────────────────
 
@@ -467,6 +469,7 @@ const SubmitARequest = () => {
 
     return (
         <div className="min-h-screen w-full bg-black relative font-sans selection:bg-white selection:text-black">
+            <SEO {...seoConfig.submitRequest} />
             <Nav />
             <Scenery />
 

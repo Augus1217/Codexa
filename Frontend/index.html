@@ -7,20 +7,17 @@
   <!-- Viewport -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Primary SEO -->
-  <title>CodeSarthi</title>
+  <!-- Primary SEO (defaults — overridden per-route by react-helmet) -->
+  <title>CodeSarthi | AI Resume, Interview Prep & Developer Tools</title>
 
   <meta name="description"
-    content="CodeSarthi helps developers build and scale projects with AI resume analysis, interview preparation, project management, team tracking, and collaboration tools." />
-
-  <meta name="keywords"
-    content="CodeSarthi, AI resume builder, resume analyzer, developer platform, interview preparation, project management, team collaboration, portfolio builder, coding community, developer tools" />
+    content="Build your developer career with CodeSarthi. AI-powered resume builder, mock interview practice, project management, team collaboration, and productivity tools for students and developers." />
 
   <meta name="author" content="CodeSarthi" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#000000" />
 
-  <!-- Canonical -->
+  <!-- Canonical (overridden per-route by react-helmet) -->
   <link rel="canonical" href="https://codesarthi.in/" />
 
   <!-- Favicons -->
@@ -36,15 +33,15 @@
 
   <meta name="apple-mobile-web-app-title" content="CodeSarthi" />
 
-  <!-- Open Graph -->
+  <!-- Open Graph (defaults — overridden per-route by react-helmet) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://codesarthi.in/" />
   <meta property="og:site_name" content="CodeSarthi" />
 
-  <meta property="og:title" content="CodeSarthi | AI Resume Builder & Developer Platform" />
+  <meta property="og:title" content="CodeSarthi | AI Resume, Interview Prep & Developer Tools" />
 
   <meta property="og:description"
-    content="Build and scale projects with AI-powered resume tools, interview prep, project tracking, and developer collaboration." />
+    content="Build your developer career with CodeSarthi. AI-powered resume builder, mock interview practice, project management, team collaboration, and productivity tools." />
 
   <meta property="og:image" content="https://codesarthi.in/img/image.png" />
 
@@ -52,13 +49,15 @@
 
   <meta property="og:image:height" content="630" />
 
+  <meta property="og:image:alt" content="CodeSarthi — AI Resume, Interview Prep & Developer Tools" />
+
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
 
-  <meta name="twitter:title" content="CodeSarthi | AI Resume Builder & Developer Platform" />
+  <meta name="twitter:title" content="CodeSarthi | AI Resume, Interview Prep & Developer Tools" />
 
   <meta name="twitter:description"
-    content="AI resume builder, interview prep, project collaboration, and developer tools." />
+    content="AI-powered resume builder, mock interview practice, project management, and developer collaboration tools." />
 
   <meta name="twitter:image" content="https://codesarthi.in/img/image.png" />
 
@@ -76,12 +75,37 @@
   <div id="root"></div>
 
   <script type="module" src="/src/main.jsx"></script>
+
+  <!-- Organization Schema -->
   <script type="application/ld+json">
 {
-  "@context": "https://codesarthi.in/",
-  "@type": "WebSite",
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://codesarthi.in/#organization",
   "name": "CodeSarthi",
-  "url": "https://codesarthi.in/"
+  "url": "https://codesarthi.in",
+  "logo": "https://codesarthi.in/favicon/favicon-96x96.png",
+  "email": "codesarthi.help@gmail.com",
+  "sameAs": [
+    "https://github.com/Vineet-Chandel/Code-Sarthi",
+    "https://www.instagram.com/codesarthi/",
+    "https://x.com/codesarthi",
+    "https://www.youtube.com/@CodeSarthi-Social"
+  ]
+}
+</script>
+
+  <!-- WebSite Schema -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://codesarthi.in/#website",
+  "name": "CodeSarthi",
+  "url": "https://codesarthi.in",
+  "publisher": {
+    "@id": "https://codesarthi.in/#organization"
+  }
 }
 </script>
 </body>
