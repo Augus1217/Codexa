@@ -3,7 +3,7 @@ import { LayoutGrid, List } from 'lucide-react'
 
 const GoalsThirdHeader = ({ count, viewMode = 'grid', setViewMode }) => {
     return (
-        <div className='flex flex-col sm:flex-row sm:justify-between items-stretch sm:items-center gap-3 my-4 bg-[#0a0a0a] border border-[#212121] rounded-2xl px-4 sm:px-6 py-3.5 transition-all'>
+        <div className='flex flex-col sm:flex-row sm:justify-between items-stretch sm:items-center gap-3 my-4 bg-[#0a0a0a] border border-[#212121] rounded-2xl px-4 sm:px-4 md:px-6 py-3.5 transition-all'>
             <div className='flex items-center justify-between sm:justify-start gap-3'>
                 <div className='flex items-center gap-2.5'>
                     <span className='w-2.5 h-2.5 rounded-full bg-white animate-pulse'></span>

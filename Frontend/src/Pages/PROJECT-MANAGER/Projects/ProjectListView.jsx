@@ -121,7 +121,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                         <div
                             key={project._id}
                             onClick={() => onProjectSelect(project)}
-                            className="bg-[#0a0a0a] hover:bg-[#111111] border border-white/[0.05] hover:border-white/[0.12] rounded-2xl p-5 cursor-pointer transition-all duration-300 group flex flex-col justify-between"
+                            className="bg-[#0a0a0a] hover:bg-[#111111] border border-white/[0.05] hover:border-white/[0.12] rounded-2xl p-3 md:p-5 cursor-pointer transition-all duration-300 group flex flex-col justify-between"
                         >
                             <div>
                                 <h3 className="text-lg font-bold text-white mb-2 truncate group-hover:text-zinc-200 transition-colors">

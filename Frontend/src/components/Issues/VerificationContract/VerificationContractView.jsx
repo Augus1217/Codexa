@@ -234,26 +234,28 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
   return (
     <div className="bg-[#0D0D0E] rounded-xl overflow-hidden border border-zinc-800">
       {/* Header */}
-      <div className="p-6 border-b border-zinc-800 flex items-start justify-between bg-zinc-900/20">
-        <div>
-          <div className="flex items-center gap-3 mb-2">
-            <h2 className="text-lg font-medium text-zinc-100">Verification Contract</h2>
-            <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-zinc-800 text-zinc-300">
-              v{version}
-            </span>
-            <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
-              status === 'ACTIVE' || status === 'APPROVED' ? 'bg-emerald-500/10 text-emerald-400' :
-              status === 'DRAFT' ? 'bg-amber-500/10 text-amber-400' : 'bg-zinc-800 text-zinc-400'
-            }`}>
-              {status.replace('_', ' ')}
-            </span>
+      <div className="p-4 md:p-6 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-start justify-between gap-4 bg-zinc-900/20">
+        <div className="flex-1 min-w-0 pr-0 sm:pr-4">
+          <div className="flex flex-wrap items-center gap-2 mb-2">
+            <h2 className="text-lg font-medium text-zinc-100 truncate">Verification Contract</h2>
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-zinc-800 text-zinc-300">
+                v{version}
+              </span>
+              <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
+                status === 'ACTIVE' || status === 'APPROVED' ? 'bg-emerald-500/10 text-emerald-400' :
+                status === 'DRAFT' ? 'bg-amber-500/10 text-amber-400' : 'bg-zinc-800 text-zinc-400'
+              }`}>
+                {status.replace('_', ' ')}
+              </span>
+            </div>
           </div>
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-zinc-500 line-clamp-2">
             {summary || "Defines the exact requirements and evidence needed to verify this issue."}
           </p>
         </div>
 
-        <div className="flex gap-6 items-end">
+        <div className="flex gap-6 items-end shrink-0 pt-2 sm:pt-0">
           <div className="flex flex-col items-end">
             <div className="text-3xl font-light text-zinc-100 mb-1">{confidence || 0}%</div>
             <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Confidence</div>

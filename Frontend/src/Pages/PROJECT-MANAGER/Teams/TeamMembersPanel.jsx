@@ -56,7 +56,7 @@ const TeamMembersPanel = ({ teamId, myRole, ownerId }) => {
 
     return (
         <div className="bg-[#0a0a0a] rounded-2xl overflow-hidden shadow-2xl">
-            <div className="px-6 py-4 flex justify-between items-center bg-black/40">
+            <div className="px-4 md:px-6 py-4 flex justify-between items-center bg-black/40">
                 <h3 className="text-lg font-bold text-white">Team Members</h3>
                 <span className="bg-black text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-inner">
                     {members.length} Members

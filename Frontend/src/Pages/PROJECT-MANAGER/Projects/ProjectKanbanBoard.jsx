@@ -67,7 +67,7 @@ const KanbanColumn = ({ title, priority, issues, colorClass, teamId, onRefresh }
                 {issues.length > 0 ? issues.map((issue) => (
                     <KanbanCard key={issue._id} issue={issue} teamId={teamId} onRefresh={onRefresh} />
                 )) : (
-                    <div className="text-center py-8 text-zinc-600 text-xs font-semibold">No issues here</div>
+                    <div className="text-center py-4 md:py-8 text-zinc-600 text-xs font-semibold">No issues here</div>
                 )}
             </div>
         </div>

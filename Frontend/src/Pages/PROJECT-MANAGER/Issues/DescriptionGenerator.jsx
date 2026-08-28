@@ -237,7 +237,7 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                 {showMissingTitleModal && (
                     <div className="fixed inset-0 z-[300] flex items-center justify-center p-4">
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowMissingTitleModal(false)} />
-                        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-sm bg-[#0f0f0f] border border-white/[0.08] rounded-2xl p-6 shadow-2xl">
+                        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-sm bg-[#0f0f0f] border border-white/[0.08] rounded-2xl p-4 md:p-6 shadow-2xl">
                             <h3 className="text-xl font-bold text-white mb-2">Create an issue</h3>
                             <p className="text-zinc-400 text-sm mb-6">A title is required before CodeSarthi can generate the engineering description.</p>
                             <div className="flex justify-end">
@@ -253,7 +253,7 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                 {showBroadTitleModal && (
                     <div className="fixed inset-0 z-[300] flex items-center justify-center p-4">
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowBroadTitleModal(false)} />
-                        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-sm bg-[#0f0f0f] border border-white/[0.08] rounded-2xl p-6 shadow-2xl">
+                        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-sm bg-[#0f0f0f] border border-white/[0.08] rounded-2xl p-4 md:p-6 shadow-2xl">
                             <h3 className="text-xl font-bold text-white mb-2">Title too broad</h3>
                             <p className="text-zinc-400 text-sm mb-6">This title is too broad to generate a reliable engineering description. Try something more specific, for example: <em>"Fix expired JWT acceptance in authentication middleware"</em></p>
                             <div className="flex justify-end gap-3">
@@ -270,7 +270,7 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                 {showConfirmModal && (
                     <div className="fixed inset-0 z-[300] flex items-center justify-center p-4">
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowConfirmModal(false)} />
-                        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-sm bg-[#0f0f0f] border border-white/[0.08] rounded-2xl p-6 shadow-2xl">
+                        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-sm bg-[#0f0f0f] border border-white/[0.08] rounded-2xl p-4 md:p-6 shadow-2xl">
                             <h3 className="text-xl font-bold text-white mb-2">Regenerate description?</h3>
                             <p className="text-zinc-400 text-sm mb-6">Your current description contains manual edits. Regenerating may replace those changes.</p>
                             <div className="flex justify-end gap-3">

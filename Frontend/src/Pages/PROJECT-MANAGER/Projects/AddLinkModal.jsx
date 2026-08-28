@@ -78,7 +78,7 @@ const AddLinkModal = ({ isOpen, onClose, onAddLink, loading }) => {
     return (
         <AnimatePresence>
             {isOpen && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+                <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-4 md:p-6 overflow-y-auto">
                     {/* Backdrop */}
                     <motion.div
                         initial={{ opacity: 0 }}
@@ -93,7 +93,7 @@ const AddLinkModal = ({ isOpen, onClose, onAddLink, loading }) => {
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full max-w-lg bg-[#0a0a0a] border border-white/[0.06] rounded-2xl shadow-2xl overflow-hidden p-6 z-10"
+                        className="relative w-full max-w-lg bg-[#0a0a0a] border border-white/[0.06] rounded-2xl shadow-2xl overflow-hidden p-4 md:p-6 z-10"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="flex justify-between items-center pb-4 border-b border-white/[0.06] mb-5">
@@ -203,7 +203,7 @@ const AddLinkModal = ({ isOpen, onClose, onAddLink, loading }) => {
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="px-6 py-2.5 bg-white hover:bg-zinc-200 text-black rounded-xl text-sm font-bold transition-all shadow-[0_0_15px_rgba(255,255,255,0.15)] disabled:opacity-40 flex items-center gap-2 active:scale-95"
+                                    className="px-4 md:px-6 py-2.5 bg-white hover:bg-zinc-200 text-black rounded-xl text-sm font-bold transition-all shadow-[0_0_15px_rgba(255,255,255,0.15)] disabled:opacity-40 flex items-center gap-2 active:scale-95"
                                 >
                                     {loading && <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-black" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>}
                                     {loading ? 'Adding Link...' : 'Save Link'}

@@ -117,7 +117,7 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full max-w-md bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-6 shadow-2xl overflow-hidden"
+                        className="relative w-full max-w-md bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-2xl overflow-hidden"
                     >
                         <div className="absolute top-0 left-0 right-0 h-px bg-white/20" />
 

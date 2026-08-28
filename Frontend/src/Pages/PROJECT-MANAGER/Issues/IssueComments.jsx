@@ -310,7 +310,7 @@ const IssueComments = ({ issueId, teamId, currentUserId }) => {
                         ))}
                     </div>
                 ) : comments.length === 0 ? (
-                    <div className="text-center py-6 text-zinc-600 text-xs">No comments yet. Start the discussion!</div>
+                    <div className="text-center py-4 md:py-6 text-zinc-600 text-xs">No comments yet. Start the discussion!</div>
                 ) : (
                     <AnimatePresence initial={false}>
                         {comments.map(comment => (

@@ -33,7 +33,7 @@ const IdleMembersList = ({ teamId }) => {
     };
 
     return (
-        <div className="bg-[#121215] border border-white/10 rounded-2xl p-6 flex flex-col h-[380px] transition-all hover:border-white/20">
+        <div className="bg-[#121215] border border-white/10 rounded-2xl p-4 md:p-6 flex flex-col h-[380px] transition-all hover:border-white/20">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
                 <div>
                     <h3 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">

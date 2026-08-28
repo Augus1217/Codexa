@@ -253,15 +253,15 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                 setSelectedIssueId(issue._id);
                                 navigate(getVanityIssueUrl({ _id: projectId, title: projectTitle, teamName: teamName }, issue), { replace: true });
                             }}
-                            className="bg-[#0a0a0a] hover:bg-[#111111] border border-white/[0.05] hover:border-white/[0.12] rounded-xl p-4 cursor-pointer transition-all duration-300 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between group"
+                            className="bg-[#0a0a0a] hover:bg-[#111111] border border-white/[0.05] hover:border-white/[0.12] rounded-xl p-4 cursor-pointer transition-all duration-300 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between group w-full overflow-hidden"
                         >
-                            <div className="flex items-start gap-4 flex-1 min-w-0">
-                                <div className="mt-1" title={issue.type}>{getTypeIcon(issue.type)}</div>
-                                <div className="min-w-0 flex-1">
-                                    <h4 className="text-white font-bold truncate group-hover:text-zinc-200 transition-colors">{issue.title}</h4>
-                                    <div className="flex items-center gap-3 mt-1 text-xs text-zinc-500">
+                            <div className="flex items-start gap-4 flex-1 min-w-0 w-full">
+                                <div className="mt-1 shrink-0" title={issue.type}>{getTypeIcon(issue.type)}</div>
+                                <div className="min-w-0 flex-1 w-full">
+                                    <h4 className="text-white font-bold truncate group-hover:text-zinc-200 transition-colors block w-full">{issue.title}</h4>
+                                    <div className="flex flex-wrap items-center gap-3 mt-1 text-xs text-zinc-500">
                                         {issue.assignedTo ? (
-                                            <div className="flex items-center gap-2">
+                                            <div className="flex flex-wrap items-center gap-2">
                                                 <div className="w-5 h-5 rounded-full bg-zinc-800 flex items-center justify-center overflow-hidden">
                                                     {issue.assignedTo.photoUrl?.url && issue.assignedTo.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
                                                         <img src={issue.assignedTo.photoUrl.url} alt={issue.assignedTo.firstName} className="w-full h-full object-cover" />
@@ -292,8 +292,8 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                                 )}
                                             </div>
                                         ) : (
-                                            <div className="flex items-center gap-2">
-                                                <div className="w-5 h-5 rounded-full border border-dashed border-zinc-600 flex items-center justify-center">
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <div className="w-5 h-5 rounded-full border border-dashed border-zinc-600 flex items-center justify-center shrink-0">
                                                     <span className="text-[9px] text-zinc-500">?</span>
                                                 </div>
                                                 <span>Unassigned</span>

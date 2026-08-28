@@ -72,7 +72,7 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                 className="relative w-full max-w-3xl bg-[#0a0a0a] border border-white/[0.08] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
             >
                 {/* Header */}
-                <div className="flex items-center justify-between px-6 py-5 border-b border-white/[0.06] bg-[#050505]">
+                <div className="flex items-center justify-between px-4 md:px-6 py-5 border-b border-white/[0.06] bg-[#050505]">
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-zinc-400">
                             <GitCommit className="w-5 h-5" />
@@ -101,7 +101,7 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                 </div>
 
                 {/* Body */}
-                <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8">
+                <div className="flex-1 overflow-y-auto p-4 md:p-6 md:p-4 md:p-8 space-y-8">
                     {loading ? (
                         <div className="space-y-6 animate-pulse">
                             <div className="space-y-3">
@@ -220,7 +220,7 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                                         ))}
                                     </div>
                                 ) : details.hasFullDiff && (
-                                    <div className="text-center py-8 text-zinc-500 text-sm">
+                                    <div className="text-center py-4 md:py-8 text-zinc-500 text-sm">
                                         No file change details available.
                                     </div>
                                 )}

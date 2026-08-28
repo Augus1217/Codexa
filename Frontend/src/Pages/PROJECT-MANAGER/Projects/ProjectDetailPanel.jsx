@@ -28,6 +28,14 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
 
     // Settings tab states
     const [activeTab, setActiveTab] = useState(initialIssueId ? 'issues' : 'dashboard');
+    
+    // Sync tab when navigating to a specific issue from dashboard
+    useEffect(() => {
+        if (initialIssueId) {
+            setActiveTab('issues');
+        }
+    }, [initialIssueId]);
+
     const [githubUrl, setGithubUrl] = useState('');
     const [connecting, setConnecting] = useState(false);
     const [disconnecting, setDisconnecting] = useState(false);
@@ -390,7 +398,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                 Back to Projects
             </button>
 
-            <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-2xl p-6 relative shadow-lg">
+            <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-2xl p-4 md:p-6 relative shadow-lg">
                 <div className="absolute top-6 right-6 z-20" ref={menuRef}>
                     <button
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -524,7 +532,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
 
             {/* Tab Contents */}
             {activeTab === 'dashboard' ? (
-                <div className="bg-[#0a0a0a] border border-white/5 rounded-3xl p-8 min-h-[500px]">
+                <div className="bg-[#0a0a0a] border border-white/5 rounded-3xl p-4 md:p-8 min-h-[500px]">
                     <ProjectDashboard 
                         teamId={teamId}
                         projectId={projectId}
@@ -535,7 +543,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     />
                 </div>
             ) : activeTab === 'issues' ? (
-                <div className="bg-[#0a0a0a] border border-white/5 rounded-3xl p-8 min-h-[500px]">
+                <div className="bg-[#0a0a0a] border border-white/5 rounded-3xl p-4 md:p-8 min-h-[500px]">
                     <IssueListView
                         teamId={teamId}
                         projectId={projectId}
@@ -548,7 +556,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
             ) : (
                 <div className="space-y-6 max-w-3xl">
                     {/* GitHub Connection Settings */}
-                    <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-2xl p-6 space-y-4 shadow-lg relative">
+                    <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-2xl p-4 md:p-6 space-y-4 shadow-lg relative">
                         <div className="absolute top-0 left-0 right-0 h-px bg-white/10" />
                         <div>
                             <h4 className="text-lg font-bold text-white mb-1 tracking-tight">GitHub Connection</h4>
@@ -732,7 +740,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
 
                     {/* Danger Zone (Leader Only) */}
                     {myRole === 'leader' && (
-                        <div className="bg-[#0a0a0a] border border-red-500/10 rounded-2xl p-6 space-y-4 shadow-lg relative">
+                        <div className="bg-[#0a0a0a] border border-red-500/10 rounded-2xl p-4 md:p-6 space-y-4 shadow-lg relative">
                             <div className="absolute top-0 left-0 right-0 h-px bg-red-500/20" />
                             <div>
                                 <h4 className="text-lg font-bold text-red-400 mb-1 tracking-tight">Danger Zone</h4>

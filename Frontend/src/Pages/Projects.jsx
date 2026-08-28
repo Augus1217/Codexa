@@ -232,7 +232,7 @@ const Projects = () => {
     // Render detail panel if a project is selected (No Team front-end displayed!)
     if (selectedProject) {
         return (
-            <div className="w-full min-h-screen bg-[#000000] text-white p-6 md:p-12 overflow-y-auto font-sans">
+            <div className="w-full min-h-screen bg-[#000000] text-white p-4 md:p-12 overflow-y-auto font-sans">
                 <div className="">
                     <ProjectDetailPanel
                         teamId={selectedProject.teamId}
@@ -250,7 +250,7 @@ const Projects = () => {
     }
 
     return (
-        <div className="w-full min-h-screen bg-[#000000] text-white p-6 md:p-12 overflow-y-auto font-sans selection:bg-white/20">
+        <div className="w-full min-h-screen bg-[#000000] text-white p-4 md:p-12 overflow-y-auto font-sans selection:bg-white/20">
             <div className="mx-auto max-w-7xl space-y-8">
                 {/* Header */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/[0.06] pb-6">
@@ -286,7 +286,7 @@ const Projects = () => {
                     {/* Total Projects Card */}
                     <div
                         onClick={() => { resetFilters(); navigate('/app/projects'); }}
-                        className="group relative bg-[#0a0a0a] border border-white/[0.05] hover:border-white/[0.12] rounded-2xl p-6 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 overflow-hidden flex items-center justify-between"
+                        className="group relative bg-[#0a0a0a] border border-white/[0.05] hover:border-white/[0.12] rounded-2xl p-4 md:p-6 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 overflow-hidden flex items-center justify-between"
                     >
                         <div className="relative z-10">
                             <div className="flex items-center gap-2.5 mb-3">
@@ -315,7 +315,7 @@ const Projects = () => {
                     {/* Total Teams Card */}
                     <div
                         onClick={() => navigate('/app/teams')}
-                        className="group relative bg-[#0a0a0a] border border-white/[0.05] hover:border-white/[0.12] rounded-2xl p-6 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 overflow-hidden flex items-center justify-between"
+                        className="group relative bg-[#0a0a0a] border border-white/[0.05] hover:border-white/[0.12] rounded-2xl p-4 md:p-6 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 overflow-hidden flex items-center justify-between"
                     >
                         <div className="relative z-10">
                             <div className="flex items-center gap-2.5 mb-3">
@@ -343,7 +343,7 @@ const Projects = () => {
                 </div>
 
                 {/* Filter and Search Bar */}
-                <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-2xl p-4 md:p-5 shadow-lg">
+                <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-2xl p-4 md:p-3 md:p-5 shadow-lg">
                     <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
                         {/* Search Input */}
                         <div className="relative flex-1">
@@ -416,7 +416,7 @@ const Projects = () => {
                 {loading ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {[1, 2, 3, 4, 5, 6].map(i => (
-                            <div key={i} className="bg-[#0a0a0a] border border-white/[0.05] h-64 rounded-2xl animate-pulse p-6 flex flex-col justify-between">
+                            <div key={i} className="bg-[#0a0a0a] border border-white/[0.05] h-64 rounded-2xl animate-pulse p-4 md:p-6 flex flex-col justify-between">
                                 <div className="space-y-3">
                                     <div className="w-1/3 h-4 bg-white/5 rounded"></div>
                                     <div className="w-3/4 h-6 bg-white/10 rounded"></div>
@@ -427,7 +427,7 @@ const Projects = () => {
                         ))}
                     </div>
                 ) : filteredProjects.length === 0 ? (
-                    <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-3xl p-12 text-center flex flex-col items-center justify-center min-h-[350px]">
+                    <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-3xl p-6 md:p-12 text-center flex flex-col items-center justify-center min-h-[350px]">
                         <div className="w-16 h-16 bg-[#000000] border border-white/[0.08] rounded-2xl flex items-center justify-center mb-6 shadow-xl text-white">
                             <svg className="w-8 h-8 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
                         </div>
@@ -449,7 +449,7 @@ const Projects = () => {
                         ) : (
                             <button
                                 onClick={() => setCreateModalOpen(true)}
-                                className="bg-white hover:bg-zinc-200 text-black text-xs font-bold px-6 py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)] active:scale-95 disabled:opacity-50"
+                                className="bg-white hover:bg-zinc-200 text-black text-xs font-bold px-4 md:px-6 py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)] active:scale-95 disabled:opacity-50"
                             >
                                 + Create Your First Project
                             </button>
@@ -469,7 +469,7 @@ const Projects = () => {
                                     onClick={() => {
                                         navigate(getVanityProjectUrl(project));
                                     }}
-                                    className="group relative bg-[#0a0a0a] hover:bg-[#111111] border border-white/[0.05] hover:border-white/[0.12] rounded-2xl p-6 cursor-pointer transition-all duration-300 flex flex-col justify-between overflow-hidden min-h-[260px]"
+                                    className="group relative bg-[#0a0a0a] hover:bg-[#111111] border border-white/[0.05] hover:border-white/[0.12] rounded-2xl p-4 md:p-6 cursor-pointer transition-all duration-300 flex flex-col justify-between overflow-hidden min-h-[260px]"
                                 >
                                     <div>
                                         {/* Top Meta: Team Name & User Role */}

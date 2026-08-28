@@ -134,7 +134,7 @@ const CustomCountTooltip = ({ active, payload, label, valueSuffix = '' }) => {
 
 // Reusable empty state wrapper
 const ChartEmptyState = ({ message = "No analytics data available for this period" }) => (
-    <div className="w-full h-full flex flex-col items-center justify-center min-h-[220px] bg-black/60 rounded-xl p-6 text-center">
+    <div className="w-full h-full flex flex-col items-center justify-center min-h-[220px] bg-black/60 rounded-xl p-4 md:p-6 text-center">
         <svg className="w-8 h-8 text-zinc-600 mb-2 stroke-current" fill="none" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
@@ -148,7 +148,7 @@ const ChartCard = ({ title, category, snapshot = false, children, extraHeader, i
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, delay: index * 0.05 }}
-        className="bg-[#0a0a0a] rounded-2xl p-6 shadow-2xl flex flex-col h-full relative overflow-hidden hover:bg-[#0d0d0d] transition-colors"
+        className="bg-[#0a0a0a] rounded-2xl p-4 md:p-6 shadow-2xl flex flex-col h-full relative overflow-hidden hover:bg-[#0d0d0d] transition-colors"
     >
         <div className="flex items-start justify-between gap-2 mb-5 pb-2">
             <div>
@@ -418,8 +418,8 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
     // --- INITIAL LOADING SKELETON ---
     if (loading) {
         return (
-            <div className="w-full min-h-[600px] p-6 bg-black text-white space-y-6 animate-pulse">
-                <div className="h-16 bg-[#0a0a0a] rounded-2xl w-full flex items-center justify-between px-6">
+            <div className="w-full min-h-[600px] p-4 md:p-6 bg-black text-white space-y-6 animate-pulse">
+                <div className="h-16 bg-[#0a0a0a] rounded-2xl w-full flex items-center justify-between px-4 md:px-6">
                     <div className="w-48 h-6 bg-white/10 rounded-lg" />
                     <div className="w-64 h-8 bg-white/10 rounded-xl" />
                 </div>
@@ -435,8 +435,8 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
 
     if (!activeTeamId) {
         return (
-            <div className="w-full min-h-[600px] flex flex-col items-center justify-center p-6 bg-black text-white">
-                <div className="bg-[#0a0a0a] p-8 rounded-2xl max-w-md text-center shadow-2xl">
+            <div className="w-full min-h-[600px] flex flex-col items-center justify-center p-4 md:p-6 bg-black text-white">
+                <div className="bg-[#0a0a0a] p-4 md:p-8 rounded-2xl max-w-md text-center shadow-2xl">
                     <svg className="w-12 h-12 text-white mx-auto mb-4 stroke-current" fill="none" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
@@ -448,7 +448,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
     }
 
     return (
-        <div className="min-h-screen w-full bg-black text-white space-y-8 py-10 px-2 sm:px-6 selection:bg-white/20 relative">
+        <div className="min-h-screen w-full bg-black text-white space-y-8 py-5 md:py-10 px-2 sm:px-4 md:px-6 selection:bg-white/20 relative">
             {/* SUBTLE OVERLAY WHEN REFETCHING ON FILTER CHANGE */}
             {refreshing && (
                 <div className="fixed top-6 right-6 z-50 bg-[#0a0a0a] text-white text-xs px-5 py-2.5 rounded-full shadow-2xl flex items-center gap-2.5 font-mono animate-bounce">
@@ -458,7 +458,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
             )}
 
             {/* 1. HEADER BAR */}
-            <header className="bg-[#0a0a0a] rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <header className="bg-[#0a0a0a] rounded-2xl p-3 md:p-5 sm:p-4 md:p-6 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <div className="flex items-center gap-2.5">
                         <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
@@ -543,7 +543,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3, delay: idx * 0.05 }}
-                        className="bg-[#0a0a0a] rounded-2xl p-6 shadow-2xl relative overflow-hidden hover:bg-[#101010] transition-all"
+                        className="bg-[#0a0a0a] rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden hover:bg-[#101010] transition-all"
                     >
                         <div className="flex items-center justify-between mb-4">
                             <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">{stat.label}</span>
@@ -559,7 +559,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
 
             {selectedProjectId !== 'all' ? (
                 <div className="w-screen relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw] bg-black border-t border-white/[0.05] mt-6 pt-8 pb-12">
-                    <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+                    <div className="w-full mx-auto px-4 sm:px-4 md:px-6 lg:px-4 md:px-8 space-y-6">
                         <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-[#A7A0F8] font-mono pl-1 border-l-2 border-[#534AB7]">
                             Project Kanban Tracking
                         </div>
@@ -575,7 +575,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3, delay: 0.1 }}
-                        className="bg-[#0a0a0a] rounded-2xl p-6 shadow-2xl relative overflow-hidden"
+                        className="bg-[#0a0a0a] rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden"
                     >
                         <div className="flex items-center justify-between mb-5 pb-2">
                             <div>
@@ -595,7 +595,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                                     return (
                                         <div
                                             key={member.userId || idx}
-                                            className="bg-black hover:bg-[#121212] p-5 rounded-xl flex items-center justify-between gap-3 transition-colors shadow-sm"
+                                            className="bg-black hover:bg-[#121212] p-3 md:p-5 rounded-xl flex items-center justify-between gap-3 transition-colors shadow-sm"
                                         >
                                             <div className="min-w-0">
                                                 <div className="text-sm font-bold text-white truncate">{member.name || 'Member'}</div>
@@ -614,7 +614,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                                 })}
                             </div>
                         ) : (
-                            <div className="w-full py-8 text-center bg-black rounded-xl text-emerald-400 font-medium text-xs shadow-inner">
+                            <div className="w-full py-4 md:py-8 text-center bg-black rounded-xl text-emerald-400 font-medium text-xs shadow-inner">
                                 ✓ All active team members have recorded contributions within this operational window. Zero idle anomalies detected.
                             </div>
                         )}

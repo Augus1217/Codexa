@@ -1,6 +1,9 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const MainCTAbutton2 = ({ ClassName = "" }) => {
+
+    const navigate = useNavigate();
     return (
 
 

@@ -76,6 +76,13 @@ const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
 
         await submission.save();
 
+        // 8. Update Issue with the Verification Status
+        const Issue = require('../models/issue');
+        await Issue.findByIdAndUpdate(submission.issueId, {
+            verificationStatus: verdictData.status,
+            lastVerifiedAt: new Date()
+        });
+
         console.log(`[EvidenceCollectorWorker] Verification finished for submission ${submissionId}. Verdict: ${verdictData.status} (${verdictData.stats.verifiedCount}/${verdictData.stats.totalCheckpoints} verified)`);
 
         return {

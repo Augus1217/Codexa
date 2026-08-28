@@ -341,7 +341,7 @@ const GoalDetail = () => {
 
     if (loading) {
         return (
-            <div className="bg-[#0a0a0a] min-h-screen p-8 flex justify-center items-center">
+            <div className="bg-[#0a0a0a] min-h-screen p-4 md:p-8 flex justify-center items-center">
                 <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-500"></div>
             </div>
         );
@@ -349,7 +349,7 @@ const GoalDetail = () => {
 
     if (error || !goal) {
         return (
-            <div className="bg-black min-h-screen p-8 text-white flex justify-center mt-20">
+            <div className="bg-black min-h-screen p-4 md:p-8 text-white flex justify-center mt-20">
                 <div className="text-center">
                     <h2 className="text-2xl font-bold mb-4">{error || "Goal not found"}</h2>
                     <button onClick={() => navigate('/app/goals')} className="text-white underline font-bold">
@@ -388,12 +388,12 @@ const GoalDetail = () => {
     };
 
     return (
-        <div className="bg-black min-h-screen p-8 text-white flex justify-center relative">
+        <div className="bg-black min-h-screen p-4 md:p-8 text-white flex justify-center relative">
             {/* DESKTOP-ONLY LEFT SIDE HOVER STRIP FOR QUICK GOALS */}
             <div
                 onMouseEnter={() => setSidebarOpen(true)}
                 onClick={() => { setSidebarOpen(true); setSidebarPinned(true); }}
-                className="fixed left-0 top-1/2 -translate-y-1/2 z-30 hidden md:flex items-center justify-center bg-white text-black font-bold py-8 px-2 rounded-r-2xl cursor-pointer hover:pl-3 transition-all duration-300 group shadow-xl shadow-black/50"
+                className="fixed left-0 top-1/2 -translate-y-1/2 z-30 hidden md:flex items-center justify-center bg-white text-black font-bold py-4 md:py-8 px-2 rounded-r-2xl cursor-pointer hover:pl-3 transition-all duration-300 group shadow-xl shadow-black/50"
             >
                 <div style={{ writingMode: 'vertical-rl' }} className="text-xs uppercase tracking-widest flex items-center gap-2.5 rotate-180">
                     <span className="w-2 h-2 rounded-full bg-black animate-pulse"></span>
@@ -410,7 +410,7 @@ const GoalDetail = () => {
                     }`}
             >
                 {/* Sidebar Header */}
-                <div className="p-6 border-b border-[#212121] flex items-center justify-between bg-black">
+                <div className="p-4 md:p-6 border-b border-[#212121] flex items-center justify-between bg-black">
                     <div className="flex items-center gap-3">
                         <Target className="w-5 h-5 text-white" />
                         <div>
@@ -435,7 +435,7 @@ const GoalDetail = () => {
                 </div>
 
                 {/* Sidebar Content Area */}
-                <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-5">
+                <div className="flex-1 overflow-y-auto custom-scrollbar p-4 md:p-6 space-y-5">
                     {/* Add New Goal Button inside Sidebar */}
                     <button
                         onClick={() => {
@@ -518,7 +518,7 @@ const GoalDetail = () => {
                 </button>
 
                 {/* Header Card */}
-                <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-8 mb-8 relative overflow-hidden">
+                <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-8 mb-8 relative overflow-hidden">
                     {/* Background glow */}
                     <div className="absolute top-[-50%] left-[-10%] w-96 h-96 bg-white/[0.02] rounded-full blur-[100px] pointer-events-none"></div>
 
@@ -585,7 +585,7 @@ const GoalDetail = () => {
                     {/* Left Column: Details & Progress */}
                     <div className="lg:col-span-2 space-y-8">
                         {/* Progress Card */}
-                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-6">
+                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-6">
                             <h2 className="text-xl font-semibold mb-4">Goal Progress</h2>
                             <div className="flex justify-between text-sm mb-2">
                                 <span className="text-zinc-400">Milestones Progress</span>
@@ -600,7 +600,7 @@ const GoalDetail = () => {
                         </div>
 
                         {/* Related Photos & Attachments Section */}
-                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-6">
+                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-6">
                             <div className="flex items-center justify-between mb-6">
                                 <h2 className="text-xl font-semibold flex items-center gap-2 text-white">
                                     <Camera className="w-5 h-5 text-zinc-400" />
@@ -618,7 +618,7 @@ const GoalDetail = () => {
                                 </button>
                             </div>
                             {(!goal.photos || goal.photos.length === 0) ? (
-                                <div className="text-center py-10 border border-dashed border-[#212121] rounded-xl bg-black">
+                                <div className="text-center py-5 md:py-10 border border-dashed border-[#212121] rounded-xl bg-black">
                                     <ImageIcon className="w-10 h-10 text-zinc-600 mx-auto mb-2" />
                                     <p className="text-sm font-medium text-zinc-400 mb-1">No related photos attached to this goal</p>
                                     <p className="text-xs text-zinc-600">You can upload up to 5 reference screenshots, design mockups, or documents.</p>
@@ -645,7 +645,7 @@ const GoalDetail = () => {
                         </div>
 
                         {/* Comments Section */}
-                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-6">
+                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-6">
                             <h2 className="text-xl font-semibold mb-6 flex items-center">
                                 <svg className="w-5 h-5 mr-2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
                                 Discussion
@@ -763,7 +763,7 @@ const GoalDetail = () => {
                                 />
                                 <button
                                     type="submit"
-                                    className="bg-white hover:bg-zinc-200 text-black font-bold px-6 py-3 rounded-xl transition-all shadow-sm"
+                                    className="bg-white hover:bg-zinc-200 text-black font-bold px-4 md:px-6 py-3 rounded-xl transition-all shadow-sm"
                                 >
                                     Post
                                 </button>
@@ -773,7 +773,7 @@ const GoalDetail = () => {
 
                     {/* Right Column: Metadata */}
                     <div className="space-y-6">
-                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-6">
+                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-6">
                             <h3 className="text-lg font-semibold mb-4 border-b border-[#212121] pb-3">Info</h3>
                             <ul className="space-y-4">
                                 <li>
@@ -808,7 +808,7 @@ const GoalDetail = () => {
                             </ul>
                         </div>
 
-                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-6">
+                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-6">
                             <h3 className="text-lg font-semibold mb-4 border-b border-[#212121] pb-3">Tags</h3>
                             <div className="flex flex-wrap gap-2">
                                 {goal.tags && goal.tags.length > 0 ? goal.tags.map((tag, idx) => (
@@ -828,7 +828,7 @@ const GoalDetail = () => {
             {showEditModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
                     <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
-                        <div className="p-6 border-b border-[#212121] flex justify-between items-center bg-black">
+                        <div className="p-4 md:p-6 border-b border-[#212121] flex justify-between items-center bg-black">
                             <h3 className="text-xl font-bold text-white flex gap-1.5 items-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 24 24">
                                     <path fill="#fff" d="M4 11a1 1 0 0 1 .117 1.993L4 13H3a1 1 0 0 1-.117-1.993L3 11zm8-9a1 1 0 0 1 .993.883L13 3v1a1 1 0 0 1-1.993.117L11 4V3a1 1 0 0 1 1-1m9 9a1 1 0 0 1 .117 1.993L21 13h-1a1 1 0 0 1-.117-1.993L20 11zM4.893 4.893a1 1 0 0 1 1.32-.083l.094.083l.7.7a1 1 0 0 1-1.32 1.497l-.094-.083l-.7-.7a1 1 0 0 1 0-1.414m12.8 0a1 1 0 0 1 1.497 1.32l-.083.094l-.7.7a1 1 0 0 1-1.497-1.32l.083-.094zM14 18a1 1 0 0 1 1 1a3 3 0 0 1-6 0a1 1 0 0 1 .883-.993L10 18zM12 6a6 6 0 0 1 3.6 10.8a1 1 0 0 1-.471.192L15 17H9a1 1 0 0 1-.6-.2A6 6 0 0 1 12 6"></path>
@@ -839,7 +839,7 @@ const GoalDetail = () => {
                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                             </button>
                         </div>
-                        <form onSubmit={handleEditGoal} className="p-6 space-y-6 max-h-[75vh] overflow-y-auto custom-scrollbar">
+                        <form onSubmit={handleEditGoal} className="p-4 md:p-6 space-y-6 max-h-[75vh] overflow-y-auto custom-scrollbar">
 
                             {/* Name & Category */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1043,7 +1043,7 @@ const GoalDetail = () => {
                                 <button type="button" onClick={() => setShowEditModal(false)} className="px-5 py-2.5 rounded-xl font-bold text-zinc-400 hover:text-white bg-[#212121] hover:bg-zinc-800 transition-colors">
                                     Cancel
                                 </button>
-                                <button type="submit" className="bg-white hover:bg-zinc-200 text-black px-6 py-2.5 rounded-xl font-bold transition-all shadow-sm">
+                                <button type="submit" className="bg-white hover:bg-zinc-200 text-black px-4 md:px-6 py-2.5 rounded-xl font-bold transition-all shadow-sm">
                                     Save Changes
                                 </button>
                             </div>
@@ -1056,7 +1056,7 @@ const GoalDetail = () => {
             {showCreateModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
                     <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
-                        <div className="p-6 border-b border-[#212121] flex justify-between items-center bg-black">
+                        <div className="p-4 md:p-6 border-b border-[#212121] flex justify-between items-center bg-black">
                             <h3 className="text-xl font-bold text-white flex gap-2 items-center">
                                 <Sparkles className="w-5 h-5 text-white" />
                                 Create New Goal
@@ -1065,7 +1065,7 @@ const GoalDetail = () => {
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
-                        <form onSubmit={handleCreateGoal} className="p-6 space-y-6 max-h-[75vh] overflow-y-auto custom-scrollbar">
+                        <form onSubmit={handleCreateGoal} className="p-4 md:p-6 space-y-6 max-h-[75vh] overflow-y-auto custom-scrollbar">
                             {/* Name & Category */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
@@ -1242,7 +1242,7 @@ const GoalDetail = () => {
                                 <button type="button" onClick={() => setShowCreateModal(false)} className="px-5 py-2.5 rounded-xl font-bold text-zinc-400 hover:text-white bg-[#212121] hover:bg-zinc-800 transition-colors">
                                     Cancel
                                 </button>
-                                <button type="submit" className="bg-white hover:bg-zinc-200 text-black px-6 py-2.5 rounded-xl font-bold transition-all shadow-sm">
+                                <button type="submit" className="bg-white hover:bg-zinc-200 text-black px-4 md:px-6 py-2.5 rounded-xl font-bold transition-all shadow-sm">
                                     Create Goal
                                 </button>
                             </div>
@@ -1292,7 +1292,7 @@ const GoalDetail = () => {
                                 type="button"
                                 disabled={deleteConfirmInput.trim().toLowerCase() !== `delete ${goal?.name}`.trim().toLowerCase()}
                                 onClick={executeDeleteGoal}
-                                className={`bg-red-600 hover:bg-red-500 text-white font-bold px-6 py-2.5 rounded-xl transition-all shadow-lg shadow-red-500/20 flex items-center gap-2 ${deleteConfirmInput.trim().toLowerCase() !== `delete ${goal?.name}`.trim().toLowerCase()
+                                className={`bg-red-600 hover:bg-red-500 text-white font-bold px-4 md:px-6 py-2.5 rounded-xl transition-all shadow-lg shadow-red-500/20 flex items-center gap-2 ${deleteConfirmInput.trim().toLowerCase() !== `delete ${goal?.name}`.trim().toLowerCase()
                                         ? 'opacity-40 cursor-not-allowed pointer-events-none'
                                         : ''
                                     }`}
@@ -1308,7 +1308,7 @@ const GoalDetail = () => {
             {/* Custom Delete Comment Modal */}
             {commentToDelete && (
                 <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-                    <div className="bg-[#0a0a0a] border border-red-500/30 rounded-2xl w-full max-w-md p-6 overflow-hidden shadow-2xl text-center flex flex-col items-center">
+                    <div className="bg-[#0a0a0a] border border-red-500/30 rounded-2xl w-full max-w-md p-4 md:p-6 overflow-hidden shadow-2xl text-center flex flex-col items-center">
                         <div className="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 mb-4">
                             <Trash2 className="w-6 h-6" />
                         </div>
@@ -1339,7 +1339,7 @@ const GoalDetail = () => {
             {/* Custom Notice / Error Modal */}
             {noticeModal.show && (
                 <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-                    <div className="bg-[#0a0a0a] border border-amber-500/30 rounded-2xl w-full max-w-md p-6 overflow-hidden shadow-2xl text-center flex flex-col items-center">
+                    <div className="bg-[#0a0a0a] border border-amber-500/30 rounded-2xl w-full max-w-md p-4 md:p-6 overflow-hidden shadow-2xl text-center flex flex-col items-center">
                         <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-4">
                             <AlertTriangle className="w-6 h-6" />
                         </div>

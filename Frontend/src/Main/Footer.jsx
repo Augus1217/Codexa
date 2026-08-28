@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'; // Ensure this is installed, or 
 
 
 const MainCTAbutton = ({ ClassName = "" }) => {
+    const navigate = useNavigate();
     return (
 
 
@@ -29,10 +30,11 @@ const MainCTAbutton = ({ ClassName = "" }) => {
     )
 }
 const MainCTAbutton2 = ({ ClassName = "" }) => {
+    const navigate = useNavigate();
     return (
 
 
-        <div onClick={() => navigate("/login")} className={` flex items-center justify-between cursor-pointer text-black  font-bold ${ClassName}`}>
+        <div onClick={() => window.open("https://www.vineetchandel.in", "_blank")} className={` flex items-center justify-between cursor-pointer text-black  font-bold ${ClassName}`}>
 
             <span className="text-white relative -right-[1px]" >
                 <svg height="40" viewBox="0 0 15 40" width="15" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlnsXlink="http://www.w3.org/1999/xlink" transform="matrix(-1,0,0,1,0,0)">

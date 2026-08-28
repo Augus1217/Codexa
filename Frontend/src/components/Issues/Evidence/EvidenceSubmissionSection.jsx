@@ -175,7 +175,7 @@ const EvidenceSubmissionSection = ({
                     </div>
                 ) : (
                     <div>
-                        <div className="flex justify-between items-center mb-6 border-b border-white/[0.06] pb-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-white/[0.06] pb-4">
                             <div>
                                 <h4 className="text-sm font-bold text-white">Truth Ledger & Verification History</h4>
                                 <p className="text-xs text-zinc-400 mt-0.5">
@@ -184,7 +184,7 @@ const EvidenceSubmissionSection = ({
                             </div>
                             <button 
                                 onClick={handleOpenSubmit}
-                                className="bg-white/10 hover:bg-white text-white hover:text-black font-bold px-4 py-2 rounded-xl text-xs transition-all border border-white/20 active:scale-95 cursor-pointer"
+                                className="bg-white/10 hover:bg-white text-white hover:text-black font-bold px-4 py-2 rounded-xl text-xs transition-all border border-white/20 active:scale-95 cursor-pointer shrink-0 w-full sm:w-auto"
                             >
                                 Submit Additional Evidence
                             </button>

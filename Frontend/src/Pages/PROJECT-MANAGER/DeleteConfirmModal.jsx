@@ -61,7 +61,7 @@ const DeleteConfirmModal = ({
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className={`relative w-full max-w-md bg-[#0a0a0a] border ${borderClass} rounded-2xl p-6 shadow-2xl overflow-hidden`}
+                        className={`relative w-full max-w-md bg-[#0a0a0a] border ${borderClass} rounded-2xl p-4 md:p-6 shadow-2xl overflow-hidden`}
                     >
                         {/* Top warning accent */}
                         {/* <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${accentLine}`} /> */}

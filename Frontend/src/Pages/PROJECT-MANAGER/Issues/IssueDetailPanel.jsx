@@ -243,6 +243,16 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
         }
     };
 
+    const getVerificationStatusColor = (status) => {
+        switch (status) {
+            case 'VERIFIED': return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+            case 'PARTIALLY_VERIFIED': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+            case 'NOT_ADDRESSED': return 'bg-rose-500/10 text-rose-400 border-rose-500/20';
+            case 'NEEDS_HUMAN_REVIEW': return 'bg-purple-500/10 text-purple-300 border-purple-500/20';
+            default: return 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20';
+        }
+    };
+
     const getPriorityColor = (priority) => {
         switch (priority) {
             case 'urgent': return 'bg-red-500/10 text-red-400 border-red-500/20';
@@ -257,7 +267,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
     const canDelete = myRole === 'leader' || myRole === 'admin';
 
     return (
-        <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-6 sm:p-8 relative animate-in fade-in slide-in-from-bottom-4 duration-300 shadow-xl">
+        <div className="relative animate-in fade-in slide-in-from-bottom-4 duration-300 w-full h-full">
             <button onClick={onBack} className="text-zinc-500 hover:text-white flex items-center gap-2 text-sm mb-6 transition-colors font-semibold">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m15 18l-6-6l6-6" /></svg>
                 Back to Issues
@@ -392,22 +402,36 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                         </button>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2.5 mb-8">
-                        <span className={`text-[11px] uppercase tracking-wider font-extrabold px-3 py-1 rounded-lg border ${getStatusColor(issue.status)}`}>
-                            {issue.status.replace('_', ' ')}
-                        </span>
-                        <span className={`text-[11px] uppercase tracking-wider font-extrabold px-3 py-1 rounded-lg border ${getPriorityColor(issue.priority)}`}>
-                            {issue.priority}
-                        </span>
-                        <span className={`text-[11px] uppercase tracking-wider font-extrabold px-3 py-1 rounded-lg border ${getDeadlineSlang(issue.deadline, issue.status).color}`}>
-                            {getDeadlineSlang(issue.deadline, issue.status).text}
-                        </span>
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8 bg-[#000000] border border-white/[0.06] rounded-xl p-4">
+                        <div className="flex-1 space-y-1.5">
+                            <span className="text-[10px] uppercase tracking-wider font-bold text-zinc-500">Human Claim</span>
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className={`text-[11px] uppercase tracking-wider font-extrabold px-3 py-1.5 rounded-lg border ${getStatusColor(issue.status)}`}>
+                                    {issue.status.replace('_', ' ')}
+                                </span>
+                                <span className={`text-[11px] uppercase tracking-wider font-extrabold px-3 py-1.5 rounded-lg border ${getPriorityColor(issue.priority)}`}>
+                                    {issue.priority}
+                                </span>
+                                <span className={`text-[11px] uppercase tracking-wider font-extrabold px-3 py-1.5 rounded-lg border ${getDeadlineSlang(issue.deadline, issue.status).color}`}>
+                                    {getDeadlineSlang(issue.deadline, issue.status).text}
+                                </span>
+                            </div>
+                        </div>
+                        <div className="hidden sm:block w-px h-12 bg-white/[0.06]"></div>
+                        <div className="flex-1 space-y-1.5">
+                            <span className="text-[10px] uppercase tracking-wider font-bold text-zinc-500">Engineering Verification</span>
+                            <div className="flex items-center gap-2">
+                                <span className={`text-[11px] uppercase tracking-wider font-extrabold px-3 py-1.5 rounded-lg border ${getVerificationStatusColor(issue.verificationStatus)}`}>
+                                    {issue.verificationStatus ? issue.verificationStatus.replace(/_/g, ' ') : 'UNVERIFIED'}
+                                </span>
+                            </div>
+                        </div>
                     </div>
 
                     <div className="pt-4 border-t border-white/[0.06]">
                         <div className="overflow-hidden">
                             <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2.5">Description</h3>
-                            <div className="bg-[#000000] border border-white/[0.05] rounded-xl p-5 sm:p-6 shadow-sm overflow-x-auto overflow-y-auto max-h-[600px] scrollbar-none">
+                            <div className="bg-[#000000] border border-white/[0.05] rounded-xl p-3 md:p-5 sm:p-4 md:p-6 shadow-sm overflow-x-auto overflow-y-auto max-h-[600px] scrollbar-none">
                                 <ProjectMarkdownRenderer content={issue.description} />
                             </div>
                         </div>
@@ -427,7 +451,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                             <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2.5">Assignment</h3>
 
                             {issue.assignedTo ? (
-                                <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 shadow-sm">
+                                <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-3 md:p-5 shadow-sm">
                                     <div className="flex items-center gap-3 mb-4">
                                         <div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center overflow-hidden shrink-0 border border-white/10">
                                             {issue.assignedTo.photoUrl?.url && issue.assignedTo.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
@@ -464,7 +488,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                     </div>
                                 </div>
                             ) : (
-                                <div className="bg-[#000000] border border-dashed border-white/[0.08] rounded-xl p-6 text-center h-full flex flex-col justify-center">
+                                <div className="bg-[#000000] border border-dashed border-white/[0.08] rounded-xl p-4 md:p-6 text-center h-full flex flex-col justify-center">
                                     <div className="w-10 h-10 mx-auto rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center mb-2.5">
                                         <span className="text-zinc-400 text-sm font-bold">?</span>
                                     </div>

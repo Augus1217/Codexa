@@ -340,7 +340,7 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
                                 <div
                                     key={goal._id}
                                     onClick={() => navigate(`/app/goals/${goal._id}`)}
-                                    className="group relative bg-[#0a0a0a] hover:bg-[#121212] border border-[#212121] hover:border-zinc-700 rounded-2xl p-6 cursor-pointer transition-all hover:shadow-lg overflow-hidden"
+                                    className="group relative bg-[#0a0a0a] hover:bg-[#121212] border border-[#212121] hover:border-zinc-700 rounded-2xl p-4 md:p-6 cursor-pointer transition-all hover:shadow-lg overflow-hidden"
                                 >
                                     <div className="absolute top-0 right-0 w-32 h-32 bg-white/[0.02] rounded-full blur-3xl group-hover:bg-white/[0.05] transition-colors pointer-events-none" />
 
@@ -454,7 +454,7 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
                                 <div
                                     key={goal._id}
                                     onClick={() => navigate(`/app/goals/${goal._id}`)}
-                                    className="group relative bg-[#0a0a0a] hover:bg-[#121212] border border-[#212121] hover:border-zinc-700 rounded-2xl px-6 py-4 cursor-pointer transition-all hover:shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4 overflow-hidden"
+                                    className="group relative bg-[#0a0a0a] hover:bg-[#121212] border border-[#212121] hover:border-zinc-700 rounded-2xl px-4 md:px-6 py-4 cursor-pointer transition-all hover:shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4 overflow-hidden"
                                 >
                                     <div className="absolute top-0 right-0 w-32 h-32 bg-white/[0.02] rounded-full blur-3xl group-hover:bg-white/[0.05] transition-colors pointer-events-none" />
 
@@ -554,7 +554,7 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
             {showModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
                     <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl w-full max-w-2xl overflow-hidden animate-in fade-in zoom-in duration-300 shadow-2xl">
-                        <div className="p-6 border-b border-[#212121] flex justify-between items-center bg-black">
+                        <div className="p-4 md:p-6 border-b border-[#212121] flex justify-between items-center bg-black">
                             <h3 className="text-xl font-bold text-white flex gap-2 items-center">
                                 <Sparkles className="w-5 h-5 text-white" />
                                 Create New Goal
@@ -563,7 +563,7 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
-                        <form onSubmit={handleCreateGoal} className="p-6 space-y-6 max-h-[75vh] overflow-y-auto scrollbar-none">
+                        <form onSubmit={handleCreateGoal} className="p-4 md:p-6 space-y-6 max-h-[75vh] overflow-y-auto scrollbar-none">
 
                             {/* Name & Category */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -741,7 +741,7 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
                                 <button type="button" onClick={handleCloseModal} className="px-5 py-2.5 rounded-xl font-medium text-zinc-400 hover:text-white hover:bg-[#212121] transition-colors">
                                     Cancel
                                 </button>
-                                <button type="submit" className="bg-white hover:bg-zinc-200 text-black font-bold px-6 py-2.5 rounded-xl transition-all shadow-sm">
+                                <button type="submit" className="bg-white hover:bg-zinc-200 text-black font-bold px-4 md:px-6 py-2.5 rounded-xl transition-all shadow-sm">
                                     Create Goal
                                 </button>
                             </div>
@@ -753,7 +753,7 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
             {/* Custom Error / Notice Modal */}
             {errorModal.show && (
                 <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-                    <div className="bg-[#0a0a0a] border border-red-500/30 rounded-2xl w-full max-w-md p-6 overflow-hidden shadow-2xl text-center flex flex-col items-center">
+                    <div className="bg-[#0a0a0a] border border-red-500/30 rounded-2xl w-full max-w-md p-4 md:p-6 overflow-hidden shadow-2xl text-center flex flex-col items-center">
                         <div className="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center text-red-400 mb-4">
                             <AlertCircle className="w-6 h-6" />
                         </div>

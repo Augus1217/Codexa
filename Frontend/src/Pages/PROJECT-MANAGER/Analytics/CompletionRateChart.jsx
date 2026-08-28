@@ -26,7 +26,7 @@ const CompletionRateChart = ({ teamId }) => {
     };
 
     return (
-        <div className="bg-[#121215] border border-white/10 rounded-2xl p-6 flex flex-col h-[380px] transition-all hover:border-white/20">
+        <div className="bg-[#121215] border border-white/10 rounded-2xl p-4 md:p-6 flex flex-col h-[380px] transition-all hover:border-white/20">
             <div className="mb-6">
                 <h3 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#534AB7]"></span>

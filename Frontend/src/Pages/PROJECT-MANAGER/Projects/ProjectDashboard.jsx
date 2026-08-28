@@ -216,7 +216,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                 </p>
                 <button 
                     onClick={() => setActiveTab('settings')}
-                    className="flex items-center gap-2 px-6 py-2.5 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors shadow-lg active:scale-95"
+                    className="flex items-center gap-2 px-4 md:px-6 py-2.5 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors shadow-lg active:scale-95"
                 >
                     <Link2 className="w-4 h-4" />
                     Link Repository
@@ -230,21 +230,21 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             
             {/* Header / Summary Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-5 flex flex-col gap-1 shadow-sm">
+                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
                     <div className="flex items-center gap-2 text-zinc-400 mb-2">
                         <Activity className="w-4 h-4" />
                         <span className="text-xs font-bold uppercase tracking-wider">Recent Activity</span>
                     </div>
                     <span className="text-3xl font-black text-white">{timelineData.reduce((acc, curr) => acc + curr.commits, 0)} <span className="text-sm font-semibold text-zinc-500">commits</span></span>
                 </div>
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-5 flex flex-col gap-1 shadow-sm">
+                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
                     <div className="flex items-center gap-2 text-zinc-400 mb-2">
                         <Users className="w-4 h-4" />
                         <span className="text-xs font-bold uppercase tracking-wider">Contributors</span>
                     </div>
                     <span className="text-3xl font-black text-white">{contributorData.length}</span>
                 </div>
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-5 flex flex-col gap-1 shadow-sm">
+                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
                     <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2 text-zinc-400">
                             <CircleDashed className="w-4 h-4" />
@@ -259,7 +259,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
 
             {/* Charts Section */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-6 shadow-sm flex flex-col min-h-[340px]">
+                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col min-h-[340px]">
                     <div className="mb-6">
                         <h4 className="text-sm font-bold text-white tracking-tight">Commit Creation Activity</h4>
                         <p className="text-xs text-zinc-500">Commits grouped by date for this period.</p>
@@ -312,7 +312,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                     </div>
                 </div>
 
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-6 shadow-sm flex flex-col min-h-[340px]">
+                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col min-h-[340px]">
                     <div className="mb-6">
                         <h4 className="text-sm font-bold text-white tracking-tight">Top Contributors</h4>
                         <p className="text-xs text-zinc-500">By number of commits created.</p>
@@ -352,7 +352,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             </div>
 
             {/* Active Issues Queue */}
-            <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-6 shadow-sm">
+            <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm">
                 <div className="flex items-center justify-between mb-6">
                     <div>
                         <h4 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
@@ -419,7 +419,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                             </AnimatePresence>
                         </div>
                     ) : (
-                        <div className="flex flex-col items-center justify-center py-8 text-center bg-emerald-500/5 border border-emerald-500/10 rounded-xl">
+                        <div className="flex flex-col items-center justify-center py-4 md:py-8 text-center bg-emerald-500/5 border border-emerald-500/10 rounded-xl">
                             <CheckCircle2 className="w-6 h-6 text-emerald-400 mb-2" />
                             <span className="text-sm font-semibold text-emerald-400">All clear</span>
                             <span className="text-xs text-emerald-500/70 mt-1">There are no unresolved issues right now.</span>
@@ -464,7 +464,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             </div>
 
             {error ? (
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-8 flex flex-col items-center justify-center text-center">
+                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-4 md:p-8 flex flex-col items-center justify-center text-center">
                     <AlertCircle className="w-8 h-8 text-zinc-500 mb-4" />
                     <h4 className="text-sm font-semibold text-zinc-200 mb-2">Unable to load commit activity</h4>
                     <p className="text-xs text-zinc-400 mb-6">{error}</p>
@@ -488,7 +488,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                     ))}
                 </div>
             ) : commits.length === 0 ? (
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-12 flex flex-col items-center justify-center text-center">
+                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-6 md:p-12 flex flex-col items-center justify-center text-center">
                     <GitCommit className="w-8 h-8 text-zinc-600 mb-4" />
                     <h4 className="text-sm font-semibold text-zinc-200 mb-2">No commit activity yet</h4>
                     <p className="text-xs text-zinc-500 max-w-sm">

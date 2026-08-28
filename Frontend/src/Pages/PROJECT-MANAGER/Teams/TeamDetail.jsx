@@ -102,7 +102,7 @@ const TeamDetail = ({ teamId, onBack }) => {
 
     if (error) {
         return (
-            <div className="w-full p-8 text-center">
+            <div className="w-full p-4 md:p-8 text-center">
                 <p className="text-red-400 mb-4">{error}</p>
                 <button onClick={onBack} className="text-[#A7A0F8] hover:underline">Go Back</button>
             </div>
@@ -110,7 +110,7 @@ const TeamDetail = ({ teamId, onBack }) => {
     }
 
     return (
-        <div className="w-full min-h-screen mx-auto p-10 font-sans animate-in fade-in zoom-in-95 duration-300 bg-black">
+        <div className="w-full min-h-screen mx-auto p-5 md:p-10 font-sans animate-in fade-in zoom-in-95 duration-300 bg-black">
             {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
                 <div>

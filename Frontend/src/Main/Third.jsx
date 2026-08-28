@@ -1,6 +1,8 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 const Third = () => {
+    const Navigate = useNavigate()
     return (
         <section
             className="relative overflow-hidden bg-[#f5f2e9] bg-cover bg-center py-12 lg:py-24"
@@ -47,7 +49,7 @@ mt-2 sm:mt-0
                         </p>
                     </div>
 
-                    <button className="
+                    <button onClick={() => Navigate("/login")} className="
                         shrink-0 bg-black text-white rounded-full
                        px-3 sm:px-4  xl:px-8 sm:px-12 py-2 sm:py-4 sm:py-6
                         text-sm md:text-base lg:text-lg xl:text-xl font-medium

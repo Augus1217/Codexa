@@ -140,7 +140,7 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="bg-white hover:bg-zinc-200 text-black font-extrabold py-3 px-6 rounded-xl transition-all shadow-lg disabled:opacity-50"
+                                className="bg-white hover:bg-zinc-200 text-black font-extrabold py-3 px-4 md:px-6 rounded-xl transition-all shadow-lg disabled:opacity-50"
                             >
                                 {loading ? 'Saving...' : 'Save Changes'}
                             </button>
@@ -173,7 +173,7 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
             )}
 
             {isLeader && (
-                <div className="bg-red-500/[0.02] border border-red-500/20 rounded-2xl p-6 space-y-6">
+                <div className="bg-red-500/[0.02] border border-red-500/20 rounded-2xl p-4 md:p-6 space-y-6">
                     <div>
                         <h3 className="text-lg font-medium text-red-400 mb-1">Danger Zone</h3>
                         <p className="text-sm text-zinc-400">Irreversible and destructive team governance actions.</p>

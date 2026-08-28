@@ -10,7 +10,11 @@ const http = require("http");
 const server = http.createServer(app);
 require("./Socket/dualChat")(server);
 
-app.use(express.json());
+app.use(express.json({
+    verify: (req, res, buf) => {
+        req.rawBody = buf;
+    }
+}));
 app.use(cookieParser());
 app.use(
     cors({
@@ -47,6 +51,7 @@ const personalProjectRoutes = require("./routes/personalProjectRoutes");
 const githubRouter = require("./routes/githubRoutes");
 const ttsRouter = require("./routes/tts.routes");
 const evidenceSubmissionRoutes = require("./routes/evidenceSubmissionRoutes");
+const webhookRouter = require("./routes/webhookRoutes");
 require("./workers/evidenceCollectorWorker"); // Register worker
 cloudinary.config({
     cloud_name: process.env.CLOUD_NAME,
@@ -77,6 +82,7 @@ app.use("/api/teams", teamRoutes);
 app.use("/api/issues", descriptionRoutes);
 app.use("/api/issues", evidenceSubmissionRoutes);
 app.use("/api/personal-projects", personalProjectRoutes);
+app.use("/api/github/webhook", webhookRouter);
 
 
 app.use("/", authRouter);
