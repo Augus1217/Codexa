@@ -3,6 +3,7 @@ import Nav from './Nav'
 import { useNavigate } from 'react-router-dom';
 import Brands from './Brands'
 const MainCTAbutton = ({ ClassName = "", ctaData }) => {
+    const navigate = useNavigate();
     return (
 
 
@@ -14,7 +15,7 @@ const MainCTAbutton = ({ ClassName = "", ctaData }) => {
             }
         }} className={` flex items-center justify-between cursor-pointer text-black  font-bold ${ClassName}`}>
 
-            <span className="text-white relative -right-[1px]" >
+            <span className="text-white relative -right-[1px] shrink-0" >
                 <svg height="40" viewBox="0 0 15 40" width="15" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlnsXlink="http://www.w3.org/1999/xlink" transform="matrix(-1,0,0,1,0,0)">
                     <path d="M0 .5h11A3.5 3.5 0 0 1 14.5 4v20.523a5.5 5.5 0 0 1-1.416 3.684l-8.547 9.477A5.5 5.5 0 0 1 .453 39.5H0" data-stroke="true"
                         fill="#fff"
@@ -22,7 +23,7 @@ const MainCTAbutton = ({ ClassName = "", ctaData }) => {
                 </svg>
             </span>
             <button className="bg-white  px-4 py-[7.5px] ">{ctaData}</button>
-            <span className="text-white relative -left-[1px]">
+            <span className="text-white relative -left-[1px] shrink-0">
                 <svg height="40" viewBox="0 0 15 40" width="15" xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="M0 .5h11A3.5 3.5 0 0 1 14.5 4v20.523a5.5 5.5 0 0 1-1.416 3.684l-8.547 9.477A5.5 5.5 0 0 1 .453 39.5H0"
@@ -41,7 +42,7 @@ const MainCTAbutton2 = ({ ClassName = "" }) => {
 
         <div onClick={() => navigate("/signup")} className={` flex items-center justify-between cursor-pointer text-black  font-bold ${ClassName}`}>
 
-            <span className="text-white relative -right-[1px]" >
+            <span className="text-white relative -right-[1px] shrink-0" >
                 <svg className='h-[33px] sm:h-[40px]' viewBox="0 0 15 40" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlnsXlink="http://www.w3.org/1999/xlink" transform="matrix(-1,0,0,1,0,0)">
                     <path d="M0 .5h11A3.5 3.5 0 0 1 14.5 4v20.523a5.5 5.5 0 0 1-1.416 3.684l-8.547 9.477A5.5 5.5 0 0 1 .453 39.5H0" data-stroke="true"
                         strokeWidth='2'
@@ -51,7 +52,7 @@ const MainCTAbutton2 = ({ ClassName = "" }) => {
             </span>
 
             <button className="border-white text-white border-b-[1.5px]  border-t-[1.5px] px-2  sm:px-4 py-[4px]  sm:py-[6.9px] ">About CodeSarthi</button>
-            <span className="text-white relative -left-[1px]">
+            <span className="text-white relative -left-[1px] shrink-0">
                 <svg className='h-[33px] sm:h-[40px]' viewBox="0 0 15 40" xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="M0 .5h11A3.5 3.5 0 0 1 14.5 4v20.523a5.5 5.5 0 0 1-1.416 3.684l-8.547 9.477A5.5 5.5 0 0 1 .453 39.5H0"
@@ -915,7 +916,7 @@ const Main2 = ({ ctaData }) => {
                         <span> CodeSarthi is an Ecosystem </span> <span>designed for the Developers.</span>
                     </div>
 
-                    <div className='relative  mt-7 sm:mt-10 flex gap-2 sm:gap-4'>
+                    <div className='relative mt-7 sm:mt-10 flex flex-wrap gap-2 sm:gap-4'>
                         <MainCTAbutton ctaData={ctaData} />
                         <MainCTAbutton2 />
                     </div>

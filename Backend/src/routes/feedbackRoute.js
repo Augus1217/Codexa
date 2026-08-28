@@ -1,11 +1,14 @@
 const express = require("express");
 const feedbackRouter = express.Router();
 const Feedback = require("../models/feedback");
+const cloudinary = require("cloudinary").v2;
+const getDataUrl = require("../utils/buffer");
+const uploadFeedbackPhoto = require("../middlewares/multerGoals"); // Reusing this multer config for 10MB limit
 
 // ➤ Create Feedback
-feedbackRouter.post("/feedback", async (req, res) => {
+feedbackRouter.post("/feedback", uploadFeedbackPhoto.single("photo"), async (req, res) => {
     try {
-        const { type, title, description } = req.body;
+        const { type, title, description, stars, feedbackArea, name, email, howDidYouHearAboutCodeSarthi } = req.body;
 
         // ✅ Proper validation
         if (!type || !title || !description) {
@@ -15,8 +18,39 @@ feedbackRouter.post("/feedback", async (req, res) => {
             });
         }
 
+        let photoUrl = {
+            url: "https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1776576935/img_qbbodz.jpg",
+            id: null
+        };
+
+        // If file is uploaded, upload to cloudinary
+        if (req.file) {
+            const fileBuffer = getDataUrl(req.file);
+            const cloud = await cloudinary.uploader.upload(fileBuffer.content, {
+                folder: "CodeSarthi-Feedback",
+                resource_type: "image",
+                transformation: [
+                    { quality: "auto", fetch_format: "auto" }
+                ]
+            });
+            photoUrl = {
+                url: cloud.secure_url,
+                id: cloud.public_id
+            };
+        }
+
         // ✅ Cleaner creation
-        const feedback = new Feedback(req.body);
+        const feedback = new Feedback({
+            type,
+            title,
+            description,
+            stars: stars ? parseInt(stars) : undefined,
+            feedbackArea,
+            name,
+            email,
+            howDidYouHearAboutCodeSarthi,
+            photoUrl
+        });
 
         await feedback.save();
 

@@ -26,7 +26,6 @@ import NewUpdates from "./Main/PagesMain/Sub-Category/Blog-Category/NewUpdates";
 
 
 import UseCodeSarthi from "./Main/PagesMain/Sub-Category/Blog-Category/UseCodeSarthi";
-import HelpCenter from "./Main/PagesMain/Sub-Category/Support-Category/HelpCenter";
 
 import Feedback from "./Main/PagesMain/Sub-Category/Support-Category/Feedback";
 import SubmitARequest from "./Main/PagesMain/Sub-Category/Support-Category/SubmitARequest";
@@ -148,7 +147,6 @@ const App = () => {
           <Route path="/safety" element={<Safety />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/support" element={<Support />} />
-          <Route path="/help-center" element={<HelpCenter />} />
           <Route path="/book-session" element={<SessionHero />} />
           <Route path="/fuel-my-next-commit" element={<BuyMeChai />} />
 

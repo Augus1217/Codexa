@@ -180,7 +180,7 @@ export default function Lines() {
 
     return (
 
-        <div className="w-full h-full bg-black pt-5">
+        <div className="w-full bg-black pt-5 pb-10">
             < div id="testimonials" className="max-w-[1500px] mx-auto bg-black flex flex-col justify-center overflow-hidden " >
 
                 <div className=' w-full  flex flex-col items-start justify-center  pl-5 pt-5'>

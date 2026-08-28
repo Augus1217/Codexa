@@ -96,11 +96,11 @@ const Hero = () => {
             <Third />
             {/* <ContentSecond /> */}
 
-            <Lines2 />
+
 
             <ContentSecond2 />
 
-
+            <Lines2 />
             <div className="relative ">
 
                 <div

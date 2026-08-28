@@ -8,64 +8,81 @@ import React, {
     useMemo,
 } from "react";
 
-
 const faqs1 = [
     {
         question: "What is CodeSarthi?",
-        answer: "CodeSarthi is an AI-powered career and collaboration platform that helps you build resumes, prepare for interviews, collaborate with teams, and boost productivity from a single workspace."
+        answer: "CodeSarthi is a place where you can build your career, improve your skills, prepare for opportunities, and work with others—all with helpful AI tools by your side."
     },
+
     {
-        question: "What can I do with CodeSarthi?",
-        answer: "Create ATS-friendly resumes, analyze resumes, build your career profile, practice interviews, collaborate with teammates, communicate in real time, and automate everyday workflows using AI."
+        question: "How can CodeSarthi help me?",
+        answer: "Whether you are building your first resume, preparing for an interview, creating a project, or working with a team, CodeSarthi brings the tools you need together in one simple place."
     },
+
     {
         question: "What is Shastra AI?",
-        answer: "Shastra is your built-in AI assistant that provides career guidance, resume improvements, interview coaching, content generation, and intelligent recommendations tailored to your goals."
+        answer: "Shastra is CodeSarthi's built-in AI assistant. You can talk to it, ask questions, get guidance, improve your work, prepare for interviews, and get suggestions based on what you are trying to achieve."
     },
+
     {
-        question: "How does the AI Resume Builder work?",
-        answer: "Enter your education, experience, skills, and projects, and CodeSarthi instantly generates a professional, ATS-optimized resume customized for your target role."
+        question: "Can CodeSarthi help me create a resume?",
+        answer: "Yes. You can add your education, experience, skills, projects, and other details, and CodeSarthi helps you turn them into a professional resume that is clear, well-structured, and ready for job applications."
+    },
+
+    {
+        question: "Where can I learn more about CodeSarthi?",
+        answer: "You can explore CodeSarthi at codesarthi.in or visit our Help Center whenever you need guidance."
     }
 ];
 
 const faqs2 = [
     {
-        question: "What does the ATS Resume Analyzer do?",
-        answer: "It evaluates your resume for ATS compatibility, highlights missing keywords, identifies formatting issues, and suggests improvements to maximize interview opportunities."
+        question: "Can CodeSarthi check my resume?",
+        answer: "Yes. CodeSarthi can review your resume, point out areas that could be improved, identify missing details or keywords, and give you practical suggestions to make your resume stronger."
     },
+
     {
-        question: "Can CodeSarthi help me prepare for interviews?",
-        answer: "Yes. Practice technical and HR interviews with AI, receive instant feedback, improve your responses, and prepare confidently for real-world hiring processes."
+        question: "Can I practice interviews on CodeSarthi?",
+        answer: "Yes. You can practice different types of interview questions with AI, improve your answers, receive useful feedback, and become more confident before a real interview."
     },
+
     {
-        question: "What is Career Profile Creation?",
-        answer: "Create a professional digital profile that showcases your education, projects, certifications, skills, achievements, and work experience in one shareable portfolio."
+        question: "What is a Career Profile?",
+        answer: "Your Career Profile is your professional space on CodeSarthi. You can showcase your education, skills, projects, certifications, achievements, and experience in one place and share it when needed."
     },
+
     {
-        question: "Does CodeSarthi support team collaboration?",
-        answer: "Yes. Collaborate through real-time chat, voice and video meetings, shared workspaces, file sharing, and AI-powered productivity tools designed for modern teams."
+        question: "Can I work with my team on CodeSarthi?",
+        answer: "Yes. CodeSarthi helps you stay connected with your team through chat, meetings, shared workspaces, files, tasks, and other tools that make working together easier."
     }
 ];
 
 const faqs3 = [
     {
-        question: "How does CodeSarthi improve team productivity?",
-        answer: "AI Dental automates repetitive tasks like planning, documentation, meeting summaries, and task management, allowing teams to spend more time building and less time coordinating."
+        question: "How can CodeSarthi make my work easier?",
+        answer: "CodeSarthi helps take care of repetitive work like organizing tasks, creating content, summarizing information, planning work, and keeping everything in one place, so you can focus more on what really matters."
     },
-    {
-        question: "Who is CodeSarthi designed for?",
-        answer: "CodeSarthi is built for students, job seekers, professionals, freelancers, startups, recruiters, educators, and organizations looking to work smarter with AI."
-    },
-    {
-        question: "Is my data safe on CodeSarthi?",
-        answer: "Absolutely. Your resumes, files, conversations, and personal information are protected using modern security standards with privacy as a core priority."
-    },
-    {
-        question: "Can I use CodeSarthi on any device?",
-        answer: "Yes. Access CodeSarthi from any modern browser and continue working, collaborating, or preparing for your career anytime, anywhere."
-    }
-];
 
+    {
+        question: "Who can use CodeSarthi?",
+        answer: "CodeSarthi is made for anyone who wants to learn, grow, build, or work better. This includes students, job seekers, professionals, freelancers, creators, teams, startups, educators, and organizations."
+    },
+
+    {
+        question: "Is my information safe on CodeSarthi?",
+        answer: "Your privacy matters to us. We work to protect your personal information, resumes, files, and conversations and build CodeSarthi with security and responsible data handling in mind."
+    },
+
+    {
+        question: "Can I use CodeSarthi from my phone or laptop?",
+        answer: "Yes. CodeSarthi is designed to work through modern web browsers, so you can access your work, career tools, AI assistant, and team spaces from the device that works best for you."
+    },
+    {
+        question: "What if I need help?",
+        answer: "We are here to help. You can visit our Help Center for useful guides and answers, or reach out to our support team at codesarthi.help@gmail.com."
+    },
+
+];
 const cards = [
     {
         unit: "UNIT-01",
@@ -182,28 +199,6 @@ const ContentSecond2 = () => {
         <div
 
             className="w-full bg-black flex flex-col items-center py-20 px-4 md:px-8 font-poppins h-auto">
-
-            {/* FAQ Header */}
-            <div className="w-full max-w-[1500px] mb-14 mt-[70px] text-center md:text-start">
-
-                <h2 className="font-semibold text-3xl sm:text-4xl lg:text-5xl leading-tight text-white mb-4">
-                    <img className='mb-10 sm:mr-5 w-15 h-15' src="https://neon.com/_next/static/media/branching.0s3o1zhuulh70.svg?dpl=dpl_2krqjZKb71veXn3xx7f5ScK8b3Aj" alt="" /> Frequently asked questions
-                </h2>
-                <p className="text-gray-400 text-base md:text-lg max-w-xl leading-relaxed">
-                    We are here to help you with any questions you may have. If you don't find what you need, please contact us at{' '}
-                    <a href="mailto:codesarthi.help@gmail.com" className="underline underline-offset-4 text-blue-400 hover:text-blue-300 transition-colors">
-                        codesarthi.help@gmail.com
-                    </a>
-                </p>
-            </div>
-
-            {/* FAQs Column Layout */}
-            <div className="w-full max-w-[1500px] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start mb-24">
-                <div className="flex flex-col gap-4 w-full">{renderFaqColumn(faqs1, 'col1')}</div>
-                <div className="flex flex-col gap-4 w-full">{renderFaqColumn(faqs2, 'col2')}</div>
-                <div className="flex flex-col gap-4 w-full">{renderFaqColumn(faqs3, 'col3')}</div>
-            </div>
-
             {/* --- GUARDIANS DISPLAY SECTION --- */}
             <div className="w-full max-w-[1500px] border-t border-white/10 pt-20">
                 <div className="text-center md:text-start mb-12">
@@ -260,6 +255,28 @@ const ContentSecond2 = () => {
                     ))}
                 </div>
             </div>
+
+            {/* FAQ Header */}
+            <div className="w-full max-w-[1500px] mb-14 mt-[70px] text-center md:text-start">
+
+                <h2 className="font-semibold text-3xl sm:text-4xl lg:text-5xl leading-tight text-white mb-4">
+                    <img className='mb-10 sm:mr-5 w-15 h-15' src="https://neon.com/_next/static/media/branching.0s3o1zhuulh70.svg?dpl=dpl_2krqjZKb71veXn3xx7f5ScK8b3Aj" alt="" /> Frequently asked questions
+                </h2>
+                <p className="text-gray-400 text-base md:text-lg max-w-xl leading-relaxed">
+                    We are here to help you with any questions you may have. If you don't find what you need, please contact us at{' '}
+                    <a href="mailto:codesarthi.help@gmail.com" className="underline underline-offset-4 text-blue-400 hover:text-blue-300 transition-colors">
+                        codesarthi.help@gmail.com
+                    </a>
+                </p>
+            </div>
+
+            {/* FAQs Column Layout */}
+            <div className="w-full max-w-[1500px] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start mb-24">
+                <div className="flex flex-col gap-4 w-full">{renderFaqColumn(faqs1, 'col1')}</div>
+                <div className="flex flex-col gap-4 w-full">{renderFaqColumn(faqs2, 'col2')}</div>
+                <div className="flex flex-col gap-4 w-full">{renderFaqColumn(faqs3, 'col3')}</div>
+            </div>
+
 
         </div>
     );

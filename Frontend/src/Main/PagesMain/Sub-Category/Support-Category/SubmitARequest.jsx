@@ -1,209 +1,172 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Nav from '../../../Nav';
-import Footer from '../../../Footer';
+import { Bug, Lightbulb, Shield, Briefcase, ArrowRight, ArrowLeft, CheckCircle, Loader2, AlertCircle, Activity, Zap, Server, Palette, FileCode, CreditCard } from 'lucide-react';
+import axios from 'axios';
+import BASE_URL from '../../../../Pages/auth/baseURL';
+
+// ─── STYLES ──────────────────────────────────────────────────────────────────
+
+const TW = {
+    fieldLabel: "block text-[13px] font-bold text-white mb-2 uppercase tracking-wider",
+    input: "w-full bg-[#111111] border border-white/10 rounded-2xl p-4 text-[15px] text-white placeholder:text-white/20 focus:outline-none focus:border-white/30 focus:bg-[#1a1a1a] transition-all duration-300",
+    textarea: "w-full bg-[#111111] border border-white/10 rounded-2xl p-4 text-[15px] text-white placeholder:text-white/20 focus:outline-none focus:border-white/30 focus:bg-[#1a1a1a] transition-all duration-300 min-h-[140px] resize-none",
+    primaryBtn: "bg-white hover:bg-gray-100 text-black px-6 py-3.5 rounded-2xl font-bold text-[15px] transition-all duration-300 flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed",
+    backBtn: "bg-transparent hover:bg-white/5 text-white px-6 py-3.5 rounded-2xl font-bold text-[15px] transition-all duration-300 flex items-center justify-center gap-2 active:scale-[0.98]",
+    cardBtn: "w-full p-5 rounded-2xl border-2 transition-all duration-300 text-left relative overflow-hidden group flex flex-col items-start",
+};
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
+const SCENERY_IMAGES = [
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787896221/c7dd29da-98ea-40b6-9eb3-2f15916ba73d.png",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787896222/24640c4f-3cf8-4a03-b81e-dda4fb6339a0.png",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787896233/f3a9e463-c0e5-481d-9488-5cff6d51e11a.png",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787896244/571901be-c05c-4a97-a928-69d1a45bb5c7.png",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787896256/2e2b60b6-a7cd-405c-9fc8-0bf4378bf38b.png",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787896272/81609988-2bbc-4df4-9e4c-484145cd3a32.png",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787896289/9c416990-9e63-41df-8f42-e783c444e533.png",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787896300/3a2ab82b-1000-4b1e-8c47-1cfd9d9c71ae.png",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787896309/ff3e50ef-a48c-4a36-a361-6d9205e48efd.png",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787896320/9fd2fa96-140c-45e0-82aa-5c83e1fd40a8.png",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787896336/8f1492ea-e700-442b-b92b-82cf20849ca6.png",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898947/1ac8a49927d90e30185e6abec3057bf1_seuptj.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898947/3f04759fdd180b44aa917e6931d2b099_f9hjdq.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898948/5d66907499b617d55dcddba21ad42868_qz8aod.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898948/5d7dd7b0abfb56ebf09772fea8a735de_xbb7hp.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898949/7e6607cf7ed27de7e00fef6db1f7bf30_gl6vxy.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898950/9b205203c210a203ce363e022b59780e_c9wmp8.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898951/9ce6c8e368fedac11678ddaad2d5ac0d_vadyam.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898951/0027a268f0ea0047dfe71261bd67a434_iard0q.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898952/88d8c3ad22f03b96d475c044e3782ab0_qoww04.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898953/466cab2539bb25143755834c605dc74e_usrgxr.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898954/20171b2c3183fafbeff3d577945c1343_dr2or0.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898955/409385c0202f754c9f53be32c2dab16b_ag1mjn.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898956/957944d392d7169d9ed128d526abc4e3_oewncx.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898957/a9b2d6f22ac49377b778aab40d3280af_ojgyvx.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898958/a570d4d965d791c36cec0164d30e7bb3_o8umoh.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898959/bce2351854829d1dd9dbf162896a8b82_agvxed.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898960/c42274afbd0b523a8424235f4a29b47e_dt6kai.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898961/ebf18367e5a6fc9204bbc0837a6e728b_kuckk6.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898963/f4310e2525b3150db9ec03b85d45096e_ymal5z.jpg",
+    "https://res.cloudinary.com/dj0ivep44/image/upload/v1787898963/f53f1595361fc71fb4e7dfb3df5d6c8a_npntyl.jpg"
+];
+
 const REQUEST_TYPES = [
-    { id: 'feature', icon: '✨', label: 'Feature request', desc: 'New functionality' },
-    { id: 'access', icon: '🔑', label: 'Access request', desc: 'Permissions & roles' },
-    { id: 'integration', icon: '🔌', label: 'Integration', desc: 'Connect a service' },
-    { id: 'data', icon: '📊', label: 'Data / export', desc: 'Download or migrate' },
-    { id: 'support', icon: '🛟', label: 'Technical support', desc: 'Need expert help' },
-    { id: 'other', icon: '📝', label: 'Other', desc: 'Something else' },
+    { id: 'feature', icon: <Lightbulb size={28} className="mb-4 text-white group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />, label: 'Feature Request', desc: 'Propose a new capability' },
+    { id: 'support', icon: <Activity size={28} className="mb-4 text-white group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />, label: 'Technical Support', desc: 'Get help with an issue' },
+    { id: 'access', icon: <Shield size={28} className="mb-4 text-white group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />, label: 'Access Request', desc: 'Permissions & roles' },
+    { id: 'integration', icon: <Briefcase size={28} className="mb-4 text-white group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />, label: 'Partnership', desc: 'Collaborate with us' },
 ];
 
 const PRIORITIES = [
-    {
-        id: 'low',
-        label: 'Low',
-        desc: 'Nice to have, no urgency',
-        color: '#10b981',
-        bg: 'rgba(16,185,129,0.06)',
-        border: 'rgba(16,185,129,0.12)',
-        activeBorder: 'rgba(16,185,129,0.4)',
-        activeBg: 'rgba(16,185,129,0.14)',
-    },
-    {
-        id: 'medium',
-        label: 'Medium',
-        desc: 'Affects productivity',
-        color: '#f59e0b',
-        bg: 'rgba(245,158,11,0.06)',
-        border: 'rgba(245,158,11,0.12)',
-        activeBorder: 'rgba(245,158,11,0.4)',
-        activeBg: 'rgba(245,158,11,0.14)',
-    },
-    {
-        id: 'high',
-        label: 'High',
-        desc: 'Blocking critical work',
-        color: '#ef4444',
-        bg: 'rgba(239,68,68,0.06)',
-        border: 'rgba(239,68,68,0.12)',
-        activeBorder: 'rgba(239,68,68,0.4)',
-        activeBg: 'rgba(239,68,68,0.14)',
-    },
+    { id: 'low', label: 'Low', desc: 'No rush' },
+    { id: 'medium', label: 'Medium', desc: 'Standard priority' },
+    { id: 'high', label: 'High', desc: 'Time-sensitive' },
+    { id: 'critical', label: 'Critical', desc: 'Blocking issue' },
 ];
 
-const AREA_TAGS = [
-    'API', 'Dashboard', 'Bots & automations', 'SDK', 'Billing',
-    'Mobile', 'Webhooks', 'Analytics', 'Auth / SSO', 'Notifications',
+const AREAS = [
+    { id: 'frontend', label: 'Frontend & UI', icon: <Palette size={16} /> },
+    { id: 'backend', label: 'Backend & Data', icon: <Server size={16} /> },
+    { id: 'api', label: 'APIs & Integration', icon: <FileCode size={16} /> },
+    { id: 'billing', label: 'Billing & Account', icon: <CreditCard size={16} /> },
+    { id: 'other', label: 'Other', icon: <Zap size={16} /> },
 ];
 
-const SCALE_OPTIONS = [
-    'Just me', 'Small team (2–10)', 'Team (11–50)',
-    'Department (51–200)', 'Whole organisation',
-];
-
-const TIMELINE = [
-    { num: 1, color: 'rgba(139,92,246,0.2)', textColor: '#b89fff', title: 'Request received', desc: 'We log it and you get a confirmation email with a tracking ID.' },
-    { num: 2, color: 'rgba(26,108,246,0.2)', textColor: '#6ba3ff', title: 'Team review (1–3 days)', desc: 'The right team assesses feasibility, priority, and effort.' },
-    { num: 3, color: 'rgba(16,185,129,0.2)', textColor: '#6ee7b7', title: 'We follow up', desc: 'We will reach out with a decision, timeline, or clarifying questions.' },
-    { num: 4, color: 'rgba(245,158,11,0.2)', textColor: '#fcd34d', title: 'Resolution', desc: 'Accepted requests move to our backlog. You will be notified on updates.' },
-];
-
-const STEP_PROGRESS = [0, 25, 50, 75, 100];
-const STEP_LABELS = [
-    '',
-    'Step 1 of 4 — Request type',
-    'Step 2 of 4 — Priority & areas',
-    'Step 3 of 4 — Details',
-    'Step 4 of 4 — Your info & review',
-];
-
-// ─── SHARED STYLES ────────────────────────────────────────────────────────────
-
-const S = {
-    sectionLabel: {
-        fontSize: '11px', fontWeight: 600, letterSpacing: '0.1em',
-        textTransform: 'uppercase', color: 'rgba(255,255,255,0.25)',
-        fontFamily: "'DM Sans', sans-serif", marginBottom: '14px',
-    },
-    fieldLabel: {
-        display: 'block', fontSize: '13px', fontWeight: 500,
-        color: 'rgba(255,255,255,0.6)', marginBottom: '8px',
-        fontFamily: "'DM Sans', sans-serif",
-    },
-    input: {
-        width: '100%', background: 'rgba(255,255,255,0.04)',
-        border: '1px solid rgba(255,255,255,0.09)', borderRadius: '12px',
-        padding: '12px 16px', fontSize: '14px', color: '#fff',
-        fontFamily: "'DM Sans', sans-serif", outline: 'none',
-        transition: 'border-color 0.2s', resize: 'none',
-    },
-    primaryBtn: {
-        flex: 1, background: '#8b5cf6', border: 'none', borderRadius: '14px',
-        padding: '16px', fontSize: '15px', fontWeight: 600, color: '#fff',
-        cursor: 'pointer', fontFamily: "'DM Sans', sans-serif",
-        transition: 'background 0.18s',
-    },
-    backBtn: {
-        flexShrink: 0, width: '100px', background: 'rgba(255,255,255,0.06)',
-        border: 'none', borderRadius: '14px', padding: '16px', fontSize: '15px',
-        fontWeight: 600, color: 'rgba(255,255,255,0.5)', cursor: 'pointer',
-        fontFamily: "'DM Sans', sans-serif",
-    },
-    divider: { border: 'none', borderTop: '1px solid rgba(255,255,255,0.06)', margin: '0 0 28px' },
+const STEP_PROGRESS = { 1: 25, 2: 50, 3: 75, 4: 100 };
+const STEP_LABELS = {
+    1: '1 of 4 • Classification',
+    2: '2 of 4 • Triage & Scope',
+    3: '3 of 4 • Request Details',
+    4: '4 of 4 • Contact Info'
 };
 
-function focusStyle(e) { e.target.style.borderColor = 'rgba(139,92,246,0.5)'; }
-function blurStyle(e) { e.target.style.borderColor = 'rgba(255,255,255,0.09)'; }
-
-// ─── STEP COMPONENTS ─────────────────────────────────────────────────────────
+// ─── SUB-COMPONENTS ──────────────────────────────────────────────────────────
 
 function Step1({ requestType, onSelect, onNext }) {
     return (
-        <div>
-            <p style={S.sectionLabel}>What kind of request is this?</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '10px', marginBottom: '32px' }}>
-                {REQUEST_TYPES.map(rt => (
-                    <button
-                        key={rt.id}
-                        onClick={() => onSelect(rt.id)}
-                        style={{
-                            background: requestType === rt.id ? 'rgba(139,92,246,0.12)' : 'rgba(255,255,255,0.03)',
-                            border: requestType === rt.id ? '1px solid rgba(139,92,246,0.45)' : '1px solid rgba(255,255,255,0.07)',
-                            borderRadius: '14px', padding: '14px', cursor: 'pointer',
-                            textAlign: 'left', transition: 'all 0.2s',
-                        }}
-                    >
-                        <span style={{ fontSize: '20px', marginBottom: '8px', display: 'block' }}>{rt.icon}</span>
-                        <div style={{ fontSize: '13px', fontWeight: 500, color: '#fff', fontFamily: "'DM Sans', sans-serif", marginBottom: '3px' }}>{rt.label}</div>
-                        <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.35)', fontFamily: "'DM Sans', sans-serif", lineHeight: 1.5 }}>{rt.desc}</div>
-                    </button>
-                ))}
+        <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <h2 className="text-[28px] font-bold text-white mb-8 tracking-tight">What kind of request is this?</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                {REQUEST_TYPES.map(type => {
+                    const active = requestType === type.id;
+                    return (
+                        <button
+                            key={type.id}
+                            onClick={() => onSelect(type.id)}
+                            className={`${TW.cardBtn} ${active ? 'bg-white/10 border-white text-white' : 'bg-[#0a0a0a] border-white/5 hover:border-white/20 text-white/70'}`}
+                        >
+                            {type.icon}
+                            <span className="font-bold text-[16px] mb-1">{type.label}</span>
+                            <span className={`text-[13px] ${active ? 'text-white/70' : 'text-white/40'}`}>{type.desc}</span>
+                        </button>
+                    );
+                })}
             </div>
-            <button
-                onClick={onNext}
-                disabled={!requestType}
-                style={{ ...S.primaryBtn, width: '100%', opacity: requestType ? 1 : 0.4, cursor: requestType ? 'pointer' : 'not-allowed' }}
-            >
-                Continue →
-            </button>
+            <div className="flex justify-end">
+                <button
+                    onClick={onNext}
+                    disabled={!requestType}
+                    className={TW.primaryBtn}
+                >
+                    Continue <ArrowRight size={18} />
+                </button>
+            </div>
         </div>
     );
 }
 
 function Step2({ priority, onPriority, areas, onToggleArea, onBack, onNext }) {
     return (
-        <div>
-            <p style={S.sectionLabel}>Set a priority level</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginBottom: '32px' }}>
-                {PRIORITIES.map(p => {
-                    const isActive = priority === p.id;
-                    return (
-                        <button
-                            key={p.id}
-                            onClick={() => onPriority(p.id)}
-                            style={{
-                                background: isActive ? p.activeBg : p.bg,
-                                border: `1px solid ${isActive ? p.activeBorder : p.border}`,
-                                borderRadius: '14px', padding: '16px 14px',
-                                cursor: 'pointer', textAlign: 'left', transition: 'all 0.2s',
-                            }}
-                        >
-                            <div style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.06em', color: p.color, marginBottom: '4px', fontFamily: "'DM Sans', sans-serif" }}>
-                                {p.label}
-                            </div>
-                            <div style={{ fontSize: '11px', color: p.color, opacity: 0.65, lineHeight: 1.5, fontFamily: "'DM Sans', sans-serif" }}>
-                                {p.desc}
-                            </div>
-                        </button>
-                    );
-                })}
+        <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="mb-10">
+                <label className={TW.fieldLabel}>Priority Level</label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {PRIORITIES.map(p => {
+                        const active = priority === p.id;
+                        return (
+                            <button
+                                key={p.id}
+                                onClick={() => onPriority(p.id)}
+                                className={`p-4 rounded-2xl border-2 transition-all duration-300 flex flex-col items-center justify-center text-center gap-1 ${active ? 'bg-white/10 border-white text-white' : 'bg-[#0a0a0a] border-white/5 hover:border-white/20 text-white/60'}`}
+                            >
+                                <span className="font-bold text-[14px]">{p.label}</span>
+                                <span className={`text-[11px] ${active ? 'text-white/60' : 'text-white/40'}`}>{p.desc}</span>
+                            </button>
+                        );
+                    })}
+                </div>
             </div>
 
-            <hr style={S.divider} />
-
-            <p style={{ ...S.sectionLabel, marginBottom: '14px' }}>
-                Affected areas{' '}
-                <span style={{ textTransform: 'none', fontWeight: 400, fontSize: '11px', color: 'rgba(255,255,255,0.2)' }}>
-                    (pick all that apply)
-                </span>
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '32px' }}>
-                {AREA_TAGS.map(tag => (
-                    <button
-                        key={tag}
-                        onClick={() => onToggleArea(tag)}
-                        style={{
-                            background: areas.includes(tag) ? 'rgba(139,92,246,0.15)' : 'rgba(255,255,255,0.05)',
-                            border: areas.includes(tag) ? '1px solid rgba(139,92,246,0.35)' : '1px solid rgba(255,255,255,0.08)',
-                            borderRadius: '100px', padding: '5px 14px', fontSize: '12px',
-                            color: areas.includes(tag) ? '#b89fff' : 'rgba(255,255,255,0.45)',
-                            cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", transition: 'all 0.18s',
-                        }}
-                    >
-                        {tag}
-                    </button>
-                ))}
+            <div className="mb-10">
+                <label className={TW.fieldLabel}>Affected Areas <span className="text-white/20 font-normal ml-1">(Select all that apply)</span></label>
+                <div className="flex flex-wrap gap-2">
+                    {AREAS.map(area => {
+                        const active = areas.includes(area.id);
+                        return (
+                            <button
+                                key={area.id}
+                                onClick={() => onToggleArea(area.id)}
+                                className={`px-4 py-2.5 rounded-full border text-[14px] font-semibold transition-all duration-300 flex items-center gap-2 ${active ? 'bg-white text-black border-white' : 'bg-[#111111] text-white/60 border-white/10 hover:border-white/30'}`}
+                            >
+                                {area.icon}
+                                {area.label}
+                            </button>
+                        );
+                    })}
+                </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '10px' }}>
-                <button onClick={onBack} style={S.backBtn}>← Back</button>
-                <button onClick={onNext} style={S.primaryBtn}>Continue →</button>
+            <div className="flex gap-3">
+                <button onClick={onBack} className={TW.backBtn}><ArrowLeft size={18} /> Back</button>
+                <button
+                    onClick={onNext}
+                    disabled={!priority || areas.length === 0}
+                    className={TW.primaryBtn}
+                >
+                    Continue <ArrowRight size={18} />
+                </button>
             </div>
         </div>
     );
@@ -211,162 +174,232 @@ function Step2({ priority, onPriority, areas, onToggleArea, onBack, onNext }) {
 
 function Step3({ title, onTitle, description, onDesc, outcome, onOutcome, deadline, onDeadline, scale, onScale, onBack, onNext }) {
     const canContinue = title.trim() && description.trim();
+
     return (
-        <div>
-            <div style={{ marginBottom: '24px' }}>
-                <label style={S.fieldLabel}>Request title <span style={{ color: 'rgba(255,255,255,0.25)', fontWeight: 400 }}>(required)</span></label>
+        <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="mb-6">
+                <label className={TW.fieldLabel}>Request Title</label>
                 <input
-                    type="text" value={title} onChange={e => onTitle(e.target.value)}
-                    placeholder="One-line summary of your request…" maxLength={120}
-                    style={S.input} onFocus={focusStyle} onBlur={blurStyle}
+                    type="text"
+                    value={title}
+                    onChange={e => onTitle(e.target.value)}
+                    placeholder="Short, descriptive title"
+                    className={TW.input}
                 />
             </div>
 
-            <div style={{ marginBottom: '24px' }}>
-                <label style={S.fieldLabel}>Describe your request <span style={{ color: 'rgba(255,255,255,0.25)', fontWeight: 400 }}>(required)</span></label>
+            <div className="mb-6">
+                <label className={TW.fieldLabel}>Description</label>
                 <textarea
-                    value={description} onChange={e => onDesc(e.target.value)} rows={5}
-                    placeholder="Explain what you need and why. The more context, the faster we can act on it…"
-                    maxLength={1500} style={S.input} onFocus={focusStyle} onBlur={blurStyle}
-                />
-                <p style={{ fontSize: '11px', color: 'rgba(255,255,255,0.2)', textAlign: 'right', marginTop: '4px', fontFamily: "'DM Sans', sans-serif" }}>
-                    {description.length} / 1500
-                </p>
-            </div>
-
-            <div style={{ marginBottom: '24px' }}>
-                <label style={S.fieldLabel}>Expected outcome <span style={{ color: 'rgba(255,255,255,0.25)', fontWeight: 400 }}>(optional)</span></label>
-                <textarea
-                    value={outcome} onChange={e => onOutcome(e.target.value)} rows={3}
-                    placeholder="What does success look like? What will this unblock?…"
-                    maxLength={600} style={S.input} onFocus={focusStyle} onBlur={blurStyle}
+                    value={description}
+                    onChange={e => onDesc(e.target.value)}
+                    placeholder="Please provide comprehensive details about what you need..."
+                    className={TW.textarea}
                 />
             </div>
 
-            <div style={{ display: 'flex', gap: '12px', marginBottom: '24px' }}>
-                <div style={{ flex: 1 }}>
-                    <label style={S.fieldLabel}>Deadline <span style={{ color: 'rgba(255,255,255,0.25)', fontWeight: 400 }}>(optional)</span></label>
+            <div className="mb-6">
+                <label className={TW.fieldLabel}>Desired Outcome <span className="text-white/20 font-normal ml-1">(optional)</span></label>
+                <input
+                    type="text"
+                    value={outcome}
+                    onChange={e => onOutcome(e.target.value)}
+                    placeholder="What does success look like?"
+                    className={TW.input}
+                />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                <div>
+                    <label className={TW.fieldLabel}>Target Deadline <span className="text-white/20 font-normal ml-1">(optional)</span></label>
                     <input
-                        type="date" value={deadline} onChange={e => onDeadline(e.target.value)}
-                        style={{ ...S.input, colorScheme: 'dark' }} onFocus={focusStyle} onBlur={blurStyle}
+                        type="text"
+                        value={deadline}
+                        onChange={e => onDeadline(e.target.value)}
+                        placeholder="e.g. Next month, Q3"
+                        className={TW.input}
                     />
                 </div>
-                <div style={{ flex: 1 }}>
-                    <label style={S.fieldLabel}>Users affected <span style={{ color: 'rgba(255,255,255,0.25)', fontWeight: 400 }}>(optional)</span></label>
-                    <select value={scale} onChange={e => onScale(e.target.value)} style={S.input} onFocus={focusStyle} onBlur={blurStyle}>
-                        <option value="">Select…</option>
-                        {SCALE_OPTIONS.map(o => <option key={o}>{o}</option>)}
-                    </select>
+                <div>
+                    <label className={TW.fieldLabel}>Scale of Impact <span className="text-white/20 font-normal ml-1">(optional)</span></label>
+                    <input
+                        type="text"
+                        value={scale}
+                        onChange={e => onScale(e.target.value)}
+                        placeholder="e.g. 100+ users, internal team"
+                        className={TW.input}
+                    />
                 </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '10px' }}>
-                <button onClick={onBack} style={S.backBtn}>← Back</button>
+            <div className="flex gap-3">
+                <button onClick={onBack} className={TW.backBtn}><ArrowLeft size={18} /> Back</button>
                 <button
-                    onClick={onNext} disabled={!canContinue}
-                    style={{ ...S.primaryBtn, opacity: canContinue ? 1 : 0.4, cursor: canContinue ? 'pointer' : 'not-allowed' }}
+                    onClick={onNext}
+                    disabled={!canContinue}
+                    className={TW.primaryBtn}
                 >
-                    Continue →
+                    Continue <ArrowRight size={18} />
                 </button>
             </div>
         </div>
     );
 }
 
-function Step4({ name, onName, email, onEmail, org, onOrg, links, onLinks, onBack, onSubmit }) {
+function Step4({ name, onName, email, onEmail, org, onOrg, links, onLinks, onBack, onSubmit, isSubmitting }) {
     const canSubmit = name.trim() && email.trim();
+
     return (
-        <div>
-            <p style={S.sectionLabel}>Who's submitting this?</p>
+        <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="mb-6">
+                <label className={TW.fieldLabel}>Full Name</label>
+                <input
+                    type="text"
+                    value={name}
+                    onChange={e => onName(e.target.value)}
+                    placeholder="Jane Doe"
+                    className={TW.input}
+                />
+            </div>
 
-            <div style={{ display: 'flex', gap: '12px', marginBottom: '24px' }}>
-                <div style={{ flex: 1 }}>
-                    <label style={S.fieldLabel}>Full name <span style={{ color: 'rgba(255,255,255,0.25)', fontWeight: 400 }}>(required)</span></label>
-                    <input type="text" value={name} onChange={e => onName(e.target.value)} placeholder="Your name" style={S.input} onFocus={focusStyle} onBlur={blurStyle} />
+            <div className="mb-6">
+                <label className={TW.fieldLabel}>Email Address</label>
+                <input
+                    type="email"
+                    value={email}
+                    onChange={e => onEmail(e.target.value)}
+                    placeholder="jane@example.com"
+                    className={TW.input}
+                />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                <div>
+                    <label className={TW.fieldLabel}>Organization <span className="text-white/20 font-normal ml-1">(optional)</span></label>
+                    <input
+                        type="text"
+                        value={org}
+                        onChange={e => onOrg(e.target.value)}
+                        placeholder="Company or Team name"
+                        className={TW.input}
+                    />
                 </div>
-                <div style={{ flex: 1 }}>
-                    <label style={S.fieldLabel}>Email <span style={{ color: 'rgba(255,255,255,0.25)', fontWeight: 400 }}>(required)</span></label>
-                    <input type="email" value={email} onChange={e => onEmail(e.target.value)} placeholder="you@example.com" style={S.input} onFocus={focusStyle} onBlur={blurStyle} />
+                <div>
+                    <label className={TW.fieldLabel}>Relevant Links <span className="text-white/20 font-normal ml-1">(optional)</span></label>
+                    <input
+                        type="text"
+                        value={links}
+                        onChange={e => onLinks(e.target.value)}
+                        placeholder="Docs, repositories, etc."
+                        className={TW.input}
+                    />
                 </div>
             </div>
 
-            <div style={{ marginBottom: '24px' }}>
-                <label style={S.fieldLabel}>Organisation / team <span style={{ color: 'rgba(255,255,255,0.25)', fontWeight: 400 }}>(optional)</span></label>
-                <input type="text" value={org} onChange={e => onOrg(e.target.value)} placeholder="Your company or team name" style={S.input} onFocus={focusStyle} onBlur={blurStyle} />
-            </div>
-
-            <div style={{ marginBottom: '32px' }}>
-                <label style={S.fieldLabel}>Supporting links <span style={{ color: 'rgba(255,255,255,0.25)', fontWeight: 400 }}>(optional)</span></label>
-                <input type="text" value={links} onChange={e => onLinks(e.target.value)} placeholder="Figma file, GitHub issue, doc link…" style={S.input} onFocus={focusStyle} onBlur={blurStyle} />
-            </div>
-
-            <hr style={S.divider} />
-
-            <p style={S.sectionLabel}>What happens next</p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 0, marginBottom: '32px' }}>
-                {TIMELINE.map((item, i) => (
-                    <div key={item.num} style={{ display: 'flex', gap: '16px', paddingBottom: i < TIMELINE.length - 1 ? '20px' : 0, position: 'relative' }}>
-                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0 }}>
-                            <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: item.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 600, color: item.textColor, fontFamily: "'DM Sans', sans-serif" }}>
-                                {item.num}
-                            </div>
-                            {i < TIMELINE.length - 1 && (
-                                <div style={{ width: '2px', flex: 1, background: 'rgba(255,255,255,0.06)', marginTop: '4px', marginBottom: '-4px' }} />
-                            )}
-                        </div>
-                        <div style={{ paddingBottom: i < TIMELINE.length - 1 ? '4px' : 0 }}>
-                            <div style={{ fontSize: '13px', fontWeight: 500, color: '#fff', marginBottom: '3px', fontFamily: "'DM Sans', sans-serif" }}>{item.title}</div>
-                            <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.35)', lineHeight: 1.6, fontFamily: "'DM Sans', sans-serif" }}>{item.desc}</div>
-                        </div>
-                    </div>
-                ))}
-            </div>
-
-            <div style={{ display: 'flex', gap: '10px' }}>
-                <button onClick={onBack} style={S.backBtn}>← Back</button>
-                <button
-                    onClick={onSubmit} disabled={!canSubmit}
-                    style={{ ...S.primaryBtn, opacity: canSubmit ? 1 : 0.4, cursor: canSubmit ? 'pointer' : 'not-allowed' }}
-                >
-                    Submit request →
+            <div className="flex gap-3">
+                <button onClick={onBack} disabled={isSubmitting} className={TW.backBtn}><ArrowLeft size={18} /> Back</button>
+                <button onClick={onSubmit} disabled={!canSubmit || isSubmitting} className={TW.primaryBtn}>
+                    {isSubmitting ? (
+                        <><Loader2 size={18} className="animate-spin" /> Submitting...</>
+                    ) : (
+                        <>Submit Request <CheckCircle size={18} /></>
+                    )}
                 </button>
             </div>
         </div>
     );
 }
 
-function SuccessScreen({ reqId, onReset }) {
+function Scenery() {
+    const [bgImage, setBgImage] = React.useState('');
+
+    React.useEffect(() => {
+        const randomIndex = Math.floor(Math.random() * SCENERY_IMAGES.length);
+        setBgImage(SCENERY_IMAGES[randomIndex]);
+    }, []);
+
     return (
-        <div style={{ textAlign: 'center', padding: '80px 20px' }}>
-            <div style={{ fontSize: '52px', marginBottom: '20px' }}>✅</div>
-            <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#fff', fontFamily: "'Syne', sans-serif", marginBottom: '12px' }}>
-                Request submitted!
-            </h2>
-            <p style={{ fontSize: '15px', color: 'rgba(255,255,255,0.4)', lineHeight: 1.7, fontFamily: "'DM Sans', sans-serif", maxWidth: '380px', margin: '0 auto 12px' }}>
-                Your request is in the queue. The team will review it and follow up within 1–3 business days.
-            </p>
-            <div style={{ display: 'inline-block', background: 'rgba(139,92,246,0.15)', border: '1px solid rgba(139,92,246,0.3)', borderRadius: '8px', padding: '6px 20px', fontSize: '14px', color: '#b89fff', fontWeight: 600, letterSpacing: '0.05em', margin: '4px 0 8px', fontFamily: "'DM Sans', sans-serif" }}>
-                {reqId}
+        <div className="hidden lg:block fixed left-0 top-0 w-[45%] h-screen bg-[#050505] border-r border-white/5 overflow-hidden z-0">
+            {bgImage && (
+                <img
+                    src={bgImage}
+                    alt="CodeSarthi"
+                    className="absolute inset-0 w-full h-full object-cover opacity-80 animate-in fade-in duration-1000"
+                />
+            )}
+
+            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/20 to-black/90 z-10 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 pointer-events-none" />
+
+            <div className="absolute bottom-12 left-12 z-20">
+                <div className="flex items-center gap-4 mb-4">
+                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-2xl overflow-hidden bg-white/5 border border-white/10 backdrop-blur-sm p-1">
+                        <img src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1779801993/Untitled_design_3_-Photoroom_hkidic.webp" alt="CodeSarthi Logo" className="w-full h-full object-contain" />
+                    </div>
+                    <h2 className="text-[36px] font-bold text-white tracking-tight leading-none">CodeSarthi</h2>
+                </div>
+                <p className="text-[15px] text-white/50 font-medium leading-relaxed">Build, create, and inspire.<br />The unified developer ecosystem.</p>
             </div>
-            <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.25)', fontFamily: "'DM Sans', sans-serif", marginBottom: '32px' }}>
-                Save this ID to track your request status.
+        </div>
+    );
+}
+
+function SuccessScreen({ onReset }) {
+    return (
+        <div className="text-center py-24 px-5 animate-in fade-in zoom-in-95 duration-700">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-white rounded-full mb-8">
+                <CheckCircle size={40} className="text-black" />
+            </div>
+            <h2 className="text-[40px] font-bold text-white mb-4 tracking-tight leading-none">
+                Request submitted.
+            </h2>
+            <p className="text-[16px] text-white/50 leading-relaxed max-w-[380px] mx-auto mb-10 font-medium">
+                Our team has received your request and will review it shortly. We'll be in touch via email.
             </p>
-            <button onClick={onReset} style={{ ...S.primaryBtn, maxWidth: '220px', margin: '0 auto', display: 'block' }}>
-                Submit another →
+            <button
+                onClick={onReset}
+                className={`${TW.primaryBtn} max-w-[240px] mx-auto`}
+            >
+                Submit another <ArrowRight size={18} />
             </button>
+        </div>
+    );
+}
+
+function ErrorModal({ error, onClose }) {
+    if (!error) return null;
+    return (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-300">
+            <div className="bg-[#0a0a0a] border border-red-500/30 rounded-3xl p-6 max-w-[400px] w-full shadow-2xl animate-in zoom-in-95 duration-300">
+                <div className="flex items-center gap-4 mb-5">
+                    <div className="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center shrink-0">
+                        <AlertCircle size={24} className="text-red-500" />
+                    </div>
+                    <div>
+                        <h3 className="text-[18px] font-bold text-white mb-1">Submission Failed</h3>
+                        <p className="text-[14px] text-white/60 leading-relaxed">{error}</p>
+                    </div>
+                </div>
+                <button
+                    onClick={onClose}
+                    className="w-full bg-[#111111] hover:bg-white text-white hover:text-black rounded-2xl py-3.5 text-[15px] font-bold transition-all duration-300 active:scale-[0.98]"
+                >
+                    Dismiss
+                </button>
+            </div>
         </div>
     );
 }
 
 // ─── MAIN COMPONENT ───────────────────────────────────────────────────────────
 
-const RequestPortal = () => {
+const SubmitARequest = () => {
     const navigate = useNavigate();
-
     const [step, setStep] = useState(1);
     const [submitted, setSubmitted] = useState(false);
-    const [reqId, setReqId] = useState('');
     const [visible, setVisible] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState('');
 
     // Step 1
     const [requestType, setRequestType] = useState(null);
@@ -393,148 +426,115 @@ const RequestPortal = () => {
     const toggleArea = (tag) =>
         setAreas(prev => prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]);
 
-    const handleSubmit = () => {
-        // POST payload to your API here:
-        // await fetch('/api/requests', {
-        //   method: 'POST',
-        //   headers: { 'Content-Type': 'application/json' },
-        //   body: JSON.stringify({ requestType, priority, areas, title, description, outcome, deadline, scale, name, email, org, links }),
-        // });
-        const id = 'REQ-' + Math.floor(100000 + Math.random() * 900000);
-        setReqId(id);
-        setSubmitted(true);
+    const handleSubmit = async () => {
+        setIsSubmitting(true);
+        setSubmitError('');
+
+        try {
+            await axios.post(`${BASE_URL}/submit-request`, {
+                requestType,
+                priority,
+                areas,
+                title,
+                description,
+                outcome,
+                deadline,
+                scale,
+                name,
+                email,
+                org,
+                links
+            }, { withCredentials: true });
+
+            window.scrollTo(0, 0);
+            setSubmitted(true);
+        } catch (error) {
+            console.error("Error submitting request:", error);
+            setSubmitError(error.response?.data?.message || "Failed to submit request. Please try again.");
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     const resetForm = () => {
-        setStep(1); setSubmitted(false); setReqId('');
+        setStep(1); setSubmitted(false);
         setRequestType(null); setPriority(null); setAreas([]);
         setTitle(''); setDesc(''); setOutcome('');
         setDeadline(''); setScale('');
         setName(''); setEmail(''); setOrg(''); setLinks('');
+        setSubmitError('');
     };
 
     return (
-        <div style={{ minHeight: '100vh', width: '100%', background: '#050508', overflowX: 'hidden', position: 'relative' }}>
-
-            {/* Google Fonts */}
-            <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-
-            {/* Ambient blobs */}
-            <div style={{ position: 'fixed', top: '-200px', left: '50%', transform: 'translateX(-50%)', width: '900px', height: '600px', background: 'radial-gradient(ellipse at 50% 50%, rgba(139,92,246,0.07) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
-            <div style={{ position: 'fixed', bottom: 0, right: '-200px', width: '600px', height: '600px', background: 'radial-gradient(ellipse at 50% 50%, rgba(26,108,246,0.05) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
-
+        <div className="min-h-screen w-full bg-black relative font-sans selection:bg-white selection:text-black">
             <Nav />
+            <Scenery />
 
-            <div style={{ position: 'relative', zIndex: 1, maxWidth: '680px', margin: '0 auto', padding: '0 24px 120px' }}>
-
-                {/* ── HERO ── */}
-                <div
-                    style={{
-                        textAlign: 'center',
-                        paddingTop: '140px',
-                        paddingBottom: '64px',
-                        opacity: visible ? 1 : 0,
-                        transform: visible ? 'translateY(0)' : 'translateY(32px)',
-                        transition: 'opacity 0.7s ease, transform 0.7s ease',
-                    }}
-                >
-                    <div style={{
-                        display: 'inline-block',
-                        background: 'rgba(139,92,246,0.12)',
-                        border: '1px solid rgba(139,92,246,0.25)',
-                        borderRadius: '100px',
-                        padding: '6px 18px',
-                        fontSize: '11px', fontWeight: 600,
-                        color: '#b89fff', letterSpacing: '0.08em',
-                        textTransform: 'uppercase',
-                        fontFamily: "'DM Sans', sans-serif",
-                        marginBottom: '24px',
-                    }}>
-                        Request portal
+            <div className="relative z-10 w-full lg:w-[55%] lg:ml-[45%] flex flex-col min-h-screen">
+                <div className="flex-1 w-full max-w-[700px] mx-auto px-6 pt-32 pb-40">
+                    {/* Header */}
+                    <div className={`transition-all duration-1000 ease-out mb-12 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+                        <h1 className="text-[56px] md:text-[72px] font-black text-white leading-[1.1] tracking-tight mb-5">
+                            Submit a request.
+                        </h1>
+                        <p className="text-[18px] text-white/50 font-medium leading-relaxed max-w-[500px]">
+                            Feature, access, support, or integration. We track every one.
+                        </p>
                     </div>
-                    <h1 style={{
-                        fontSize: 'clamp(40px, 7vw, 68px)',
-                        fontWeight: 800,
-                        fontFamily: "'Syne', sans-serif",
-                        color: '#fff',
-                        lineHeight: 1.05,
-                        letterSpacing: '-0.03em',
-                        marginBottom: '16px',
-                    }}>
-                        What do you<br />
-                        <span style={{ color: '#8b5cf6' }}>need from us?</span>
-                    </h1>
-                    <p style={{
-                        fontSize: '17px',
-                        color: 'rgba(255,255,255,0.4)',
-                        fontFamily: "'DM Sans', sans-serif",
-                        fontWeight: 300,
-                        lineHeight: 1.7,
-                        maxWidth: '420px',
-                        margin: '0 auto',
-                    }}>
-                        Submit a request — feature, access, support, or integration. We track every one.
-                    </p>
-                </div>
 
-                {/* ── FORM CARD ── */}
-                <div
-                    style={{
-                        background: 'rgba(255,255,255,0.02)',
-                        border: '1px solid rgba(255,255,255,0.07)',
-                        borderRadius: '24px',
-                        padding: 'clamp(24px, 5vw, 48px)',
-                        opacity: visible ? 1 : 0,
-                        transform: visible ? 'translateY(0)' : 'translateY(24px)',
-                        transition: 'opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s',
-                    }}
-                >
+                    {/* Progress indicator */}
+                    {!submitted && (
+                        <div className={`transition-all duration-1000 delay-150 ${visible ? 'opacity-100' : 'opacity-0'}`}>
+                            <div className="flex items-center gap-4 mb-10">
+                                <div className="h-1 flex-1 bg-white/10 rounded-full overflow-hidden">
+                                    <div
+                                        className="h-full bg-white transition-all duration-500 ease-out rounded-full"
+                                        style={{ width: `${STEP_PROGRESS[step]}%` }}
+                                    />
+                                </div>
+                                <span className="text-[13px] font-bold text-white/40 tracking-widest uppercase">
+                                    {STEP_LABELS[step]}
+                                </span>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Form Area */}
                     {!submitted ? (
                         <>
-                            {/* Progress bar */}
-                            <div style={{ height: '3px', background: 'rgba(255,255,255,0.06)', borderRadius: '2px', marginBottom: '12px', overflow: 'hidden' }}>
-                                <div style={{ height: '100%', background: '#8b5cf6', borderRadius: '2px', width: `${STEP_PROGRESS[step]}%`, transition: 'width 0.4s ease' }} />
+                            <div className={`transition-all duration-1000 delay-300 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+                                {step === 1 && <Step1 requestType={requestType} onSelect={setRequestType} onNext={() => setStep(2)} />}
+                                {step === 2 && <Step2 priority={priority} onPriority={setPriority} areas={areas} onToggleArea={toggleArea} onBack={() => setStep(1)} onNext={() => setStep(3)} />}
+                                {step === 3 && (
+                                    <Step3
+                                        title={title} onTitle={setTitle}
+                                        description={description} onDesc={setDesc}
+                                        outcome={outcome} onOutcome={setOutcome}
+                                        deadline={deadline} onDeadline={setDeadline}
+                                        scale={scale} onScale={setScale}
+                                        onBack={() => setStep(2)} onNext={() => setStep(4)}
+                                    />
+                                )}
+                                {step === 4 && (
+                                    <Step4
+                                        name={name} onName={setName}
+                                        email={email} onEmail={setEmail}
+                                        org={org} onOrg={setOrg}
+                                        links={links} onLinks={setLinks}
+                                        onBack={() => setStep(3)} onSubmit={handleSubmit} isSubmitting={isSubmitting}
+                                    />
+                                )}
                             </div>
-                            <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)', fontFamily: "'DM Sans', sans-serif", marginBottom: '28px' }}>
-                                {STEP_LABELS[step]}
-                            </p>
-
-                            {step === 1 && (
-                                <Step1 requestType={requestType} onSelect={setRequestType} onNext={() => setStep(2)} />
-                            )}
-                            {step === 2 && (
-                                <Step2 priority={priority} onPriority={setPriority} areas={areas} onToggleArea={toggleArea} onBack={() => setStep(1)} onNext={() => setStep(3)} />
-                            )}
-                            {step === 3 && (
-                                <Step3
-                                    title={title} onTitle={setTitle}
-                                    description={description} onDesc={setDesc}
-                                    outcome={outcome} onOutcome={setOutcome}
-                                    deadline={deadline} onDeadline={setDeadline}
-                                    scale={scale} onScale={setScale}
-                                    onBack={() => setStep(2)} onNext={() => setStep(4)}
-                                />
-                            )}
-                            {step === 4 && (
-                                <Step4
-                                    name={name} onName={setName}
-                                    email={email} onEmail={setEmail}
-                                    org={org} onOrg={setOrg}
-                                    links={links} onLinks={setLinks}
-                                    onBack={() => setStep(3)} onSubmit={handleSubmit}
-                                />
-                            )}
                         </>
                     ) : (
-                        <SuccessScreen reqId={reqId} onReset={resetForm} />
+                        <SuccessScreen onReset={resetForm} />
                     )}
                 </div>
-
             </div>
 
-            <Footer />
+            <ErrorModal error={submitError} onClose={() => setSubmitError('')} />
         </div>
     );
 };
 
-export default RequestPortal;
+export default SubmitARequest;

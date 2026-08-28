@@ -119,25 +119,20 @@ const Nav = ({ ctaData }) => {
                         "Mock Interview",
                         "Developer Toolkit",
                         "Global Developers Community",
-                        "Developers Help Center",
-
                     ]}
                 />
             ),
         },
-
-
-
         {
             id: "support",
             label: "Support",
-            path: "/help-center",
+            path: "/support",
             hasDropdown: true,
             isSmall: true,
             dropdown: (
                 <Dropdown
                     title="Resources"
-                    items={["Help Center", "Feedback", "Submit a Request", "Review"]}
+                    items={["Submit a Request", "Feedback", "Review"]}
                 />
             ),
         },
@@ -307,15 +302,17 @@ const Nav = ({ ctaData }) => {
                                     {navItems.map((items) => {
                                         return (<ul key={items.id}>
                                             <div>
-                                                <div className="flex justify-between flex-col    items-center  " onClick={() => setOpenDropdownId(openDropdownId === items.id ? null : items.id)}>
+                                                <div className="flex justify-between flex-col    items-center  " onClick={() => items.hasDropdown ? setOpenDropdownId(openDropdownId === items.id ? null : items.id) : navigate(items.path)}>
 
-                                                    <div className="flex items-center justify-between w-full gap-2">
+                                                    <div className="flex items-center justify-between w-full gap-2 cursor-pointer">
                                                         <li className="text-[#ffffff] text-2xl mb-1 mt-2 " >{items.label}</li>
-                                                        <span >
-                                                            <svg className={`${openDropdownId === items.id ? "rotate-180  transition-all duration-200" : "animate-bounce"}`} width={24} height={24} viewBox="0 0 24 24">
-                                                                <path fill="#fff" d="m7 10l5 5l5-5z" />
-                                                            </svg>
-                                                        </span>
+                                                        {items.hasDropdown && (
+                                                            <span >
+                                                                <svg className={`${openDropdownId === items.id ? "rotate-180  transition-all duration-200" : "animate-bounce"}`} width={24} height={24} viewBox="0 0 24 24">
+                                                                    <path fill="#fff" d="m7 10l5 5l5-5z" />
+                                                                </svg>
+                                                            </span>
+                                                        )}
                                                     </div>
 
 
