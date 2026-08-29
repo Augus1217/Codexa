@@ -17,5 +17,6 @@ router.get("/:issueId/evidence/:submissionId", userAuth, getEvidenceSubmissionDe
 // Verification routes
 router.get("/:issueId/verification", userAuth, getLatestVerification);
 router.post("/:issueId/verification/run", userAuth, runVerification);
+router.post("/:issueId/evidence/:submissionId/resolve", userAuth, require("../controllers/evidenceSubmissionController").resolveSubmission);
 
 module.exports = router;

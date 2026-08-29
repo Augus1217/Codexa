@@ -24,6 +24,11 @@ const VerificationResultSchema = new Schema({
   contractVersion: { type: Number, required: true },
   repositoryId: { type: Schema.Types.ObjectId, ref: 'Repository', required: true },
   
+  inputHash: { type: String, required: false },
+  policyVersion: { type: String, required: false },
+  modelVersions: { type: Schema.Types.Mixed, required: false },
+  evidenceFacts: [{ type: Schema.Types.Mixed }],
+  
   status: {
     type: String,
     enum: ['VERIFIED', 'PARTIALLY_VERIFIED', 'NOT_VERIFIED', 'NEEDS_HUMAN_REVIEW', 'UNVERIFIABLE', 'FAILED'],

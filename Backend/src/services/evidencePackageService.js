@@ -3,12 +3,13 @@ const VerificationContract = require('../models/verificationContract');
 const Repository = require('../models/repository');
 const Commit = require('../models/commit');
 const githubService = require('./githubService');
+const crypto = require('crypto');
 
 /**
  * Normalizes and collects all evidence for an EvidenceSubmission.
  * Gathers authentic Git diffs, test files, repository context, and contract checkpoints.
  */
-async function collectEvidencePackage({ submissionId, issueId, artifacts = [], developerNote = '', submittedBy = null }) {
+async function collectEvidencePackage({ submissionId, issueId, artifacts = [], developerNote = '', submittedBy = null, policyVersion = 'truth-policy-v1' }) {
     // 1. Fetch Issue and Project
     const issue = await Issue.findById(issueId).populate('projectId');
     if (!issue) {
@@ -104,6 +105,9 @@ async function collectEvidencePackage({ submissionId, issueId, artifacts = [], d
                 };
             });
 
+            // Deterministic sort of files
+            commitFiles.sort((a, b) => a.filename.localeCompare(b.filename));
+
             commitsEvidence.push({
                 sha: commitPayload.sha || sha,
                 message: commitPayload.commit?.message || commitPayload.message || 'No commit message',
@@ -121,6 +125,9 @@ async function collectEvidencePackage({ submissionId, issueId, artifacts = [], d
         }
     }
 
+    // Deterministic sort of commits
+    commitsEvidence.sort((a, b) => a.sha.localeCompare(b.sha));
+
     // 5. Normalize Contract Checkpoints for AI Evaluation
     const normalizedCheckpoints = (contract.checkpoints || []).map((cp, idx) => ({
         id: cp._id ? cp._id.toString() : `cp_${idx + 1}`,
@@ -131,6 +138,8 @@ async function collectEvidencePackage({ submissionId, issueId, artifacts = [], d
         evidenceRequirements: cp.evidenceRequirements || [],
         verificationMethod: cp.verificationMethod || ''
     }));
+    
+    normalizedCheckpoints.sort((a, b) => a.id.localeCompare(b.id));
 
     // 6. Build the Final Normalized Evidence Package
     const evidencePackage = {
@@ -175,15 +184,35 @@ async function collectEvidencePackage({ submissionId, issueId, artifacts = [], d
             totalAdditions,
             totalDeletions,
             testFilesCount: testFilesSet.size,
-            changedFiles: Array.from(changedFilesSet),
-            testFiles: Array.from(testFilesSet)
+            changedFiles: Array.from(changedFilesSet).sort(),
+            testFiles: Array.from(testFilesSet).sort()
         },
         humanContext: {
             developerNote: developerNote || '',
             submittedBy: submittedBy ? submittedBy.toString() : null
         },
-        collectedAt: new Date().toISOString()
+        collectedAt: new Date().toISOString(),
+        policyVersion
     };
+
+    // Calculate Deterministic Input Hash
+    const hashPayload = {
+        issueId: evidencePackage.issue.id,
+        contractVersion: evidencePackage.contract.version,
+        commits: evidencePackage.commits.map(c => ({
+            sha: c.sha,
+            files: c.files.map(f => ({
+                filename: f.filename,
+                patchLength: f.patch.length, // Simplified diff fingerprint for stability
+                status: f.status
+            }))
+        })),
+        policyVersion
+    };
+
+    const hashString = JSON.stringify(hashPayload);
+    const inputHash = crypto.createHash('sha256').update(hashString).digest('hex');
+    evidencePackage.inputHash = inputHash;
 
     return evidencePackage;
 }

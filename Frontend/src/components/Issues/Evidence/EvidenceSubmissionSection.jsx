@@ -35,6 +35,7 @@ const EvidenceSubmissionSection = ({
     const [diffCommitSha, setDiffCommitSha] = useState(null);
     const [selectedSubmissionId, setSelectedSubmissionId] = useState(null);
     const [showMissingContractModal, setShowMissingContractModal] = useState(false);
+    const [isLedgerModalOpen, setIsLedgerModalOpen] = useState(false);
 
     const isReadyToSubmit = Boolean(hasActiveContract && isAssigned);
 
@@ -191,7 +192,7 @@ const EvidenceSubmissionSection = ({
                         </div>
 
                         <div className="space-y-4">
-                            {submissions.map((sub, sIdx) => {
+                            {submissions.slice(0, 3).map((sub, sIdx) => {
                                 const isLatest = sIdx === 0;
                                 const summary = sub.verdictSummary || {};
                                 return (
@@ -261,6 +262,16 @@ const EvidenceSubmissionSection = ({
                                     </div>
                                 );
                             })}
+
+                            {submissions.length > 3 && (
+                                <button 
+                                    onClick={() => setIsLedgerModalOpen(true)}
+                                    className="w-full mt-4 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-bold text-zinc-300 hover:text-white transition-all flex items-center justify-center gap-2"
+                                >
+                                    <Layers className="w-4 h-4" />
+                                    <span>Read More History ({submissions.length - 3} older records)</span>
+                                </button>
+                            )}
                         </div>
                     </div>
                 )}
@@ -342,6 +353,98 @@ const EvidenceSubmissionSection = ({
                                     Understood
                                 </button>
                             )}
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Truth Ledger History Modal */}
+            {isLedgerModalOpen && (
+                <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 font-sans" onClick={() => setIsLedgerModalOpen(false)}>
+                    <div className="bg-[#09090b] border border-white/[0.1] w-full max-w-3xl rounded-2xl shadow-2xl p-6 flex flex-col max-h-[85vh]" onClick={e => e.stopPropagation()}>
+                        <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/5 shrink-0">
+                            <div>
+                                <h3 className="text-lg font-bold text-white tracking-tight">Full Truth Ledger History</h3>
+                                <p className="text-xs text-zinc-400 mt-1">Immutable historical claims for this issue</p>
+                            </div>
+                            <button 
+                                onClick={() => setIsLedgerModalOpen(false)}
+                                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+                            >
+                                <X className="w-4 h-4" />
+                            </button>
+                        </div>
+                        
+                        <div className="overflow-y-auto pr-2 space-y-4">
+                            {submissions.map((sub, sIdx) => {
+                                const summary = sub.verdictSummary || {};
+                                return (
+                                    <div 
+                                        key={sub._id} 
+                                        className="bg-[#0a0a0a] border border-white/[0.06] hover:border-white/[0.12] rounded-xl p-4.5 transition-all space-y-3"
+                                    >
+                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                            <div className="flex items-center gap-3 flex-wrap">
+                                                {getStatusDisplay(sub.status)}
+                                                <span className="text-xs text-zinc-400 font-mono font-bold bg-white/5 px-2 py-0.5 rounded">
+                                                    Contract v{sub.contractVersion}
+                                                </span>
+                                                {summary.totalCheckpoints > 0 && (
+                                                    <span className="text-xs font-mono font-bold text-white bg-white/5 border border-white/10 px-2 py-0.5 rounded">
+                                                        {summary.verifiedCount} / {summary.totalCheckpoints} Checkpoints Verified
+                                                    </span>
+                                                )}
+                                            </div>
+
+                                            <div className="flex items-center gap-2">
+                                                <button
+                                                    onClick={() => setSelectedSubmissionId(sub._id)}
+                                                    className="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-black hover:bg-zinc-200 transition-colors inline-flex items-center gap-1.5 shadow-sm"
+                                                >
+                                                    <FileText className="w-3.5 h-3.5" />
+                                                    <span>View Report</span>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        {summary.summary ? (
+                                            <p className="text-xs text-zinc-300 leading-relaxed bg-white/[0.02] p-2.5 rounded-lg border border-white/[0.04]">
+                                                {summary.summary}
+                                            </p>
+                                        ) : sub.notes ? (
+                                            <p className="text-xs text-zinc-400 italic">
+                                                "{sub.notes}"
+                                            </p>
+                                        ) : null}
+
+                                        <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-white/[0.03]">
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <span className="text-[11px] text-zinc-500 font-semibold">Commits:</span>
+                                                {(sub.artifacts || []).map((art, aIdx) => (
+                                                    <button
+                                                        key={aIdx}
+                                                        onClick={() => {
+                                                            setIsLedgerModalOpen(false);
+                                                            setDiffCommitSha(art.sha);
+                                                        }}
+                                                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white transition-colors"
+                                                    >
+                                                        <GitCommit className="w-3.5 h-3.5 text-zinc-400" />
+                                                        <span>{art.sha.substring(0, 7)}</span>
+                                                        <ExternalLink className="w-2.5 h-2.5 text-zinc-500" />
+                                                    </button>
+                                                ))}
+                                            </div>
+
+                                            <div className="text-right text-[11px] text-zinc-500 flex items-center gap-2">
+                                                <span>{sub.submittedBy?.firstName} {sub.submittedBy?.lastName}</span>
+                                                <span>•</span>
+                                                <span>{new Date(sub.createdAt).toLocaleString()}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </div>
                 </div>

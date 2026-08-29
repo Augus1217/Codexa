@@ -108,12 +108,23 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
 
                         let isGitHubNotification = false;
                         let notificationData = null;
+                        
+                        let isProjectNotification = false;
+                        let projectNotificationData = null;
+
                         if (items?.content && items.content.startsWith('[GITHUB_NOTIFICATION]:')) {
                             isGitHubNotification = true;
                             try {
                                 notificationData = JSON.parse(items.content.substring('[GITHUB_NOTIFICATION]:'.length));
                             } catch (e) {
                                 console.error("Failed to parse GitHub notification data", e);
+                            }
+                        } else if (items?.content && items.content.startsWith('[PROJECT_NOTIFICATION]:')) {
+                            isProjectNotification = true;
+                            try {
+                                projectNotificationData = JSON.parse(items.content.substring('[PROJECT_NOTIFICATION]:'.length));
+                            } catch (e) {
+                                console.error("Failed to parse Project notification data", e);
                             }
                         }
 
@@ -146,6 +157,49 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
                                                     Copy
                                                 </button>
                                             </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        }
+                        
+                        if (isProjectNotification) {
+                            const isVerification = projectNotificationData?.type === 'VERIFICATION_COMPLETED';
+                            const bgColor = isVerification ? 'from-emerald-500/10 to-teal-500/10' : 'from-indigo-500/10 to-blue-500/10';
+                            const borderColor = isVerification ? 'border-emerald-500/30' : 'border-indigo-500/30';
+                            const iconBgColor = isVerification ? 'bg-emerald-500/20 border-emerald-500/30 text-emerald-400' : 'bg-indigo-500/20 border-indigo-500/30 text-indigo-400';
+                            const labelBgColor = isVerification ? 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20' : 'text-indigo-400 bg-indigo-400/10 border-indigo-400/20';
+                            const highlightText = isVerification ? 'text-emerald-300' : 'text-indigo-300';
+                            
+                            return (
+                                <div key={items?._id} className="w-full flex justify-center my-4 font-poppins px-4">
+                                    <div className={`w-full max-w-md bg-gradient-to-r ${bgColor} border ${borderColor} rounded-2xl p-4 shadow-xl backdrop-blur-sm flex items-start gap-4`}>
+                                        <div className={`flex-shrink-0 w-10 h-10 rounded-xl ${iconBgColor} flex items-center justify-center`}>
+                                            {isVerification ? (
+                                                <svg className="w-5 h-5 animate-pulse" viewBox="0 0 24 24" fill="currentColor">
+                                                    <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1.177-7.86l-2.765-2.767L7 12.431l3.118 3.121a1 1 0 001.414 0l5.952-5.95-1.062-1.062-5.6 5.6z" />
+                                                </svg>
+                                            ) : (
+                                                <svg className="w-5 h-5 animate-pulse" viewBox="0 0 24 24" fill="currentColor">
+                                                    <path d="M11 20H13V22H11V20ZM12 2C16.9706 2 21 6.04348 21 11V17H23V19H1V17H3V11C3 6.04348 7.02944 2 12 2ZM19 17V11C19 7.14014 15.8599 4 12 4C8.14014 4 5 7.14014 5 11V17H19Z" />
+                                                </svg>
+                                            )}
+                                        </div>
+                                        <div className="flex-1 space-y-2">
+                                            <div className="flex items-center justify-between">
+                                                <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border ${labelBgColor}`}>
+                                                    {isVerification ? "Verification Result" : "Project Announcement"}
+                                                </span>
+                                                <span className="text-[9px] text-zinc-500 font-mono">
+                                                    {new Date(items.createdAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true })}
+                                                </span>
+                                            </div>
+                                            <p className="text-xs font-medium text-zinc-300 leading-relaxed">
+                                                <span className="text-white font-bold">{projectNotificationData?.title || (isVerification ? "Verification Completed" : "New Announcement")}</span> for <span className={`${highlightText} font-bold`}>"{projectNotificationData?.projectName || "Project"}"</span>.
+                                            </p>
+                                            <p className="text-[11px] text-zinc-400 leading-relaxed italic border-l-2 border-white/10 pl-2">
+                                                "{projectNotificationData?.message || "Check the project dashboard for details."}"
+                                            </p>
                                         </div>
                                     </div>
                                 </div>

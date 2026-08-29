@@ -185,3 +185,47 @@ exports.runVerification = async (req, res) => {
         res.status(500).json({ error: "Internal server error" });
     }
 };
+
+exports.resolveSubmission = async (req, res) => {
+    try {
+        const { issueId, submissionId } = req.params;
+        const { status, note } = req.body; // status could be 'VERIFIED' or 'FAILED'
+
+        if (!['VERIFIED', 'FAILED'].includes(status)) {
+            return res.status(400).json({ error: "Invalid resolution status" });
+        }
+
+        const submission = await EvidenceSubmission.findById(submissionId);
+        if (!submission) return res.status(404).json({ error: "Submission not found" });
+
+        submission.status = status;
+        if (!submission.verdictSummary) {
+            submission.verdictSummary = {};
+        }
+        submission.verdictSummary.overallStatus = status;
+        submission.verdictSummary.summary = note || `Manually resolved as ${status} by user.`;
+        
+        await submission.save();
+
+        // Also update Issue verificationStatus if it was VERIFIED
+        if (status === 'VERIFIED') {
+            await Issue.findByIdAndUpdate(issueId, {
+                verificationStatus: 'VERIFIED',
+                lastVerifiedAt: new Date()
+            });
+        }
+
+        // If there's an associated VerificationResult, we should probably update it too
+        if (submission.verificationResultId) {
+            await VerificationResult.findByIdAndUpdate(submission.verificationResultId, {
+                status: status,
+                summary: submission.verdictSummary.summary
+            });
+        }
+
+        res.json({ success: true, message: `Submission manually marked as ${status}` });
+    } catch (error) {
+        console.error("Resolve submission error:", error);
+        res.status(500).json({ error: "Internal server error" });
+    }
+};

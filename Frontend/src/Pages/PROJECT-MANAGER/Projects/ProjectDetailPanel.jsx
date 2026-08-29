@@ -9,6 +9,7 @@ import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
 import ProjectLinksModal from './ProjectLinksModal';
 import ProjectDashboard from './ProjectDashboard';
+import ProjectNotificationsPage from './Notifications/ProjectNotificationsPage';
 
 const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId }) => {
     const dispatch = useDispatch();
@@ -520,6 +521,15 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     )}
                 </button>
                 <button
+                    onClick={() => setActiveTab('notifications')}
+                    className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'notifications' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
+                >
+                    Notifications
+                    {activeTab === 'notifications' && (
+                        <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
+                    )}
+                </button>
+                <button
                     onClick={() => setActiveTab('settings')}
                     className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'settings' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
                 >
@@ -551,6 +561,14 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                         initialIssueId={initialIssueId}
                         projectTitle={project?.title}
                         teamName={project?.teamName || 'Independent'}
+                    />
+                </div>
+            ) : activeTab === 'notifications' ? (
+                <div className="bg-[#0a0a0a] border border-white/5 rounded-3xl overflow-hidden min-h-[500px]">
+                    <ProjectNotificationsPage 
+                        teamId={teamId}
+                        projectId={projectId}
+                        myRole={myRole}
                     />
                 </div>
             ) : (

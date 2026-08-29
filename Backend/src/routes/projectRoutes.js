@@ -19,6 +19,21 @@ const {
   listIssues
 } = require('../controllers/issueController');
 
+const {
+  getCommunications,
+  createCommunication,
+  votePoll,
+  getPollResults,
+  updateCommunication,
+  deleteCommunication
+} = require('../controllers/projectCommunicationController');
+
+const {
+  getNotifications,
+  markAsRead,
+  markAllAsRead
+} = require('../controllers/projectNotificationController');
+
 // Protect all project routes with membership middleware
 router.use(requireTeamMembership);
 
@@ -33,6 +48,19 @@ router.post('/:projectId/notify-leader', notifyLeaderToLink);
 // Issue endpoints tied to projects
 router.post('/:projectId/issues', createIssue);
 router.get('/:projectId/issues', listIssues);
+
+// Communication endpoints
+router.get('/:projectId/communication', getCommunications);
+router.post('/:projectId/communication', createCommunication);
+router.patch('/:projectId/communication/:id', updateCommunication);
+router.delete('/:projectId/communication/:id', deleteCommunication);
+router.post('/:projectId/communication/:id/vote', votePoll);
+router.get('/:projectId/communication/:id/results', getPollResults);
+
+// Notification endpoints
+router.get('/:projectId/notifications', getNotifications);
+router.post('/:projectId/notifications/read-all', markAllAsRead);
+router.post('/:projectId/notifications/:id/read', markAsRead);
 
 router.get(
   "/github/install",

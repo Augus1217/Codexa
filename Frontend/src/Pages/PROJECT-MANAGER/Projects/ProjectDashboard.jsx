@@ -190,14 +190,23 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
     const contributorData = useMemo(() => {
         if (!commits || commits.length === 0) return [];
         const countsByAuthor = {};
+        const originalNames = {};
         
         commits.forEach(c => {
-            const name = c.author?.name || c.author?.username || 'Unknown';
-            countsByAuthor[name] = (countsByAuthor[name] || 0) + 1;
+            const rawName = c.author?.name || c.author?.username || 'Unknown';
+            // Normalize: lower case and remove spaces to group "Vineet Chandel", "VINEETCHANDEL" together
+            const normalizedKey = rawName.toLowerCase().replace(/\s+/g, '');
+            
+            // Store a readable display name (prefer one with spaces if available)
+            if (!originalNames[normalizedKey] || (rawName.includes(' ') && !originalNames[normalizedKey].includes(' '))) {
+                originalNames[normalizedKey] = rawName;
+            }
+
+            countsByAuthor[normalizedKey] = (countsByAuthor[normalizedKey] || 0) + 1;
         });
 
         return Object.keys(countsByAuthor)
-            .map(author => ({ author, pushes: countsByAuthor[author] }))
+            .map(key => ({ author: originalNames[key], pushes: countsByAuthor[key] }))
             .sort((a, b) => b.pushes - a.pushes) // highest first
             .slice(0, 5); // top 5 contributors
     }, [commits]);

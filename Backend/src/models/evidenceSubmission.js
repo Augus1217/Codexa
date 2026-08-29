@@ -35,6 +35,8 @@ const EvidenceSubmissionSchema = new Schema({
   evidencePackage: { type: Schema.Types.Mixed, default: null },
   verificationResultId: { type: Schema.Types.ObjectId, ref: 'VerificationResult', default: null },
   verificationRunId: { type: String, default: null },
+  inputHash: { type: String, default: null },
+  snapshot: { type: Schema.Types.Mixed, default: null },
   notes: { type: String, maxlength: 2000, default: '' },
   verdictSummary: {
     overallStatus: { type: String, default: null },

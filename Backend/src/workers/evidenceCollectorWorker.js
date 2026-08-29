@@ -4,6 +4,7 @@ const EvidenceSubmission = require('../models/evidenceSubmission');
 const VerificationResult = require('../models/verificationResult');
 const { collectEvidencePackage } = require('../services/evidencePackageService');
 const { verifyEvidence } = require('../services/verificationEngine');
+const { dispatchEvent } = require('../services/notificationDispatcher');
 
 // Initialize the worker
 const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
@@ -31,39 +32,65 @@ const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
             submittedBy: submission.submittedBy
         });
 
-        // 4. Mark as ANALYZING
+        // Save immutable snapshot and hash
+        submission.snapshot = evidencePackage;
+        submission.inputHash = evidencePackage.inputHash;
+
+        // 4. Check for idempotency/cached verification result
+        let verdictData = null;
+        let isCached = false;
+        if (evidencePackage.inputHash) {
+            const cachedResult = await VerificationResult.findOne({ inputHash: evidencePackage.inputHash }).sort({ createdAt: -1 });
+            if (cachedResult) {
+                console.log(`[EvidenceCollectorWorker] Found cached verification result for inputHash ${evidencePackage.inputHash}. Skipping AI passes.`);
+                verdictData = cachedResult.toObject();
+                isCached = true;
+            }
+        }
+
+        // 5. Mark as ANALYZING
         submission.status = 'ANALYZING';
-        submission.evidencePackage = evidencePackage;
+        submission.evidencePackage = evidencePackage; // Keep for backwards compatibility
         await submission.save();
 
-        // 5. Execute Multi-Pass Verification Engine
-        console.log(`[EvidenceCollectorWorker] Running multi-pass verification engine for submission ${submissionId}...`);
-        const verdictData = await verifyEvidence(evidencePackage);
+        // 6. Execute Multi-Pass Verification Engine if not cached
+        if (!isCached) {
+            console.log(`[EvidenceCollectorWorker] Running multi-pass verification engine for submission ${submissionId}...`);
+            verdictData = await verifyEvidence(evidencePackage);
+        }
 
-        // 6. Save Immutable Verification Result Record
-        const verificationResult = new VerificationResult({
-            issueId: submission.issueId,
-            submissionId: submission._id,
-            contractId: submission.contractId,
-            contractVersion: submission.contractVersion,
-            repositoryId: submission.repositoryId,
-            status: verdictData.status,
-            confidence: verdictData.confidence,
-            summary: verdictData.summary,
-            pass1_intent: verdictData.pass1_intent,
-            pass2_behavior: verdictData.pass2_behavior,
-            pass3_adversarial: verdictData.pass3_adversarial,
-            pass4_testReality: verdictData.pass4_testReality,
-            pass5_consistency: verdictData.pass5_consistency,
-            pass6_scopeAndRegression: verdictData.pass6_scopeAndRegression,
-            checkpointVerdicts: verdictData.checkpointVerdicts,
-            stats: verdictData.stats,
-            executedAt: new Date()
-        });
+        // 7. Save Immutable Verification Result Record (or reuse if cached)
+        let savedResult;
+        if (isCached) {
+            savedResult = verdictData;
+        } else {
+            const verificationResult = new VerificationResult({
+                issueId: submission.issueId,
+                submissionId: submission._id,
+                contractId: submission.contractId,
+                contractVersion: submission.contractVersion,
+                repositoryId: submission.repositoryId,
+                status: verdictData.status,
+                confidence: verdictData.confidence,
+                summary: verdictData.summary,
+                pass1_intent: verdictData.pass1_intent,
+                pass2_behavior: verdictData.pass2_behavior,
+                pass3_adversarial: verdictData.pass3_adversarial,
+                pass4_testReality: verdictData.pass4_testReality,
+                pass5_consistency: verdictData.pass5_consistency,
+                pass6_scopeAndRegression: verdictData.pass6_scopeAndRegression,
+                checkpointVerdicts: verdictData.checkpointVerdicts,
+                stats: verdictData.stats,
+                inputHash: verdictData.inputHash,
+                policyVersion: verdictData.policyVersion,
+                modelVersions: verdictData.modelVersions,
+                evidenceFacts: verdictData.evidenceFacts,
+                executedAt: new Date()
+            });
+            savedResult = await verificationResult.save();
+        }
 
-        const savedResult = await verificationResult.save();
-
-        // 7. Update Submission with final Verdict
+        // 8. Update Submission with final Verdict
         submission.status = verdictData.status;
         submission.verificationResultId = savedResult._id;
         submission.verdictSummary = {
@@ -76,7 +103,7 @@ const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
 
         await submission.save();
 
-        // 8. Update Issue with the Verification Status
+        // 9. Update Issue with the Verification Status
         const Issue = require('../models/issue');
         await Issue.findByIdAndUpdate(submission.issueId, {
             verificationStatus: verdictData.status,
@@ -84,6 +111,35 @@ const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
         });
 
         console.log(`[EvidenceCollectorWorker] Verification finished for submission ${submissionId}. Verdict: ${verdictData.status} (${verdictData.stats.verifiedCount}/${verdictData.stats.totalCheckpoints} verified)`);
+
+        // Dispatch domain event for project notifications
+        const submissionObj = await EvidenceSubmission.findById(submissionId).populate({
+            path: 'issueId',
+            populate: [
+                { path: 'assignedTo', select: 'firstName lastName' },
+                { path: 'projectId', select: 'title' }
+            ]
+        });
+        if (submissionObj && submissionObj.issueId) {
+            let assigneeName = 'Unassigned';
+            if (submissionObj.issueId.assignedTo) {
+                assigneeName = `${submissionObj.issueId.assignedTo.firstName} ${submissionObj.issueId.assignedTo.lastName}`.trim();
+            }
+            const projectId = submissionObj.issueId.projectId._id || submissionObj.issueId.projectId;
+            const projectTitle = submissionObj.issueId.projectId.title || '';
+
+            await dispatchEvent("VERIFICATION_COMPLETED", {
+                submissionId: submissionObj._id,
+                issueId: submissionObj.issueId._id,
+                projectId: projectId,
+                projectTitle: projectTitle,
+                status: verdictData.status,
+                stats: verdictData.stats,
+                summary: verdictData.summary,
+                issueTitle: submissionObj.issueId.title,
+                assigneeName: assigneeName
+            });
+        }
 
         return {
             submissionId: submission._id,
@@ -93,9 +149,14 @@ const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
 
     } catch (error) {
         console.error(`[EvidenceCollectorWorker] Error processing submission ${submissionId}:`, error);
+        
+        // Handle gracefully, defer to VERIFICATION_UNAVAILABLE or FAILED
+        const status = error.message.includes('timeout') ? 'UNVERIFIABLE' : 'FAILED';
+        
         await EvidenceSubmission.findByIdAndUpdate(submissionId, { 
-            status: 'FAILED',
-            'verdictSummary.summary': error.message
+            status,
+            'verdictSummary.summary': 'Worker failed: ' + error.message,
+            'verdictSummary.overallStatus': status
         });
         throw error;
     }

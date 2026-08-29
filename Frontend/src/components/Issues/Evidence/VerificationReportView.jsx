@@ -61,6 +61,25 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
     const submission = submissionData?.submission;
     const result = submissionData?.verificationResult;
 
+    const handleManualResolve = async (status) => {
+        try {
+            const res = await axios.post(
+                `${BASE_URL}/issues/${issueId}/evidence/${submissionId}/resolve`,
+                { status, note: `Manually marked as ${status} by human reviewer.` },
+                { withCredentials: true }
+            );
+            if (res.data?.success) {
+                fetchSubmissionDetails();
+                if (onResubmit) { // Optionally trigger refresh on parent
+                    onResubmit(); // This just triggers a refresh in EvidenceSubmissionSection depending on how it's used
+                }
+            }
+        } catch (err) {
+            console.error("Failed to manually resolve:", err);
+            setError(err.response?.data?.error || "Failed to resolve submission manually");
+        }
+    };
+
     const getVerdictBadge = (status) => {
         switch (status) {
             case 'VERIFIED':
@@ -455,6 +474,24 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                             </div>
                             
                             <div className="flex items-center gap-2">
+                                {(submission?.status === 'NEEDS_HUMAN_REVIEW' || submission?.status === 'NEEDS_REVIEW' || submission?.status === 'FAILED' || submission?.status === 'QUEUED' || submission?.status === 'ANALYZING') && (
+                                    <>
+                                        <button
+                                            onClick={() => handleManualResolve('FAILED')}
+                                            className="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-bold px-4 py-2 rounded-xl text-xs transition-colors border border-rose-500/20"
+                                            title="Manually override and reject this submission"
+                                        >
+                                            Force Reject
+                                        </button>
+                                        <button
+                                            onClick={() => handleManualResolve('VERIFIED')}
+                                            className="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 font-bold px-4 py-2 rounded-xl text-xs transition-colors border border-emerald-500/20"
+                                            title="Manually override and approve this submission"
+                                        >
+                                            Force Verify
+                                        </button>
+                                    </>
+                                )}
                                 {onResubmit && (
                                     <button
                                         onClick={onResubmit}
