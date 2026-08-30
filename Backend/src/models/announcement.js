@@ -1,13 +1,31 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
-const ProjectCommunicationSchema = new Schema(
+const AnnouncementSchema = new Schema(
   {
+    teamId: {
+      type: Schema.Types.ObjectId,
+      ref: "Team",
+      required: true,
+      index: true,
+    },
+    scope: {
+      type: String,
+      enum: ["TEAM", "PROJECT"],
+      required: true,
+    },
     projectId: {
       type: Schema.Types.ObjectId,
       ref: "Project",
-      required: true,
       index: true,
+      // Required only if scope is PROJECT
+      validate: {
+        validator: function (v) {
+          if (this.scope === "PROJECT") return v != null;
+          return true;
+        },
+        message: "projectId is required when scope is PROJECT",
+      }
     },
     authorId: {
       type: Schema.Types.ObjectId,
@@ -16,7 +34,7 @@ const ProjectCommunicationSchema = new Schema(
     },
     type: {
       type: String,
-      enum: ["ANNOUNCEMENT", "POLL", "RICH_MESSAGE"],
+      enum: ["ANNOUNCEMENT", "POLL"],
       required: true,
     },
     title: {
@@ -66,4 +84,9 @@ const ProjectCommunicationSchema = new Schema(
   }
 );
 
-module.exports = mongoose.model("ProjectCommunication", ProjectCommunicationSchema);
+// Indexes for efficient querying
+AnnouncementSchema.index({ teamId: 1, scope: 1 });
+AnnouncementSchema.index({ teamId: 1, projectId: 1 });
+AnnouncementSchema.index({ publishedAt: -1 });
+
+module.exports = mongoose.model("Announcement", AnnouncementSchema);

@@ -6,6 +6,7 @@ import { TeamChatContext } from './TeamChatContext';
 export const TeamChatProvider = ({ children }) => {
   const [activeTeamId, setActiveTeamId] = useState(null);
   const [activeConversationId, setActiveConversationId] = useState(null);
+  const [activeView, setActiveView] = useState('chat'); // 'chat' or 'announcements'
   const [teamWorkspace, setTeamWorkspace] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -31,6 +32,7 @@ export const TeamChatProvider = ({ children }) => {
       return;
     }
     setActiveTeamId(teamId);
+    setActiveView('chat');
     const workspace = await fetchWorkspace(teamId);
     if (workspace && workspace.generalConversationId) {
       setActiveConversationId(workspace.generalConversationId);
@@ -45,12 +47,14 @@ export const TeamChatProvider = ({ children }) => {
 
   const setActiveConversation = (convoId) => {
     setActiveConversationId(convoId);
+    setActiveView('chat');
   };
 
   const exitTeamMode = () => {
     setActiveTeamId(null);
     setActiveConversationId(null);
     setTeamWorkspace(null);
+    setActiveView('chat');
   };
 
   return (
@@ -60,6 +64,8 @@ export const TeamChatProvider = ({ children }) => {
         activeConversationId,
         teamWorkspace,
         loading,
+        activeView,
+        setActiveView,
         setActiveTeam,
         setActiveConversation,
         exitTeamMode,

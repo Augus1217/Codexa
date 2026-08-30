@@ -320,7 +320,7 @@ export default function ChatSidebar({
                     : `relative flex-shrink-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                           isCollapsed ? "w-16" : "w-72"
                       }`
-            } flex flex-col h-full bg-[#0d0d0f]/95 backdrop-blur-3xl border-r border-white/[0.08] z-50 overflow-hidden`}
+            } flex flex-col h-full bg-[#0d0d0f]/95 backdrop-blur-3xl border-r border-white/[0.08] ${isMobile ? 'z-50' : 'z-10'} overflow-hidden`}
         >
             {/* COLLAPSED CONTENT (Desktop only) */}
             {!isMobile && (

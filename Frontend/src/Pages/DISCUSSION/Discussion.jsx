@@ -16,6 +16,7 @@ import { useTeamChat } from './TeamChatContext'
 import CollapsedChatRail from './CollapsedChatRail'
 import TeamWorkspacePanel from './TeamWorkspacePanel'
 import { useSocket } from '../../socket/SocketContext'
+import AnnouncementsHub from './Announcements'
 
 const DiscussionContent = () => {
   const [forwardTabOpen, setForwardTabOpen] = useState(false);
@@ -31,6 +32,7 @@ const DiscussionContent = () => {
   const { 
     activeTeamId, 
     activeConversationId, 
+    activeView,
     teamWorkspace, 
     refreshWorkspace, 
     exitTeamMode, 
@@ -195,9 +197,11 @@ const DiscussionContent = () => {
             {activeTeamId && <TeamWorkspacePanel />}
           </div>
 
-          {/* Chat area */}
-          <div className={` ${activeConversationId || selectedChatUser?.info?.type === "saved_messages" ? "flex" : "hidden md:flex"} flex-1 h-full sm:relative bg-black rounded-2xl bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:40px_40px] flex justify-center items-center flex-col`}>
-            {activeConversationId || selectedChatUser?.info?.type === "saved_messages" ? (
+          {/* Chat area or Announcements area */}
+          <div className={` ${activeConversationId || activeView === 'announcements' || selectedChatUser?.info?.type === "saved_messages" ? "flex" : "hidden md:flex"} flex-1 h-full sm:relative bg-black rounded-2xl bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:40px_40px] flex justify-center items-center flex-col overflow-hidden`}>
+            {activeView === 'announcements' && activeTeamId ? (
+              <AnnouncementsHub />
+            ) : activeConversationId || selectedChatUser?.info?.type === "saved_messages" ? (
               <ChatArea 
                 newConvoFinded={newConvoFinded} 
                 setNewConvoFinded={setNewConvoFinded} 

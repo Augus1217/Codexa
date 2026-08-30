@@ -19,14 +19,7 @@ const {
   listIssues
 } = require('../controllers/issueController');
 
-const {
-  getCommunications,
-  createCommunication,
-  votePoll,
-  getPollResults,
-  updateCommunication,
-  deleteCommunication
-} = require('../controllers/projectCommunicationController');
+
 
 const {
   getNotifications,
@@ -49,13 +42,7 @@ router.post('/:projectId/notify-leader', notifyLeaderToLink);
 router.post('/:projectId/issues', createIssue);
 router.get('/:projectId/issues', listIssues);
 
-// Communication endpoints
-router.get('/:projectId/communication', getCommunications);
-router.post('/:projectId/communication', createCommunication);
-router.patch('/:projectId/communication/:id', updateCommunication);
-router.delete('/:projectId/communication/:id', deleteCommunication);
-router.post('/:projectId/communication/:id/vote', votePoll);
-router.get('/:projectId/communication/:id/results', getPollResults);
+
 
 // Notification endpoints
 router.get('/:projectId/notifications', getNotifications);

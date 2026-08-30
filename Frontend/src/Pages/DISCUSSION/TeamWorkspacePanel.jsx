@@ -9,6 +9,8 @@ const TeamWorkspacePanel = () => {
   const { 
     teamWorkspace, 
     activeConversationId, 
+    activeView,
+    setActiveView,
     setActiveConversation, 
     exitTeamMode,
     refreshWorkspace
@@ -149,13 +151,26 @@ const TeamWorkspacePanel = () => {
       {/* Workspace Menu List */}
       <div className="flex-1 overflow-y-auto p-2 flex flex-col gap-4 scrollbar-none">
         
-        {/* Pinned General Chat */}
+        {/* Pinned General Chat & Announcements */}
         <div className="flex flex-col gap-1">
           <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-600 px-2">Pinned</span>
+          
+          <button
+            onClick={() => setActiveView('announcements')}
+            className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm transition-all text-left
+              ${activeView === 'announcements' 
+                ? 'bg-white/10 text-white font-semibold' 
+                : 'text-zinc-400 hover:text-white hover:bg-white/5'}
+            `}
+          >
+            <MessageSquare className="w-4 h-4 text-zinc-500 shrink-0" />
+            <span className="truncate">Announcements</span>
+          </button>
+
           <button
             onClick={() => setActiveConversation(generalConversationId)}
             className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm transition-all text-left
-              ${activeConversationId === generalConversationId 
+              ${activeView === 'chat' && activeConversationId === generalConversationId 
                 ? 'bg-white/10 text-white font-semibold' 
                 : 'text-zinc-400 hover:text-white hover:bg-white/5'}
             `}

@@ -3,9 +3,9 @@ const Schema = mongoose.Schema;
 
 const PollResponseSchema = new Schema(
   {
-    communicationId: {
+    announcementId: {
       type: Schema.Types.ObjectId,
-      ref: "ProjectCommunication",
+      ref: "Announcement",
       required: true,
       index: true,
     },
@@ -16,7 +16,7 @@ const PollResponseSchema = new Schema(
     },
     selectedOptions: [
       {
-        type: Schema.Types.ObjectId, // Refers to the option _id in ProjectCommunication.poll.options
+        type: Schema.Types.ObjectId, // Refers to the option _id in Announcement.poll.options
         required: true,
       }
     ]
@@ -27,6 +27,6 @@ const PollResponseSchema = new Schema(
 );
 
 // Ensure a user can only vote once per poll
-PollResponseSchema.index({ communicationId: 1, userId: 1 }, { unique: true });
+PollResponseSchema.index({ announcementId: 1, userId: 1 }, { unique: true });
 
 module.exports = mongoose.model("PollResponse", PollResponseSchema);

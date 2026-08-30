@@ -6,6 +6,7 @@ const analyticsRoutes = require('./analyticsRoutes');
 const { userAuth } = require('../middlewares/userAuth');
 const { requireTeamMembership, requireTeamLeader } = require('../middleware/team');
 const rateLimit = require('express-rate-limit');
+const announcementRoutes = require('./announcementRoutes');
 
 const {
   createTeam,
@@ -64,5 +65,6 @@ router.post('/:teamId/logo/upload', requireTeamMembership, requireTeamLeader, up
 router.use('/:teamId/projects', projectRoutes);
 router.use('/:teamId/issues', requireTeamMembership, issueRoutes);
 router.use('/:teamId/analytics', requireTeamMembership, analyticsRoutes);
+router.use('/:teamId/announcements', announcementRoutes);
 
 module.exports = router;

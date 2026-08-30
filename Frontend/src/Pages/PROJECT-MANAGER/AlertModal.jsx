@@ -4,14 +4,18 @@ const AlertModal = ({ isOpen, onClose, title, message, type = 'info' }) => {
     if (!isOpen) return null;
 
     const getThemeConfig = () => {
+        // Base styling for the dark minimal theme
+        const base = {
+            modalBg: 'bg-[#0a0a0a]',
+            border: 'border border-white/10',
+            buttonBg: 'bg-white text-black hover:bg-zinc-200 active:bg-zinc-300',
+            bgIcon: 'bg-white/5 border border-white/10 text-white',
+        };
+
         switch (type) {
             case 'success':
                 return {
-                    accent: 'from-emerald-500 to-teal-500',
-                    border: 'border-emerald-500/30',
-                    modalBg: 'bg-[#0a0a0a]',
-                    bgIcon: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400',
-                    buttonBg: 'bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white shadow-[0_0_15px_rgba(16,185,129,0.25)]',
+                    ...base,
                     defaultTitle: 'Success',
                     icon: (
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -21,11 +25,8 @@ const AlertModal = ({ isOpen, onClose, title, message, type = 'info' }) => {
                 };
             case 'error':
                 return {
-                    accent: 'from-red-500 to-rose-600',
-                    border: 'border-red-500/30',
-                    modalBg: 'bg-[#0a0a0a]',
-                    bgIcon: 'bg-red-500/10 border-red-500/20 text-red-400',
-                    buttonBg: 'bg-red-600 hover:bg-red-500 active:bg-red-700 text-white shadow-[0_0_15px_rgba(239,68,68,0.25)]',
+                    ...base,
+                    bgIcon: 'bg-red-500/10 border border-red-500/20 text-red-400', // Slight red tint for error icon
                     defaultTitle: 'Error',
                     icon: (
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -35,11 +36,7 @@ const AlertModal = ({ isOpen, onClose, title, message, type = 'info' }) => {
                 };
             case 'github':
                 return {
-                    accent: 'from-white to-zinc-400',
-                    border: 'border-white/[0.06]',
-                    modalBg: 'bg-[#000000]',
-                    bgIcon: 'bg-[#0a0a0a] border-white/[0.1] text-white',
-                    buttonBg: 'bg-[#0a0a0a] border border-white/[0.1] hover:bg-white/[0.05] active:bg-white/[0.1] text-white shadow-[0_0_15px_rgba(255,255,255,0.05)]',
+                    ...base,
                     defaultTitle: 'GitHub Connection',
                     icon: (
                         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
@@ -49,11 +46,7 @@ const AlertModal = ({ isOpen, onClose, title, message, type = 'info' }) => {
                 };
             default: // info
                 return {
-                    accent: 'from-blue-500 to-indigo-600',
-                    border: 'border-blue-500/30',
-                    modalBg: 'bg-[#0a0a0a]',
-                    bgIcon: 'bg-blue-500/10 border-blue-500/20 text-blue-400',
-                    buttonBg: 'bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white shadow-[0_0_15px_rgba(59,130,246,0.25)]',
+                    ...base,
                     defaultTitle: 'Information',
                     icon: (
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -80,23 +73,20 @@ const AlertModal = ({ isOpen, onClose, title, message, type = 'info' }) => {
                     initial={{ opacity: 0, scale: 0.95, y: 20 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                    className={`relative w-full max-w-sm ${theme.modalBg || 'bg-[#0a0a0a]'} border ${theme.border} rounded-2xl p-4 md:p-6 shadow-2xl overflow-hidden`}
+                    className={`relative w-full max-w-sm ${theme.modalBg} ${theme.border} rounded-2xl p-6 shadow-2xl overflow-hidden`}
                 >
-                    {/* Top gradient accent line */}
-                    <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${theme.accent}`} />
-
-                    <div className="flex items-start gap-3.5 mb-4">
-                        <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${theme.bgIcon}`}>
+                    <div className="flex items-start gap-4 mb-5">
+                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${theme.bgIcon}`}>
                             {theme.icon}
                         </div>
-                        <div className="flex-1 min-w-0 pt-0.5">
-                            <h3 className="text-lg font-bold text-white tracking-tight leading-tight">
+                        <div className="flex-1 min-w-0 pt-2">
+                            <h3 className="text-base font-semibold text-white tracking-tight leading-tight">
                                 {title || theme.defaultTitle}
                             </h3>
                         </div>
                     </div>
 
-                    <p className="text-sm text-zinc-300 leading-relaxed mb-6">
+                    <p className="text-sm text-zinc-400 leading-relaxed mb-6">
                         {message}
                     </p>
 
@@ -104,7 +94,7 @@ const AlertModal = ({ isOpen, onClose, title, message, type = 'info' }) => {
                         type="button"
                         onClick={onClose}
                         autoFocus
-                        className={`w-full font-medium py-2.5 px-4 rounded-xl transition-all text-sm flex items-center justify-center ${theme.buttonBg}`}
+                        className={`w-full font-medium py-2.5 px-4 rounded-lg transition-all text-sm flex items-center justify-center ${theme.buttonBg}`}
                     >
                         Got it
                     </button>

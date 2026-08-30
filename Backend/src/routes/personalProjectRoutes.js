@@ -10,14 +10,7 @@ const {
   deletePersonalProject
 } = require('../controllers/personalProjectController');
 
-const {
-  getCommunications,
-  createCommunication,
-  votePoll,
-  getPollResults,
-  updateCommunication,
-  deleteCommunication
-} = require('../controllers/projectCommunicationController');
+
 
 const {
   getNotifications,
@@ -34,13 +27,7 @@ router.get('/:projectId', getPersonalProjectDetails);
 router.patch('/:projectId', updatePersonalProject);
 router.delete('/:projectId', deletePersonalProject);
 
-// Communication endpoints
-router.get('/:projectId/communication', getCommunications);
-router.post('/:projectId/communication', createCommunication);
-router.patch('/:projectId/communication/:id', updateCommunication);
-router.delete('/:projectId/communication/:id', deleteCommunication);
-router.post('/:projectId/communication/:id/vote', votePoll);
-router.get('/:projectId/communication/:id/results', getPollResults);
+
 
 // Notification endpoints
 router.get('/:projectId/notifications', getNotifications);
