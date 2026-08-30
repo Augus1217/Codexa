@@ -189,7 +189,17 @@ const MsgClickedTab = ({ setForwardTabOpen, forwardTabOpen, senderId, msg, setMe
                                 setReplyHandeler({
                                     isOpen: true,
                                     senderId: senderId,
-                                    name: selectedChatUser?.info?.firstName + " " + selectedChatUser?.info?.lastName || "Unknown",
+                                    name: (() => {
+                                        if (String(senderId) === String(user?._id)) return "You";
+                                        if (activeTeamId && teamWorkspace?.members) {
+                                            const member = teamWorkspace.members.find(m => String(m._id) === String(senderId));
+                                            if (member) return `${member.firstName || ''} ${member.lastName || ''}`.trim() || "Team Member";
+                                        }
+                                        if (selectedChatUser?.info?.firstName) {
+                                            return `${selectedChatUser.info.firstName} ${selectedChatUser.info.lastName || ''}`.trim();
+                                        }
+                                        return "Unknown";
+                                    })(),
                                     msg: msg
                                 })
                                 setMessageTab(prev => ({ ...prev, isOpen: false, idx: null }));

@@ -2,9 +2,8 @@
 import axios from "axios";
 import SEO from "@/seo/SEO";
 import seoConfig from "@/seo/seoConfig";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
 import { addUser } from "../../utils/userSlice";
 import BASE_URL from "./baseURL";
 import Welcome from './Welcome';
@@ -42,6 +41,8 @@ const Login = () => {
     //redux management
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const location = useLocation();
+    const returnTo = location.state?.returnTo;
 
 
 
@@ -75,7 +76,7 @@ const Login = () => {
             setTimeout(() => {
                 setIsLoginStart(false)
                 setShowWelcome(false)
-                navigate("/app");
+                navigate(returnTo || "/app");
             }, 4500);
 
         } catch (error) {

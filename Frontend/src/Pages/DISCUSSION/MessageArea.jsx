@@ -271,6 +271,21 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
 
                             return String(sender);
                         };
+
+                        // Look up sender info for avatar + name display
+                        const senderId = getSenderId(items.sender_id);
+                        const isOtherUser = senderId !== String(user?._id);
+                        let senderMember = null;
+                        if (isOtherUser && activeTeamId && teamWorkspace?.members) {
+                            senderMember = teamWorkspace.members.find(m => String(m._id) === senderId);
+                        } else if (isOtherUser && !activeTeamId && selectedChatUser?.info) {
+                            senderMember = selectedChatUser.info;
+                        }
+                        const senderPhotoUrl = senderMember?.photoUrl?.url || 'https://geographyandyou.com/images/user-profile.png';
+                        const senderName = senderMember ? `${senderMember.firstName || ''} ${senderMember.lastName || ''}`.trim() : null;
+                        const showAvatar = isOtherUser && (isSingle || isLast);
+                        const showName = isOtherUser && (isSingle || isFirst);
+
                         return (
 
                             <div key={items?._id} className='relative '>
@@ -294,7 +309,7 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
                                             )}
                                         </div>
                                     )}
-                                {getSenderId(items.sender_id) !== String(user?._id) ? (
+                                {isOtherUser ? (
                                     <div
                                         onContextMenu={(e) => {
                                             e.preventDefault();
@@ -308,18 +323,34 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
                                                 setMsg: items
                                             });
                                         }}
-                                        className={`${messageTab.idx == idx ? "bg-white/5 absolute w-full inset-0 rounded-2xl" : "bg-transparent"} transition-all duration-300 w-full flex items-center  justify-start   ${marginClass}  relative`}>
+                                        className={`${messageTab.idx == idx ? "bg-white/5 absolute w-full inset-0 rounded-2xl" : "bg-transparent"} transition-all duration-300 w-full flex items-end gap-2 justify-start pl-2  ${marginClass}  relative`}>
 
 
-                                        <motion.div
-                                            layout
-                                            initial={{ opacity: 0, y: 10 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            exit={{ opacity: 0 }}
+                                        {/* Sender avatar */}
+                                        {showAvatar ? (
+                                            <img
+                                                src={senderPhotoUrl}
+                                                alt={senderName || 'User'}
+                                                className="w-7 h-7 rounded-full object-cover flex-shrink-0 mb-0.5"
+                                            />
+                                        ) : (
+                                            <div className="w-7 flex-shrink-0" />
+                                        )}
 
-                                            className={` text-sm sm:text-md lg:text-xl max-w-[80%]
-md:max-w-[65%]
-xl:max-w-[55%]  break-words [overflow-wrap:anywhere] whitespace-pre-wrap overflow-hidden [overflow-wrap:anywhere] flex  font-poppins  flex-col gap-3 items-end min-w-[10%] bg-[#242424]  px-3 py-1.5 ${isSingle ? SingleClassName : isFirst ? FirstClassName : isMiddle ? MiddleClassName : isLast ? LastClassName : ""}`}>
+                                        <div className="flex flex-col min-w-0 max-w-[80%] md:max-w-[65%] xl:max-w-[55%]">
+                                            {/* Sender name */}
+                                            {showName && senderName && (
+                                                <span className="text-[11px] font-semibold text-zinc-400 mb-0.5 ml-1 truncate">
+                                                    {senderName}
+                                                </span>
+                                            )}
+                                            <motion.div
+                                                layout
+                                                initial={{ opacity: 0, y: 10 }}
+                                                animate={{ opacity: 1, y: 0 }}
+                                                exit={{ opacity: 0 }}
+
+                                                className={` text-sm sm:text-md lg:text-xl break-words [overflow-wrap:anywhere] whitespace-pre-wrap overflow-hidden [overflow-wrap:anywhere] flex  font-poppins  flex-col gap-3 items-end min-w-[10%] bg-[#242424]  px-3 py-1.5 ${isSingle ? SingleClassName : isFirst ? FirstClassName : isMiddle ? MiddleClassName : isLast ? LastClassName : ""}`}>
                                             {items.replyTo && (
 
 
@@ -425,6 +456,7 @@ xl:max-w-[55%]  break-words [overflow-wrap:anywhere] whitespace-pre-wrap overflo
                                                 </svg>}
                                             </div>}
                                         </motion.div>
+                                        </div>
 
 
 

@@ -16,9 +16,7 @@ const generateLimiter = rateLimit({
 });
 
 // Protect all description generation routes with authentication
-router.use(userAuth);
-
-router.post('/generate-description', generateLimiter, generateDescription);
+router.post('/generate-description', userAuth, generateLimiter, generateDescription);
 
 // Rate limiter for title improvement
 const improveLimiter = rateLimit({
@@ -30,6 +28,6 @@ const improveLimiter = rateLimit({
   }
 });
 
-router.post('/improve-title', improveLimiter, improveTitle);
+router.post('/improve-title', userAuth, improveLimiter, improveTitle);
 
 module.exports = router;

@@ -21,20 +21,18 @@ const {
   convertToIssue
 } = require("../controllers/noteController");
 
-// Secure all routes with authentication middleware
-router.use(userAuth);
+// Apply userAuth to each endpoint directly
+router.get("/notes", userAuth, listNotes);
+router.get("/notes/:id", userAuth, getNoteById);
+router.post("/notes", userAuth, createNote);
+router.put("/notes/:id", userAuth, updateNote);
+router.delete("/notes/:id", userAuth, deleteNote);
+router.patch("/notes/:id/restore", userAuth, restoreNote);
+router.delete("/notes/:id/permanent", userAuth, permanentDeleteNote);
+router.post("/notes/:id/shastra", userAuth, shastraAction);
+router.post("/notes/:id/convert-to-issue", userAuth, convertToIssue);
 
-router.get("/notes", listNotes);
-router.get("/notes/:id", getNoteById);
-router.post("/notes", createNote);
-router.put("/notes/:id", updateNote);
-router.delete("/notes/:id", deleteNote);
-router.patch("/notes/:id/restore", restoreNote);
-router.delete("/notes/:id/permanent", permanentDeleteNote);
-router.post("/notes/:id/shastra", shastraAction);
-router.post("/notes/:id/convert-to-issue", convertToIssue);
-
-router.post("/notes/upload-image", upload.single("image"), async (req, res) => {
+router.post("/notes/upload-image", userAuth, upload.single("image"), async (req, res) => {
   try {
     const file = req.file;
     if (!file) {
