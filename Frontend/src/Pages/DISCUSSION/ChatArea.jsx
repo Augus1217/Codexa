@@ -19,6 +19,8 @@ import { addMessage } from "@/utils/messageSlice";
 import ForwardTab from './ForwardTab';
 import { useTeamChat } from './TeamChatContext';
 import DeleteConfirmModal from '../PROJECT-MANAGER/DeleteConfirmModal';
+import AttachmentMenu from './Attachments/AttachmentMenu';
+import AttachmentTray from './Attachments/AttachmentTray';
 
 
 const useLongPress = (callback, ms = 500, setClassLongPress) => {
@@ -81,6 +83,12 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
     const [emojiTab, setEmojiTab] = useState(false)
     const [classLongPress, setClassLongPress] = useState("");
     const [message, setMessage] = useState("")
+    
+    // ATTACHMENT STATES
+    const [attachmentMenuOpen, setAttachmentMenuOpen] = useState(false);
+    const [pendingFiles, setPendingFiles] = useState([]);
+    const [isDragging, setIsDragging] = useState(false);
+    const fileInputRef = useRef(null);
 
     const handleLongPress = () => {
         if (switcher === "mic") {
@@ -130,13 +138,106 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
     };
 
 
+    // ATTACHMENT HANDLERS
+    const handleAddFiles = (files) => {
+        const newFiles = Array.from(files).map(file => ({
+            id: crypto.randomUUID(),
+            file,
+            previewUrl: file.type.startsWith('image/') ? URL.createObjectURL(file) : null,
+            status: 'PENDING',
+            progress: 0
+        }));
+        setPendingFiles(prev => [...prev, ...newFiles]);
+        setAttachmentMenuOpen(false);
+    };
 
+    const handleRemoveFile = (id) => {
+        setPendingFiles(prev => prev.filter(f => f.id !== id));
+    };
+
+    const handleSelectAttachmentType = (type) => {
+        if (!fileInputRef.current) return;
+        let accept = "*/*";
+        if (type === 'media') accept = "image/*,video/*";
+        if (type === 'document') accept = ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,text/plain";
+        if (type === 'code') accept = ".js,.py,.html,.css,.json,.c,.cpp,.java,.ts";
+        
+        fileInputRef.current.setAttribute("accept", accept);
+        fileInputRef.current.click();
+    };
+
+    const handlePaste = (e) => {
+        if (e.clipboardData && e.clipboardData.files.length > 0) {
+            e.preventDefault();
+            handleAddFiles(e.clipboardData.files);
+        }
+    };
+
+    const handleDragOver = (e) => {
+        e.preventDefault();
+        setIsDragging(true);
+    };
+
+    const handleDragLeave = (e) => {
+        e.preventDefault();
+        setIsDragging(false);
+    };
+
+    const handleDrop = (e) => {
+        e.preventDefault();
+        setIsDragging(false);
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            handleAddFiles(e.dataTransfer.files);
+        }
+    };
+
+    // Upload Files Sequentially (Mocked for MVP, integrate with API later)
+    const uploadPendingFiles = async (convoId) => {
+        if (pendingFiles.length === 0) return [];
+        
+        const uploadedIds = [];
+        for (let i = 0; i < pendingFiles.length; i++) {
+            const fileObj = pendingFiles[i];
+            
+            // Mark as uploading
+            setPendingFiles(prev => prev.map(f => f.id === fileObj.id ? { ...f, status: 'UPLOADING', progress: 50 } : f));
+            
+            try {
+                const formData = new FormData();
+                formData.append("file", fileObj.file);
+                formData.append("conversationId", convoId);
+
+                const res = await axios.post(BASE_URL + "/api/attachments/upload", formData, {
+                    withCredentials: true,
+                    headers: { 'Content-Type': 'multipart/form-data' }
+                });
+
+                if (res.data.success) {
+                    uploadedIds.push(res.data.attachment._id);
+                    setPendingFiles(prev => prev.map(f => f.id === fileObj.id ? { ...f, status: 'READY', progress: 100 } : f));
+                }
+            } catch (err) {
+                console.error("Upload failed", err);
+                setPendingFiles(prev => prev.map(f => f.id === fileObj.id ? { ...f, status: 'FAILED' } : f));
+            }
+        }
+        
+        setPendingFiles([]);
+        return uploadedIds;
+    };
 
     const handelSend = async (selectedChatUser, message, messageType, isReply) => {
+        if (!message.trim() && pendingFiles.length === 0) return;
 
         try {
             const clientMessageId = crypto.randomUUID();
             const conversationKey = activeTeamId ? activeConversationId : `temp_${selectedChatUser?.id}`;
+            
+            // Wait for uploads
+            let uploadedAttachmentIds = [];
+            if (pendingFiles.length > 0) {
+                uploadedAttachmentIds = await uploadPendingFiles(conversationKey);
+            }
 
 
             let payload = {}
@@ -152,7 +253,8 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
                         content: messageTab.setMsg?.content
                     } : null,
                     does: messageType,
-                    messageType: "text"
+                    messageType: "text",
+                    attachments: uploadedAttachmentIds
                 }
             } else if (!selectedChatUser.isNew) {
                 payload = {
@@ -167,7 +269,8 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
                         content: messageTab.setMsg?.content
                     } : null,
                     does: messageType,
-                    messageType: "text"
+                    messageType: "text",
+                    attachments: uploadedAttachmentIds
                 }
             } else {
                 setSelectedChatUser(prev => ({
@@ -184,7 +287,8 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
                     members: [selectedChatUser.id, user._id],
                     content: message,
                     does: messageType,
-                    messageType: "text"
+                    messageType: "text",
+                    attachments: uploadedAttachmentIds
                 }
             }
 
@@ -265,7 +369,34 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
 
 
     return (
-        <div className=" flex h-full w-full flex-col overflow-hidden rounded-2xl  bg-transparent ">
+        <div 
+            className=" flex h-full w-full flex-col overflow-hidden rounded-2xl bg-transparent relative"
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+            onPaste={handlePaste}
+        >
+            {isDragging && (
+                <div className="absolute inset-0 z-50 bg-blue-500/10 border-2 border-dashed border-blue-500 rounded-2xl flex items-center justify-center backdrop-blur-sm pointer-events-none transition-all">
+                    <div className="bg-blue-500/20 text-blue-400 px-6 py-3 rounded-full font-bold uppercase tracking-widest text-sm flex items-center gap-3 shadow-xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.2 15c.7-1.2 1-2.5.7-3.9-.6-2-2.4-3.5-4.4-3.5h-1.2c-.7-3-3.2-5.2-6.2-5.6-3-.3-5.9 1.3-7.3 4-1.2 2.5-1 6.5.5 8.8m8.7-1.6V21"/><path d="M16 16l-4-4-4 4"/></svg>
+                        Drop files to attach
+                    </div>
+                </div>
+            )}
+            
+            <input 
+                type="file"
+                multiple
+                ref={fileInputRef}
+                className="hidden"
+                onChange={(e) => {
+                    if (e.target.files && e.target.files.length > 0) {
+                        handleAddFiles(e.target.files);
+                    }
+                    e.target.value = null; // reset
+                }}
+            />
 
             {/* Header / Breadcrumb (only in team mode or saved messages) */}
             {(activeTeamId && teamWorkspace) || selectedChatUser?.info?.type === "saved_messages" ? (
@@ -347,15 +478,25 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
             </div>
 
             {/* Input */}
-            <div className="w-full flex gap-2 items-center px-2 sm:px-4 relative mt-2">
-                <div className="relative cursor-pointer" onClick={() => setClipTab(true)} >
-                    <span>
-                        <div className="bg-[#212121] p-2 sm:p-2.5 rounded-full ">
-                            <Paperclip />
-                        </div>
-                    </span>
-
-                </div>
+            <div className="w-full flex flex-col px-2 sm:px-4 relative mt-2">
+                <AttachmentTray pendingFiles={pendingFiles} onRemoveFile={handleRemoveFile} />
+                
+                <div className="flex gap-2 items-center w-full">
+                    <div className="relative cursor-pointer" >
+                        <span>
+                            <div 
+                                className={`p-2 sm:p-2.5 rounded-full transition-colors ${attachmentMenuOpen ? 'bg-white/20' : 'bg-[#212121] hover:bg-white/10'}`} 
+                                onClick={() => setAttachmentMenuOpen(!attachmentMenuOpen)}
+                            >
+                                <Paperclip />
+                            </div>
+                        </span>
+                        <AttachmentMenu 
+                            isOpen={attachmentMenuOpen} 
+                            onClose={() => setAttachmentMenuOpen(false)} 
+                            onSelectType={handleSelectAttachmentType} 
+                        />
+                    </div>
 
 
 
@@ -440,10 +581,7 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
 
                 </div>
 
-
-
-
-                {message ? <div onClick={(e) => handelSend(selectedChatUser, message, "message", replyHandeler.isOpen)} className=" p-2 sm:p-2.5 rounded-full cursor-pointer bg-white/20 hover:bg-white text-white hover:text-black transition-colors duration-200 ">
+                {message || pendingFiles.length > 0 ? <div onClick={(e) => handelSend(selectedChatUser, message, "message", replyHandeler.isOpen)} className=" p-2 sm:p-2.5 rounded-full cursor-pointer bg-white/20 hover:bg-white text-white hover:text-black transition-colors duration-200 ">
                     <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24">
                         <path fill="currentColor" d="M21.864 3.549L15.41 21.417a1.55 1.55 0 0 1-1.41.903a1.54 1.54 0 0 1-1.394-.874l-2.88-5.759zM20.45 2.135L8.311 14.273l-5.728-2.864A1.55 1.55 0 0 1 1.68 10c0-.606.353-1.157.981-1.44z"></path>
                     </svg>
@@ -471,6 +609,7 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
                     }
 
                 </div>}
+                </div>
             </div>
 
 

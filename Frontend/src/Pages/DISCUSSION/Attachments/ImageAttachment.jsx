@@ -1,0 +1,19 @@
+import React from 'react';
+
+const ImageAttachment = ({ attachment, onClick }) => {
+    return (
+        <div 
+            onClick={onClick}
+            className="relative cursor-pointer rounded-xl overflow-hidden border border-white/10 hover:opacity-90 transition-opacity bg-black max-h-[300px] flex items-center justify-center"
+        >
+            <img 
+                src={attachment.storageUrl} 
+                alt={attachment.originalName} 
+                className="max-w-full max-h-full object-contain"
+                loading="lazy"
+            />
+        </div>
+    );
+};
+
+export default ImageAttachment;

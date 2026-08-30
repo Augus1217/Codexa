@@ -17,7 +17,8 @@ const saveMessage = async ({
     content,
     members,
     type,
-    name
+    name,
+    attachments
 }) => {
 
 
@@ -182,12 +183,15 @@ const saveMessage = async ({
         messageType: messageType,
         reactions: [],
         replyTo: replyTo,
+        attachments: attachments || [],
         status: "sent"
     })
 
     try {
         await messageStored.save();
-
+        if (messageStored.attachments && messageStored.attachments.length > 0) {
+            await messageStored.populate('attachments');
+        }
     } catch (err) {
 
         console.error(err);

@@ -32,22 +32,10 @@ const MsgSchema = new mongoose.Schema({
         type: String,
     },
 
-    // Media url if message is been sent in format of image or video
-    attachments: [
-        {
-            type: {
-                type: String,
-                enum: ["image", "video", "file", "audio"]
-            },
-            url: String,
-            size: Number,
-            mimeType: String,
-            createdAt: {
-                type: Date,
-                default: Date.now
-            }
-        }
-    ],
+    attachments: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Attachment'
+    }],
 
     //Reaction
     reactions: [
@@ -73,19 +61,10 @@ const MsgSchema = new mongoose.Schema({
             ref: "Users"
         },
         content: String,
-        media: {
-            type: {
-                String,
-                enum: ["image", "video", "file", "audio"]
-            },
-            url: String,
-            size: Number,
-            mimeType: String,
-            createdAt: {
-                type: Date,
-                default: Date.now
-            }
-        }
+        media: [{
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Attachment'
+        }]
     },
 
     forwarded: {

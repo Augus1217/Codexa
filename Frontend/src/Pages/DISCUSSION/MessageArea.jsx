@@ -6,7 +6,7 @@ import axios from 'axios';
 import BASE_URL from '../auth/baseURL';
 import { useSelector } from 'react-redux';
 import { useTeamChat } from './TeamChatContext';
-
+import AttachmentRenderer from './Attachments/AttachmentRenderer';
 
 const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTabOpen, selectedChatUser, setReplyHandeler, replyHandeler, setlastMsgStatus, lastMsgStatus, messageTab, setMessageTab, handelSend }) => {
     const user = useSelector(state => state?.user?.user?.DATA);
@@ -374,6 +374,14 @@ xl:max-w-[55%]  break-words [overflow-wrap:anywhere] whitespace-pre-wrap overflo
                                             )}
 
                                             <div className={`flex w-full justify-between gap-2 ${items?.content?.length > 40 ? "flex-col items-end gap-3" : "items-end gap-3 flex-col "}`}>
+                                                
+                                                {/* Render Attachments */}
+                                                {items?.attachments && items.attachments.length > 0 && (
+                                                    <div className="w-full">
+                                                        <AttachmentRenderer attachments={items.attachments} />
+                                                    </div>
+                                                )}
+
                                                 <span className='w-full'>
                                                     {displayText?.replace(/\t/g, "    ")}
                                                 </span>
@@ -496,6 +504,14 @@ xl:max-w-[55%] break-words [overflow-wrap:anywhere]   whitespace-pre-wrap overfl
                                                     </div>
                                                 </div>
                                             )}
+
+                                            {/* Render Attachments */}
+                                            {items?.attachments && items.attachments.length > 0 && (
+                                                <div className="w-full">
+                                                    <AttachmentRenderer attachments={items.attachments} />
+                                                </div>
+                                            )}
+
                                             {displayText?.replace(/\t/g, "    ")}
 
                                             <span className="text-xs font-mono pl-1 flex w-full justify-between text-gray-700">

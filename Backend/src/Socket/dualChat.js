@@ -92,7 +92,7 @@ module.exports = (server) => {
             }
 
             if (!data) return;
-            const { clientMessageId, conversationId, content, type, isTyping, messageType, members, conversationType, replyTo, does, localChatKey } = data;
+            const { clientMessageId, conversationId, content, type, isTyping, messageType, members, conversationType, replyTo, does, localChatKey, attachments } = data;
 
 
             switch (does) {
@@ -105,7 +105,7 @@ module.exports = (server) => {
                 }
                 case "message": {
 
-                    await messageHandler(clientMessageId, conversationId, socket, content, messageType, members, type, replyTo, localChatKey)
+                    await messageHandler(clientMessageId, conversationId, socket, content, messageType, members, type, replyTo, localChatKey, attachments)
                     break;
 
                 } default: {

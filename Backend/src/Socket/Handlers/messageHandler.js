@@ -5,7 +5,7 @@ const { saveMessage } = require("../Services/MessageService")
 
 
 
-const messageHandler = async (clientMessageId, conversationId, socket, content, messageType, members, type, replyTo, localChatKey) => {
+const messageHandler = async (clientMessageId, conversationId, socket, content, messageType, members, type, replyTo, localChatKey, attachments) => {
 
 
     try {
@@ -22,7 +22,8 @@ const messageHandler = async (clientMessageId, conversationId, socket, content, 
             reactions: false,
             replyTo: replyTo,
             members: members,
-            type: type
+            type: type,
+            attachments: attachments
         });
 
 
