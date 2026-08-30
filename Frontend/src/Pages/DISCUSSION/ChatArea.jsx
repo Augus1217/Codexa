@@ -150,14 +150,8 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
             progress: 0
         }));
 
-        const mediaFiles = newFiles.filter(f => f.file.type.startsWith('image/') || f.file.type.startsWith('video/'));
-        const docFiles = newFiles.filter(f => !f.file.type.startsWith('image/') && !f.file.type.startsWith('video/'));
-
-        if (mediaFiles.length > 0) {
-            setPreSendMediaFiles(prev => [...prev, ...mediaFiles]);
-        }
-        if (docFiles.length > 0) {
-            setPendingFiles(prev => [...prev, ...docFiles]);
+        if (newFiles.length > 0) {
+            setPreSendMediaFiles(prev => [...prev, ...newFiles]);
         }
         setAttachmentMenuOpen(false);
     };
