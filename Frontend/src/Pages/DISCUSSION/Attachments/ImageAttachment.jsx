@@ -1,4 +1,5 @@
 import React from 'react';
+import UploadProgressOverlay from './UploadProgressOverlay';
 
 const ImageAttachment = ({ attachment, onClick }) => {
     return (
@@ -12,6 +13,7 @@ const ImageAttachment = ({ attachment, onClick }) => {
                 className="max-w-full max-h-full object-contain"
                 loading="lazy"
             />
+            <UploadProgressOverlay attachment={attachment} type="overlay" />
         </div>
     );
 };

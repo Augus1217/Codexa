@@ -15,7 +15,7 @@ import EmojiTab from "./EmojiTab";
 import axios from "axios";
 import BASE_URL from "../auth/baseURL";
 import { useDispatch, useSelector } from "react-redux";
-import { addMessage } from "@/utils/messageSlice";
+import { addMessage, updateAttachmentProgress } from "@/utils/messageSlice";
 import ForwardTab from './ForwardTab';
 import { useTeamChat } from './TeamChatContext';
 import DeleteConfirmModal from '../PROJECT-MANAGER/DeleteConfirmModal';
@@ -197,7 +197,7 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
     };
 
     // Direct Background Upload (no state mutation)
-    const uploadFilesDirectly = async (filesToUpload, convoId) => {
+    const uploadFilesDirectly = async (filesToUpload, convoId, clientMessageId) => {
         if (filesToUpload.length === 0) return [];
         
         const uploadedIds = [];
@@ -211,7 +211,17 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
 
                 const res = await axios.post(BASE_URL + "/api/attachments/upload", formData, {
                     withCredentials: true,
-                    headers: { 'Content-Type': 'multipart/form-data' }
+                    headers: { 'Content-Type': 'multipart/form-data' },
+                    onUploadProgress: (progressEvent) => {
+                        const { loaded, total } = progressEvent;
+                        dispatch(updateAttachmentProgress({
+                            conversation_id: convoId,
+                            message_id: clientMessageId,
+                            attachment_id: fileObj.id,
+                            loaded,
+                            total
+                        }));
+                    }
                 });
 
                 if (res.data.success) {
@@ -281,7 +291,7 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
             // 4. Background Upload
             let uploadedAttachmentIds = [];
             if (currentFiles.length > 0) {
-                uploadedAttachmentIds = await uploadFilesDirectly(currentFiles, conversationKey);
+                uploadedAttachmentIds = await uploadFilesDirectly(currentFiles, conversationKey, clientMessageId);
             }
 
 

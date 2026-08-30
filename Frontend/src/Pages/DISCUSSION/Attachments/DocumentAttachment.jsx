@@ -1,5 +1,6 @@
 import React from 'react';
 import { FileText, Download } from 'lucide-react';
+import UploadProgressOverlay from './UploadProgressOverlay';
 
 const formatSize = (bytes) => {
     if (bytes === 0) return '0 B';
@@ -23,21 +24,26 @@ const DocumentAttachment = ({ attachment, onClick }) => {
                 <span className="text-sm font-medium text-white truncate">
                     {attachment.originalName}
                 </span>
-                <span className="text-xs text-zinc-400 font-mono">
-                    {formatSize(attachment.size)} • PDF
-                </span>
+                {attachment.uploadStatus !== 'UPLOADING' && (
+                    <span className="text-xs text-zinc-400 font-mono">
+                        {formatSize(attachment.size)} • PDF
+                    </span>
+                )}
+                <UploadProgressOverlay attachment={attachment} type="inline" />
             </div>
             
-            <a 
-                href={attachment.storageUrl} 
-                download={attachment.originalName}
-                onClick={(e) => e.stopPropagation()} 
-                className="p-2 text-zinc-400 hover:text-white transition-colors"
-                target="_blank"
-                rel="noreferrer"
-            >
-                <Download size={18} />
-            </a>
+            {attachment.uploadStatus !== 'UPLOADING' && (
+                <a 
+                    href={attachment.storageUrl} 
+                    download={attachment.originalName}
+                    onClick={(e) => e.stopPropagation()} 
+                    className="p-2 text-zinc-400 hover:text-white transition-colors"
+                    target="_blank"
+                    rel="noreferrer"
+                >
+                    <Download size={18} />
+                </a>
+            )}
         </div>
     );
 };

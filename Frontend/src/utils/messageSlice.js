@@ -179,6 +179,24 @@ const messageSlice = createSlice({
                 }
             }
         },
+        updateAttachmentProgress: (state, action) => {
+            const { conversation_id, message_id, attachment_id, loaded, total } = action.payload;
+            if (state.messages[conversation_id]) {
+                const idx = state.messages[conversation_id].findIndex(
+                    m => m._id === message_id || m.clientMessageId === message_id
+                );
+                if (idx !== -1) {
+                    const message = state.messages[conversation_id][idx];
+                    if (message.attachments) {
+                        const attIdx = message.attachments.findIndex(a => a._id === attachment_id);
+                        if (attIdx !== -1) {
+                            message.attachments[attIdx].loaded = loaded;
+                            message.attachments[attIdx].total = total;
+                        }
+                    }
+                }
+            }
+        },
         removeMessage: (state, action) => {
             const { conversation_id, _id } = action.payload;
             if (state.messages[conversation_id]) {
@@ -195,7 +213,8 @@ export const {
     clearAllMessages,
     receiveMessage,
     updateMessage,
-    removeMessage
+    removeMessage,
+    updateAttachmentProgress
 } = messageSlice.actions;
 
 export default messageSlice.reducer;
