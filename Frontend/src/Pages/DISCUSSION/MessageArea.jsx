@@ -59,11 +59,19 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
                 lastMsg: last.content,
                 lastMsgTime: last.createdAt,
                 msgId: last._id,
-                convoId: convoId
+                convoId: convoId,
+                attachments: last.attachments || []
             })
 
 
         }
+    }, [messages]);
+
+    const allChatMedia = React.useMemo(() => {
+        if (!messages) return [];
+        return messages
+            .flatMap(msg => msg.attachments || [])
+            .filter(att => att.mimeType?.startsWith('image/') || att.mimeType?.startsWith('video/'));
     }, [messages]);
 
 
@@ -375,10 +383,9 @@ xl:max-w-[55%]  break-words [overflow-wrap:anywhere] whitespace-pre-wrap overflo
 
                                             <div className={`flex w-full justify-between gap-2 ${items?.content?.length > 40 ? "flex-col items-end gap-3" : "items-end gap-3 flex-col "}`}>
                                                 
-                                                {/* Render Attachments */}
                                                 {items?.attachments && items.attachments.length > 0 && (
                                                     <div className="w-full">
-                                                        <AttachmentRenderer attachments={items.attachments} />
+                                                        <AttachmentRenderer attachments={items.attachments} allChatMedia={allChatMedia} />
                                                     </div>
                                                 )}
 
@@ -494,7 +501,11 @@ xl:max-w-[55%] break-words [overflow-wrap:anywhere]   whitespace-pre-wrap overfl
                                                             <p className="text-lg font-semibold text-white truncate">
                                                                 {items.replyTo?.userId === user._id
                                                                     ? "You"
-                                                                    : items.replyTo?.senderName || "Unknown User"}
+                                                                    : activeTeamId
+                                                                        ? (teamWorkspace?.members?.find(m => String(m._id) === String(items.replyTo?.userId))
+                                                                            ? `${teamWorkspace?.members?.find(m => String(m._id) === String(items.replyTo?.userId))?.firstName} ${teamWorkspace?.members?.find(m => String(m._id) === String(items.replyTo?.userId))?.lastName}`
+                                                                            : "Team Member")
+                                                                        : (selectedChatUser?.info?.firstName ? selectedChatUser.info.firstName + " " + selectedChatUser.info.lastName : "Unknown User")}
                                                             </p>
 
                                                             <p className="text-sm text-gray-600 dark:text-gray-300 line-clamp-2 break-words">
@@ -505,10 +516,9 @@ xl:max-w-[55%] break-words [overflow-wrap:anywhere]   whitespace-pre-wrap overfl
                                                 </div>
                                             )}
 
-                                            {/* Render Attachments */}
                                             {items?.attachments && items.attachments.length > 0 && (
                                                 <div className="w-full">
-                                                    <AttachmentRenderer attachments={items.attachments} />
+                                                    <AttachmentRenderer attachments={items.attachments} allChatMedia={allChatMedia} />
                                                 </div>
                                             )}
 

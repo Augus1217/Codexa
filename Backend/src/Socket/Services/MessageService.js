@@ -36,15 +36,17 @@ const saveMessage = async ({
     }
 
 
-    if (typeof content !== "string") {
+    if (typeof content !== "string" && content !== undefined && content !== null) {
         throw new Error("Message content must be a string");
     }    //content verification
 
     // Remove leading/trailing whitespace
-    content = content.trim();
+    content = content ? content.trim() : "";
 
+    const hasContent = content.length > 0;
+    const hasAttachments = attachments && attachments.length > 0;
 
-    if (!content) {
+    if (!hasContent && !hasAttachments) {
         throw new Error("Message cannot be empty");
     }
 

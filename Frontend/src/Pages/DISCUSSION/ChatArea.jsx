@@ -21,6 +21,7 @@ import { useTeamChat } from './TeamChatContext';
 import DeleteConfirmModal from '../PROJECT-MANAGER/DeleteConfirmModal';
 import AttachmentMenu from './Attachments/AttachmentMenu';
 import AttachmentTray from './Attachments/AttachmentTray';
+import PreSendMediaModal from './Attachments/PreSendMediaModal';
 
 
 const useLongPress = (callback, ms = 500, setClassLongPress) => {
@@ -87,6 +88,7 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
     // ATTACHMENT STATES
     const [attachmentMenuOpen, setAttachmentMenuOpen] = useState(false);
     const [pendingFiles, setPendingFiles] = useState([]);
+    const [preSendMediaFiles, setPreSendMediaFiles] = useState([]);
     const [isDragging, setIsDragging] = useState(false);
     const fileInputRef = useRef(null);
 
@@ -143,11 +145,20 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
         const newFiles = Array.from(files).map(file => ({
             id: crypto.randomUUID(),
             file,
-            previewUrl: file.type.startsWith('image/') ? URL.createObjectURL(file) : null,
+            previewUrl: file.type.startsWith('image/') || file.type.startsWith('video/') ? URL.createObjectURL(file) : null,
             status: 'PENDING',
             progress: 0
         }));
-        setPendingFiles(prev => [...prev, ...newFiles]);
+
+        const mediaFiles = newFiles.filter(f => f.file.type.startsWith('image/') || f.file.type.startsWith('video/'));
+        const docFiles = newFiles.filter(f => !f.file.type.startsWith('image/') && !f.file.type.startsWith('video/'));
+
+        if (mediaFiles.length > 0) {
+            setPreSendMediaFiles(prev => [...prev, ...mediaFiles]);
+        }
+        if (docFiles.length > 0) {
+            setPendingFiles(prev => [...prev, ...docFiles]);
+        }
         setAttachmentMenuOpen(false);
     };
 
@@ -191,16 +202,13 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
         }
     };
 
-    // Upload Files Sequentially (Mocked for MVP, integrate with API later)
-    const uploadPendingFiles = async (convoId) => {
-        if (pendingFiles.length === 0) return [];
+    // Direct Background Upload (no state mutation)
+    const uploadFilesDirectly = async (filesToUpload, convoId) => {
+        if (filesToUpload.length === 0) return [];
         
         const uploadedIds = [];
-        for (let i = 0; i < pendingFiles.length; i++) {
-            const fileObj = pendingFiles[i];
-            
-            // Mark as uploading
-            setPendingFiles(prev => prev.map(f => f.id === fileObj.id ? { ...f, status: 'UPLOADING', progress: 50 } : f));
+        for (let i = 0; i < filesToUpload.length; i++) {
+            const fileObj = filesToUpload[i];
             
             try {
                 const formData = new FormData();
@@ -214,29 +222,72 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
 
                 if (res.data.success) {
                     uploadedIds.push(res.data.attachment._id);
-                    setPendingFiles(prev => prev.map(f => f.id === fileObj.id ? { ...f, status: 'READY', progress: 100 } : f));
                 }
             } catch (err) {
                 console.error("Upload failed", err);
-                setPendingFiles(prev => prev.map(f => f.id === fileObj.id ? { ...f, status: 'FAILED' } : f));
             }
         }
-        
-        setPendingFiles([]);
         return uploadedIds;
     };
 
-    const handelSend = async (selectedChatUser, message, messageType, isReply) => {
-        if (!message.trim() && pendingFiles.length === 0) return;
+    const handelSend = async (selectedChatUser, messageText, messageType, isReply, filesOverride = null) => {
+        const currentFiles = filesOverride !== null ? filesOverride : [...pendingFiles];
+        if (!messageText.trim() && currentFiles.length === 0) return;
+
+        const currentMessageText = messageText;
+
+        // 1. Immediately clear input so user can keep typing
+        setMessage("");
+        setPendingFiles([]);
+        setAttachmentMenuOpen(false);
+        setReplyHandeler({
+            isOpen: false,
+            msg: null,
+            senderId: null,
+            name: ""
+        });
 
         try {
             const clientMessageId = crypto.randomUUID();
-            const conversationKey = activeTeamId ? activeConversationId : `temp_${selectedChatUser?.id}`;
+            const conversationKey = activeTeamId ? activeConversationId : (selectedChatUser?.convoId || `temp_${selectedChatUser?.id}`);
             
-            // Wait for uploads
+            // 2. Mock Attachments for Optimistic UI
+            const mockAttachmentsForOptimistic = currentFiles.map(f => ({
+                _id: f.id,
+                mimeType: f.file.type,
+                originalName: f.file.name,
+                size: f.file.size,
+                storageUrl: f.previewUrl,
+                uploadStatus: 'UPLOADING'
+            }));
+
+            // 3. Dispatch Optimistic Message IMMEDIATELY
+            const tempMessage = {
+                _id: clientMessageId,
+                clientMessageId,
+                message: currentMessageText,
+                conversation_id: conversationKey,
+                sender_id: user._id,
+                content: currentMessageText,
+                updatedAt: new Date().toISOString(),
+                status: "sending",
+                isTemporary: true,
+                does: messageType,
+                replyTo: isReply
+                    ? {
+                        userId: messageTab.setMsg?.sender_id,
+                        content: messageTab.setMsg?.content
+                    }
+                    : null,
+                attachments: mockAttachmentsForOptimistic
+            };
+
+            dispatch(addMessage(tempMessage));
+
+            // 4. Background Upload
             let uploadedAttachmentIds = [];
-            if (pendingFiles.length > 0) {
-                uploadedAttachmentIds = await uploadPendingFiles(conversationKey);
+            if (currentFiles.length > 0) {
+                uploadedAttachmentIds = await uploadFilesDirectly(currentFiles, conversationKey);
             }
 
 
@@ -244,10 +295,10 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
             if (activeTeamId) {
                 payload = {
                     clientMessageId,
-                    message: message,
+                    message: currentMessageText,
                     type: "group",
                     conversationId: activeConversationId,
-                    content: message,
+                    content: currentMessageText,
                     replyTo: isReply ? {
                         userId: messageTab.setMsg?.sender_id,
                         content: messageTab.setMsg?.content
@@ -259,10 +310,10 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
             } else if (!selectedChatUser.isNew) {
                 payload = {
                     clientMessageId,
-                    message: message,
+                    message: currentMessageText,
                     type: "private",
                     conversationId: selectedChatUser.convoId,
-                    content: message,
+                    content: currentMessageText,
                     members: [selectedChatUser.id, user._id],
                     replyTo: isReply ? {
                         userId: messageTab.setMsg?.sender_id,
@@ -282,10 +333,10 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
                     // conversationId: selectedChatUser.convoId,
                     clientMessageId,
                     localChatKey: conversationKey,
-                    message: message,
+                    message: currentMessageText,
                     type: "private",
                     members: [selectedChatUser.id, user._id],
-                    content: message,
+                    content: currentMessageText,
                     does: messageType,
                     messageType: "text",
                     attachments: uploadedAttachmentIds
@@ -293,35 +344,7 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
             }
 
             console.log(payload)
-            const tempMessage = {
-                _id: clientMessageId,
-                clientMessageId,
-                message: message,
-                conversation_id: conversationKey,
-                sender_id: user._id,
-                content: message,
-                updatedAt: new Date().toISOString(),
-                status: "sending",
-                isTemporary: true,
-                does: messageType,
-                replyTo: isReply
-                    ? {
-                        userId: messageTab.setMsg?.sender_id,
-                        content: messageTab.setMsg?.content
-                    }
-                    : null
-            };
 
-
-
-            dispatch(addMessage(tempMessage));
-            setMessage("")
-            setReplyHandeler({
-                isOpen: false,
-                msg: null,
-                senderId: null,
-                name: ""
-            })
 
 
             const str = JSON.stringify(payload);
@@ -359,9 +382,12 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
         }
     }
     const handleKeyDown = (e) => {
-        if (e.key === "Enter" && message.trim()) {
-
-            handelSend(selectedChatUser, message, "message", replyHandeler.isOpen)
+        if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            const currentText = e.target.value.trim();
+            if (currentText || pendingFiles.length > 0) {
+                handelSend(selectedChatUser, currentText, "message", replyHandeler.isOpen);
+            }
         }
     };
 
@@ -397,6 +423,17 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
                     e.target.value = null; // reset
                 }}
             />
+
+            {preSendMediaFiles.length > 0 && (
+                <PreSendMediaModal
+                    files={preSendMediaFiles}
+                    onClose={() => setPreSendMediaFiles([])}
+                    onSend={(caption, finalFiles) => {
+                        setPreSendMediaFiles([]);
+                        handelSend(selectedChatUser, caption || "", "message", replyHandeler.isOpen, finalFiles);
+                    }}
+                />
+            )}
 
             {/* Header / Breadcrumb (only in team mode or saved messages) */}
             {(activeTeamId && teamWorkspace) || selectedChatUser?.info?.type === "saved_messages" ? (
@@ -549,16 +586,13 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
 
 
 
-                        <input
-
+                        <textarea
                             onKeyDown={handleKeyDown}
-                            type="text"
                             value={message}
                             onChange={(e) => setMessage(e.target.value)}
-
-
                             placeholder="Write a message..."
-                            className="flex-1 text-base sm:text-lg md:text-xl bg-transparent outline-none"
+                            className="flex-1 text-base sm:text-lg md:text-xl bg-transparent outline-none resize-none min-h-[24px] max-h-32 overflow-y-auto pt-1"
+                            rows={1}
                         />
 
 
@@ -581,11 +615,23 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
 
                 </div>
 
-                {message || pendingFiles.length > 0 ? <div onClick={(e) => handelSend(selectedChatUser, message, "message", replyHandeler.isOpen)} className=" p-2 sm:p-2.5 rounded-full cursor-pointer bg-white/20 hover:bg-white text-white hover:text-black transition-colors duration-200 ">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24">
-                        <path fill="currentColor" d="M21.864 3.549L15.41 21.417a1.55 1.55 0 0 1-1.41.903a1.54 1.54 0 0 1-1.394-.874l-2.88-5.759zM20.45 2.135L8.311 14.273l-5.728-2.864A1.55 1.55 0 0 1 1.68 10c0-.606.353-1.157.981-1.44z"></path>
-                    </svg>
-                </div> : < div
+                {message.trim() || pendingFiles.length > 0 ? (
+                    <div 
+                        onClick={() => {
+                            const currentText = message.trim();
+                            if (currentText || pendingFiles.length > 0) {
+                                handelSend(selectedChatUser, currentText, "message", replyHandeler.isOpen);
+                            }
+                        }} 
+                        className="px-6 py-2.5 sm:py-3 rounded-2xl cursor-pointer bg-white/20 hover:bg-white text-white hover:text-black transition-colors duration-200 border border-white/20 flex items-center justify-center shrink-0"
+                    >
+                        <span className="font-semibold text-sm sm:text-base mr-2">Send</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M21.864 3.549L15.41 21.417a1.55 1.55 0 0 1-1.41.903a1.54 1.54 0 0 1-1.394-.874l-2.88-5.759zM20.45 2.135L8.311 14.273l-5.728-2.864A1.55 1.55 0 0 1 1.68 10c0-.606.353-1.157.981-1.44z"></path>
+                        </svg>
+                    </div>
+                ) : (
+                    <div
                     {...longPressEvents}
                     onClick={() => {
                         if (switcher === "mic") {
@@ -608,7 +654,7 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
                         </svg>
                     }
 
-                </div>}
+                </div>)}
                 </div>
             </div>
 

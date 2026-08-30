@@ -29,14 +29,14 @@ const DiscussionContent = () => {
   const [loading, setLoading] = useState(false);
   const [subLoading, setSubLoading] = useState(false)
   const socketRef = useSocket();
-  const { 
-    activeTeamId, 
-    activeConversationId, 
+  const {
+    activeTeamId,
+    activeConversationId,
     activeView,
-    teamWorkspace, 
-    refreshWorkspace, 
-    exitTeamMode, 
-    setActiveConversation 
+    teamWorkspace,
+    refreshWorkspace,
+    exitTeamMode,
+    setActiveConversation
   } = useTeamChat();
 
   useEffect(() => {
@@ -45,13 +45,13 @@ const DiscussionContent = () => {
     const handleTeamSocketMessage = (event) => {
       try {
         const payload = JSON.parse(event.data);
-        
+
         if (payload.type === "team:issue:created") {
           if (String(payload.teamId) === String(activeTeamId)) {
             refreshWorkspace();
           }
         }
-        
+
         if (payload.type === "team:member:removed") {
           if (String(payload.teamId) === String(activeTeamId)) {
             exitTeamMode();
@@ -202,17 +202,17 @@ const DiscussionContent = () => {
             {activeView === 'announcements' && activeTeamId ? (
               <AnnouncementsHub />
             ) : activeConversationId || selectedChatUser?.info?.type === "saved_messages" ? (
-              <ChatArea 
-                newConvoFinded={newConvoFinded} 
-                setNewConvoFinded={setNewConvoFinded} 
-                subLoading={subLoading} 
-                forwardTabOpen={forwardTabOpen} 
-                setForwardTabOpen={setForwardTabOpen} 
-                setSelectedChatUser={setSelectedChatUser} 
-                selectedChatUser={selectedChatUser} 
-                addToast={addToast} 
-                setlastMsgStatus={setlastMsgStatus} 
-                lastMsgStatus={lastMsgStatus} 
+              <ChatArea
+                newConvoFinded={newConvoFinded}
+                setNewConvoFinded={setNewConvoFinded}
+                subLoading={subLoading}
+                forwardTabOpen={forwardTabOpen}
+                setForwardTabOpen={setForwardTabOpen}
+                setSelectedChatUser={setSelectedChatUser}
+                selectedChatUser={selectedChatUser}
+                addToast={addToast}
+                setlastMsgStatus={setlastMsgStatus}
+                lastMsgStatus={lastMsgStatus}
               />
             ) : (
               <div className="flex flex-col items-center justify-center">
@@ -230,7 +230,7 @@ const DiscussionContent = () => {
       ) : (
         <>
           {/* Default two-column layout for DMs / Group chats */}
-          <div className={`    ${selectedChatUser?.info ? "hidden md:block" : "block"} h-full w-full  sm:relative md:w-[340px] lg:w-[380px] xl:w-[420px]  bg-[#212121] rounded-3xl pl-2 pr-1 p-3`}>
+          <div className={`    ${selectedChatUser?.info ? "hidden md:block" : "block"} h-full w-full  sm:relative md:w-[340px] lg:w-[380px] xl:w-[420px]  bg-[#0f0f0f] rounded-3xl pl-2 pr-1 p-3`}>
 
             <div className='h-[53px] '>
               <SearchChats loading={loading} setLoading={setLoading} setSelectedChatUser={setSelectedChatUser} />

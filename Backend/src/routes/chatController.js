@@ -59,7 +59,7 @@ chatRouter.post("/send-message", userAuth, async (req, res) => {
             throw new Error("Please re-login!");
         }
 
-        const { conversationId, messageType, forwarded, edited, reactions, replyTo, name, members, type } = req.body
+        const { conversationId, messageType, forwarded, edited, reactions, replyTo, name, members, type, attachments } = req.body
         let { content } = req.body
 
         //minimised feature
@@ -78,15 +78,17 @@ chatRouter.post("/send-message", userAuth, async (req, res) => {
         }
 
 
-        if (typeof content !== "string") {
+        if (typeof content !== "string" && content !== undefined && content !== null) {
             throw new Error("Message content must be a string");
         }    //content verification
 
         // Remove leading/trailing whitespace
-        content = content.trim();
+        content = content ? content.trim() : "";
 
+        const hasContent = content.length > 0;
+        const hasAttachments = attachments && attachments.length > 0;
 
-        if (!content) {
+        if (!hasContent && !hasAttachments) {
             throw new Error("Message cannot be empty");
         }
 
@@ -236,6 +238,7 @@ chatRouter.post("/send-message", userAuth, async (req, res) => {
             messageType: messageType,
             reactions: reactions,
             replyTo: replyTo,
+            attachments: attachments || [],
             status: "sent"
         })
 
@@ -243,6 +246,9 @@ chatRouter.post("/send-message", userAuth, async (req, res) => {
 
 
         await messageStored.save()
+        if (messageStored.attachments && messageStored.attachments.length > 0) {
+            await messageStored.populate("attachments");
+        }
 
         conversation.lastMessage = messageStored._id;
         conversation.updatedAt = new Date();
@@ -319,6 +325,7 @@ chatRouter.post("/get-message/:conversationId", userAuth, async (req, res) => {
 
         // ✅ FIXED
         const messages = await message.find({ conversation_id: conversationId })
+            .populate("attachments")
             .sort({ createdAt: 1 });
 
         // ✅ FIXED

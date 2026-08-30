@@ -157,6 +157,36 @@ const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwar
 
     left = Math.max(MENU.padding, left);
     top = Math.max(MENU.padding, top);
+
+    const renderLastMessagePreview = (chatUser) => {
+        let content = "";
+        let attachments = [];
+        
+        if (lastMsgStatus?.convoId === chatUser?._id && lastMsgStatus?.msgId) {
+            content = lastMsgStatus?.lastMsg;
+            attachments = lastMsgStatus?.attachments || [];
+        } else {
+            content = chatUser?.lastMessage?.content;
+            attachments = chatUser?.lastMessage?.attachments || [];
+        }
+
+        if (content) return content;
+        
+        if (attachments && attachments.length > 0) {
+            if (attachments.length > 1) return `📎 ${attachments.length} attachments`;
+            
+            const mimeType = attachments[0]?.mimeType;
+            if (mimeType) {
+                if (mimeType.startsWith('image/')) return '📷 Photo';
+                if (mimeType.startsWith('video/')) return '🎥 Video';
+                if (mimeType.startsWith('audio/')) return '🎵 Audio';
+            }
+            return '📎 File';
+        }
+        
+        return "";
+    };
+
     return (
         <div
             onContextMenu={(e) => {
@@ -404,7 +434,7 @@ const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwar
                                                 </div>
                                                 <div className="flex justify-between items-center ">
 
-                                                    <span className={`text-sm  pl-1 line-clamp-1 break-words  text-gray-300`}>{lastMsgStatus?.convoId === chatUser?._id && lastMsgStatus?.msgId ? lastMsgStatus?.lastMsg : chatUser?.lastMessage?.content}</span>
+                                                    <span className={`text-sm  pl-1 line-clamp-1 break-words  text-gray-300`}>{renderLastMessagePreview(chatUser)}</span>
                                                     <div className="flex items-center gap-1">
                                                         {unreadCount > 0 && (
                                                             <span className="min-w-5 h-5 px-1 rounded-full bg-blue-500 text-xs font-medium flex items-center justify-center">

@@ -1,9 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { X, Download, ZoomIn, ZoomOut } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { createPortal } from 'react-dom';
 
-const MediaPreviewModal = ({ item, onClose }) => {
+const MediaPreviewModal = ({ item, allMedia = [], onClose, onSelect }) => {
     const [scale, setScale] = useState(1);
+    
+    // Reset scale when item changes
+    useEffect(() => {
+        setScale(1);
+    }, [item]);
 
     useEffect(() => {
         const handleKeyDown = (e) => {
@@ -17,13 +23,13 @@ const MediaPreviewModal = ({ item, onClose }) => {
 
     const isImage = item.mimeType.startsWith('image/');
     
-    return (
+    return createPortal(
         <AnimatePresence>
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm"
+                className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-sm"
                 onClick={onClose}
             >
                 {/* Toolbar */}
@@ -74,7 +80,7 @@ const MediaPreviewModal = ({ item, onClose }) => {
 
                 {/* Content */}
                 <div 
-                    className="w-full h-full p-12 flex flex-col items-center justify-center overflow-hidden"
+                    className="w-full h-[calc(100%-100px)] p-12 flex flex-col items-center justify-center overflow-hidden"
                     onClick={(e) => e.stopPropagation()}
                 >
                     {isImage ? (
@@ -100,8 +106,40 @@ const MediaPreviewModal = ({ item, onClose }) => {
                         </div>
                     )}
                 </div>
+                {/* Bottom Strip */}
+                {allMedia && allMedia.length > 1 && (
+                    <div 
+                        className="absolute bottom-0 w-full h-[100px] bg-black/60 backdrop-blur-md border-t border-white/10 flex items-center px-6 overflow-x-auto gap-3 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent pb-2"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        {allMedia.map((mediaItem) => (
+                            <div 
+                                key={mediaItem._id || mediaItem.id}
+                                onClick={() => onSelect && onSelect(mediaItem)}
+                                className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden cursor-pointer border-2 transition-all duration-200 ${
+                                    (item._id && mediaItem._id === item._id) || (item.id && mediaItem.id === item.id)
+                                        ? 'border-green-500 scale-105 opacity-100'
+                                        : 'border-transparent opacity-50 hover:opacity-100 hover:scale-105'
+                                }`}
+                            >
+                                {mediaItem.mimeType?.startsWith('image/') ? (
+                                    <img 
+                                        src={mediaItem.storageUrl || mediaItem.previewUrl} 
+                                        alt={mediaItem.originalName}
+                                        className="w-full h-full object-cover"
+                                    />
+                                ) : (
+                                    <div className="w-full h-full bg-zinc-800 flex items-center justify-center">
+                                        <span className="text-white text-[10px] font-bold">VIDEO</span>
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                )}
             </motion.div>
-        </AnimatePresence>
+        </AnimatePresence>,
+        document.body
     );
 };
 
