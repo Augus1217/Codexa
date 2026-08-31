@@ -91,7 +91,7 @@ const MsgClickedTab = ({ setForwardTabOpen, forwardTabOpen, senderId, msg, setMe
         const newContent = prompt("Edit message:", msgObject?.content);
         if (newContent !== null && newContent.trim() !== "" && newContent !== msgObject?.content) {
             try {
-                const res = await axios.put(BASE_URL + "/api/messages/" + msgObject._id, {
+                const res = await axios.put(BASE_URL + "/messages/" + msgObject._id, {
                     content: newContent
                 }, { withCredentials: true });
                 if (res.data.success) {
@@ -114,7 +114,7 @@ const MsgClickedTab = ({ setForwardTabOpen, forwardTabOpen, senderId, msg, setMe
 
     const confirmDelete = async () => {
         try {
-            const res = await axios.delete(BASE_URL + "/api/messages/" + msgObject._id, {
+            const res = await axios.delete(BASE_URL + "/messages/" + msgObject._id, {
                 withCredentials: true
             });
             if (res.data.success) {
@@ -156,10 +156,10 @@ const MsgClickedTab = ({ setForwardTabOpen, forwardTabOpen, senderId, msg, setMe
 
             const fullContent = `${msgObject.content}\n\n— *${sourceText}*`;
 
-            const savedChatRes = await axios.get(BASE_URL + "/api/saved-messages", { withCredentials: true });
+            const savedChatRes = await axios.get(BASE_URL + "/saved-messages", { withCredentials: true });
             const savedConvoId = savedChatRes.data.data._id;
 
-            await axios.post(BASE_URL + "/api/send-message", {
+            await axios.post(BASE_URL + "/send-message", {
                 conversationId: savedConvoId,
                 content: fullContent,
                 messageType: "text"

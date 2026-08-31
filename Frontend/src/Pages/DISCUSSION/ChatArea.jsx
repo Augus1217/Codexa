@@ -128,7 +128,7 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
 
     const handleClearSavedMessages = async () => {
         try {
-            const res = await axios.delete(BASE_URL + "/api/saved-messages/clear", { withCredentials: true });
+            const res = await axios.delete(BASE_URL + "/saved-messages/clear", { withCredentials: true });
             if (res.data.success) {
                 dispatch({ type: 'messages/clearConversation', payload: selectedChatUser.info._id });
                 if (addToast) addToast({ type: "success", title: "Cleared", message: "Saved messages cleared" });
@@ -209,7 +209,7 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
                 formData.append("file", fileObj.file);
                 formData.append("conversationId", convoId);
 
-                const res = await axios.post(BASE_URL + "/api/attachments/upload", formData, {
+                const res = await axios.post(BASE_URL + "/attachments/upload", formData, {
                     withCredentials: true,
                     headers: { 'Content-Type': 'multipart/form-data' },
                     onUploadProgress: (progressEvent) => {

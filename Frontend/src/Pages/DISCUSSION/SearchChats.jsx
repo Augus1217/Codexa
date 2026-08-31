@@ -20,7 +20,7 @@ const SearchChats = ({ loading, setLoading, setSelectedChatUser }) => {
     const handleOpenSavedMessages = async () => {
         try {
             setLoading(true);
-            const res = await axios.get(BASE_URL + "/api/saved-messages", {
+            const res = await axios.get(BASE_URL + "/saved-messages", {
                 withCredentials: true
             });
             if (res.data.success) {
