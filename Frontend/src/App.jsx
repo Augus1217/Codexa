@@ -23,6 +23,7 @@ import Developers from "./Main/PagesMain/Main-Category/Developers";
 
 import Engineering from "./Main/PagesMain/Sub-Category/Blog-Category/Engineering";
 import NewUpdates from "./Main/PagesMain/Sub-Category/Blog-Category/NewUpdates";
+import UpdateDetail from "./Main/PagesMain/Sub-Category/Blog-Category/UpdateDetail";
 
 
 import UseCodeSarthi from "./Main/PagesMain/Sub-Category/Blog-Category/UseCodeSarthi";
@@ -170,6 +171,7 @@ const App = () => {
 
           <Route path="/engineering" element={<Engineering />} />
           <Route path="/new-updates" element={<NewUpdates />} />
+          <Route path="/new-updates/:slug" element={<UpdateDetail />} />
 
 
           <Route path="/how-to-use" element={<UseCodeSarthi />} />
