@@ -180,7 +180,7 @@ const messageSlice = createSlice({
             }
         },
         updateAttachmentProgress: (state, action) => {
-            const { conversation_id, message_id, attachment_id, loaded, total } = action.payload;
+            const { conversation_id, message_id, attachment_id, loaded, total, uploadStatus } = action.payload;
             if (state.messages[conversation_id]) {
                 const idx = state.messages[conversation_id].findIndex(
                     m => m._id === message_id || m.clientMessageId === message_id
@@ -190,8 +190,9 @@ const messageSlice = createSlice({
                     if (message.attachments) {
                         const attIdx = message.attachments.findIndex(a => a._id === attachment_id);
                         if (attIdx !== -1) {
-                            message.attachments[attIdx].loaded = loaded;
-                            message.attachments[attIdx].total = total;
+                            if (loaded !== undefined) message.attachments[attIdx].loaded = loaded;
+                            if (total !== undefined) message.attachments[attIdx].total = total;
+                            if (uploadStatus !== undefined) message.attachments[attIdx].uploadStatus = uploadStatus;
                         }
                     }
                 }

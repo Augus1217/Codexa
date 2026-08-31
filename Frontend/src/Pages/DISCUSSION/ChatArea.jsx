@@ -226,6 +226,15 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
 
                 if (res.data.success) {
                     uploadedIds.push(res.data.attachment._id);
+                    // Explicitly set 100% only upon server success
+                    dispatch(updateAttachmentProgress({
+                        conversation_id: convoId,
+                        message_id: clientMessageId,
+                        attachment_id: fileObj.id,
+                        loaded: fileObj.file.size,
+                        total: fileObj.file.size,
+                        uploadStatus: 'UPLOADED'
+                    }));
                 }
             } catch (err) {
                 console.error("Upload failed", err);
@@ -292,6 +301,13 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
             let uploadedAttachmentIds = [];
             if (currentFiles.length > 0) {
                 uploadedAttachmentIds = await uploadFilesDirectly(currentFiles, conversationKey, clientMessageId);
+                
+                // If any file failed to upload, abort sending the message
+                if (uploadedAttachmentIds.length !== currentFiles.length) {
+                    dispatch({ type: 'messages/removeMessage', payload: { conversation_id: conversationKey, _id: clientMessageId } });
+                    if (addToast) addToast({ type: "error", title: "Upload Failed", message: "One or more files failed to upload." });
+                    return;
+                }
             }
 
 

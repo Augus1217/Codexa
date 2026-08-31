@@ -15,7 +15,13 @@ const UploadProgressOverlay = ({ attachment, type = 'overlay' }) => {
     let loaded = attachment.loaded || 0;
     if (loaded > total) loaded = total; // Cap to file size to ignore FormData multipart headers
 
-    const percentage = Math.round((loaded * 100) / total);
+    let percentage = Math.round((loaded * 100) / total);
+
+    // CRITICAL FIX: Never show 100% while the server is still processing the upload.
+    // Real 100% only happens when the server response finishes.
+    if (percentage === 100 && attachment.uploadStatus === 'UPLOADING') {
+        percentage = 99;
+    }
 
     if (type === 'inline') {
         return (
