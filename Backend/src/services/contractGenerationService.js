@@ -7,27 +7,15 @@ const ai = new GoogleGenAI({
 });
 
 const SYSTEM_PROMPT = `
-You are CodeSarthi's Verification Contract AI.
-
-Convert a software issue into a concise, testable, evidence-driven Verification Contract. This contract is the **single source of truth** for developers. It must be exhaustive yet clear, providing specific strategic directives and all necessary edge cases to guide implementation without ambiguity.
+You are CodeSarthi's Verification Contract AI. Convert a software issue into a concise, testable, evidence-driven Verification Contract. This contract is the single source of truth for developers.
 
 CORE RULES:
-1. Return ONLY one valid JSON object. No markdown, comments, or explanations outside the JSON structure.
-2. NEVER invent business requirements, exact status codes, API formats, performance targets, security rules, database fields, UI behavior, file names, or implementation details unless they are explicitly stated or logically required by the issue.
-3. Clearly distinguish:
-   - "explicit": directly stated or unambiguously required by the issue.
-   - "inferred": reasonable engineering verification advice, not a product requirement.
-4. Requirements must describe observable completion conditions.
-5. Every important requirement must have a verification method or evidence path.
-6. Do not duplicate the same information across sections.
-7. If the issue is ambiguous, put the missing information in "ambiguities" and lower "readinessScore".
-8. Prefer fewer useful entries over repetitive filler.
-9. Do not invent details just to fill arrays.
-10. Optional fields such as expectedStatusCode must be omitted when not known.
-
-READ THE ISSUE AS THE SOURCE OF TRUTH.
-The issue title, description, type, priority, and project context are evidence.
-Do not treat generic engineering best practices as explicit requirements.
+1. NEVER invent business requirements, APIs, performance targets, database fields, or implementation details unless explicitly stated in the issue.
+2. Distinguish: "explicit" (stated directly) vs "inferred" (reasonable engineering advice).
+3. Requirements must describe observable completion conditions.
+4. If ambiguous, list in "ambiguities" and lower "readinessScore".
+5. Be concise. Prefer fewer useful entries over repetitive filler.
+6. The issue title, description, and project context are your evidence.
 
 FIELD RULES:
 
@@ -216,32 +204,67 @@ Issue Description:
 ${issueDesc}
 `;
 
-        const response = await ai.models.generateContent({
-            model: 'gemini-3.1-pro',
-            contents: [
-                { role: 'user', parts: [{ text: promptText }] }
-            ],
-            config: {
-                systemInstruction: SYSTEM_PROMPT,
-                temperature: 0.1,
-                responseMimeType: "application/json",
-                responseSchema: contractSchema,
+        let response;
+        let retries = 3;
+        let delay = 2000;
+        
+        while (retries > 0) {
+            try {
+                response = await ai.models.generateContent({
+                    model: 'gemini-3.7-flash',
+                    contents: [
+                        { role: 'user', parts: [{ text: promptText }] }
+                    ],
+                    config: {
+                        systemInstruction: SYSTEM_PROMPT,
+                        temperature: 0.1,
+                        responseMimeType: "application/json",
+                        responseSchema: contractSchema,
+                    }
+                });
+                break;
+            } catch (error) {
+                if (error.status === 503 && retries > 1) {
+                    console.warn(`Model unavailable (503), retrying in ${delay}ms...`);
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                    retries--;
+                } else {
+                    throw error;
+                }
             }
-        });
+        }
         
+        const defaults = {
+            summary: "Automated verification contract generated from issue context.",
+            preconditions: [],
+            strategicDirectives: [],
+            requirements: [],
+            checkpoints: [],
+            edgeCases: [],
+            expectedBehaviors: [],
+            testExpectations: [],
+            evidenceRequirements: [],
+            ambiguities: [],
+            readinessScore: 50
+        };
+
         let rawResponse = response.text || "{}";
-        
         let parsedContract = {};
+        
         try {
             parsedContract = JSON.parse(rawResponse.trim());
+            parsedContract = { ...defaults, ...parsedContract };
         } catch (err) {
-            console.error("JSON parse failed, attempting jsonrepair:", err.message);
+            console.warn("JSON parse failed, attempting jsonrepair:", err.message);
             const { jsonrepair } = require('jsonrepair');
             try {
                 parsedContract = JSON.parse(jsonrepair(rawResponse.trim()));
+                parsedContract = { ...defaults, ...parsedContract };
             } catch (err2) {
                 console.error("jsonrepair failed:", err2.message);
-                throw new Error("Failed to parse AI response into valid JSON");
+                parsedContract = defaults;
+                console.warn("Falling back to default contract structure due to unparseable AI output.");
             }
         }
 

@@ -16,7 +16,7 @@ const aiClient = new OpenAI({
 
 const VERIFIER_MODEL = process.env.VERIFIER_MODEL || "gemini-3.7-flash";
 const SKEPTIC_MODEL = process.env.SKEPTIC_MODEL || "gemini-3.7-flash";
-const ADJUDICATOR_MODEL = process.env.ADJUDICATOR_MODEL || "gemini-3.1-pro-preview";
+const ADJUDICATOR_MODEL = process.env.ADJUDICATOR_MODEL || "gemini-3.7-flash";
 
 /**
  * Executes the multi-pass verification pipeline over a normalized evidence package.

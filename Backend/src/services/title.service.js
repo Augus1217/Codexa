@@ -4,7 +4,7 @@ const groq = new Groq({
   apiKey: process.env.GROQ_DESCRIPTION_API_KEY,
 });
 
-const MODEL_NAME = "qwen/qwen3.6-27b";
+const MODEL_NAME = "groq/compound-mini";
 
 const SYSTEM_PROMPT = `
 You are CodeSarthi's senior software-engineering requirements analyst. Your task is to evaluate and improve an issue title.
@@ -17,7 +17,9 @@ RULES:
 4. Preserve the meaning of the original title. Clarify, do not fabricate.
 5. Provide up to 3 alternatives: Conservative (minimal modification), Balanced (more engineering-specific), Strong (most precise suggestion supported by context).
 
-Return strictly JSON format. Do not include markdown formatting, code blocks (like \`\`\`json), or any conversational text.
+Return strictly JSON format.
+CRITICAL: DO NOT GENERATE <think> BLOCKS OR INTERNAL MONOLOGUE. Output the JSON object immediately.
+Do not include markdown formatting, code blocks (like \`\`\`json), or any conversational text.
 The JSON must have the following exact keys:
 - originalTitle (string)
 - quality (string: "poor", "acceptable", or "strong")
@@ -33,20 +35,43 @@ async function improveTitleDraft(title, context = "", type = "", projectId = "")
     throw new Error("GROQ_DESCRIPTION_API_KEY is not configured.");
   }
 
-  let userContent = `Original Title: "${title}"`;
-  if (context) userContent += `\nContext: ${context}`;
-  if (type) userContent += `\nType: ${type}`;
-  if (projectId) userContent += `\nProject ID: ${projectId}`;
+  const truncateText = (text, maxLength) => {
+    if (!text) return "";
+    return text.length > maxLength ? text.substring(0, maxLength) + "...(truncated)" : text;
+  };
 
-  const response = await groq.chat.completions.create({
-    model: MODEL_NAME,
-    messages: [
-      { role: "system", content: SYSTEM_PROMPT },
-      { role: "user", content: userContent }
-    ],
-    temperature: 0.2,
-    max_tokens: 6000,
-  });
+  let userContent = `Original Title: "${title}"`;
+  if (context) userContent += `\nContext: ${truncateText(context, 2000)}`;
+  if (type) userContent += `\nType: ${truncateText(type, 100)}`;
+  if (projectId) userContent += `\nProject ID: ${truncateText(projectId, 100)}`;
+
+  let response;
+  let retries = 3;
+  let delay = 1000;
+
+  while (retries > 0) {
+    try {
+      response = await groq.chat.completions.create({
+        model: MODEL_NAME,
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          { role: "user", content: userContent }
+        ],
+        temperature: 0.2,
+        max_tokens: 500,
+      });
+      break;
+    } catch (error) {
+      if ((error.status === 429 || error.status === 503) && retries > 1) {
+        console.warn(`Groq API error (${error.status}), retrying in ${delay}ms...`);
+        await new Promise(resolve => setTimeout(resolve, delay));
+        delay *= 2;
+        retries--;
+      } else {
+        throw error;
+      }
+    }
+  }
 
   let content = response.choices[0]?.message?.content;
   if (!content) {

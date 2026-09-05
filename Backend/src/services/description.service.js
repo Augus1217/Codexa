@@ -4,7 +4,7 @@ const groq = new Groq({
   apiKey: process.env.GROQ_DESCRIPTION_API_KEY,
 });
 
-const MODEL_NAME = "qwen/qwen3.6-27b";
+const MODEL_NAME = "groq/compound-mini";
 
 const SYSTEM_PROMPT = `
 You are CodeSarthi's senior software-engineering requirements analyst.
@@ -43,7 +43,8 @@ IMPORTANT:
 - Make statements concrete and useful for developers.
 - Keep the response compact.
 - Output only valid JSON.
-- Never output markdown, code fences, comments, explanations, or <think> blocks OUTSIDE of the JSON strings. You MAY use markdown, including code blocks and mermaid flowcharts, INSIDE the string values of the JSON, specifically in implementationDetails.
+- CRITICAL: DO NOT GENERATE <think> BLOCKS OR INTERNAL MONOLOGUE. Output the JSON object immediately starting with {.
+- Never output markdown, code fences, comments, explanations, or any text OUTSIDE of the JSON strings. You MAY use markdown INSIDE the string values of the JSON.
 
 FIELD GUIDANCE:
 
@@ -132,7 +133,9 @@ SCORING:
 25-49 = major ambiguity
 0-24 = insufficient information
 
-OUTPUT EXACTLY THIS SHAPE:
+OUTPUT EXACTLY THIS SHAPE AS VALID, PARSABLE JSON:
+YOU MUST INCLUDE ALL CURLY BRACES AND DOUBLE QUOTES AROUND KEYS.
+DO NOT OUTPUT RAW TEXT.
 
 {
   "title": "string",
@@ -175,20 +178,20 @@ OUTPUT EXACTLY THIS SHAPE:
 }
 
 ARRAY RULE:
-Generate only useful entries.
-Normally keep arrays small:
-- functionalRequirements: 1-3
-- edgeCases: 1-3
-- scope: 1-4
-- acceptanceConditions: 1-4
-- testExpectations: 1-4
-- dependencies: 0-3
-- notes: 0-3
-- implementationDetails: 0-3
-- ambiguities: 0-4
-- assumptions: 0-3
+Generate ONLY the most critical entries. You MUST be extremely concise to fit within strict token limits.
+Limit sizes strictly to:
+- functionalRequirements: 1-2
+- edgeCases: 1-2
+- scope: 1-2
+- acceptanceConditions: 1-2
+- testExpectations: 1-2
+- dependencies: 0-1
+- notes: 0-1
+- implementationDetails: 0-1
+- ambiguities: 0-2
+- assumptions: 0-2
 
-If information is missing, prefer [] over invented content.
+If information is missing, prefer [] over invented content. Keep all text strings very short.
 `;
 
 function extractJsonObject(content) {
@@ -205,13 +208,38 @@ function extractJsonObject(content) {
   cleaned = cleaned.replace(/\s*```$/i, "");
   cleaned = cleaned.trim();
 
+  // Defaults to prevent validation crashes
+  const defaults = {
+      title: "Unknown Title",
+      type: "Feature",
+      context: "",
+      problem: "",
+      objective: "",
+      currentBehavior: "",
+      expectedBehavior: "",
+      scope: [],
+      outOfScope: [],
+      functionalRequirements: [],
+      edgeCases: [],
+      technicalConstraints: [],
+      acceptanceConditions: [],
+      testExpectations: [],
+      dependencies: [],
+      notes: [],
+      implementationDetails: [],
+      ambiguities: [],
+      assumptions: [],
+      confidence: 50,
+      verificationReadiness: 50
+  };
+
   // First attempt: parse directly.
   try {
     let parsed = JSON.parse(cleaned);
     if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
        parsed = parsed[0];
     }
-    return parsed;
+    return { ...defaults, ...parsed };
   } catch (_) {
     // Continue with recovery.
   }
@@ -258,7 +286,7 @@ function extractJsonObject(content) {
         if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
            parsed = parsed[0];
         }
-        return parsed;
+        return { ...defaults, ...parsed };
       } catch (_) {
         // Continue searching only if needed.
       }
@@ -283,7 +311,32 @@ function extractJsonObject(content) {
     if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
        parsed = parsed[0];
     }
-    return parsed;
+    // Merge with defaults to ensure required fields always exist even if LLM omits them
+    const defaults = {
+      title: "Unknown Title",
+      type: "Feature",
+      context: "",
+      problem: "",
+      objective: "",
+      currentBehavior: "",
+      expectedBehavior: "",
+      scope: [],
+      outOfScope: [],
+      functionalRequirements: [],
+      edgeCases: [],
+      technicalConstraints: [],
+      acceptanceConditions: [],
+      testExpectations: [],
+      dependencies: [],
+      notes: [],
+      implementationDetails: [],
+      ambiguities: [],
+      assumptions: [],
+      confidence: 50,
+      verificationReadiness: 50
+    };
+    
+    return { ...defaults, ...parsed };
   } catch (error) {
     throw new Error(
       `Failed to parse JSON response from LLM: ${error.message}`
@@ -377,35 +430,63 @@ async function generateDescriptionDraft(title, projectContext = {}) {
     throw new Error("Issue title is required.");
   }
 
+  const truncateText = (text, maxLength) => {
+    if (!text) return "";
+    return text.length > maxLength ? text.substring(0, maxLength) + "...(truncated)" : text;
+  };
+
   const userPrompt = `
 ISSUE TITLE:
 ${title.trim()}
 
 PROJECT CONTEXT:
 Project Name: ${projectContext.name || "Unknown"}
-Project Description: ${projectContext.description || "Not provided"}
+Project Description: ${truncateText(projectContext.description || "Not provided", 2000)}
 Project Type: ${projectContext.type || "Unknown"}
 
 Generate the structured engineering description from only this information.
 `;
 
-  try {
-    const response = await groq.chat.completions.create({
-      model: MODEL_NAME,
-      messages: [
-        {
-          role: "system",
-          content: SYSTEM_PROMPT,
-        },
-        {
-          role: "user",
-          content: userPrompt,
-        },
-      ],
-      temperature: 0.1,
-      max_tokens: 3500,
-    });
+  let response;
+  let retries = 3;
+  let delay = 1000;
 
+  while (retries > 0) {
+    try {
+      response = await groq.chat.completions.create({
+        model: MODEL_NAME,
+        messages: [
+          {
+            role: "system",
+            content: SYSTEM_PROMPT,
+          },
+          {
+            role: "user",
+            content: userPrompt,
+          },
+        ],
+        temperature: 0.1,
+        max_tokens: 990,
+      });
+      break;
+    } catch (error) {
+      if ((error.status === 429 || error.status === 503) && retries > 1) {
+        console.warn(`Groq API error (${error.status}), retrying in ${delay}ms...`);
+        await new Promise(resolve => setTimeout(resolve, delay));
+        delay *= 2;
+        retries--;
+      } else {
+        console.error("Error generating engineering description:", {
+          message: error.message,
+          status: error.status,
+          code: error.code,
+        });
+        throw error;
+      }
+    }
+  }
+
+  try {
     const rawContent = response.choices?.[0]?.message?.content;
 
     if (!rawContent) {
@@ -418,12 +499,6 @@ Generate the structured engineering description from only this information.
 
     return validateContract(parsed);
   } catch (error) {
-    console.error("Error generating engineering description:", {
-      message: error.message,
-      status: error.status,
-      code: error.code,
-    });
-
     throw error;
   }
 }
