@@ -101,35 +101,21 @@ async function fetchGithubBanner(req, res) {
          return res.status(400).json({ error: 'Invalid GitHub repository URL' });
     }
 
-    // Fallback: Fetch directly via public API (this works for public repos without token)
-    // First, fetch the repo details to get default branch
-    let defaultBranch = 'main';
+    // Fetch directly from GitHub repo page to extract the Social Preview (og:image)
+    let rawUrl;
     try {
-        const repoRes = await axios.get(\`https://api.github.com/repos/\${owner}/\${repoName}\`);
-        defaultBranch = repoRes.data.default_branch || 'main';
+        const htmlRes = await axios.get(\`https://github.com/\${owner}/\${repoName}\`);
+        const html = htmlRes.data;
+        const ogImageMatch = html.match(/<meta property="og:image" content="([^"]+)"/);
+        
+        if (ogImageMatch && ogImageMatch[1]) {
+            rawUrl = ogImageMatch[1];
+        } else {
+             return res.status(404).json({ error: 'No social preview image found for this repository.' });
+        }
     } catch(err) {
-        // Ignore and fallback to main
+        return res.status(404).json({ error: 'Could not fetch repository page. It might be private.' });
     }
-
-    // Try finding a banner image in the root of the default branch
-    let treeRes;
-    try {
-        treeRes = await axios.get(\`https://api.github.com/repos/\${owner}/\${repoName}/git/trees/\${defaultBranch}\`);
-    } catch(err) {
-        return res.status(404).json({ error: 'Could not fetch repository contents.' });
-    }
-    
-    const tree = treeRes.data.tree;
-    const bannerRegex = /^(banner|cover|hero|thumbnail|preview)\\.(png|jpg|jpeg|webp)$/i;
-    
-    const bannerFile = tree.find(file => bannerRegex.test(file.path));
-    
-    if (!bannerFile) {
-        return res.status(404).json({ error: 'No suitable banner image found in the repository root (e.g. banner.png, cover.jpg)' });
-    }
-
-    // Construct raw URL
-    const rawUrl = \`https://raw.githubusercontent.com/\${owner}/\${repoName}/\${defaultBranch}/\${bannerFile.path}\`;
 
     // Save to project
     // Don't delete cloudinary asset here, wait for remove banner action to do that, 

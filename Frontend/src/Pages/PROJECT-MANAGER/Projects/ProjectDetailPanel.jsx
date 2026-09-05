@@ -202,26 +202,40 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
         const file = e.target.files?.[0];
         if (!file) return;
 
-        const formData = new FormData();
-        formData.append('banner', file);
+        const img = new Image();
+        img.onload = async () => {
+            if (img.width < 640 || img.height < 320) {
+                setAlertData({ type: 'error', message: 'Images should be at least 640×320px (1280×640px for best display). Other dimensions are strictly prohibited.' });
+                if (fileInputRef.current) fileInputRef.current.value = '';
+                return;
+            }
 
-        setUploadingBanner(true);
-        try {
-            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}/banner/upload` : `${BASE_URL}/personal-projects/${projectId}/banner/upload`;
-            const res = await axios.post(endpoint, formData, { 
-                withCredentials: true,
-                headers: { 'Content-Type': 'multipart/form-data' }
-            });
-            setProject(res.data.project);
-            dispatch(setProjectDetail({ projectId, project: res.data.project }));
-            if(teamId && teamId !== 'null') dispatch(updateProjectInTeam({ teamId, project: res.data.project }));
-            setAlertData({ type: 'success', message: 'Project banner uploaded successfully!' });
-        } catch (err) {
-            setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to upload banner" });
-        } finally {
-            setUploadingBanner(false);
-            if (fileInputRef.current) fileInputRef.current.value = '';
-        }
+            const formData = new FormData();
+            formData.append('banner', file);
+
+            setUploadingBanner(true);
+            try {
+                const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}/banner/upload` : `${BASE_URL}/personal-projects/${projectId}/banner/upload`;
+                const res = await axios.post(endpoint, formData, { 
+                    withCredentials: true,
+                    headers: { 'Content-Type': 'multipart/form-data' }
+                });
+                setProject(res.data.project);
+                dispatch(setProjectDetail({ projectId, project: res.data.project }));
+                if(teamId && teamId !== 'null') dispatch(updateProjectInTeam({ teamId, project: res.data.project }));
+                setAlertData({ type: 'success', message: 'Project banner uploaded successfully!' });
+            } catch (err) {
+                setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to upload banner" });
+            } finally {
+                setUploadingBanner(false);
+                if (fileInputRef.current) fileInputRef.current.value = '';
+            }
+        };
+        img.onerror = () => {
+             setAlertData({ type: 'error', message: 'Invalid image file.' });
+             if (fileInputRef.current) fileInputRef.current.value = '';
+        };
+        img.src = URL.createObjectURL(file);
     };
 
     const handleFetchGithubBanner = async () => {
@@ -1004,12 +1018,38 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     {/* Project Identity (Banner) */}
                     <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-2xl p-4 md:p-6 space-y-4 shadow-lg relative overflow-hidden">
                         <div className="absolute top-0 left-0 right-0 h-px bg-white/10" />
-                        <div>
-                            <h4 className="text-lg font-bold text-white mb-1 tracking-tight">Project Banner</h4>
-                            <p className="text-xs text-zinc-400">Customize how this project appears across the platform.</p>
+                        <div className="flex items-center justify-between relative group/info">
+                            <div>
+                                <h4 className="text-lg font-bold text-white mb-1 tracking-tight flex items-center gap-2">
+                                    Project Banner
+                                </h4>
+                                <p className="text-xs text-zinc-400">Customize how this project appears across the platform.</p>
+                            </div>
+                            <div className="relative cursor-pointer text-zinc-400 hover:text-white transition-colors">
+                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                
+                                {/* Tooltip */}
+                                <div className="absolute right-0 top-full mt-2 w-64 p-3 bg-[#111111] border border-white/10 rounded-lg shadow-xl opacity-0 invisible group-hover/info:opacity-100 group-hover/info:visible transition-all duration-200 z-50">
+                                    <h5 className="text-sm font-semibold text-white mb-1">Banner Requirements</h5>
+                                    <ul className="text-xs text-zinc-400 space-y-1">
+                                        <li className="flex items-start gap-1">
+                                            <span className="text-red-400 mt-0.5">•</span>
+                                            <span>Images must be at least <strong>640×320px</strong>.</span>
+                                        </li>
+                                        <li className="flex items-start gap-1">
+                                            <span className="text-green-400 mt-0.5">•</span>
+                                            <span>Recommended size: <strong>1280×640px</strong> (2:1 ratio) for best display.</span>
+                                        </li>
+                                        <li className="flex items-start gap-1">
+                                            <span className="text-red-400 mt-0.5">•</span>
+                                            <span>Other dimensions are <strong>strictly prohibited</strong> and will be rejected.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
                         
-                        <div className="relative w-full h-32 md:h-48 rounded-xl overflow-hidden border border-white/10 bg-black group flex items-center justify-center">
+                        <div className="relative w-full aspect-[2/1] rounded-xl overflow-hidden border border-white/10 bg-black group flex items-center justify-center">
                             {uploadingBanner || fetchingBanner || removingBanner ? (
                                 <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/60 backdrop-blur-sm text-white">
                                     <div className="animate-spin rounded-full h-8 w-8 border-2 border-white/20 border-t-white mb-2" />

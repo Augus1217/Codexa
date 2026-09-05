@@ -6,6 +6,7 @@ import { Helmet } from 'react-helmet';
 import { LayoutDashboard, FileText, Loader2, ChevronLeft } from 'lucide-react';
 import PublicProjectDashboard from './PublicProjectDashboard';
 import PublicIssueListView from './PublicIssueListView';
+import DynamicBanner from '../components/DynamicBanner';
 
 const PublicProjectPage = () => {
     const { slug } = useParams();
@@ -148,16 +149,20 @@ const PublicProjectPage = () => {
                 
                 {/* Header Section */}
                 <header className="space-y-6">
-                    {project.banner?.url && (
-                        <div className="w-full h-48 md:h-72 rounded-3xl overflow-hidden border border-white/10 relative group">
+                    <div className="w-full max-w-[1280px] mx-auto aspect-[2/1] md:max-h-[640px] rounded-3xl overflow-hidden border border-white/10 relative group">
+                        {project.banner?.url ? (
                             <img 
                                 src={project.banner.url} 
                                 alt={`${project.title} Banner`} 
                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-                        </div>
-                    )}
+                        ) : (
+                            <div className="w-full h-full group-hover:scale-105 transition-transform duration-700">
+                                <DynamicBanner project={project} />
+                            </div>
+                        )}
+                        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black to-transparent" />
+                    </div>
                     
                     <div className="space-y-4">
                         <h1 className="text-4xl md:text-5xl font-black tracking-tight">{project.title}</h1>

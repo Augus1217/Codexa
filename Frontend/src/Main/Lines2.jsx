@@ -144,13 +144,7 @@ export default function Lines() {
             proofUrl: "https://github.com/Vineet-Chandel/Code-Sarthi/discussions/10#discussioncomment-17698225",
             review: "Code Sarthi is a game-changer for developers It brings everything a developer needs—from AI resume building and interview preparation to collaboration and project management—into one powerful platform.Clean, smart, and incredibly useful for students and professionals alike.Highly recommended",
         },
-        {
-            name: "Vinayak Dubey",
 
-            image: "https://avatars.githubusercontent.com/u/307045224?v=4",
-            proofUrl: "https://github.com/Vineet-Chandel/Code-Sarthi/discussions/10#discussioncomment-17698471",
-            review: "A great place for devlopers , a place where devlopers feel like home everything at onee place from interview preps to competing , from a student level user base to a project team user base a great idea coming to reality",
-        },
     ];
 
     const testimonials2 = [
@@ -174,6 +168,37 @@ export default function Lines() {
             image: "https://avatars.githubusercontent.com/u/236558490?v=4",
             proofUrl: "https://github.com/Vineet-Chandel/Code-Sarthi/discussions/10#discussioncomment-17839635",
             review: "To be honest, I genuinely feel that CodeSarthi has become more than just a project, it has already reached the initial stage of a complete ecosystem. A platforming serving as a guide to all the freshmen about where to start and how to proceed in the professional world with clean and soothing interface and interactive environment is what the students needed all along. I appreciate the owner who came up with this idea and implemented it in the form of a wonderful service. I hope that CodeSarthi gets the recognition it deserves and help more and more people in their professional journey. Thank you.",
+        },
+        {
+            name: "Vinayak Dubey",
+
+            image: "https://avatars.githubusercontent.com/u/307045224?v=4",
+            proofUrl: "https://github.com/Vineet-Chandel/Code-Sarthi/discussions/10#discussioncomment-17698471",
+            review: "A great place for devlopers , a place where devlopers feel like home everything at onee place from interview preps to competing , from a student level user base to a project team user base a great idea coming to reality",
+        },
+    ];
+
+    const testimonials3 = [
+        {
+            name: "Simranjit Kaur",
+
+            image: "https://avatars.githubusercontent.com/u/236773398?v=4",
+            proofUrl: "https://github.com/Vineet-Chandel/Code-Sarthi/discussions/10#discussioncomment-17961861",
+            review: "i really like codeSarthi. It is really helpful for me and programmers. AI assistant is also fast.",
+        },
+        {
+            name: "Mayank Dev",
+
+            image: "https://avatars.githubusercontent.com/u/220353983?v=4",
+            proofUrl: "https://github.com/Vineet-Chandel/Code-Sarthi/discussions/10#discussioncomment-18190123",
+            review: "CodeSarthi has been incredibly helpful for my workflow. [Optional: e.g., It really simplified the process of building my resume and getting AI-assisted coding help all in one place.] The platform is very intuitive, and I was most impressed by how smooth the user experience is. I would definitely recommend it to other developers and students looking for an all-in-one platform.",
+        },
+        {
+            name: "Pranjal Gupta",
+
+            image: "https://avatars.githubusercontent.com/u/264490914?v=4",
+            proofUrl: "https://github.com/Vineet-Chandel/Code-Sarthi/discussions/10#discussioncomment-18216618",
+            review: "My experience with CodeSarthi has been really amazing! ❤️\nCodeSarthi is a great platform for anyone who wants to learn coding and improve their technical skills.The content is easy to understand, practical, and beginner- friendly.What I especially appreciate is the effort put into making learning simple and engaging.\nThe guidance and support provided by the platform make the learning journey much smoother.It’s really motivating to have a platform that encourages you to keep learning, practicing, and growing.\nA big thank you to the entire CodeSarthi team for creating such a helpful learning platform.\nHighly recommended for students and aspiring developers!",
         },
 
     ];
@@ -236,7 +261,7 @@ mt-10
                             ))}
                         </ParallaxText>
                         <ParallaxText baseVelocity={-1} isHovered={isHovered}>
-                            {testimonials.map((item, index) => (
+                            {testimonials3.map((item, index) => (
                                 <ReviewCard
                                     key={index}
                                     item={item}

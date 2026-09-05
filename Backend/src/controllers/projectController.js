@@ -711,32 +711,21 @@ async function fetchGithubBanner(req, res) {
          return res.status(400).json({ error: 'Invalid GitHub repository URL' });
     }
 
-    // Fallback: Fetch directly via public API
-    let defaultBranch = 'main';
+    // Fetch directly from GitHub repo page to extract the Social Preview (og:image)
+    let rawUrl;
     try {
-        const repoRes = await axios.get(`https://api.github.com/repos/${owner}/${repoName}`);
-        defaultBranch = repoRes.data.default_branch || 'main';
+        const htmlRes = await axios.get(`https://github.com/${owner}/${repoName}`);
+        const html = htmlRes.data;
+        const ogImageMatch = html.match(/<meta property="og:image" content="([^"]+)"/);
+        
+        if (ogImageMatch && ogImageMatch[1]) {
+            rawUrl = ogImageMatch[1];
+        } else {
+             return res.status(404).json({ error: 'No social preview image found for this repository.' });
+        }
     } catch(err) {
-        // Ignore and fallback to main
+        return res.status(404).json({ error: 'Could not fetch repository page. It might be private.' });
     }
-
-    let treeRes;
-    try {
-        treeRes = await axios.get(`https://api.github.com/repos/${owner}/${repoName}/git/trees/${defaultBranch}`);
-    } catch(err) {
-        return res.status(404).json({ error: 'Could not fetch repository contents. It might be private.' });
-    }
-    
-    const tree = treeRes.data.tree;
-    const bannerRegex = /^(banner|cover|hero|thumbnail|preview)\.(png|jpg|jpeg|webp)$/i;
-    
-    const bannerFile = tree.find(file => bannerRegex.test(file.path));
-    
-    if (!bannerFile) {
-        return res.status(404).json({ error: 'No suitable banner image found in the repository root (e.g. banner.png, cover.jpg)' });
-    }
-
-    const rawUrl = `https://raw.githubusercontent.com/${owner}/${repoName}/${defaultBranch}/${bannerFile.path}`;
 
     if (project.banner && project.banner.source === 'cloudinary' && project.banner.public_id) {
         try {

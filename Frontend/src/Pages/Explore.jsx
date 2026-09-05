@@ -9,6 +9,7 @@ import {
     UserCheck, Clock, Medal, Info, X, Github
 } from 'lucide-react';
 import { getVanityProjectUrl } from '../utils/vanityUrls';
+import DynamicBanner from '../components/DynamicBanner';
 
 // Components
 const MetricCard = ({ title, value, icon: Icon, colorClass }) => (
@@ -29,15 +30,16 @@ const ProjectCard = ({ project, navigate }) => (
         className="group relative bg-[#0A0A0A] border border-white/5 rounded-2xl overflow-hidden cursor-pointer hover:border-white/20 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-white/5"
     >
         {/* Banner */}
-        <div className="w-full h-32 md:h-40 bg-zinc-900 relative overflow-hidden">
+        <div className="w-full aspect-[2/1] bg-zinc-900 relative overflow-hidden">
             {project.banner?.url ? (
-                <img src={project.banner.url} alt={project.title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" />
+                <img src={project.banner.url} alt={project.title} className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" />
             ) : (
-                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-zinc-800 to-zinc-900">
-                    <FolderRoot className="w-10 h-10 text-zinc-600" />
+                <div className="w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <DynamicBanner project={project} />
                 </div>
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent opacity-80" />
+            {/* Subtle bottom gradient to blend with card body */}
+            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0A0A0A] to-transparent opacity-90" />
             <div className="absolute top-3 left-3 bg-white/10 backdrop-blur-md border border-white/10 px-2 py-0.5 rounded text-[10px] font-bold text-white uppercase tracking-wider flex items-center gap-1">
                 <Globe size={10} /> PUBLIC
             </div>
