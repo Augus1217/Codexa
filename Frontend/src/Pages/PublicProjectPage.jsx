@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import BASE_URL from './auth/baseURL';
 import { Helmet } from 'react-helmet';
-import { LayoutDashboard, FileText, Loader2 } from 'lucide-react';
+import { LayoutDashboard, FileText, Loader2, ChevronLeft } from 'lucide-react';
 import PublicProjectDashboard from './PublicProjectDashboard';
 import PublicIssueListView from './PublicIssueListView';
 
 const PublicProjectPage = () => {
     const { slug } = useParams();
+    const navigate = useNavigate();
     const [projectData, setProjectData] = useState(null);
     const [issues, setIssues] = useState([]);
     const [commits, setCommits] = useState([]);
@@ -67,7 +68,7 @@ const PublicProjectPage = () => {
         );
     }
 
-    const { project, teamMembers, taskStats } = projectData;
+    const { project } = projectData;
 
     const getStatusColor = (status) => {
         switch (status) {
@@ -124,10 +125,17 @@ const PublicProjectPage = () => {
 
             {/* Navigation Bar */}
             <nav className="border-b border-white/5 bg-black/50 backdrop-blur-md sticky top-0 z-50">
-                <div className="max-w-6xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
-                    <Link to="/" className="flex items-center gap-2">
-                        <span className="text-xl font-black tracking-tighter text-white">Code<span className="text-emerald-500">Sarthi</span></span>
-                    </Link>
+                <div className="w-full mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
+                    <div className="flex items-center gap-4 md:gap-6">
+                        <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-sm text-zinc-400 hover:text-white transition-colors bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg border border-white/5 hover:border-white/20 shadow-sm">
+                            <ChevronLeft className="w-4 h-4" />
+                            <span className="font-semibold hidden sm:inline">Back</span>
+                        </button>
+                        <a href="https://codesarthi.in" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 relative z-30 text-2xl font-extrabold cursor-pointer group">
+                            <img className="h-9 w-9 md:h-10 md:w-10 object-contain text-white" src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1779801993/Untitled_design_3_-Photoroom_hkidic.webp" alt="CodeSarthi Logo" />
+                            <span className="text-xl font-black tracking-tighter text-white hidden sm:block">CodeSarthi</span>
+                        </a>
+                    </div>
                     <div className="flex items-center gap-4">
                         <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-widest">
                             Public Project
@@ -136,7 +144,7 @@ const PublicProjectPage = () => {
                 </div>
             </nav>
 
-            <main className="max-w-6xl mx-auto px-4 md:px-8 py-8 space-y-8">
+            <main className="w-full mx-auto px-4 md:px-8 py-8 space-y-8">
                 
                 {/* Header Section */}
                 <header className="space-y-6">
