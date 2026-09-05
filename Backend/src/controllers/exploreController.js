@@ -1,5 +1,9 @@
 const User = require("../models/user");
 const Project = require("../models/project");
+const ConnectionModel = require("../models/connections");
+const ConnectionRequestModel = require("../models/connectionRequest");
+const BlockConnectionModel = require("../models/blockConnection");
+const mongoose = require("mongoose");
 
 /**
  * Get community metrics
@@ -197,7 +201,29 @@ exports.getExploreDevelopers = async (req, res) => {
         const limit = parseInt(req.query.limit) || 12;
         const skip = (page - 1) * limit;
 
+        let matchStage = {};
+        if (req.user && req.user._id) {
+            const userId = req.user._id;
+            const [connections, requests, blocks] = await Promise.all([
+                ConnectionModel.find({ $or: [{ requesterId: userId }, { receiverId: userId }] }),
+                ConnectionRequestModel.find({ $or: [{ requesterId: userId }, { receiverId: userId }] }),
+                BlockConnectionModel.find({ $or: [{ requesterId: userId }, { receiverId: userId }] })
+            ]);
+
+            const excludeIds = new Set([userId.toString()]);
+            connections.forEach(c => { excludeIds.add(c.requesterId.toString()); excludeIds.add(c.receiverId.toString()); });
+            requests.forEach(r => { excludeIds.add(r.requesterId.toString()); excludeIds.add(r.receiverId.toString()); });
+            blocks.forEach(b => { excludeIds.add(b.requesterId.toString()); excludeIds.add(b.receiverId.toString()); });
+
+            matchStage = {
+                $match: {
+                    _id: { $nin: Array.from(excludeIds).map(id => new mongoose.Types.ObjectId(id)) }
+                }
+            };
+        }
+
         const pipeline = [
+            ...(Object.keys(matchStage).length > 0 ? [matchStage] : []),
             ...getDeveloperAggregationPipeline(),
             { $sort: { createdAt: -1 } },
             { $skip: skip },
@@ -222,7 +248,30 @@ exports.getExploreDevelopers = async (req, res) => {
 exports.getLeaderboard = async (req, res) => {
     try {
         const limit = parseInt(req.query.limit) || 10;
+        
+        let matchStage = {};
+        if (req.user && req.user._id) {
+            const userId = req.user._id;
+            const [connections, requests, blocks] = await Promise.all([
+                ConnectionModel.find({ $or: [{ requesterId: userId }, { receiverId: userId }] }),
+                ConnectionRequestModel.find({ $or: [{ requesterId: userId }, { receiverId: userId }] }),
+                BlockConnectionModel.find({ $or: [{ requesterId: userId }, { receiverId: userId }] })
+            ]);
+
+            const excludeIds = new Set([userId.toString()]);
+            connections.forEach(c => { excludeIds.add(c.requesterId.toString()); excludeIds.add(c.receiverId.toString()); });
+            requests.forEach(r => { excludeIds.add(r.requesterId.toString()); excludeIds.add(r.receiverId.toString()); });
+            blocks.forEach(b => { excludeIds.add(b.requesterId.toString()); excludeIds.add(b.receiverId.toString()); });
+
+            matchStage = {
+                $match: {
+                    _id: { $nin: Array.from(excludeIds).map(id => new mongoose.Types.ObjectId(id)) }
+                }
+            };
+        }
+
         const pipeline = [
+            ...(Object.keys(matchStage).length > 0 ? [matchStage] : []),
             ...getDeveloperAggregationPipeline(),
             { $sort: { builderScore: -1 } },
             { $limit: limit }
