@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { 
     Search, Users, FolderRoot, Globe, Activity, TrendingUp, 
     ChevronRight, Star, Code, Loader2, UserPlus, 
-    UserCheck, Clock, Medal, Info, X, Github, Check
+    UserCheck, Clock, Medal, Info, X, Github
 } from 'lucide-react';
 import { getVanityProjectUrl } from '../utils/vanityUrls';
 
@@ -81,7 +81,7 @@ const ProjectCard = ({ project, navigate }) => (
     </div>
 );
 
-const DeveloperCard = ({ dev, onConnect, pendingAction, isRequested }) => (
+const DeveloperCard = ({ dev, onConnect, pendingAction }) => (
     <div className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-6 hover:border-white/10 transition-colors flex flex-col items-center text-center relative overflow-hidden group">
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
         
@@ -114,22 +114,17 @@ const DeveloperCard = ({ dev, onConnect, pendingAction, isRequested }) => (
         </div>
 
         <button 
-            onClick={() => !isRequested && onConnect(dev)}
-            disabled={pendingAction === dev._id || isRequested}
-            className={`w-full mt-auto font-semibold py-2.5 rounded-xl transition-all duration-300 text-sm flex items-center justify-center gap-2 border ${
-                isRequested 
-                ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' 
-                : 'bg-white/5 hover:bg-white text-white hover:text-black border-white/10 hover:border-white disabled:opacity-50'
-            }`}
+            onClick={() => onConnect(dev)}
+            disabled={pendingAction === dev._id}
+            className="w-full mt-auto bg-white/5 hover:bg-white text-white hover:text-black font-semibold py-2.5 rounded-xl transition-all duration-300 text-sm flex items-center justify-center gap-2 border border-white/10 hover:border-white disabled:opacity-50"
         >
-            {pendingAction === dev._id ? <Loader2 size={16} className="animate-spin" /> : 
-             isRequested ? <Check size={16} /> : <UserPlus size={16} />}
-            {isRequested ? 'Requested' : 'Connect'}
+            {pendingAction === dev._id ? <Loader2 size={16} className="animate-spin" /> : <UserPlus size={16} />}
+            Connect
         </button>
     </div>
 );
 
-const LeaderboardRow = ({ dev, index, onConnect, pendingAction, isRequested }) => (
+const LeaderboardRow = ({ dev, index, onConnect, pendingAction }) => (
     <div className="flex items-center gap-4 p-4 hover:bg-white/[0.02] border-b border-white/5 transition-colors group">
         <div className="w-8 text-center">
             {index === 0 ? <Medal size={24} className="text-yellow-500 mx-auto" /> : 
@@ -145,23 +140,22 @@ const LeaderboardRow = ({ dev, index, onConnect, pendingAction, isRequested }) =
             <p className="text-zinc-500 text-xs truncate">@{dev.username}</p>
         </div>
 
-        <div className="flex flex-col items-end gap-1 px-4 border-l border-white/5">
-            <span className="text-blue-400 font-black text-lg leading-none">{dev.builderScore}</span>
-            <span className="text-[8px] text-zinc-500 uppercase font-bold tracking-widest">Score</span>
+        <div className="hidden md:block text-right px-4 border-r border-white/10">
+            <div className="text-white font-bold">{dev.totalProjectsCount}</div>
+            <div className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Projects</div>
+        </div>
+
+        <div className="text-right px-4 border-r border-white/10">
+            <div className="text-blue-400 font-black text-lg">{dev.builderScore}</div>
+            <div className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Score</div>
         </div>
 
         <button 
-            onClick={() => !isRequested && onConnect(dev)}
-            disabled={pendingAction === dev._id || isRequested}
-            className={`p-2.5 rounded-xl transition-all duration-300 border ${
-                isRequested
-                ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20'
-                : 'bg-white/5 hover:bg-white text-zinc-400 hover:text-black border-transparent hover:border-white/10'
-            }`}
-            title="Connect"
+            onClick={() => onConnect(dev)}
+            disabled={pendingAction === dev._id}
+            className="w-10 h-10 rounded-xl bg-white/5 hover:bg-white text-white hover:text-black flex items-center justify-center transition-all border border-white/10 disabled:opacity-50 ml-2"
         >
-            {pendingAction === dev._id ? <Loader2 size={16} className="animate-spin" /> : 
-             isRequested ? <Check size={16} /> : <UserPlus size={16} />}
+            {pendingAction === dev._id ? <Loader2 size={16} className="animate-spin" /> : <UserPlus size={16} />}
         </button>
     </div>
 );
@@ -182,7 +176,6 @@ export default function Explore() {
     
     const [loading, setLoading] = useState(true);
     const [pendingConnect, setPendingConnect] = useState(null);
-    const [requestedDevs, setRequestedDevs] = useState(new Set());
     const [showRules, setShowRules] = useState(false);
     
     const [devPage, setDevPage] = useState(1);
@@ -271,13 +264,7 @@ export default function Explore() {
         try {
             setPendingConnect(dev._id);
             await axios.post(`${BASE_URL}/request/send/${dev.username}`, {}, { withCredentials: true });
-            
-            // Mark as requested visually
-            setRequestedDevs(prev => {
-                const next = new Set(prev);
-                next.add(dev._id);
-                return next;
-            });
+            // Optionally show a toast here. Redux state might need update if we want to reflect "pending" state visually.
         } catch (error) {
             console.error("Connect failed:", error);
         } finally {
@@ -412,13 +399,7 @@ export default function Explore() {
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                                         {developers.map(dev => (
-                                            <DeveloperCard 
-                                                key={dev._id} 
-                                                dev={dev} 
-                                                onConnect={handleConnect} 
-                                                pendingAction={pendingConnect} 
-                                                isRequested={requestedDevs.has(dev._id)}
-                                            />
+                                            <DeveloperCard key={dev._id} dev={dev} onConnect={handleConnect} pendingAction={pendingConnect} />
                                         ))}
                                     </div>
                                     {hasMoreDevs && (
@@ -487,14 +468,7 @@ export default function Explore() {
                                     </div>
                                     <div className="flex flex-col">
                                         {leaderboard.map((dev, idx) => (
-                                            <LeaderboardRow 
-                                                key={dev._id} 
-                                                dev={dev} 
-                                                index={idx} 
-                                                onConnect={handleConnect} 
-                                                pendingAction={pendingConnect} 
-                                                isRequested={requestedDevs.has(dev._id)}
-                                            />
+                                            <LeaderboardRow key={dev._id} dev={dev} index={idx} onConnect={handleConnect} pendingAction={pendingConnect} />
                                         ))}
                                     </div>
                                     <div className="p-4 bg-white/[0.02] border-t border-white/5 text-center text-xs text-zinc-500">
