@@ -21,17 +21,17 @@ const PublicProjectPage = () => {
         const fetchProjectData = async () => {
             try {
                 // Fetch basic project details
-                const resProject = await axios.get(`${BASE_URL}/api/public/projects/${slug}`);
+                const resProject = await axios.get(`${BASE_URL}/public/projects/${slug}`);
                 setProjectData(resProject.data);
 
                 // Fetch public issues
-                const resIssues = await axios.get(`${BASE_URL}/api/public/projects/${slug}/issues`);
+                const resIssues = await axios.get(`${BASE_URL}/public/projects/${slug}/issues`);
                 if (resIssues.data.success) {
                     setIssues(resIssues.data.issues || []);
                 }
 
                 // Fetch public commits
-                const resCommits = await axios.get(`${BASE_URL}/api/public/projects/${slug}/commits`);
+                const resCommits = await axios.get(`${BASE_URL}/public/projects/${slug}/commits`);
                 if (resCommits.data.success) {
                     setCommits(resCommits.data.data.commits || []);
                 }

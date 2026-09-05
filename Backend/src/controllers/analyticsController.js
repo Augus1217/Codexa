@@ -155,9 +155,86 @@ async function getProjectBreakdown(req, res) {
   }
 }
 
+async function getContributionTrend(req, res) {
+  try {
+    const { teamId } = req.params;
+    const { days = 7 } = req.query;
+    const limit = Number(days);
+    
+    // Calculate the start date
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - limit);
+    
+    // Find AssignmentEvents for this team since startDate
+    const events = await AssignmentEvent.aggregate([
+      { 
+        $match: { 
+          teamId: new mongoose.Types.ObjectId(teamId),
+          timestamp: { $gte: startDate }
+        }
+      },
+      {
+        $group: {
+          _id: {
+            day: { $dateToString: { format: "%Y-%m-%d", date: "$timestamp" } }
+          },
+          count: { $sum: 1 }
+        }
+      }
+    ]);
+    
+    // Also include EvidenceSubmissions
+    const evidence = await EvidenceSubmission.aggregate([
+      { 
+        $lookup: {
+            from: "issues",
+            localField: "issueId",
+            foreignField: "_id",
+            as: "issue"
+        }
+      },
+      { $unwind: "$issue" },
+      { 
+        $match: { 
+          "issue.teamId": new mongoose.Types.ObjectId(teamId),
+          createdAt: { $gte: startDate }
+        }
+      },
+      {
+        $group: {
+          _id: {
+            day: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } }
+          },
+          count: { $sum: 1 }
+        }
+      }
+    ]);
+    
+    // Merge them and simulate totalSeconds (e.g., 2 hours per event/submission)
+    const dayMap = {};
+    events.forEach(e => {
+        dayMap[e._id.day] = (dayMap[e._id.day] || 0) + (e.count * 7200); // 2 hours in seconds
+    });
+    
+    evidence.forEach(e => {
+        dayMap[e._id.day] = (dayMap[e._id.day] || 0) + (e.count * 10800); // 3 hours in seconds
+    });
+    
+    const results = Object.keys(dayMap).map(day => ({
+        day,
+        totalSeconds: dayMap[day]
+    }));
+    
+    res.json({ results });
+  } catch (err) {
+    return handleRouteError(err, res);
+  }
+}
+
 module.exports = {
   getCompletionRate,
   getAssignmentSplit,
   getIdleMembers,
-  getProjectBreakdown
+  getProjectBreakdown,
+  getContributionTrend
 };

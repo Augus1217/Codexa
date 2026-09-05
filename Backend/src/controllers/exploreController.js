@@ -197,12 +197,50 @@ exports.getExploreDevelopers = async (req, res) => {
         const limit = parseInt(req.query.limit) || 12;
         const skip = (page - 1) * limit;
 
-        const pipeline = [
+        const mongoose = require("mongoose");
+        const Connection = require("../models/connections");
+        const ConnectionRequest = require("../models/connectionRequest");
+        
+        let excludedObjectIds = [];
+        
+        if (req.user && req.user._id) {
+            const userId = req.user._id;
+            
+            const connections = await Connection.find({
+                $or: [{ requesterId: userId }, { receiverId: userId }]
+            });
+            
+            const requests = await ConnectionRequest.find({
+                $or: [{ requesterId: userId }, { receiverId: userId }]
+            });
+
+            const excludedIds = new Set([userId.toString()]);
+            
+            connections.forEach(c => {
+                if (c.requesterId) excludedIds.add(c.requesterId.toString());
+                if (c.receiverId) excludedIds.add(c.receiverId.toString());
+            });
+            
+            requests.forEach(r => {
+                if (r.requesterId) excludedIds.add(r.requesterId.toString());
+                if (r.receiverId) excludedIds.add(r.receiverId.toString());
+            });
+
+            excludedObjectIds = Array.from(excludedIds).map(id => new mongoose.Types.ObjectId(id));
+        }
+
+        const pipeline = [];
+        
+        if (excludedObjectIds.length > 0) {
+            pipeline.push({ $match: { _id: { $nin: excludedObjectIds } } });
+        }
+        
+        pipeline.push(
             ...getDeveloperAggregationPipeline(),
             { $sort: { createdAt: -1 } },
             { $skip: skip },
             { $limit: limit }
-        ];
+        );
 
         const developers = await User.aggregate(pipeline);
 
@@ -265,19 +303,58 @@ exports.globalSearch = async (req, res) => {
         .limit(10)
         .lean();
 
+        // Get excluded IDs for developers
+        const mongoose = require("mongoose");
+        const Connection = require("../models/connections");
+        const ConnectionRequest = require("../models/connectionRequest");
+        
+        let excludedObjectIds = [];
+        
+        if (req.user && req.user._id) {
+            const userId = req.user._id;
+            
+            const connections = await Connection.find({
+                $or: [{ requesterId: userId }, { receiverId: userId }]
+            });
+            
+            const requests = await ConnectionRequest.find({
+                $or: [{ requesterId: userId }, { receiverId: userId }]
+            });
+
+            const excludedIds = new Set([userId.toString()]);
+            
+            connections.forEach(c => {
+                if (c.requesterId) excludedIds.add(c.requesterId.toString());
+                if (c.receiverId) excludedIds.add(c.receiverId.toString());
+            });
+            
+            requests.forEach(r => {
+                if (r.requesterId) excludedIds.add(r.requesterId.toString());
+                if (r.receiverId) excludedIds.add(r.receiverId.toString());
+            });
+
+            excludedObjectIds = Array.from(excludedIds).map(id => new mongoose.Types.ObjectId(id));
+        }
+
+        const matchStage = {
+            $match: {
+                $or: [
+                    { firstName: regex },
+                    { lastName: regex },
+                    { username: regex },
+                    { profession: regex },
+                    { "skills.name": regex }
+                ]
+            }
+        };
+
+        if (excludedObjectIds.length > 0) {
+            matchStage.$match._id = { $nin: excludedObjectIds };
+        }
+
         // Search Developers with Aggregation
         const devPipeline = [
-            {
-                $match: {
-                    $or: [
-                        { firstName: regex },
-                        { lastName: regex },
-                        { username: regex },
-                        { profession: regex },
-                        { "skills.name": regex }
-                    ]
-                }
-            },
+            matchStage,
             ...getDeveloperAggregationPipeline(),
             { $sort: { builderScore: -1 } },
             { $limit: 10 }

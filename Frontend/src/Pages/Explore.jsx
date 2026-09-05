@@ -81,8 +81,10 @@ const ProjectCard = ({ project, navigate }) => (
     </div>
 );
 
-const DeveloperCard = ({ dev, onConnect, pendingAction }) => (
-    <div className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-6 hover:border-white/10 transition-colors flex flex-col items-center text-center relative overflow-hidden group">
+const DeveloperCard = ({ dev, onConnect, pendingAction, isSent, isRemoving }) => (
+    <div className={`bg-[#0A0A0A] border border-white/5 rounded-2xl p-6 hover:border-white/10 transition-all duration-500 flex flex-col items-center text-center relative overflow-hidden group ${
+        isRemoving ? 'opacity-0 scale-90 translate-y-4 pointer-events-none' : ''
+    }`}>
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
         
         {/* Avatar */}
@@ -115,16 +117,31 @@ const DeveloperCard = ({ dev, onConnect, pendingAction }) => (
 
         <button 
             onClick={() => onConnect(dev)}
-            disabled={pendingAction === dev._id}
-            className="w-full mt-auto bg-white/5 hover:bg-white text-white hover:text-black font-semibold py-2.5 rounded-xl transition-all duration-300 text-sm flex items-center justify-center gap-2 border border-white/10 hover:border-white disabled:opacity-50"
+            disabled={pendingAction === dev._id || isSent}
+            className={`w-full mt-auto font-semibold py-2.5 rounded-xl transition-all duration-300 text-sm flex items-center justify-center gap-2 border disabled:opacity-100 ${
+                isSent
+                ? 'bg-white text-black border-white'
+                : pendingAction === dev._id
+                ? 'bg-white/5 text-white border-white/10 opacity-50 cursor-not-allowed'
+                : 'bg-white/5 hover:bg-white text-white hover:text-black border-white/10 hover:border-white'
+            }`}
         >
-            {pendingAction === dev._id ? <Loader2 size={16} className="animate-spin" /> : <UserPlus size={16} />}
-            Connect
+            {pendingAction === dev._id ? (
+                <><Loader2 size={16} className="animate-spin" /> Sending...</>
+            ) : isSent ? (
+                <>
+                    <UserCheck size={16} /> Sent
+                </>
+            ) : (
+                <>
+                    <UserPlus size={16} /> Connect
+                </>
+            )}
         </button>
     </div>
 );
 
-const LeaderboardRow = ({ dev, index, onConnect, pendingAction }) => (
+const LeaderboardRow = ({ dev, index }) => (
     <div className="flex items-center gap-4 p-4 hover:bg-white/[0.02] border-b border-white/5 transition-colors group">
         <div className="w-8 text-center">
             {index === 0 ? <Medal size={24} className="text-yellow-500 mx-auto" /> : 
@@ -145,18 +162,10 @@ const LeaderboardRow = ({ dev, index, onConnect, pendingAction }) => (
             <div className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Projects</div>
         </div>
 
-        <div className="text-right px-4 border-r border-white/10">
+        <div className="text-right px-4">
             <div className="text-blue-400 font-black text-lg">{dev.builderScore}</div>
             <div className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Score</div>
         </div>
-
-        <button 
-            onClick={() => onConnect(dev)}
-            disabled={pendingAction === dev._id}
-            className="w-10 h-10 rounded-xl bg-white/5 hover:bg-white text-white hover:text-black flex items-center justify-center transition-all border border-white/10 disabled:opacity-50 ml-2"
-        >
-            {pendingAction === dev._id ? <Loader2 size={16} className="animate-spin" /> : <UserPlus size={16} />}
-        </button>
     </div>
 );
 
@@ -176,6 +185,8 @@ export default function Explore() {
     
     const [loading, setLoading] = useState(true);
     const [pendingConnect, setPendingConnect] = useState(null);
+    const [sentRequests, setSentRequests] = useState([]);
+    const [removingDevs, setRemovingDevs] = useState([]);
     const [showRules, setShowRules] = useState(false);
     
     const [devPage, setDevPage] = useState(1);
@@ -264,7 +275,24 @@ export default function Explore() {
         try {
             setPendingConnect(dev._id);
             await axios.post(`${BASE_URL}/request/send/${dev.username}`, {}, { withCredentials: true });
-            // Optionally show a toast here. Redux state might need update if we want to reflect "pending" state visually.
+            
+            // Mark as sent
+            setSentRequests(prev => [...prev, dev._id]);
+            
+            // Animate away after showing success state briefly
+            setTimeout(() => {
+                setRemovingDevs(prev => [...prev, dev._id]);
+                
+                // Remove from lists after animation completes
+                setTimeout(() => {
+                    setDevelopers(prev => prev.filter(d => d._id !== dev._id));
+                    setSearchResults(prev => prev ? {
+                        ...prev,
+                        developers: prev.developers.filter(d => d._id !== dev._id)
+                    } : null);
+                }, 500);
+            }, 1000);
+            
         } catch (error) {
             console.error("Connect failed:", error);
         } finally {
@@ -334,7 +362,16 @@ export default function Explore() {
                             <div>
                                 <h3 className="text-xl font-bold mb-6 flex items-center gap-2 mt-10"><Users className="text-blue-400"/> Developers</h3>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-6">
-                                    {searchResults.developers.map(d => <DeveloperCard key={d._id} dev={d} onConnect={handleConnect} pendingAction={pendingConnect} />)}
+                                    {searchResults.developers.map(d => (
+                                        <DeveloperCard 
+                                            key={d._id} 
+                                            dev={d} 
+                                            onConnect={handleConnect} 
+                                            pendingAction={pendingConnect}
+                                            isSent={sentRequests.includes(d._id)}
+                                            isRemoving={removingDevs.includes(d._id)}
+                                        />
+                                    ))}
                                 </div>
                             </div>
                         )}
@@ -399,7 +436,14 @@ export default function Explore() {
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                                         {developers.map(dev => (
-                                            <DeveloperCard key={dev._id} dev={dev} onConnect={handleConnect} pendingAction={pendingConnect} />
+                                            <DeveloperCard 
+                                                key={dev._id} 
+                                                dev={dev} 
+                                                onConnect={handleConnect} 
+                                                pendingAction={pendingConnect}
+                                                isSent={sentRequests.includes(dev._id)}
+                                                isRemoving={removingDevs.includes(dev._id)}
+                                            />
                                         ))}
                                     </div>
                                     {hasMoreDevs && (
@@ -468,7 +512,11 @@ export default function Explore() {
                                     </div>
                                     <div className="flex flex-col">
                                         {leaderboard.map((dev, idx) => (
-                                            <LeaderboardRow key={dev._id} dev={dev} index={idx} onConnect={handleConnect} pendingAction={pendingConnect} />
+                                            <LeaderboardRow 
+                                                key={dev._id} 
+                                                dev={dev} 
+                                                index={idx} 
+                                            />
                                         ))}
                                     </div>
                                     <div className="p-4 bg-white/[0.02] border-t border-white/5 text-center text-xs text-zinc-500">

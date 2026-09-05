@@ -4,12 +4,14 @@ const {
   getCompletionRate,
   getAssignmentSplit,
   getIdleMembers,
-  getProjectBreakdown
+  getProjectBreakdown,
+  getContributionTrend
 } = require('../controllers/analyticsController');
 
 router.get('/completion-rate', getCompletionRate);
 router.get('/assignment-split', getAssignmentSplit);
 router.get('/idle-members', getIdleMembers);
 router.get('/project-breakdown', getProjectBreakdown);
+router.get('/contribution-trend', getContributionTrend);
 
 module.exports = router;
