@@ -18,8 +18,8 @@ app.use(express.json({
 app.use(cookieParser());
 app.use(
     cors({
-        // origin: process.env.AT_FRONT,
-        origin: process.env.AT_SYSTEM_API,
+        origin: process.env.AT_FRONT,
+        // origin: process.env.AT_SYSTEM_API,
         credentials: true
     })
 );
@@ -53,6 +53,7 @@ const ttsRouter = require("./routes/tts.routes");
 const evidenceSubmissionRoutes = require("./routes/evidenceSubmissionRoutes");
 const webhookRouter = require("./routes/webhookRoutes");
 const attachmentRoutes = require("./routes/attachmentRoutes");
+const publicRoutes = require("./routes/publicRoutes");
 require("./workers/evidenceCollectorWorker"); // Register worker
 cloudinary.config({
     cloud_name: process.env.CLOUD_NAME,
@@ -85,6 +86,7 @@ app.use("/api/issues", evidenceSubmissionRoutes);
 app.use("/api/personal-projects", personalProjectRoutes);
 app.use("/api/github/webhook", webhookRouter);
 app.use("/api/attachments", attachmentRoutes);
+app.use("/api/public", publicRoutes);
 
 
 app.use("/", authRouter);
@@ -111,6 +113,7 @@ app.use("/issues", descriptionRoutes);
 app.use("/issues", evidenceSubmissionRoutes);
 app.use("/personal-projects", personalProjectRoutes);
 app.use("/attachments", attachmentRoutes);
+app.use("/public", publicRoutes);
 const PORT = process.env.PORT || 8000;
 
 (async () => {

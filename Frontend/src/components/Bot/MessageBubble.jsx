@@ -31,6 +31,7 @@ import FileTreeBlock from "./blocks/FileTreeBlock";
 import AlertBlock from "./blocks/AlertBlock";
 import PromptBlock from "./blocks/PromptBlock";
 import TechnicalTable from "./blocks/TechnicalTable";
+import CreateGoalBlock from "./blocks/CreateGoalBlock";
 import BlockInspectorModal from "./composer/BlockInspectorModal";
 
 // Import Markdown Styles
@@ -291,6 +292,17 @@ const MessageBubble = React.memo(function MessageBubble({
             },
             a: ({ href, children }) => {
                 const isExternal = href && href.startsWith("http");
+
+                // INTERCEPT GOAL CREATION LINK
+                if (href && href.includes("/app/goals?action=create-goal")) {
+                    try {
+                        const url = new URL(href, window.location.origin);
+                        return <CreateGoalBlock urlParams={url.searchParams} />;
+                    } catch (e) {
+                        // Fallback if URL parsing fails
+                    }
+                }
+
                 return (
                     <a
                         href={href}

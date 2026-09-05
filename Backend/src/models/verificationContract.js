@@ -58,6 +58,12 @@ const VerificationRuleSchema = new Schema({
     mandatory: { type: Boolean, default: true }
 });
 
+const StrategicDirectiveSchema = new Schema({
+    description: { type: String, required: true },
+    category: { type: String }, // e.g. architecture, security, performance, maintainability
+    priority: { type: String, enum: ['Critical', 'High', 'Medium', 'Low'], default: 'Medium' }
+});
+
 const VerificationContractSchema = new Schema({
     issueId: { type: Schema.Types.ObjectId, ref: 'Issue', required: true },
     version: { type: Number, required: true, default: 1 },
@@ -77,6 +83,7 @@ const VerificationContractSchema = new Schema({
     evidenceRequirements: [EvidenceRequirementSchema],
     verificationRules: [VerificationRuleSchema],
     ambiguities: [{ type: String }],
+    strategicDirectives: [StrategicDirectiveSchema],
     customFields: [{
         key: { type: String, required: true },
         value: { type: String, required: true }

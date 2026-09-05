@@ -26,6 +26,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
     const [addingLink, setAddingLink] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const menuRef = useRef(null);
+    const fileInputRef = useRef(null);
 
     // Settings tab states
     const [activeTab, setActiveTab] = useState(initialIssueId ? 'issues' : 'dashboard');
@@ -41,6 +42,18 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
     const [connecting, setConnecting] = useState(false);
     const [disconnecting, setDisconnecting] = useState(false);
     const [notifying, setNotifying] = useState(false);
+    
+    // Banner states
+    const [uploadingBanner, setUploadingBanner] = useState(false);
+    const [fetchingBanner, setFetchingBanner] = useState(false);
+    const [removingBanner, setRemovingBanner] = useState(false);
+    const [isRemoveBannerModalOpen, setIsRemoveBannerModalOpen] = useState(false);
+    
+    // Visibility states
+    const [isVisibilityModalOpen, setIsVisibilityModalOpen] = useState(false);
+    const [pendingVisibility, setPendingVisibility] = useState(null);
+    const [changingVisibility, setChangingVisibility] = useState(false);
+    const [regeneratingSlug, setRegeneratingSlug] = useState(false);
 
     // Repository selection states
     const [repositories, setRepositories] = useState([]);
@@ -67,7 +80,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
         title: cachedDetail?.project?.title || '',
         description: cachedDetail?.project?.description || '',
         status: cachedDetail?.project?.status || '',
-        priority: cachedDetail?.project?.priority || ''
+        priority: cachedDetail?.project?.priority || '',
+        visibility: cachedDetail?.project?.visibility || 'private'
     });
     const [saving, setSaving] = useState(false);
 
@@ -81,7 +95,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                 title: cachedDetail.project.title,
                 description: cachedDetail.project.description,
                 status: cachedDetail.project.status,
-                priority: cachedDetail.project.priority
+                priority: cachedDetail.project.priority,
+                visibility: cachedDetail.project.visibility || 'private'
             });
             setLoading(false);
         }
@@ -118,7 +133,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                 title: res.data.project.title,
                 description: res.data.project.description,
                 status: res.data.project.status,
-                priority: res.data.project.priority
+                priority: res.data.project.priority,
+                visibility: res.data.project.visibility || 'private'
             });
             dispatch(setProjectDetail({ projectId, project: res.data.project, repository: res.data.repository }));
         } catch (err) {
@@ -179,6 +195,99 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
         } catch (err) {
             setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to archive project" });
             setArchiving(false);
+        }
+    };
+
+    const handleUploadBanner = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append('banner', file);
+
+        setUploadingBanner(true);
+        try {
+            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}/banner/upload` : `${BASE_URL}/personal-projects/${projectId}/banner/upload`;
+            const res = await axios.post(endpoint, formData, { 
+                withCredentials: true,
+                headers: { 'Content-Type': 'multipart/form-data' }
+            });
+            setProject(res.data.project);
+            dispatch(setProjectDetail({ projectId, project: res.data.project }));
+            if(teamId && teamId !== 'null') dispatch(updateProjectInTeam({ teamId, project: res.data.project }));
+            setAlertData({ type: 'success', message: 'Project banner uploaded successfully!' });
+        } catch (err) {
+            setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to upload banner" });
+        } finally {
+            setUploadingBanner(false);
+            if (fileInputRef.current) fileInputRef.current.value = '';
+        }
+    };
+
+    const handleFetchGithubBanner = async () => {
+        setFetchingBanner(true);
+        try {
+            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}/banner/github` : `${BASE_URL}/personal-projects/${projectId}/banner/github`;
+            const res = await axios.post(endpoint, {}, { withCredentials: true });
+            setProject(res.data.project);
+            dispatch(setProjectDetail({ projectId, project: res.data.project }));
+            if(teamId && teamId !== 'null') dispatch(updateProjectInTeam({ teamId, project: res.data.project }));
+            setAlertData({ type: 'success', message: 'Project banner fetched from GitHub!' });
+        } catch (err) {
+            setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to fetch banner from GitHub" });
+        } finally {
+            setFetchingBanner(false);
+        }
+    };
+
+    const handleRemoveBanner = async () => {
+        setRemovingBanner(true);
+        try {
+            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}/banner` : `${BASE_URL}/personal-projects/${projectId}/banner`;
+            const res = await axios.delete(endpoint, { withCredentials: true });
+            setProject(res.data.project);
+            dispatch(setProjectDetail({ projectId, project: res.data.project }));
+            if(teamId && teamId !== 'null') dispatch(updateProjectInTeam({ teamId, project: res.data.project }));
+            setIsRemoveBannerModalOpen(false);
+        } catch (err) {
+            setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to remove banner" });
+        } finally {
+            setRemovingBanner(false);
+        }
+    };
+
+    const handleChangeVisibility = async () => {
+        if (!pendingVisibility) return;
+        setChangingVisibility(true);
+        try {
+            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}` : `${BASE_URL}/personal-projects/${projectId}`;
+            const res = await axios.patch(endpoint, { visibility: pendingVisibility }, { withCredentials: true });
+            setProject(res.data.project);
+            dispatch(setProjectDetail({ projectId, project: res.data.project }));
+            if(teamId && teamId !== 'null') dispatch(updateProjectInTeam({ teamId, project: res.data.project }));
+            setIsVisibilityModalOpen(false);
+            setAlertData({ type: 'success', message: `Project is now ${pendingVisibility}!` });
+        } catch (err) {
+            setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to change visibility" });
+        } finally {
+            setChangingVisibility(false);
+            setPendingVisibility(null);
+        }
+    };
+
+    const handleRegenerateSlug = async () => {
+        setRegeneratingSlug(true);
+        try {
+            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}/regenerate-slug` : `${BASE_URL}/personal-projects/${projectId}/regenerate-slug`;
+            const res = await axios.post(endpoint, {}, { withCredentials: true });
+            setProject(res.data.project);
+            dispatch(setProjectDetail({ projectId, project: res.data.project }));
+            if(teamId && teamId !== 'null') dispatch(updateProjectInTeam({ teamId, project: res.data.project }));
+            setAlertData({ type: 'success', message: 'Public link regenerated successfully!' });
+        } catch (err) {
+            setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to regenerate link" });
+        } finally {
+            setRegeneratingSlug(false);
         }
     };
 
@@ -254,7 +363,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
         setConnecting(true);
 
         try {
-            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/github/install?projectId=${projectId}` : `${BASE_URL}/projects/github/install?projectId=${projectId}`;
+            const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/github/install?projectId=${projectId}` : `${BASE_URL}/github/install?projectId=${projectId}`;
             const res = await axios.get(endpoint, { withCredentials: true });
 
             if (res.data.url) {
@@ -492,6 +601,14 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                             <span className={`text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border ${getPriorityColor(project.priority)}`}>
                                 {project.priority}
                             </span>
+                            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border bg-zinc-800/50 text-zinc-300 border-zinc-700/50 flex items-center gap-1.5">
+                                {project.visibility === 'public' ? (
+                                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                                ) : (
+                                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                                )}
+                                {project.visibility || 'private'}
+                            </span>
                         </div>
                         <p className="text-sm text-zinc-400 max-w-3xl whitespace-pre-wrap font-normal">
                             {project.description || "No description provided."}
@@ -572,7 +689,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     />
                 </div>
             ) : (
-                <div className="space-y-6 max-w-3xl">
+                <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <div className="xl:col-span-2 space-y-6">
                     {/* GitHub Connection Settings */}
                     <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-2xl p-4 md:p-6 space-y-4 shadow-lg relative">
                         <div className="absolute top-0 left-0 right-0 h-px bg-white/10" />
@@ -756,6 +874,104 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
 
                     </div>
 
+                    {/* Project Visibility */}
+                    <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-2xl p-4 md:p-6 space-y-4 shadow-lg relative overflow-hidden">
+                        <div className="absolute top-0 left-0 right-0 h-px bg-white/10" />
+                        <div>
+                            <h4 className="text-lg font-bold text-white mb-1 tracking-tight">Project Visibility</h4>
+                            <p className="text-xs text-zinc-400">Control who can view this project's progress and public information.</p>
+                        </div>
+                        
+                        <div className="flex flex-col gap-3">
+                            <label className={`relative flex items-start p-4 cursor-pointer rounded-xl border transition-all ${project.visibility === 'private' || !project.visibility ? 'bg-zinc-500/5 border-zinc-500/30' : 'bg-[#000000] border-white/5 hover:border-white/10'}`}>
+                                <input 
+                                    type="radio" 
+                                    name="visibility" 
+                                    className="hidden" 
+                                    checked={project.visibility === 'private' || !project.visibility}
+                                    onChange={() => {
+                                        if (project.visibility !== 'private') {
+                                            setPendingVisibility('private');
+                                            setIsVisibilityModalOpen(true);
+                                        }
+                                    }}
+                                />
+                                <div className={`flex items-center justify-center w-5 h-5 rounded-full border-2 mr-3 mt-0.5 ${project.visibility === 'private' || !project.visibility ? 'border-zinc-400 bg-zinc-500' : 'border-zinc-600 bg-transparent'}`}>
+                                    {(project.visibility === 'private' || !project.visibility) && <div className="w-2 h-2 rounded-full bg-black" />}
+                                </div>
+                                <div>
+                                    <span className={`block text-sm font-bold ${project.visibility === 'private' || !project.visibility ? 'text-zinc-200' : 'text-zinc-400'}`}>Private</span>
+                                    <span className="block text-xs text-zinc-500 mt-1">Only project members can access this project. Public sharing is disabled.</span>
+                                </div>
+                            </label>
+                            
+                            <label className={`relative flex items-start p-4 cursor-pointer rounded-xl border transition-all ${project.visibility === 'public' ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-[#000000] border-white/5 hover:border-white/10'}`}>
+                                <input 
+                                    type="radio" 
+                                    name="visibility" 
+                                    className="hidden" 
+                                    checked={project.visibility === 'public'}
+                                    onChange={() => {
+                                        if (project.visibility !== 'public') {
+                                            setPendingVisibility('public');
+                                            setIsVisibilityModalOpen(true);
+                                        }
+                                    }}
+                                />
+                                <div className={`flex items-center justify-center w-5 h-5 rounded-full border-2 mr-3 mt-0.5 ${project.visibility === 'public' ? 'border-emerald-400 bg-emerald-500' : 'border-zinc-600 bg-transparent'}`}>
+                                    {project.visibility === 'public' && <div className="w-2 h-2 rounded-full bg-black" />}
+                                </div>
+                                <div className="flex-1">
+                                    <span className={`block text-sm font-bold ${project.visibility === 'public' ? 'text-emerald-400' : 'text-zinc-300'}`}>Public</span>
+                                    <span className="block text-xs text-zinc-500 mt-1">Other CodeSarthi developers can view the project's public dashboard.</span>
+                                    
+                                    {project.visibility === 'public' && project.publicSlug && (
+                                        <div className="mt-4 p-3 bg-black border border-emerald-500/20 rounded-lg">
+                                            <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block mb-2">Public Project Link</span>
+                                            <div className="flex flex-col sm:flex-row gap-2">
+                                                <input 
+                                                    type="text" 
+                                                    readOnly 
+                                                    value={`${window.location.origin}/p/${project.publicSlug}`}
+                                                    className="flex-1 bg-zinc-900 border border-white/10 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-emerald-500/50"
+                                                />
+                                                <div className="flex gap-2">
+                                                    <button 
+                                                        type="button"
+                                                        onClick={() => {
+                                                            navigator.clipboard.writeText(`${window.location.origin}/p/${project.publicSlug}`);
+                                                            setAlertData({ type: 'success', message: 'Link copied to clipboard!' });
+                                                        }}
+                                                        className="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-xs font-semibold text-white transition-colors"
+                                                    >
+                                                        Copy
+                                                    </button>
+                                                    <a 
+                                                        href={`/p/${project.publicSlug}`} 
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="px-3 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 rounded-lg text-xs font-semibold text-emerald-400 transition-colors whitespace-nowrap"
+                                                    >
+                                                        Open
+                                                    </a>
+                                                    {myRole === 'leader' && (
+                                                        <button 
+                                                            type="button"
+                                                            onClick={handleRegenerateSlug}
+                                                            disabled={regeneratingSlug}
+                                                            className="px-3 py-2 bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 rounded-lg text-xs font-semibold text-zinc-300 transition-colors whitespace-nowrap"
+                                                        >
+                                                            {regeneratingSlug ? '...' : 'Regenerate'}
+                                                        </button>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </label>
+                        </div>
+                    </div>
                     {/* Danger Zone (Leader Only) */}
                     {myRole === 'leader' && (
                         <div className="bg-[#0a0a0a] border border-red-500/10 rounded-2xl p-4 md:p-6 space-y-4 shadow-lg relative">
@@ -782,8 +998,97 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                             </div>
                         </div>
                     )}
+                    </div>
+
+                    <div className="xl:col-span-1 space-y-6">
+                    {/* Project Identity (Banner) */}
+                    <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-2xl p-4 md:p-6 space-y-4 shadow-lg relative overflow-hidden">
+                        <div className="absolute top-0 left-0 right-0 h-px bg-white/10" />
+                        <div>
+                            <h4 className="text-lg font-bold text-white mb-1 tracking-tight">Project Banner</h4>
+                            <p className="text-xs text-zinc-400">Customize how this project appears across the platform.</p>
+                        </div>
+                        
+                        <div className="relative w-full h-32 md:h-48 rounded-xl overflow-hidden border border-white/10 bg-black group flex items-center justify-center">
+                            {uploadingBanner || fetchingBanner || removingBanner ? (
+                                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/60 backdrop-blur-sm text-white">
+                                    <div className="animate-spin rounded-full h-8 w-8 border-2 border-white/20 border-t-white mb-2" />
+                                    <span className="text-xs font-bold">{uploadingBanner ? 'Uploading...' : fetchingBanner ? 'Fetching from GitHub...' : 'Removing...'}</span>
+                                </div>
+                            ) : null}
+                            
+                            {project?.banner?.url ? (
+                                <>
+                                    <img src={project.banner.url} alt="Project Banner" className="w-full h-full object-cover transition-transform group-hover:scale-105" />
+                                    <div className="absolute top-2 left-2 px-2 py-1 bg-black/70 backdrop-blur-sm rounded text-[10px] font-bold text-white border border-white/10 uppercase tracking-wider">
+                                        {project.banner.source}
+                                    </div>
+                                    {myRole === 'leader' && (
+                                        <button 
+                                            onClick={() => setIsRemoveBannerModalOpen(true)}
+                                            className="absolute top-2 right-2 p-2 bg-red-500/20 hover:bg-red-500/40 text-red-400 rounded-lg backdrop-blur-sm transition-colors border border-red-500/30 opacity-0 group-hover:opacity-100"
+                                            title="Remove Banner"
+                                        >
+                                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                        </button>
+                                    )}
+                                </>
+                            ) : (
+                                <div className="flex flex-col items-center text-zinc-600 gap-2">
+                                    <svg className="w-10 h-10 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                    <span className="text-xs font-semibold">No Banner Set</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {myRole === 'leader' && (
+                            <div className="flex flex-col sm:flex-row gap-3">
+                                <input 
+                                    type="file" 
+                                    ref={fileInputRef} 
+                                    onChange={handleUploadBanner} 
+                                    accept="image/jpeg,image/png,image/webp,image/jpg"
+                                    className="hidden" 
+                                />
+                                <button 
+                                    onClick={() => fileInputRef.current?.click()}
+                                    disabled={uploadingBanner || fetchingBanner || removingBanner}
+                                    className="bg-white hover:bg-zinc-200 text-black font-extrabold px-4 py-2.5 rounded-xl text-xs transition-all active:scale-95 flex items-center justify-center gap-2 flex-1"
+                                >
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                                    Upload Custom Banner
+                                </button>
+                                {project.githubRepo && (
+                                    <button 
+                                        onClick={handleFetchGithubBanner}
+                                        disabled={uploadingBanner || fetchingBanner || removingBanner}
+                                        className="bg-[#212121] hover:bg-zinc-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition-all active:scale-95 border border-white/10 flex items-center justify-center gap-2 flex-1"
+                                    >
+                                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" /></svg>
+                                        Use GitHub Banner
+                                    </button>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                    </div>
                 </div>
             )}
+
+            <DeleteConfirmModal
+                isOpen={isRemoveBannerModalOpen}
+                onClose={() => setIsRemoveBannerModalOpen(false)}
+                onConfirm={handleRemoveBanner}
+                title="Remove Banner"
+                itemType="Project Banner"
+                itemName={project?.title}
+                requiredText="REMOVE"
+                description="Are you sure you want to remove this project banner? If it was uploaded, it will be deleted from our servers."
+                warning="This will clear the current banner and fallback to a default styling."
+                buttonText="Remove Banner"
+                theme="amber"
+                loading={removingBanner}
+            />
 
             <DeleteConfirmModal
                 isOpen={isDeleteModalOpen}
@@ -807,6 +1112,25 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                 theme="amber"
                 loading={archiving}
             />
+            <DeleteConfirmModal
+                isOpen={isVisibilityModalOpen}
+                onClose={() => setIsVisibilityModalOpen(false)}
+                onConfirm={handleChangeVisibility}
+                title={pendingVisibility === 'public' ? 'Make project public?' : 'Make project private?'}
+                itemType="Project Visibility"
+                itemName={project?.title}
+                requiredText={pendingVisibility === 'public' ? 'PUBLIC' : 'PRIVATE'}
+                description={
+                    pendingVisibility === 'public' 
+                    ? "Other CodeSarthi developers will be able to view: Project overview, Progress dashboard, Public charts, Milestones, and Public contributor information. Private team data, notifications, and project controls will remain hidden."
+                    : "The public project page will immediately become unavailable. Anyone using the public sharing link will lose access. Team members will continue to have access."
+                }
+                warning={pendingVisibility === 'public' ? "Public sharing links will be generated." : "Existing public sharing links will stop working."}
+                buttonText={pendingVisibility === 'public' ? 'Make Public' : 'Make Private'}
+                theme={pendingVisibility === 'public' ? 'emerald' : 'indigo'}
+                loading={changingVisibility}
+            />
+            
             <AlertModal
                 isOpen={!!alertData}
                 onClose={() => setAlertData(null)}

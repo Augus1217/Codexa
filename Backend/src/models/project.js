@@ -15,6 +15,16 @@ const ProjectSchema = new Schema({
     enum: ['low', 'medium', 'high', 'urgent'],
     default: 'medium'
   },
+  visibility: {
+    type: String,
+    enum: ['public', 'private'],
+    default: 'private'
+  },
+  banner: {
+    url: { type: String, default: null },
+    source: { type: String, enum: ['cloudinary', 'github', null], default: null },
+    public_id: { type: String, default: null }
+  },
   createdBy: { type: Schema.Types.ObjectId, ref: 'Users', required: true },
   githubRepo: { type: String, default: null },
   githubInstallationId: { type: Number, default: null },
@@ -27,7 +37,8 @@ const ProjectSchema = new Schema({
       default: 'website'
     }
   }],
-  archivedAt: { type: Date, default: null } // soft delete
+  archivedAt: { type: Date, default: null }, // soft delete
+  publicSlug: { type: String, unique: true, sparse: true, default: null }
 }, { timestamps: true });
 
 ProjectSchema.index({ teamId: 1, status: 1 });

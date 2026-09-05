@@ -74,10 +74,17 @@ async function updateProject(req, res) {
       }
     }
 
-    const allowedFields = ['title', 'description', 'status', 'priority', 'links', 'githubRepo'];
+    const allowedFields = ['title', 'description', 'status', 'priority', 'links', 'githubRepo', 'visibility', 'banner'];
     const updates = {};
     for (const field of allowedFields) {
       if (req.body[field] !== undefined) updates[field] = req.body[field];
+    }
+
+    if (updates.visibility === 'public' && !projectExists.publicSlug) {
+      // Generate a new public slug based on the title
+      const baseSlug = (projectExists.title || 'project').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+      const randomStr = crypto.randomBytes(4).toString('hex');
+      updates.publicSlug = `${baseSlug}-${randomStr}`;
     }
 
     const project = await Project.findOneAndUpdate(
@@ -606,7 +613,393 @@ const syncProjectRepository = async (req, res) => {
   }
 };
 
+const cloudinary = require("cloudinary").v2;
+const getDataUrl = require("../utils/buffer");
+const Repository = require("../models/repository");
+const axios = require("axios");
+
+async function uploadProjectBanner(req, res) {
+  try {
+    const { projectId } = req.params;
+    const teamId = req.params.teamId || null;
+    
+    // Authorization check
+    const query = { _id: projectId, archivedAt: null };
+    if (teamId) {
+        query.teamId = teamId;
+    } else {
+        query.teamId = null;
+        query.createdBy = req.user._id;
+    }
+
+    const project = await Project.findOne(query);
+    if (!project) return res.status(404).json({ error: 'Project not found' });
+
+    const file = req.file;
+    if (!file) {
+      return res.status(400).json({ error: "No image file uploaded" });
+    }
+
+    const fileBuffer = getDataUrl(file);
+
+    // Delete old banner if it exists and is from cloudinary
+    if (project.banner && project.banner.source === 'cloudinary' && project.banner.public_id) {
+        try {
+            await cloudinary.uploader.destroy(project.banner.public_id);
+        } catch (err) {
+            console.error("Failed to delete old cloudinary banner:", err.message);
+        }
+    }
+
+    const cloud = await cloudinary.uploader.upload(fileBuffer.content, {
+        folder: "CodeSarthi-ProjectBanners",
+        resource_type: "image",
+        transformation: [
+            { width: 1200, height: 400, crop: "fill", gravity: "center", quality: "auto", fetch_format: "auto" }
+        ]
+    });
+
+    project.banner = {
+        url: cloud.secure_url,
+        source: 'cloudinary',
+        public_id: cloud.public_id
+    };
+
+    await project.save();
+    res.json({ project });
+
+  } catch (err) {
+    return handleRouteError(err, res);
+  }
+}
+
+async function fetchGithubBanner(req, res) {
+  try {
+    const { projectId } = req.params;
+    const teamId = req.params.teamId || null;
+    
+    const query = { _id: projectId, archivedAt: null };
+    if (teamId) {
+        query.teamId = teamId;
+    } else {
+        query.teamId = null;
+        query.createdBy = req.user._id;
+    }
+
+    const project = await Project.findOne(query);
+    if (!project) return res.status(404).json({ error: 'Project not found' });
+
+    if (!project.githubRepo) {
+        return res.status(400).json({ error: 'Project is not linked to a GitHub repository' });
+    }
+
+    // Attempt to find repo using github integration models if available
+    const repository = await Repository.findOne({ projectId: project._id });
+    
+    // Extract owner and repo
+    let owner, repoName;
+    if (repository) {
+        owner = repository.owner;
+        repoName = repository.name;
+    } else {
+        const parts = project.githubRepo.replace('https://github.com/', '').split('/');
+        owner = parts[0];
+        repoName = parts[1];
+    }
+    
+    if (!owner || !repoName) {
+         return res.status(400).json({ error: 'Invalid GitHub repository URL' });
+    }
+
+    // Fallback: Fetch directly via public API
+    let defaultBranch = 'main';
+    try {
+        const repoRes = await axios.get(`https://api.github.com/repos/${owner}/${repoName}`);
+        defaultBranch = repoRes.data.default_branch || 'main';
+    } catch(err) {
+        // Ignore and fallback to main
+    }
+
+    let treeRes;
+    try {
+        treeRes = await axios.get(`https://api.github.com/repos/${owner}/${repoName}/git/trees/${defaultBranch}`);
+    } catch(err) {
+        return res.status(404).json({ error: 'Could not fetch repository contents. It might be private.' });
+    }
+    
+    const tree = treeRes.data.tree;
+    const bannerRegex = /^(banner|cover|hero|thumbnail|preview)\.(png|jpg|jpeg|webp)$/i;
+    
+    const bannerFile = tree.find(file => bannerRegex.test(file.path));
+    
+    if (!bannerFile) {
+        return res.status(404).json({ error: 'No suitable banner image found in the repository root (e.g. banner.png, cover.jpg)' });
+    }
+
+    const rawUrl = `https://raw.githubusercontent.com/${owner}/${repoName}/${defaultBranch}/${bannerFile.path}`;
+
+    if (project.banner && project.banner.source === 'cloudinary' && project.banner.public_id) {
+        try {
+            await cloudinary.uploader.destroy(project.banner.public_id);
+        } catch (err) {
+            console.error("Failed to delete old cloudinary banner:", err.message);
+        }
+    }
+
+    project.banner = {
+        url: rawUrl,
+        source: 'github',
+        public_id: null
+    };
+
+    await project.save();
+    res.json({ project });
+
+  } catch (err) {
+    return handleRouteError(err, res);
+  }
+}
+
+async function removeProjectBanner(req, res) {
+  try {
+    const { projectId } = req.params;
+    const teamId = req.params.teamId || null;
+    
+    const query = { _id: projectId, archivedAt: null };
+    if (teamId) {
+        query.teamId = teamId;
+    } else {
+        query.teamId = null;
+        query.createdBy = req.user._id;
+    }
+
+    const project = await Project.findOne(query);
+    if (!project) return res.status(404).json({ error: 'Project not found' });
+
+    if (project.banner && project.banner.source === 'cloudinary' && project.banner.public_id) {
+        try {
+            await cloudinary.uploader.destroy(project.banner.public_id);
+        } catch (err) {
+            console.error("Failed to delete cloudinary banner:", err.message);
+        }
+    }
+
+    project.banner = {
+        url: null,
+        source: null,
+        public_id: null
+    };
+
+    await project.save();
+    res.json({ project });
+
+  } catch (err) {
+    return handleRouteError(err, res);
+  }
+}
+
+async function regeneratePublicSlug(req, res) {
+  try {
+    const { projectId, teamId } = req.params;
+
+    const projectExists = await Project.findOne({ _id: projectId, teamId, archivedAt: null });
+    if (!projectExists) return res.status(404).json({ error: 'Project not found' });
+    
+    if (projectExists.visibility !== 'public') {
+      return res.status(400).json({ error: 'Project must be public to have a slug' });
+    }
+
+    const baseSlug = (projectExists.title || 'project').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+    const randomStr = crypto.randomBytes(4).toString('hex');
+    const newSlug = `${baseSlug}-${randomStr}`;
+
+    const project = await Project.findOneAndUpdate(
+      { _id: projectId, teamId, archivedAt: null },
+      { publicSlug: newSlug },
+      { returnDocument: 'after', runValidators: true }
+    ).populate('createdBy', 'firstName lastName photoUrl');
+
+    res.json({ project });
+  } catch (err) {
+    return handleRouteError(err, res);
+  }
+}
+
+async function getPublicProjectDetails(req, res) {
+  try {
+    const { slug } = req.params;
+
+    const project = await Project.findOne({ publicSlug: slug, visibility: 'public', archivedAt: null })
+      .select('title description status priority banner githubRepo createdAt teamId createdBy')
+      .populate('createdBy', 'firstName lastName photoUrl');
+
+    if (!project) {
+      return res.status(404).json({ error: 'Project not found or is private' });
+    }
+
+    let teamName = 'Independent';
+    let members = [];
+    if (project.teamId) {
+      const team = await Team.findById(project.teamId).select('name');
+      if (team) {
+        teamName = team.name;
+        
+        // Fetch safe member info (name, role, photoUrl)
+        const TeamMember = require('../models/teamMember');
+        const teamMembers = await TeamMember.find({ teamId: project.teamId })
+          .populate('userId', 'firstName lastName photoUrl');
+        
+        members = teamMembers.map(tm => ({
+          role: tm.role,
+          user: tm.userId ? {
+            firstName: tm.userId.firstName,
+            lastName: tm.userId.lastName,
+            photoUrl: tm.userId.photoUrl
+          } : null
+        })).filter(tm => tm.user);
+      }
+    } else {
+       members = [{
+           role: 'leader',
+           user: project.createdBy ? {
+               firstName: project.createdBy.firstName,
+               lastName: project.createdBy.lastName,
+               photoUrl: project.createdBy.photoUrl
+           } : null
+       }];
+    }
+
+    // Fetch aggregated issue statistics
+    const issues = await Issue.find({ projectId: project._id, archivedAt: null }).select('status type');
+    
+    const taskStats = {
+      total: issues.length,
+      done: issues.filter(i => i.status === 'done').length,
+      inProgress: issues.filter(i => i.status === 'in_progress').length,
+      open: issues.filter(i => i.status === 'open').length
+    };
+
+    res.json({
+      project: {
+        title: project.title,
+        description: project.description,
+        status: project.status,
+        priority: project.priority,
+        banner: project.banner,
+        githubRepo: project.githubRepo,
+        createdAt: project.createdAt,
+        teamName
+      },
+      teamMembers: members,
+      taskStats
+    });
+  } catch (err) {
+    return handleRouteError(err, res);
+  }
+}
+
+async function getPublicProjectIssues(req, res) {
+  try {
+    const { slug } = req.params;
+    const project = await Project.findOne({ publicSlug: slug, visibility: 'public', archivedAt: null }).select('_id');
+    if (!project) return res.status(404).json({ error: 'Project not found' });
+
+    const issues = await Issue.find({ projectId: project._id, archivedAt: null })
+      .populate('createdBy', 'firstName lastName photoUrl')
+      .populate('assignedTo', 'firstName lastName photoUrl')
+      .sort({ createdAt: -1 });
+
+    res.json({ success: true, issues });
+  } catch (err) {
+    return handleRouteError(err, res);
+  }
+}
+
+async function getPublicProjectCommits(req, res) {
+  try {
+    const { slug } = req.params;
+    const { page = 1, limit = 30, search } = req.query;
+
+    const project = await Project.findOne({ publicSlug: slug, visibility: 'public', archivedAt: null });
+    if (!project || !project.githubRepo) return res.status(404).json({ error: 'Project not found or no repository linked' });
+
+    const Repository = require('../models/repository');
+    let repository = await Repository.findOne({ projectId: project._id });
+    
+    let owner = repository?.owner;
+    let name = repository?.name;
+
+    if (!owner && project.githubRepo) {
+      const cleanUrl = project.githubRepo.replace(/\/$/, "");
+      const parts = cleanUrl.replace("https://github.com/", "").split("/");
+      if (parts.length >= 2) {
+        owner = parts[0];
+        name = parts[1];
+      }
+    }
+
+    if (!owner || !name) {
+      return res.status(404).json({ error: 'No connected GitHub repository found for this project' });
+    }
+
+    const { getInstallationCommits } = require("../services/githubService");
+    const pageSize = parseInt(limit) || 30;
+    const pageNum = parseInt(page) || 1;
+
+    const fetchedCommits = await getInstallationCommits(
+      project.githubInstallationId || repository?.installationId || 99999,
+      owner,
+      name,
+      undefined, // All branches
+      pageNum,
+      pageSize
+    );
+
+    let finalCommits = [];
+    if (fetchedCommits && fetchedCommits.length > 0) {
+      finalCommits = fetchedCommits.map(c => ({
+        sha: c.sha,
+        author: {
+          name: c.commit?.author?.name || c.author?.login || "Developer",
+          email: c.commit?.author?.email || "",
+          username: c.author?.login || c.commit?.author?.name || ""
+        },
+        message: c.commit?.message || "Commit",
+        timestamp: c.commit?.author?.date || c.commit?.committer?.date || new Date().toISOString()
+      }));
+
+      // Filter by search if provided
+      if (search && search.trim() !== '') {
+        const query = search.toLowerCase().trim();
+        finalCommits = finalCommits.filter(c => 
+          c.message.toLowerCase().includes(query) || 
+          c.author.name.toLowerCase().includes(query) || 
+          c.sha.toLowerCase().includes(query)
+        );
+      }
+    }
+
+    res.json({
+      success: true,
+      data: {
+        commits: finalCommits,
+        pagination: {
+          hasNextPage: fetchedCommits && fetchedCommits.length === pageSize,
+          hasPreviousPage: pageNum > 1,
+          total: finalCommits.length
+        }
+      }
+    });
+
+  } catch (err) {
+    return handleRouteError(err, res);
+  }
+}
+
 module.exports = {
+  uploadProjectBanner,
+  fetchGithubBanner,
+  removeProjectBanner,
   createProject,
   listProjects,
   getProjectDetails,
@@ -618,5 +1011,9 @@ module.exports = {
   gitHubAccSetup,
   getGithubRepositories,
   connectProjectRepository,
-  syncProjectRepository
+  syncProjectRepository,
+  regeneratePublicSlug,
+  getPublicProjectDetails,
+  getPublicProjectIssues,
+  getPublicProjectCommits
 };

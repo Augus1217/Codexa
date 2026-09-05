@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router({ mergeParams: true });
 const { requireTeamMembership, requireTeamLeader } = require('../middleware/team');
 const { userAuth } = require('../middlewares/userAuth');
+const uploadFile = require('../middlewares/multerProfile');
 
 const {
   createProject,
@@ -11,7 +12,11 @@ const {
   archiveProject,
   deleteProject,
   notifyLeaderToLink,
-  startGithubInstall
+  startGithubInstall,
+  uploadProjectBanner,
+  fetchGithubBanner,
+  removeProjectBanner,
+  regeneratePublicSlug
 } = require('../controllers/projectController');
 
 const {
@@ -54,4 +59,11 @@ router.get(
   userAuth,
   startGithubInstall
 );
+
+// Banner endpoints
+router.post('/:projectId/banner/upload', uploadFile.single('banner'), uploadProjectBanner);
+router.post('/:projectId/banner/github', fetchGithubBanner);
+router.delete('/:projectId/banner', removeProjectBanner);
+router.post('/:projectId/regenerate-slug', requireTeamLeader, regeneratePublicSlug);
+
 module.exports = router;

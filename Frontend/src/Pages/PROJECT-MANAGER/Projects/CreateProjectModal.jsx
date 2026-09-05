@@ -75,10 +75,11 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
 
         try {
             const targetTeamId = teamId || selectedTeamId;
-            const res = await axios.get(
-                `${BASE_URL}/teams/${targetTeamId}/projects/github/install?projectId=${createdProject._id}`,
-                { withCredentials: true }
-            );
+            const isPersonal = targetTeamId === 'personal';
+            const endpoint = isPersonal 
+                ? `${BASE_URL}/github/install?projectId=${createdProject._id}` 
+                : `${BASE_URL}/teams/${targetTeamId}/projects/github/install?projectId=${createdProject._id}`;
+            const res = await axios.get(endpoint, { withCredentials: true });
 
             if (res.data.url) {
                 setGithubSuccess(true);

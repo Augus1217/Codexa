@@ -1,0 +1,193 @@
+import React, { useState, useEffect } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import axios from 'axios';
+import BASE_URL from './auth/baseURL';
+import { Helmet } from 'react-helmet';
+import { LayoutDashboard, FileText, Loader2 } from 'lucide-react';
+import PublicProjectDashboard from './PublicProjectDashboard';
+import PublicIssueListView from './PublicIssueListView';
+
+const PublicProjectPage = () => {
+    const { slug } = useParams();
+    const [projectData, setProjectData] = useState(null);
+    const [issues, setIssues] = useState([]);
+    const [commits, setCommits] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+    const [activeTab, setActiveTab] = useState('dashboard');
+
+    useEffect(() => {
+        const fetchProjectData = async () => {
+            try {
+                // Fetch basic project details
+                const resProject = await axios.get(`${BASE_URL}/api/public/projects/${slug}`);
+                setProjectData(resProject.data);
+
+                // Fetch public issues
+                const resIssues = await axios.get(`${BASE_URL}/api/public/projects/${slug}/issues`);
+                if (resIssues.data.success) {
+                    setIssues(resIssues.data.issues || []);
+                }
+
+                // Fetch public commits
+                const resCommits = await axios.get(`${BASE_URL}/api/public/projects/${slug}/commits`);
+                if (resCommits.data.success) {
+                    setCommits(resCommits.data.data.commits || []);
+                }
+
+            } catch (err) {
+                setError(err.response?.data?.error || 'Project not found or is private.');
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchProjectData();
+    }, [slug]);
+
+    if (loading) {
+        return (
+            <div className="min-h-screen bg-black flex items-center justify-center">
+                <div className="flex flex-col items-center gap-4">
+                    <Loader2 className="w-12 h-12 text-emerald-500 animate-spin" />
+                    <span className="text-zinc-400 font-medium animate-pulse">Loading project details...</span>
+                </div>
+            </div>
+        );
+    }
+
+    if (error || !projectData) {
+        return (
+            <div className="min-h-screen bg-black flex flex-col items-center justify-center text-center px-4">
+                <h1 className="text-4xl font-black text-white mb-4">404</h1>
+                <p className="text-zinc-400 max-w-md">{error}</p>
+                <Link to="/" className="mt-8 px-6 py-2.5 bg-white text-black font-bold rounded-xl hover:bg-zinc-200 transition-colors">
+                    Return Home
+                </Link>
+            </div>
+        );
+    }
+
+    const { project, teamMembers, taskStats } = projectData;
+
+    const getStatusColor = (status) => {
+        switch (status) {
+            case 'completed': return 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20';
+            case 'active': return 'bg-blue-500/10 text-blue-500 border-blue-500/20';
+            case 'on_hold': return 'bg-amber-500/10 text-amber-500 border-amber-500/20';
+            default: return 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20';
+        }
+    };
+
+    const getPriorityColor = (priority) => {
+        switch (priority) {
+            case 'urgent': return 'bg-rose-500/10 text-rose-500 border-rose-500/20';
+            case 'high': return 'bg-orange-500/10 text-orange-500 border-orange-500/20';
+            case 'medium': return 'bg-blue-500/10 text-blue-500 border-blue-500/20';
+            default: return 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20';
+        }
+    };
+
+    const renderTabNavigation = () => (
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-white/[0.08] pb-4">
+            <button
+                onClick={() => setActiveTab('dashboard')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 font-bold text-sm whitespace-nowrap ${
+                    activeTab === 'dashboard' 
+                    ? 'bg-white text-black shadow-lg shadow-white/10' 
+                    : 'text-zinc-400 hover:bg-white/[0.05] hover:text-white'
+                }`}
+            >
+                <LayoutDashboard className="w-4 h-4" />
+                Dashboard
+            </button>
+            <button
+                onClick={() => setActiveTab('issues')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 font-bold text-sm whitespace-nowrap ${
+                    activeTab === 'issues' 
+                    ? 'bg-white text-black shadow-lg shadow-white/10' 
+                    : 'text-zinc-400 hover:bg-white/[0.05] hover:text-white'
+                }`}
+            >
+                <FileText className="w-4 h-4" />
+                Issues
+            </button>
+        </div>
+    );
+
+    return (
+        <div className="min-h-screen bg-black text-white selection:bg-emerald-500/30">
+            <Helmet>
+                <title>{project.title} | CodeSarthi Public Project</title>
+                <meta name="description" content={project.description || 'A public project on CodeSarthi'} />
+                {project.banner?.url && <meta property="og:image" content={project.banner.url} />}
+            </Helmet>
+
+            {/* Navigation Bar */}
+            <nav className="border-b border-white/5 bg-black/50 backdrop-blur-md sticky top-0 z-50">
+                <div className="max-w-6xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
+                    <Link to="/" className="flex items-center gap-2">
+                        <span className="text-xl font-black tracking-tighter text-white">Code<span className="text-emerald-500">Sarthi</span></span>
+                    </Link>
+                    <div className="flex items-center gap-4">
+                        <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-widest">
+                            Public Project
+                        </span>
+                    </div>
+                </div>
+            </nav>
+
+            <main className="max-w-6xl mx-auto px-4 md:px-8 py-8 space-y-8">
+                
+                {/* Header Section */}
+                <header className="space-y-6">
+                    {project.banner?.url && (
+                        <div className="w-full h-48 md:h-72 rounded-3xl overflow-hidden border border-white/10 relative group">
+                            <img 
+                                src={project.banner.url} 
+                                alt={`${project.title} Banner`} 
+                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+                        </div>
+                    )}
+                    
+                    <div className="space-y-4">
+                        <h1 className="text-4xl md:text-5xl font-black tracking-tight">{project.title}</h1>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-xs uppercase tracking-wider font-extrabold px-3 py-1.5 rounded-xl border bg-white/[0.03] text-zinc-300 border-white/[0.08]">
+                                {project.teamName || 'Independent'}
+                            </span>
+                            <span className={`text-xs uppercase tracking-wider font-extrabold px-3 py-1.5 rounded-xl border ${getStatusColor(project.status)}`}>
+                                {project.status.replace('_', ' ')}
+                            </span>
+                            <span className={`text-xs uppercase tracking-wider font-extrabold px-3 py-1.5 rounded-xl border ${getPriorityColor(project.priority)}`}>
+                                {project.priority}
+                            </span>
+                        </div>
+                        <p className="text-lg text-zinc-400 max-w-3xl leading-relaxed whitespace-pre-wrap">
+                            {project.description || "No description provided for this project."}
+                        </p>
+                    </div>
+                </header>
+
+                <div className="pt-8">
+                    {renderTabNavigation()}
+                    
+                    {activeTab === 'dashboard' && (
+                        <PublicProjectDashboard 
+                            commits={commits} 
+                            activeIssues={issues.filter(i => ['open', 'in_progress', 'todo', 'planning'].includes(i.status))}
+                        />
+                    )}
+
+                    {activeTab === 'issues' && (
+                        <PublicIssueListView allIssues={issues} />
+                    )}
+                </div>
+
+            </main>
+        </div>
+    );
+};
+
+export default PublicProjectPage;

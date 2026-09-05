@@ -1,19 +1,19 @@
-const Groq = require("groq-sdk");
+const { GoogleGenAI, Type, Schema } = require("@google/genai");
 const VerificationContract = require("../models/verificationContract");
 const Issue = require("../models/issue");
 
-const groq = new Groq({
-    apiKey: process.env.GROQ_CONTRACT_API_KEY,
+const ai = new GoogleGenAI({
+    apiKey: process.env.GEMINI_VERIFICATION_CONTRACT_API_KEY,
 });
 
 const SYSTEM_PROMPT = `
 You are CodeSarthi's Verification Contract AI.
 
-Convert a software issue into a concise, testable, evidence-driven Verification Contract.
+Convert a software issue into a concise, testable, evidence-driven Verification Contract. This contract is the **single source of truth** for developers. It must be exhaustive yet clear, providing specific strategic directives and all necessary edge cases to guide implementation without ambiguity.
 
 CORE RULES:
-1. Return ONLY one valid JSON object. No markdown, comments, explanations, or <think> blocks.
-2. NEVER invent business requirements, exact status codes, API formats, performance targets, security rules, database fields, UI behavior, file names, or implementation details.
+1. Return ONLY one valid JSON object. No markdown, comments, or explanations outside the JSON structure.
+2. NEVER invent business requirements, exact status codes, API formats, performance targets, security rules, database fields, UI behavior, file names, or implementation details unless they are explicitly stated or logically required by the issue.
 3. Clearly distinguish:
    - "explicit": directly stated or unambiguously required by the issue.
    - "inferred": reasonable engineering verification advice, not a product requirement.
@@ -31,139 +31,153 @@ Do not treat generic engineering best practices as explicit requirements.
 
 FIELD RULES:
 
+strategicDirectives (NEW):
+Provide high-level architectural, security, or maintainability directives that the developer MUST keep in mind. These are foundational principles to guide the work.
+category = architecture | security | performance | maintainability
+priority = Critical | High | Medium | Low
+
 requirements:
 Represent meaningful completion conditions.
-Use:
 category = functional | behavioral | security | performance | validation | data
 priority = Required | Suggested
 source = explicit | inferred
 confidence = 0-100
-
-"Required" only when the issue explicitly requires it or it is necessary to achieve the stated objective.
-Use "Suggested" for engineering recommendations.
 
 checkpoints:
 Small verification units.
 type = code | test | runtime
 
 edgeCases:
-Include only relevant failure/boundary conditions.
-Prefer 3-5 meaningful cases when applicable.
+Include exhaustive failure/boundary conditions. This is critical for robust development.
+Provide all realistic edge cases that a developer should handle.
 
 expectedBehaviors:
-Represent:
-condition -> expectedBehavior
-Only include expectedStatusCode when explicitly specified or clearly established by the issue.
+Represent: condition -> expectedBehavior
 
 testExpectations:
 Describe concrete tests that should prove the behavior.
-Normally cover:
-- happy path
-- failure/validation path
-- important edge case
-- regression/integration behavior when relevant
 
 evidenceRequirements:
-Use only:
-CODE_DIFF
-TEST
-CI_RESULT
-COMMIT
-HUMAN_CONFIRMATION
-
-Include practical proof of implementation and verification.
+Use only: CODE_DIFF | TEST | CI_RESULT | COMMIT | HUMAN_CONFIRMATION
 
 ambiguities:
 List only specific missing information that could affect implementation or objective verification.
-Return [] when the issue is sufficiently clear.
 
 readinessScore:
-0-100 based on how objectively verifiable the issue is:
-90-100 = very clear
-75-89 = mostly clear
-50-74 = important details missing
-25-49 = major ambiguity
-0-24 = insufficient specification
+0-100 based on how objectively verifiable the issue is.
 
 IMPORTANT:
 - Do not invent missing architecture choices.
-- Do not assume JWT expiration duration, storage mechanism, refresh tokens, cookie strategy, status codes, signing algorithm, or login UI unless stated.
-- Do not assume a specific framework or library.
 - If security best practices are suggested, mark them "inferred".
-
-OUTPUT EXACTLY THIS JSON SHAPE:
-
-{
-  "summary": "string",
-  "preconditions": ["string"],
-  "requirements": [
-    {
-      "description": "string",
-      "category": "functional | behavioral | security | performance | validation | data",
-      "priority": "Required | Suggested",
-      "expectedOutcome": "string",
-      "verificationMethod": "string",
-      "evidenceTypes": ["CODE_DIFF", "TEST", "CI_RESULT", "COMMIT", "HUMAN_CONFIRMATION"],
-      "confidence": 0,
-      "source": "explicit | inferred"
-    }
-  ],
-  "checkpoints": [
-    {
-      "description": "string",
-      "type": "code | test | runtime",
-      "priority": "Required | Suggested",
-      "expectedOutcome": "string",
-      "evidenceRequirements": ["CODE_DIFF", "TEST"],
-      "verificationMethod": "string",
-      "dependencies": [],
-      "confidence": 0,
-      "source": "explicit | inferred"
-    }
-  ],
-  "edgeCases": [
-    {
-      "description": "string",
-      "required": true,
-      "source": "explicit | inferred"
-    }
-  ],
-  "expectedBehaviors": [
-    {
-      "condition": "string",
-      "expectedBehavior": "string",
-      "source": "explicit | inferred"
-    }
-  ],
-  "testExpectations": [
-    {
-      "description": "string",
-      "expectedEvidence": ["string"],
-      "source": "explicit | inferred"
-    }
-  ],
-  "evidenceRequirements": [
-    {
-      "type": "CODE_DIFF | TEST | CI_RESULT | COMMIT | HUMAN_CONFIRMATION",
-      "description": "string",
-      "required": true,
-      "source": "explicit | inferred"
-    }
-  ],
-  "ambiguities": ["string"],
-  "readinessScore": 0
-}
-
-FINAL CHECK:
-- Valid JSON
-- All top-level fields present
-- No hallucinated requirements
-- Explicit/inferred classification is correct
-- No contradictions
-- No duplicate entries
-- Ambiguities are specific
-- Only output JSON
 `;
+
+// Define the response schema explicitly to enforce structured JSON output
+const contractSchema = {
+    type: Type.OBJECT,
+    properties: {
+        summary: { type: Type.STRING },
+        preconditions: { type: Type.ARRAY, items: { type: Type.STRING } },
+        strategicDirectives: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    description: { type: Type.STRING },
+                    category: { type: Type.STRING },
+                    priority: { type: Type.STRING }
+                },
+                required: ["description"]
+            }
+        },
+        requirements: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    description: { type: Type.STRING },
+                    category: { type: Type.STRING },
+                    priority: { type: Type.STRING },
+                    expectedOutcome: { type: Type.STRING },
+                    verificationMethod: { type: Type.STRING },
+                    evidenceTypes: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    confidence: { type: Type.INTEGER },
+                    source: { type: Type.STRING }
+                },
+                required: ["description"]
+            }
+        },
+        checkpoints: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    description: { type: Type.STRING },
+                    type: { type: Type.STRING },
+                    priority: { type: Type.STRING },
+                    expectedOutcome: { type: Type.STRING },
+                    evidenceRequirements: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    verificationMethod: { type: Type.STRING },
+                    dependencies: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    confidence: { type: Type.INTEGER },
+                    source: { type: Type.STRING }
+                },
+                required: ["description"]
+            }
+        },
+        edgeCases: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    description: { type: Type.STRING },
+                    required: { type: Type.BOOLEAN },
+                    source: { type: Type.STRING }
+                },
+                required: ["description"]
+            }
+        },
+        expectedBehaviors: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    condition: { type: Type.STRING },
+                    expectedBehavior: { type: Type.STRING },
+                    source: { type: Type.STRING }
+                },
+                required: ["condition", "expectedBehavior"]
+            }
+        },
+        testExpectations: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    description: { type: Type.STRING },
+                    expectedEvidence: { type: Type.ARRAY, items: { type: Type.STRING } },
+                    source: { type: Type.STRING }
+                },
+                required: ["description"]
+            }
+        },
+        evidenceRequirements: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    type: { type: Type.STRING },
+                    description: { type: Type.STRING },
+                    required: { type: Type.BOOLEAN },
+                    source: { type: Type.STRING }
+                },
+                required: ["type", "description"]
+            }
+        },
+        ambiguities: { type: Type.ARRAY, items: { type: Type.STRING } },
+        readinessScore: { type: Type.INTEGER }
+    },
+    required: ["summary", "readinessScore"]
+};
 
 async function generateContractForIssue(issueId) {
     try {
@@ -172,7 +186,6 @@ async function generateContractForIssue(issueId) {
             throw new Error(`Issue ${issueId} not found`);
         }
         
-        // Truncate descriptions to prevent exceeding the Groq 8000 TPM limit
         const truncateText = (text, maxLength) => {
             if (!text) return "Not provided";
             return text.length > maxLength ? text.substring(0, maxLength) + "... (truncated)" : text;
@@ -181,15 +194,9 @@ async function generateContractForIssue(issueId) {
         const projectDesc = truncateText(issue.projectId?.description, 1500);
         const issueDesc = truncateText(issue.description, 4000);
 
-        console.log(`Generating contract for issue: ${issue.title} (ID: ${issue._id})`);        const chatCompletion = await groq.chat.completions.create({
-            messages: [
-                {
-                    role: "system",
-                    content: SYSTEM_PROMPT
-                },
-                {
-                    role: "user",
-                    content: `
+        console.log(`Generating contract for issue: ${issue.title} (ID: ${issue._id})`);
+        
+        const promptText = `
 Project:
 ${issue.projectId?.title || "Unknown"}
 
@@ -207,48 +214,36 @@ ${issue.title}
 
 Issue Description:
 ${issueDesc}
-`
-                }
+`;
+
+        const response = await ai.models.generateContent({
+            model: 'gemini-3.1-pro',
+            contents: [
+                { role: 'user', parts: [{ text: promptText }] }
             ],
-            model: "qwen/qwen3.6-27b",
-            temperature: 0.1,
-            max_tokens: 2800
+            config: {
+                systemInstruction: SYSTEM_PROMPT,
+                temperature: 0.1,
+                responseMimeType: "application/json",
+                responseSchema: contractSchema,
+            }
         });
-        let rawResponse = chatCompletion.choices[0]?.message?.content || "{}";
-
-        // Strip <think> blocks if the model generates reasoning tokens
-        rawResponse = rawResponse.replace(/<think>[\s\S]*?<\/think>/g, '');
-
-        // Strip markdown formatting if the model wrapped the JSON
-        if (rawResponse.includes('```json')) {
-            rawResponse = rawResponse.split('```json')[1].split('```')[0];
-        } else if (rawResponse.includes('```')) {
-            rawResponse = rawResponse.split('```')[1].split('```')[0];
-        }
-
-        // Qwen sometimes outputs multiple JSON blocks separated by conversational text.
-        // We extract the LAST block by finding the last occurrence of our expected root key.
-        const lastIndex = rawResponse.lastIndexOf('"summary"');
-        if (lastIndex !== -1) {
-            const startBrace = rawResponse.lastIndexOf('{', lastIndex);
-            if (startBrace !== -1) {
-                const endBrace = rawResponse.lastIndexOf('}');
-                if (endBrace !== -1 && endBrace > startBrace) {
-                    rawResponse = rawResponse.substring(startBrace, endBrace + 1);
-                } else {
-                    rawResponse = rawResponse.substring(startBrace);
-                }
+        
+        let rawResponse = response.text || "{}";
+        
+        let parsedContract = {};
+        try {
+            parsedContract = JSON.parse(rawResponse.trim());
+        } catch (err) {
+            console.error("JSON parse failed, attempting jsonrepair:", err.message);
+            const { jsonrepair } = require('jsonrepair');
+            try {
+                parsedContract = JSON.parse(jsonrepair(rawResponse.trim()));
+            } catch (err2) {
+                console.error("jsonrepair failed:", err2.message);
+                throw new Error("Failed to parse AI response into valid JSON");
             }
         }
-
-        const { jsonrepair } = require('jsonrepair');
-        try {
-            rawResponse = jsonrepair(rawResponse);
-        } catch (err) {
-            console.error("jsonrepair failed, keeping rawResponse as is:", err.message);
-        }
-
-        const parsedContract = JSON.parse(rawResponse.trim());
 
         // LLM Fallbacks if the model failed to generate required arrays
         if (!parsedContract.evidenceRequirements || parsedContract.evidenceRequirements.length === 0) {
@@ -287,6 +282,7 @@ ${issueDesc}
             source: 'ai',
             summary: parsedContract.summary,
             preconditions: parsedContract.preconditions || [],
+            strategicDirectives: parsedContract.strategicDirectives || [],
             requirements: parsedContract.requirements || [],
             checkpoints: parsedContract.checkpoints || [],
             edgeCases: parsedContract.edgeCases || [],

@@ -5,6 +5,7 @@ import { Plus, Trash2, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react
 const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
   const [draft, setDraft] = useState({
     summary: contract.summary || '',
+    strategicDirectives: [...(contract.strategicDirectives || [])],
     checkpoints: [...(contract.checkpoints || [])],
     requirements: [...(contract.requirements || [])],
     expectedBehaviors: [...(contract.expectedBehaviors || [])],
@@ -57,6 +58,71 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
             className="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg p-3 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600 transition-colors resize-y"
             placeholder="Describe the contract intent..."
           />
+        </section>
+
+        {/* Strategic Directives */}
+        <section>
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Strategic Directives</h3>
+            <button
+              onClick={() => handleAddArrayItem('strategicDirectives', { description: '', category: 'architecture', priority: 'Medium' })}
+              className="text-xs flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+            >
+              <Plus className="w-3 h-3" /> Add Directive
+            </button>
+          </div>
+          
+          <div className="space-y-4">
+            {draft.strategicDirectives.map((directive, idx) => (
+              <div key={idx} className="bg-zinc-900/50 rounded-lg border border-zinc-800/50 p-4">
+                <div className="flex gap-4">
+                  <div className="flex-1 space-y-4">
+                    <div>
+                      <label className="text-[10px] text-zinc-500 uppercase tracking-wider mb-1 block">Description</label>
+                      <input
+                        type="text"
+                        value={directive.description}
+                        onChange={(e) => handleArrayChange('strategicDirectives', idx, 'description', e.target.value)}
+                        className="w-full bg-[#0D0D0E] border border-zinc-800 rounded-md p-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600"
+                        placeholder="e.g. Ensure stateless architecture..."
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-[10px] text-zinc-500 uppercase tracking-wider mb-1 block">Category</label>
+                        <select
+                          value={directive.category || 'architecture'}
+                          onChange={(e) => handleArrayChange('strategicDirectives', idx, 'category', e.target.value)}
+                          className="w-full bg-[#0D0D0E] border border-zinc-800 rounded-md p-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600"
+                        >
+                          <option value="architecture">Architecture</option>
+                          <option value="security">Security</option>
+                          <option value="performance">Performance</option>
+                          <option value="maintainability">Maintainability</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="text-[10px] text-zinc-500 uppercase tracking-wider mb-1 block">Priority</label>
+                        <select
+                          value={directive.priority || 'Medium'}
+                          onChange={(e) => handleArrayChange('strategicDirectives', idx, 'priority', e.target.value)}
+                          className="w-full bg-[#0D0D0E] border border-zinc-800 rounded-md p-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600"
+                        >
+                          <option value="Critical">Critical</option>
+                          <option value="High">High</option>
+                          <option value="Medium">Medium</option>
+                          <option value="Low">Low</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <button onClick={() => handleRemoveArrayItem('strategicDirectives', idx)} className="text-zinc-600 hover:text-red-400 p-1 self-start transition-colors">
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Checkpoints */}

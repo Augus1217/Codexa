@@ -220,6 +220,7 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
     confidence,
     summary,
     preconditions,
+    strategicDirectives,
     requirements,
     checkpoints,
     edgeCases,
@@ -295,6 +296,31 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
                 <li key={idx} className="text-sm text-zinc-300">{pc}</li>
               ))}
             </ul>
+          </section>
+        )}
+
+        {/* Strategic Directives */}
+        {strategicDirectives && strategicDirectives.length > 0 && (
+          <section>
+            <h3 className="text-xs font-semibold text-emerald-500/80 uppercase tracking-wider mb-4">Strategic Directives</h3>
+            <div className="space-y-3">
+              {strategicDirectives.map((directive, idx) => (
+                <div key={idx} className="bg-emerald-500/5 rounded-lg p-4 border border-emerald-500/10">
+                  <div className="flex justify-between items-start mb-2">
+                    <span className="text-sm font-medium text-emerald-100">{directive.description}</span>
+                    <span className={`text-xs px-2 py-0.5 rounded-full ${directive.priority === 'Critical' ? 'bg-red-500/20 text-red-400' : directive.priority === 'High' ? 'bg-amber-500/20 text-amber-400' : 'bg-emerald-500/20 text-emerald-400'}`}>
+                      {directive.priority || 'Medium'}
+                    </span>
+                  </div>
+                  {directive.category && (
+                    <div className="mt-2 text-xs">
+                      <span className="text-zinc-500 block mb-1">Category</span>
+                      <span className="text-zinc-300 capitalize">{directive.category}</span>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
           </section>
         )}
 

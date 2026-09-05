@@ -340,7 +340,7 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
                                 <div
                                     key={goal._id}
                                     onClick={() => navigate(`/app/goals/${goal._id}`)}
-                                    className="group relative bg-[#0a0a0a] hover:bg-[#121212] border border-[#212121] hover:border-zinc-700 rounded-2xl p-4 md:p-6 cursor-pointer transition-all hover:shadow-lg overflow-hidden"
+                                    className={`group relative hover:bg-[#121212] border hover:border-zinc-700 rounded-2xl p-4 md:p-6 cursor-pointer transition-all duration-700 hover:shadow-lg overflow-hidden ${goal.isNew ? 'bg-purple-900/10 border-purple-500 shadow-[0_0_30px_rgba(168,85,247,0.4)]' : 'bg-[#0a0a0a] border-[#212121]'}`}
                                 >
                                     <div className="absolute top-0 right-0 w-32 h-32 bg-white/[0.02] rounded-full blur-3xl group-hover:bg-white/[0.05] transition-colors pointer-events-none" />
 
@@ -454,7 +454,7 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
                                 <div
                                     key={goal._id}
                                     onClick={() => navigate(`/app/goals/${goal._id}`)}
-                                    className="group relative bg-[#0a0a0a] hover:bg-[#121212] border border-[#212121] hover:border-zinc-700 rounded-2xl px-4 md:px-6 py-4 cursor-pointer transition-all hover:shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4 overflow-hidden"
+                                    className={`group relative hover:bg-[#121212] border hover:border-zinc-700 rounded-2xl px-4 md:px-6 py-4 cursor-pointer transition-all duration-700 hover:shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4 overflow-hidden ${goal.isNew ? 'bg-purple-900/10 border-purple-500 shadow-[0_0_30px_rgba(168,85,247,0.4)]' : 'bg-[#0a0a0a] border-[#212121]'}`}
                                 >
                                     <div className="absolute top-0 right-0 w-32 h-32 bg-white/[0.02] rounded-full blur-3xl group-hover:bg-white/[0.05] transition-colors pointer-events-none" />
 

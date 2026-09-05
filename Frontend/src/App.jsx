@@ -102,6 +102,7 @@ import CompleteProfile from "./Pages/auth/CompleteProfile";
 // import CustomCursor from "./Cursor"
 
 import SharedConversation from "./Pages/Shastra/SharedConversation";
+import PublicProjectPage from "./Pages/PublicProjectPage";
 
 // ... existing imports ...
 const App = () => {
@@ -138,6 +139,7 @@ const App = () => {
 
           {/* 🌐 PUBLIC ROUTES */}
           <Route path="/shastra/share/:shareId" element={<SharedConversation />} />
+          <Route path="/p/:slug" element={<PublicProjectPage />} />
 
           {/* Route "/" is means the user simple type the domain link example : www.codesarthi.in or the default route of the project */}
           <Route path="/" element={<Hero />} />

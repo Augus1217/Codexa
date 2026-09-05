@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, Square, Plus, Code, AlignLeft } from "lucide-react";
+import { ArrowUp, Send, Square, Plus, Code, AlignLeft } from "lucide-react";
 import { useSpeechToText } from "../../../hooks/useSpeechToText";
 import VoiceInputButton from "../VoiceInputButton";
 import AudioRecordingBar from "../AudioRecordingBar";
@@ -328,14 +328,14 @@ const SystemAIComposer = ({ onSend, onStop, isStreaming, inChat = false }) => {
                             <button
                                 onClick={handleSend}
                                 disabled={!hasText || isStreaming}
-                                className={`flex h-8 w-8 sm:h-9 sm:w-9 flex-shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                                className={`flex h-8 w-8 sm:h-9 sm:w-9 flex-shrink-0 items-center justify-center rounded-xl transition-all duration-300 ${
                                     hasText && !isStreaming
                                     ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.25)] hover:scale-105 cursor-pointer hover:bg-purple-50"
                                     : "bg-white/[0.04] text-zinc-600 cursor-not-allowed border border-white/[0.02]"
                                     }`}
                                 aria-label="Send message"
                             >
-                                <Send className="w-4 h-4 sm:w-[18px] sm:h-[18px] ml-0.5" />
+                                <ArrowUp className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={2.5} />
                             </button>
                         </div>
                     </div>
