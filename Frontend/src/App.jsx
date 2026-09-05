@@ -202,6 +202,8 @@ const App = () => {
               <Route path="shastraAI" element={<Shastra />} />
               <Route path="shastraAI/c/:conversationId" element={<Shastra />} />
               <Route path="teams" element={<Teams />} />
+              <Route path="teams/:teamName/:teamId" element={<Teams />} />
+              <Route path="teams/:teamId" element={<Teams />} />
               <Route path="projects" element={<Projects />} />
               {/* Fallback for legacy links */}
               <Route path="projects/:username/:projectId" element={<Projects />} />

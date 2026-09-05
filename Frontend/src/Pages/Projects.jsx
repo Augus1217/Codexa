@@ -8,6 +8,7 @@ import CreateProjectModal from './PROJECT-MANAGER/Projects/CreateProjectModal';
 import ProjectDetailPanel from './PROJECT-MANAGER/Projects/ProjectDetailPanel';
 
 import { getVanityProjectUrl } from '../utils/vanityUrls';
+import { Github } from 'lucide-react';
 
 const Projects = () => {
     const dispatch = useDispatch();
@@ -251,7 +252,7 @@ const Projects = () => {
 
     return (
         <div className="w-full min-h-screen bg-[#000000] text-white p-4 md:p-12 overflow-y-auto font-sans selection:bg-white/20">
-            <div className="mx-auto max-w-7xl space-y-8">
+            <div className="w-full mx-auto space-y-8">
                 {/* Header */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/[0.06] pb-6">
                     <div>
@@ -525,11 +526,24 @@ const Projects = () => {
                                                     {creatorName}
                                                 </span>
                                             </div>
-
-                                            <div className="w-8 h-8 rounded-full bg-[#000000] border border-white/[0.06] group-hover:bg-white text-zinc-400 group-hover:text-black group-hover:border-transparent flex items-center justify-center transition-all duration-200 shrink-0">
-                                                <svg className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-                                                </svg>
+                                            <div className="flex items-center gap-2 shrink-0">
+                                                {project.githubRepo && (
+                                                    <a 
+                                                        href={project.githubRepo.startsWith('http') ? project.githubRepo : `https://github.com/${project.githubRepo}`}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        onClick={(e) => e.stopPropagation()}
+                                                        className="w-8 h-8 rounded-full bg-[#000000] border border-white/[0.06] hover:bg-white text-zinc-400 hover:text-black hover:border-transparent flex items-center justify-center transition-all duration-200"
+                                                        title="View on GitHub"
+                                                    >
+                                                        <Github size={14} />
+                                                    </a>
+                                                )}
+                                                <div className="w-8 h-8 rounded-full bg-[#000000] border border-white/[0.06] group-hover:bg-white text-zinc-400 group-hover:text-black group-hover:border-transparent flex items-center justify-center transition-all duration-200 shrink-0">
+                                                    <svg className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                                                    </svg>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>

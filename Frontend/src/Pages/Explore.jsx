@@ -1,406 +1,485 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
-import BASE_URL from "./auth/baseURL";
-import { addFeedUser } from "../utils/feedSlice";
-import { removeFeedUser } from "../utils/feedSlice";
-import { useDispatch, useSelector } from "react-redux";
-import Search from "../components/navSearch";
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import BASE_URL from './auth/baseURL';
+import { useSelector, useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { 
+    Search, Users, FolderRoot, Globe, Activity, TrendingUp, 
+    ChevronRight, Star, Code, Loader2, UserPlus, 
+    UserCheck, Clock, Medal, Info, X, Github
+} from 'lucide-react';
+import { getVanityProjectUrl } from '../utils/vanityUrls';
 
-import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+// Components
+const MetricCard = ({ title, value, icon: Icon, colorClass }) => (
+    <div className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-5 hover:border-white/10 transition-colors">
+        <div className="flex justify-between items-start mb-2">
+            <p className="text-zinc-400 text-sm font-medium">{title}</p>
+            <div className={`p-2 rounded-lg bg-white/5 ${colorClass}`}>
+                <Icon size={18} />
+            </div>
+        </div>
+        <h3 className="text-3xl font-black text-white">{value}</h3>
+    </div>
+);
 
-const Explore = () => {
-    const user = useSelector(store => store.user.user.DATA);
-    const feed = useSelector(store => store.feed.users || []);
+const ProjectCard = ({ project, navigate }) => (
+    <div 
+        onClick={() => navigate(`/p/${project.publicSlug || project._id}`)}
+        className="group relative bg-[#0A0A0A] border border-white/5 rounded-2xl overflow-hidden cursor-pointer hover:border-white/20 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-white/5"
+    >
+        {/* Banner */}
+        <div className="w-full h-32 md:h-40 bg-zinc-900 relative overflow-hidden">
+            {project.banner?.url ? (
+                <img src={project.banner.url} alt={project.title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" />
+            ) : (
+                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-zinc-800 to-zinc-900">
+                    <FolderRoot className="w-10 h-10 text-zinc-600" />
+                </div>
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent opacity-80" />
+            <div className="absolute top-3 left-3 bg-white/10 backdrop-blur-md border border-white/10 px-2 py-0.5 rounded text-[10px] font-bold text-white uppercase tracking-wider flex items-center gap-1">
+                <Globe size={10} /> PUBLIC
+            </div>
+        </div>
 
-    const dispatch = useDispatch();
-    const [page, setPage] = useState(1);
-    const [actionId, setActionId] = useState(null);
-    const [actionColorId, setActionColorId] = useState(null);
-    const Navigate = useNavigate()
-    const [showRequestModal, setShowRequestModal] = useState(false);
+        {/* Content */}
+        <div className="p-5 flex flex-col h-full">
+            <h3 className="text-lg font-bold text-white mb-1 group-hover:text-blue-400 transition-colors line-clamp-1">{project.title}</h3>
+            <p className="text-sm text-zinc-400 line-clamp-2 mb-4 h-10">{project.description || "No description provided."}</p>
+            
+            <div className="mt-auto flex items-center justify-between pt-4 border-t border-white/5">
+                <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-full bg-zinc-800 border border-white/10 overflow-hidden">
+                        {project.createdBy?.photoUrl?.url && project.createdBy.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
+                            <img src={project.createdBy.photoUrl.url} className="w-full h-full object-cover" alt="creator" />
+                        ) : (
+                            <div className="w-full h-full flex items-center justify-center text-[8px] font-bold text-white">
+                                {project.createdBy?.firstName?.charAt(0) || "U"}
+                            </div>
+                        )}
+                    </div>
+                    <span className="text-xs text-zinc-300 font-medium">@{project.createdBy?.username || "unknown"}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                    {project.githubRepo && (
+                        <a 
+                            href={project.githubRepo.startsWith('http') ? project.githubRepo : `https://github.com/${project.githubRepo}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-zinc-500 hover:text-white transition-colors"
+                            title="View on GitHub"
+                        >
+                            <Github size={14} />
+                        </a>
+                    )}
+                    <span className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">{project.status}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+);
 
+const DeveloperCard = ({ dev, onConnect, pendingAction }) => (
+    <div className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-6 hover:border-white/10 transition-colors flex flex-col items-center text-center relative overflow-hidden group">
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+        
+        {/* Avatar */}
+        <div className="relative mb-4">
+            <div className="w-20 h-20 rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 mx-auto group-hover:scale-105 transition-transform">
+                <img src={dev.photoUrl?.url || "https://geographyandyou.com/images/user-profile.png"} className="w-full h-full object-cover" alt="dev avatar" />
+            </div>
+            <div className="absolute -bottom-2 -right-2 bg-[#000000] border border-white/10 text-white text-[10px] font-black px-2 py-0.5 rounded-lg flex items-center gap-1 shadow-lg" title="Builder Score">
+                <Activity size={10} className="text-blue-400"/> {dev.builderScore}
+            </div>
+        </div>
 
-    const sendRequest = async (username, ID) => {
+        <h3 className="text-white font-bold text-lg mb-0.5">{dev.firstName} {dev.lastName}</h3>
+        <p className="text-zinc-500 text-xs mb-3">@{dev.username}</p>
+        
+        <p className="text-zinc-400 text-sm mb-4 line-clamp-2 min-h-[40px]">{dev.profession || dev.about || "Developer at CodeSarthi"}</p>
 
-        try {
+        {/* Project Counts */}
+        <div className="flex items-center gap-4 mb-6 w-full justify-center bg-white/[0.02] py-2 rounded-xl border border-white/5">
+            <div className="text-center">
+                <div className="text-white font-black text-lg">{dev.totalProjectsCount || 0}</div>
+                <div className="text-[9px] text-zinc-500 uppercase font-bold tracking-widest">Projects</div>
+            </div>
+            <div className="w-px h-6 bg-white/10" />
+            <div className="text-center">
+                <div className="text-white font-black text-lg">{dev.publicProjectsCount || 0}</div>
+                <div className="text-[9px] text-zinc-500 uppercase font-bold tracking-widest">Public</div>
+            </div>
+        </div>
 
-            setActionId(ID);
+        <button 
+            onClick={() => onConnect(dev)}
+            disabled={pendingAction === dev._id}
+            className="w-full mt-auto bg-white/5 hover:bg-white text-white hover:text-black font-semibold py-2.5 rounded-xl transition-all duration-300 text-sm flex items-center justify-center gap-2 border border-white/10 hover:border-white disabled:opacity-50"
+        >
+            {pendingAction === dev._id ? <Loader2 size={16} className="animate-spin" /> : <UserPlus size={16} />}
+            Connect
+        </button>
+    </div>
+);
 
-            const response = await axios.post(
-                `${BASE_URL}/request/send/${username}`, {},
-                { withCredentials: true }
-            );
+const LeaderboardRow = ({ dev, index, onConnect, pendingAction }) => (
+    <div className="flex items-center gap-4 p-4 hover:bg-white/[0.02] border-b border-white/5 transition-colors group">
+        <div className="w-8 text-center">
+            {index === 0 ? <Medal size={24} className="text-yellow-500 mx-auto" /> : 
+             index === 1 ? <Medal size={24} className="text-zinc-300 mx-auto" /> : 
+             index === 2 ? <Medal size={24} className="text-amber-600 mx-auto" /> : 
+             <span className="text-zinc-500 font-bold text-lg">{index + 1}</span>}
+        </div>
+        
+        <img src={dev.photoUrl?.url || "https://geographyandyou.com/images/user-profile.png"} className="w-12 h-12 rounded-xl object-cover border border-white/10" alt="avatar" />
+        
+        <div className="flex-1 min-w-0">
+            <h4 className="text-white font-bold text-base truncate">{dev.firstName} {dev.lastName}</h4>
+            <p className="text-zinc-500 text-xs truncate">@{dev.username}</p>
+        </div>
 
-            setShowRequestModal(true);
-            dispatch(removeFeedUser(ID));
-            setTimeout(() => {
-                {
-                    setShowRequestModal(false);
+        <div className="hidden md:block text-right px-4 border-r border-white/10">
+            <div className="text-white font-bold">{dev.totalProjectsCount}</div>
+            <div className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Projects</div>
+        </div>
+
+        <div className="text-right px-4 border-r border-white/10">
+            <div className="text-blue-400 font-black text-lg">{dev.builderScore}</div>
+            <div className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Score</div>
+        </div>
+
+        <button 
+            onClick={() => onConnect(dev)}
+            disabled={pendingAction === dev._id}
+            className="w-10 h-10 rounded-xl bg-white/5 hover:bg-white text-white hover:text-black flex items-center justify-center transition-all border border-white/10 disabled:opacity-50 ml-2"
+        >
+            {pendingAction === dev._id ? <Loader2 size={16} className="animate-spin" /> : <UserPlus size={16} />}
+        </button>
+    </div>
+);
+
+// Main Component
+export default function Explore() {
+    const navigate = useNavigate();
+    const currentUser = useSelector(store => store.user?.user?.DATA);
+    
+    const [metrics, setMetrics] = useState({ totalDevelopers: 0, totalProjects: 0, publicProjects: 0, activeDevelopers: 0 });
+    const [projects, setProjects] = useState([]);
+    const [developers, setDevelopers] = useState([]);
+    const [leaderboard, setLeaderboard] = useState([]);
+    
+    const [searchQuery, setSearchQuery] = useState("");
+    const [searchResults, setSearchResults] = useState(null);
+    const [isSearching, setIsSearching] = useState(false);
+    
+    const [loading, setLoading] = useState(true);
+    const [pendingConnect, setPendingConnect] = useState(null);
+    const [showRules, setShowRules] = useState(false);
+    
+    const [devPage, setDevPage] = useState(1);
+    const [hasMoreDevs, setHasMoreDevs] = useState(true);
+    const [loadingMoreDevs, setLoadingMoreDevs] = useState(false);
+
+    // Fetch initial data
+    useEffect(() => {
+        const fetchExploreData = async () => {
+            try {
+                setLoading(true);
+                const [metricsRes, projectsRes, devsRes, leaderRes] = await Promise.all([
+                    axios.get(`${BASE_URL}/explore/metrics`, { withCredentials: true }),
+                    axios.get(`${BASE_URL}/explore/projects?limit=8`, { withCredentials: true }),
+                    axios.get(`${BASE_URL}/explore/developers?limit=12`, { withCredentials: true }),
+                    axios.get(`${BASE_URL}/explore/leaderboard?limit=10`, { withCredentials: true })
+                ]);
+                
+                setMetrics(metricsRes.data.data);
+                setProjects(projectsRes.data.data);
+                
+                const newDevs = devsRes.data.data.filter(d => d._id !== currentUser?._id);
+                setDevelopers(newDevs);
+                if (devsRes.data.data.length < 12) {
+                    setHasMoreDevs(false);
                 }
-            }, 2200);
-
-
-        } catch (err) {
-            console.log(err?.message || "not send");
-        } finally {
-            setActionId(null);
-        }
-
-    }
-
-    const [loading, setLoading] = useState(false);
-    const [noMoreDev, setNoMoreDev] = useState(false);
-    const feedUser = async () => {
-        try {
-            setLoading(true);
-
-            const response = await axios.get(
-                `${BASE_URL}/user/feed?page=${page}&limit=12`,
-                { withCredentials: true }
-            );
-            if (response.data.data.length === 0) {
-                setNoMoreDev(true)
+                
+                setLeaderboard(leaderRes.data.data);
+            } catch (error) {
+                console.error("Failed to fetch explore data:", error);
+            } finally {
+                setLoading(false);
             }
-            dispatch(addFeedUser(response.data.data));
+        };
+        fetchExploreData();
+    }, [currentUser?._id]);
 
-        } catch (err) {
-            console.error(err?.message || err);
+    const loadMoreDevelopers = async () => {
+        if (loadingMoreDevs || !hasMoreDevs) return;
+        
+        try {
+            setLoadingMoreDevs(true);
+            const nextPage = devPage + 1;
+            const res = await axios.get(`${BASE_URL}/explore/developers?limit=12&page=${nextPage}`, { withCredentials: true });
+            
+            const newDevs = res.data.data.filter(d => d._id !== currentUser?._id);
+            
+            if (res.data.data.length < 12) {
+                setHasMoreDevs(false);
+            }
+            
+            setDevelopers(prev => [...prev, ...newDevs]);
+            setDevPage(nextPage);
+        } catch (error) {
+            console.error("Failed to load more developers:", error);
         } finally {
-            setLoading(false);
+            setLoadingMoreDevs(false);
         }
     };
 
-
+    // Debounced Search
     useEffect(() => {
-        feedUser();
-    }, [page]);
+        if (!searchQuery.trim()) {
+            setSearchResults(null);
+            setIsSearching(false);
+            return;
+        }
 
+        const timer = setTimeout(async () => {
+            setIsSearching(true);
+            try {
+                const res = await axios.get(`${BASE_URL}/explore/search?q=${encodeURIComponent(searchQuery)}`, { withCredentials: true });
+                setSearchResults(res.data.data);
+            } catch (error) {
+                console.error("Search failed:", error);
+            } finally {
+                setIsSearching(false);
+            }
+        }, 500);
+
+        return () => clearTimeout(timer);
+    }, [searchQuery]);
+
+    // Connect action
+    const handleConnect = async (dev) => {
+        try {
+            setPendingConnect(dev._id);
+            await axios.post(`${BASE_URL}/request/send/${dev.username}`, {}, { withCredentials: true });
+            // Optionally show a toast here. Redux state might need update if we want to reflect "pending" state visually.
+        } catch (error) {
+            console.error("Connect failed:", error);
+        } finally {
+            setPendingConnect(null);
+        }
+    };
+
+    if (loading) {
+        return (
+            <div className="w-full min-h-screen bg-[#000000] flex items-center justify-center flex-col gap-4">
+                <Loader2 className="w-10 h-10 text-white animate-spin" />
+                <p className="text-zinc-500 font-medium">Loading Community Data...</p>
+            </div>
+        );
+    }
 
     return (
-        <div className="
-w-full min-h-screen
-bg-base-100
-p-4 md:p-10 scrollbar-none 
-
-relative overflow-y-auto
-">
-            <div className="text-center mb-16 sm:mb-20 lg:mb-24 w-full flex flex-col items-center px-4">
-
-                {/* Heading */}
-                <h1 className="
-        text-4xl 
-        sm:text-6xl 
-        md:text-7xl 
-        lg:text-8xl 
-        xl:text-9xl
-        font-extrabold 
-text-white
-    ">
-                    Collab with New Developers
-                </h1>
-
-                {/* Subtitle */}
-                <p className="
-        text-base 
-        sm:text-lg 
-        md:text-xl 
-        lg:text-2xl 
-text-blue-500
-        mt-6 
-        max-w-xl 
-        lg:max-w-3xl
-
-        flex items-center gap-2
-    ">
-                    <svg xmlns="http://www.w3.org/2000/svg" width={45} height={45} viewBox="0 0 24 24" className="transition-transform duration-500 ease-in-out hover:rotate-180">
-                        <path fill="currentColor" d="M10.565 2.075a3.33 3.33 0 0 1 2.87 0c.394.189.755.497 1.26.928l.079.066c.48.41.939.604 1.58.655l.102.008c.662.053 1.135.09 1.547.236a3.33 3.33 0 0 1 2.03 2.029c.145.412.182.885.235 1.547l.008.102c.051.641.246 1.1.655 1.58l.066.078c.431.506.74.867.928 1.261a3.33 3.33 0 0 1 0 2.87c-.189.394-.497.755-.928 1.26l-.066.079c-.418.49-.605.951-.655 1.58l-.008.102c-.053.662-.09 1.135-.236 1.547a3.33 3.33 0 0 1-2.029 2.03c-.412.145-.885.182-1.547.235l-.102.008c-.641.051-1.1.246-1.58.655l-.079.066c-.505.431-.866.74-1.26.928a3.33 3.33 0 0 1-2.87 0c-.394-.189-.755-.497-1.26-.928l-.079-.066a2.56 2.56 0 0 0-1.58-.655l-.102-.008c-.662-.053-1.135-.09-1.547-.236a3.33 3.33 0 0 1-2.03-2.029c-.145-.412-.182-.885-.235-1.547l-.008-.102a2.56 2.56 0 0 0-.655-1.58l-.066-.079c-.431-.505-.74-.866-.928-1.26a3.33 3.33 0 0 1 0-2.87c.189-.394.497-.755.928-1.26l.066-.079a2.56 2.56 0 0 0 .655-1.58l.008-.102c.053-.662.09-1.135.236-1.547a3.33 3.33 0 0 1 2.029-2.03c.412-.145.885-.182 1.547-.235l.102-.008a2.56 2.56 0 0 0 1.58-.655l.078-.066c.506-.431.867-.74 1.261-.928m3.232 6.12a.75.75 0 1 0-1.45-.39l-2.143 8a.75.75 0 0 0 1.449.39zm1.641.974a.75.75 0 1 0-1.06 1.06l.131.132c.527.526.867.869 1.085 1.155c.205.268.23.396.23.484s-.025.216-.23.484c-.218.286-.558.629-1.085 1.155l-.131.131a.75.75 0 1 0 1.06 1.06l.167-.166c.482-.48.895-.894 1.181-1.27c.307-.402.537-.846.537-1.394s-.23-.992-.537-1.394c-.286-.376-.7-.79-1.18-1.27zm-5.816 0a.75.75 0 0 0-1.06 0l-.167.167c-.481.48-.895.894-1.181 1.27c-.307.402-.537.846-.537 1.394s.23.992.537 1.394c.286.376.7.79 1.18 1.27l.168.167a.75.75 0 0 0 1.06-1.06l-.131-.132c-.527-.526-.867-.869-1.085-1.155c-.205-.268-.23-.396-.23-.484s.025-.216.23-.484c.218-.286.558-.629 1.085-1.155l.131-.131a.75.75 0 0 0 0-1.061"></path>
-                    </svg>
-
-                    <span className="text-white">You can collab with new developers from all over the world</span>
-                </p>
-
-                <div className="flex flex-wrap justify-center gap-3 mt-5 w-full">
-                    <div
-                        onClick={() => Navigate("/app/connections")}
-                        className="w-full sm:w-auto flex-1 sm:flex-none min-w-[220px] rounded-full border border-white/15 hover:border-white/30 cursor-pointer px-4 py-3 text-white hover:text-blue-500 transition-all duration-300 flex items-center justify-center gap-2"
-                    >
-                        Connections
-                        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 80 80" className="rotate-45"> <g fill="none"> <path fill="currentColor" d="M36.964 17.7a3 3 0 1 1 6 .004zm3 .078l3 .002zm0 .889l-3-.003zm0 .888l3 .002zm-.001.89l3 .001zm-.001.888l-3-.002zm0 .889h-3v-.002zm3 20.074a3 3 0 0 1-6 0zm-6 .037a3 3 0 0 1 6 0zm6 21.667a3 3 0 0 1-6 0zm.002-46.296v.075l-6-.003V17.7zm0 .075v.89l-6-.005v-.888zm0 .89v.888l-6-.004v-.889zm0 .888l-.001.89l-6-.005v-.889zm-.001.89l-.001.888l-6-.004v-.889zm-.001.888v.889l-6-.004v-.889zm0 .887v20.074h-6V22.222zm0 20.111V64h-6V42.333z"></path> <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={6} d="m15.11 39.11l21.177-21.176a5.25 5.25 0 0 1 7.425 0l21.176 21.177"></path> </g> </svg>
-                    </div>
-
-                    <div
-                        onClick={() => Navigate("/app/requestedUser")}
-                        className="w-full sm:w-auto flex-1 sm:flex-none min-w-[220px] rounded-full border border-white/15 hover:border-white/30 cursor-pointer px-4 py-3 text-white hover:text-blue-500 transition-all duration-300 flex items-center justify-center gap-2"
-                    >
-                        Requested Developers
-                        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 80 80" className="rotate-45"> <g fill="none"> <path fill="currentColor" d="M36.964 17.7a3 3 0 1 1 6 .004zm3 .078l3 .002zm0 .889l-3-.003zm0 .888l3 .002zm-.001.89l3 .001zm-.001.888l-3-.002zm0 .889h-3v-.002zm3 20.074a3 3 0 0 1-6 0zm-6 .037a3 3 0 0 1 6 0zm6 21.667a3 3 0 0 1-6 0zm.002-46.296v.075l-6-.003V17.7zm0 .075v.89l-6-.005v-.888zm0 .89v.888l-6-.004v-.889zm0 .888l-.001.89l-6-.005v-.889zm-.001.89l-.001.888l-6-.004v-.889zm-.001.888v.889l-6-.004v-.889zm0 .887v20.074h-6V22.222zm0 20.111V64h-6V42.333z"></path> <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={6} d="m15.11 39.11l21.177-21.176a5.25 5.25 0 0 1 7.425 0l21.176 21.177"></path> </g> </svg>
-                    </div>
-
-                    <div
-                        onClick={() => Navigate("/app/requestreceived")}
-                        className="w-full sm:w-auto flex-1 sm:flex-none min-w-[220px] rounded-full border border-white/15 hover:border-white/30 cursor-pointer px-4 py-3 text-white hover:text-blue-500 transition-all duration-300 flex items-center justify-center gap-2"
-                    >
-                        Received Requests
-                        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 80 80" className="rotate-45"> <g fill="none"> <path fill="currentColor" d="M36.964 17.7a3 3 0 1 1 6 .004zm3 .078l3 .002zm0 .889l-3-.003zm0 .888l3 .002zm-.001.89l3 .001zm-.001.888l-3-.002zm0 .889h-3v-.002zm3 20.074a3 3 0 0 1-6 0zm-6 .037a3 3 0 0 1 6 0zm6 21.667a3 3 0 0 1-6 0zm.002-46.296v.075l-6-.003V17.7zm0 .075v.89l-6-.005v-.888zm0 .89v.888l-6-.004v-.889zm0 .888l-.001.89l-6-.005v-.889zm-.001.89l-.001.888l-6-.004v-.889zm-.001.888v.889l-6-.004v-.889zm0 .887v20.074h-6V22.222zm0 20.111V64h-6V42.333z"></path> <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={6} d="m15.11 39.11l21.177-21.176a5.25 5.25 0 0 1 7.425 0l21.176 21.177"></path> </g> </svg>
+        <div className="w-full min-h-screen bg-[#000000] text-white p-4 md:p-10 font-sans selection:bg-white/20 pb-32">
+            <div className="max-w-[1600px] mx-auto space-y-16">
+                
+                {/* EXPLORE HEADER & SEARCH */}
+                <div className="text-center max-w-4xl mx-auto pt-8">
+                    <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-4 bg-gradient-to-r from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent">
+                        Explore CodeSarthi
+                    </h1>
+                    <p className="text-lg md:text-xl text-zinc-400 mb-10">
+                        Discover developers, projects, and ideas shaping the CodeSarthi community.
+                    </p>
+                    
+                    <div className="relative w-full max-w-2xl mx-auto">
+                        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <Search className="h-5 w-5 text-zinc-500" />
+                        </div>
+                        <input
+                            type="text"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            placeholder="Search developers, projects, skills..."
+                            className="w-full pl-12 pr-4 py-4 bg-[#0A0A0A] border border-white/10 rounded-2xl text-white placeholder-zinc-500 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all shadow-xl shadow-black/50 text-lg"
+                        />
+                        {isSearching && (
+                            <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                                <Loader2 className="h-5 w-5 text-zinc-500 animate-spin" />
+                            </div>
+                        )}
                     </div>
                 </div>
+
+                {/* SEARCH RESULTS OVERRIDE */}
+                {searchResults && (
+                    <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                        <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                            <h2 className="text-2xl font-bold">Search Results</h2>
+                            <button onClick={() => setSearchQuery("")} className="text-sm text-zinc-400 hover:text-white">Clear</button>
+                        </div>
+                        
+                        {searchResults.projects.length > 0 && (
+                            <div>
+                                <h3 className="text-xl font-bold mb-6 flex items-center gap-2"><FolderRoot className="text-blue-400"/> Projects</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                    {searchResults.projects.map(p => <ProjectCard key={p._id} project={p} navigate={navigate} />)}
+                                </div>
+                            </div>
+                        )}
+                        
+                        {searchResults.developers.length > 0 && (
+                            <div>
+                                <h3 className="text-xl font-bold mb-6 flex items-center gap-2 mt-10"><Users className="text-blue-400"/> Developers</h3>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-6">
+                                    {searchResults.developers.map(d => <DeveloperCard key={d._id} dev={d} onConnect={handleConnect} pendingAction={pendingConnect} />)}
+                                </div>
+                            </div>
+                        )}
+
+                        {searchResults.projects.length === 0 && searchResults.developers.length === 0 && !isSearching && (
+                            <div className="text-center py-20 bg-[#0A0A0A] border border-white/5 rounded-3xl">
+                                <Search className="w-12 h-12 text-zinc-600 mx-auto mb-4" />
+                                <h3 className="text-xl font-bold text-white mb-2">No results found</h3>
+                                <p className="text-zinc-500">Try adjusting your search terms.</p>
+                            </div>
+                        )}
+                    </div>
+                )}
+
+                {/* NORMAL EXPLORE VIEW (HIDDEN WHEN SEARCHING) */}
+                {!searchResults && (
+                    <>
+                        {/* COMMUNITY OVERVIEW METRICS */}
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                            <MetricCard title="Developers" value={metrics.totalDevelopers.toLocaleString()} icon={Users} colorClass="text-blue-400" />
+                            <MetricCard title="Total Projects" value={metrics.totalProjects.toLocaleString()} icon={FolderRoot} colorClass="text-emerald-400" />
+                            <MetricCard title="Public Projects" value={metrics.publicProjects.toLocaleString()} icon={Globe} colorClass="text-purple-400" />
+                            <MetricCard title="Active This Month" value={metrics.activeDevelopers.toLocaleString()} icon={Activity} colorClass="text-orange-400" />
+                        </div>
+
+                        <div className="grid grid-cols-1 xl:grid-cols-3 gap-10 lg:gap-16">
+                            {/* LEFT COLUMN: PROJECTS & DISCOVERY */}
+                            <div className="xl:col-span-2 space-y-16">
+                                {/* FEATURED / TRENDING PROJECTS */}
+                                <section>
+                                    <div className="flex items-center justify-between mb-8">
+                                        <h2 className="text-3xl font-bold text-white flex items-center gap-3">
+                                            <TrendingUp className="text-blue-500" /> Projects Worth Exploring
+                                        </h2>
+                                        <button className="text-sm font-bold text-zinc-400 hover:text-white flex items-center gap-1 transition-colors">
+                                            View All <ChevronRight size={16} />
+                                        </button>
+                                    </div>
+                                    
+                                    {projects.length > 0 ? (
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                            {projects.map(project => (
+                                                <ProjectCard key={project._id} project={project} navigate={navigate} />
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div className="bg-[#0A0A0A] border border-white/5 rounded-3xl p-12 text-center">
+                                            <FolderRoot className="w-12 h-12 text-zinc-600 mx-auto mb-4" />
+                                            <h3 className="text-xl font-bold text-white mb-2">No public projects yet.</h3>
+                                            <p className="text-zinc-500 mb-6">Be the first developer to showcase a project.</p>
+                                            <button onClick={() => navigate('/app/manager')} className="bg-white text-black font-bold px-6 py-2.5 rounded-xl hover:bg-zinc-200 transition-colors">Create Project</button>
+                                        </div>
+                                    )}
+                                </section>
+
+                                {/* DEVELOPERS TO DISCOVER */}
+                                <section>
+                                    <div className="flex items-center justify-between mb-8">
+                                        <h2 className="text-3xl font-bold text-white flex items-center gap-3">
+                                            <Code className="text-emerald-500" /> Developers to Discover
+                                        </h2>
+                                    </div>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                        {developers.map(dev => (
+                                            <DeveloperCard key={dev._id} dev={dev} onConnect={handleConnect} pendingAction={pendingConnect} />
+                                        ))}
+                                    </div>
+                                    {hasMoreDevs && (
+                                        <div className="mt-10 flex justify-center">
+                                            <button 
+                                                onClick={loadMoreDevelopers}
+                                                disabled={loadingMoreDevs}
+                                                className="bg-[#0A0A0A] hover:bg-white/5 border border-white/10 text-white font-semibold py-3 px-8 rounded-xl transition-all duration-300 flex items-center gap-2 disabled:opacity-50"
+                                            >
+                                                {loadingMoreDevs ? <Loader2 size={18} className="animate-spin" /> : null}
+                                                {loadingMoreDevs ? "Loading..." : "Load More Profiles"}
+                                            </button>
+                                        </div>
+                                    )}
+                                </section>
+                            </div>
+
+                            {/* RIGHT COLUMN: LEADERBOARD */}
+                            <div className="xl:col-span-1">
+                                <div className="bg-[#0A0A0A] border border-white/5 rounded-3xl overflow-hidden sticky top-24">
+                                    <div className="p-6 border-b border-white/5 relative">
+                                        <div className="flex items-center justify-between">
+                                            <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+                                                <Star className="text-yellow-500 fill-yellow-500/20" /> CodeSarthi Builders
+                                            </h2>
+                                            <button 
+                                                onClick={() => setShowRules(!showRules)}
+                                                className={`p-1.5 rounded-lg border transition-colors ${showRules ? 'bg-white/10 border-white/20 text-white' : 'bg-transparent border-transparent text-zinc-500 hover:text-white hover:bg-white/5'}`}
+                                            >
+                                                <Info size={18} />
+                                            </button>
+                                        </div>
+                                        <p className="text-sm text-zinc-500 mt-2">Community leaderboard ranked by Builder Score.</p>
+                                        
+                                        {/* Rules Dropdown */}
+                                        {showRules && (
+                                            <div className="absolute top-6 right-6 w-full max-w-[calc(100%-3rem)] sm:w-[350px] z-50 bg-[#111111] border border-zinc-800 rounded-xl p-4 shadow-2xl shadow-black animate-in fade-in zoom-in-95 origin-top-right">
+                                                <div className="flex items-center justify-between mb-3 border-b border-white/5 pb-2">
+                                                    <h4 className="font-bold text-white text-sm">Builder Score Rules</h4>
+                                                    <button onClick={() => setShowRules(false)} className="text-zinc-500 hover:text-white"><X size={14}/></button>
+                                                </div>
+                                                <ul className="space-y-2.5 text-xs text-zinc-400">
+                                                    <li className="flex gap-2 items-start">
+                                                        <span className="text-blue-400 font-bold mt-0.5">•</span>
+                                                        <span><strong>Quantity & Quality:</strong> Project count adds to your score with diminishing returns (up to 20 projects) so quality prevails.</span>
+                                                    </li>
+                                                    <li className="flex gap-2 items-start">
+                                                        <span className="text-emerald-400 font-bold mt-0.5">•</span>
+                                                        <span><strong>Completion:</strong> Finished projects carry significantly more weight than abandoned ones.</span>
+                                                    </li>
+                                                    <li className="flex gap-2 items-start">
+                                                        <span className="text-purple-400 font-bold mt-0.5">•</span>
+                                                        <span><strong>Public Showcase:</strong> Publicly visible projects give a bonus over private ones.</span>
+                                                    </li>
+                                                    <li className="flex gap-2 items-start">
+                                                        <span className="text-orange-400 font-bold mt-0.5">•</span>
+                                                        <span><strong>Recent Activity:</strong> Recent updates decay over time, rewarding consistent builders.</span>
+                                                    </li>
+                                                    <li className="flex gap-2 items-start">
+                                                        <span className="text-pink-400 font-bold mt-0.5">•</span>
+                                                        <span><strong>Contributions:</strong> Active participation in team projects increases your rank.</span>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        )}
+                                    </div>
+                                    <div className="flex flex-col">
+                                        {leaderboard.map((dev, idx) => (
+                                            <LeaderboardRow key={dev._id} dev={dev} index={idx} onConnect={handleConnect} pendingAction={pendingConnect} />
+                                        ))}
+                                    </div>
+                                    <div className="p-4 bg-white/[0.02] border-t border-white/5 text-center text-xs text-zinc-500">
+                                        Score calculated from project creation, public visibility, and community activity.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </>
+                )}
             </div>
-
-
-
-            {loading ?
-
-                (
-                    <div className="w-full mx-auto flex justify-center text-blue-500">
-                        <motion.div
-                            animate={{
-                                rotate: 360,
-                                borderRadius: ["0%", "10%", "100%", "10%", "0%"]
-                            }}
-                            transition={{
-                                duration: 1,
-                                repeat: Infinity,
-                                ease: "linear"
-                            }}
-                            className="w-12 sm:w-24 h-12 sm:h-24 border  border-[5px] sm:border-[10px] border-blue-500  rounded-xl"  >
-
-                        </motion.div>
-
-                    </div>
-                ) : (
-                    <div className="w-full mx-auto">
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-20 gap-y-10">
-                            {feed.map((item, index) => (
-                                <div
-                                    key={item._id}
-                                    className=" relative group bg-[#212121]  rounded-3xl overflow-hidden before:absolute before:inset-0 before:rounded-3xl before:bg-gradient-to-br before:from-blue-500/[0.05] before:to-purple-500/[0.05] before:opacity-0 group-hover:before:opacity-100 before:transition-opacity">
-
-
-
-                                    <div className="relative p-6 flex flex-col md:flex-row gap-6">
-                                        {/* Left Profile Section */}
-                                        <div className="flex flex-col items-center md:items-start space-y-4">
-                                            {/* Avatar with tech ring */}
-                                            <div className="relative">
-
-                                                <div className="relative w-28 h-28 rounded-2xl bg-gradient-to-br from-[#111827] to-black border border-blue-500/20 bg-gradient-to-br from-gray-800 to-gray-900 overflow-hidden">
-
-                                                    <div className="absolute inset-0 flex items-center justify-center">
-
-                                                        <img
-                                                            src={item.photoUrl.url}
-                                                            className=" w-full h-full object-cover rounded-2xl 
-"
-                                                        />
-
-                                                    </div>
-
-                                                </div>
-
-
-
-                                            </div>
-
-                                            {/* Tech stats */}
-                                            <div className="grid grid-cols-2 gap-2 w-full">
-                                                <div className="text-center p-2 bg-white/10 rounded-lg border border-secondary border-[2px]">
-                                                    <div className="text-xs text-white">Age</div>
-                                                    <div className="text-lg font-bold text-white">{item.age}</div>
-                                                </div>
-                                                <div className="text-center p-2 bg-white/10 rounded-lg border border-secondary border-[2px]">
-                                                    <div className="text-xs text-white">Gender</div>
-                                                    <div className="text-lg font-bold text-white">{item.gender}</div>
-                                                </div>
-
-                                            </div>
-                                            <div className="flex items-center gap-2 px-3 py-1.5 bg-white/10 rounded-full border border-secondary border-[2px]">
-                                                <div className="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></div>
-                                                <span className="text-md text-white">{item.college}</span>
-                                            </div>
-                                        </div>
-
-                                        {/* Right Content Section */}
-                                        <div className="flex-1 space-y-4">
-                                            {/* Header with tech indicators */}
-                                            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                                                <div>
-                                                    <div className="flex items-center gap-2">
-                                                        <h1 className="text-2xl font-bold text-white">
-                                                            {item.firstName} {item.middleName} {item.lastName}
-                                                        </h1>
-                                                        {item.isVerified && (
-                                                            <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24"><path fill="#44f53d" fillRule="evenodd" d="M13.11 13.5a1.71 1.71 0 0 0-2.22 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973a1.71 1.71 0 0 0 0 2.219a1.7 1.7 0 0 1 .403.973a1.71 1.71 0 0 0 1.57 1.57c.358.028.699.169.973.402a1.71 1.71 0 0 0 2.218 0a1.7 1.7 0 0 1 .973-.403a1.71 1.71 0 0 0 1.57-1.569c.028-.358.169-.7.402-.973a1.71 1.71 0 0 0 0-2.219a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403m.902 3.603a.75.75 0 1 0-1.024-1.097l-1.63 1.523l-.346-.323a.75.75 0 0 0-1.024 1.097l.857.8a.75.75 0 0 0 1.024 0z" clipRule="evenodd" /><path fill="#44f53d" d="M2 12V8c0-2.828 0-4.243.879-5.121C3.757 2 5.172 2 8 2h8c2.828 0 4.243 0 5.121.879C22 3.757 22 5.172 22 8v4c0 2.828 0 4.243-.879 5.121c-.835.836-2.156.877-4.717.879a1.71 1.71 0 0 0-.35-1.555a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403a1.71 1.71 0 0 0-2.219 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973A1.71 1.71 0 0 0 7.595 18c-2.56-.002-3.88-.043-4.716-.879C2 16.243 2 14.828 2 12" opacity="0.3" /><path fill="#44f53d" d="M8.25 6A.75.75 0 0 1 9 5.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 6M7 8.75a.75.75 0 0 0 0 1.5h10a.75.75 0 0 0 0-1.5z" /></svg>
-                                                        )}
-                                                    </div>
-                                                    <div className="flex items-center gap-2 mt-1">
-                                                        <code className="text-white/50 text-sm font-mono">@{item.username}</code>
-                                                        <div className="w-1 h-1 bg-gray-600 rounded-full"></div>
-                                                        <span className="text-lg text-white/70">{item.profession}</span>
-                                                    </div>
-                                                </div>
-
-
-                                            </div>
-
-                                            {/* About section */}
-                                            <div className=" rounded-xl  p-4 flex bg-white/10 border border-secondary border-[2px]">
-                                                <div className="w-1.5 mr-2 bg-blue-600 rounded-full"></div>
-                                                <div>
-                                                    <div className="flex items-center gap-2 mb-2">
-
-                                                        <h3 className="text-sm font-semibold text-white">About</h3>
-                                                    </div>
-                                                    <p className="text-white text-sm leading-relaxed">{item.about || "No description available"}</p>
-
-                                                </div>
-                                            </div>
-
-                                            {/* Skills section with tech tags */}
-                                            <div>
-                                                <div className="flex items-center gap-1 mb-3">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 384 512">
-                                                        <path fill="#fff" d="M290.7 311L95 269.7L86.8 309l195.7 41zm51-87L188.2 95.7l-25.5 30.8l153.5 128.3zm-31.2 39.7L129.2 179l-16.7 36.5L293.7 300zM262 32l-32 24l119.3 160.3l32-24zm20.5 328h-200v39.7h200zm39.7 80H42.7V320h-40v160h359.5V320h-40z"></path>
-                                                    </svg>
-                                                    <h3 className="text-sm font-semibold text-white">TECH STACK</h3>
-                                                </div>
-                                                <div className="flex flex-wrap gap-2 text-white/50">
-                                                    {item.skills?.map((skill, idx) => (
-                                                        <span
-                                                            key={idx}
-                                                            className=" px-3 py-1.5 text-xs font-medium rounded-xl bg-white/10 border border-secondary text-gray-300  relative overflow-hidden border border-[2px] border-secondary"
-                                                        >
-                                                            <div className="absolute inset-0 "></div>
-                                                            <span className="relative text-white/50">{skill?.name || skill}</span>
-                                                        </span>
-                                                    )) || (
-                                                            <span className="px-3 py-1.5 text-xs text-white/50 bg-gray-900/50 rounded-lg border border-gray-700/30">
-                                                                No skills configured
-                                                            </span>
-                                                        )}
-                                                </div>
-                                            </div>
-
-                                            {/* Action buttons with tech style */}
-                                            <div className="flex justify-end w-full flex-wrap gap-3 pt-2 ">
-
-
-
-                                                <button disabled={actionId === item._id}
-                                                    className={`${actionId === item._id ? "opacity-70  cursor-not-allowed" : ""}  sm:w-fit px-4 relative group   bg-white/10   px-4 py-2.5 rounded-full font-medium  text-white hover:text-blue-500  transition-all duration-300  `}
-
-                                                    onClick={() => sendRequest(item.username, item._id)}>
-                                                    <span className="relative z-10 flex items-center justify-center gap-3 text-xl">
-
-                                                        {actionId === item._id ? (<div className="w-full mx-auto flex justify-center text-blue-500">
-                                                            <motion.div
-                                                                animate={{
-                                                                    rotate: 360,
-                                                                    borderRadius: ["0%", "10%", "100%", "10%", "0%"]
-                                                                }}
-                                                                transition={{
-                                                                    duration: 1,
-                                                                    repeat: Infinity,
-                                                                    ease: "linear"
-                                                                }}
-                                                                className="w-8 h-8 border  border-[3px]  border-blue-500  rounded-xl"  >
-
-                                                            </motion.div>
-
-                                                        </div>)
-
-                                                            :
-                                                            (<div className="flex  transistion-all duration-200 justify-center items-center gap-4">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width={30} height={30} viewBox="0 0 32 32">
-                                                                    <path fill="currentColor" d="M25 22.142V9c0-2.206-1.794-4-4-4h-4.172l2.586-2.586L18 1l-5 5l5 5l1.414-1.414L16.828 7H21c1.103 0 2 .898 2 2v13.142c-1.72.447-3 2-3 3.858c0 2.206 1.794 4 4 4s4-1.794 4-4c0-1.858-1.28-3.41-3-3.858M24 28c-1.103 0-2-.897-2-2s.897-2 2-2s2 .898 2 2s-.897 2-2 2M4 6c0 1.858 1.28 3.41 3 3.858v12.284c-1.72.447-3 2-3 3.858c0 2.206 1.794 4 4 4s4-1.794 4-4c0-1.859-1.28-3.41-3-3.858V9.858c1.72-.447 3-2 3-3.858c0-2.206-1.794-4-4-4S4 3.794 4 6m6 20c0 1.103-.897 2-2 2s-2-.897-2-2s.897-2 2-2s2 .898 2 2m0-20c0 1.103-.897 2-2 2s-2-.897-2-2s.897-2 2-2s2 .897 2 2"></path>
-                                                                </svg>
-                                                                <h1 >  Send Request</h1>
-                                                            </div>)}
-                                                    </span>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Bottom tech border */}
-
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Load More Button */}
-                        {
-                            !noMoreDev && < div className="flex justify-center mt-10">
-                                <button
-                                    onClick={() => setPage(prev => prev + 1)}
-                                    className="relative group bg-white/10 text-white/50 px-8 py-3.5 rounded-xl font-medium hover:text-white transition-all duration-300 border border-secondary border-[2px] overflow-hidden"
-                                >
-
-                                    <span className="relative z-10 flex items-center text-white gap-3">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width={30} height={30} viewBox="0 0 24 24">
-                                            <g fill="none">
-                                                <path fill="#fff" fillOpacity={0.25} d="M6 14h.675c.581 0 .872 0 1.104.134a1 1 0 0 1 .164.118c.2.178.292.453.476 1.005l.125.376c.22.66.33.99.592 1.178c.262.189.61.189 1.306.189h3.117c.695 0 1.043 0 1.305-.189s.372-.518.592-1.178l.125-.376c.184-.552.276-.827.476-1.005a1 1 0 0 1 .164-.118c.232-.134.523-.134 1.104-.134H18c.932 0 1.398 0 1.765-.152a2 2 0 0 0 1.083-1.083C21 12.398 21 11.932 21 11v6c0 1.886 0 2.828-.586 3.414S18.886 21 17 21H7c-1.886 0-2.828 0-3.414-.586S3 18.886 3 17v-6c0 .932 0 1.398.152 1.765a2 2 0 0 0 1.083 1.083C4.602 14 5.068 14 6 14"></path>
-                                                <path stroke="#fff" strokeWidth={1.2} d="M3 11c0 .932 0 1.398.152 1.765a2 2 0 0 0 1.083 1.083C4.602 14 5.068 14 6 14h.675c.581 0 .872 0 1.104.134a1 1 0 0 1 .164.118c.2.178.292.453.476 1.005l.125.376c.22.66.33.99.592 1.178c.262.189.61.189 1.306.189h3.117c.695 0 1.043 0 1.305-.189s.372-.518.592-1.178l.125-.376c.184-.552.276-.827.476-1.005a1 1 0 0 1 .164-.118c.232-.134.523-.134 1.104-.134H18c.932 0 1.398 0 1.765-.152a2 2 0 0 0 1.083-1.083C21 12.398 21 11.932 21 11M8 9l4 3m0 0l4-3m-4 3V2"></path>
-                                                <path stroke="#fff" strokeWidth={1.2} d="M16 5h1c1.886 0 2.828 0 3.414.586S21 7.114 21 9v8c0 1.886 0 2.828-.586 3.414S18.886 21 17 21H7c-1.886 0-2.828 0-3.414-.586S3 18.886 3 17V9c0-1.886 0-2.828.586-3.414S5.114 5 7 5h1"></path>
-                                            </g>
-                                        </svg>
-                                        LOAD MORE PROFILES
-                                    </span>
-                                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-base-300 via-secondary to-base-300 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
-                                </button>
-                            </div>
-                        }
-                    </div >)
-
-            }
-
-            {
-                showRequestModal && (
-                    <div className="fixed inset-0 z-[999] flex items-center justify-center">
-
-                        {/* BACKDROP */}
-                        <div className="absolute inset-0 bg-black/50" onClick={() => setShowRequestModal(false)}></div>
-
-                        {/* MODAL */}
-                        <div className="relative px-8 py-6 rounded-3xl 
-    bg-base-200
-    animate-[modalPop_0.25s_ease]">
-
-                            <div className="flex items-center gap-4">
-
-                                {/* ICON */}
-                                <div className="w-[130px] h-[130px] flex items-center justify-center rounded-full bg-base-100 text-blue-500">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width={80} height={80} viewBox="0 0 40 40">
-                                        <g fill="none" strokeMiterlimit={10}>
-                                            <path fill="currentColor" stroke="#231f20" d="M37 4.24c-1.89-1.44-4.45-2.38-7 0c-1.52 1-5.67 5-10.22 11c-1.19 1.58-2.32 3.08-3.35 4.49c-3.74-2.84-6.69-4.85-7.91-5c-2.07-.8-4.31 1.45-5.75 3.34S-.32 22.63 1 24.4c.47 1.14 3.13 3.53 6.87 6.38c4.49 3.41 7.73 6 9.63 6.24c2.91 1.13 5-2.31 13.37-13.36c4.55-6 7.45-11 8-12.69c1.56-3.08-.03-5.29-1.87-6.73Z" strokeWidth={1}></path>
-                                            <path stroke="#fff" strokeLinecap="round" d="M28.56 8.89c1.64-1.84 3.16-3.58 4.55-3.73" strokeWidth={1}></path>
-                                        </g>
-                                    </svg>
-                                </div>
-
-                                {/* TEXT */}
-                                <div>
-                                    <div className="text-4xl font-semibold text-white">
-                                        Request Sent!
-                                    </div>
-                                    <div className="text-xl text-white/50">
-                                        Your collaboration request has been delivered.
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                )
-            }
-        </div >
-
+        </div>
     );
-};
-
-export default Explore;
-
-
-
-
-
+}

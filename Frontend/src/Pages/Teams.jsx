@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { useLocation, useSearchParams } from "react-router-dom";
+import { useSearchParams, useParams, useNavigate } from "react-router-dom";
+import { getVanityTeamUrl } from "../utils/vanityUrls";
 import axios from "axios";
 import BASE_URL from "./auth/baseURL";
 import { setTeams, addTeam } from "../utils/projectSlice";
@@ -8,15 +9,15 @@ import CreateTeamModal from "./PROJECT-MANAGER/Teams/CreateTeamModal";
 import JoinTeamForm from "./PROJECT-MANAGER/Teams/JoinTeamForm";
 import TeamDetail from "./PROJECT-MANAGER/Teams/TeamDetail";
 
-const Projects = () => {
-    const location = useLocation();
+const Teams = () => {
+    const navigate = useNavigate();
     const dispatch = useDispatch();
-    const user = useSelector((store) => store.user);
     const { teams, isTeamsFetched } = useSelector((store) => store.projects || { teams: [], isTeamsFetched: false });
     const [loading, setLoading] = useState(!isTeamsFetched);
     const [createModalOpen, setCreateModalOpen] = useState(false);
     const [initialTeamName, setInitialTeamName] = useState("");
-    const [selectedTeamId, setSelectedTeamId] = useState(location.state?.teamId || null);
+    const { teamId: routeTeamId } = useParams();
+    const selectedTeamId = routeTeamId || null;
     const [searchParams, setSearchParams] = useSearchParams();
 
     useEffect(() => {
@@ -29,7 +30,7 @@ const Projects = () => {
                 try {
                     const res = await axios.post(`${BASE_URL}/teams`, { name, description: "Auto-created by Shastra AI" }, { withCredentials: true });
                     dispatch(addTeam(res.data.team));
-                    setSelectedTeamId(res.data.team._id);
+                    navigate(getVanityTeamUrl(res.data.team));
                 } catch (err) {
                     console.error("Failed to auto-create team", err);
                     setCreateModalOpen(true);
@@ -65,7 +66,7 @@ const Projects = () => {
     };
 
     if (selectedTeamId) {
-        return <TeamDetail teamId={selectedTeamId} onBack={() => setSelectedTeamId(null)} />;
+        return <TeamDetail teamId={selectedTeamId} onBack={() => navigate('/app/teams')} />;
     }
 
     return (
@@ -79,7 +80,7 @@ const Projects = () => {
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full md:w-auto">
                         <JoinTeamForm onSuccess={(newTeam) => {
                             dispatch(addTeam(newTeam));
-                            setSelectedTeamId(newTeam._id);
+                            navigate(getVanityTeamUrl(newTeam));
                         }} />
                         <button
                             onClick={() => setCreateModalOpen(true)}
@@ -110,7 +111,7 @@ const Projects = () => {
                         {teams.map(team => (
                             <div
                                 key={team._id}
-                                onClick={() => setSelectedTeamId(team._id)}
+                                onClick={() => navigate(getVanityTeamUrl(team))}
                                 className="group relative bg-[#121215] hover:bg-blue-500/10 border border-white/10 hover:border-[#534AB7]/50 rounded-2xl p-6 cursor-pointer transition-all hover:shadow-[0_8px_30px_rgba(83,74,183,0.12)] overflow-hidden"
                             >
                                 <div className="absolute top-0 right-0 w-32 h-32 bg-[#534AB7]/10 rounded-full blur-3xl group-hover:bg-[#534AB7]/20 transition-colors pointer-events-none" />
@@ -177,11 +178,11 @@ const Projects = () => {
                 }}
                 onSuccess={(newTeam) => {
                     dispatch(addTeam(newTeam));
-                    setSelectedTeamId(newTeam._id);
+                    navigate(getVanityTeamUrl(newTeam));
                 }}
             />
         </div>
     );
 };
 
-export default Projects;
+export default Teams;

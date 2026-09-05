@@ -4,6 +4,7 @@ import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import { setTeamProjects, addProjectToTeam, updateProjectInTeam } from '../../../utils/projectSlice';
 import CreateProjectModal from './CreateProjectModal';
+import { Github } from 'lucide-react';
 
 const ProjectListView = ({ teamId, onProjectSelect }) => {
     const dispatch = useDispatch();
@@ -133,6 +134,18 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                             </div>
 
                             <div className="flex items-center gap-2 mt-auto pt-2 border-t border-white/[0.05]">
+                                {project.githubRepo && (
+                                    <a 
+                                        href={project.githubRepo.startsWith('http') ? project.githubRepo : `https://github.com/${project.githubRepo}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={(e) => e.stopPropagation()}
+                                        className="text-zinc-500 hover:text-white transition-colors mr-1"
+                                        title="View on GitHub"
+                                    >
+                                        <Github size={14} />
+                                    </a>
+                                )}
                                 <span className={`text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border ${getStatusColor(project.status)}`}>
                                     {project.status.replace('_', ' ')}
                                 </span>

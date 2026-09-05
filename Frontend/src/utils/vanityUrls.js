@@ -42,3 +42,12 @@ export const getVanityIssueUrl = (project, issue) => {
     
     return `/app/projects/${projSlug}/${project._id}/issue/${issueSlug}/${issue._id}`;
 };
+
+/**
+ * Returns the vanity URL for a team.
+ */
+export const getVanityTeamUrl = (team) => {
+    if (!team) return '/app/teams';
+    const teamSlug = sluggify(team.name);
+    return `/app/teams/${teamSlug}/${team._id}`;
+};

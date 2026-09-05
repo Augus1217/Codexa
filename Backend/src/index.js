@@ -54,6 +54,7 @@ const evidenceSubmissionRoutes = require("./routes/evidenceSubmissionRoutes");
 const webhookRouter = require("./routes/webhookRoutes");
 const attachmentRoutes = require("./routes/attachmentRoutes");
 const publicRoutes = require("./routes/publicRoutes");
+const exploreRoutes = require("./routes/exploreRoutes");
 require("./workers/evidenceCollectorWorker"); // Register worker
 cloudinary.config({
     cloud_name: process.env.CLOUD_NAME,
@@ -87,6 +88,7 @@ app.use("/api/personal-projects", personalProjectRoutes);
 app.use("/api/github/webhook", webhookRouter);
 app.use("/api/attachments", attachmentRoutes);
 app.use("/api/public", publicRoutes);
+app.use("/api/explore", exploreRoutes);
 
 
 app.use("/", authRouter);
@@ -114,6 +116,7 @@ app.use("/issues", evidenceSubmissionRoutes);
 app.use("/personal-projects", personalProjectRoutes);
 app.use("/attachments", attachmentRoutes);
 app.use("/public", publicRoutes);
+app.use("/explore", exploreRoutes);
 const PORT = process.env.PORT || 8000;
 
 (async () => {
