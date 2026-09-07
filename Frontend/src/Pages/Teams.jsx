@@ -84,7 +84,7 @@ const Teams = () => {
                         }} />
                         <button
                             onClick={() => setCreateModalOpen(true)}
-                            className="bg-[#ffffff] hover:opacity-90 text-black font-semibold py-3.5 px-6 rounded-xl transition-all shadow-[0_0_20px_rgba(83,74,183,0.2)] whitespace-nowrap"
+                            className="bg-[#0a0a0a] border border-white/10 hover:border-white/20 hover:opacity-90 text-[#FFFFFF] font-semibold py-3.5 px-6 rounded-xl transition-all whitespace-nowrap"
                         >
                             + New Team
                         </button>
@@ -94,11 +94,11 @@ const Teams = () => {
                 {loading ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {[1, 2, 3].map(i => (
-                            <div key={i} className="bg-white/[0.02] border border-white/5 h-48 rounded-2xl animate-pulse"></div>
+                            <div key={i} className="bg-[#0a0a0a] border border-white/10 h-48 rounded-2xl animate-pulse"></div>
                         ))}
                     </div>
                 ) : teams.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center py-20 text-center bg-white/[0.02] border border-white/5 rounded-3xl">
+                    <div className="flex flex-col items-center justify-center py-20 text-center bg-[#0a0a0a] border border-white/10 rounded-3xl">
                         <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mb-6">
                             <svg className="w-10 h-10 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                         </div>
@@ -112,7 +112,7 @@ const Teams = () => {
                             <div
                                 key={team._id}
                                 onClick={() => navigate(getVanityTeamUrl(team))}
-                                className="group relative bg-[#121215] hover:bg-blue-500/10 border border-white/10 hover:border-[#534AB7]/50 rounded-2xl p-6 cursor-pointer transition-all hover:shadow-[0_8px_30px_rgba(83,74,183,0.12)] overflow-hidden"
+                                className="group relative bg-[#0a0a0a] hover:bg-white/5 border border-white/10 hover:border-white/20 rounded-2xl p-6 cursor-pointer transition-all overflow-hidden"
                             >
                                 <div className="absolute top-0 right-0 w-32 h-32 bg-[#534AB7]/10 rounded-full blur-3xl group-hover:bg-[#534AB7]/20 transition-colors pointer-events-none" />
 
@@ -138,7 +138,7 @@ const Teams = () => {
                                                     <div
                                                         key={member._id || idx}
                                                         title={`${member.firstName || ''} ${member.lastName || ''} (${member.role || 'Leader'})`}
-                                                        className={`w-7 h-7 rounded-full border-2 border-[#121215] flex items-center justify-center overflow-hidden shrink-0 ${member.role === 'leader' || idx === 0 ? 'bg-gradient-to-br from-[#534AB7] to-[#A7A0F8] text-white' : 'bg-zinc-800 text-zinc-300'}`}
+                                                        className={`w-7 h-7 rounded-full border-2 border-[#0a0a0a] flex items-center justify-center overflow-hidden shrink-0 ${member.role === 'leader' || idx === 0 ? 'bg-gradient-to-br from-zinc-700 to-zinc-900 text-white' : 'bg-zinc-800 text-zinc-300'}`}
                                                     >
                                                         {hasPhoto ? (
                                                             <img src={member.photoUrl.url} alt={member.firstName || 'Member'} className="w-full h-full object-cover" />
@@ -152,14 +152,14 @@ const Teams = () => {
                                                 );
                                             })}
                                             {team.memberCount > 4 && (
-                                                <div className="w-7 h-7 rounded-full bg-zinc-900 border-2 border-[#121215] flex items-center justify-center text-[9px] font-bold text-[#A7A0F8] shrink-0">
+                                                <div className="w-7 h-7 rounded-full bg-zinc-900 border-2 border-[#0a0a0a] flex items-center justify-center text-[9px] font-bold text-white shrink-0">
                                                     +{team.memberCount - 4}
                                                 </div>
                                             )}
                                         </div>
                                         <span className="text-xs text-zinc-400 font-semibold">{team.memberCount} {team.memberCount === 1 ? 'Member' : 'Members'}</span>
                                     </div>
-                                    <div className="text-zinc-600 group-hover:text-[#A7A0F8] transition-colors">
+                                    <div className="text-zinc-600 group-hover:text-white transition-colors">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 12h14m-7-7l7 7l-7 7" /></svg>
                                     </div>
                                 </div>

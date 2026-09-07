@@ -5,8 +5,8 @@ import {
     BarChart, Bar, LineChart, Line, PieChart, Pie, AreaChart, Area,
     XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell
 } from 'recharts';
-import BASE_URL from './auth/baseURL';
-import ProjectKanbanBoard from './PROJECT-MANAGER/Projects/ProjectKanbanBoard';
+import BASE_URL from '../../auth/baseURL';
+import ProjectKanbanBoard from '../../PROJECT-MANAGER/Projects/ProjectKanbanBoard';
 
 
 // Reusable Custom Dropdown Component
@@ -29,7 +29,7 @@ const CustomDropdown = ({ options, value, onChange, placeholder = "Select...", m
         <div className={`relative ${minWidth}`} ref={dropdownRef}>
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="w-full bg-[#111111] hover:bg-[#1a1a1a] text-white font-bold px-4 py-2 rounded-xl border border-white/[0.08] focus:outline-none shadow-sm flex items-center justify-between gap-3 transition-colors"
+                className="w-full bg-[#0a0a0a] hover:bg-[#1a1a1a] text-[#FFFFFF] font-bold px-4 py-2 rounded-xl border border-white/[0.08] focus:outline-none shadow-sm flex items-center justify-between gap-3 transition-colors"
             >
                 <span className="truncate">{selectedOption ? selectedOption.label : placeholder}</span>
                 <svg className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
@@ -90,7 +90,7 @@ const CustomTimeTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
         return (
             <div className="bg-[#0a0a0a] rounded-xl p-3.5 shadow-2xl text-xs font-mono">
-                <p className="text-zinc-400 mb-2 pb-1 font-sans font-bold">{label}</p>
+                <p className="text-white mb-2 pb-1 font-sans font-bold">{label}</p>
                 {payload.map((entry, idx) => {
                     const formatted = entry.payload?.formattedTime || formatTimeFromSeconds((entry.value || 0) * 3600);
                     return (
@@ -113,7 +113,7 @@ const CustomCountTooltip = ({ active, payload, label, valueSuffix = '' }) => {
     if (active && payload && payload.length) {
         return (
             <div className="bg-[#0a0a0a] rounded-xl p-3.5 shadow-2xl text-xs font-mono">
-                {label && <p className="text-zinc-400 mb-2 pb-1 font-sans font-bold">{label}</p>}
+                {label && <p className="text-white mb-2 pb-1 font-sans font-bold">{label}</p>}
                 {payload.map((entry, idx) => (
                     <div key={idx} className="flex items-center justify-between gap-4 py-0.5">
                         <span className="flex items-center gap-1.5 text-white font-sans">
@@ -134,7 +134,7 @@ const CustomCountTooltip = ({ active, payload, label, valueSuffix = '' }) => {
 
 // Reusable empty state wrapper
 const ChartEmptyState = ({ message = "No analytics data available for this period" }) => (
-    <div className="w-full h-full flex flex-col items-center justify-center min-h-[220px] bg-black/60 rounded-xl p-4 md:p-6 text-center">
+    <div className="w-full h-full flex flex-col items-center justify-center min-h-[220px] bg-[#0a0a0a] border border-white/10 rounded-xl p-4 md:p-6 text-center">
         <svg className="w-8 h-8 text-zinc-600 mb-2 stroke-current" fill="none" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
@@ -148,7 +148,7 @@ const ChartCard = ({ title, category, snapshot = false, children, extraHeader, i
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, delay: index * 0.05 }}
-        className="bg-[#0a0a0a] rounded-2xl p-4 md:p-6 shadow-2xl flex flex-col h-full relative overflow-hidden hover:bg-[#0d0d0d] transition-colors"
+        className="bg-[#0a0a0a] border border-white/10 hover:border-white/20 rounded-2xl p-4 md:p-6 shadow-2xl flex flex-col h-full relative overflow-hidden transition-colors"
     >
         <div className="flex items-start justify-between gap-2 mb-5 pb-2">
             <div>
@@ -170,9 +170,8 @@ const ChartCard = ({ title, category, snapshot = false, children, extraHeader, i
     </motion.div>
 );
 
-const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
+const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
     const [activeTeamId, setActiveTeamId] = useState(propTeamId || null);
-    const [userTeams, setUserTeams] = useState([]);
     const [teamProjects, setTeamProjects] = useState([]);
     const [selectedProjectId, setSelectedProjectId] = useState(projectId || 'all');
     const [loading, setLoading] = useState(true);
@@ -193,19 +192,6 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
     useEffect(() => {
         if (propTeamId) {
             setActiveTeamId(propTeamId);
-        } else if (!activeTeamId) {
-            // Standalone mode (/manager route) — fetch user's teams first
-            axios.get(`${BASE_URL}/teams/mine`, { withCredentials: true })
-                .then(res => {
-                    const teams = res.data.teams || [];
-                    setUserTeams(teams);
-                    if (teams.length > 0) {
-                        setActiveTeamId(teams[0]._id);
-                    } else {
-                        setLoading(false);
-                    }
-                })
-                .catch(() => setLoading(false));
         }
     }, [propTeamId]);
 
@@ -271,9 +257,8 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                 setProjectInfo(null);
             }
             setAllIssues(issuesList);
-
         } catch (err) {
-            console.error("Failed to load Project Manager analytics:", err);
+            console.error("Failed to load Team Analytics:", err);
             setError("Unable to synthesize analytics data. Please check connection and try again.");
         } finally {
             setLoading(false);
@@ -419,15 +404,15 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
     if (loading) {
         return (
             <div className="w-full min-h-[600px] p-4 md:p-6 bg-black text-white space-y-6 animate-pulse">
-                <div className="h-16 bg-[#0a0a0a] rounded-2xl w-full flex items-center justify-between px-4 md:px-6">
+                <div className="h-16 bg-[#0a0a0a] border border-white/10 rounded-2xl w-full flex items-center justify-between px-4 md:px-6">
                     <div className="w-48 h-6 bg-white/10 rounded-lg" />
                     <div className="w-64 h-8 bg-white/10 rounded-xl" />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {[1, 2, 3, 4].map(i => <div key={i} className="h-28 bg-[#0a0a0a] rounded-2xl" />)}
+                    {[1, 2, 3, 4].map(i => <div key={i} className="h-28 bg-[#0a0a0a] border border-white/10 rounded-2xl" />)}
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    {[1, 2, 3, 4].map(i => <div key={i} className="h-80 bg-[#0a0a0a] rounded-2xl" />)}
+                    {[1, 2, 3, 4].map(i => <div key={i} className="h-80 bg-[#0a0a0a] border border-white/10 rounded-2xl" />)}
                 </div>
             </div>
         );
@@ -436,7 +421,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
     if (!activeTeamId) {
         return (
             <div className="w-full min-h-[600px] flex flex-col items-center justify-center p-4 md:p-6 bg-black text-white">
-                <div className="bg-[#0a0a0a] p-4 md:p-8 rounded-2xl max-w-md text-center shadow-2xl">
+                <div className="bg-[#0a0a0a] border border-white/10 p-4 md:p-8 rounded-2xl max-w-md text-center shadow-2xl">
                     <svg className="w-12 h-12 text-white mx-auto mb-4 stroke-current" fill="none" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
@@ -458,7 +443,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
             )}
 
             {/* 1. HEADER BAR */}
-            <header className="bg-[#0a0a0a] rounded-2xl p-3 md:p-5 sm:p-4 md:p-6 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <header className="bg-[#0a0a0a] border-b border-white/10 rounded-2xl p-3 md:p-5 sm:p-4 md:p-6 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <div className="flex items-center gap-2.5">
                         <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
@@ -467,19 +452,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                         </span>
                     </div>
                     <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white mt-1 flex flex-wrap items-center gap-3">
-                        {!propTeamId && userTeams.length > 0 ? (
-                            <CustomDropdown
-                                value={activeTeamId || ''}
-                                onChange={(val) => {
-                                    setActiveTeamId(val);
-                                    setSelectedProjectId('all');
-                                }}
-                                options={userTeams.map(t => ({ value: t._id, label: t.name }))}
-                                minWidth="min-w-[200px]"
-                            />
-                        ) : (
-                            <span>{teamInfo?.name || "Workspace Team"}</span>
-                        )}
+                        <span>{teamInfo?.name || "Workspace Team"}</span>
 
                         {teamProjects.length > 0 && (
                             <>
@@ -499,7 +472,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                    <div className="bg-black rounded-xl p-1.5 flex items-center shadow-inner gap-1">
+                    <div className="bg-[#000000] border border-white/10 rounded-xl p-1.5 flex items-center shadow-inner gap-1">
                         {[
                             { label: 'Last 7 Days', value: '7' },
                             { label: 'Last 30 Days', value: '30' },
@@ -510,7 +483,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                                 onClick={() => setTimeRange(tab.value)}
                                 className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${timeRange === tab.value
                                     ? 'bg-white text-black font-black shadow-md'
-                                    : 'text-zinc-400 hover:text-white hover:bg-[#111111]'
+                                    : 'text-zinc-400 hover:text-white hover:bg-white/10'
                                     }`}
                             >
                                 {tab.label}
@@ -522,7 +495,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                         onClick={() => fetchAllData(true)}
                         disabled={refreshing}
                         title="Refresh Intelligence Data"
-                        className="bg-[#121212] hover:bg-white hover:text-black text-zinc-300 p-3 rounded-xl transition-all hover:scale-105 active:scale-95 flex items-center justify-center shrink-0 disabled:opacity-50 shadow-sm"
+                        className="bg-[#0a0a0a] border border-white/10 hover:border-white/20 hover:text-[#FFFFFF] text-zinc-300 p-3 rounded-xl transition-all hover:scale-105 active:scale-95 flex items-center justify-center shrink-0 disabled:opacity-50 shadow-sm"
                     >
                         <svg className={`w-4 h-4 stroke-current ${refreshing ? 'animate-spin' : ''}`} fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                     </button>
@@ -543,11 +516,11 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3, delay: idx * 0.05 }}
-                        className="bg-[#0a0a0a] rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden hover:bg-[#101010] transition-all"
+                        className="bg-[#0a0a0a] border border-white/10 hover:border-white/20 rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden transition-all"
                     >
                         <div className="flex items-center justify-between mb-4">
                             <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">{stat.label}</span>
-                            <div className="p-2.5 rounded-xl bg-black shadow-inner transition-transform">
+                            <div className="p-2.5 rounded-xl bg-[#000000] border border-white/5 shadow-inner transition-transform">
                                 {stat.icon}
                             </div>
                         </div>
@@ -575,7 +548,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3, delay: 0.1 }}
-                        className="bg-[#0a0a0a] rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden"
+                        className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden"
                     >
                         <div className="flex items-center justify-between mb-5 pb-2">
                             <div>
@@ -595,7 +568,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                                     return (
                                         <div
                                             key={member.userId || idx}
-                                            className="bg-black hover:bg-[#121212] p-3 md:p-5 rounded-xl flex items-center justify-between gap-3 transition-colors shadow-sm"
+                                            className="bg-[#000000] hover:bg-[#0a0a0a] border border-white/5 hover:border-white/10 p-3 md:p-5 rounded-xl flex items-center justify-between gap-3 transition-colors shadow-sm"
                                         >
                                             <div className="min-w-0">
                                                 <div className="text-sm font-bold text-white truncate">{member.name || 'Member'}</div>
@@ -646,11 +619,11 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                                                     <stop offset="95%" stopColor={COLORS.secondary} stopOpacity={0.1} />
                                                 </linearGradient>
                                             </defs>
-                                            <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
-                                            <XAxis dataKey="date" stroke="#71717A" fontSize={11} />
-                                            <YAxis stroke="#71717A" fontSize={11} allowDecimals={false} />
+                                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
+                                            <XAxis dataKey="date" stroke="#FFFFFF" fontSize={11} />
+                                            <YAxis stroke="#FFFFFF" fontSize={11} allowDecimals={false} />
                                             <Tooltip content={<CustomCountTooltip valueSuffix=" items" />} />
-                                            <Legend wrapperStyle={{ fontSize: '11px', color: '#A1A1AA' }} />
+                                            <Legend wrapperStyle={{ fontSize: '11px', color: '#FFFFFF' }} />
                                             <Area type="monotone" dataKey="Feature" stackId="1" stroke={COLORS.primary} fill="url(#colorFeature)" />
                                             <Area type="monotone" dataKey="Problem" stackId="1" stroke={COLORS.amber} fill="url(#colorProblem)" />
                                             <Area type="monotone" dataKey="Task" stackId="1" stroke={COLORS.secondary} fill="url(#colorTask)" />
@@ -680,7 +653,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                                                 ))}
                                             </Pie>
                                             <Tooltip content={<CustomCountTooltip valueSuffix=" issues" />} />
-                                            <Legend wrapperStyle={{ fontSize: '11px', color: '#A1A1AA' }} />
+                                            <Legend wrapperStyle={{ fontSize: '11px', color: '#FFFFFF' }} />
                                         </PieChart>
                                     </ResponsiveContainer>
                                 ) : (
@@ -705,7 +678,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                                                 ))}
                                             </Pie>
                                             <Tooltip content={<CustomCountTooltip valueSuffix=" items" />} />
-                                            <Legend wrapperStyle={{ fontSize: '11px', color: '#A1A1AA' }} />
+                                            <Legend wrapperStyle={{ fontSize: '11px', color: '#FFFFFF' }} />
                                         </PieChart>
                                     </ResponsiveContainer>
                                 ) : (
@@ -718,9 +691,9 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                                 {issuePriorityData.length > 0 ? (
                                     <ResponsiveContainer width="100%" height={260}>
                                         <BarChart data={issuePriorityData} layout="vertical" margin={{ top: 10, right: 30, left: 40, bottom: 5 }}>
-                                            <CartesianGrid strokeDasharray="3 3" stroke="#27272A" horizontal={false} />
-                                            <XAxis type="number" stroke="#71717A" fontSize={11} allowDecimals={false} />
-                                            <YAxis dataKey="name" type="category" stroke="#E4E4E7" fontSize={11} width={60} />
+                                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" horizontal={false} />
+                                            <XAxis type="number" stroke="#FFFFFF" fontSize={11} allowDecimals={false} />
+                                            <YAxis dataKey="name" type="category" stroke="#FFFFFF" fontSize={11} width={60} />
                                             <Tooltip content={<CustomCountTooltip valueSuffix=" tasks" />} />
                                             <Bar dataKey="value" name="Task Count" radius={[0, 6, 6, 0]}>
                                                 {issuePriorityData.map((entry, idx) => (
@@ -739,9 +712,9 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                                 {completionRateData.length > 0 ? (
                                     <ResponsiveContainer width="100%" height={260}>
                                         <BarChart data={completionRateData} layout="vertical" margin={{ top: 10, right: 30, left: 40, bottom: 5 }}>
-                                            <CartesianGrid strokeDasharray="3 3" stroke="#27272A" horizontal={false} />
-                                            <XAxis type="number" domain={[0, 100]} unit="%" stroke="#71717A" fontSize={11} />
-                                            <YAxis dataKey="name" type="category" stroke="#E4E4E7" fontSize={11} width={80} />
+                                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" horizontal={false} />
+                                            <XAxis type="number" domain={[0, 100]} unit="%" stroke="#FFFFFF" fontSize={11} />
+                                            <YAxis dataKey="name" type="category" stroke="#FFFFFF" fontSize={11} width={80} />
                                             <Tooltip content={<CustomCountTooltip valueSuffix="%" />} />
                                             <Bar dataKey="rate" name="Completion Rate" fill={COLORS.green} radius={[0, 6, 6, 0]} />
                                         </BarChart>
@@ -756,11 +729,11 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                                 {assignmentSplitData.length > 0 ? (
                                     <ResponsiveContainer width="100%" height={260}>
                                         <BarChart data={assignmentSplitData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
-                                            <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
-                                            <XAxis dataKey="name" stroke="#71717A" fontSize={11} />
-                                            <YAxis stroke="#71717A" fontSize={11} allowDecimals={false} />
+                                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
+                                            <XAxis dataKey="name" stroke="#FFFFFF" fontSize={11} />
+                                            <YAxis stroke="#FFFFFF" fontSize={11} allowDecimals={false} />
                                             <Tooltip content={<CustomCountTooltip valueSuffix=" tasks" />} />
-                                            <Legend wrapperStyle={{ fontSize: '11px', color: '#A1A1AA' }} />
+                                            <Legend wrapperStyle={{ fontSize: '11px', color: '#FFFFFF' }} />
                                             <Bar dataKey="SelfClaimed" name="Self Claimed" stackId="a" fill={COLORS.primary} radius={[0, 0, 0, 0]} />
                                             <Bar dataKey="LeaderAssigned" name="Leader Assigned" stackId="a" fill={COLORS.secondary} radius={[6, 6, 0, 0]} />
                                         </BarChart>
@@ -798,7 +771,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                                                 ))}
                                             </Pie>
                                             <Tooltip content={<CustomCountTooltip valueSuffix=" projects" />} />
-                                            <Legend wrapperStyle={{ fontSize: '11px', color: '#A1A1AA' }} />
+                                            <Legend wrapperStyle={{ fontSize: '11px', color: '#FFFFFF' }} />
                                         </PieChart>
                                     </ResponsiveContainer>
                                 ) : (
@@ -825,7 +798,7 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
                                                 ))}
                                             </Pie>
                                             <Tooltip content={<CustomCountTooltip valueSuffix=" projects" />} />
-                                            <Legend wrapperStyle={{ fontSize: '11px', color: '#A1A1AA' }} />
+                                            <Legend wrapperStyle={{ fontSize: '11px', color: '#FFFFFF' }} />
                                         </PieChart>
                                     </ResponsiveContainer>
                                 ) : (
@@ -839,5 +812,4 @@ const ProjectManager = ({ teamId: propTeamId, projectId = null }) => {
         </div>
     );
 };
-
-export default ProjectManager;
+export default TeamAnalytics;

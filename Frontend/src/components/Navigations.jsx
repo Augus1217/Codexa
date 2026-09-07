@@ -1,5 +1,8 @@
-import { UserRoundCheck } from 'lucide-react';
-import { UserRound } from 'lucide-react';
+import { 
+    UserRoundCheck, UserRound, FolderKanban, Target, Microscope, 
+    TrendingUp, Briefcase, Map, FileText, Command, Brain, 
+    UserCircle, ClipboardCheck 
+} from 'lucide-react';
 export const Pages = [
 
     {
@@ -51,14 +54,19 @@ export const Pages = [
         icon: <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48"><defs><mask id="SVGKmZ2HFof"><g fill="none" stroke="#fff" strokeLinejoin="round" strokeWidth="2.2"><path strokeLinecap="round" d="M8 25v13a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3V25" /><path fill="#555555" d="M5 15a2 2 0 0 1 2-2h34a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" /><path strokeLinecap="round" d="M31 13V9a2 2 0 0 0-2-2H19a2 2 0 0 0-2 2v4m-2 10v6m18-6v6" /></g></mask></defs><path fill="#ffffff" d="M0 0h48v48H0z" mask="url(#SVGKmZ2HFof)" /></svg>,
         path: "/Toolkit"
     },
-    {
-        id: 7,
-        name: "Interview Arena",
-        icon: <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 15 15">
-            <path fill="#fff" d="M7 1v4.01c-2.83.094-4.998.957-5 1.99v4.5c0 1.105 2.462 2 5.5 2s5.5-.895 5.5-2V7c-.002-1.033-2.17-1.896-5-1.99v-.947l3-1.313zM3 8.147c.515.267 1.201.484 2 .632v2.967c-1.205-.269-2-.726-2-1.246zm9 .001V10.5c0 .52-.795.977-2 1.246V8.781c.799-.148 1.485-.366 2-.633m-6 .774a14.7 14.7 0 0 0 3 .002v2.984c-.471.056-.971.092-1.5.092s-1.029-.036-1.5-.092z"></path>
-        </svg>,
-        path: "/interview-arena"
-    },
+];
+
+export const CareerArenaPages = [
+    { id: 1, name: "Career Profile", icon: <UserCircle size={18} />, path: "/career/profile" },
+    { id: 3, name: "Career Roadmap", icon: <Map size={18} />, path: "/career/roadmap" },
+    { id: 4, name: "Skill Arena", icon: <Target size={18} />, path: "/career/skill-arena" },
+    { id: 5, name: "Project Intelligence", icon: <FolderKanban size={18} />, path: "/career/project-intelligence" },
+    { id: 6, name: "Resume Studio", icon: <FileText size={18} />, path: "/career/resume-studio" },
+    { id: 7, name: "Job Match", icon: <Briefcase size={18} />, path: "/career/job-match" },
+    { id: 8, name: "Application Command Center", icon: <Command size={18} />, path: "/career/application-command-center" },
+    { id: 9, name: "Interview Lab", icon: <Microscope size={18} />, path: "/career/interview-lab" },
+    { id: 10, name: "Interview Debrief", icon: <ClipboardCheck size={18} />, path: "/career/interview-debrief" },
+    { id: 11, name: "Progress & Readiness", icon: <TrendingUp size={18} />, path: "/career/progress-readiness" }
 ];
 export const NextPages = [
 
@@ -87,15 +95,6 @@ export const NextPages = [
         icon: <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><g fill="none" stroke="#ffffff" strokeMiterlimit="10" strokeWidth="1.5"><path fill="#ffffff" fillOpacity="0.16" d="M18.6 3H5.4A2.4 2.4 0 0 0 3 5.4v13.2A2.4 2.4 0 0 0 5.4 21h13.2a2.4 2.4 0 0 0 2.4-2.4V5.4A2.4 2.4 0 0 0 18.6 3Z" /><path strokeLinecap="round" strokeLinejoin="round" d="M10 21V3m-7 7h18M5.4 3h13.2A2.4 2.4 0 0 1 21 5.4v13.2a2.4 2.4 0 0 1-2.4 2.4H5.4A2.4 2.4 0 0 1 3 18.6V5.4A2.4 2.4 0 0 1 5.4 3" /></g></svg>,
         path: "/projects"
     },
-
-    {
-        id: 4,
-        name: "Project Manager",
-        icon: <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><g fill="none" stroke="#ffffff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"><path d="M20 22v-5c0-1.885 0-2.828-.586-3.414S17.886 13 16 13l-4 9l-4-9c-1.886 0-2.828 0-3.414.586S4 15.115 4 17v5" /><path d="m12 15l-.5 4l.5 1.5l.5-1.5zm0 0l-1-2h2zm3.5-8.5v-1a3.5 3.5 0 0 0-7 0v1a3.5 3.5 0 1 0 7 0" /></g></svg>,
-        path: "/manager"
-
-    },
-
     {
         id: 5,
         name: "Scheduler",

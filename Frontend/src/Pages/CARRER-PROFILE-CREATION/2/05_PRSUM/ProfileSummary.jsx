@@ -39,10 +39,8 @@ const ToastContainer = ({ toasts, removeToast }) => {
 
 const ProfileSummary = ({ data }) => {
     const location = useLocation();
-    let resumeData = location.state?.resumeData || {};
-
-
     const resData = useSelector((state) => state.res);
+    let resumeData = { ...(resData || {}), ...(location.state?.resumeData || {}) };
     const user = useSelector(store => store.user?.user?.DATA || {});
     const dispatch = useDispatch();
     const getResumeIfExist = async () => {
@@ -97,6 +95,26 @@ const ProfileSummary = ({ data }) => {
 
     const [activeTab, setActiveTab] = useState("preview"); // preview | tips | score
     const [sidebarOpen, setSidebarOpen] = useState(true);
+
+    // Summary completeness score
+    const hasSummary = summary?.trim().length > 0;
+    const isLongEnough = summary?.trim().length > 100;
+    const hasKeywords = summary?.toLowerCase().includes("experience") || summary?.toLowerCase().includes("developer") || summary?.toLowerCase().includes("student") || summary?.toLowerCase().includes("professional");
+
+    const checks = [
+        { key: "hasSummary", done: hasSummary, label: "Added a summary" },
+        { key: "isLongEnough", done: isLongEnough, label: "Detailed enough (100+ chars)" },
+        { key: "hasKeywords", done: hasKeywords && hasSummary, label: "Includes professional keywords" },
+    ];
+    const score = Math.round((checks.filter((c) => c.done).length / checks.length) * 100);
+
+    const tips = [
+        { emoji: "📖", title: "Tell a story", body: "Summarize your career arc in 2-3 sentences." },
+        { emoji: "⚡", title: "Highlight achievements", body: "Mention your biggest wins right away." },
+        { emoji: "🤖", title: "Use AI", body: "Click 'Get Profile Summary With AI' if you're stuck." },
+        { emoji: "🎯", title: "Keep it relevant", body: "Focus on what the employer is looking for." },
+        { emoji: "✍️", title: "First person, no 'I'", body: "Write 'Experienced developer...' instead of 'I am an experienced developer...'." },
+    ];
 
 
 
@@ -316,7 +334,7 @@ const ProfileSummary = ({ data }) => {
 
 
     return (
-        <div className="min-h-[calc(100vh-4rem)] w-screen flex items-start justify-center p-4 md:p-6 bg-base-100">
+        <div className="h-full box-border w-full flex flex-col p-0 pt-3 bg-base-100 overflow-hidden">
             {globalProfileLoading && <div className='fixed bg-black/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
                 <motion.svg
                     animate={{
@@ -342,7 +360,7 @@ const ProfileSummary = ({ data }) => {
                 </motion.svg>
             </div>}
             <ToastContainer toasts={toasts} removeToast={removeToast} />
-            <div className="w-full bg-base-100 rounded-3xl border border-slate-100 overflow-hidden border border-slate-700" >
+            <div className="w-full flex flex-col flex-1 min-h-0 bg-base-100 rounded-3xl overflow-hidden border border-slate-700" >
 
                 {/* ── top bar ── */}
                 <div className="flex flex-col min-[480px]:flex-row items-center justify-around min-[480px]:justify-center gap-5 min-[480px]:gap-3 bg-base-200 px-2 py-3.5 border-b border-slate-700 sm:px-5">
@@ -381,10 +399,10 @@ const ProfileSummary = ({ data }) => {
 
 
                 {/* ── body ── */}
-                <div className={`grid transition-all duration-500 ${sidebarOpen ? "lg:grid-cols-[1fr_500px]" : "grid-cols-1"}`}>
+                <div className={`grid transition-all duration-500 flex-1 min-h-0 overflow-hidden ${sidebarOpen ? "lg:grid-cols-[1fr_500px]" : "grid-cols-1"}`}>
 
                     {/* ── LEFT: form ── */}
-                    <div className="p-3 min-[650px]:p-6 md:p-10 border border-gray-700 ">
+                    <div className="p-3 min-[650px]:p-6 md:p-10 border border-gray-700 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none]">
                         <Header index={4} />
 
                         <div className="bg-base-300 rounded-3xl shadow-inner p-3 min-[650px]:p-6 mb-6 w-full">
@@ -538,9 +556,14 @@ const ProfileSummary = ({ data }) => {
                     </div>
                     {/* ── RIGHT: sidebar ── */}
                     {sidebarOpen && (
-
-                        <Preview resumeData={resumeData} activeTab={activeTab} setActiveTab={setActiveTab} />
-
+                        <Preview 
+                            resumeData={resumeData} 
+                            activeTab={activeTab} 
+                            setActiveTab={setActiveTab} 
+                            tips={tips}
+                            score={score}
+                            checks={checks}
+                        />
                     )}
                 </div>
 

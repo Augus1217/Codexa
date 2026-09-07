@@ -10,8 +10,11 @@ import AlertModal from '../AlertModal';
 import ProjectLinksModal from './ProjectLinksModal';
 import ProjectDashboard from './ProjectDashboard';
 import ProjectNotificationsPage from './Notifications/ProjectNotificationsPage';
+import { useNavigate } from 'react-router-dom';
+import { MessageCircle } from 'lucide-react';
 
 const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId }) => {
+    const navigate = useNavigate();
     const dispatch = useDispatch();
     const cachedDetail = useSelector(store => store.projects?.projectDetails?.[projectId]);
     const [project, setProject] = useState(cachedDetail?.project || null);
@@ -523,16 +526,26 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
             </button>
 
             <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-2xl p-4 md:p-6 relative shadow-lg">
-                <div className="absolute top-6 right-6 z-20" ref={menuRef}>
-                    <button
-                        onClick={() => setIsMenuOpen(!isMenuOpen)}
-                        title="Project Options"
-                        className="p-2 text-zinc-400 hover:text-white bg-[#000000] hover:bg-white/[0.05] rounded-xl transition-colors border border-white/[0.06] flex items-center justify-center"
-                    >
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
-                        </svg>
-                    </button>
+                <div className="absolute top-6 right-6 z-20 flex gap-2 items-center">
+                    {teamId && teamId !== 'null' && (
+                        <button 
+                            onClick={() => navigate('/app/discussions', { state: { openTeamId: teamId, openProjectId: project?._id } })} 
+                            className="p-2 text-zinc-400 hover:text-white bg-[#000000] hover:bg-white/[0.05] rounded-xl transition-colors border border-white/[0.06] flex items-center justify-center"
+                            title="Project Discussion"
+                        >
+                            <MessageCircle size={20} />
+                        </button>
+                    )}
+                    <div ref={menuRef} className="relative">
+                        <button
+                            onClick={() => setIsMenuOpen(!isMenuOpen)}
+                            title="Project Options"
+                            className="p-2 text-zinc-400 hover:text-white bg-[#000000] hover:bg-white/[0.05] rounded-xl transition-colors border border-white/[0.06] flex items-center justify-center"
+                        >
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                            </svg>
+                        </button>
 
                     {isMenuOpen && (
                         <div className="absolute right-0 mt-2 w-52 bg-[#0a0a0a] border border-white/[0.08] rounded-xl shadow-2xl py-2 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
@@ -550,6 +563,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                             </button>
                         </div>
                     )}
+                    </div>
                 </div>
 
                 {isEditing ? (

@@ -78,9 +78,8 @@ const ToastContainer = ({ toasts, removeToast }) => {
 
 const Project = ({ data }) => {
     const live = useLocation();
-    let resumeData = live.state?.resumeData || {};
-
     const resData = useSelector((state) => state.res);
+    let resumeData = { ...(resData || {}), ...(live.state?.resumeData || {}) };
     const user = useSelector(store => store.user?.user?.DATA || {});
     const dispatch = useDispatch();
     const getResumeIfExist = async () => {
@@ -208,6 +207,30 @@ const Project = ({ data }) => {
     const [activeTab, setActiveTab] = useState("preview"); // preview | tips | score
     const [sidebarOpen, setSidebarOpen] = useState(true);
 
+    // Project completeness score
+    const hasAtLeastOne = projects.length > 0 && projects[0].name !== "";
+    const hasName = projects.every(proj => proj.name?.trim() !== "");
+    const hasStack = projects.every(proj => proj.stack?.trim() !== "");
+    const hasDesc = projects.every(proj => proj.description?.trim() !== "");
+    const hasBullets = projects.every(proj => proj.bullets?.length > 0);
+
+    const checks = [
+        { key: "hasOne", done: hasAtLeastOne, label: "Added at least 1 project" },
+        { key: "hasName", done: hasName && hasAtLeastOne, label: "Project name provided" },
+        { key: "hasStack", done: hasStack && hasAtLeastOne, label: "Tech stack provided" },
+        { key: "hasDesc", done: hasDesc && hasAtLeastOne, label: "Description provided" },
+        { key: "hasBullets", done: hasBullets && hasAtLeastOne, label: "Added bullet points" },
+    ];
+    const score = Math.round((checks.filter((c) => c.done).length / checks.length) * 100);
+
+    const tips = [
+        { emoji: "🚀", title: "Show impact", body: "Focus on what you accomplished and the problem you solved." },
+        { emoji: "🛠️", title: "Mention tech", body: "Clearly list the technologies used in the 'Tech Stack' field." },
+        { emoji: "🔗", title: "Link it up", body: "Provide live and repo links if available." },
+        { emoji: "📝", title: "Keep it readable", body: "Use bullet points to break down the description." },
+        { emoji: "🌟", title: "Quality over quantity", body: "2-3 strong projects are better than 5 weak ones." },
+    ];
+
 
     const [globalProfileLoading, setGlobalProfileLoading] = useState(false);
 
@@ -327,7 +350,7 @@ const Project = ({ data }) => {
 
 
     return (
-        <div className="min-h-[calc(100vh-4rem)] w-screen flex items-start justify-center p-4 md:p-6 bg-base-100">
+        <div className="h-full box-border w-full flex flex-col p-0 pt-3 bg-base-100 overflow-hidden">
             {globalProfileLoading && <div className='fixed bg-black/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
                 <motion.svg
                     animate={{
@@ -353,7 +376,7 @@ const Project = ({ data }) => {
                 </motion.svg>
             </div>}
             <ToastContainer toasts={toasts} removeToast={removeToast} />
-            <div className="w-full bg-base-100 rounded-3xl border border-slate-100 overflow-hidden border border-slate-700" >
+            <div className="w-full flex flex-col flex-1 min-h-0 bg-base-100 rounded-3xl overflow-hidden border border-slate-700" >
 
                 {/* ── top bar ── */}
                 <div className="flex flex-col min-[480px]:flex-row items-center justify-around min-[480px]:justify-center gap-5 min-[480px]:gap-3 bg-base-200 px-2 py-3.5 border-b border-slate-700 sm:px-5">
@@ -392,7 +415,7 @@ const Project = ({ data }) => {
 
 
                 {/* ── body ── */}
-                <div className={`grid transition-all duration-500 ${sidebarOpen ? "lg:grid-cols-[1fr_500px]" : "grid-cols-1"}`}>
+                <div className={`grid transition-all duration-500 flex-1 min-h-0 overflow-hidden ${sidebarOpen ? "lg:grid-cols-[1fr_500px]" : "grid-cols-1"}`}>
 
                     {aiModalOpen &&
                         <AiWorking
@@ -420,7 +443,7 @@ const Project = ({ data }) => {
                             setMainFeild={setProjects} />
                     }
                     {/* ── LEFT: form ── */}
-                    <div className="p-3 min-[650px]:p-6 md:p-10 border border-gray-700 ">
+                    <div className="p-3 min-[650px]:p-6 md:p-10 border border-gray-700 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none]">
                         <Header index={5} />
 
 
@@ -567,7 +590,14 @@ const Project = ({ data }) => {
 
                     {/* ── RIGHT: sidebar ── */}
                     {sidebarOpen && (
-                        <Preview resumeData={resumeData} activeTab={activeTab} setActiveTab={setActiveTab} />
+                        <Preview 
+                            resumeData={resumeData} 
+                            activeTab={activeTab} 
+                            setActiveTab={setActiveTab} 
+                            tips={tips}
+                            score={score}
+                            checks={checks}
+                        />
                     )}
                 </div>
 

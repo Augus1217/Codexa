@@ -65,7 +65,7 @@ const formatDate = (dateString) => {
 const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
         return (
-            <div className="bg-[#111111] border border-white/[0.1] rounded-xl p-3 shadow-2xl">
+            <div className="bg-[#0a0a0a] border border-white/[0.1] rounded-xl p-3 shadow-2xl">
                 <p className="text-xs text-zinc-400 font-semibold mb-1">{label}</p>
                 {payload.map((entry, index) => (
                     <p key={index} className="text-sm font-bold text-white flex items-center gap-2">
@@ -360,28 +360,28 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             
             {/* Header / Summary Cards */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
+                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
                     <div className="flex items-center gap-2 text-zinc-400 mb-2">
                         <Activity className="w-4 h-4" />
                         <span className="text-xs font-bold uppercase tracking-wider">Recent Activity</span>
                     </div>
                     <span className="text-3xl font-black text-white">{commitAnalytics?.totalCommitsInPeriod || 0} <span className="text-sm font-semibold text-zinc-500">commits</span></span>
                 </div>
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
+                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
                     <div className="flex items-center gap-2 text-zinc-400 mb-2">
                         <GitCommit className="w-4 h-4" />
                         <span className="text-xs font-bold uppercase tracking-wider">Total Commits (All-Time)</span>
                     </div>
                     <span className="text-3xl font-black text-white">{pagination.total}</span>
                 </div>
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
+                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
                     <div className="flex items-center gap-2 text-zinc-400 mb-2">
                         <Users className="w-4 h-4" />
                         <span className="text-xs font-bold uppercase tracking-wider">Contributors</span>
                     </div>
                     <span className="text-3xl font-black text-white">{contributorAnalytics?.length || 0}</span>
                 </div>
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
+                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
                     <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2 text-zinc-400">
                             <CircleDashed className="w-4 h-4" />
@@ -398,7 +398,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             <div className="flex flex-col gap-6">
                 
                 {/* 1. Commit Analytics */}
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
+                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
                     <div className="mb-6 flex items-center justify-between">
                         <div>
                             <h4 className="text-lg font-bold text-white tracking-tight">1. Commit Analytics</h4>
@@ -445,8 +445,8 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                     <ResponsiveContainer width="100%" height="100%">
                                         <LineChart data={commitAnalytics.timelineData} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
                                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                                            <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#71717a', fontSize: 11 }} dy={10} />
-                                            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#71717a', fontSize: 11 }} allowDecimals={false} />
+                                            <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} dy={10} />
+                                            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} allowDecimals={false} />
                                             <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.02)' }} />
                                             <Line type="monotone" dataKey="commits" name="Commits" stroke="#3b82f6" strokeWidth={3} dot={{ r: 3, fill: '#3b82f6', strokeWidth: 0 }} activeDot={{ r: 6, fill: '#60a5fa', strokeWidth: 0 }} />
                                         </LineChart>
@@ -457,8 +457,8 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                     <ResponsiveContainer width="100%" height="100%">
                                         <BarChart data={commitAnalytics.timelineData} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
                                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                                            <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#71717a', fontSize: 11 }} dy={10} />
-                                            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#71717a', fontSize: 11 }} allowDecimals={false} />
+                                            <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} dy={10} />
+                                            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} allowDecimals={false} />
                                             <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
                                             <Bar dataKey="commits" name="Commits" fill="#34d399" radius={[4, 4, 0, 0]} barSize={30} />
                                         </BarChart>
@@ -474,7 +474,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                 </div>
 
                 {/* 2. Contributor Analytics */}
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
+                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
                     <div className="mb-6 flex items-center justify-between">
                         <div>
                             <h4 className="text-lg font-bold text-white tracking-tight">2. Contributor Analytics</h4>
@@ -534,7 +534,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                     <ResponsiveContainer width="100%" height="100%">
                                         <BarChart data={contributorAnalytics} layout="vertical" margin={{ top: 0, right: 30, left: -10, bottom: 0 }}>
                                             <XAxis type="number" hide />
-                                            <YAxis dataKey="author" type="category" axisLine={false} tickLine={false} tick={{ fill: '#a1a1aa', fontSize: 11, fontWeight: 600 }} width={110} />
+                                            <YAxis dataKey="author" type="category" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11, fontWeight: 600 }} width={110} />
                                             <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 255, 255, 0.04)' }} />
                                             <Bar dataKey="pushes" name="Commits" radius={[0, 4, 4, 0]} barSize={20}>
                                                 {contributorAnalytics.map((entry, index) => (
@@ -549,8 +549,8 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                     <ResponsiveContainer width="100%" height="100%">
                                         <BarChart data={contributorAnalytics} margin={{ top: 0, right: 0, left: -15, bottom: 0 }}>
                                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                                            <XAxis dataKey="author" axisLine={false} tickLine={false} tick={{ fill: '#71717a', fontSize: 11 }} dy={10} />
-                                            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#71717a', fontSize: 11 }} />
+                                            <XAxis dataKey="author" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} dy={10} />
+                                            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} />
                                             <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
                                             <Bar dataKey="additions" name="Additions" stackId="a" fill="#34d399" radius={[0, 0, 4, 4]} barSize={30} />
                                             <Bar dataKey="deletions" name="Deletions" stackId="a" fill="#f87171" radius={[4, 4, 0, 0]} barSize={30} />
@@ -569,7 +569,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
 
             
                 {/* 4. Pull Request Analytics */}
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
+                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
                     <div className="mb-6 flex items-center justify-between">
                         <div>
                             <h4 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">4. Pull Request Analytics</h4>
@@ -636,8 +636,8 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                     <ResponsiveContainer width="100%" height="100%">
                                         <LineChart data={prAnalytics.prTrend} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
                                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                                            <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#71717a', fontSize: 11 }} dy={10} />
-                                            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#71717a', fontSize: 11 }} allowDecimals={false} />
+                                            <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} dy={10} />
+                                            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} allowDecimals={false} />
                                             <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.02)' }} />
                                             <Line type="monotone" dataKey="prs" name="Pull Requests" stroke="#a855f7" strokeWidth={3} dot={{ r: 3, fill: '#a855f7', strokeWidth: 0 }} activeDot={{ r: 6, fill: '#c084fc', strokeWidth: 0 }} />
                                         </LineChart>
@@ -648,7 +648,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                     <ResponsiveContainer width="100%" height="100%">
                                         <BarChart data={prAnalytics.prContributors} layout="vertical" margin={{ top: 0, right: 10, left: -10, bottom: 0 }}>
                                             <XAxis type="number" hide />
-                                            <YAxis dataKey="author" type="category" axisLine={false} tickLine={false} tick={{ fill: '#a1a1aa', fontSize: 11, fontWeight: 600 }} width={100} />
+                                            <YAxis dataKey="author" type="category" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11, fontWeight: 600 }} width={100} />
                                             <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 255, 255, 0.04)' }} />
                                             <Bar dataKey="prs" name="PRs Created" radius={[0, 4, 4, 0]} barSize={20}>
                                                 {prAnalytics.prContributors.map((entry, index) => (
@@ -664,7 +664,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                 </div>
 
                 {/* 8. Language / Technology Analytics */}
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
+                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
                     <div className="mb-6 flex items-center justify-between">
                         <div>
                             <h4 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">8. Language / Technology Analytics</h4>
@@ -705,7 +705,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                 </div>
 
             {/* Active Issues Queue */}
-            <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm">
+            <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm">
                 <div className="flex items-center justify-between mb-6">
                     <div>
                         <h4 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
@@ -806,7 +806,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                         placeholder="Search commits..."
                         value={searchQuery}
                         onChange={handleSearch}
-                        className="block w-full pl-10 pr-10 py-2 border border-white/[0.08] rounded-xl leading-5 bg-[#000000] text-zinc-300 placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/[0.2] focus:border-white/[0.2] sm:text-sm transition-colors"
+                        className="block w-full pl-10 pr-10 py-2 border border-white/[0.08] rounded-xl leading-5 bg-[#0a0a0a] text-zinc-300 placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/[0.2] focus:border-white/[0.2] sm:text-sm transition-colors"
                     />
                     {loading && (
                         <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
@@ -817,7 +817,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             </div>
 
             {error ? (
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-4 md:p-8 flex flex-col items-center justify-center text-center">
+                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-4 md:p-8 flex flex-col items-center justify-center text-center">
                     <AlertCircle className="w-8 h-8 text-zinc-500 mb-4" />
                     <h4 className="text-sm font-semibold text-zinc-200 mb-2">Unable to load commit activity</h4>
                     <p className="text-xs text-zinc-400 mb-6">{error}</p>
@@ -841,7 +841,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                     ))}
                 </div>
             ) : commits.length === 0 ? (
-                <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-6 md:p-12 flex flex-col items-center justify-center text-center">
+                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-6 md:p-12 flex flex-col items-center justify-center text-center">
                     <GitCommit className="w-8 h-8 text-zinc-600 mb-4" />
                     <h4 className="text-sm font-semibold text-zinc-200 mb-2">No commit activity yet</h4>
                     <p className="text-xs text-zinc-500 max-w-sm">
@@ -852,7 +852,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                 </div>
             ) : (
                 <div className="flex flex-col space-y-4">
-                    <div className="bg-[#000000] border border-white/[0.06] rounded-2xl overflow-hidden shadow-sm">
+                    <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl overflow-hidden shadow-sm">
                         <div className="divide-y divide-white/[0.04]">
                             {commits.map((commit, idx) => (
                                 <motion.div 

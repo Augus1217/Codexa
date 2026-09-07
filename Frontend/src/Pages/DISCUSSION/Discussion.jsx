@@ -10,7 +10,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { addMessage, setConversationMessages } from "../../utils/messageSlice"
 import Toast from '../CARRER-PROFILE-CREATION/2/Toast'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useOutletContext } from 'react-router-dom'
+import { useOutletContext, useLocation } from 'react-router-dom'
 import { TeamChatProvider } from './TeamChatProvider'
 import { useTeamChat } from './TeamChatContext'
 import CollapsedChatRail from './CollapsedChatRail'
@@ -36,8 +36,22 @@ const DiscussionContent = () => {
     teamWorkspace,
     refreshWorkspace,
     exitTeamMode,
-    setActiveConversation
+    setActiveConversation,
+    setActiveTeam
   } = useTeamChat();
+
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.state?.openTeamId && location.state.openTeamId !== activeTeamId) {
+      setActiveTeam(location.state.openTeamId, location.state.openConversationId);
+      // Clear the state so it doesn't re-trigger on subsequent renders if they navigate away
+      window.history.replaceState({}, document.title);
+    } else if (location.state?.openTeamId === activeTeamId && location.state?.openConversationId) {
+      setActiveConversation(location.state.openConversationId);
+      window.history.replaceState({}, document.title);
+    }
+  }, [location.state?.openTeamId, location.state?.openConversationId, activeTeamId, setActiveTeam, setActiveConversation]);
 
   useEffect(() => {
     if (!socketRef || !socketRef.current) return;

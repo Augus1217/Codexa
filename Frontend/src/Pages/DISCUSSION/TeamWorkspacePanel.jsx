@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useTeamChat } from './TeamChatContext';
 import { Crown, Folder, MessageSquare, ArrowLeft, ChevronDown, ChevronRight, Hash, Plus, MoreVertical } from 'lucide-react';
 import CreateIssueModal from '../PROJECT-MANAGER/Issues/CreateIssueModal';
@@ -17,8 +17,18 @@ const TeamWorkspacePanel = () => {
   } = useTeamChat();
 
   const navigate = useNavigate();
+  const location = useLocation();
   const loggedUser = useSelector(store => store.user?.user?.DATA);
   const [expandedProjects, setExpandedProjects] = useState({});
+
+  React.useEffect(() => {
+    if (location.state?.openProjectId) {
+      setExpandedProjects(prev => ({
+        ...prev,
+        [location.state.openProjectId]: true
+      }));
+    }
+  }, [location.state?.openProjectId]);
   const [isCreateIssueOpen, setIsCreateIssueOpen] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [showMenu, setShowMenu] = useState(false);

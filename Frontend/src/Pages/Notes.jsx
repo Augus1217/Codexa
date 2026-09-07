@@ -2097,7 +2097,7 @@ const Notes = () => {
                     <AlertTriangle size={11} className="text-zinc-500" />
                     <span>Linked Issue:</span>
                     <a
-                      href={`/app/manager`}
+                      href={`/app/teams`}
                       className="text-blue-400 hover:underline font-semibold"
                     >
                       # {String(activeNote.linkedIssueId).slice(-4)}

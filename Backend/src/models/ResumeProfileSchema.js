@@ -104,6 +104,40 @@ const LanguageSchema = new mongoose.Schema({
     langCategory: String,
     status: String,
 }, { _id: false });
+
+const IntelligenceDimensionSchema = new mongoose.Schema({
+    score: { type: Number, min: 0, max: 100 },
+    definition: String,
+    inputSources: [String],
+    limitations: [String],
+    timestamp: Date,
+    explanation: {
+        summary: String,
+        strengths: [String],
+        weaknesses: [String],
+        whyThisMatters: String,
+        recommendations: [String]
+    }
+}, { _id: false });
+
+const CareerIntelligenceSchema = new mongoose.Schema({
+    profileCompleteness: {
+        score: { type: Number, min: 0, max: 100 },
+        timestamp: Date,
+        explanation: {
+            summary: String,
+            strengths: [String],
+            weaknesses: [String]
+        }
+    },
+    profileStrength: IntelligenceDimensionSchema,
+    technicalReadiness: IntelligenceDimensionSchema,
+    projectEvidence: IntelligenceDimensionSchema,
+    interviewReadiness: IntelligenceDimensionSchema,
+    jobAlignment: IntelligenceDimensionSchema,
+    communication: IntelligenceDimensionSchema
+}, { _id: false });
+
 const ResumeProfileSchema = new mongoose.Schema(
     {
         userId: {
@@ -138,6 +172,8 @@ const ResumeProfileSchema = new mongoose.Schema(
             type: Boolean,
             default: false,
         },
+        
+        careerIntelligence: CareerIntelligenceSchema,
 
         lastGeneratedResume: {
             type: Date,

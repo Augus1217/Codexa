@@ -31,7 +31,7 @@ const ResumeBuilder = () => {
                 ]}
             />
             <Landing />
-            <Breadcrumbs items={breadcrumbItems} />
+
             <HowToCreate />
             <WhyWe />
             <ComparisonSection />

@@ -48,7 +48,6 @@ import HeaderContent from "./Pages/CARRER-PROFILE-CREATION/2/01_HEADER/StartHead
 import BuildResume from "./Pages/CARRER-PROFILE-CREATION/2/01_HEADER/BuildResume";
 import Shastra from "./Pages/Shastra/Shastra";
 import Teams from "./Pages/Teams";
-import ProjectManager from "./Pages/Project-Manager";
 import Scheduler from "./Pages/SCHEDULER/Scheduler";
 import Study from "./Pages/Study";
 import Assignment from "./Pages/Assignment";
@@ -82,11 +81,13 @@ import Skills from "./Pages/CARRER-PROFILE-CREATION/2/04_SKILLS/Skills";
 import PageNotFound from "./ErrorSaver/PageNotFound";
 import FlashcardsPage from "./Pages/Toolkit/pages/FlashcardsPage";
 import Summary from "./Pages/CARRER-PROFILE-CREATION/2/05_PRSUM/ProfileSummary";
-import Project from "./Pages/CARRER-PROFILE-CREATION/2/06_PROJECT/Project";
+
 import Preview from "./Pages/CARRER-PROFILE-CREATION/2/08_PREVIEW/Preview";
+import CareerIntelligenceDashboard from "./Pages/CARRER-PROFILE-CREATION/2/08_PREVIEW/CareerIntelligenceDashboard";
+import Project from "./Pages/CARRER-PROFILE-CREATION/2/06_PROJECT/Project";
 import IntroAdditional from "./Pages/CARRER-PROFILE-CREATION/2/07_ADDITIONAL/IntroAdditonals";
 import FeildsAdditionals from "./Pages/CARRER-PROFILE-CREATION/2/07_ADDITIONAL/FeildsAdditionals";
-import InterViewArena from "./Pages/INTERVIEW-ARENA/InterviewArena";
+import CareerProfileca from "./Pages/INTERVIEW-ARENA/InterviewArena";
 
 import MockInterview from "./Main/PagesMain/Sub-Category/Developers-Category/MOCK-INTERVIEWS/MockInterview";
 import ResumeBuilder from "./Main/PagesMain/Sub-Category/Developers-Category/RESUME-BUILDER/ResumeBuilder";
@@ -213,7 +214,6 @@ const App = () => {
               {/* Vanity Issue Routes */}
               <Route path="projects/:teamName/:projectName/:projectId/issue/:issueName/:issueId" element={<Projects />} />
               <Route path="projects/:projectName/:projectId/issue/:issueName/:issueId" element={<Projects />} />
-              <Route path="manager" element={<ProjectManager />} />
               <Route path="scheduler" element={<Scheduler />} />
               <Route path="study" element={<Study />} />
               <Route path="assignment" element={<Assignment />} />
@@ -225,6 +225,7 @@ const App = () => {
 
 
 
+              <Route path="career/profile" element={<CareerProfileca />} />
               <Route path="build-resume" element={<BuildResume />} />
               <Route path="resume-templates" element={<Templates />} />
               <Route path="build-resume/header-content" element={<HeaderContent />} />
@@ -239,13 +240,14 @@ const App = () => {
               <Route path="build-resume/intro-summary-page" element={< IntroSummary />} />
               <Route path="build-resume/summary-content" element={<Summary />} />
               <Route path="build-resume/preview-content" element={<Preview />} />
+              <Route path="build-resume/intelligence" element={<CareerIntelligenceDashboard />} />
               <Route path="build-resume/skill-content" element={<Skills />} />
               <Route path="build-resume/experience-content" element={<Experience />} />
               <Route path="build-resume/education-content" element={<Education />} />
               <Route path="final-resume" element={<AfterTemplate />} />
 
 
-              <Route path="interview-arena" element={<InterViewArena />} />
+
               <Route path="goals" element={<Goal />} />
               <Route path="goals/:id" element={<GoalDetail />} />
 

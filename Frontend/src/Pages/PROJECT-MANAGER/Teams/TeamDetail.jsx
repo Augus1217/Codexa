@@ -7,10 +7,11 @@ import { setTeamDetail, removeTeam } from '../../../utils/projectSlice';
 import TeamMembersPanel from './TeamMembersPanel';
 import TeamSettingsPanel from './TeamSettingsPanel';
 import ProjectListView from '../Projects/ProjectListView';
-import ProjectManager from '../../Project-Manager';
+import TeamAnalytics from './TeamAnalytics';
 import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
 import { getVanityProjectUrl } from '../../../utils/vanityUrls';
+import { MessageCircle } from 'lucide-react';
 
 const TeamDetail = ({ teamId, onBack }) => {
     const dispatch = useDispatch();
@@ -127,7 +128,10 @@ const TeamDetail = ({ teamId, onBack }) => {
                     {team.description && <p className="text-zinc-400 mt-2 max-w-2xl">{team.description}</p>}
                 </div>
 
-                <div className="flex gap-2">
+                <div className="flex gap-2 items-center">
+                    <button onClick={() => navigate('/app/discussions', { state: { openTeamId: teamId } })} className="text-zinc-400 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-xl" title="Team Discussion">
+                        <MessageCircle size={20} />
+                    </button>
                     {membership.role !== 'leader' && (
                         <button onClick={() => setIsLeaveModalOpen(true)} className="bg-red-500/10 hover:bg-red-500/20 text-red-400 px-4 py-2 rounded-xl text-sm font-medium transition-colors border border-red-500/20">
                             Leave Team
@@ -196,7 +200,7 @@ const TeamDetail = ({ teamId, onBack }) => {
                     />
                 )}
                 {activeTab === 'analytics' && (
-                    <ProjectManager teamId={teamId} />
+                    <TeamAnalytics teamId={teamId} />
                 )}
             </div>
             <DeleteConfirmModal

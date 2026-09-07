@@ -80,9 +80,8 @@ const ToastContainer = ({ toasts, removeToast }) => {
 
 const Education = ({ data }) => {
     const location = useLocation();
-    let resumeData = location.state?.resumeData || {};
-
     const resData = useSelector((state) => state.res);
+    let resumeData = { ...(resData || {}), ...(location.state?.resumeData || {}) };
     const user = useSelector(store => store.user?.user?.DATA || {});
     const dispatch = useDispatch();
     const getResumeIfExist = async () => {
@@ -212,9 +211,29 @@ const Education = ({ data }) => {
     const [activeTab, setActiveTab] = useState("preview"); // preview | tips | score
     const [sidebarOpen, setSidebarOpen] = useState(true);
 
+    // Education completeness score
+    const hasAtLeastOne = education.length > 0 && education[0].institution !== "";
+    const hasInstitution = education.every(edu => edu.institution?.trim() !== "");
+    const hasDegree = education.every(edu => edu.degree?.trim() !== "");
+    const hasField = education.every(edu => edu.field?.trim() !== "");
+    const hasDates = education.every(edu => edu.startDate !== "" && edu.endDate !== "");
 
+    const checks = [
+        { key: "hasOne", done: hasAtLeastOne, label: "Added at least 1 education" },
+        { key: "hasInstitution", done: hasInstitution && hasAtLeastOne, label: "Institute name provided" },
+        { key: "hasDegree", done: hasDegree && hasAtLeastOne, label: "Degree provided" },
+        { key: "hasField", done: hasField && hasAtLeastOne, label: "Field of study provided" },
+        { key: "hasDates", done: hasDates && hasAtLeastOne, label: "Dates provided" },
+    ];
+    const score = Math.round((checks.filter((c) => c.done).length / checks.length) * 100);
 
-
+    const tips = [
+        { emoji: "🏫", title: "Relevant Coursework", body: "Mention coursework if it's highly relevant to the role." },
+        { emoji: "🎓", title: "CGPA matters?", body: "Only include your CGPA if it is above 8.0 or First Class." },
+        { emoji: "🏆", title: "Academic Honors", body: "Don't forget to list scholarships or dean's list awards." },
+        { emoji: "📅", title: "Date format", body: "If you haven't graduated yet, put your expected graduation date." },
+        { emoji: "📜", title: "Certificates vs Degrees", body: "Put smaller certifications in the 'Additional' section." },
+    ];
     const prevExperience = resumeData?.experience || [];
 
 
@@ -502,7 +521,7 @@ const Education = ({ data }) => {
     const [selected, setSelected] = useState("");
     const [globalProfileLoading, setGlobalProfileLoading] = useState(false);
     return (
-        <div className="min-h-[calc(100vh-4rem)] w-screen flex items-start justify-center p-4 md:p-6 bg-base-100">
+        <div className="h-full box-border w-full flex flex-col p-0 pt-3 bg-base-100 overflow-hidden">
             {globalProfileLoading && <div className='fixed bg-black/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
                 <motion.svg
                     animate={{
@@ -528,7 +547,7 @@ const Education = ({ data }) => {
                 </motion.svg>
             </div>}
             <ToastContainer toasts={toasts} removeToast={removeToast} />
-            <div className="w-full bg-base-100 rounded-3xl border border-slate-100 overflow-hidden border border-slate-700" >
+            <div className="w-full flex flex-col flex-1 min-h-0 bg-base-100 rounded-3xl overflow-hidden border border-slate-700" >
 
                 {/* ── top bar ── */}
                 <div className="flex flex-col min-[480px]:flex-row items-center justify-around min-[480px]:justify-center gap-5 min-[480px]:gap-3 bg-base-200 px-2 py-3.5 border-b border-slate-700 sm:px-5">
@@ -567,7 +586,7 @@ const Education = ({ data }) => {
 
 
                 {/* ── body ── */}
-                <div className={`grid transition-all duration-500 ${sidebarOpen ? "lg:grid-cols-[1fr_500px]" : "grid-cols-1"}`}>
+                <div className={`grid transition-all duration-500 flex-1 min-h-0 overflow-hidden ${sidebarOpen ? "lg:grid-cols-[1fr_500px]" : "grid-cols-1"}`}>
 
                     {aiModalOpen && <AiWorking
                         setIsAiworking={setIsAiworking}
@@ -591,7 +610,7 @@ const Education = ({ data }) => {
                         setMainFeild={setEducation} />
                     }
                     {/* ── LEFT: form ── */}
-                    <div className="p-3 min-[650px]:p-6 md:p-10 border border-gray-700 ">
+                    <div className="p-3 min-[650px]:p-6 md:p-10 border border-gray-700 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none]">
 
 
                         <Header index={2} />
@@ -799,7 +818,14 @@ overflow-y-auto
 
                     {/* ── RIGHT: sidebar ── */}
                     {sidebarOpen && (
-                        <Preview resumeData={resumeData} activeTab={activeTab} setActiveTab={setActiveTab} />
+                        <Preview 
+                            resumeData={resumeData} 
+                            activeTab={activeTab} 
+                            setActiveTab={setActiveTab} 
+                            tips={tips}
+                            score={score}
+                            checks={checks}
+                        />
                     )}
                 </div>
 

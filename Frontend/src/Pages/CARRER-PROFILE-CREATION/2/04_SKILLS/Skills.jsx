@@ -37,10 +37,8 @@ const ToastContainer = ({ toasts, removeToast }) => {
 
 const Skills = ({ data }) => {
     const location = useLocation();
-    let resumeData = location.state?.resumeData || {};
-
-
     const resData = useSelector((state) => state.res);
+    let resumeData = { ...(resData || {}), ...(location.state?.resumeData || {}) };
     const user = useSelector(store => store.user?.user?.DATA || {});
     const dispatch = useDispatch();
     const getResumeIfExist = async () => {
@@ -179,6 +177,28 @@ const Skills = ({ data }) => {
     const [activeTab, setActiveTab] = useState("preview"); // preview | tips | score
     const [sidebarOpen, setSidebarOpen] = useState(true);
 
+    // Skills completeness score
+    const hasAtLeastOneCategory = skills.length > 0 && skills[0].skillCategory !== "";
+    const hasCategories = skills.every(s => s.skillCategory?.trim() !== "");
+    const hasSkillsInEach = skills.every(s => s.skills?.length > 0);
+    const hasMultipleCategories = skills.length > 1;
+
+    const checks = [
+        { key: "hasCategory", done: hasAtLeastOneCategory, label: "Added at least 1 skill category" },
+        { key: "hasCategoriesName", done: hasCategories && hasAtLeastOneCategory, label: "All categories named" },
+        { key: "hasSkills", done: hasSkillsInEach && hasAtLeastOneCategory, label: "Added skills in each category" },
+        { key: "hasMultiple", done: hasMultipleCategories, label: "Added multiple categories (e.g. Hard & Soft skills)" },
+    ];
+    const score = Math.round((checks.filter((c) => c.done).length / checks.length) * 100);
+
+    const tips = [
+        { emoji: "⚡", title: "Hard Skills first", body: "List hard technical skills that match the job description first." },
+        { emoji: "🤝", title: "Don't forget soft skills", body: "Communication, leadership, and teamwork are valuable." },
+        { emoji: "🎯", title: "Be specific", body: "Instead of 'Programming', list 'JavaScript, Python, React'." },
+        { emoji: "🧹", title: "Keep it clean", body: "Group skills into logical categories (e.g. Languages, Tools)." },
+        { emoji: "📊", title: "Level of proficiency", body: "Only list skills you are comfortable being interviewed on." },
+    ];
+
 
     const [SkillCategory, setSkillCategory] = useState("");
     const [modalOpen, setModalOpen] = useState(false);
@@ -308,7 +328,7 @@ const Skills = ({ data }) => {
     const [points, setpoints] = useState([]);
     const [skillIndex, setSkillIndex] = useState("");
     return (
-        <div className="min-h-[calc(100vh-4rem)] w-screen flex items-start justify-center p-4 md:p-6 bg-base-100">
+        <div className="h-full box-border w-full flex flex-col p-0 pt-3 bg-base-100 overflow-hidden">
             {globalProfileLoading && <div className='fixed bg-black/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
                 <motion.svg
                     animate={{
@@ -334,7 +354,7 @@ const Skills = ({ data }) => {
                 </motion.svg>
             </div>}
             <ToastContainer toasts={toasts} removeToast={removeToast} />
-            <div className="w-full bg-base-100 rounded-3xl  overflow-hidden border border-accent" >
+            <div className="w-full flex flex-col flex-1 min-h-0 bg-base-100 rounded-3xl overflow-hidden border border-accent" >
 
                 {/* ── top bar ── */}
                 <div className="flex flex-col min-[480px]:flex-row items-center justify-around min-[480px]:justify-center gap-5 min-[480px]:gap-3 bg-base-200 px-2 py-3.5 border-b border-accent sm:px-5">
@@ -373,11 +393,11 @@ const Skills = ({ data }) => {
 
 
                 {/* ── body ── */}
-                <div className={`grid transition-all duration-500 ${sidebarOpen ? "lg:grid-cols-[1fr_500px]" : "grid-cols-1"}`}>
+                <div className={`grid transition-all duration-500 flex-1 min-h-0 overflow-hidden ${sidebarOpen ? "lg:grid-cols-[1fr_500px]" : "grid-cols-1"}`}>
 
 
                     {/* ── LEFT: form ── */}
-                    <div className="p-3 min-[650px]:p-6 md:p-10 border border-gray-700 ">
+                    <div className="p-3 min-[650px]:p-6 md:p-10 border border-gray-700 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none]">
                         <Header index={3} />
 
                         <div className="space-y-5 mt-8">
@@ -640,7 +660,14 @@ const Skills = ({ data }) => {
 
                     {/* ── RIGHT: sidebar ── */}
                     {sidebarOpen && (
-                        <Preview resumeData={resumeData} activeTab={activeTab} setActiveTab={setActiveTab} />
+                        <Preview 
+                            resumeData={resumeData} 
+                            activeTab={activeTab} 
+                            setActiveTab={setActiveTab} 
+                            tips={tips}
+                            score={score}
+                            checks={checks}
+                        />
                     )}
                 </div>
 

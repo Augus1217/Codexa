@@ -140,8 +140,8 @@ const DateCompare = (startDate, endDate, addToast) => {
 
 const Experience = ({ data }) => {
     const location = useLocation();
-    let resumeData = location.state?.resumeData || {};
     const resData = useSelector((state) => state.res);
+    let resumeData = { ...(resData || {}), ...(location.state?.resumeData || {}) };
     const user = useSelector(store => store.user?.user?.DATA || {});
     const dispatch = useDispatch();
     const getResumeIfExist = async () => {
@@ -248,6 +248,30 @@ const Experience = ({ data }) => {
 
     const [activeTab, setActiveTab] = useState("preview"); // preview | tips | score
     const [sidebarOpen, setSidebarOpen] = useState(true);
+
+    // Experience completeness score
+    const hasAtLeastOne = experiences.length > 0 && experiences[0].role !== "";
+    const hasCompany = experiences.every(exp => exp.company?.trim() !== "");
+    const hasRole = experiences.every(exp => exp.role?.trim() !== "");
+    const hasDates = experiences.every(exp => exp.startDate !== "" && (exp.endDate !== "" || exp.currentlyWorking));
+    const hasBullets = experiences.every(exp => exp.bullets?.length > 0);
+
+    const checks = [
+        { key: "hasOne", done: hasAtLeastOne, label: "Added at least 1 experience" },
+        { key: "hasCompany", done: hasCompany && hasAtLeastOne, label: "Company name provided" },
+        { key: "hasRole", done: hasRole && hasAtLeastOne, label: "Role/Title provided" },
+        { key: "hasDates", done: hasDates && hasAtLeastOne, label: "Start and end dates provided" },
+        { key: "hasBullets", done: hasBullets && hasAtLeastOne, label: "Added bullet points" },
+    ];
+    const score = Math.round((checks.filter((c) => c.done).length / checks.length) * 100);
+
+    const tips = [
+        { emoji: "⚡", title: "Use action verbs", body: "Start bullets with verbs like 'Developed', 'Managed', or 'Designed'." },
+        { emoji: "📈", title: "Include metrics", body: "Quantify your impact (e.g., 'Increased sales by 20%')." },
+        { emoji: "🎯", title: "Tailor it", body: "Match your experience to the keywords in the job description." },
+        { emoji: "⏳", title: "Reverse chronological", body: "List your most recent job first." },
+        { emoji: "📝", title: "Keep it concise", body: "Aim for 3-5 bullet points per role." },
+    ];
 
 
 
@@ -380,7 +404,7 @@ const Experience = ({ data }) => {
     const [selected, setSelected] = useState("");
 
     return (
-        <div className="min-h-[calc(100vh-4rem)] w-screen flex items-start justify-center p-4 md:p-6 bg-base-100">
+        <div className="h-full box-border w-full flex flex-col p-0 pt-3 bg-base-100 overflow-hidden">
 
             {globalProfileLoading && <div className='fixed bg-black/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
                 <motion.svg
@@ -407,7 +431,7 @@ const Experience = ({ data }) => {
                 </motion.svg>
             </div>}
             <ToastContainer toasts={toasts} removeToast={removeToast} />
-            <div className="w-full bg-base-100 rounded-3xl  border-gray-700 overflow-hidden border" >
+            <div className="w-full flex flex-col flex-1 min-h-0 bg-base-100 rounded-3xl overflow-hidden border border-gray-700" >
 
 
 
@@ -450,7 +474,7 @@ const Experience = ({ data }) => {
 
 
                 {/* ── body ── */}
-                <div className={`grid transition-all duration-500 ${sidebarOpen ? "lg:grid-cols-[1fr_500px]" : "grid-cols-1"}`}>
+                <div className={`grid transition-all duration-500 flex-1 min-h-0 overflow-hidden ${sidebarOpen ? "lg:grid-cols-[1fr_500px]" : "grid-cols-1"}`}>
 
                     {aiModalOpen && <AiWorking
                         setIsAiworking={setIsAiworking}
@@ -474,7 +498,7 @@ const Experience = ({ data }) => {
                         selectedFeildType={selectedEmploymentType} />
                     }
                     {/* ── LEFT: form ── */}
-                    <div className="p-3 min-[650px]:p-6 md:p-10 border border-gray-700 ">
+                    <div className="p-3 min-[650px]:p-6 md:p-10 border border-gray-700 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none]">
                         <Header index={1} />
 
 
@@ -707,7 +731,14 @@ const Experience = ({ data }) => {
 
                     {/* ── RIGHT: sidebar ── */}
                     {sidebarOpen && (
-                        <Preview resumeData={resumeData} activeTab={activeTab} setActiveTab={setActiveTab} />
+                        <Preview 
+                            resumeData={resumeData} 
+                            activeTab={activeTab} 
+                            setActiveTab={setActiveTab} 
+                            tips={tips}
+                            score={score}
+                            checks={checks}
+                        />
                     )}
                 </div>
 

@@ -46,9 +46,8 @@ const statusOptions = [
 
 const FieldsAdditionals = ({ data }) => {
     const location = useLocation();
-    let resumeData = location.state?.resumeData || {};
-
     const resData = useSelector((state) => state.res);
+    let resumeData = { ...(resData || {}), ...(location.state?.resumeData || {}) };
     const user = useSelector(store => store.user?.user?.DATA || {});
     const dispatch = useDispatch();
     const getResumeIfExist = async () => {
@@ -268,6 +267,8 @@ const FieldsAdditionals = ({ data }) => {
     const [activeTab, setActiveTab] = useState("preview"); // preview | tips | score
     const [sidebarOpen, setSidebarOpen] = useState(true);
     const Navigate = useNavigate();
+
+
     const [toasts, setToasts] = useState([]);
     const addToast = ({ type = "success", title, message }) => {
         const id = Date.now();
@@ -353,6 +354,26 @@ const FieldsAdditionals = ({ data }) => {
             link: s.link || "",
         })),
     }
+
+    // Additional details completeness score
+    const hasLang = languages?.some(l => l.langCategory?.trim() !== "");
+    const hasAchievement = achievements?.some(a => a.achievement?.trim() !== "");
+    const hasCert = certifications?.some(c => c.about?.trim() !== "");
+
+    const checks = [
+        { key: "hasLang", done: hasLang, label: "Added languages" },
+        { key: "hasAchievement", done: hasAchievement, label: "Added achievements" },
+        { key: "hasCert", done: hasCert, label: "Added certifications" },
+    ];
+    const score = Math.round((checks.filter((c) => c.done).length / checks.length) * 100);
+
+    const tips = [
+        { emoji: "🌍", title: "Languages", body: "List languages and your proficiency level (e.g. Native, Fluent)." },
+        { emoji: "🏆", title: "Achievements", body: "Include awards, hackathons, and special recognition." },
+        { emoji: "📜", title: "Certifications", body: "Add relevant certifications to stand out." },
+        { emoji: "✨", title: "Keep it clean", body: "Only include details relevant to the roles you're applying for." },
+        { emoji: "🔗", title: "Verify", body: "Add links to your certifications if possible." },
+    ];
 
 
 
@@ -454,7 +475,7 @@ const FieldsAdditionals = ({ data }) => {
 
     const [globalProfileLoading, setGlobalProfileLoading] = useState(false);
     return (
-        <div className="min-h-[calc(100vh-4rem)] w-screen flex items-start justify-center p-4 md:p-6 bg-base-100">
+        <div className="h-full box-border w-full flex flex-col p-0 pt-3 bg-base-100 overflow-hidden">
             {globalProfileLoading && <div className='fixed bg-black/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
                 <motion.svg
                     animate={{
@@ -480,7 +501,7 @@ const FieldsAdditionals = ({ data }) => {
                 </motion.svg>
             </div>}
             <ToastContainer toasts={toasts} removeToast={removeToast} />
-            <div className="w-full bg-base-100 rounded-3xl  overflow-hidden border border-accent" >
+            <div className="w-full flex flex-col flex-1 min-h-0 bg-base-100 rounded-3xl overflow-hidden border border-accent" >
 
                 {/* ── top bar ── */}
                 <div className="flex flex-col min-[480px]:flex-row items-center justify-around min-[480px]:justify-center gap-5 min-[480px]:gap-3 bg-base-200 px-2 py-3.5 border-b border-accent sm:px-5">
@@ -519,11 +540,11 @@ const FieldsAdditionals = ({ data }) => {
 
 
                 {/* ── body ── */}
-                <div className={`grid transition-all duration-500 ${sidebarOpen ? "lg:grid-cols-[1fr_500px]" : "grid-cols-1"}`}>
+                <div className={`grid transition-all duration-500 flex-1 min-h-0 overflow-hidden ${sidebarOpen ? "lg:grid-cols-[1fr_500px]" : "grid-cols-1"}`}>
 
 
                     {/* ── LEFT: form ── */}
-                    <div className=" border border-gray-700 ">
+                    <div className=" border border-gray-700 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none]">
                         <div className='pt-5 pl-3'>      <Header index={6} /></div>
 
 
@@ -1037,7 +1058,14 @@ text-sm sm:text-base text-white outline-none
 
                     {/* ── RIGHT: sidebar ── */}
                     {sidebarOpen && (
-                        <Preview resumeData={resumeData} activeTab={activeTab} setActiveTab={setActiveTab} />
+                        <Preview 
+                            resumeData={resumeData} 
+                            activeTab={activeTab} 
+                            setActiveTab={setActiveTab} 
+                            tips={tips}
+                            score={score}
+                            checks={checks}
+                        />
                     )}
                 </div>
 
@@ -1076,4 +1104,3 @@ text-sm sm:text-base text-white outline-none
 }
 
 export default FieldsAdditionals;
-

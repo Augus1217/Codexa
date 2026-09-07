@@ -424,7 +424,7 @@ export default function Explore() {
                                             <FolderRoot className="w-12 h-12 text-zinc-600 mx-auto mb-4" />
                                             <h3 className="text-xl font-bold text-white mb-2">No public projects yet.</h3>
                                             <p className="text-zinc-500 mb-6">Be the first developer to showcase a project.</p>
-                                            <button onClick={() => navigate('/app/manager')} className="bg-white text-black font-bold px-6 py-2.5 rounded-xl hover:bg-zinc-200 transition-colors">Create Project</button>
+                                            <button onClick={() => navigate('/app/projects')} className="bg-white text-black font-bold px-6 py-2.5 rounded-xl hover:bg-zinc-200 transition-colors">Go to Projects</button>
                                         </div>
                                     )}
                                 </section>

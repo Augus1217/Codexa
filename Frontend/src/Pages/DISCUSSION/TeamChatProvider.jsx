@@ -26,7 +26,7 @@ export const TeamChatProvider = ({ children }) => {
     }
   };
 
-  const setActiveTeam = async (teamId) => {
+  const setActiveTeam = async (teamId, initialConversationId = null) => {
     if (!teamId) {
       exitTeamMode();
       return;
@@ -34,7 +34,9 @@ export const TeamChatProvider = ({ children }) => {
     setActiveTeamId(teamId);
     setActiveView('chat');
     const workspace = await fetchWorkspace(teamId);
-    if (workspace && workspace.generalConversationId) {
+    if (initialConversationId) {
+      setActiveConversationId(initialConversationId);
+    } else if (workspace && workspace.generalConversationId) {
       setActiveConversationId(workspace.generalConversationId);
     }
   };

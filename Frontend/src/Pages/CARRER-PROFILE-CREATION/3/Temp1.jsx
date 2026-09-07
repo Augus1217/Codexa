@@ -14,6 +14,7 @@ const A4_H = 1123;  // 297 mm → px
 const A4Wrapper = ({ children }) => {
     const containerRef = useRef(null);
     const [scale, setScale] = useState(1);
+    const [contentHeight, setContentHeight] = useState(A4_H);
 
     useEffect(() => {
         const recalc = () => {
@@ -29,6 +30,21 @@ const A4Wrapper = ({ children }) => {
         return () => ro.disconnect();
     }, []);
 
+    useEffect(() => {
+        const content = containerRef.current?.firstElementChild;
+        if (!content) return undefined;
+
+        const updateHeight = () => {
+            // offsetHeight is not affected by the scale transform.
+            setContentHeight(Math.max(A4_H, Math.ceil(content.offsetHeight)));
+        };
+
+        updateHeight();
+        const ro = new ResizeObserver(updateHeight);
+        ro.observe(content);
+        return () => ro.disconnect();
+    }, []);
+
     return (
         /* outer wrapper: shrinks/grows to match the scaled height so the page
            flow around the resume stays correct */
@@ -36,7 +52,7 @@ const A4Wrapper = ({ children }) => {
             ref={containerRef}
             style={{
                 width: '100%',
-                height: A4_H * scale,
+                height: contentHeight * scale,
                 display: 'flex',
                 justifyContent: 'center',
                 alignItems: 'flex-start',
@@ -45,7 +61,8 @@ const A4Wrapper = ({ children }) => {
             <div
                 style={{
                     width: A4_W,
-                    height: A4_H,
+                    minHeight: A4_H,
+                    height: 'auto',
                     transformOrigin: 'top center',
                     transform: `scale(${scale})`,
                     flexShrink: 0,
@@ -59,6 +76,8 @@ const A4Wrapper = ({ children }) => {
     );
 };
 
+
+
 /* ─── Resume template ─────────────────────────────────────────────────────── */
 const AmanGuptaDynamicResume = ({ data, scale = 1 }) => {
     if (!data) return null;
@@ -69,18 +88,44 @@ const AmanGuptaDynamicResume = ({ data, scale = 1 }) => {
         skills, projects = [], certifications = [], achievements = [], languages = []
     } = data;
 
+
+    const normalizeUrl = (url = '') => {
+        if (!url) return '';
+
+        const trimmed = url.trim();
+
+        if (/^https?:\/\//i.test(trimmed)) {
+            return trimmed;
+        }
+
+        return `https://${trimmed}`;
+    };
+
+    const getDisplayValue = (url = '') => {
+        if (!url) return '';
+
+        try {
+            const normalized = normalizeUrl(url);
+            const parsed = new URL(normalized);
+
+            return `${parsed.hostname.replace(/^www\./, '')}${parsed.pathname === '/' ? '' : parsed.pathname}`;
+        } catch {
+            return url;
+        }
+    };
     return (
         <A4Wrapper>
-            {/* ── fixed A4 canvas ── */}
+            {/* ── A4-width canvas. It grows vertically when resume content needs it. ── */}
             <div
                 style={{
                     width: A4_W,
-                    height: A4_H,
+                    minHeight: A4_H,
                     background: '#ffffff',
                     boxShadow: '0 8px 40px rgba(0,0,0,.18)',
                     border: '1px solid #e2e8f0',
                     fontFamily: "'Georgia', 'Times New Roman', serif",
-                    color: '#1e293b', overflow: 'hidden',          /* nothing bleeds outside A4 */
+                    color: '#1e293b',
+                    overflowWrap: 'anywhere',
                     display: 'flex',
                     flexDirection: 'column',
                     boxSizing: 'border-box',
@@ -106,7 +151,7 @@ const AmanGuptaDynamicResume = ({ data, scale = 1 }) => {
                                 lineHeight: 1.1,
                                 margin: 0,
                             }}>
-                                {fname || 'Vinayak'} {lname || 'Dubey'}
+                                {fname} {lname}
                             </h1>
                             <p style={{
                                 fontSize: 11,
@@ -117,7 +162,7 @@ const AmanGuptaDynamicResume = ({ data, scale = 1 }) => {
                                 fontStyle: 'italic',
                                 marginTop: 6,
                             }}>
-                                {summaryTitle || 'Software Engineer'}
+                                {summaryTitle}
                             </p>
                         </div>
 
@@ -131,31 +176,40 @@ const AmanGuptaDynamicResume = ({ data, scale = 1 }) => {
                             flexShrink: 0,
                         }}>
                             {[
-                                [Phone, phone || '91-123456789'],
-                                [Mail, email || 'vinayakdubey@gmail.com'],
-                                [Globe, (portfolio || '').replace('https://', '') || 'www.vinaykd.com'],
-                                [Linkedin, (linkedin || '').split('/').pop() || 'vinayak-dev'],
-                                [Github, (github || '').split('/').pop() || 'Vinayak-Dubey'],
-                                [MapPin, location + (pincode ? ` | ${pincode}` : '') || 'Kanpur, India'],
+                                [Phone, phone],
+                                [Mail, email],
+                                [
+                                    Globe,
+                                    getDisplayValue(portfolio),
+                                ],
+
+                                [
+                                    Linkedin,
+                                    getDisplayValue(linkedin),
+                                ],
+
+                                [
+                                    Github,
+                                    getDisplayValue(github),
+                                ],
+                                [MapPin, (location ? location : "") + (pincode ? ` | ${pincode}` : '')],
                             ].map(([Icon, text], i) => (
                                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                                     <Icon size={11} color="#06b6d4" style={{ flexShrink: 0 }} />
-                                    <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 160 }}>{text}</span>
+                                    <span style={{ maxWidth: 160, overflowWrap: 'anywhere' }}>{text}</span>
                                 </div>
                             ))}
                         </div>
                     </div>
                 </header>
 
-                {/* ── BODY: two-column grid that fills the remaining A4 height ── */}
+                {/* ── BODY: expands with its content instead of clipping it ── */}
                 <div
                     style={{
-                        flex: 1,
+                        flex: '0 0 auto',
                         display: 'grid',
                         gridTemplateColumns: '1fr 230px',
                         gap: 0,
-                        overflow: 'hidden',   /* hard clip at A4 boundary */
-                        minHeight: 0,
                     }}
                 >
                     {/* ── MAIN COLUMN ── */}
@@ -165,7 +219,6 @@ const AmanGuptaDynamicResume = ({ data, scale = 1 }) => {
                             display: 'flex',
                             flexDirection: 'column',
                             gap: 22,
-                            overflowY: 'hidden',   /* clip, don't scroll — stays on one page */
                             borderRight: '1px solid #f1f5f9',
                             boxSizing: 'border-box',
                         }}
@@ -187,7 +240,7 @@ const AmanGuptaDynamicResume = ({ data, scale = 1 }) => {
                                         <div key={i} style={{ position: 'relative', paddingLeft: 18, borderLeft: '2px solid #e2e8f0', marginLeft: 6 }}>
                                             <div style={{ position: 'absolute', left: -7, top: 4, width: 11, height: 11, background: '#fff', border: '2px solid #0f172a', borderRadius: '50%' }} />
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-                                                <div>
+                                                <div style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
                                                     <h3 style={{ fontWeight: 700, fontSize: 12, margin: 0 }}>
                                                         {exp.role}
                                                         <span style={{ color: '#0891b2', fontWeight: 500, fontSize: 11, marginLeft: 4 }}>{exp.employmentType}</span>
@@ -203,7 +256,7 @@ const AmanGuptaDynamicResume = ({ data, scale = 1 }) => {
                                             </div>
                                             <ul style={{ margin: '6px 0 0', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 3, fontSize: 11, color: '#475569' }}>
                                                 {(exp.bullets || ['No bullets added']).map((pt, idx) => (
-                                                    <li key={idx} style={{ display: 'flex', gap: 6 }}><span>•</span>{pt}</li>
+                                                    <li key={idx} style={{ display: 'flex', gap: 6 }}><span>•</span><span style={{ overflowWrap: 'anywhere' }}>{pt}</span></li>
                                                 ))}
                                             </ul>
                                         </div>
@@ -220,7 +273,7 @@ const AmanGuptaDynamicResume = ({ data, scale = 1 }) => {
                                     {projects.map((project, i) => (
                                         <div key={i}>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 2 }}>
-                                                <h3 style={{ fontSize: 13, fontWeight: 700, margin: 0 }}>{project.name}</h3>
+                                                <h3 style={{ fontSize: 13, fontWeight: 700, margin: 0, minWidth: 0, overflowWrap: 'anywhere' }}>{project.name}</h3>
                                                 <div style={{ display: 'flex', gap: 10 }}>
                                                     <a href={project.github} target="_blank" rel="noreferrer"><Github size={12} color="#94a3b8" /></a>
                                                     <a href={project.live} target="_blank" rel="noreferrer"><ExternalLink size={12} color="#94a3b8" /></a>
@@ -232,7 +285,7 @@ const AmanGuptaDynamicResume = ({ data, scale = 1 }) => {
                                                 {(project.bullets || []).map((b, idx) => (
                                                     <div key={idx} style={{ display: 'flex', gap: 5, fontSize: 10.5, color: '#475569', alignItems: 'flex-start' }}>
                                                         <CheckCircle size={11} color="#06b6d4" style={{ flexShrink: 0, marginTop: 1 }} />
-                                                        <span dangerouslySetInnerHTML={{ __html: b }} />
+                                                        <span style={{ overflowWrap: 'anywhere' }} dangerouslySetInnerHTML={{ __html: b }} />
                                                     </div>
                                                 ))}
                                             </div>
@@ -251,7 +304,6 @@ const AmanGuptaDynamicResume = ({ data, scale = 1 }) => {
                             flexDirection: 'column',
                             gap: 20,
                             background: '#f8fafc',
-                            overflowY: 'hidden',
                             boxSizing: 'border-box',
                         }}
                     >
@@ -263,7 +315,7 @@ const AmanGuptaDynamicResume = ({ data, scale = 1 }) => {
                                     {(Array.isArray(skills) ? skills : Object.values(skills)).map((skill, i) => (
                                         <div key={i} style={{ fontSize: 11 }}>
                                             <span style={{ fontWeight: 700, color: '#0f172a' }}>{skill.skillCategory}: </span>
-                                            <span style={{ color: '#475569' }}>
+                                            <span style={{ color: '#475569', overflowWrap: 'anywhere' }}>
                                                 {Array.isArray(skill.skills) ? skill.skills.join(', ') : skill.skills}
                                             </span>
                                         </div>
@@ -279,7 +331,7 @@ const AmanGuptaDynamicResume = ({ data, scale = 1 }) => {
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                                     {education.map((edu, i) => (
                                         <div key={i}>
-                                            <h3 style={{ fontWeight: 700, fontSize: 11, lineHeight: 1.4, margin: 0 }}>{edu.degree}</h3>
+                                            <h3 style={{ fontWeight: 700, fontSize: 11, lineHeight: 1.4, margin: 0, overflowWrap: 'anywhere' }}>{edu.degree}</h3>
                                             <p style={{ fontSize: 10.5, color: '#0891b2', fontWeight: 700, margin: '3px 0 0' }}>{edu.institution}</p>
                                             <p style={{ fontSize: 10, color: '#64748b', margin: '2px 0 0' }}>
                                                 {edu.startDate} — {edu.endDate}
@@ -292,7 +344,7 @@ const AmanGuptaDynamicResume = ({ data, scale = 1 }) => {
                                                     {(edu.bullets || []).map((b, idx) => (
                                                         <div key={idx} style={{ display: 'flex', gap: 5, fontSize: 10, color: '#475569', alignItems: 'flex-start', marginBottom: 2 }}>
                                                             <CheckCircle size={10} color="#06b6d4" style={{ flexShrink: 0, marginTop: 1 }} />
-                                                            <span dangerouslySetInnerHTML={{ __html: b }} />
+                                                            <span style={{ overflowWrap: 'anywhere' }} dangerouslySetInnerHTML={{ __html: b }} />
                                                         </div>
                                                     ))}
                                                 </div>

@@ -5,6 +5,7 @@ import { matchPath, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
     Pages,
+    CareerArenaPages,
     NextPages,
     ProfilePlace,
     SettingPlace,
@@ -26,6 +27,8 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
 
     const [showSidebar, setShowSidebar] = useState(false);
     const [showProfile, setShowProfile] = useState(false);
+    const [isCareerArenaOpen, setIsCareerArenaOpen] = useState(false);
+    const [isTeamsProjectsOpen, setIsTeamsProjectsOpen] = useState(false);
     const [open, setOpen] = useState(false);
     const [activePage, setActivePage] = useState("Dashboard");
     const sidebarRef = useRef(null);
@@ -155,6 +158,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
     }
     const allPages = [
         ...Pages,
+        ...CareerArenaPages,
         ...NextPages,
         ...ProfilePlace,
         ...SettingPlace,
@@ -274,26 +278,138 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                 </button>
                                             ))}
 
+                                            {/* Career Arena Dropdown */}
+                                            <div>
+                                                <button
+                                                    onClick={() => setIsCareerArenaOpen(!isCareerArenaOpen)}
+                                                    className={`group relative flex items-center justify-between py-2.5 px-4 w-full text-left text-white hover:text-white hover:bg-white/5 rounded-l-xl`}
+                                                >
+                                                    <div className="flex items-center gap-3">
+                                                        <span className="w-1 h-6 rounded-md transition-all duration-200 bg-transparent"></span>
+                                                        <span className="font-medium font-normal">
+                                                            {/* Career Arena Icon */}
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 15 15">
+                                                                <path fill="#fff" d="M7 1v4.01c-2.83.094-4.998.957-5 1.99v4.5c0 1.105 2.462 2 5.5 2s5.5-.895 5.5-2V7c-.002-1.033-2.17-1.896-5-1.99v-.947l3-1.313zM3 8.147c.515.267 1.201.484 2 .632v2.967c-1.205-.269-2-.726-2-1.246zm9 .001V10.5c0 .52-.795.977-2 1.246V8.781c.799-.148 1.485-.366 2-.633m-6 .774a14.7 14.7 0 0 0 3 .002v2.984c-.471.056-.971.092-1.5.092s-1.029-.036-1.5-.092z"></path>
+                                                            </svg>
+                                                        </span>
+                                                        <span className="font-medium font-normal">Career Arena</span>
+                                                    </div>
+                                                    <svg
+                                                        xmlns="http://www.w3.org/2000/svg"
+                                                        className={`h-4 w-4 transition-transform duration-300 ${isCareerArenaOpen ? "rotate-180" : ""}`}
+                                                        fill="none"
+                                                        viewBox="0 0 24 24"
+                                                        stroke="currentColor"
+                                                    >
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                                    </svg>
+                                                </button>
+                                                
+                                                {/* Dropdown Items */}
+                                                <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isCareerArenaOpen ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
+                                                    <div className="pl-4 mt-1 space-y-1">
+                                                        {CareerArenaPages.map((item) => (
+                                                            item.name === "Career Profile" ? (
+                                                                <button
+                                                                    key={item.id}
+                                                                    onClick={() => {
+                                                                        setActivePage(item.name); closeSidebar(); navigate(`/app${item.path}`)
+                                                                    }}
+                                                                    className={`group relative flex items-center gap-3 py-2 px-4 w-full text-left text-sm ${activePage === item.name
+                                                                        ? "bg-gradient-to-r from-gray-600/20 to-gray-500/10 rounded-l-xl text-white "
+                                                                        : "text-gray-300 hover:text-white hover:bg-white/5 rounded-l-xl"
+                                                                        }`}
+                                                                >
+                                                                    <span className={`w-1 h-4 rounded-md transition-all duration-200 ${activePage === item.name ? "bg-blue-400" : "bg-transparent "}`}></span>
+                                                                    <span className="flex items-center justify-center opacity-80">
+                                                                        {item.icon}
+                                                                    </span>
+                                                                    <span className={`transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
+                                                                        {item.name}
+                                                                    </span>
+                                                                </button>
+                                                            ) : (
+                                                                <div
+                                                                    key={item.id}
+                                                                    className={`group relative flex items-center justify-between py-2 px-4 w-full text-left text-sm text-gray-500 cursor-not-allowed`}
+                                                                >
+                                                                    <div className="flex items-center gap-3">
+                                                                        <span className={`w-1 h-4 rounded-md transition-all duration-200 bg-transparent `}></span>
+                                                                        <span className="flex items-center justify-center opacity-50">
+                                                                            {item.icon}
+                                                                        </span>
+                                                                        <span className={`transition-all duration-200 font-normal opacity-70`}>
+                                                                            {item.name}
+                                                                        </span>
+                                                                    </div>
+                                                                    <div className="flex items-center">
+                                                                        <span className="flex items-center gap-1.5 text-[10px] font-semibold text-orange-500 bg-orange-500/10 px-2 py-0.5 rounded-full whitespace-nowrap">
+                                                                            Coming soon
+                                                                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-80"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            )
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                         </nav>
                                         <nav className="p-1 space-y-1 border-b mb-5 pb-5 border-secondary">
-                                            {NextPages.map((item, index) => (
+                                            {/* Teams & Projects Dropdown */}
+                                            <div>
                                                 <button
-                                                    key={item.id}
-                                                    onClick={() => { setActivePage(item.name); closeSidebar(); navigate(`/app/${item.path}`) }}
-                                                    className={`group relative flex items-center gap-3 py-2.5 px-4 w-full text-left ${activePage === item.name ? "bg-gradient-to-r from-gray-600/20 to-gray-500/10 rounded-l-xl text-white " : "text-white hover:text-white hover:bg-white/5 rounded-l-xl"}`}
+                                                    onClick={() => setIsTeamsProjectsOpen(!isTeamsProjectsOpen)}
+                                                    className={`group relative flex items-center justify-between py-2.5 px-4 w-full text-left text-white hover:text-white hover:bg-white/5 rounded-l-xl`}
                                                 >
-
-                                                    <span className={`w-1 h-6 rounded-md transition-all duration-200 ${activePage === item.name ? "bg-pink-400" : "bg-transparent "} `}></span>
-
-                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
-                                                        {item.icon}
-                                                    </span>
-                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
-                                                        {item.name}
-                                                    </span>
+                                                    <div className="flex items-center gap-3">
+                                                        <span className="w-1 h-6 rounded-md transition-all duration-200 bg-transparent"></span>
+                                                        <span className="font-medium font-normal">
+                                                            {/* Teams & Projects Icon */}
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+                                                                <path fill="currentColor" d="M12 10a4 4 0 1 0 0-8a4 4 0 0 0 0 8m-6.5 3a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5M21 10.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0m-9 .5a5 5 0 0 1 5 5v6H7v-6a5 5 0 0 1 5-5m-7 5c0-.693.1-1.362.288-1.994l-.17.014A3.5 3.5 0 0 0 2 17.5V22h3zm17 6v-4.5a3.5 3.5 0 0 0-3.288-3.494c.187.632.288 1.301.288 1.994v6z"></path>
+                                                            </svg>
+                                                        </span>
+                                                        <span className="font-medium font-normal">Teams & Projects</span>
+                                                    </div>
+                                                    <svg
+                                                        xmlns="http://www.w3.org/2000/svg"
+                                                        className={`h-4 w-4 transition-transform duration-300 ${isTeamsProjectsOpen ? "rotate-180" : ""}`}
+                                                        fill="none"
+                                                        viewBox="0 0 24 24"
+                                                        stroke="currentColor"
+                                                    >
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                                    </svg>
                                                 </button>
-                                            ))}
-
+                                                
+                                                {/* Dropdown Items */}
+                                                <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isTeamsProjectsOpen ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
+                                                    <div className="pl-4 mt-1 space-y-1">
+                                                        {NextPages.map((item) => (
+                                                            <button
+                                                                key={item.id}
+                                                                onClick={() => {
+                                                                    setActivePage(item.name); closeSidebar(); navigate(`/app${item.path}`)
+                                                                }}
+                                                                className={`group relative flex items-center gap-3 py-2 px-4 w-full text-left text-sm ${activePage === item.name
+                                                                    ? "bg-gradient-to-r from-gray-600/20 to-gray-500/10 rounded-l-xl text-white "
+                                                                    : "text-gray-300 hover:text-white hover:bg-white/5 rounded-l-xl"
+                                                                    }`}
+                                                            >
+                                                                <span className={`w-1 h-4 rounded-md transition-all duration-200 ${activePage === item.name ? "bg-pink-400" : "bg-transparent "}`}></span>
+                                                                <span className="flex items-center justify-center opacity-80">
+                                                                    {item.icon}
+                                                                </span>
+                                                                <span className={`transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
+                                                                    {item.name}
+                                                                </span>
+                                                            </button>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </nav>
                                     </div>
 

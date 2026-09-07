@@ -15,6 +15,7 @@ import Toast from '../Toast';
 import { AnimatePresence, motion } from "framer-motion";
 import { setRes } from "@/utils/resStore";
 import CTA from "../CTA";
+import Preview from "../Preview";
 
 // ─── tiny hook ────────────────────────────────────────────────────────────────
 function useIntersectionObserver(options = {}) {
@@ -169,33 +170,6 @@ const SocialField = ({ icon, id, value, placeholder, onChange }) => (
     </div>
 );
 
-// ─── check item ───────────────────────────────────────────────────────────────
-const CheckItem = ({ done, label }) => (
-    <div className={`flex items-center gap-2 text-[11px] transition-colors duration-300 ${done ? "text-emerald-600" : "text-slate-400"}`}>
-        <div className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center flex-shrink-0 transition-all duration-300
-                     ${done ? "bg-emerald-500 border-emerald-500" : "border-slate-300"}`}>
-            {done && (
-                <svg width="7" height="7" viewBox="0 0 12 12" fill="none">
-                    <path d="M2 6l3 3 5-5" stroke="white" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-            )}
-        </div>
-        {label}
-    </div>
-);
-
-// ─── tip item ─────────────────────────────────────────────────────────────────
-const TipItem = ({ emoji, title, body }) => (
-    <div className="flex gap-3 py-3 bg-base-100 p-5 rounded-xl mb-2 border border-slate-700">
-        <div className="w-8 h-8 border border-slate-700 rounded-lg bg-base-100 flex items-center justify-center flex-shrink-0 text-sm">
-            {emoji}
-        </div>
-        <p className="text-xs text-slate-500 leading-relaxed">
-            <span className="text-slate-800 font-semibold">{title}: </span>
-            {body}
-        </p>
-    </div>
-);
 
 // ─── main component ───────────────────────────────────────────────────────────
 const StartHeader = ({ data }) => {
@@ -204,8 +178,7 @@ const StartHeader = ({ data }) => {
     const location = useLocation();
 
     const resData = useSelector((state) => state.res);
-
-    let resumeData = resData || location.state?.resumeData || {};
+    let resumeData = { ...(resData || {}), ...(location.state?.resumeData || {}) };
     // const data = resumeData?.header || {};
 
     const dispatch = useDispatch();
@@ -226,32 +199,40 @@ const StartHeader = ({ data }) => {
         }
     }
     const header = resData?.header;
+    // Track whether the form has been seeded from API/Redux data.
+    // We only want to seed once — not on every re-render of `user` or `header`.
+    const hasInitialized = useRef(false);
+
     const [form, setForm] = useState({
-        fname: header?.fname || data?.fname || `${user.firstName}`,
-        lname: header?.lname || data?.lname || `${user.lastName}`,
-        summaryTitle: header?.summaryTitle || data?.summaryTitle || `${user.profession}`,
-        email: header?.email || data?.email || `${user.gmail}`,
+        fname: header?.fname || data?.fname || `${user.firstName || ""}`,
+        lname: header?.lname || data?.lname || `${user.lastName || ""}`,
+        summaryTitle: header?.summaryTitle || data?.summaryTitle || `${user.profession || ""}`,
+        email: header?.email || data?.email || `${user.gmail || ""}`,
         phone: header?.phone || data?.phone || "",
         location: header?.location || data?.location || "",
         pincode: header?.pincode || data?.pincode || "",
         linkedin: header?.linkedin || data?.linkedin || "",
         github: header?.github || data?.github || "",
         portfolio: header?.portfolio || data?.portfolio || "",
-
     });
 
+    // Fetch from API only if Redux store has no header data yet.
     useEffect(() => {
         if (!resData?.header) {
             getResumeIfExist();
         }
     }, [resData?.header]);
+
+    // Seed the form from Redux once, after the API fetch completes.
+    // Does NOT re-run when `user` changes (which would wipe unsaved edits).
     useEffect(() => {
-        if (header) {
+        if (header && !hasInitialized.current) {
+            hasInitialized.current = true;
             setForm({
-                fname: header?.fname || data?.fname || user.firstName,
-                lname: header?.lname || data?.lname || user.lastName,
-                summaryTitle: header?.summaryTitle || data?.summaryTitle || user.profession,
-                email: header?.email || data?.email || user.gmail,
+                fname: header?.fname || data?.fname || user.firstName || "",
+                lname: header?.lname || data?.lname || user.lastName || "",
+                summaryTitle: header?.summaryTitle || data?.summaryTitle || user.profession || "",
+                email: header?.email || data?.email || user.gmail || "",
                 phone: header?.phone || data?.phone || "",
                 location: header?.location || data?.location || "",
                 pincode: header?.pincode || data?.pincode || "",
@@ -260,7 +241,7 @@ const StartHeader = ({ data }) => {
                 portfolio: header?.portfolio || data?.portfolio || "",
             });
         }
-    }, [header, data, user]);
+    }, [header]);
 
 
     const [activeTab, setActiveTab] = useState("preview"); // preview | tips | score
@@ -291,6 +272,15 @@ const StartHeader = ({ data }) => {
         { key: "github", done: !!form.github, label: "GitHub linked" },
     ];
     const score = Math.round((checks.filter((c) => c.done).length / checks.length) * 100);
+
+    const tips = [
+        { emoji: <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#ffffff" d="M12 13L2 6.76V6c0-1.11.89-2 2-2h16a2 2 0 0 1 2 2v.75zm10 5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.11l2 1.25V18h16v-7.64l2-1.25z"></path></svg>, title: "Professional email", body: "Use name.work@gmail.com — avoid nicknames or random numbers." },
+        { emoji: <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 48 48"><g fill="none"><rect width={38} height={38} x={5} y={5} stroke="#ffffff" strokeWidth={4} rx={3}></rect><path fill="#ffffff" stroke="#ffffff" strokeLinecap="round" strokeLinejoin="round" strokeWidth={4} d="M11 12h8v24h-8zm14 0h12v6H25z"></path><circle cx={25} cy={24} r={2} fill="#ffffff"></circle><circle cx={25} cy={30} r={2} fill="#ffffff"></circle><circle cx={25} cy={36} r={2} fill="#ffffff"></circle><circle cx={31} cy={24} r={2} fill="#ffffff"></circle><circle cx={31} cy={30} r={2} fill="#ffffff"></circle><circle cx={31} cy={36} r={2} fill="#ffffff"></circle><circle cx={37} cy={24} r={2} fill="#ffffff"></circle><circle cx={37} cy={30} r={2} fill="#ffffff"></circle><circle cx={37} cy={36} r={2} fill="#ffffff"></circle></g></svg>, title: "Country code", body: "Always include +91 (or your code) for international recruiters." },
+        { emoji: <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#ffffff" d="M12 2c-4.41 0-8 3.59-8 8c-.03 6.44 7.12 11.6 7.42 11.82c.17.12.38.19.58.19s.41-.06.58-.19c.3-.22 7.45-5.37 7.42-11.82c0-4.41-3.59-8-8-8m0 12c-2.21 0-4-1.79-4-4s1.79-4 4-4s4 1.79 4 4s-1.79 4-4 4"></path></svg>, title: "City only", body: "List city and country — a full street address wastes prime resume space." },
+        { emoji: <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#ffffff" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z"></path></svg>, title: "LinkedIn URL", body: "Customise your URL (linkedin.com/in/yourname) for a cleaner link." },
+        { emoji: <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#ffffff" d="M8.813 11.612c.457-.38.918-.38 1.386.011l.108.098l4.986 4.986l.094.083a1 1 0 0 0 1.403-1.403l-.083-.094L15.415 14l.292-.293l.106-.095c.457-.38.918-.38 1.386.011l.108.098l4.674 4.675a4 4 0 0 1-3.775 3.599L18 22H6a4 4 0 0 1-3.98-3.603l6.687-6.69zM18 2a4 4 0 0 1 3.995 3.8L22 6v9.585l-3.293-3.292l-.15-.137c-1.256-1.095-2.85-1.097-4.096-.017l-.154.14l-.307.306l-2.293-2.292l-.15-.137c-1.256-1.095-2.85-1.097-4.096-.017l-.154.14L2 15.585V6a4 4 0 0 1 3.8-3.995L6 2zm-2.99 5l-.127.007a1 1 0 0 0 0 1.986L15 9l.127-.007a1 1 0 0 0 0-1.986z"></path></svg>, title: "Photo", body: "In India, a professional headshot is generally expected by recruiters." },
+        { emoji: <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 32 32"><path fill="#ffffff" d="M28 10h-6V6a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V12a2 2 0 0 0-2-2M12 6h8v4h-8ZM4 26V12h24v14Z"></path></svg>, title: "Portfolio", body: "Link your portfolio or GitHub — it adds credibility for tech roles." },
+    ];
 
     resumeData = {
 
@@ -378,7 +368,7 @@ const StartHeader = ({ data }) => {
     const [globalProfileLoading, setGlobalProfileLoading] = useState(false);
 
     return (
-        <div className="min-h-[calc(100vh-4rem)] w-screen flex items-start justify-center p-4 md:p-6 bg-base-100">
+        <div className="h-full box-border w-full flex flex-col p-0 pt-3 bg-base-100 overflow-hidden">
             {globalProfileLoading && <div className='fixed bg-black/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
                 <motion.svg
                     animate={{
@@ -404,7 +394,7 @@ const StartHeader = ({ data }) => {
                 </motion.svg>
             </div>}
             <ToastContainer toasts={toasts} removeToast={removeToast} />
-            <div className="w-full bg-base-100 rounded-3xl border border-slate-700 overflow-hidden " >
+            <div className="w-full flex flex-col flex-1 min-h-0 bg-base-100 rounded-3xl border border-slate-700 overflow-hidden" >
 
                 {/* ── top bar ── */}
                 <div className="flex flex-col min-[480px]:flex-row items-center justify-around min-[480px]:justify-center gap-5 min-[480px]:gap-3 bg-base-200 px-2 py-3.5 border-b border-slate-700 sm:px-5">
@@ -442,10 +432,10 @@ const StartHeader = ({ data }) => {
                 </div>
 
                 {/* ── body ── */}
-                <div className={`grid transition-all duration-500 ${sidebarOpen ? "lg:grid-cols-[1fr_500px]" : "grid-cols-1"}`}>
+                <div className={`grid transition-all duration-500 flex-1 min-h-0 overflow-hidden ${sidebarOpen ? "lg:grid-cols-[1fr_500px]" : "grid-cols-1"}`}>
 
                     {/* ── LEFT: form ── */}
-                    <div className="p-6 md:p-10 border border-slate-700">
+                    <div className="p-6 md:p-10 border border-slate-700 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none]">
                         <Header index={0} />
 
                         {/* avatar + name row */}
@@ -582,172 +572,14 @@ const StartHeader = ({ data }) => {
 
                     {/* ── RIGHT: sidebar ── */}
                     {sidebarOpen && (
-                        <div className="flex flex-col bg-base-200 border-t-0 border-slate-700">
-                            {/* tabs */}
-                            <div className="flex border-b border-slate-900">
-                                {["preview", "tips", "score"].map((tab) => (
-                                    <button
-                                        key={tab}
-                                        onClick={() => setActiveTab(tab)}
-                                        className={`flex-1 py-3.5 text-lg font-semibold capitalize transition-all duration-200 border-b-2
-                                ${activeTab === tab
-                                                ? "text-secondary-content border-secondary-content bg-base-100"
-                                                : "text-info border-transparent hover:text-white"}`}
-                                    >
-                                        {tab}
-                                    </button>
-                                ))}
-                            </div>
-
-                            {/* ── PREVIEW tab ── */}
-                            {activeTab === "preview" && (
-                                <div
-                                    className="
-                            relative
-                            flex
-                            items-start
-                            justify-center
-                            rounded-xl
-                            overflow-hidden
-                            bg-white
-                            shadow-2xl
-                            border
-                            border-slate-200
-                            transition-all
-                            duration-500
-py-1
-                            "
-                                >
-                                    {/* Resume Scaling Wrapper */}
-
-
-
-                                    <div style={{
-                                        position: "relative",
-                                        width: "100%",
-                                        overflow: "hidden",
-                                        clipPath: "inset(0 0 0 0)",          // bulletproof clip
-                                        background: "oklch(95% 0.038 75.164)",
-                                        aspectRatio: "1/1.41",
-                                    }}>
-                                        {/* ✅ No hardcoded width, no transform scale — A4Wrapper handles everything */}
-                                        <div
-                                            style={{
-                                                position: "absolute",
-                                                top: 0, left: 0, right: 0,
-                                                pointerEvents: "none",
-                                                userSelect: "none",
-                                                transformOrigin: "top center",
-
-                                                transition: "transform 0.5s cubic-bezier(.4,0,.2,1)",
-                                            }}
-                                        >
-                                            <Temp1 data={resumeData} />
-                                        </div>
-
-                                        {/* Hover overlay CTA — unchanged */}
-                                        <div style={{
-                                            position: "absolute", inset: 0,
-                                            display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12,
-                                            // background: `linear-gradient(160deg, ${item.color}18 0%, ${item.color}50 100%)`,
-
-                                            transition: "opacity 0.3s ease",
-                                        }}>
-                                            <button
-                                                style={{
-                                                    padding: "10px 28px",
-                                                    borderRadius: "var(--radius-field, 0.5rem)",
-                                                    fontWeight: 800, fontSize: 13, color: "#fff",
-                                                    // background: item.color,
-                                                    border: "none", cursor: "pointer",
-
-                                                    transition: "transform 0.35s cubic-bezier(.4,0,.2,1) 0.05s",
-                                                    letterSpacing: "0.02em",
-                                                    fontFamily: "'DM Sans', sans-serif",
-                                                }}
-                                            // onClick={() => onSelect(item)}
-                                            >
-                                                Use This Template
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            )}
-
-                            {/* ── TIPS tab ── */}
-                            {activeTab === "tips" && (
-                                <div className="p-4 overflow-y-auto ">
-                                    <TipItem emoji={<svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24">
-                                        <path fill="#ffffff" d="M12 13L2 6.76V6c0-1.11.89-2 2-2h16a2 2 0 0 1 2 2v.75zm10 5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.11l2 1.25V18h16v-7.64l2-1.25z"></path>
-                                    </svg>} title="Professional email" body="Use name.work@gmail.com — avoid nicknames or random numbers." />
-                                    <TipItem emoji={<svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 48 48">
-                                        <g fill="none">
-                                            <rect width={38} height={38} x={5} y={5} stroke="#ffffff" strokeWidth={4} rx={3}></rect>
-                                            <path fill="#ffffff" stroke="#ffffff" strokeLinecap="round" strokeLinejoin="round" strokeWidth={4} d="M11 12h8v24h-8zm14 0h12v6H25z"></path>
-                                            <circle cx={25} cy={24} r={2} fill="#ffffff"></circle>
-                                            <circle cx={25} cy={30} r={2} fill="#ffffff"></circle>
-                                            <circle cx={25} cy={36} r={2} fill="#ffffff"></circle>
-                                            <circle cx={31} cy={24} r={2} fill="#ffffff"></circle>
-                                            <circle cx={31} cy={30} r={2} fill="#ffffff"></circle>
-                                            <circle cx={31} cy={36} r={2} fill="#ffffff"></circle>
-                                            <circle cx={37} cy={24} r={2} fill="#ffffff"></circle>
-                                            <circle cx={37} cy={30} r={2} fill="#ffffff"></circle>
-                                            <circle cx={37} cy={36} r={2} fill="#ffffff"></circle>
-                                        </g>
-                                    </svg>} title="Country code" body="Always include +91 (or your code) for international recruiters." />
-                                    <TipItem emoji={<svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24">
-                                        <path fill="#ffffff" d="M12 2c-4.41 0-8 3.59-8 8c-.03 6.44 7.12 11.6 7.42 11.82c.17.12.38.19.58.19s.41-.06.58-.19c.3-.22 7.45-5.37 7.42-11.82c0-4.41-3.59-8-8-8m0 12c-2.21 0-4-1.79-4-4s1.79-4 4-4s4 1.79 4 4s-1.79 4-4 4"></path>
-                                    </svg>} title="City only" body="List city and country — a full street address wastes prime resume space." />
-                                    <TipItem emoji={<svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24">
-                                        <path fill="#ffffff" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z"></path>
-                                    </svg>} title="LinkedIn URL" body="Customise your URL (linkedin.com/in/yourname) for a cleaner link." />
-                                    <TipItem emoji={<svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24">
-                                        <path fill="#ffffff" d="M8.813 11.612c.457-.38.918-.38 1.386.011l.108.098l4.986 4.986l.094.083a1 1 0 0 0 1.403-1.403l-.083-.094L15.415 14l.292-.293l.106-.095c.457-.38.918-.38 1.386.011l.108.098l4.674 4.675a4 4 0 0 1-3.775 3.599L18 22H6a4 4 0 0 1-3.98-3.603l6.687-6.69zM18 2a4 4 0 0 1 3.995 3.8L22 6v9.585l-3.293-3.292l-.15-.137c-1.256-1.095-2.85-1.097-4.096-.017l-.154.14l-.307.306l-2.293-2.292l-.15-.137c-1.256-1.095-2.85-1.097-4.096-.017l-.154.14L2 15.585V6a4 4 0 0 1 3.8-3.995L6 2zm-2.99 5l-.127.007a1 1 0 0 0 0 1.986L15 9l.127-.007a1 1 0 0 0 0-1.986z"></path>
-                                    </svg>} title="Photo" body="In India, a professional headshot is generally expected by recruiters." />
-                                    <TipItem emoji={<svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 32 32">
-                                        <path fill="#ffffff" d="M28 10h-6V6a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V12a2 2 0 0 0-2-2M12 6h8v4h-8ZM4 26V12h24v14Z"></path>
-                                    </svg>} title="Portfolio" body="Link your portfolio or GitHub — it adds credibility for tech roles." />
-                                </div>
-                            )}
-
-                            {/* ── SCORE tab ── */}
-                            {activeTab === "score" && (
-                                <div className="p-4 overflow-y-auto">
-                                    <div className="bg-white rounded-2xl border border-slate-100 p-5">
-                                        <div className="flex items-center justify-between mb-3">
-                                            <p className="text-xs font-semibold text-slate-500">Header completeness</p>
-                                            <p
-                                                className="text-sm font-black"
-                                                style={{ color: score >= 80 ? "#10B981" : score >= 50 ? "#F59E0B" : "#EF4444" }}
-                                            >
-                                                {score}%
-                                            </p>
-                                        </div>
-                                        {/* bar */}
-                                        <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden mb-4">
-                                            <div
-                                                className="h-full rounded-full transition-all duration-500"
-                                                style={{
-                                                    width: `${score}%`,
-                                                    background: score >= 80
-                                                        ? "linear-gradient(90deg,#7C3AED,#10B981)"
-                                                        : score >= 50
-                                                            ? "linear-gradient(90deg,#7C3AED,#F59E0B)"
-                                                            : "#EF4444",
-                                                }}
-                                            />
-                                        </div>
-                                        {/* checklist */}
-                                        <div className="flex flex-col gap-2.5">
-                                            {checks.map((c) => (
-                                                <CheckItem key={c.key} done={c.done} label={c.label} />
-                                            ))}
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
+                        <Preview 
+                            resumeData={resumeData} 
+                            activeTab={activeTab} 
+                            setActiveTab={setActiveTab} 
+                            tips={tips}
+                            score={score}
+                            checks={checks}
+                        />
                     )}
                 </div>
 
