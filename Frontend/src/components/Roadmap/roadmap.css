@@ -1,0 +1,171 @@
+/* Roadmap Canvas & Shell Styles */
+.shastra-roadmap-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background-color: #FAFAFA;
+    position: relative;
+    overflow: hidden;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Light theme for the canvas to match the modern/clean aesthetic of roadmap.sh */
+.shastra-roadmap-canvas {
+    flex: 1;
+    background-color: #FAFAFA;
+    background-image: 
+        radial-gradient(#E5E7EB 1px, transparent 1px),
+        radial-gradient(#E5E7EB 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+}
+
+.shastra-roadmap-header {
+    padding: 1.5rem 2rem;
+    background-color: #ffffff;
+    border-bottom: 1px solid #F3F4F6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+
+.shastra-roadmap-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.shastra-roadmap-header p {
+    font-size: 0.875rem;
+    color: #6B7280;
+    margin-top: 0.25rem;
+}
+
+/* React Flow Overrides */
+.react-flow__node {
+    /* Base for our custom nodes */
+    cursor: grab;
+}
+
+.react-flow__node:active {
+    cursor: grabbing;
+}
+
+/* Hide default handles unless hovering (optional, but keeps it clean) */
+.react-flow__handle {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.react-flow__node:hover .react-flow__handle {
+    opacity: 1;
+}
+
+/* Custom MiniMap styles */
+.react-flow__minimap {
+    background-color: #ffffff;
+    border: 1px solid #E5E7EB;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.react-flow__minimap-mask {
+    fill: rgba(243, 244, 246, 0.7);
+}
+
+/* Controls / Toolbar */
+.shastra-roadmap-toolbar {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    gap: 0.5rem;
+    z-index: 10;
+}
+
+.shastra-roadmap-toolbar button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: #ffffff;
+    border: 1px solid #E5E7EB;
+    border-radius: 0.375rem;
+    color: #4B5563;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+}
+
+.shastra-roadmap-toolbar button:hover {
+    background-color: #F9FAFB;
+    color: #111827;
+    border-color: #D1D5DB;
+}
+
+/* Legend */
+.shastra-roadmap-legend {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    background-color: #ffffff;
+    border: 1px solid #E5E7EB;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    width: 240px;
+}
+
+/* Detail Panel (Drawer) */
+.shastra-roadmap-detail-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 400px;
+    background-color: #ffffff;
+    border-left: 1px solid #E5E7EB;
+    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.05);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shastra-roadmap-detail-panel.open {
+    transform: translateX(0);
+}
+
+.detail-panel-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #F3F4F6;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.detail-panel-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+}
+
+/* Animations */
+@keyframes pulse-subtle {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.1);
+    }
+}
+
+.animate-pulse-subtle {
+    animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

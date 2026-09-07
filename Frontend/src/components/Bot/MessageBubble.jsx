@@ -28,6 +28,7 @@ import DiagramBlock from "./blocks/DiagramBlock";
 import TerminalBlock from "./blocks/TerminalBlock";
 import DiffBlock from "./blocks/DiffBlock";
 import FileTreeBlock from "./blocks/FileTreeBlock";
+import { RoadmapShell } from "../../components/Roadmap";
 import AlertBlock from "./blocks/AlertBlock";
 import PromptBlock from "./blocks/PromptBlock";
 import TechnicalTable from "./blocks/TechnicalTable";
@@ -409,12 +410,18 @@ const MessageBubble = React.memo(function MessageBubble({
             </div>
 
             {/* Message Canvas */}
-            <div className="w-full pl-1 sm:pl-11 text-[14.5px] sm:text-[15.5px] leading-7 text-zinc-200 selection:bg-purple-500/30 font-normal">
+            <div className={`w-full pl-1 sm:pl-11 font-normal ${isRoadmap ? '' : 'text-[14.5px] sm:text-[15.5px] leading-7 text-zinc-200 selection:bg-purple-500/30'}`}>
                 {isThinking ? (
                     <ShastraThinking />
+                ) : isRoadmap ? (
+                    <div className="w-full h-[600px] mt-2 mb-4 rounded-xl overflow-hidden border border-white/10 relative shadow-lg">
+                        <div className="absolute inset-0 text-gray-900">
+                            <RoadmapShell markdownData={message.text || ""} />
+                        </div>
+                    </div>
                 ) : (
                     <div className="space-y-3">
-                        <div className={`codeSarthi-markdown-prose ${isRoadmap ? 'codeSarthi-roadmap-layout' : ''}`}>
+                        <div className="codeSarthi-markdown-prose">
                             <ReactMarkdown
                                 remarkPlugins={[remarkGfm, remarkBreaks]}
                                 components={markdownComponents}

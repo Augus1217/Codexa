@@ -29,6 +29,8 @@ import {
   ListChecks,
 } from "lucide-react";
 
+import { RoadmapShell } from "../../../components/Roadmap";
+
 /* ------------------------------------------------------------------ */
 /*  Design tokens (kept local so the file stays drop-in portable)      */
 /* ------------------------------------------------------------------ */
@@ -420,19 +422,31 @@ function RoadmapColumn({ title, items }) {
   );
 }
 
-function RoadmapSection({ thirtyDay, sixtyDay, ninetyDay }) {
+function RoadmapSection({ thirtyDay, sixtyDay, ninetyDay, quickWins, portfolioGaps, overallScore }) {
+  // Combine all the plan items back into the expected Growth Plan format
+  const roadmapData = {
+    thirtyDayPlan: thirtyDay,
+    sixtyDayPlan: sixtyDay,
+    ninetyDayPlan: ninetyDay,
+    quickWinsToday: quickWins,
+    portfolioGaps: portfolioGaps,
+    overallReadinessScore: overallScore
+  };
+
   return (
     <Section>
       <SectionTitle
         icon={Compass}
-        eyebrow="Plan"
-        title="30 / 60 / 90 Day Roadmap"
-        subtitle="A phased path from where you are to where you're ready."
+        eyebrow="Interactive Plan"
+        title="Your Readiness Roadmap"
+        subtitle="A visual progression from where you are to where you're ready."
       />
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
-        <RoadmapColumn title="30 Days" items={thirtyDay} />
-        <RoadmapColumn title="60 Days" items={sixtyDay} />
-        <RoadmapColumn title="90 Days" items={ninetyDay} />
+      
+      {/* Container for the roadmap canvas */}
+      <div className="w-full h-[800px] mt-8 rounded-3xl overflow-hidden border border-white/10 bg-[#FAFAFA] relative shadow-2xl ring-1 ring-white/5">
+        <div className="absolute inset-0 text-gray-900">
+          <RoadmapShell jsonData={roadmapData} />
+        </div>
       </div>
     </Section>
   );
@@ -724,7 +738,14 @@ export default function GrowthDashboard({ growthData }) {
       <main className="relative">
         <ReadinessHero overall={overall} />
         <QuickWinsSection items={quickWins} />
-        <RoadmapSection thirtyDay={thirtyDay} sixtyDay={sixtyDay} ninetyDay={ninetyDay} />
+        <RoadmapSection 
+          thirtyDay={thirtyDay} 
+          sixtyDay={sixtyDay} 
+          ninetyDay={ninetyDay} 
+          quickWins={quickWins}
+          portfolioGaps={portfolioGaps}
+          overallScore={overall}
+        />
         <InterviewPrepSection items={interviewPrep} />
         <PortfolioGapSection items={portfolioGaps} />
         <CertificationSection items={certifications} />
