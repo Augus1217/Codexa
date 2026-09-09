@@ -5,6 +5,7 @@ const VerificationResult = require('../models/verificationResult');
 const { collectEvidencePackage } = require('../services/evidencePackageService');
 const { verifyEvidence } = require('../services/verificationEngine');
 const { dispatchEvent } = require('../services/notificationDispatcher');
+const { handleVerificationVerdict } = require('../services/verificationLifecycleService');
 
 // Initialize the worker
 const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
@@ -138,12 +139,8 @@ const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
 
         await submission.save();
 
-        // 9. Update Issue with the Verification Status
-        const Issue = require('../models/issue');
-        await Issue.findByIdAndUpdate(submission.issueId, {
-            verificationStatus: verdictData.status,
-            lastVerifiedAt: new Date()
-        });
+        // 9. Update Issue with the Verification Status and Log Activity via Lifecycle Service
+        await handleVerificationVerdict(savedResult);
 
         console.log(`[EvidenceCollectorWorker] Verification finished for submission ${submissionId}. Verdict: ${verdictData.verdict || verdictData.status} | Confidence: ${verdictData.confidence} | ${verdictData.stats?.verifiedCount || 0}/${verdictData.stats?.totalCheckpoints || 0} verified | RunID: ${verdictData.verificationRunId}`);
 

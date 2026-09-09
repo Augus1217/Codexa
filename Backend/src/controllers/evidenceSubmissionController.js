@@ -5,6 +5,8 @@ const VerificationContract = require("../models/verificationContract");
 const Repository = require("../models/repository");
 const { Queue } = require('bullmq');
 const { connection } = require('../configs/queue');
+const { processHumanReview } = require('../services/verificationLifecycleService');
+const TeamMember = require('../models/teamMember');
 
 const evidenceQueue = new Queue('evidence-collection', { connection });
 
@@ -189,39 +191,42 @@ exports.runVerification = async (req, res) => {
 exports.resolveSubmission = async (req, res) => {
     try {
         const { issueId, submissionId } = req.params;
-        const { status, note } = req.body; // status could be 'VERIFIED' or 'FAILED'
+        const { status, note } = req.body; 
+        const userId = req.user._id;
 
-        if (!['VERIFIED', 'FAILED'].includes(status)) {
-            return res.status(400).json({ error: "Invalid resolution status" });
-        }
+        let action;
+        if (status === 'VERIFIED') action = 'APPROVE';
+        else if (status === 'FAILED') action = 'OVERRIDE_REJECT';
+        else return res.status(400).json({ error: "Invalid resolution status" });
 
-        const submission = await EvidenceSubmission.findById(submissionId);
+        const submission = await EvidenceSubmission.findById(submissionId).populate('verificationResultId');
         if (!submission) return res.status(404).json({ error: "Submission not found" });
+        if (!submission.verificationResultId) return res.status(400).json({ error: "No verification result found for this submission" });
 
-        submission.status = status;
-        if (!submission.verdictSummary) {
-            submission.verdictSummary = {};
-        }
-        submission.verdictSummary.overallStatus = status;
-        submission.verdictSummary.summary = note || `Manually resolved as ${status} by user.`;
-        
-        await submission.save();
+        const issue = await Issue.findById(issueId).populate('projectId');
+        if (!issue) return res.status(404).json({ error: "Issue not found" });
 
-        // Also update Issue verificationStatus if it was VERIFIED
-        if (status === 'VERIFIED') {
-            await Issue.findByIdAndUpdate(issueId, {
-                verificationStatus: 'VERIFIED',
-                lastVerifiedAt: new Date()
-            });
+        // Authorization check: Project owner or Team admin/leader
+        let isAuthorized = false;
+        if (issue.projectId.createdBy.toString() === userId.toString()) {
+            isAuthorized = true;
+        } else if (issue.teamId) {
+            const teamMember = await TeamMember.findOne({ teamId: issue.teamId, userId });
+            if (teamMember && ['admin', 'leader'].includes(teamMember.role)) {
+                isAuthorized = true;
+            }
         }
 
-        // If there's an associated VerificationResult, we should probably update it too
-        if (submission.verificationResultId) {
-            await VerificationResult.findByIdAndUpdate(submission.verificationResultId, {
-                status: status,
-                summary: submission.verdictSummary.summary
-            });
+        if (!isAuthorized) {
+            return res.status(403).json({ error: "Not authorized to perform human review on this issue." });
         }
+
+        await processHumanReview(
+            submission.verificationResultId._id || submission.verificationResultId,
+            userId,
+            action,
+            note || `Manually marked as ${status} by human reviewer.`
+        );
 
         res.json({ success: true, message: `Submission manually marked as ${status}` });
     } catch (error) {

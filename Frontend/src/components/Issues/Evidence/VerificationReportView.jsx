@@ -43,6 +43,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
     const [selectedCommitSha, setSelectedCommitSha] = useState(null);
     const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'checkpoints' | 'agents' | 'audit_passes'
     const [expandedCheckpoints, setExpandedCheckpoints] = useState(new Set());
+    const [justification, setJustification] = useState('');
 
     useEffect(() => {
         if (submissionId && issueId) {
@@ -73,12 +74,14 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
 
     const handleManualResolve = async (status) => {
         try {
+            const noteText = justification.trim() || `Manually marked as ${status} by human reviewer.`;
             const res = await axios.post(
                 `${BASE_URL}/issues/${issueId}/evidence/${submissionId}/resolve`,
-                { status, note: `Manually marked as ${status} by human reviewer.` },
+                { status, note: noteText },
                 { withCredentials: true }
             );
             if (res.data?.success) {
+                setJustification('');
                 fetchSubmissionDetails();
                 if (onResubmit) onResubmit();
             }
@@ -782,31 +785,60 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                         </div>
 
                         {/* 2.4 FOOTER ACTIONS */}
-                        <div className="p-4 border-t border-white/[0.06] bg-[#0c0c0e] flex items-center justify-between gap-3 shrink-0">
-                            <div className="text-xs text-zinc-500 font-mono">
-                                {isThreeAgent ? 'Three-agent adversarial verification' : 'Evaluated on immutable code version'}
-                                {result?.verificationRunId && ` • ${result.verificationRunId.substring(0, 8)}`}
-                            </div>
-                            
-                            <div className="flex items-center gap-2">
-                                {(submission?.status === 'NEEDS_HUMAN_REVIEW' || submission?.status === 'NEEDS_REVIEW' || submission?.status === 'FAILED' || submission?.status === 'QUEUED' || submission?.status === 'ANALYZING') && (
-                                    <>
+                        <div className="flex flex-col border-t border-white/[0.06] bg-[#0c0c0e] shrink-0">
+                            {(submission?.status === 'NEEDS_HUMAN_REVIEW' || submission?.status === 'NEEDS_REVIEW') && (
+                                <div className="p-4 border-b border-white/[0.06] bg-purple-500/[0.03]">
+                                    <label className="block text-xs font-bold text-purple-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                        <HelpCircle className="w-4 h-4" /> Human Review Required
+                                    </label>
+                                    <textarea
+                                        value={justification}
+                                        onChange={(e) => setJustification(e.target.value)}
+                                        placeholder="Provide justification for approval or rejection..."
+                                        className="w-full bg-[#000000] border border-white/[0.1] rounded-xl px-3.5 py-2.5 text-zinc-200 text-sm focus:outline-none focus:border-purple-500/50 transition-colors min-h-[60px] resize-y mb-3"
+                                    />
+                                    <div className="flex items-center gap-2">
                                         <button
                                             onClick={() => handleManualResolve('FAILED')}
-                                            className="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-bold px-4 py-2 rounded-xl text-xs transition-colors border border-rose-500/20"
-                                            title="Manually override and reject this submission"
+                                            disabled={!justification.trim()}
+                                            className="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-bold px-4 py-2 rounded-xl text-xs transition-colors border border-rose-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
                                         >
-                                            Force Reject
+                                            Reject Submission
                                         </button>
                                         <button
                                             onClick={() => handleManualResolve('VERIFIED')}
-                                            className="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 font-bold px-4 py-2 rounded-xl text-xs transition-colors border border-emerald-500/20"
-                                            title="Manually override and approve this submission"
+                                            disabled={!justification.trim()}
+                                            className="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 font-bold px-4 py-2 rounded-xl text-xs transition-colors border border-emerald-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
                                         >
-                                            Force Verify
+                                            Approve Submission
                                         </button>
-                                    </>
-                                )}
+                                    </div>
+                                </div>
+                            )}
+
+                            <div className="p-4 flex items-center justify-between gap-3">
+                                <div className="text-xs text-zinc-500 font-mono">
+                                    {isThreeAgent ? 'Three-agent adversarial verification' : 'Evaluated on immutable code version'}
+                                    {result?.verificationRunId && ` • ${result.verificationRunId.substring(0, 8)}`}
+                                </div>
+                                
+                                <div className="flex items-center gap-2">
+                                    {(submission?.status === 'FAILED' || submission?.status === 'QUEUED' || submission?.status === 'ANALYZING') && (
+                                        <>
+                                            <button
+                                                onClick={() => handleManualResolve('FAILED')}
+                                                className="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-bold px-4 py-2 rounded-xl text-xs transition-colors border border-rose-500/20"
+                                            >
+                                                Force Reject
+                                            </button>
+                                            <button
+                                                onClick={() => handleManualResolve('VERIFIED')}
+                                                className="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 font-bold px-4 py-2 rounded-xl text-xs transition-colors border border-emerald-500/20"
+                                            >
+                                                Force Verify
+                                            </button>
+                                        </>
+                                    )}
                                 {onResubmit && (
                                     <button
                                         onClick={onResubmit}

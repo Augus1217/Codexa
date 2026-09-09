@@ -128,6 +128,37 @@ async function collectEvidencePackage({ submissionId, issueId, artifacts = [], d
     // Deterministic sort of commits
     commitsEvidence.sort((a, b) => a.sha.localeCompare(b.sha));
 
+    // 4.5 Conditional GitHub Evidence (Phase 2 Section 6)
+    let ciRuns = [];
+    let prs = [];
+    if (repository && repository.owner && repository.name && ['feature', 'problem'].includes(issue.type)) {
+        try {
+            // Fetch workflow runs (limit to 5)
+            const runs = await githubService.getInstallationWorkflowRuns(repository.installationId, repository.owner, repository.name, 5);
+            ciRuns = runs.map(run => ({
+                id: run.id,
+                name: run.name,
+                head_sha: run.head_sha,
+                status: run.status,
+                conclusion: run.conclusion,
+                html_url: run.html_url
+            }));
+
+            // Fetch open PRs (limit to 5)
+            const openPrs = await githubService.getInstallationPullRequests(repository.installationId, repository.owner, repository.name, "open", 5);
+            prs = openPrs.map(pr => ({
+                number: pr.number,
+                title: pr.title,
+                state: pr.state,
+                head_sha: pr.head?.sha,
+                base_sha: pr.base?.sha,
+                html_url: pr.html_url
+            }));
+        } catch (err) {
+            console.warn(`[EvidencePackage] Failed fetching conditional GitHub evidence for ${issue.type}:`, err.message);
+        }
+    }
+
     // 5. Normalize Contract Checkpoints for AI Evaluation
     const normalizedCheckpoints = (contract.checkpoints || []).map((cp, idx) => ({
         id: cp._id ? cp._id.toString() : `cp_${idx + 1}`,
@@ -178,6 +209,8 @@ async function collectEvidencePackage({ submissionId, issueId, artifacts = [], d
             defaultBranch: repository.defaultBranch || 'main'
         } : null,
         commits: commitsEvidence,
+        pullRequests: prs,
+        ciRuns: ciRuns,
         summaryStats: {
             totalCommits: commitsEvidence.length,
             totalFilesChanged: changedFilesSet.size,
