@@ -53,9 +53,9 @@ const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
         submission.evidencePackage = evidencePackage; // Keep for backwards compatibility
         await submission.save();
 
-        // 6. Execute Multi-Pass Verification Engine if not cached
+        // 6. Execute Three-Agent Verification Engine if not cached
         if (!isCached) {
-            console.log(`[EvidenceCollectorWorker] Running multi-pass verification engine for submission ${submissionId}...`);
+            console.log(`[EvidenceCollectorWorker] Running three-agent adversarial verification for submission ${submissionId}...`);
             verdictData = await verifyEvidence(evidencePackage);
         }
 
@@ -70,21 +70,55 @@ const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
                 contractId: submission.contractId,
                 contractVersion: submission.contractVersion,
                 repositoryId: submission.repositoryId,
+
+                // Run identification
+                verificationRunId: verdictData.verificationRunId,
+                inputHash: verdictData.inputHash,
+                policyVersion: verdictData.policyVersion,
+
+                // Model and prompt versions
+                modelVersions: verdictData.modelVersions,
+                promptVersions: verdictData.promptVersions,
+
+                // Core verdict
                 status: verdictData.status,
+                verdict: verdictData.verdict,
                 confidence: verdictData.confidence,
+                confidenceReason: verdictData.confidenceReason,
                 summary: verdictData.summary,
+
+                // Three-agent full outputs (immutable audit trail)
+                claimantAnalysis: verdictData.claimantAnalysis,
+                skepticAnalysis: verdictData.skepticAnalysis,
+                judgeVerdict: verdictData.judgeVerdict,
+
+                // Backward-compatible pass signals
                 pass1_intent: verdictData.pass1_intent,
                 pass2_behavior: verdictData.pass2_behavior,
                 pass3_adversarial: verdictData.pass3_adversarial,
                 pass4_testReality: verdictData.pass4_testReality,
                 pass5_consistency: verdictData.pass5_consistency,
                 pass6_scopeAndRegression: verdictData.pass6_scopeAndRegression,
+
+                // Checkpoint verdicts
                 checkpointVerdicts: verdictData.checkpointVerdicts,
+
+                // Stats and quality
                 stats: verdictData.stats,
-                inputHash: verdictData.inputHash,
-                policyVersion: verdictData.policyVersion,
-                modelVersions: verdictData.modelVersions,
+                qualityMetrics: verdictData.qualityMetrics,
+
+                // Observability
+                agentObservability: verdictData.agentObservability,
+                pipelineDurationMs: verdictData.pipelineDurationMs,
+
+                // Diff handling
+                diffHandling: verdictData.diffHandling,
+
+                // Evidence and blocking
                 evidenceFacts: verdictData.evidenceFacts,
+                blockingIssues: verdictData.blockingIssues,
+                humanReviewRequired: verdictData.humanReviewRequired,
+
                 executedAt: new Date()
             });
             savedResult = await verificationResult.save();
@@ -93,11 +127,12 @@ const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
         // 8. Update Submission with final Verdict
         submission.status = verdictData.status;
         submission.verificationResultId = savedResult._id;
+        submission.verificationRunId = verdictData.verificationRunId;
         submission.verdictSummary = {
             overallStatus: verdictData.status,
             confidence: verdictData.confidence,
-            totalCheckpoints: verdictData.stats.totalCheckpoints,
-            verifiedCount: verdictData.stats.verifiedCount,
+            totalCheckpoints: verdictData.stats?.totalCheckpoints || 0,
+            verifiedCount: verdictData.stats?.verifiedCount || 0,
             summary: verdictData.summary
         };
 
@@ -110,7 +145,7 @@ const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
             lastVerifiedAt: new Date()
         });
 
-        console.log(`[EvidenceCollectorWorker] Verification finished for submission ${submissionId}. Verdict: ${verdictData.status} (${verdictData.stats.verifiedCount}/${verdictData.stats.totalCheckpoints} verified)`);
+        console.log(`[EvidenceCollectorWorker] Verification finished for submission ${submissionId}. Verdict: ${verdictData.verdict || verdictData.status} | Confidence: ${verdictData.confidence} | ${verdictData.stats?.verifiedCount || 0}/${verdictData.stats?.totalCheckpoints || 0} verified | RunID: ${verdictData.verificationRunId}`);
 
         // Dispatch domain event for project notifications
         const submissionObj = await EvidenceSubmission.findById(submissionId).populate({
@@ -134,24 +169,30 @@ const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
                 projectId: projectId,
                 projectTitle: projectTitle,
                 status: verdictData.status,
+                verdict: verdictData.verdict,
+                confidence: verdictData.confidence,
                 stats: verdictData.stats,
                 summary: verdictData.summary,
                 issueTitle: submissionObj.issueId.title,
-                assigneeName: assigneeName
+                assigneeName: assigneeName,
+                verificationRunId: verdictData.verificationRunId,
+                humanReviewRequired: verdictData.humanReviewRequired
             });
         }
 
         return {
             submissionId: submission._id,
             status: verdictData.status,
-            verificationResultId: savedResult._id
+            verdict: verdictData.verdict,
+            verificationResultId: savedResult._id,
+            verificationRunId: verdictData.verificationRunId
         };
 
     } catch (error) {
         console.error(`[EvidenceCollectorWorker] Error processing submission ${submissionId}:`, error);
         
-        // Handle gracefully, defer to VERIFICATION_UNAVAILABLE or FAILED
-        const status = error.message.includes('timeout') ? 'UNVERIFIABLE' : 'FAILED';
+        // Handle gracefully, defer to NEEDS_HUMAN_REVIEW or FAILED
+        const status = error.message.includes('timeout') ? 'NEEDS_HUMAN_REVIEW' : 'FAILED';
         
         await EvidenceSubmission.findByIdAndUpdate(submissionId, { 
             status,
