@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import BASE_URL from '../../../Pages/auth/baseURL';
 import CommitDiffDrawer from './CommitDiffDrawer';
@@ -41,7 +42,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [selectedCommitSha, setSelectedCommitSha] = useState(null);
-    const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'checkpoints' | 'agents' | 'audit_passes'
+    const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'checkpoints' | 'agents' | 'audit_passes' | 'raw_evidence'
     const [expandedCheckpoints, setExpandedCheckpoints] = useState(new Set());
     const [justification, setJustification] = useState('');
 
@@ -51,21 +52,39 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
         }
     }, [submissionId, issueId]);
 
-    const fetchSubmissionDetails = async () => {
-        setLoading(true);
-        setError(null);
+    // Polling for real-time updates while in-progress
+    useEffect(() => {
+        let intervalId;
+        const status = submissionData?.submission?.status;
+        if (status === 'PENDING' || status === 'IN_PROGRESS') {
+            intervalId = setInterval(() => {
+                fetchSubmissionDetails(true);
+            }, 3000);
+        }
+        return () => {
+            if (intervalId) clearInterval(intervalId);
+        };
+    }, [submissionData?.submission?.status, submissionId, issueId]);
+
+    const fetchSubmissionDetails = async (silent = false) => {
+        if (!silent) {
+            setLoading(true);
+            setError(null);
+        }
         try {
             const res = await axios.get(`${BASE_URL}/issues/${issueId}/evidence/${submissionId}`, { withCredentials: true });
             if (res.data?.success) {
                 setSubmissionData(res.data);
-            } else {
+            } else if (!silent) {
                 setError(res.data?.error || "Failed to load verification report");
             }
         } catch (err) {
-            console.error("Failed to load verification report:", err);
-            setError(err.response?.data?.error || "Failed to fetch verification report");
+            if (!silent) {
+                console.error("Failed to load verification report:", err);
+                setError(err.response?.data?.error || "Failed to fetch verification report");
+            }
         } finally {
-            setLoading(false);
+            if (!silent) setLoading(false);
         }
     };
 
@@ -269,13 +288,13 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
     };
 
     return (
-        <div className="fixed inset-0 z-[115] flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6 font-sans animate-fade-in" onClick={onClose}>
+        <div className="fixed inset-0 z-[115] flex items-center justify-center bg-[#0a0a0a]/95 backdrop-blur-none p-3 sm:p-6 font-sans animate-fade-in" onClick={onClose}>
             <div 
-                className="w-full max-w-5xl max-h-[92vh] bg-[#09090b] border border-white/[0.08] rounded-2xl shadow-2xl flex flex-col overflow-hidden text-zinc-200"
+                className="w-[90vw] h-[90vh] bg-[#000000] border border-white/[0.08] rounded-2xl shadow-2xl flex flex-col overflow-hidden text-zinc-200"
                 onClick={e => e.stopPropagation()}
             >
                 {/* 1. TOP HEADER */}
-                <div className="px-6 py-4 border-b border-white/[0.08] bg-[#0c0c0e] flex items-center justify-between gap-4 shrink-0">
+                <div className="px-6 py-4 border-b border-white/[0.08] bg-[#000000] flex items-center justify-between gap-4 shrink-0">
                     <div className="flex items-center gap-3 min-w-0">
                         <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white shrink-0">
                             <Scale className="w-5 h-5 text-zinc-200" />
@@ -289,9 +308,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                     </span>
                                 )}
                             </div>
-                            <p className="text-xs text-zinc-400 truncate">
-                                {isThreeAgent ? 'Three-agent adversarial verification: Claimant → Skeptic → Judge' : 'Multi-pass ground truth evaluation against active contract'}
-                            </p>
+
                         </div>
                     </div>
 
@@ -309,7 +326,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                 {loading ? (
                     <div className="flex-1 p-8 space-y-6 animate-pulse overflow-y-auto">
                         <div className="bg-white/5 border border-white/10 rounded-2xl p-6 h-36"></div>
-                        <div className="space-y-4">
+                        <div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} as={motion.div} className="space-y-4">
                             <div className="h-28 bg-white/5 rounded-2xl border border-white/10"></div>
                             <div className="h-28 bg-white/5 rounded-2xl border border-white/10"></div>
                         </div>
@@ -339,17 +356,19 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                     <p className="text-sm text-zinc-200 font-medium leading-relaxed max-w-2xl pt-1">
                                         {result?.summary || submission?.verdictSummary?.summary || "Verification is currently processing."}
                                     </p>
-                                    {result?.confidenceReason && (
-                                        <p className="text-xs text-zinc-500 italic leading-relaxed max-w-2xl">
-                                            <Info className="w-3 h-3 inline mr-1 -mt-0.5" />
-                                            {result.confidenceReason}
-                                        </p>
-                                    )}
                                 </div>
 
                                 {/* Stats Pill */}
                                 {result?.stats && (
                                     <div className="flex items-center gap-2 sm:flex-col sm:items-end font-mono text-xs text-zinc-400 shrink-0">
+                                        {result?.confidenceReason && (
+                                            <div className="relative group/info flex justify-end w-full mb-0.5">
+                                                <Info className="w-3.5 h-3.5 text-zinc-500 hover:text-zinc-300 cursor-help transition-colors" />
+                                                <div className="absolute right-0 top-full mt-2 w-72 p-3 bg-zinc-900 border border-zinc-700/50 rounded-lg shadow-xl opacity-0 invisible group-hover/info:opacity-100 group-hover/info:visible transition-all z-50 text-xs text-zinc-300 italic font-sans normal-case text-left">
+                                                    {result.confidenceReason}
+                                                </div>
+                                            </div>
+                                        )}
                                         <div className="text-sm font-bold text-white">
                                             {result.stats.verifiedCount} / {result.stats.totalCheckpoints} Verified
                                         </div>
@@ -410,7 +429,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                         </div>
 
                         {/* 2.2 TAB NAVIGATION */}
-                        <div className="px-6 border-b border-white/[0.06] bg-[#0c0c0e] flex items-center gap-4 shrink-0 overflow-x-auto">
+                        <div className="px-6 border-b border-white/[0.06] bg-[#000000] flex items-center gap-4 shrink-0 overflow-x-auto">
                             {isThreeAgent && (
                                 <button
                                     onClick={() => setActiveTab('overview')}
@@ -438,9 +457,18 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                     }`}
                                 >
                                     <Users className="w-3.5 h-3.5 inline mr-1 -mt-0.5" />
-                                    Agent Perspectives
+                                    Agent Verdicts
                                 </button>
                             )}
+                            <button
+                                onClick={() => setActiveTab('raw_evidence')}
+                                className={`py-3 text-xs font-bold border-b-2 transition-colors whitespace-nowrap ${
+                                    activeTab === 'raw_evidence' ? 'border-white text-white' : 'border-transparent text-zinc-400 hover:text-zinc-200'
+                                }`}
+                            >
+                                <FileCode2 className="w-3.5 h-3.5 inline mr-1 -mt-0.5" />
+                                Raw Evidence
+                            </button>
                             <button
                                 onClick={() => setActiveTab('audit_passes')}
                                 className={`py-3 text-xs font-bold border-b-2 transition-colors whitespace-nowrap ${
@@ -452,18 +480,19 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                         </div>
 
                         {/* 2.3 MAIN TAB PANELS */}
-                        <div className="flex-1 overflow-y-auto p-6 space-y-4 custom-scrollbar bg-[#000000]">
+                        <div className="flex-1 overflow-y-auto p-6 custom-scrollbar bg-[#000000]">
+                            <AnimatePresence mode="wait">
                             
                             {/* TAB: CONTRACT BREAKDOWN (Three-agent per-requirement view) */}
                             {activeTab === 'overview' && isThreeAgent && (
-                                <div className="space-y-3">
+                                <div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} as={motion.div} className="space-y-3">
                                     <div className="text-xs text-zinc-500 mb-2">
                                         Per-requirement contract breakdown showing Claimant, Skeptic, and Judge positions.
                                     </div>
                                     {(result.checkpointVerdicts || []).map((cv, idx) => {
                                         const isExpanded = expandedCheckpoints.has(idx);
                                         return (
-                                            <div key={idx} className="bg-[#09090b] border border-white/[0.08] rounded-xl overflow-hidden shadow-md transition-all hover:border-white/[0.15]">
+                                            <div key={idx} className="bg-[#000000] border border-white/[0.08] rounded-xl overflow-hidden shadow-md transition-all hover:border-white/[0.15]">
                                                 {/* Collapsed Header */}
                                                 <button
                                                     onClick={() => toggleCheckpoint(idx)}
@@ -549,14 +578,14 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
 
                             {/* TAB: CHECKPOINT VERDICTS (legacy-compatible) */}
                             {activeTab === 'checkpoints' && (
-                                <div className="space-y-4">
+                                <div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} as={motion.div} className="space-y-4">
                                     {(!result?.checkpointVerdicts || result.checkpointVerdicts.length === 0) ? (
                                         <div className="text-center py-12 text-zinc-500 text-xs">
                                             No checkpoint results available yet. Verification is processing in background.
                                         </div>
                                     ) : (
                                         result.checkpointVerdicts.map((cv, idx) => (
-                                            <div key={idx} className="bg-[#09090b] border border-white/[0.08] rounded-xl p-4.5 space-y-3 shadow-md transition-all hover:border-white/[0.15]">
+                                            <div key={idx} className="bg-[#000000] border border-white/[0.08] rounded-xl p-6 space-y-3 shadow-md transition-all hover:border-white/[0.15]">
                                                 <div className="flex items-start justify-between gap-4">
                                                     <div className="space-y-1 flex-1 min-w-0">
                                                         <div className="flex items-center gap-2 flex-wrap">
@@ -593,119 +622,278 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                 </div>
                             )}
 
-                            {/* TAB: AGENT PERSPECTIVES */}
+                            {/* TAB: AGENT VERDICTS */}
                             {activeTab === 'agents' && isThreeAgent && (
-                                <div className="space-y-4">
-                                    {/* Claimant Summary */}
-                                    <div className="bg-[#09090b] border border-emerald-500/10 rounded-xl p-5 space-y-3">
-                                        <div className="flex items-center justify-between">
-                                            <div className="flex items-center gap-2">
-                                                <Shield className="w-5 h-5 text-emerald-400" />
-                                                <span className="text-sm font-bold text-white">Claimant Analysis</span>
-                                                <span className="text-[10px] text-zinc-500 font-mono">{result?.promptVersions?.claimant || 'v1'}</span>
+                                <motion.div 
+                                    initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}
+                                    className="space-y-4"
+                                >
+                                    {/* Claimant */}
+                                    <div className="bg-[#000000] border border-emerald-500/10 rounded-xl p-6 space-y-3">
+                                        <div className="flex items-start sm:items-center justify-between gap-4">
+                                            <div className="flex items-center gap-2 flex-1 min-w-0">
+                                                <Shield className="w-5 h-5 text-emerald-400 shrink-0" />
+                                                <div className="flex flex-col min-w-0">
+                                                    <span className="text-sm font-bold text-white truncate">Claimant</span>
+                                                    <span className="text-[10px] text-zinc-500 truncate">Builds the case that the contract is satisfied, from raw evidence only</span>
+                                                </div>
                                             </div>
-                                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                                                result.claimantAnalysis?.overall_assessment?.status === 'all_satisfied' 
-                                                    ? 'text-emerald-400 bg-emerald-500/10' 
-                                                    : 'text-amber-400 bg-amber-500/10'
-                                            }`}>
-                                                {result.claimantAnalysis?.overall_assessment?.status || 'Unknown'}
-                                            </span>
+                                            {!result?.claimantAnalysis ? (
+                                                <span className="px-2 py-0.5 rounded text-[10px] font-bold text-zinc-400 bg-white/5 shrink-0">Did not run — no verdict recorded</span>
+                                            ) : (
+                                                <span className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                                                    result.claimantAnalysis?.overall_assessment?.status === 'all_satisfied' 
+                                                        ? 'text-emerald-400 bg-emerald-500/10' 
+                                                        : 'text-amber-400 bg-amber-500/10'
+                                                }`}>
+                                                    {result.claimantAnalysis?.overall_assessment?.status || 'Unknown'}
+                                                </span>
+                                            )}
                                         </div>
-                                        <p className="text-xs text-zinc-300 leading-relaxed">
-                                            {result.claimantAnalysis?.overall_assessment?.summary || 'Claimant analysis not available.'}
-                                        </p>
-                                        {result.claimantAnalysis?.contract_items && (
-                                            <div className="space-y-2 pt-2 border-t border-white/[0.04]">
-                                                {result.claimantAnalysis.contract_items.map((item, idx) => (
-                                                    <div key={idx} className="flex items-start gap-2 text-xs">
-                                                        <span className={`shrink-0 mt-0.5 ${item.satisfied ? 'text-emerald-400' : 'text-amber-400'}`}>
-                                                            {item.satisfied ? '✓' : '✗'}
-                                                        </span>
-                                                        <div>
-                                                            <span className="text-zinc-200 font-medium">{item.requirement}</span>
-                                                            <p className="text-zinc-400 mt-0.5">{item.explanation}</p>
-                                                            {renderEvidenceRefs(item.evidence_refs, 'emerald')}
-                                                        </div>
+                                        {result?.claimantAnalysis && (
+                                            <>
+                                                <p className="text-xs text-zinc-300 leading-relaxed bg-white/[0.02] p-3 rounded-lg border border-white/[0.04]">
+                                                    {result.claimantAnalysis?.overall_assessment?.summary || 'Claimant analysis not available.'}
+                                                </p>
+                                                {result.claimantAnalysis?.contract_items && (
+                                                    <div className="space-y-2 pt-2 border-t border-white/[0.04]">
+                                                        {result.claimantAnalysis.contract_items.map((item, idx) => (
+                                                            <div key={idx} className="flex items-start gap-2 text-xs">
+                                                                <span className={`shrink-0 mt-0.5 ${item.satisfied ? 'text-emerald-400' : 'text-amber-400'}`}>
+                                                                    {item.satisfied ? '✓' : '✗'}
+                                                                </span>
+                                                                <div>
+                                                                    <span className="text-zinc-200 font-medium">{item.requirement}</span>
+                                                                    <p className="text-zinc-400 mt-0.5">{item.explanation}</p>
+                                                                    {renderEvidenceRefs(item.evidence_refs, 'emerald')}
+                                                                </div>
+                                                            </div>
+                                                        ))}
                                                     </div>
-                                                ))}
-                                            </div>
+                                                )}
+                                            </>
                                         )}
                                     </div>
 
-                                    {/* Skeptic Summary */}
-                                    <div className="bg-[#09090b] border border-rose-500/10 rounded-xl p-5 space-y-3">
-                                        <div className="flex items-center justify-between">
-                                            <div className="flex items-center gap-2">
-                                                <Swords className="w-5 h-5 text-rose-400" />
-                                                <span className="text-sm font-bold text-white">Skeptic Analysis</span>
-                                                <span className="text-[10px] text-zinc-500 font-mono">{result?.promptVersions?.skeptic || 'v1'}</span>
+                                    {/* Skeptic */}
+                                    <div className="bg-[#000000] border border-rose-500/10 rounded-xl p-6 space-y-3">
+                                        <div className="flex items-start sm:items-center justify-between gap-4">
+                                            <div className="flex items-center gap-2 flex-1 min-w-0">
+                                                <Swords className="w-5 h-5 text-rose-400 shrink-0" />
+                                                <div className="flex flex-col min-w-0">
+                                                    <span className="text-sm font-bold text-white truncate">Skeptic</span>
+                                                    <span className="text-[10px] text-zinc-500 truncate">Independently reviews the same raw evidence, hunting for edge cases and contract-bypass attempts</span>
+                                                </div>
                                             </div>
-                                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                                                result.skepticAnalysis?.overall_assessment?.status === 'no_disputes'
-                                                    ? 'text-emerald-400 bg-emerald-500/10'
-                                                    : 'text-rose-400 bg-rose-500/10'
-                                            }`}>
-                                                {result.skepticAnalysis?.overall_assessment?.status || 'Unknown'}
-                                            </span>
+                                            {!result?.skepticAnalysis ? (
+                                                <span className="px-2 py-0.5 rounded text-[10px] font-bold text-zinc-400 bg-white/5 shrink-0">Did not run — no verdict recorded</span>
+                                            ) : (
+                                                <span className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                                                    result.skepticAnalysis?.overall_assessment?.status === 'no_disputes'
+                                                        ? 'text-emerald-400 bg-emerald-500/10'
+                                                        : 'text-rose-400 bg-rose-500/10'
+                                                }`}>
+                                                    {result.skepticAnalysis?.overall_assessment?.status || 'Unknown'}
+                                                </span>
+                                            )}
                                         </div>
-                                        <p className="text-xs text-zinc-300 leading-relaxed">
-                                            {result.skepticAnalysis?.overall_assessment?.summary || 'Skeptic analysis not available.'}
-                                        </p>
-                                        {result.skepticAnalysis?.contract_items && (
-                                            <div className="space-y-2 pt-2 border-t border-white/[0.04]">
-                                                {result.skepticAnalysis.contract_items.map((item, idx) => (
-                                                    <div key={idx} className="flex items-start gap-2 text-xs">
-                                                        <span className={`shrink-0 mt-0.5 ${item.disputed ? 'text-rose-400' : 'text-emerald-400'}`}>
-                                                            {item.disputed ? '⚠' : '✓'}
-                                                        </span>
-                                                        <div>
-                                                            <span className="text-zinc-200 font-medium">{item.requirement}</span>
-                                                            {item.disputed && <span className={`ml-2 text-[10px] font-bold uppercase ${
-                                                                item.severity === 'critical' ? 'text-rose-400' : item.severity === 'high' ? 'text-amber-400' : 'text-zinc-400'
-                                                            }`}>{item.severity}</span>}
-                                                            <p className="text-zinc-400 mt-0.5">{item.explanation}</p>
-                                                            {renderEvidenceRefs(item.evidence_refs, 'rose')}
-                                                        </div>
+                                        {result?.skepticAnalysis && (
+                                            <>
+                                                <p className="text-xs text-zinc-300 leading-relaxed bg-white/[0.02] p-3 rounded-lg border border-white/[0.04]">
+                                                    {result.skepticAnalysis?.overall_assessment?.summary || 'Skeptic analysis not available.'}
+                                                </p>
+                                                {result.skepticAnalysis?.contract_items && (
+                                                    <div className="space-y-2 pt-2 border-t border-white/[0.04]">
+                                                        {result.skepticAnalysis.contract_items.map((item, idx) => (
+                                                            <div key={idx} className="flex items-start gap-2 text-xs">
+                                                                <span className={`shrink-0 mt-0.5 ${item.disputed ? 'text-rose-400' : 'text-emerald-400'}`}>
+                                                                    {item.disputed ? '⚠' : '✓'}
+                                                                </span>
+                                                                <div>
+                                                                    <span className="text-zinc-200 font-medium">{item.requirement}</span>
+                                                                    {item.disputed && <span className={`ml-2 text-[10px] font-bold uppercase ${
+                                                                        item.severity === 'critical' ? 'text-rose-400' : item.severity === 'high' ? 'text-amber-400' : 'text-zinc-400'
+                                                                    }`}>{item.severity}</span>}
+                                                                    <p className="text-zinc-400 mt-0.5">{item.explanation}</p>
+                                                                    {renderEvidenceRefs(item.evidence_refs, 'rose')}
+                                                                </div>
+                                                            </div>
+                                                        ))}
                                                     </div>
-                                                ))}
-                                            </div>
+                                                )}
+                                            </>
                                         )}
                                     </div>
 
-                                    {/* Judge Summary */}
-                                    <div className="bg-[#09090b] border border-blue-500/10 rounded-xl p-5 space-y-3">
-                                        <div className="flex items-center justify-between">
-                                            <div className="flex items-center gap-2">
-                                                <Gavel className="w-5 h-5 text-blue-400" />
-                                                <span className="text-sm font-bold text-white">Judge Verdict</span>
-                                                <span className="text-[10px] text-zinc-500 font-mono">{result?.promptVersions?.judge || 'v1'}</span>
+                                    {/* Judge */}
+                                    <div className="bg-[#000000] border border-blue-500/10 rounded-xl p-6 space-y-3">
+                                        <div className="flex items-start sm:items-center justify-between gap-4">
+                                            <div className="flex items-center gap-2 flex-1 min-w-0">
+                                                <Gavel className="w-5 h-5 text-blue-400 shrink-0" />
+                                                <div className="flex flex-col min-w-0">
+                                                    <span className="text-sm font-bold text-white truncate">Judge</span>
+                                                    <span className="text-[10px] text-zinc-500 truncate">Reviews raw evidence + both prior verdicts, issues the final call and checks deadline compliance</span>
+                                                </div>
                                             </div>
-                                            {getVerdictBadge(null, result.judgeVerdict?.verdict)}
+                                            {!result?.judgeVerdict ? (
+                                                <span className="px-2 py-0.5 rounded text-[10px] font-bold text-zinc-400 bg-white/5 shrink-0">Did not run — no verdict recorded</span>
+                                            ) : (
+                                                getVerdictBadge(null, result.judgeVerdict?.verdict)
+                                            )}
                                         </div>
-                                        <p className="text-xs text-zinc-300 leading-relaxed">
-                                            {result.judgeVerdict?.summary || 'Judge verdict not available.'}
-                                        </p>
-                                        {result.judgeVerdict?.blocking_issues?.length > 0 && (
-                                            <div className="pt-2 border-t border-white/[0.04]">
-                                                <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wider block mb-1.5">Blocking Issues:</span>
-                                                {result.judgeVerdict.blocking_issues.map((issue, idx) => (
-                                                    <div key={idx} className="text-xs text-rose-300 bg-rose-500/5 border border-rose-500/10 rounded px-2.5 py-1.5 mb-1">
-                                                        {issue}
+                                        {result?.judgeVerdict && (
+                                            <>
+                                                <p className="text-xs text-zinc-300 leading-relaxed bg-white/[0.02] p-3 rounded-lg border border-white/[0.04]">
+                                                    {result.judgeVerdict?.summary || 'Judge verdict not available.'}
+                                                </p>
+                                                {result.judgeVerdict?.blocking_issues?.length > 0 && (
+                                                    <div className="pt-2 border-t border-white/[0.04]">
+                                                        <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wider block mb-1.5">Blocking Issues:</span>
+                                                        {result.judgeVerdict.blocking_issues.map((issue, idx) => (
+                                                            <div key={idx} className="text-xs text-rose-300 bg-rose-500/5 border border-rose-500/10 rounded px-2.5 py-1.5 mb-1">
+                                                                {issue}
+                                                            </div>
+                                                        ))}
                                                     </div>
-                                                ))}
-                                            </div>
+                                                )}
+                                            </>
                                         )}
                                     </div>
-                                </div>
+                                </motion.div>
                             )}
 
+                            {/* TAB: RAW EVIDENCE INSPECTOR */}
+                            {activeTab === 'raw_evidence' && (
+                                <motion.div 
+                                    initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}
+                                    className="flex flex-col md:flex-row gap-4 h-full"
+                                >
+                                    {/* Pane A: Submitted Evidence */}
+                                    <div className="flex-1 bg-[#000000] border border-white/[0.08] rounded-xl overflow-hidden flex flex-col h-[500px]">
+                                        <div className="px-4 py-3 border-b border-white/[0.08] bg-white/[0.02] shrink-0">
+                                            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                                                <GitCommit className="w-4 h-4 text-zinc-400" />
+                                                Pane A: Submitted Evidence
+                                            </h3>
+                                            <p className="text-[10px] text-zinc-500 mt-0.5">Ground truth from what the user actually submitted</p>
+                                        </div>
+                                        <div className="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar">
+                                            {(!submission?.evidencePackage?.commits || submission.evidencePackage.commits.length === 0) ? (
+                                                <div className="text-center py-8 text-zinc-500 text-xs border border-dashed border-white/10 rounded-lg">
+                                                    No commits found in the submission package.
+                                                </div>
+                                            ) : (
+                                                submission.evidencePackage.commits.map((commit, idx) => (
+                                                    <div key={idx} className="border border-white/[0.08] rounded-lg overflow-hidden bg-white/[0.01]">
+                                                        <div className="px-3 py-2.5 border-b border-white/[0.04] bg-white/[0.02] flex items-center justify-between">
+                                                            <div className="flex items-center gap-2 min-w-0">
+                                                                <span className="font-mono text-xs text-blue-400 bg-blue-500/10 px-1.5 py-0.5 rounded">{commit.sha.substring(0, 7)}</span>
+                                                                <span className="text-xs text-white truncate font-medium">{commit.message?.split('\n')[0]}</span>
+                                                            </div>
+                                                            <div className="text-[10px] text-zinc-500 shrink-0 ml-2">
+                                                                {commit.author?.name} • {new Date(commit.date).toLocaleDateString()}
+                                                            </div>
+                                                        </div>
+                                                        <div className="p-3 space-y-2">
+                                                            {(!commit.files || commit.files.length === 0) ? (
+                                                                <div className="text-[11px] text-zinc-500 italic">No file changes detected in this commit.</div>
+                                                            ) : (
+                                                                commit.files.map((file, fIdx) => (
+                                                                    <div key={fIdx} className="border border-white/[0.06] rounded bg-[#0a0a0a] overflow-hidden">
+                                                                        <div className="flex items-center justify-between px-3 py-1.5 bg-white/[0.02] border-b border-white/[0.06]">
+                                                                            <span className="font-mono text-[10px] text-zinc-300 truncate">{file.filename}</span>
+                                                                            <div className="flex items-center gap-2 text-[10px] font-mono shrink-0">
+                                                                                <span className="text-emerald-400">+{file.additions}</span>
+                                                                                <span className="text-rose-400">-{file.deletions}</span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div className="p-2 overflow-x-auto custom-scrollbar">
+                                                                            <pre className="text-[10px] font-mono leading-relaxed">
+                                                                                {file.patch ? file.patch.split('\n').map((line, lIdx) => (
+                                                                                    <div key={lIdx} className={`${line.startsWith('+') ? 'text-emerald-400 bg-emerald-500/5' : line.startsWith('-') ? 'text-rose-400 bg-rose-500/5' : 'text-zinc-500'}`}>
+                                                                                        {line}
+                                                                                    </div>
+                                                                                )) : <span className="text-zinc-600 italic">Diff not available</span>}
+                                                                            </pre>
+                                                                        </div>
+                                                                    </div>
+                                                                ))
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                ))
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    {/* Pane B: What the Pipeline Received */}
+                                    <div className="flex-1 bg-[#000000] border border-white/[0.08] rounded-xl overflow-hidden flex flex-col h-[500px]">
+                                        <div className="px-4 py-3 border-b border-white/[0.08] bg-white/[0.02] shrink-0">
+                                            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                                                <Activity className="w-4 h-4 text-emerald-400" />
+                                                Pane B: What the Pipeline Received
+                                            </h3>
+                                            <p className="text-[10px] text-zinc-500 mt-0.5">The exact context facts passed to the LLM agents</p>
+                                        </div>
+                                        <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
+                                            {(!result?.evidenceFacts && !result?.rawAgentPayload) ? (
+                                                <div className="text-center py-8 text-zinc-500 text-xs border border-dashed border-white/10 rounded-lg">
+                                                    No pipeline context was extracted or recorded.
+                                                </div>
+                                            ) : (
+                                                <div className="space-y-4">
+                                                    {result.rawAgentPayload && (
+                                                        <div className="bg-[#0a0a0a] border border-white/[0.08] rounded-lg overflow-hidden">
+                                                            <div className="px-3 py-2 bg-white/[0.02] border-b border-white/[0.08]">
+                                                                <h4 className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Exact LLM Payload (Raw Evidence)</h4>
+                                                            </div>
+                                                            <div className="p-3">
+                                                                <pre className="text-[10px] text-zinc-300 font-mono whitespace-pre-wrap break-all custom-scrollbar overflow-x-auto max-h-[300px]">
+                                                                    {JSON.stringify(result.rawAgentPayload, null, 2)}
+                                                                </pre>
+                                                            </div>
+                                                        </div>
+                                                    )}
+
+                                                    {result.evidenceFacts && Object.keys(result.evidenceFacts).length > 0 && (
+                                                        <div className="bg-[#0a0a0a] border border-white/[0.08] rounded-lg overflow-hidden">
+                                                            <div className="px-3 py-2 bg-white/[0.02] border-b border-white/[0.08]">
+                                                                <h4 className="text-[10px] font-bold text-white uppercase tracking-wider">Deterministic Facts</h4>
+                                                            </div>
+                                                            <div className="p-3">
+                                                                <pre className="text-[10px] text-zinc-300 font-mono whitespace-pre-wrap break-all">
+                                                                    {JSON.stringify(result.evidenceFacts, null, 2)}
+                                                                </pre>
+                                                            </div>
+                                                        </div>
+                                                    )}
+                                                    
+                                                    {result.diffHandling && (
+                                                        <div className="bg-[#0a0a0a] border border-white/[0.08] rounded-lg overflow-hidden">
+                                                            <div className="px-3 py-2 bg-white/[0.02] border-b border-white/[0.08]">
+                                                                <h4 className="text-[10px] font-bold text-white uppercase tracking-wider">Large Diff Handling</h4>
+                                                            </div>
+                                                            <div className="p-3">
+                                                                <pre className="text-[10px] text-zinc-300 font-mono whitespace-pre-wrap break-all">
+                                                                    {JSON.stringify(result.diffHandling, null, 2)}
+                                                                </pre>
+                                                            </div>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            )}
+                            
                             {/* TAB: OBSERVABILITY / MULTI-PASS AUDIT SIGNALS */}
+
                             {activeTab === 'audit_passes' && (
-                                <div className="space-y-4">
+                                <div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} as={motion.div} className="space-y-4">
                                     {/* Quality Metrics */}
                                     {result?.qualityMetrics && (
-                                        <div className="bg-[#09090b] border border-white/[0.08] rounded-xl p-4 space-y-3">
+                                        <div className="bg-[#000000] border border-white/[0.08] rounded-xl p-4 space-y-3">
                                             <div className="flex items-center gap-2 mb-2">
                                                 <BarChart3 className="w-4 h-4 text-zinc-400" />
                                                 <span className="text-xs font-bold text-white uppercase tracking-wider">Verification Quality Metrics</span>
@@ -732,7 +920,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
 
                                     {/* Multi-pass signals (backward-compatible) */}
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                        <div className="bg-[#09090b] border border-white/[0.08] rounded-xl p-4 space-y-2">
+                                        <div className="bg-[#000000] border border-white/[0.08] rounded-xl p-4 space-y-2">
                                             <div className="flex items-center justify-between">
                                                 <span className="text-xs font-bold text-white uppercase tracking-wider">Intent Match</span>
                                                 <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${result?.pass1_intent?.status === 'PASSED' ? 'text-emerald-400 bg-emerald-500/10' : 'text-amber-400 bg-amber-500/10'}`}>
@@ -742,7 +930,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                             <p className="text-xs text-zinc-400 leading-relaxed">{result?.pass1_intent?.reason || 'Evaluated.'}</p>
                                         </div>
 
-                                        <div className="bg-[#09090b] border border-white/[0.08] rounded-xl p-4 space-y-2">
+                                        <div className="bg-[#000000] border border-white/[0.08] rounded-xl p-4 space-y-2">
                                             <div className="flex items-center justify-between">
                                                 <span className="text-xs font-bold text-white uppercase tracking-wider">Adversarial Review</span>
                                                 <span className="px-2 py-0.5 rounded text-[10px] font-bold text-purple-300 bg-purple-500/10">
@@ -752,7 +940,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                             <p className="text-xs text-zinc-400 leading-relaxed">{result?.pass3_adversarial?.skepticReasoning || 'Checked.'}</p>
                                         </div>
 
-                                        <div className="bg-[#09090b] border border-white/[0.08] rounded-xl p-4 space-y-2">
+                                        <div className="bg-[#000000] border border-white/[0.08] rounded-xl p-4 space-y-2">
                                             <div className="flex items-center justify-between">
                                                 <span className="text-xs font-bold text-white uppercase tracking-wider">Test Reality</span>
                                                 <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${result?.pass4_testReality?.meaningfulTestFound ? 'text-emerald-400 bg-emerald-500/10' : 'text-zinc-400 bg-white/5'}`}>
@@ -762,7 +950,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                             <p className="text-xs text-zinc-400 leading-relaxed">{result?.pass4_testReality?.details || 'Analyzed.'}</p>
                                         </div>
 
-                                        <div className="bg-[#09090b] border border-white/[0.08] rounded-xl p-4 space-y-2">
+                                        <div className="bg-[#000000] border border-white/[0.08] rounded-xl p-4 space-y-2">
                                             <div className="flex items-center justify-between">
                                                 <span className="text-xs font-bold text-white uppercase tracking-wider">Claim Consistency</span>
                                                 <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${result?.pass5_consistency?.claimMatchesDiff ? 'text-emerald-400 bg-emerald-500/10' : 'text-amber-400 bg-amber-500/10'}`}>
@@ -782,10 +970,11 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                     )}
                                 </div>
                             )}
+                            </AnimatePresence>
                         </div>
 
                         {/* 2.4 FOOTER ACTIONS */}
-                        <div className="flex flex-col border-t border-white/[0.06] bg-[#0c0c0e] shrink-0">
+                        <div className="flex flex-col border-t border-white/[0.06] bg-[#000000] shrink-0">
                             {(submission?.status === 'NEEDS_HUMAN_REVIEW' || submission?.status === 'NEEDS_REVIEW') && (
                                 <div className="p-4 border-b border-white/[0.06] bg-purple-500/[0.03]">
                                     <label className="block text-xs font-bold text-purple-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
@@ -855,6 +1044,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                 </button>
                             </div>
                         </div>
+                    </div>
                     </div>
                 )}
             </div>

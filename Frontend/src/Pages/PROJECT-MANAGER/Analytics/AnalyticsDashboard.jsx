@@ -2,6 +2,7 @@ import CompletionRateChart from './CompletionRateChart';
 import AssignmentSplitChart from './AssignmentSplitChart';
 import IdleMembersList from './IdleMembersList';
 import ProjectBreakdownCharts from './ProjectBreakdownCharts';
+import VerificationActivity from './VerificationActivity';
 
 const AnalyticsDashboard = ({ teamId }) => {
     if (!teamId) return null;
@@ -26,6 +27,9 @@ const AnalyticsDashboard = ({ teamId }) => {
                 {/* View 5 & View 6: Engagement & Portfolio Health */}
                 <IdleMembersList teamId={teamId} />
                 <ProjectBreakdownCharts teamId={teamId} />
+
+                {/* View 7: Verification Activity (Phase 2 Addendum) */}
+                <VerificationActivity teamId={teamId} />
             </div>
         </div>
     );

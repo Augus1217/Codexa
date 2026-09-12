@@ -13,10 +13,10 @@ const aiClient = new OpenAI({
     baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/"
 });
 
-// All three agents use Gemini 2.5 Pro per Phase 2 Section 4 decision
-const CLAIMANT_MODEL = process.env.CLAIMANT_MODEL || "gemini-2.5-pro";
-const SKEPTIC_MODEL  = process.env.SKEPTIC_MODEL  || "gemini-2.5-pro";
-const JUDGE_MODEL    = process.env.JUDGE_MODEL     || "gemini-2.5-pro";
+// All three agents use Gemini 3.6 Flash
+const CLAIMANT_MODEL = process.env.CLAIMANT_MODEL || "gemini-3.6-flash";
+const SKEPTIC_MODEL  = process.env.SKEPTIC_MODEL  || "gemini-3.6-flash";
+const JUDGE_MODEL    = process.env.JUDGE_MODEL     || "gemini-3.6-flash";
 
 // Prompt version identifiers — increment manually when prompts materially change
 const CLAIMANT_PROMPT_VERSION = "claimant_prompt_v1";
@@ -219,7 +219,7 @@ function handleLargeDiffs(evidencePackage, contractCheckpoints) {
 
 // ─── Prompt Payload Builder ────────────────────────────────────────────────
 
-function buildAgentPayload(evidencePackage, deterministicFacts) {
+function buildAgentPayload(evidencePackage, deterministicFacts, agentType = 'shared') {
     const condensedDiffs = (evidencePackage.commits || []).map(c => ({
         sha: c.sha ? c.sha.substring(0, 7) : 'head',
         full_sha: c.sha,
@@ -237,6 +237,20 @@ function buildAgentPayload(evidencePackage, deterministicFacts) {
             patch: f.patch || ''
         }))
     }));
+
+    let evidence = {
+        developer_note: evidencePackage.humanContext?.developerNote || '',
+        commits: condensedDiffs,
+        summary_stats: evidencePackage.summaryStats
+    };
+
+    if (agentType === 'skeptic' && evidencePackage.expanded_github_context) {
+        evidence.pr_reviews = evidencePackage.expanded_github_context.pr_reviews || [];
+        evidence.pr_comments = evidencePackage.expanded_github_context.pr_comments || [];
+        evidence.failed_ci_jobs = evidencePackage.expanded_github_context.failed_ci_jobs || [];
+    } else if (agentType === 'claimant' && evidencePackage.expanded_github_context) {
+        evidence.failed_ci_jobs = evidencePackage.expanded_github_context.failed_ci_jobs || [];
+    }
 
     return {
         issue: {
@@ -259,11 +273,7 @@ function buildAgentPayload(evidencePackage, deterministicFacts) {
             testExpectations: evidencePackage.contract.testExpectations,
             edgeCases: evidencePackage.contract.edgeCases
         },
-        evidence: {
-            developer_note: evidencePackage.humanContext?.developerNote || '',
-            commits: condensedDiffs,
-            summary_stats: evidencePackage.summaryStats
-        },
+        evidence: evidence,
         deterministic_facts: deterministicFacts
     };
 }
@@ -533,13 +543,16 @@ async function verifyEvidence(evidencePackage) {
         evidencePackage, evidencePackage.contract.checkpoints
     );
 
-    // 3. Build shared payload (both agents get the SAME data)
-    const agentPayload = buildAgentPayload(processedPackage, deterministicFacts);
-    const payloadString = JSON.stringify(agentPayload, null, 2);
+    // 3. Build payloads
+    const claimantPayload = buildAgentPayload(processedPackage, deterministicFacts, 'claimant');
+    const skepticPayload = buildAgentPayload(processedPackage, deterministicFacts, 'skeptic');
+
+    const claimantPayloadString = JSON.stringify(claimantPayload, null, 2);
+    const skepticPayloadString = JSON.stringify(skepticPayload, null, 2);
 
     // 4. Run Claimant and Skeptic IN PARALLEL — critical independence requirement
-    const claimantPrompt = `Analyze the following evidence package and build the strongest case FOR verification of each contract checkpoint:\n\n${payloadString}`;
-    const skepticPrompt = `Analyze the following evidence package independently. Attempt to find evidence that contract requirements are NOT satisfied:\n\n${payloadString}`;
+    const claimantPrompt = `Analyze the following evidence package and build the strongest case FOR verification of each contract checkpoint:\n\n${claimantPayloadString}`;
+    const skepticPrompt = `Analyze the following evidence package independently. Attempt to find evidence that contract requirements are NOT satisfied:\n\n${skepticPayloadString}`;
 
     console.log(`[VerificationEngine] Run ${verificationRunId}: Starting parallel Claimant + Skeptic analysis...`);
 
@@ -582,10 +595,14 @@ async function verifyEvidence(evidencePackage) {
     console.log(`[VerificationEngine] Run ${verificationRunId}: Running Judge arbitration...`);
 
     const judgeInput = {
-        verification_contract: agentPayload.contract,
-        raw_evidence: agentPayload.evidence,
+        verification_contract: claimantPayload.contract,
+        raw_evidence: {
+            ...claimantPayload.evidence,
+            pr_reviews: skepticPayload.evidence.pr_reviews,
+            pr_comments: skepticPayload.evidence.pr_comments
+        },
         deterministic_facts: deterministicFacts,
-        issue: agentPayload.issue,
+        issue: claimantPayload.issue,
         claimant_analysis: claimantResult || { agent: 'claimant', error: 'Claimant agent failed', contract_items: [], overall_assessment: { status: 'error', confidence: 0, summary: 'Claimant analysis unavailable' } },
         skeptic_analysis: skepticResult || { agent: 'skeptic', error: 'Skeptic agent failed', contract_items: [], overall_assessment: { status: 'error', confidence: 0, summary: 'Skeptic analysis unavailable' } },
         agent_failures: {
@@ -717,6 +734,7 @@ async function verifyEvidence(evidencePackage) {
         },
         agentObservability: [claimantObs, skepticObs, judgeObs],
         evidenceFacts: deterministicFacts,
+        rawAgentPayload: claimantPayload,
         diffHandling: diffInfo,
         blockingIssues: judgeResult.blocking_issues || [],
         humanReviewRequired: judgeResult.human_review_required || false,
@@ -728,46 +746,53 @@ async function verifyEvidence(evidencePackage) {
 
 function buildCheckpointVerdicts(judgeResult, contractCheckpoints) {
     const verdicts = [];
+    const processedIds = new Set();
 
+    // 1. Process items returned by the Judge
+    for (const judgeItem of (judgeResult.contract_items || [])) {
+        const cp = (contractCheckpoints || []).find(c => c.id === judgeItem.contract_item_id) || {
+            id: judgeItem.contract_item_id || `cp_${Math.random().toString(36).substring(7)}`,
+            description: judgeItem.description || `Autogenerated Checkpoint (${judgeItem.contract_item_id})`,
+            priority: 'NORMAL'
+        };
+
+        processedIds.add(cp.id);
+
+        let status;
+        switch (judgeItem.judge_decision) {
+            case 'Satisfied': status = 'VERIFIED'; break;
+            case 'Not Satisfied': status = 'NOT_ADDRESSED'; break;
+            case 'Uncertain': status = 'NEEDS_HUMAN_REVIEW'; break;
+            default: status = 'NEEDS_HUMAN_REVIEW';
+        }
+
+        verdicts.push({
+            checkpointId: cp.id,
+            description: cp.description,
+            priority: cp.priority,
+            status,
+            confidence: judgeResult.confidence || 0.5,
+            reason: judgeItem.reasoning || 'No reasoning provided',
+            supportingEvidence: (judgeItem.final_evidence_refs || []).map(ref =>
+                typeof ref === 'string' ? ref : `${ref.reference}${ref.location ? ':' + ref.location : ''}`
+            ),
+            contradictingEvidence: judgeItem.skeptic?.evidence_refs?.map(ref =>
+                typeof ref === 'string' ? ref : `${ref.reference}${ref.location ? ':' + ref.location : ''}`
+            ) || [],
+            needsHumanReview: judgeItem.judge_decision === 'Uncertain',
+            claimantSatisfied: judgeItem.claimant?.satisfied,
+            claimantSummary: judgeItem.claimant?.summary,
+            skepticDisputed: judgeItem.skeptic?.disputed,
+            skepticSummary: judgeItem.skeptic?.summary,
+            judgeDecision: judgeItem.judge_decision,
+            judgeReasoning: judgeItem.reasoning,
+            resolvedByEvidence: judgeItem.resolved_by_evidence
+        });
+    }
+
+    // 2. Process any contract checkpoints the Judge missed
     for (const cp of (contractCheckpoints || [])) {
-        const judgeItem = (judgeResult.contract_items || []).find(
-            ji => ji.contract_item_id === cp.id
-        );
-
-        if (judgeItem) {
-            // Map judge_decision to existing status enum
-            let status;
-            switch (judgeItem.judge_decision) {
-                case 'Satisfied': status = 'VERIFIED'; break;
-                case 'Not Satisfied': status = 'NOT_ADDRESSED'; break;
-                case 'Uncertain': status = 'NEEDS_HUMAN_REVIEW'; break;
-                default: status = 'NEEDS_HUMAN_REVIEW';
-            }
-
-            verdicts.push({
-                checkpointId: cp.id,
-                description: cp.description,
-                priority: cp.priority || 'NORMAL',
-                status,
-                confidence: judgeResult.confidence || 0.5,
-                reason: judgeItem.reasoning || 'No reasoning provided',
-                supportingEvidence: (judgeItem.final_evidence_refs || []).map(ref =>
-                    typeof ref === 'string' ? ref : `${ref.reference}${ref.location ? ':' + ref.location : ''}`
-                ),
-                contradictingEvidence: judgeItem.skeptic?.evidence_refs?.map(ref =>
-                    typeof ref === 'string' ? ref : `${ref.reference}${ref.location ? ':' + ref.location : ''}`
-                ) || [],
-                needsHumanReview: judgeItem.judge_decision === 'Uncertain',
-                // New fields for three-agent view
-                claimantSatisfied: judgeItem.claimant?.satisfied,
-                claimantSummary: judgeItem.claimant?.summary,
-                skepticDisputed: judgeItem.skeptic?.disputed,
-                skepticSummary: judgeItem.skeptic?.summary,
-                judgeDecision: judgeItem.judge_decision,
-                judgeReasoning: judgeItem.reasoning,
-                resolvedByEvidence: judgeItem.resolved_by_evidence
-            });
-        } else {
+        if (!processedIds.has(cp.id)) {
             verdicts.push({
                 checkpointId: cp.id,
                 description: cp.description,
@@ -884,6 +909,7 @@ function createFallbackResult(evidencePackage, verificationRunId, status, errorM
         promptVersions: { claimant: CLAIMANT_PROMPT_VERSION, skeptic: SKEPTIC_PROMPT_VERSION, judge: JUDGE_PROMPT_VERSION },
         agentObservability: Object.values(agentObs),
         evidenceFacts: [],
+        rawAgentPayload: null,
         blockingIssues: [],
         humanReviewRequired: status === 'NEEDS_HUMAN_REVIEW',
         pipelineDurationMs: 0

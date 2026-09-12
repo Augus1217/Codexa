@@ -125,6 +125,11 @@ const userSchema = new Schema(
         isAdmin: {
             type: Boolean,
             default: false
+        },
+        tier: {
+            type: String,
+            enum: ["Saarthi Free", "Saarthi Pro", "Saarthi Team"],
+            default: "Saarthi Free"
         }
     },
     {

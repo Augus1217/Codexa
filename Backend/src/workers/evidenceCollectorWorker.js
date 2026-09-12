@@ -40,14 +40,15 @@ const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
         // 4. Check for idempotency/cached verification result
         let verdictData = null;
         let isCached = false;
-        if (evidencePackage.inputHash) {
-            const cachedResult = await VerificationResult.findOne({ inputHash: evidencePackage.inputHash }).sort({ createdAt: -1 });
-            if (cachedResult) {
-                console.log(`[EvidenceCollectorWorker] Found cached verification result for inputHash ${evidencePackage.inputHash}. Skipping AI passes.`);
-                verdictData = cachedResult.toObject();
-                isCached = true;
-            }
-        }
+        // TEMPORARILY DISABLED TO FORCE A FRESH RUN
+        // if (evidencePackage.inputHash) {
+        //     const cachedResult = await VerificationResult.findOne({ inputHash: evidencePackage.inputHash }).sort({ createdAt: -1 });
+        //     if (cachedResult) {
+        //         console.log(`[EvidenceCollectorWorker] Found cached verification result for inputHash ${evidencePackage.inputHash}. Skipping AI passes.`);
+        //         verdictData = cachedResult.toObject();
+        //         isCached = true;
+        //     }
+        // }
 
         // 5. Mark as ANALYZING
         submission.status = 'ANALYZING';

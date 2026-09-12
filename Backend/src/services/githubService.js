@@ -503,6 +503,88 @@ async function getCommitDetails(installationId, owner, repo, sha) {
   return null;
 }
 
+async function getPullRequestReviews(installationId, owner, repo, pullNumber) {
+  const privateKey = getPrivateKey();
+  if (!privateKey) {
+    // Mock data for Phase 2 tests
+    return [
+      { id: 1, user: { login: 'reviewer1' }, state: 'CHANGES_REQUESTED', body: 'Missing tests for edge cases.' }
+    ];
+  }
+
+  try {
+    const token = await getInstallationAccessToken(installationId);
+    const response = await axios.get(
+      `https://api.github.com/repos/${owner}/${repo}/pulls/${pullNumber}/reviews`,
+      {
+        headers: {
+          Authorization: `token ${token}`,
+          Accept: "application/vnd.github+json",
+          "User-Agent": "CodeSarthi-App",
+        },
+      }
+    );
+    return response.data || [];
+  } catch (error) {
+    console.error(`Failed to fetch PR reviews for ${owner}/${repo} PR #${pullNumber}:`, error.message);
+    return [];
+  }
+}
+
+async function getPullRequestComments(installationId, owner, repo, pullNumber) {
+  const privateKey = getPrivateKey();
+  if (!privateKey) {
+    return [
+      { id: 1, user: { login: 'reviewer1' }, body: 'This implementation seems fragile when the input is null.' }
+    ];
+  }
+
+  try {
+    const token = await getInstallationAccessToken(installationId);
+    const response = await axios.get(
+      `https://api.github.com/repos/${owner}/${repo}/issues/${pullNumber}/comments`,
+      {
+        headers: {
+          Authorization: `token ${token}`,
+          Accept: "application/vnd.github+json",
+          "User-Agent": "CodeSarthi-App",
+        },
+      }
+    );
+    return response.data || [];
+  } catch (error) {
+    console.error(`Failed to fetch PR comments for ${owner}/${repo} PR #${pullNumber}:`, error.message);
+    return [];
+  }
+}
+
+async function getWorkflowRunJobs(installationId, owner, repo, runId) {
+  const privateKey = getPrivateKey();
+  if (!privateKey) {
+    return [
+      { id: 1, name: 'build', status: 'completed', conclusion: 'failure', steps: [{ name: 'test', conclusion: 'failure' }] }
+    ];
+  }
+
+  try {
+    const token = await getInstallationAccessToken(installationId);
+    const response = await axios.get(
+      `https://api.github.com/repos/${owner}/${repo}/actions/runs/${runId}/jobs`,
+      {
+        headers: {
+          Authorization: `token ${token}`,
+          Accept: "application/vnd.github+json",
+          "User-Agent": "CodeSarthi-App",
+        },
+      }
+    );
+    return response.data?.jobs || [];
+  } catch (error) {
+    console.error(`Failed to fetch jobs for ${owner}/${repo} run ${runId}:`, error.message);
+    return [];
+  }
+}
+
 module.exports = {
   generateAppJwt,
   getInstallationAccessToken,
@@ -512,5 +594,9 @@ module.exports = {
   getInstallationCommits,
   getInstallationPullRequests,
   getInstallationWorkflowRuns,
-  getCommitDetails
+  getCommitDetails,
+  getPullRequestReviews,
+  getPullRequestComments,
+  getWorkflowRunJobs
 };
+

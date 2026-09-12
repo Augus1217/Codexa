@@ -102,6 +102,7 @@ const VerificationResultSchema = new Schema({
   
   // Deterministic facts
   evidenceFacts: { type: Schema.Types.Mixed, default: null },
+  rawAgentPayload: { type: Schema.Types.Mixed, default: null },
   
   // Core verdict
   status: {

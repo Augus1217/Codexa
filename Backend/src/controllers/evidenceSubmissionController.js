@@ -201,7 +201,6 @@ exports.resolveSubmission = async (req, res) => {
 
         const submission = await EvidenceSubmission.findById(submissionId).populate('verificationResultId');
         if (!submission) return res.status(404).json({ error: "Submission not found" });
-        if (!submission.verificationResultId) return res.status(400).json({ error: "No verification result found for this submission" });
 
         const issue = await Issue.findById(issueId).populate('projectId');
         if (!issue) return res.status(404).json({ error: "Issue not found" });
@@ -221,8 +220,33 @@ exports.resolveSubmission = async (req, res) => {
             return res.status(403).json({ error: "Not authorized to perform human review on this issue." });
         }
 
+        let verificationResultId = submission.verificationResultId;
+        
+        // If there is no verification result yet (e.g. AI verification failed completely or is stuck), create a dummy one
+        if (!verificationResultId) {
+            const newResult = new VerificationResult({
+                issueId: issue._id,
+                submissionId: submission._id,
+                contractId: submission.contractId,
+                contractVersion: submission.contractVersion,
+                repositoryId: submission.repositoryId || issue.projectId.githubRepositoryId,
+                verificationRunId: 'manual-override-' + Date.now(),
+                verdict: 'Needs Human Review',
+                status: 'NEEDS_HUMAN_REVIEW',
+                confidence: 1.0,
+                summary: 'Manual resolution applied by human reviewer.',
+                humanReviewRequired: true
+            });
+            await newResult.save();
+            verificationResultId = newResult._id;
+            submission.verificationResultId = newResult._id;
+            await submission.save();
+        } else {
+            verificationResultId = verificationResultId._id || verificationResultId;
+        }
+
         await processHumanReview(
-            submission.verificationResultId._id || submission.verificationResultId,
+            verificationResultId,
             userId,
             action,
             note || `Manually marked as ${status} by human reviewer.`

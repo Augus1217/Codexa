@@ -36,6 +36,18 @@ async function handleVerificationVerdict(verificationResult) {
         newStatus = 'needs_review';
     } else if (verificationResult.verdict === 'Rejected') {
         newStatus = 'changes_requested';
+        
+        // Attach Judge's summary and blocking issues to the Issue
+        let blockingText = "";
+        if (verificationResult.judgeVerdict?.blocking_issues?.length > 0) {
+            blockingText = `\n\n**[System] Verification Rejected (${new Date().toLocaleDateString()})**\n*Summary:* ${verificationResult.judgeVerdict.summary}\n\n*Blocking Issues:*\n- ${verificationResult.judgeVerdict.blocking_issues.join('\n- ')}`;
+        } else if (verificationResult.summary) {
+            blockingText = `\n\n**[System] Verification Rejected (${new Date().toLocaleDateString()})**\n*Summary:* ${verificationResult.summary}`;
+        }
+        
+        if (blockingText) {
+            issue.description = (issue.description || "") + blockingText;
+        }
     }
 
     issue.status = newStatus;
