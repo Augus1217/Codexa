@@ -46,6 +46,15 @@ import AfterTemplate from "./Pages/CARRER-PROFILE-CREATION/4/AfterTemplate";
 import Templates from "./Pages/CARRER-PROFILE-CREATION/2/Templates";
 import HeaderContent from "./Pages/CARRER-PROFILE-CREATION/2/01_HEADER/StartHeader"
 import BuildResume from "./Pages/CARRER-PROFILE-CREATION/2/01_HEADER/BuildResume";
+import ProjectIntelligenceDashboard from "./Pages/INTERVIEW-ARENA/ProjectIntelligence/ProjectIntelligenceDashboard";
+import ProjectIntelligenceDetail from "./Pages/INTERVIEW-ARENA/ProjectIntelligence/ProjectIntelligenceDetail";
+import CareerRoadmap from "./Pages/INTERVIEW-ARENA/CareerRoadmap/CareerRoadmap";
+import AppCommandCenterDashboard from "./Pages/INTERVIEW-ARENA/ApplicationCommandCenter/AppCommandCenterDashboard";
+import AppCommandCenterDetail from "./Pages/INTERVIEW-ARENA/ApplicationCommandCenter/AppCommandCenterDetail";
+import SkillArenaDashboard from "./Pages/INTERVIEW-ARENA/SkillArena/SkillArenaDashboard";
+import SkillArenaDetail from "./Pages/INTERVIEW-ARENA/SkillArena/SkillArenaDetail";
+import JobMatchDashboard from "./Pages/INTERVIEW-ARENA/JobMatch/JobMatchDashboard";
+import JobMatchDetail from "./Pages/INTERVIEW-ARENA/JobMatch/JobMatchDetail";
 import Shastra from "./Pages/Shastra/Shastra";
 import Teams from "./Pages/Teams";
 import Scheduler from "./Pages/SCHEDULER/Scheduler";
@@ -88,6 +97,7 @@ import Project from "./Pages/CARRER-PROFILE-CREATION/2/06_PROJECT/Project";
 import IntroAdditional from "./Pages/CARRER-PROFILE-CREATION/2/07_ADDITIONAL/IntroAdditonals";
 import FeildsAdditionals from "./Pages/CARRER-PROFILE-CREATION/2/07_ADDITIONAL/FeildsAdditionals";
 import CareerProfileca from "./Pages/INTERVIEW-ARENA/InterviewArena";
+import ProgressAndReadiness from "./Pages/INTERVIEW-ARENA/ProgressAndReadiness";
 
 import MockInterview from "./Main/PagesMain/Sub-Category/Developers-Category/MOCK-INTERVIEWS/MockInterview";
 import ResumeBuilder from "./Main/PagesMain/Sub-Category/Developers-Category/RESUME-BUILDER/ResumeBuilder";
@@ -226,8 +236,18 @@ const App = () => {
 
 
               <Route path="career/profile" element={<CareerProfileca />} />
+              <Route path="career/progress-readiness" element={<ProgressAndReadiness />} />
+              <Route path="career/project-intelligence" element={<ProjectIntelligenceDashboard />} />
+              <Route path="career/project-intelligence/:projectId" element={<ProjectIntelligenceDetail />} />
+              <Route path="career/roadmap" element={<CareerRoadmap />} />
+              <Route path="career/application-command-center" element={<AppCommandCenterDashboard />} />
+              <Route path="career/application-command-center/:appId" element={<AppCommandCenterDetail />} />
+              <Route path="career/skill-arena" element={<SkillArenaDashboard />} />
+              <Route path="career/skill-arena/:skillId" element={<SkillArenaDetail />} />
+              <Route path="career/job-match" element={<JobMatchDashboard />} />
+              <Route path="career/job-match/:jobId" element={<JobMatchDetail />} />
               <Route path="build-resume" element={<BuildResume />} />
-              <Route path="resume-templates" element={<Templates />} />
+              <Route path="career/resume-studio" element={<Templates />} />
               <Route path="build-resume/header-content" element={<HeaderContent />} />
               <Route path="build-resume/project-content" element={<Project />} />
               <Route path="build-resume/intro-additionals-page" element={<IntroAdditional />} />

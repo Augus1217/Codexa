@@ -856,7 +856,8 @@ authRouter.post("/auth/signup", async (req, res) => {
                 id: user._id,
                 firstName: user.firstName,
                 username: user.username,
-                gmail: user.gmail
+                gmail: user.gmail,
+                tier: user.tier
             }
         });
     } catch (err) {
@@ -902,7 +903,8 @@ authRouter.post("/auth/signin", async (req, res) => {
                     id: user._id,
                     firstName: user.firstName,
                     username: user.username,
-                    gmail: user.gmail
+                    gmail: user.gmail,
+                    tier: user.tier
                 }
             });
         } else {

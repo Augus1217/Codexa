@@ -49,6 +49,7 @@ profileRouter.get("/profile/me", userAuth, async (req, res) => {
                 gmail: user.gmail,
                 dateOfPasswordChange: user.dateOfPasswordChange,
                 isVerified: user.isVerified,
+                tier: user.tier,
             }
 
         });
