@@ -51,6 +51,13 @@ import ProjectIntelligenceDetail from "./Pages/INTERVIEW-ARENA/ProjectIntelligen
 import CareerRoadmap from "./Pages/INTERVIEW-ARENA/CareerRoadmap/CareerRoadmap";
 import AppCommandCenterDashboard from "./Pages/INTERVIEW-ARENA/ApplicationCommandCenter/AppCommandCenterDashboard";
 import AppCommandCenterDetail from "./Pages/INTERVIEW-ARENA/ApplicationCommandCenter/AppCommandCenterDetail";
+import InterviewBriefDashboard from "./Pages/INTERVIEW-ARENA/InterviewBrief/InterviewBriefDashboard";
+import InterviewBriefDetail from "./Pages/INTERVIEW-ARENA/InterviewBrief/InterviewBriefDetail";
+import InterviewDebriefDashboard from "./Pages/INTERVIEW-ARENA/InterviewDebrief/InterviewDebriefDashboard";
+import InterviewDebriefDetail from "./Pages/INTERVIEW-ARENA/InterviewDebrief/InterviewDebriefDetail";
+import InterviewLabDashboard from "./Pages/INTERVIEW-ARENA/InterviewLab/InterviewLabDashboard";
+import InterviewLabSetup from "./Pages/INTERVIEW-ARENA/InterviewLab/InterviewLabSetup";
+import InterviewLabLive from "./Pages/INTERVIEW-ARENA/InterviewLab/InterviewLabLive";
 import SkillArenaDashboard from "./Pages/INTERVIEW-ARENA/SkillArena/SkillArenaDashboard";
 import SkillArenaDetail from "./Pages/INTERVIEW-ARENA/SkillArena/SkillArenaDetail";
 import JobMatchDashboard from "./Pages/INTERVIEW-ARENA/JobMatch/JobMatchDashboard";
@@ -242,6 +249,13 @@ const App = () => {
               <Route path="career/roadmap" element={<CareerRoadmap />} />
               <Route path="career/application-command-center" element={<AppCommandCenterDashboard />} />
               <Route path="career/application-command-center/:appId" element={<AppCommandCenterDetail />} />
+              <Route path="career/interview-brief" element={<InterviewBriefDashboard />} />
+              <Route path="career/interview-brief/:appId" element={<InterviewBriefDetail />} />
+              <Route path="career/interview-debrief" element={<InterviewDebriefDashboard />} />
+              <Route path="career/interview-debrief/:id" element={<InterviewDebriefDetail />} />
+              <Route path="career/interview-lab" element={<InterviewLabDashboard />} />
+              <Route path="career/interview-lab/setup" element={<InterviewLabSetup />} />
+              <Route path="career/interview-lab/live" element={<InterviewLabLive />} />
               <Route path="career/skill-arena" element={<SkillArenaDashboard />} />
               <Route path="career/skill-arena/:skillId" element={<SkillArenaDetail />} />
               <Route path="career/job-match" element={<JobMatchDashboard />} />

@@ -2413,7 +2413,7 @@ aiWorkRouter.post("/improve-pointer", userAuth, async (req, res) => {
         }
         `;
     const completion = await client.chat.completions.create({
-      model: "gemini-3.6-flash",
+      model: "gemini-3.5-flash-lite",
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: JSON_SYSTEM_PROMPT },

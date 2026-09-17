@@ -332,7 +332,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                 <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isCareerArenaOpen ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
                                                     <div className="pl-4 mt-1 space-y-1">
                                                         {CareerArenaPages.map((item) => (
-                                                            (item.name === "Career Profile" || item.name === "Progress & Readiness" || item.name === "Resume Studio" || item.name === "Project Intelligence" || item.name === "Career Roadmap" || item.name === "Job Match" || item.name === "Skill Arena" || item.name === "Application Command Center") ? (
+                                                            (item.name === "Career Profile" || item.name === "Progress & Readiness" || item.name === "Resume Studio" || item.name === "Project Intelligence" || item.name === "Career Roadmap" || item.name === "Job Match" || item.name === "Skill Arena" || item.name === "Application Command Center" || item.name === "Interview Brief" || item.name === "Interview Debrief" || item.name === "Interview Lab") ? (
                                                                 <button
                                                                     key={item.id}
                                                                     onClick={() => {

@@ -286,7 +286,8 @@ const ProfileSummary = ({ data }) => {
 
             const response = await axios.post(
                 `${BASE_URL}/generate-summary`,
-                payload, { withCredentials: true }
+                payload,
+                { withCredentials: true }
             );
 
             setGeneratedSummaries(
@@ -319,7 +320,8 @@ const ProfileSummary = ({ data }) => {
             setEnhancerWorking(`${index}-${bulletIndex}`);
             const response = await axios.post(
                 `${BASE_URL}/improve-pointer`,
-                { bullet }
+                { bullet },
+                { withCredentials: true }
             );
             return response.data.data.bullet;
         } catch (err) {
