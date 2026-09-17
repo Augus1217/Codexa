@@ -23,6 +23,7 @@
     "cors": "^2.8.5",
     "dagre": "^0.8.5",
     "dotenv": "^17.2.3",
+    "framer-motion": "^13.2.0",
     "fuse.js": "^7.5.0",
     "gsap": "^3.15.0",
     "html2canvas": "^1.4.1",

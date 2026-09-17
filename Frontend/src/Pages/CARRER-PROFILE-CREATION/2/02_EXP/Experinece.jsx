@@ -354,7 +354,8 @@ const Experience = ({ data }) => {
             setIsAiworking(true);
             const response = await axios.post(
                 `${BASE_URL}/generate-exp-pointer`,
-                { jobRole: jobRole, company: company, employmentType: employmentType }
+                { jobRole: jobRole, company: company, employmentType: employmentType },
+                { withCredentials: true }
             );
 
             setBullets(response.data.data);
@@ -373,7 +374,8 @@ const Experience = ({ data }) => {
             setEnhancerWorking(`${index}-${bulletIndex}`);
             const response = await axios.post(
                 `${BASE_URL}/improve-pointer`,
-                { bullet }
+                { bullet },
+                { withCredentials: true }
             );
             return response.data.data.bullet;
         } catch (err) {

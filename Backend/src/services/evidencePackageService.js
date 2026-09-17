@@ -128,6 +128,69 @@ async function collectEvidencePackage({ submissionId, issueId, artifacts = [], d
     // Deterministic sort of commits
     commitsEvidence.sort((a, b) => a.sha.localeCompare(b.sha));
 
+    let ciRuns = [];
+    let prs = [];
+    let expanded_github_context = {
+        pr_reviews: [],
+        pr_comments: [],
+        failed_ci_jobs: []
+    };
+
+    if (repository && repository.owner && repository.name && ['feature', 'problem'].includes(issue.type)) {
+        try {
+            // Fetch workflow runs (limit to 5)
+            const runs = await githubService.getInstallationWorkflowRuns(repository.installationId, repository.owner, repository.name, 5);
+            ciRuns = await Promise.all(runs.map(async (run) => {
+                let jobs = [];
+                if (run.conclusion === 'failure') {
+                    const fetchedJobs = await githubService.getWorkflowRunJobs(repository.installationId, repository.owner, repository.name, run.id);
+                    jobs = fetchedJobs.filter(j => j.conclusion === 'failure').map(j => ({
+                        name: j.name,
+                        conclusion: j.conclusion,
+                        steps: (j.steps || []).filter(s => s.conclusion === 'failure').map(s => s.name)
+                    }));
+                    expanded_github_context.failed_ci_jobs.push(...jobs);
+                }
+                return {
+                    id: run.id,
+                    name: run.name,
+                    head_sha: run.head_sha,
+                    status: run.status,
+                    conclusion: run.conclusion,
+                    html_url: run.html_url,
+                    failed_jobs: jobs
+                };
+            }));
+
+            // Fetch open PRs (limit to 5)
+            const openPrs = await githubService.getInstallationPullRequests(repository.installationId, repository.owner, repository.name, "open", 5);
+            prs = await Promise.all(openPrs.map(async (pr) => {
+                const reviews = await githubService.getPullRequestReviews(repository.installationId, repository.owner, repository.name, pr.number);
+                const comments = await githubService.getPullRequestComments(repository.installationId, repository.owner, repository.name, pr.number);
+                
+                const mappedReviews = reviews.map(r => ({ state: r.state, body: r.body, user: r.user?.login }));
+                const mappedComments = comments.map(c => ({ body: c.body, user: c.user?.login }));
+                
+                expanded_github_context.pr_reviews.push(...mappedReviews);
+                expanded_github_context.pr_comments.push(...mappedComments);
+                
+                return {
+                    number: pr.number,
+                    title: pr.title,
+                    state: pr.state,
+                    head_sha: pr.head?.sha,
+                    base_sha: pr.base?.sha,
+                    html_url: pr.html_url,
+                    body: pr.body,
+                    reviews: mappedReviews,
+                    comments: mappedComments
+                };
+            }));
+        } catch (err) {
+            console.warn(`[EvidencePackage] Failed fetching conditional GitHub evidence for ${issue.type}:`, err.message);
+        }
+    }
+
     // 5. Normalize Contract Checkpoints for AI Evaluation
     const normalizedCheckpoints = (contract.checkpoints || []).map((cp, idx) => ({
         id: cp._id ? cp._id.toString() : `cp_${idx + 1}`,
@@ -178,6 +241,9 @@ async function collectEvidencePackage({ submissionId, issueId, artifacts = [], d
             defaultBranch: repository.defaultBranch || 'main'
         } : null,
         commits: commitsEvidence,
+        pullRequests: prs,
+        ciRuns: ciRuns,
+        expanded_github_context,
         summaryStats: {
             totalCommits: commitsEvidence.length,
             totalFilesChanged: changedFilesSet.size,

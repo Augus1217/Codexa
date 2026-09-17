@@ -10,6 +10,7 @@ const Goals = require("../models/goals");
 const { broadcastToTeam } = require("../Socket/Services/teamBroadcast");
 const { handleRouteError } = require("../utils/handleRouteError");
 const { mapIssueStatusToGoalStatus, mapIssuePriorityToGoalPriority } = require("../utils/statusMapping");
+const { logIssueActivity } = require("../services/verificationLifecycleService");
 
 async function createLinkedGoal(issue, userId, session) {
   const name = issue.title.trim().length < 3 ? issue.title.padEnd(3, ' ') : issue.title.trim();
@@ -141,9 +142,22 @@ async function updateIssue(req, res) {
   try {
     const { issueId, teamId } = req.params;
     const allowedFields = ['title', 'description', 'status', 'priority', 'links', 'deadline'];
+    const restrictedFields = ['status', 'priority', 'deadline'];
+    
+    const issueToUpdate = await Issue.findOne({ _id: issueId, teamId, archivedAt: null });
+    if (!issueToUpdate) return res.status(404).json({ error: 'Issue not found' });
+    const project = await Project.findById(issueToUpdate.projectId);
+    const isProjectCreator = project && project.createdBy.toString() === req.user._id.toString();
+    const isLeaderOrAdmin = req.membership.role === 'leader' || req.membership.role === 'admin' || isProjectCreator;
+
     const updates = {};
     for (const field of allowedFields) {
-      if (req.body[field] !== undefined) updates[field] = req.body[field];
+      if (req.body[field] !== undefined) {
+        if (restrictedFields.includes(field) && !isLeaderOrAdmin) {
+          return res.status(403).json({ error: `Only leaders, admins, and project creators can change the ${field} of an issue.` });
+        }
+        updates[field] = req.body[field];
+      }
     }
 
     const issue = await Issue.findOneAndUpdate(
@@ -162,6 +176,16 @@ async function updateIssue(req, res) {
         goalUpdates.progress = 100;
       }
       await Goals.updateOne({ _id: issue.linkedGoalId }, goalUpdates);
+    }
+
+    if (updates.status && updates.status !== issueToUpdate.status) {
+      await logIssueActivity(issue._id, 'STATUS_CHANGE', { fromStatus: issueToUpdate.status, toStatus: updates.status }, 'Status updated manually.', req.user._id);
+    }
+    if (updates.priority && updates.priority !== issueToUpdate.priority) {
+      await logIssueActivity(issue._id, 'PRIORITY_CHANGED', { fromPriority: issueToUpdate.priority, toPriority: updates.priority }, `Priority updated to ${updates.priority}`, req.user._id);
+    }
+    if (updates.deadline !== undefined && String(updates.deadline) !== String(issueToUpdate.deadline)) {
+      await logIssueActivity(issue._id, 'DEADLINE_CHANGED', {}, 'Deadline updated.', req.user._id);
     }
 
     res.json({ issue });
@@ -219,7 +243,8 @@ async function claimIssue(req, res) {
       {
         assignedTo: req.user._id,
         assignmentSource: 'self_claimed',
-        assignedAt: new Date()
+        assignedAt: new Date(),
+        status: 'in_progress'
       },
       { returnDocument: 'after', session }
     );
@@ -242,6 +267,9 @@ async function claimIssue(req, res) {
       action: 'claimed',
       actorId: req.user._id
     }], { session });
+
+    await logIssueActivity(issueId, 'ASSIGNED', {}, 'Issue self-claimed', req.user._id);
+    await logIssueActivity(issueId, 'STATUS_CHANGE', { fromStatus: 'open', toStatus: 'in_progress' }, 'Status updated to in_progress upon claim.', req.user._id);
 
     await session.commitTransaction();
     res.json({ issue });
@@ -291,7 +319,8 @@ async function assignIssue(req, res) {
       {
         assignedTo: userId,
         assignmentSource: 'leader_assigned',
-        assignedAt: new Date()
+        assignedAt: new Date(),
+        status: 'in_progress'
       },
       { returnDocument: 'after', session }
     );
@@ -306,6 +335,9 @@ async function assignIssue(req, res) {
       action: 'assigned',
       actorId: req.user._id
     }], { session });
+
+    await logIssueActivity(issueId, 'ASSIGNED', {}, `Issue assigned to user`, req.user._id);
+    await logIssueActivity(issueId, 'STATUS_CHANGE', { fromStatus: existingIssue.status, toStatus: 'in_progress' }, 'Status updated to in_progress upon assignment.', req.user._id);
 
     await session.commitTransaction();
     res.json({ issue });
@@ -326,7 +358,8 @@ async function unclaimIssue(req, res) {
       {
         assignedTo: null,
         assignmentSource: 'unassigned',
-        assignedAt: null
+        assignedAt: null,
+        status: 'open'
       },
       { returnDocument: 'after' }
     );
@@ -349,6 +382,9 @@ async function unclaimIssue(req, res) {
       action: 'unclaimed',
       actorId: req.user._id
     });
+
+    await logIssueActivity(issueId, 'UNASSIGNED', {}, 'Issue unclaimed', req.user._id);
+    await logIssueActivity(issueId, 'STATUS_CHANGE', { fromStatus: 'in_progress', toStatus: 'open' }, 'Status updated to open upon unclaim.', req.user._id);
 
     res.json({ issue });
   } catch (err) {

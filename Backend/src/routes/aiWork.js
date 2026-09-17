@@ -3,12 +3,50 @@ const aiWorkRouter = express.Router();
 const User = require("../models/user");
 const resume = require("../models/ResumeProfileSchema");
 const OpenAI = require("openai");
+const { jsonrepair } = require("jsonrepair");
 const client = new OpenAI({
-  apiKey: process.env.GROQ_API_KEY,
-  baseURL: "https://api.groq.com/openai/v1",
+  apiKey: process.env.GEMINI_RESUME_API_KEY2,
+  baseURL: "https://generativelanguage.googleapis.com/v1beta/openai",
 });
-const { userAuth } = require("../middlewares/userAuth");
 
+// --- INJECTED RETRY LOGIC ---
+const originalCreate = client.chat.completions.create.bind(client.chat.completions);
+client.chat.completions.create = async (params) => {
+  let attempts = 0;
+  const maxAttempts = 3;
+  while (attempts < maxAttempts) {
+    attempts++;
+    try {
+      const completion = await originalCreate(params);
+      
+      if (params.response_format && params.response_format.type === "json_object") {
+        const rawText = completion?.choices?.[0]?.message?.content;
+        if (rawText && rawText.trim() !== "") {
+          let cleanedText = rawText.replace(/\`\`\`json/gi, "").replace(/\`\`\`/g, "").trim();
+          try {
+            JSON.parse(cleanedText);
+          } catch (e) {
+            // Try to repair before failing the attempt
+            try {
+              const repaired = jsonrepair(cleanedText);
+              completion.choices[0].message.content = repaired;
+            } catch (repairErr) {
+              throw e; // Throw original parse error to trigger retry
+            }
+          }
+        }
+      }
+      return completion;
+    } catch (error) {
+      console.warn(`[AI Retry] Attempt ${attempts} failed for model ${params.model}: ${error.message}`);
+      if (attempts >= maxAttempts) throw error;
+      await new Promise(resolve => setTimeout(resolve, 1000 * attempts));
+    }
+  }
+};
+// ----------------------------
+
+const { userAuth } = require("../middlewares/userAuth");
 
 const JSON_SYSTEM_PROMPT = `
 You are a JSON API.
@@ -22,7 +60,13 @@ CRITICAL RULES:
 - Never add trailing text
 - Output must be directly parseable using JSON.parse()
 `;
-const buildJobDescriptionPrompt = ({ specificRole, company, resumeCategory, broadCategory, userContext }) => `
+const buildJobDescriptionPrompt = ({
+  specificRole,
+  company,
+  resumeCategory,
+  broadCategory,
+  userContext,
+}) => `
 You are an expert technical recruiter who has written thousands of job descriptions for top-tier tech companies.
 
 Your job is to generate a realistic, detailed, ATS-optimized job description for the given role.
@@ -102,14 +146,12 @@ function parseAIResponse(completion) {
   const rawText = completion?.choices?.[0]?.message?.content;
 
   if (!rawText || rawText.trim() === "") {
-    console.error(
-      "Empty AI response:",
-      JSON.stringify(completion, null, 2)
-    );
+    console.error("Empty AI response:", JSON.stringify(completion, null, 2));
 
     throw new Error(
-      `AI returned empty content. finish_reason: ${completion?.choices?.[0]?.finish_reason ?? "unknown"
-      }`
+      `AI returned empty content. finish_reason: ${
+        completion?.choices?.[0]?.finish_reason ?? "unknown"
+      }`,
     );
   }
 
@@ -122,7 +164,7 @@ function parseAIResponse(completion) {
     return JSON.parse(cleanedText);
   } catch (err) {
     throw new Error(
-      `AI returned invalid JSON.\n${err.message}\n\nRaw Response:\n${cleanedText}`
+      `AI returned invalid JSON.\n${err.message}\n\nRaw Response:\n${cleanedText}`,
     );
   }
 }
@@ -285,10 +327,10 @@ Order By: ${strategy.skillsStrategy?.orderBy}
 ${JSON.stringify(profile.skills)}
 
 ## EXPERIENCE BULLETS (source of truth for surfacing implied skills)
-${JSON.stringify(profile.experience?.map(e => ({ role: e.role, company: e.company, bullets: e.bullets })))}
+${JSON.stringify(profile.experience?.map((e) => ({ role: e.role, company: e.company, bullets: e.bullets })))}
 
 ## PROJECT BULLETS (secondary source for implied skills)
-${JSON.stringify(profile.projects?.map(p => ({ name: p.name, stack: p.stack, bullets: p.bullets })))}
+${JSON.stringify(profile.projects?.map((p) => ({ name: p.name, stack: p.stack, bullets: p.bullets })))}
 
 ## RULES
 - Use ONLY the category names from the strategy: ${strategy.skillsStrategy?.categoriesToUse?.join(", ")}
@@ -328,18 +370,20 @@ Summary Title: ${tailoredProfile.summaryTitle}
 Summary Body: ${tailoredProfile.summaryBody}
 
 Experience Bullets:
-${tailoredProfile.Experience?.map(e =>
-  `${e.role} @ ${e.company}:\n${e.bullets?.map(b => `  - ${b}`).join("\n")}`
+${tailoredProfile.Experience?.map(
+  (e) =>
+    `${e.role} @ ${e.company}:\n${e.bullets?.map((b) => `  - ${b}`).join("\n")}`,
 ).join("\n\n")}
 
 Projects:
-${tailoredProfile.Project?.map(p =>
-  `${p.name} (${p.stack}):\n${p.bullets?.map(b => `  - ${b}`).join("\n")}`
+${tailoredProfile.Project?.map(
+  (p) =>
+    `${p.name} (${p.stack}):\n${p.bullets?.map((b) => `  - ${b}`).join("\n")}`,
 ).join("\n\n")}
 
 Skills:
-${tailoredProfile.Skills?.map(s =>
-  `${s.skillCategory}: ${s.skills?.join(", ")}`
+${tailoredProfile.Skills?.map(
+  (s) => `${s.skillCategory}: ${s.skills?.join(", ")}`,
 ).join("\n")}
 
 ---
@@ -386,7 +430,7 @@ const buildSkillGapPrompt = ({
   SpecificRole,
   ResumeType,
   Company,
-  JobDescription
+  JobDescription,
 }) => `
 You are a senior technical recruiter and ATS systems expert.
 
@@ -410,24 +454,30 @@ Summary:
 ${tailoredProfile.summaryBody}
 
 Experience Bullets:
-${tailoredProfile.experience?.map(e =>
-  `${e.role} @ ${e.company}:\n${e.bullets?.map(b => `  - ${b}`).join("\n")}`
-).join("\n\n")}
+${tailoredProfile.experience
+  ?.map(
+    (e) =>
+      `${e.role} @ ${e.company}:\n${e.bullets?.map((b) => `  - ${b}`).join("\n")}`,
+  )
+  .join("\n\n")}
 
 Projects:
-${tailoredProfile.projects?.map(p =>
-  `${p.name} (${p.stack}):\n${p.bullets?.map(b => `  - ${b}`).join("\n")}`
-).join("\n\n")}
+${tailoredProfile.projects
+  ?.map(
+    (p) =>
+      `${p.name} (${p.stack}):\n${p.bullets?.map((b) => `  - ${b}`).join("\n")}`,
+  )
+  .join("\n\n")}
 
 Explicit Skills:
-${tailoredProfile.skills?.map(s =>
-  `${s.skillCategory}: ${s.skills?.join(", ")}`
-).join("\n")}
+${tailoredProfile.skills
+  ?.map((s) => `${s.skillCategory}: ${s.skills?.join(", ")}`)
+  .join("\n")}
 
 ## PRE-REWRITE SKILL GAP (from audit — use for delta comparison)
 Pre-rewrite coverage: ${originalAuditGap?.skillCoveragePercent ?? "unknown"}%
 Pre-rewrite matched skills: ${originalAuditGap?.matchedSkills?.join(", ") ?? "unknown"}
-Pre-rewrite missing critical: ${originalAuditGap?.missingCriticalSkills?.map(s => s.skill).join(", ") ?? "unknown"}
+Pre-rewrite missing critical: ${originalAuditGap?.missingCriticalSkills?.map((s) => s.skill).join(", ") ?? "unknown"}
 
 ---
 
@@ -533,7 +583,7 @@ ${JobDescription ? `"""${JobDescription}"""` : "Not provided. Infer from role an
 Summary: ${tailoredProfile.summaryBody}
 Current Role: ${tailoredProfile.experience?.[0]?.role ?? "Not specified"} @ ${tailoredProfile.experience?.[0]?.company ?? "Not specified"}
 Education: ${tailoredProfile.education?.[0]?.degree ?? ""} in ${tailoredProfile.education?.[0]?.field ?? ""} from ${tailoredProfile.education?.[0]?.institution ?? ""}
-Certifications: ${tailoredProfile.certifications?.map(c => c.about).join(", ") || "None"}
+Certifications: ${tailoredProfile.certifications?.map((c) => c.about).join(", ") || "None"}
 
 ## SKILL GAP DATA (from Stage 4)
 Coverage After Rewrite: ${skillGapResult?.skillCoveragePercent ?? 0}%
@@ -541,14 +591,18 @@ Coverage Before Rewrite: ${skillGapResult?.delta?.coverageBefore ?? 0}%
 Improvement Delta: ${skillGapResult?.delta?.improvement ?? 0}%
 
 Missing Critical Skills:
-${skillGapResult?.missingCriticalSkills?.map(s =>
-  `- ${s.skill} (${s.importance}): ${s.reason}`
-).join("\n") ?? "None"}
+${
+  skillGapResult?.missingCriticalSkills
+    ?.map((s) => `- ${s.skill} (${s.importance}): ${s.reason}`)
+    .join("\n") ?? "None"
+}
 
 Missing Preferred Skills:
-${skillGapResult?.missingPreferredSkills?.map(s =>
-  `- ${s.skill}: ${s.reason}`
-).join("\n") ?? "None"}
+${
+  skillGapResult?.missingPreferredSkills
+    ?.map((s) => `- ${s.skill}: ${s.reason}`)
+    .join("\n") ?? "None"
+}
 
 Still Missing After Rewrite:
 ${skillGapResult?.delta?.stillMissing?.join(", ") ?? "None"}
@@ -558,14 +612,14 @@ ATS Keywords Not Found: ${skillGapResult?.atsScanSimulation?.keywordsNotFound?.j
 
 ## AUDIT ISSUES (from Stage 0 — unresolved problems)
 Health Score: ${auditResult?.overallHealthScore?.score ?? 0}/100
-Content Issues: ${auditResult?.contentIssues?.map(i => `${i.field} (${i.severity}): ${i.issue}`).join(" | ") ?? "None"}
-Missing Fields: ${auditResult?.missingFields?.map(f => `${f.section}.${f.field} (${f.importance})`).join(", ") ?? "None"}
+Content Issues: ${auditResult?.contentIssues?.map((i) => `${i.field} (${i.severity}): ${i.issue}`).join(" | ") ?? "None"}
+Missing Fields: ${auditResult?.missingFields?.map((f) => `${f.section}.${f.field} (${f.importance})`).join(", ") ?? "None"}
 Quick Wins Flagged: ${auditResult?.quickWins?.join(" | ") ?? "None"}
 
 ## COHERENCE CHECK (from Stage 3b — if available)
 Coherence Score: ${coherenceResult?.coherenceScore ?? "Not run"}
 Is Ready to Send: ${coherenceResult?.isReadyToSend ?? "Unknown"}
-Remaining Issues: ${coherenceResult?.issues?.map(i => i.issue).join(" | ") ?? "None"}
+Remaining Issues: ${coherenceResult?.issues?.map((i) => i.issue).join(" | ") ?? "None"}
 Missing Keywords Everywhere: ${coherenceResult?.keywordConsistency?.missingEverywhere?.join(", ") ?? "None"}
 
 ---
@@ -700,27 +754,33 @@ Return ONLY valid JSON. No prose. No markdown fences.
 }
 `;
 
-
 // ─── STAGE 0 ROUTE ───────────────────────────────────────────────────────────
 aiWorkRouter.post("/resume/audit", userAuth, async (req, res) => {
   try {
-    const { SpecificRole, ResumeType, BroadRole, JobDescription, Company } = req.body;
+    const { SpecificRole, ResumeType, BroadRole, JobDescription, Company } =
+      req.body;
 
     const user = req.user;
     if (!user) {
-      return res.status(401).json({ success: false, message: "Please re-login" });
+      return res
+        .status(401)
+        .json({ success: false, message: "Please re-login" });
     }
 
     // ✅ removed redundant User.findOne — userAuth already verified
 
     const Profile = await resume.findOne({ userId: user._id });
     if (!Profile) {
-      return res.status(404).json({ success: false, message: "Career profile not found" });
+      return res
+        .status(404)
+        .json({ success: false, message: "Career profile not found" });
     }
 
     // ✅ only ResumeType is hard-required — rest are optional for standalone audit
     if (!ResumeType) {
-      return res.status(400).json({ success: false, message: "ResumeType is required" });
+      return res
+        .status(400)
+        .json({ success: false, message: "ResumeType is required" });
     }
 
     // ✅ strip Mongoose internals before sending to AI
@@ -838,26 +898,28 @@ Follow this EXACT shape:
 `;
 
     const completion = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "gemini-3.6-flash",
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: JSON_SYSTEM_PROMPT },
-        { role: "user", content: prompt }
+        { role: "user", content: prompt },
       ],
-      temperature: 0.2,   // ✅ low temp for structured JSON
-      max_tokens: 3000,   // ✅ audit is large — give it room
+      temperature: 0.2, // ✅ low temp for structured JSON
+      max_tokens: 3000, // ✅ audit is large — give it room
     });
-
-
-
 
     const rawText = completion?.choices?.[0]?.message?.content;
 
     // ✅ catch empty/null content before attempting parse
     if (!rawText || rawText.trim() === "") {
-      console.error("Empty AI response. Full completion:", JSON.stringify(completion, null, 2));
-      throw new Error(`AI returned empty content. finish_reason: ${completion?.choices?.[0]?.finish_reason ?? "unknown"}`);
+      console.error(
+        "Empty AI response. Full completion:",
+        JSON.stringify(completion, null, 2),
+      );
+      throw new Error(
+        `AI returned empty content. finish_reason: ${completion?.choices?.[0]?.finish_reason ?? "unknown"}`,
+      );
     }
-
 
     // ✅ clean first, then parse the cleaned version
     const cleanedText = rawText
@@ -869,14 +931,21 @@ Follow this EXACT shape:
     try {
       parsedData = JSON.parse(cleanedText); // ✅ parse cleanedText, not rawText
     } catch (err) {
-      throw new Error(`AI returned unparseable JSON: ${err.message} — raw: ${cleanedText.slice(0, 200)}`);
+      try {
+        parsedData = JSON.parse(jsonrepair(cleanedText));
+      } catch (repairErr) {
+        throw new Error(
+          `AI returned unparseable JSON: ${err.message} — raw: ${cleanedText.slice(0, 200)}`,
+        );
+      }
     }
 
-
-
-
     const normalizeAuditResponse = (data) => ({
-      overallHealthScore: data.overallHealthScore ?? { score: 0, outOf: 100, verdict: "Audit incomplete" },
+      overallHealthScore: data.overallHealthScore ?? {
+        score: 0,
+        outOf: 100,
+        verdict: "Audit incomplete",
+      },
       contentIssues: data.contentIssues ?? [],
       missingFields: data.missingFields ?? [],
       dataInconsistencies: data.dataInconsistencies ?? [],
@@ -886,7 +955,7 @@ Follow this EXACT shape:
         matchedSkills: [],
         missingCriticalSkills: [],
         irrelevantSkills: [],
-        skillCoveragePercent: 0
+        skillCoveragePercent: 0,
       },
       growthRecommendations: data.growthRecommendations ?? [],
       quickWins: data.quickWins ?? [],
@@ -898,8 +967,6 @@ Follow this EXACT shape:
       success: true,
       data: normalizeAuditResponse(parsedData),
     });
-
-
   } catch (error) {
     console.error("Audit API Error:", error);
     res.status(500).json({
@@ -912,23 +979,36 @@ Follow this EXACT shape:
 // ─── STAGE 1 ROUTE ───────────────────────────────────────────────────────────
 aiWorkRouter.post("/resume/strategy", userAuth, async (req, res) => {
   try {
-    const { SpecificRole, ResumeType, BroadRole, JobDescription, Company, auditResult } = req.body;
+    const {
+      SpecificRole,
+      ResumeType,
+      BroadRole,
+      JobDescription,
+      Company,
+      auditResult,
+    } = req.body;
 
     const user = req.user;
     if (!user) {
-      return res.status(401).json({ success: false, message: "Please re-login" });
+      return res
+        .status(401)
+        .json({ success: false, message: "Please re-login" });
     }
 
     // ✅ removed redundant User.findOne — userAuth already verified
 
     const Profile = await resume.findOne({ userId: user._id });
     if (!Profile) {
-      return res.status(404).json({ success: false, message: "Career profile not found" });
+      return res
+        .status(404)
+        .json({ success: false, message: "Career profile not found" });
     }
 
     // ✅ only ResumeType is hard-required — rest are optional for standalone audit
     if (!ResumeType) {
-      return res.status(400).json({ success: false, message: "ResumeType is required" });
+      return res
+        .status(400)
+        .json({ success: false, message: "ResumeType is required" });
     }
 
     // ✅ strip Mongoose internals before sending to AI
@@ -1047,26 +1127,28 @@ Return ONLY a valid JSON object. No prose. No markdown fences.
 `;
 
     const completion = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "gemini-3.6-flash",
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: JSON_SYSTEM_PROMPT },
-        { role: "user", content: prompt }
+        { role: "user", content: prompt },
       ],
-      temperature: 0.2,   // ✅ low temp for structured JSON
-      max_tokens: 3000,   // ✅ audit is large — give it room
+      temperature: 0.2, // ✅ low temp for structured JSON
+      max_tokens: 3000, // ✅ audit is large — give it room
     });
-
-
-
 
     const rawText = completion?.choices?.[0]?.message?.content;
 
     // ✅ catch empty/null content before attempting parse
     if (!rawText || rawText.trim() === "") {
-      console.error("Empty AI response. Full completion:", JSON.stringify(completion, null, 2));
-      throw new Error(`AI returned empty content. finish_reason: ${completion?.choices?.[0]?.finish_reason ?? "unknown"}`);
+      console.error(
+        "Empty AI response. Full completion:",
+        JSON.stringify(completion, null, 2),
+      );
+      throw new Error(
+        `AI returned empty content. finish_reason: ${completion?.choices?.[0]?.finish_reason ?? "unknown"}`,
+      );
     }
-
 
     // ✅ clean first, then parse the cleaned version
     const cleanedText = rawText
@@ -1078,11 +1160,10 @@ Return ONLY a valid JSON object. No prose. No markdown fences.
     try {
       parsedData = JSON.parse(cleanedText); // ✅ parse cleanedText, not rawText
     } catch (err) {
-      throw new Error(`AI returned unparseable JSON: ${err.message} — raw: ${cleanedText.slice(0, 200)}`);
+      throw new Error(
+        `AI returned unparseable JSON: ${err.message} — raw: ${cleanedText.slice(0, 200)}`,
+      );
     }
-
-
-
 
     const normalizeStrategy = (data) => ({
       positioningStatement: data.positioningStatement ?? "",
@@ -1093,22 +1174,40 @@ Return ONLY a valid JSON object. No prose. No markdown fences.
       strengthsToAmplify: data.strengthsToAmplify ?? [],
       weaknessesToDownplay: data.weaknessesToDownplay ?? [],
       sectionPriority: data.sectionPriority ?? [],
-      summaryStrategy: data.summaryStrategy ?? { openWith: "", keywordsToFrontload: [], toneInstruction: "", avoid: [] },
-      experienceStrategy: data.experienceStrategy ?? { general: "", perRole: [] },
+      summaryStrategy: data.summaryStrategy ?? {
+        openWith: "",
+        keywordsToFrontload: [],
+        toneInstruction: "",
+        avoid: [],
+      },
+      experienceStrategy: data.experienceStrategy ?? {
+        general: "",
+        perRole: [],
+      },
       projectStrategy: data.projectStrategy ?? { general: "", perProject: [] },
-      skillsStrategy: data.skillsStrategy ?? { categoriesToUse: [], skillsToKeep: [], skillsToRemove: [], skillsToSurface: [], orderBy: "" },
-      toneGuidance: data.toneGuidance ?? { overall: "", verbStyle: "", formality: "" },
+      skillsStrategy: data.skillsStrategy ?? {
+        categoriesToUse: [],
+        skillsToKeep: [],
+        skillsToRemove: [],
+        skillsToSurface: [],
+        orderBy: "",
+      },
+      toneGuidance: data.toneGuidance ?? {
+        overall: "",
+        verbStyle: "",
+        formality: "",
+      },
       redFlagsToAddress: data.redFlagsToAddress ?? [],
-      versionLabel: data.versionLabel ?? `${SpecificRole} — ${Company ?? ResumeType}`,
+      versionLabel:
+        data.versionLabel ?? `${SpecificRole} — ${Company ?? ResumeType}`,
     });
 
     res.status(200).json({
       success: true,
-      data: normalizeStrategy(parsedData),  // ✅ correct normalizer
+      data: normalizeStrategy(parsedData), // ✅ correct normalizer
     });
-
   } catch (error) {
-    console.error("Strategy API Error:", error);  // ✅ correct error label
+    console.error("Strategy API Error:", error); // ✅ correct error label
     res.status(500).json({
       success: false,
       error: "Strategy generation failed",
@@ -1121,15 +1220,21 @@ aiWorkRouter.post("/resume/rewrite/summary", userAuth, async (req, res) => {
   try {
     const { strategy } = req.body;
     const user = req.user;
-    if (!user) return res.status(401).json({ success: false, message: "Please re-login" });
-    if (!strategy) return res.status(400).json({ success: false, message: "strategy is required" });
+    if (!user)
+      return res
+        .status(401)
+        .json({ success: false, message: "Please re-login" });
+    if (!strategy)
+      return res
+        .status(400)
+        .json({ success: false, message: "strategy is required" });
 
     const Profile = await resume.findOne({ userId: user._id });
     if (!Profile) {
-      return res.status(404).json({ success: false, message: "Career profile not found" });
+      return res
+        .status(404)
+        .json({ success: false, message: "Career profile not found" });
     }
-
-
 
     // ✅ strip Mongoose internals before sending to AI
     const profileClean = Profile.toObject();
@@ -1140,13 +1245,17 @@ aiWorkRouter.post("/resume/rewrite/summary", userAuth, async (req, res) => {
     delete profileClean.updatedAt;
     delete profileClean.isProfileCompleted;
     const completion = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "gemini-3.6-flash",
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: JSON_SYSTEM_PROMPT },
-        { role: "user", content: buildSummaryPrompt({ profile: profileClean, strategy }) }
+        {
+          role: "user",
+          content: buildSummaryPrompt({ profile: profileClean, strategy }),
+        },
       ],
-      temperature: 0.4,  // slightly higher — summary benefits from natural language variation
-      max_tokens: 500,
+      temperature: 0.4, // slightly higher — summary benefits from natural language variation
+      max_tokens: 1500,
     });
 
     const parsedData = parseAIResponse(completion);
@@ -1154,14 +1263,18 @@ aiWorkRouter.post("/resume/rewrite/summary", userAuth, async (req, res) => {
     res.status(200).json({
       success: true,
       data: {
-        summaryTitle: parsedData.summaryTitle ?? profileClean.header?.summaryTitle ?? "",
+        summaryTitle:
+          parsedData.summaryTitle ?? profileClean.header?.summaryTitle ?? "",
         summaryBody: parsedData.summaryBody ?? profileClean.summaryBody ?? "",
-      }
+      },
     });
-
   } catch (error) {
     console.error("Summary Rewrite Error:", error);
-    res.status(500).json({ success: false, error: "Summary rewrite failed", message: error.message });
+    res.status(500).json({
+      success: false,
+      error: "Summary rewrite failed",
+      message: error.message,
+    });
   }
 });
 // ─── STAGE 2B ROUTE ───────────────────────────────────────────────────────────
@@ -1169,15 +1282,21 @@ aiWorkRouter.post("/resume/rewrite/experience", userAuth, async (req, res) => {
   try {
     const { strategy } = req.body;
     const user = req.user;
-    if (!user) return res.status(401).json({ success: false, message: "Please re-login" });
-    if (!strategy) return res.status(400).json({ success: false, message: "strategy is required" });
+    if (!user)
+      return res
+        .status(401)
+        .json({ success: false, message: "Please re-login" });
+    if (!strategy)
+      return res
+        .status(400)
+        .json({ success: false, message: "strategy is required" });
 
     const Profile = await resume.findOne({ userId: user._id });
     if (!Profile) {
-      return res.status(404).json({ success: false, message: "Career profile not found" });
+      return res
+        .status(404)
+        .json({ success: false, message: "Career profile not found" });
     }
-
-
 
     // ✅ strip Mongoose internals before sending to AI
     const profileClean = Profile.toObject();
@@ -1191,14 +1310,22 @@ aiWorkRouter.post("/resume/rewrite/experience", userAuth, async (req, res) => {
     const results = await Promise.all(
       profileClean.experience.map(async (entry) => {
         const roleStrategy = strategy.experienceStrategy?.perRole?.find(
-          r => r.company === entry.company && r.role === entry.role
+          (r) => r.company === entry.company && r.role === entry.role,
         );
 
         const completion = await client.chat.completions.create({
-          model: "llama-3.3-70b-versatile",
+          model: "gemini-3.6-flash",
+          response_format: { type: "json_object" },
           messages: [
             { role: "system", content: JSON_SYSTEM_PROMPT },
-            { role: "user", content: buildExperiencePrompt({ experienceEntry: entry, roleStrategy, strategy }) }
+            {
+              role: "user",
+              content: buildExperiencePrompt({
+                experienceEntry: entry,
+                roleStrategy,
+                strategy,
+              }),
+            },
           ],
           temperature: 0.3,
           max_tokens: 800,
@@ -1206,17 +1333,20 @@ aiWorkRouter.post("/resume/rewrite/experience", userAuth, async (req, res) => {
 
         const parsed = parseAIResponse(completion);
         return {
-          ...entry,                                          // preserve all original fields
-          bullets: parsed.bullets ?? entry.bullets,          // swap in rewritten bullets
+          ...entry, // preserve all original fields
+          bullets: parsed.bullets ?? entry.bullets, // swap in rewritten bullets
         };
-      })
+      }),
     );
 
     res.status(200).json({ success: true, data: results });
-
   } catch (error) {
     console.error("Experience Rewrite Error:", error);
-    res.status(500).json({ success: false, error: "Experience rewrite failed", message: error.message });
+    res.status(500).json({
+      success: false,
+      error: "Experience rewrite failed",
+      message: error.message,
+    });
   }
 });
 // ─── STAGE 2C ROUTE ───────────────────────────────────────────────────────────
@@ -1224,15 +1354,21 @@ aiWorkRouter.post("/resume/rewrite/projects", userAuth, async (req, res) => {
   try {
     const { strategy } = req.body;
     const user = req.user;
-    if (!user) return res.status(401).json({ success: false, message: "Please re-login" });
-    if (!strategy) return res.status(400).json({ success: false, message: "strategy is required" });
+    if (!user)
+      return res
+        .status(401)
+        .json({ success: false, message: "Please re-login" });
+    if (!strategy)
+      return res
+        .status(400)
+        .json({ success: false, message: "strategy is required" });
 
     const Profile = await resume.findOne({ userId: user._id });
     if (!Profile) {
-      return res.status(404).json({ success: false, message: "Career profile not found" });
+      return res
+        .status(404)
+        .json({ success: false, message: "Career profile not found" });
     }
-
-
 
     // ✅ strip Mongoose internals before sending to AI
     const profileClean = Profile.toObject();
@@ -1243,22 +1379,32 @@ aiWorkRouter.post("/resume/rewrite/projects", userAuth, async (req, res) => {
     delete profileClean.updatedAt;
     delete profileClean.isProfileCompleted;
     // filter out projects strategy flagged as shouldInclude: false
-    const projectsToRewrite = profileClean.projects.filter(proj => {
-      const ps = strategy.projectStrategy?.perProject?.find(p => p.name === proj.name);
+    const projectsToRewrite = profileClean.projects.filter((proj) => {
+      const ps = strategy.projectStrategy?.perProject?.find(
+        (p) => p.name === proj.name,
+      );
       return ps?.shouldInclude !== false;
     });
 
     const results = await Promise.all(
       projectsToRewrite.map(async (project) => {
         const projectStrategy = strategy.projectStrategy?.perProject?.find(
-          p => p.name === project.name
+          (p) => p.name === project.name,
         );
 
         const completion = await client.chat.completions.create({
-          model: "llama-3.3-70b-versatile",
+          model: "gemini-3.6-flash",
+          response_format: { type: "json_object" },
           messages: [
             { role: "system", content: JSON_SYSTEM_PROMPT },
-            { role: "user", content: buildProjectPrompt({ project, projectStrategy, strategy }) }
+            {
+              role: "user",
+              content: buildProjectPrompt({
+                project,
+                projectStrategy,
+                strategy,
+              }),
+            },
           ],
           temperature: 0.3,
           max_tokens: 700,
@@ -1269,14 +1415,17 @@ aiWorkRouter.post("/resume/rewrite/projects", userAuth, async (req, res) => {
           ...project,
           bullets: parsed.bullets ?? project.bullets,
         };
-      })
+      }),
     );
 
     res.status(200).json({ success: true, data: results });
-
   } catch (error) {
     console.error("Projects Rewrite Error:", error);
-    res.status(500).json({ success: false, error: "Projects rewrite failed", message: error.message });
+    res.status(500).json({
+      success: false,
+      error: "Projects rewrite failed",
+      message: error.message,
+    });
   }
 });
 // ─── STAGE 2D ROUTE ───────────────────────────────────────────────────────────
@@ -1284,15 +1433,21 @@ aiWorkRouter.post("/resume/rewrite/skills", userAuth, async (req, res) => {
   try {
     const { strategy } = req.body;
     const user = req.user;
-    if (!user) return res.status(401).json({ success: false, message: "Please re-login" });
-    if (!strategy) return res.status(400).json({ success: false, message: "strategy is required" });
+    if (!user)
+      return res
+        .status(401)
+        .json({ success: false, message: "Please re-login" });
+    if (!strategy)
+      return res
+        .status(400)
+        .json({ success: false, message: "strategy is required" });
 
     const Profile = await resume.findOne({ userId: user._id });
     if (!Profile) {
-      return res.status(404).json({ success: false, message: "Career profile not found" });
+      return res
+        .status(404)
+        .json({ success: false, message: "Career profile not found" });
     }
-
-
 
     // ✅ strip Mongoose internals before sending to AI
     const profileClean = Profile.toObject();
@@ -1303,12 +1458,16 @@ aiWorkRouter.post("/resume/rewrite/skills", userAuth, async (req, res) => {
     delete profileClean.updatedAt;
     delete profileClean.isProfileCompleted;
     const completion = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "gemini-3.6-flash",
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: JSON_SYSTEM_PROMPT },
-        { role: "user", content: buildSkillsPrompt({ profile: profileClean, strategy }) }
+        {
+          role: "user",
+          content: buildSkillsPrompt({ profile: profileClean, strategy }),
+        },
       ],
-      temperature: 0.2,  // low — skills curation should be deterministic
+      temperature: 0.2, // low — skills curation should be deterministic
       max_tokens: 600,
     });
 
@@ -1317,13 +1476,16 @@ aiWorkRouter.post("/resume/rewrite/skills", userAuth, async (req, res) => {
     res.status(200).json({
       success: true,
       data: {
-        skills: parsedData.skills ?? profileClean.skills
-      }
+        skills: parsedData.skills ?? profileClean.skills,
+      },
     });
-
   } catch (error) {
     console.error("Skills Rewrite Error:", error);
-    res.status(500).json({ success: false, error: "Skills rewrite failed", message: error.message });
+    res.status(500).json({
+      success: false,
+      error: "Skills rewrite failed",
+      message: error.message,
+    });
   }
 });
 // ─── STAGE 3B ROUTE ───────────────────────────────────────────────────────────
@@ -1333,23 +1495,29 @@ aiWorkRouter.post("/resume/coherence", userAuth, async (req, res) => {
 
     const user = req.user;
     if (!user) {
-      return res.status(401).json({ success: false, message: "Please re-login" });
+      return res
+        .status(401)
+        .json({ success: false, message: "Please re-login" });
     }
 
     if (!tailoredProfile || !strategyResult) {
       return res.status(400).json({
         success: false,
-        message: "tailoredProfile and strategyResult are required"
+        message: "tailoredProfile and strategyResult are required",
       });
     }
 
     const completion = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "gemini-3.6-flash",
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: JSON_SYSTEM_PROMPT },
-        { role: "user", content: buildCoherencePrompt({ tailoredProfile, strategyResult }) }
+        {
+          role: "user",
+          content: buildCoherencePrompt({ tailoredProfile, strategyResult }),
+        },
       ],
-      temperature: 0.1,   // as deterministic as possible — this is a checker not a writer
+      temperature: 0.1, // as deterministic as possible — this is a checker not a writer
       max_tokens: 1500,
     });
 
@@ -1375,7 +1543,6 @@ aiWorkRouter.post("/resume/coherence", userAuth, async (req, res) => {
       success: true,
       data: normalizeCoherence(parsedData),
     });
-
   } catch (error) {
     console.error("Coherence Check Error:", error);
     res.status(500).json({
@@ -1399,27 +1566,30 @@ aiWorkRouter.post("/resume/skillgap", userAuth, async (req, res) => {
 
     const user = req.user;
     if (!user) {
-      return res.status(401).json({ success: false, message: "Please re-login" });
+      return res
+        .status(401)
+        .json({ success: false, message: "Please re-login" });
     }
 
     if (!tailoredProfile) {
       return res.status(400).json({
         success: false,
-        message: "tailoredProfile from Stage 3 is required"
+        message: "tailoredProfile from Stage 3 is required",
       });
     }
 
     if (!SpecificRole || !ResumeType) {
       return res.status(400).json({
         success: false,
-        message: "SpecificRole and ResumeType are required"
+        message: "SpecificRole and ResumeType are required",
       });
     }
 
     const originalAuditGap = auditResult?.skillGapAnalysis ?? null;
 
     const completion = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "gemini-3.6-flash",
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: JSON_SYSTEM_PROMPT },
         {
@@ -1431,8 +1601,8 @@ aiWorkRouter.post("/resume/skillgap", userAuth, async (req, res) => {
             ResumeType,
             Company,
             JobDescription,
-          })
-        }
+          }),
+        },
       ],
       temperature: 0.1,
       max_tokens: 2000,
@@ -1476,7 +1646,6 @@ aiWorkRouter.post("/resume/skillgap", userAuth, async (req, res) => {
       success: true,
       data: normalizeSkillGap(parsedData),
     });
-
   } catch (error) {
     console.error("Skill Gap Error:", error);
     res.status(500).json({
@@ -1502,25 +1671,28 @@ aiWorkRouter.post("/resume/growth", userAuth, async (req, res) => {
 
     const user = req.user;
     if (!user) {
-      return res.status(401).json({ success: false, message: "Please re-login" });
+      return res
+        .status(401)
+        .json({ success: false, message: "Please re-login" });
     }
 
     if (!tailoredProfile || !skillGapResult) {
       return res.status(400).json({
         success: false,
-        message: "tailoredProfile and skillGapResult are required"
+        message: "tailoredProfile and skillGapResult are required",
       });
     }
 
     if (!SpecificRole || !ResumeType) {
       return res.status(400).json({
         success: false,
-        message: "SpecificRole and ResumeType are required"
+        message: "SpecificRole and ResumeType are required",
       });
     }
 
     const completion = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "gemini-3.6-flash",
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: JSON_SYSTEM_PROMPT },
         {
@@ -1534,10 +1706,10 @@ aiWorkRouter.post("/resume/growth", userAuth, async (req, res) => {
             ResumeType,
             Company,
             JobDescription,
-          })
-        }
+          }),
+        },
       ],
-      temperature: 0.4,   // slightly higher — growth recs benefit from varied, specific suggestions
+      temperature: 0.4, // slightly higher — growth recs benefit from varied, specific suggestions
       max_tokens: 3000,
     });
 
@@ -1553,7 +1725,7 @@ aiWorkRouter.post("/resume/growth", userAuth, async (req, res) => {
           skillCoverage: 0,
           profileCompleteness: 0,
           atsReadiness: 0,
-        }
+        },
       },
       thirtyDayPlan: data.thirtyDayPlan ?? [],
       sixtyDayPlan: data.sixtyDayPlan ?? [],
@@ -1570,7 +1742,6 @@ aiWorkRouter.post("/resume/growth", userAuth, async (req, res) => {
       success: true,
       data: normalizeGrowth(parsedData),
     });
-
   } catch (error) {
     console.error("Growth Recommendations Error:", error);
     res.status(500).json({
@@ -1581,10 +1752,7 @@ aiWorkRouter.post("/resume/growth", userAuth, async (req, res) => {
   }
 });
 
-
-
-
-// Pointers 
+// Pointers
 const MASTER_SYSTEM_PROMPT = `
 You are an elite FAANG-level resume strategist, ATS optimization expert,
 technical recruiter, hiring manager, and career coach.
@@ -1728,10 +1896,11 @@ aiWorkRouter.post("/generate-exp-pointer", userAuth, async (req, res) => {
         `;
 
     const completion = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "gemini-3.6-flash",
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: JSON_SYSTEM_PROMPT },
-        { role: "user", content: prompt }
+        { role: "user", content: prompt },
       ],
       temperature: 0.7,
     });
@@ -1751,13 +1920,12 @@ aiWorkRouter.post("/generate-exp-pointer", userAuth, async (req, res) => {
       data: parsedData.data,
       type: parsedData.type,
     });
-
   } catch (error) {
     console.error("Grok API Error:", error);
     res.status(500).json({
       success: false,
       error: "AI generation failed",
-      message: error.message
+      message: error.message,
     });
   }
 });
@@ -1854,10 +2022,11 @@ aiWorkRouter.post("/generate-edu-pointer", userAuth, async (req, res) => {
         }
         `;
     const completion = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "gemini-3.6-flash",
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: JSON_SYSTEM_PROMPT },
-        { role: "user", content: prompt }
+        { role: "user", content: prompt },
       ],
       temperature: 0.7,
     });
@@ -1877,13 +2046,12 @@ aiWorkRouter.post("/generate-edu-pointer", userAuth, async (req, res) => {
       data: parsedData.data,
       type: parsedData.type,
     });
-
   } catch (error) {
     console.error("Grok API Error:", error);
     res.status(500).json({
       success: false,
       error: "AI generation failed",
-      message: error.message
+      message: error.message,
     });
   }
 });
@@ -1995,10 +2163,11 @@ aiWorkRouter.post("/generate-skills", userAuth, async (req, res) => {
         }
         `;
     const completion = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "gemini-3.6-flash",
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: JSON_SYSTEM_PROMPT },
-        { role: "user", content: prompt }
+        { role: "user", content: prompt },
       ],
       temperature: 0.7,
     });
@@ -2018,45 +2187,28 @@ aiWorkRouter.post("/generate-skills", userAuth, async (req, res) => {
       data: parsedData.data,
       type: parsedData.type,
     });
-
   } catch (error) {
     console.error("Grok API Error:", error);
     res.status(500).json({
       success: false,
       error: "AI generation failed",
-      message: error.message
+      message: error.message,
     });
   }
 });
 aiWorkRouter.post("/generate-summary", userAuth, async (req, res) => {
-  const {
-    skills,
-    experience,
-    education,
-    summaryTitle,
-  } = req.body;
+  const { skills, experience, education, summaryTitle } = req.body;
 
-  const hasSkills =
-    Array.isArray(skills) && skills.length > 0;
+  const hasSkills = Array.isArray(skills) && skills.length > 0;
 
-  const hasExperience =
-    Array.isArray(experience) &&
-    experience.length > 0;
+  const hasExperience = Array.isArray(experience) && experience.length > 0;
 
-  const hasEducation =
-    Array.isArray(education) &&
-    education.length > 0;
+  const hasEducation = Array.isArray(education) && education.length > 0;
 
   const hasTitle =
-    typeof summaryTitle === "string" &&
-    summaryTitle.trim().length > 0;
+    typeof summaryTitle === "string" && summaryTitle.trim().length > 0;
 
-  if (
-    !hasSkills &&
-    !hasExperience &&
-    !hasEducation &&
-    !hasTitle
-  ) {
+  if (!hasSkills && !hasExperience && !hasEducation && !hasTitle) {
     return res.status(400).json({
       success: false,
       error: "At least one field is required",
@@ -2064,17 +2216,16 @@ aiWorkRouter.post("/generate-summary", userAuth, async (req, res) => {
   }
 
   try {
-    const completion =
-      await client.chat.completions.create({
-        model: "llama-3.3-70b-versatile",
-        response_format: {
-          type: "json_object",
-        },
+    const completion = await client.chat.completions.create({
+      model: "gemini-3.6-flash",
+      response_format: {
+        type: "json_object",
+      },
 
-        messages: [
-          {
-            role: "system",
-            content: `
+      messages: [
+        {
+          role: "system",
+          content: `
 You are a professional ATS resume summary generator.
 
 Return ONLY valid JSON.
@@ -2090,11 +2241,11 @@ Required structure:
   ]
 }
                         `,
-          },
+        },
 
-          {
-            role: "user",
-            content: `
+        {
+          role: "user",
+          content: `
 Generate 6 ATS-optimized resume summaries.
 
 Candidate Title:
@@ -2118,17 +2269,14 @@ Requirements:
 - No markdown
 - No explanations
                         `,
-          },
-        ],
+        },
+      ],
 
-        temperature: 0.2,
-        max_tokens: 2200,
-      });
+      temperature: 0.2,
+      max_tokens: 2200,
+    });
 
-
-    const rawText =
-      completion?.choices?.[0]?.message?.content || "";
-
+    const rawText = completion?.choices?.[0]?.message?.content || "";
 
     if (!rawText) {
       return res.status(500).json({
@@ -2137,19 +2285,12 @@ Requirements:
       });
     }
 
-
-
-
-
     let parsedData;
 
     try {
       parsedData = JSON.parse(rawText);
     } catch (err) {
-      console.error(
-        "JSON Parse Error:",
-        rawText
-      );
+      console.error("JSON Parse Error:", rawText);
 
       return res.status(500).json({
         success: false,
@@ -2158,14 +2299,12 @@ Requirements:
     }
 
     const isValidData =
-      parsedData?.type ===
-      "generated_summaries" &&
+      parsedData?.type === "generated_summaries" &&
       Array.isArray(parsedData?.data) &&
       parsedData.data.length === 6 &&
       parsedData.data.every(
         (item) =>
-          typeof item?.tone === "string" &&
-          typeof item?.summary === "string"
+          typeof item?.tone === "string" && typeof item?.summary === "string",
       );
 
     if (!isValidData) {
@@ -2180,12 +2319,8 @@ Requirements:
       type: parsedData.type,
       data: parsedData.data,
     });
-
   } catch (error) {
-    console.error(
-      "AI Summary Generation Error:",
-      error
-    );
+    console.error("AI Summary Generation Error:", error);
 
     return res.status(500).json({
       success: false,
@@ -2278,16 +2413,16 @@ aiWorkRouter.post("/improve-pointer", userAuth, async (req, res) => {
         }
         `;
     const completion = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "gemini-3.5-flash-lite",
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: JSON_SYSTEM_PROMPT },
-        { role: "user", content: prompt }
+        { role: "user", content: prompt },
       ],
       temperature: 0.7,
     });
 
-    const rawText =
-      completion?.choices?.[0]?.message?.content || "";
+    const rawText = completion?.choices?.[0]?.message?.content || "";
 
     const cleanedText = rawText
       .replace(/```json/gi, "")
@@ -2306,13 +2441,12 @@ aiWorkRouter.post("/improve-pointer", userAuth, async (req, res) => {
       data: parsedData.data,
       type: parsedData.type,
     });
-
   } catch (error) {
     console.error("Grok API Error:", error);
     res.status(500).json({
       success: false,
       error: "AI generation failed",
-      message: error.message
+      message: error.message,
     });
   }
 });
@@ -2397,10 +2531,11 @@ aiWorkRouter.post("/generate-project-pointer", userAuth, async (req, res) => {
         }
         `;
     const completion = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "gemini-3.6-flash",
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: JSON_SYSTEM_PROMPT },
-        { role: "user", content: prompt }
+        { role: "user", content: prompt },
       ],
       temperature: 0.7,
     });
@@ -2420,13 +2555,12 @@ aiWorkRouter.post("/generate-project-pointer", userAuth, async (req, res) => {
       data: parsedData.data,
       type: parsedData.type,
     });
-
   } catch (error) {
     console.error("Grok API Error:", error);
     res.status(500).json({
       success: false,
       error: "AI generation failed",
-      message: error.message
+      message: error.message,
     });
   }
 });
@@ -2436,13 +2570,15 @@ aiWorkRouter.post("/resume/generate-jd", userAuth, async (req, res) => {
 
     const user = req.user;
     if (!user) {
-      return res.status(401).json({ success: false, message: "Please re-login" });
+      return res
+        .status(401)
+        .json({ success: false, message: "Please re-login" });
     }
 
     if (!specificRole || !resumeCategory || !broadRole || !company) {
       return res.status(400).json({
         success: false,
-        message: "specificRole, resumeCategory, and broadRole are required"
+        message: "specificRole, resumeCategory, and broadRole are required",
       });
     }
 
@@ -2451,35 +2587,50 @@ aiWorkRouter.post("/resume/generate-jd", userAuth, async (req, res) => {
       company,
       resumeCategory,
       broadRole,
-
     });
 
     const completion = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "gemini-3.6-flash",
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: JSON_SYSTEM_PROMPT },
-        { role: "user", content: prompt }
+        { role: "user", content: prompt },
       ],
       temperature: 0.4,
-      max_tokens: 2000,
+      max_tokens: 4000,
     });
 
     const rawText = completion?.choices?.[0]?.message?.content;
 
     if (!rawText || rawText.trim() === "") {
-      throw new Error(`AI returned empty content. finish_reason: ${completion?.choices?.[0]?.finish_reason ?? "unknown"}`);
+      throw new Error(
+        `AI returned empty content. finish_reason: ${completion?.choices?.[0]?.finish_reason ?? "unknown"}`,
+      );
     }
 
-    const cleanedText = rawText
+    let cleanedText = rawText.replace(/<think>[\s\S]*?<\/think>\s*/gi, "");
+    cleanedText = cleanedText
       .replace(/```json/gi, "")
       .replace(/```/g, "")
       .trim();
+
+    const startIdx = cleanedText.indexOf("{");
+    const endIdx = cleanedText.lastIndexOf("}");
+    if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
+      cleanedText = cleanedText.substring(startIdx, endIdx + 1);
+    }
 
     let parsedData;
     try {
       parsedData = JSON.parse(cleanedText);
     } catch (err) {
-      throw new Error(`AI returned unparseable JSON: ${err.message} — raw: ${cleanedText.slice(0, 200)}`);
+      try {
+        parsedData = JSON.parse(jsonrepair(cleanedText));
+      } catch (repairErr) {
+        throw new Error(
+          `AI returned unparseable JSON: ${err.message} — raw: ${cleanedText.slice(0, 200)}`,
+        );
+      }
     }
 
     const normalizeJD = (data) => ({
@@ -2500,7 +2651,6 @@ aiWorkRouter.post("/resume/generate-jd", userAuth, async (req, res) => {
       success: true,
       data: normalizeJD(parsedData),
     });
-
   } catch (error) {
     console.error("JD Generation Error:", error);
     res.status(500).json({
@@ -2510,7 +2660,5 @@ aiWorkRouter.post("/resume/generate-jd", userAuth, async (req, res) => {
     });
   }
 });
-
-
 
 module.exports = aiWorkRouter;

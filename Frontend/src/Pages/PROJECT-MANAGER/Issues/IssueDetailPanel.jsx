@@ -428,22 +428,22 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                         </div>
                     </div>
 
-                    <div className="pt-4 border-t border-white/[0.06]">
+                    <div className="pt-4 border-t border-white/[0.06] mb-8 grid grid-cols-1 xl:grid-cols-2 gap-8 items-start">
                         <div className="overflow-hidden">
                             <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2.5">Description</h3>
-                            <div className="bg-[#000000] border border-white/[0.05] rounded-xl p-3 md:p-5 sm:p-4 md:p-6 shadow-sm overflow-x-auto overflow-y-auto max-h-[600px] scrollbar-none">
+                            <div className="bg-[#000000] border border-white/[0.05] rounded-xl p-3 md:p-5 sm:p-4 md:p-6 shadow-sm overflow-x-auto overflow-y-auto max-h-[800px] xl:h-[800px] scrollbar-none">
                                 <ProjectMarkdownRenderer content={issue.description} />
                             </div>
                         </div>
-                    </div>
-                    
-                    <div className="mt-8 mb-8">
-                        <VerificationContractView 
-                            teamId={teamId} 
-                            issueId={issueId} 
-                            myRole={myRole} 
-                            onContractChange={(hasContract) => setHasActiveContract(Boolean(hasContract))}
-                        />
+                        
+                        <div className="flex flex-col h-full xl:mt-[22px]">
+                            <VerificationContractView 
+                                teamId={teamId} 
+                                issueId={issueId} 
+                                myRole={myRole} 
+                                onContractChange={(hasContract) => setHasActiveContract(Boolean(hasContract))}
+                            />
+                        </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 mb-8">

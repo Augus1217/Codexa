@@ -562,7 +562,7 @@ const ResumeAiWorking = ({ addToast, SpecificRole, Company, JobDescription, Broa
         <div className=" w-full flex flex-col justify-start  gap-5  items-center ">
 
 
-            <h1 className="text-7xl text-black font-extrabold tracking-tight">Creating Carrer Profile </h1>
+            <h1 className="text-4xl sm:text-5xl md:text-7xl text-white font-extrabold tracking-tight">Creating Carrer Profile </h1>
             {/* make a responsive grid of 4 in md and 2 in sm */}
 
             {resumePipelineStages.map((items, idx) => {
@@ -582,19 +582,19 @@ const ResumeAiWorking = ({ addToast, SpecificRole, Company, JobDescription, Broa
                             }
                         }}
 
-                        className="w-[95%]  bg-black/20 border border-black/25 rounded-2xl flex flex-col items-center justify-center overflow-hidden"  >
+                        className="w-[95%]  bg-[#121212] border border-[#2a2a2a] rounded-2xl flex flex-col items-center justify-center overflow-hidden"  >
 
 
 
                         <div className="flex  w-full justify-between px-5 items-center">
                             <div className="flex justify-center items-center gap-2 h-[60px]">
-                                <span className=" border-black">
+                                <span className=" border-zinc-700">
                                     {items?.status === "HOLD" && (
 
                                         <svg
 
                                             xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24">
-                                            <g fill="none" stroke="#000" strokeWidth={1.5}>
+                                            <g fill="none" stroke="#a1a1aa" strokeWidth={1.5}>
                                                 <motion.path
                                                     animate={{ rotate: [10, 0, -10, 0, 10] }}
                                                     transition={{
@@ -619,7 +619,7 @@ const ResumeAiWorking = ({ addToast, SpecificRole, Company, JobDescription, Broa
                                                     ease: "easeInOut",
 
                                                 }}
-                                                d="M8 12L11 15L16 9" stroke="#000" strokeWidth="2" ></motion.path>
+                                                d="M8 12L11 15L16 9" stroke="#fff" strokeWidth="2" ></motion.path>
                                         </svg>
                                     )}
 
@@ -638,8 +638,8 @@ const ResumeAiWorking = ({ addToast, SpecificRole, Company, JobDescription, Broa
 
 
                                         <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24">
-                                            <path fill="#000" d="M12 2A10 10 0 1 0 22 12A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8A8 8 0 0 1 12 20Z" opacity={0.5}></path>
-                                            <path fill="#000" d="M20 12h2A10 10 0 0 0 12 2V4A8 8 0 0 1 20 12Z">
+                                            <path fill="#a1a1aa" d="M12 2A10 10 0 1 0 22 12A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8A8 8 0 0 1 12 20Z" opacity={0.5}></path>
+                                            <path fill="#fff" d="M20 12h2A10 10 0 0 0 12 2V4A8 8 0 0 1 20 12Z">
                                                 <animateTransform attributeName="transform" dur="1s" from="0 12 12" repeatCount="indefinite" to="360 12 12" type="rotate"></animateTransform>
                                             </path>
                                         </svg>
@@ -647,19 +647,19 @@ const ResumeAiWorking = ({ addToast, SpecificRole, Company, JobDescription, Broa
                                     )}
                                 </span>
 
-                                <span className="ml-6 text-black"> - </span>
-                                <span className="ml-3 border text-black py-1 px-3 rounded-full bg-black/20 border-black/30 h-[40px]  flex items-center justify-center">STAGE : {items?.stageNumber}</span>
-                                <span className="ml-3 text-black"> ➤ </span>
+                                <span className="ml-6 text-zinc-400"> - </span>
+                                <span className="ml-3 border text-zinc-300 py-1 px-3 rounded-full bg-white/10 border-zinc-700 h-[40px]  flex items-center justify-center">STAGE : {items?.stageNumber}</span>
+                                <span className="ml-3 text-zinc-400"> ➤ </span>
                                 {/* Name and the title about the stage */}
-                                <span className="ml-6 text-black">{items?.icon}</span>
-                                <span className="ml-3 text-black font-semibold ">{items?.name}</span>
+                                <span className="ml-6 text-white">{items?.icon}</span>
+                                <span className="ml-3 text-white font-semibold ">{items?.name}</span>
                             </div>
 
                             <span>
                                 {stageOpen === idx ? <svg className="rotate-[270deg] transition-all duration-3000" xmlns="http://www.w3.org/2000/svg" width="0.8em" viewBox="0 0 12 24">
-                                    <path fill="#000" fillRule="evenodd" d="M10.157 12.711L4.5 18.368l-1.414-1.414l4.95-4.95l-4.95-4.95L4.5 5.64l5.657 5.657a1 1 0 0 1 0 1.414"></path>
+                                    <path fill="#fff" fillRule="evenodd" d="M10.157 12.711L4.5 18.368l-1.414-1.414l4.95-4.95l-4.95-4.95L4.5 5.64l5.657 5.657a1 1 0 0 1 0 1.414"></path>
                                 </svg> : <svg className="rotate-[90deg] transition-all duration-3000" xmlns="http://www.w3.org/2000/svg" width="0.8em" viewBox="0 0 12 24">
-                                    <path fill="#000" fillRule="evenodd" d="M10.157 12.711L4.5 18.368l-1.414-1.414l4.95-4.95l-4.95-4.95L4.5 5.64l5.657 5.657a1 1 0 0 1 0 1.414"></path>
+                                    <path fill="#fff" fillRule="evenodd" d="M10.157 12.711L4.5 18.368l-1.414-1.414l4.95-4.95l-4.95-4.95L4.5 5.64l5.657 5.657a1 1 0 0 1 0 1.414"></path>
                                 </svg>}
 
                             </span>

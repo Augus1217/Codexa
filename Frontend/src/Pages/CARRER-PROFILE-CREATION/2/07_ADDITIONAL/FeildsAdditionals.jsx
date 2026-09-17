@@ -440,7 +440,8 @@ const FieldsAdditionals = ({ data }) => {
             setEnhancerWorking(`${index}`);
             const response = await axios.post(
                 `${BASE_URL}/improve-pointer`,
-                { bullet }
+                { bullet },
+                { withCredentials: true }
             );
 
             const improvedBullet = response.data.data.bullet;

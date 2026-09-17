@@ -324,7 +324,8 @@ const Education = ({ data }) => {
             setIsAiworking(true);
             const response = await axios.post(
                 `${BASE_URL}/generate-edu-pointer`,
-                { degree: selectedDegree, college: selectedInstitution, feild: selectedField, cgpa: selectedCgpa, graduationYear: selectedEndData }
+                { degree: selectedDegree, college: selectedInstitution, feild: selectedField, cgpa: selectedCgpa, graduationYear: selectedEndData },
+                { withCredentials: true }
             );
 
             setBullets(response.data.data);
@@ -352,7 +353,8 @@ const Education = ({ data }) => {
             setEnhancerWorking(`${index}-${bulletIndex}`);
             const response = await axios.post(
                 `${BASE_URL}/improve-pointer`,
-                { bullet }
+                { bullet },
+                { withCredentials: true }
             );
             return response.data.data.bullet;
         } catch (err) {

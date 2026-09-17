@@ -233,7 +233,15 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
   } = contract;
 
   return (
-    <div className="bg-[#0D0D0E] rounded-xl overflow-hidden border border-zinc-800">
+    <div className="bg-[#0D0D0E] rounded-xl overflow-hidden border border-zinc-800 relative">
+      {loading && contract && (
+        <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#0D0D0E]/60 backdrop-blur-md rounded-xl">
+          <Loader2 className="w-8 h-8 animate-spin text-emerald-500 mb-3" />
+          <p className="text-sm font-medium text-white">Generating new Verification Contract...</p>
+        </div>
+      )}
+      
+      <div className={`transition-all duration-500 ${loading ? 'blur-sm opacity-50 pointer-events-none grayscale-[50%]' : ''}`}>
       {/* Header */}
       <div className="p-4 md:p-6 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-start justify-between gap-4 bg-zinc-900/20">
         <div className="flex-1 min-w-0 pr-0 sm:pr-4">
@@ -577,7 +585,8 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
           )}
         </div>
       </div>
-      
+      </div>
+
       <DeleteConfirmModal
         isOpen={showDeleteConfirm}
         onClose={() => setShowDeleteConfirm(false)}
