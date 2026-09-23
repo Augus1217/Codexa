@@ -64,6 +64,21 @@ const StrategicDirectiveSchema = new Schema({
     priority: { type: String, enum: ['Critical', 'High', 'Medium', 'Low'], default: 'Medium' }
 });
 
+const SubtaskSchema = new Schema({
+    title: { type: String, required: true },
+    description: { type: String },
+    estimatedMinutes: { type: Number },
+    aiEstimatedMinutes: { type: Number },
+    confidence: { type: Number },
+    estimateSource: { type: String, enum: ['ai', 'manual'], default: 'ai' },
+    source: { type: String, enum: ['ai', 'manual'], default: 'ai' },
+    priority: { type: String },
+    dependencies: [{ type: String }],
+    affectedAreas: [{ type: String }],
+    verificationCriteria: [{ type: String }]
+});
+
+
 const VerificationContractSchema = new Schema({
     issueId: { type: Schema.Types.ObjectId, ref: 'Issue', required: true },
     version: { type: Number, required: true, default: 1 },
@@ -82,6 +97,8 @@ const VerificationContractSchema = new Schema({
     testExpectations: [TestExpectationSchema],
     evidenceRequirements: [EvidenceRequirementSchema],
     verificationRules: [VerificationRuleSchema],
+    subtasks: [SubtaskSchema],
+    totalEstimatedMinutes: { type: Number, default: 0 },
     ambiguities: [{ type: String }],
     strategicDirectives: [StrategicDirectiveSchema],
     customFields: [{
@@ -99,5 +116,18 @@ const VerificationContractSchema = new Schema({
 
 // Ensure versioning works safely. Only one active version per issue
 VerificationContractSchema.index({ issueId: 1, version: 1 }, { unique: true });
+VerificationContractSchema.index({ issueId: 1, status: 1 });
+VerificationContractSchema.index({ teamId: 1, issueId: 1 });
+
+VerificationContractSchema.post('save', async function(doc) {
+    try {
+        const Issue = mongoose.model('Issue');
+        await Issue.findByIdAndUpdate(doc.issueId, { 
+            estimatedTimeMinutes: doc.totalEstimatedMinutes || 0 
+        });
+    } catch (err) {
+        console.error("Error syncing estimated time to Issue:", err);
+    }
+});
 
 module.exports = mongoose.model("VerificationContract", VerificationContractSchema);

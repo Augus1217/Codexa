@@ -4,6 +4,7 @@ import BASE_URL from '../../auth/baseURL';
 import TransferOwnershipModal from './TransferOwnershipModal';
 import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
+import { MoreVertical } from 'lucide-react';
 
 const TeamMembersPanel = ({ teamId, myRole, ownerId }) => {
     const [members, setMembers] = useState([]);
@@ -12,6 +13,13 @@ const TeamMembersPanel = ({ teamId, myRole, ownerId }) => {
     const [removingUserId, setRemovingUserId] = useState(null);
     const [removing, setRemoving] = useState(false);
     const [alertData, setAlertData] = useState(null);
+    const [activeDropdown, setActiveDropdown] = useState(null);
+
+    useEffect(() => {
+        const handleClickOutside = () => setActiveDropdown(null);
+        document.addEventListener('click', handleClickOutside);
+        return () => document.removeEventListener('click', handleClickOutside);
+    }, []);
 
     useEffect(() => {
         fetchMembers();
@@ -105,34 +113,52 @@ const TeamMembersPanel = ({ teamId, myRole, ownerId }) => {
 
                             {/* Leader Actions */}
                             {myRole === 'leader' && !isLeader && (
-                                <div className="flex gap-2">
-                                    {isAdmin ? (
-                                        <button
-                                            onClick={() => handleRoleChange(user._id, 'member')}
-                                            className="text-xs font-bold text-zinc-400 hover:text-zinc-200 bg-black hover:bg-[#1a1a1a] px-3.5 py-2 rounded-lg transition-colors shadow-sm"
+                                <div className="relative">
+                                    <button 
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            setActiveDropdown(activeDropdown === user._id ? null : user._id);
+                                        }}
+                                        className="p-2 text-zinc-400 hover:text-white hover:bg-white/10 rounded-full transition-colors"
+                                    >
+                                        <MoreVertical className="w-5 h-5" />
+                                    </button>
+
+                                    {activeDropdown === user._id && (
+                                        <div 
+                                            className="absolute right-0 top-full mt-1 w-40 bg-[#1a1a1a] border border-[#333] rounded-xl shadow-2xl py-1 z-10"
+                                            onClick={(e) => e.stopPropagation()}
                                         >
-                                            Remove Admin
-                                        </button>
-                                    ) : (
-                                        <button
-                                            onClick={() => handleRoleChange(user._id, 'admin')}
-                                            className="text-xs font-bold text-emerald-400/80 hover:text-emerald-400 bg-black hover:bg-[#1a1a1a] px-3.5 py-2 rounded-lg transition-colors shadow-sm"
-                                        >
-                                            Make Admin
-                                        </button>
+                                            {isAdmin ? (
+                                                <button
+                                                    onClick={() => { handleRoleChange(user._id, 'member'); setActiveDropdown(null); }}
+                                                    className="w-full text-left px-4 py-2 text-sm text-zinc-300 hover:bg-white/5 hover:text-white transition-colors"
+                                                >
+                                                    Remove Admin
+                                                </button>
+                                            ) : (
+                                                <button
+                                                    onClick={() => { handleRoleChange(user._id, 'admin'); setActiveDropdown(null); }}
+                                                    className="w-full text-left px-4 py-2 text-sm text-emerald-400 hover:bg-white/5 hover:text-emerald-300 transition-colors"
+                                                >
+                                                    Make Admin
+                                                </button>
+                                            )}
+                                            <button
+                                                onClick={() => { setTransferModalOpen(user._id); setActiveDropdown(null); }}
+                                                className="w-full text-left px-4 py-2 text-sm text-zinc-300 hover:bg-white/5 hover:text-white transition-colors"
+                                            >
+                                                Make Leader
+                                            </button>
+                                            <div className="h-px bg-[#333] my-1 mx-2"></div>
+                                            <button
+                                                onClick={() => { setRemovingUserId(user._id); setActiveDropdown(null); }}
+                                                className="w-full text-left px-4 py-2 text-sm text-amber-500 hover:bg-white/5 hover:text-amber-400 transition-colors"
+                                            >
+                                                Remove
+                                            </button>
+                                        </div>
                                     )}
-                                    <button
-                                        onClick={() => setTransferModalOpen(user._id)}
-                                        className="text-xs font-bold text-zinc-400 hover:text-white bg-black hover:bg-[#1a1a1a] px-3.5 py-2 rounded-lg transition-colors shadow-sm"
-                                    >
-                                        Make Leader
-                                    </button>
-                                    <button
-                                        onClick={() => setRemovingUserId(user._id)}
-                                        className="text-xs font-bold text-amber-500/80 hover:text-amber-400 bg-black hover:bg-[#1a1a1a] px-3.5 py-2 rounded-lg transition-colors shadow-sm"
-                                    >
-                                        Remove
-                                    </button>
                                 </div>
                             )}
                         </div>

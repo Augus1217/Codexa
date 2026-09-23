@@ -247,7 +247,7 @@ async function claimIssue(req, res) {
         status: 'in_progress'
       },
       { returnDocument: 'after', session }
-    );
+    ).populate('assignedTo', 'firstName lastName photoUrl email');
 
     if (!issue) {
       // Either the issue doesn't exist, or it's already assigned — check which, for a clear error
@@ -323,7 +323,7 @@ async function assignIssue(req, res) {
         status: 'in_progress'
       },
       { returnDocument: 'after', session }
-    );
+    ).populate('assignedTo', 'firstName lastName photoUrl email');
 
     await createLinkedGoal(issue, userId, session);
 
@@ -362,7 +362,7 @@ async function unclaimIssue(req, res) {
         status: 'open'
       },
       { returnDocument: 'after' }
-    );
+    ).populate('assignedTo', 'firstName lastName photoUrl email');
 
     if (!issue) {
       return res.status(403).json({ error: 'You can only unclaim issues currently assigned to you' });

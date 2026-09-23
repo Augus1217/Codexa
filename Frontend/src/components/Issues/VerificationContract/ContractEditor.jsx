@@ -12,6 +12,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
     edgeCases: [...(contract.edgeCases || [])],
     evidenceRequirements: [...(contract.evidenceRequirements || [])],
     customFields: [...(contract.customFields || [])],
+    subtasks: [...(contract.subtasks || [])],
   });
 
   const [expandedSection, setExpandedSection] = useState({});
@@ -58,6 +59,122 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
             className="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg p-3 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600 transition-colors resize-y"
             placeholder="Describe the contract intent..."
           />
+        </section>
+
+        {/* Recommended Subtasks */}
+        <section>
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Recommended Subtasks</h3>
+            <button
+              onClick={() => handleAddArrayItem('subtasks', { title: '', description: '', estimatedMinutes: 0, priority: 'Medium', source: 'manual', estimateSource: 'manual' })}
+              className="text-xs flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+            >
+              <Plus className="w-3 h-3" /> Add Subtask
+            </button>
+          </div>
+          
+          <div className="space-y-4">
+            {draft.subtasks.map((task, idx) => (
+              <div key={idx} className="bg-zinc-900/50 rounded-lg border border-zinc-800/50 p-4">
+                <div className="flex gap-4">
+                  <div className="flex-1 space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-[10px] text-zinc-500 uppercase tracking-wider mb-1 block">Title</label>
+                          <input
+                            type="text"
+                            value={task.title || ''}
+                            onChange={(e) => handleArrayChange('subtasks', idx, 'title', e.target.value)}
+                            className="w-full bg-[#0D0D0E] border border-zinc-800 rounded-md p-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600"
+                            placeholder="e.g. Inspect authentication middleware"
+                          />
+                        </div>
+                        <div className="flex gap-2">
+                            <div className="flex-1">
+                              <label className="text-[10px] text-zinc-500 uppercase tracking-wider mb-1 block flex justify-between">
+                                Estimated Time
+                                {task.estimateSource === 'manual' && task.aiEstimatedMinutes && (
+                                    <span className="text-[9px] text-amber-500 normal-case">(AI predicted {(task.aiEstimatedMinutes/60).toFixed(1)}h)</span>
+                                )}
+                              </label>
+                              <div className="flex rounded-md overflow-hidden border border-zinc-800 focus-within:border-zinc-600">
+                                <input
+                                  type="number"
+                                  min="0"
+                                  value={task.estimatedMinutes ? (task.estimatedMinutes >= 60 && task.estimatedMinutes % 60 === 0 ? task.estimatedMinutes / 60 : task.estimatedMinutes) : 0}
+                                  onChange={(e) => {
+                                      const val = parseFloat(e.target.value) || 0;
+                                      const isHours = document.getElementById(`timeUnit-${idx}`).value === 'hours';
+                                      const mins = isHours ? val * 60 : val;
+                                      const updatedArray = [...draft.subtasks];
+                                      updatedArray[idx] = { ...updatedArray[idx], estimatedMinutes: mins, estimateSource: 'manual' };
+                                      setDraft({ ...draft, subtasks: updatedArray });
+                                  }}
+                                  className="w-full bg-[#0D0D0E] p-2 text-sm text-zinc-200 focus:outline-none"
+                                />
+                                <select 
+                                  id={`timeUnit-${idx}`}
+                                  className="bg-zinc-800 text-zinc-300 text-xs px-2 focus:outline-none border-l border-zinc-700"
+                                  defaultValue={task.estimatedMinutes && task.estimatedMinutes % 60 === 0 ? "hours" : "minutes"}
+                                  onChange={(e) => {
+                                      // Just re-trigger calculation based on current number input
+                                      const numInput = e.target.previousSibling.value;
+                                      const val = parseFloat(numInput) || 0;
+                                      const mins = e.target.value === 'hours' ? val * 60 : val;
+                                      const updatedArray = [...draft.subtasks];
+                                      updatedArray[idx] = { ...updatedArray[idx], estimatedMinutes: mins, estimateSource: 'manual' };
+                                      setDraft({ ...draft, subtasks: updatedArray });
+                                  }}
+                                >
+                                    <option value="hours">Hours</option>
+                                    <option value="minutes">Mins</option>
+                                </select>
+                              </div>
+                            </div>
+                            <div className="w-1/3">
+                              <label className="text-[10px] text-zinc-500 uppercase tracking-wider mb-1 block">Priority</label>
+                              <select
+                                value={task.priority || 'Medium'}
+                                onChange={(e) => handleArrayChange('subtasks', idx, 'priority', e.target.value)}
+                                className="w-full bg-[#0D0D0E] border border-zinc-800 rounded-md p-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600"
+                              >
+                                <option value="Critical">Critical</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                              </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                      <label className="text-[10px] text-zinc-500 uppercase tracking-wider mb-1 block">Description</label>
+                      <textarea
+                        value={task.description || ''}
+                        onChange={(e) => handleArrayChange('subtasks', idx, 'description', e.target.value)}
+                        rows={2}
+                        className="w-full bg-[#0D0D0E] border border-zinc-800 rounded-md p-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600 resize-y"
+                      />
+                    </div>
+                  </div>
+                  <button onClick={() => handleRemoveArrayItem('subtasks', idx)} className="text-zinc-600 hover:text-red-400 p-1 self-start transition-colors">
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ))}
+            {draft.subtasks.length === 0 && (
+              <div className="text-sm text-zinc-600 italic">No subtasks defined.</div>
+            )}
+            
+            {draft.subtasks.length > 0 && (
+                <div className="flex items-center justify-between bg-zinc-900/30 p-3 rounded-lg border border-zinc-800 mt-2">
+                    <span className="text-sm text-zinc-400 font-semibold">Total Estimated Effort</span>
+                    <span className="text-sm text-emerald-400 font-bold">
+                        {(draft.subtasks.reduce((acc, t) => acc + (t.estimatedMinutes || 0), 0) / 60).toFixed(1)}h
+                    </span>
+                </div>
+            )}
+          </div>
         </section>
 
         {/* Strategic Directives */}

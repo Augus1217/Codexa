@@ -3,7 +3,7 @@ import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import AlertModal from '../AlertModal';
 
-const AssignIssueDropdown = ({ teamId, issueId, currentAssigneeId, onAssign }) => {
+const AssignIssueDropdown = ({ teamId, issueId, currentAssigneeId, onAssign, triggerClassName }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [members, setMembers] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -55,7 +55,7 @@ const AssignIssueDropdown = ({ teamId, issueId, currentAssigneeId, onAssign }) =
         <div className="relative" ref={dropdownRef}>
             <button
                 onClick={(e) => { e.stopPropagation(); toggleDropdown(); }}
-                className="text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1 transition-colors px-2.5 py-1 rounded-lg hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
+                className={triggerClassName || "text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1 transition-colors px-2.5 py-1 rounded-lg hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"}
             >
                 Assign
                 <svg className={`w-3 h-3 transition-transform ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>

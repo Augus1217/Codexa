@@ -8,7 +8,7 @@ const { connection } = require('../configs/queue');
 const { processHumanReview } = require('../services/verificationLifecycleService');
 const TeamMember = require('../models/teamMember');
 
-const evidenceQueue = new Queue('evidence-collection', { connection });
+const evidenceQueue = new Queue('evidence-collection', { connection, skipConfigCheck: true });
 
 exports.submitEvidence = async (req, res) => {
     try {

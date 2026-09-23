@@ -39,7 +39,8 @@ const IssueSchema = new Schema({
   assignedAt: { type: Date, default: null },
   archivedAt: { type: Date, default: null },
   conversationId: { type: Schema.Types.ObjectId, ref: 'conversation', default: null },
-  deadline: { type: Date, default: null }
+  deadline: { type: Date, default: null },
+  estimatedTimeMinutes: { type: Number, default: 0 }
 }, { timestamps: true });
 
 IssueSchema.index({ projectId: 1, status: 1 });

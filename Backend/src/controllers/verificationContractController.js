@@ -1,8 +1,26 @@
 const VerificationContract = require("../models/verificationContract");
 const Issue = require("../models/issue");
-const EventOutbox = require("../models/eventOutbox");
 const TeamMember = require('../models/teamMember');
+const VerificationContractGeneration = require('../models/verificationContractGeneration');
+const { verificationQueue } = require('../workers/verificationContractWorker');
 const { handleRouteError } = require("../utils/handleRouteError");
+
+// Get the current active generation state
+async function getGenerationState(req, res) {
+    try {
+        const { issueId } = req.params;
+        const generation = await VerificationContractGeneration.findOne({ issueId })
+            .sort({ createdAt: -1 });
+
+        if (!generation) {
+            return res.json({ generation: null });
+        }
+
+        res.json({ generation });
+    } catch (err) {
+        return handleRouteError(err, res);
+    }
+}
 
 // Generate contract (queue background job)
 async function generateContract(req, res) {
@@ -16,25 +34,46 @@ async function generateContract(req, res) {
             return res.status(403).json({ error: 'Only Project Managers (Admin/Leader) can generate the Verification Contract.' });
         }
 
-        // Rate limiting: prevent triggering another generation if one was queued within the last 60 seconds
-        const oneMinuteAgo = new Date(Date.now() - 60000);
-        const recentEvent = await EventOutbox.findOne({
-            type: 'VERIFICATION_CONTRACT_GENERATE',
-            'payload.issueId': issueId,
-            createdAt: { $gt: oneMinuteAgo }
+        // Check if there is already an active generation
+        const activeGeneration = await VerificationContractGeneration.findOne({
+            issueId,
+            status: { $in: ['queued', 'processing'] }
         });
 
-        if (recentEvent) {
-            return res.status(429).json({ error: 'Please wait at least 60 seconds before regenerating.' });
+        if (activeGeneration) {
+            return res.status(202).json({ 
+                message: 'A generation is already in progress.',
+                generation: activeGeneration,
+                existing: true
+            });
         }
 
-        // Add to outbox for async generation
-        await EventOutbox.create({
-            type: 'VERIFICATION_CONTRACT_GENERATE',
-            payload: { issueId }
+        const jobId = `vc:${issueId}:${Date.now()}`;
+        const newGeneration = await VerificationContractGeneration.create({
+            issueId,
+            userId: req.user._id,
+            jobId,
+            status: 'queued',
+            stage: 'queued'
         });
 
-        res.status(202).json({ message: 'Verification contract generation queued' });
+        // Add to BullMQ for async generation
+        await verificationQueue.add('generate-contract', {
+            generationId: newGeneration._id,
+            issueId
+        }, { 
+            jobId,
+            attempts: 5,
+            backoff: {
+                type: 'exponential',
+                delay: 10000
+            }
+        });
+
+        res.status(202).json({ 
+            message: 'Verification contract generation queued',
+            generation: newGeneration
+        });
     } catch (err) {
         return handleRouteError(err, res);
     }
@@ -141,8 +180,12 @@ async function updateContract(req, res) {
                 ...updates
             };
 
+            if (newContractData.subtasks && newContractData.subtasks.length > 0) {
+                newContractData.totalEstimatedMinutes = newContractData.subtasks.reduce((sum, task) => sum + (parseInt(task.estimatedMinutes) || 0), 0);
+            }
             const newContract = await VerificationContract.create(newContractData);
-            
+
+
             contract.status = 'SUPERSEDED';
             contract.supersededBy = newContract._id;
             await contract.save();
@@ -155,6 +198,9 @@ async function updateContract(req, res) {
             contract.approvedBy = req.user._id;
             contract.approvedAt = new Date();
             Object.assign(contract, updates);
+            if (contract.subtasks && contract.subtasks.length > 0) {
+                contract.totalEstimatedMinutes = contract.subtasks.reduce((sum, task) => sum + (parseInt(task.estimatedMinutes) || 0), 0);
+            }
             await contract.save();
         }
 
@@ -210,12 +256,94 @@ async function deleteContract(req, res) {
     }
 }
 
+// Force regenerate a contract (clears stalled jobs in redis/mongo)
+async function regenerateContract(req, res) {
+    try {
+        const { teamId, issueId } = req.params;
+        const issue = await Issue.findOne({ _id: issueId, teamId, archivedAt: null });
+        if (!issue) return res.status(404).json({ error: 'Issue not found' });
+
+        const membership = await TeamMember.findOne({ teamId, userId: req.user._id, status: 'active' });
+        if (!membership || (membership.role !== 'leader' && membership.role !== 'admin')) {
+            return res.status(403).json({ error: 'Only Project Managers (Admin/Leader) can regenerate the Verification Contract.' });
+        }
+
+        // 1. Mark existing active generations as failed
+        const activeGenerations = await VerificationContractGeneration.find({
+            issueId,
+            status: { $in: ['queued', 'processing'] }
+        });
+
+        for (const gen of activeGenerations) {
+            gen.status = 'failed';
+            gen.stage = 'failed';
+            await gen.save();
+            // Action in Redis: forcefully remove or fail the stalled job from BullMQ
+            if (gen.jobId) {
+                try {
+                    const job = await verificationQueue.getJob(gen.jobId);
+                    if (job) {
+                        // Try graceful remove first; if locked, force-fail it
+                        try {
+                            await job.remove();
+                        } catch (removeErr) {
+                            // Job is locked by an active worker — force move to failed state
+                            console.warn(`Job ${gen.jobId} is locked, force-failing it...`);
+                            try {
+                                await job.moveToFailed(new Error('Cancelled by user regeneration'), '0', true);
+                            } catch (moveErr) {
+                                // Last resort: discard so it won't retry even if it finishes
+                                await job.discard();
+                                console.warn(`Job ${gen.jobId} discarded (will not retry).`);
+                            }
+                        }
+                    }
+                } catch (e) {
+                    console.error(`Could not clean up job ${gen.jobId}:`, e.message);
+                }
+            }
+        }
+
+        // 2. Queue a new generation
+        const jobId = `vc:${issueId}:${Date.now()}`;
+        const newGeneration = await VerificationContractGeneration.create({
+            issueId,
+            userId: req.user._id,
+            jobId,
+            status: 'queued',
+            stage: 'queued'
+        });
+
+        await verificationQueue.add('generate-contract', {
+            generationId: newGeneration._id,
+            issueId
+        }, { 
+            jobId,
+            attempts: 5,
+            backoff: {
+                type: 'exponential',
+                delay: 10000
+            }
+        });
+
+        res.status(202).json({ 
+            message: 'Verification contract regeneration queued',
+            generation: newGeneration
+        });
+    } catch (err) {
+        return handleRouteError(err, res);
+    }
+}
+
+
 module.exports = {
+    getGenerationState,
     generateContract,
     createManualContract,
     getCurrentContract,
     getContractVersions,
     updateContract,
     approveContract,
-    deleteContract
+    deleteContract,
+    regenerateContract
 };

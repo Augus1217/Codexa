@@ -13,7 +13,7 @@ const resend = new Resend(String(process.env.RESEND_API_KEY));
 async function processOutbox() {
     try {
         const pendingEvents = await EventOutbox.find({ status: 'pending' }).limit(50);
-        
+
         for (const event of pendingEvents) {
             try {
                 let toEmail, subject, html;
@@ -61,7 +61,7 @@ async function processOutbox() {
                 } else if (event.type === 'VERIFICATION_CONTRACT_GENERATE') {
                     const { issueId } = event.payload;
                     const { generateContractForIssue } = require('../services/contractGenerationService');
-                    
+
                     try {
                         await generateContractForIssue(issueId);
                         event.status = 'processed';

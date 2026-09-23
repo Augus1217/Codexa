@@ -11,6 +11,23 @@ import AlertModal from '../AlertModal';
 import { getVanityIssueUrl, getVanityProjectUrl } from '../../../utils/vanityUrls';
 import { setProjectIssues, updateIssueInProject, addIssueToProject } from '../../../utils/projectSlice';
 
+const pastelCards = [
+    { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
+    { topBg: 'bg-[#E0F8EC]', text: 'text-[#111f18]', tagBorder: 'border-[#111f18]/20', tagText: 'text-[#111f18]' }, // Soft Green
+    { topBg: 'bg-[#E9E0FD]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
+    { topBg: 'bg-[#E0F2FD]', text: 'text-[#11181f]', tagBorder: 'border-[#11181f]/20', tagText: 'text-[#11181f]' }, // Soft Blue
+    { topBg: 'bg-[#FDE0EA]', text: 'text-[#1f1116]', tagBorder: 'border-[#1f1116]/20', tagText: 'text-[#1f1116]' }, // Soft Pink
+    { topBg: 'bg-[#F0F2F5]', text: 'text-[#1a1a1a]', tagBorder: 'border-[#1a1a1a]/20', tagText: 'text-[#1a1a1a]' }  // Soft Gray
+];
+
+const getColorTheme = (str) => {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    return pastelCards[Math.abs(hash) % pastelCards.length];
+};
+
 const getDeadlineSlang = (deadline, status) => {
     if (!deadline) return { text: "No rush... for now 👀", color: "text-zinc-500 bg-zinc-500/10 border-zinc-500/20" };
     if (status === 'done') return { text: "Done & dusted! ✅", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20" };
@@ -245,93 +262,115 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                     <p className="text-zinc-400 font-medium">No issues found. Create one to get started.</p>
                 </div>
             ) : (
-                <div className="space-y-3">
-                    {issues.map(issue => (
-                        <div
-                            key={issue._id}
-                            onClick={() => {
-                                setSelectedIssueId(issue._id);
-                                navigate(getVanityIssueUrl({ _id: projectId, title: projectTitle, teamName: teamName }, issue), { replace: true });
-                            }}
-                            className="bg-[#0a0a0a] hover:bg-[#111111] border border-white/[0.05] hover:border-white/[0.12] rounded-xl p-4 cursor-pointer transition-all duration-300 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between group w-full overflow-hidden"
-                        >
-                            <div className="flex items-start gap-4 flex-1 min-w-0 w-full">
-                                <div className="mt-1 shrink-0" title={issue.type}>{getTypeIcon(issue.type)}</div>
-                                <div className="min-w-0 flex-1 w-full">
-                                    <h4 className="text-white font-bold truncate group-hover:text-zinc-200 transition-colors block w-full">{issue.title}</h4>
-                                    <div className="flex flex-wrap items-center gap-3 mt-1 text-xs text-zinc-500">
-                                        {issue.assignedTo ? (
-                                            <div className="flex flex-wrap items-center gap-2">
-                                                <div className="w-5 h-5 rounded-full bg-zinc-800 flex items-center justify-center overflow-hidden">
-                                                    {issue.assignedTo.photoUrl?.url && issue.assignedTo.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
-                                                        <img src={issue.assignedTo.photoUrl.url} alt={issue.assignedTo.firstName} className="w-full h-full object-cover" />
-                                                    ) : (
-                                                        <span className="text-[9px] font-bold text-white">{issue.assignedTo.firstName?.charAt(0).toUpperCase()}{issue.assignedTo.lastName?.charAt(0).toUpperCase()}</span>
-                                                    )}
-                                                </div>
-                                                <span className="text-zinc-300">{issue.assignedTo.firstName} {issue.assignedTo.lastName}</span>
-                                                <AssignmentBadge source={issue.assignmentSource} />
-                                                
-                                                {String(issue.assignedTo._id) === String(user._id) && (
-                                                    <button 
-                                                        onClick={(e) => handleUnclaim(e, issue._id)}
-                                                        className="ml-2 text-xs font-medium text-zinc-400 hover:text-red-400 transition-colors px-2 py-0.5 rounded hover:bg-white/[0.05]"
-                                                    >
-                                                        Unclaim
-                                                    </button>
-                                                )}
-                                                {(myRole === 'leader' || myRole === 'admin') && (
-                                                    <div className="ml-2">
-                                                        <AssignIssueDropdown 
-                                                            teamId={teamId} 
-                                                            issueId={issue._id} 
-                                                            currentAssigneeId={issue.assignedTo?._id || issue.assignedTo}
-                                                            onAssign={handleAssign}
-                                                        />
-                                                    </div>
-                                                )}
-                                            </div>
-                                        ) : (
-                                            <div className="flex flex-wrap items-center gap-2">
-                                                <div className="w-5 h-5 rounded-full border border-dashed border-zinc-600 flex items-center justify-center shrink-0">
-                                                    <span className="text-[9px] text-zinc-500">?</span>
-                                                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    {issues.map(issue => {
+                        const theme = getColorTheme(issue._id);
+                        return (
+                            <div
+                                key={issue._id}
+                                onClick={() => {
+                                    setSelectedIssueId(issue._id);
+                                    navigate(getVanityIssueUrl({ _id: projectId, title: projectTitle, teamName: teamName }, issue), { replace: true });
+                                }}
+                                className="flex flex-col bg-white rounded-[32px] cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl border border-gray-200 p-2 group"
+                            >
+                                {/* Inner Colored Top Section */}
+                                <div className={`${theme.topBg} p-6 flex-1 flex flex-col rounded-[24px]`}>
+                                    {/* Date & Bookmark */}
+                                    <div className="flex justify-between items-start mb-8">
+                                        <div className="bg-white text-black text-[14px] font-bold px-4 py-2 rounded-full shadow-sm">
+                                            {issue.deadline ? new Date(issue.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'No deadline'}
+                                        </div>
+                                        <button className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-black hover:bg-gray-50 transition-colors shadow-sm shrink-0">
+                                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>
+                                        </button>
+                                    </div>
+
+                                    {/* Type, Title & Logo */}
+                                    <div className="flex justify-between items-start gap-4 mb-8">
+                                        <div className="flex-1 min-w-0 pt-1">
+                                            <p className={`${theme.text} text-[15px] font-semibold mb-2 capitalize`}>{issue.type}</p>
+                                            <h3 className={`${theme.text} text-[26px] font-bold leading-[1.2] line-clamp-3 pr-2`}>{issue.title}</h3>
+                                        </div>
+                                        <div className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-white shadow-sm border border-black/5 mt-1 relative">
+                                            {issue.assignedTo ? (
+                                                issue.assignedTo.photoUrl?.url && issue.assignedTo.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
+                                                    <img src={issue.assignedTo.photoUrl.url} alt={issue.assignedTo.firstName} className="w-full h-full object-cover" />
+                                                ) : (
+                                                    <span className="text-lg font-bold text-black">{issue.assignedTo.firstName?.charAt(0)}{issue.assignedTo.lastName?.charAt(0)}</span>
+                                                )
+                                            ) : (
+                                                <span className="text-lg text-black/40 font-bold">?</span>
+                                            )}
+                                            {issue.assignedTo && <div className="absolute inset-0 bg-black opacity-10"></div> /* Overlay to match Amazon logo darkness slightly if it was an image */}
+                                        </div>
+                                    </div>
+
+                                    {/* Tags */}
+                                    <div className="flex flex-wrap gap-2 mt-auto">
+                                        <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide bg-transparent`}>
+                                            {issue.status.replace('_', ' ')}
+                                        </span>
+                                        <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide bg-transparent`}>
+                                            {issue.priority}
+                                        </span>
+                                        <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium bg-transparent`}>
+                                            {getDeadlineSlang(issue.deadline, issue.status).text}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                {/* Bottom Section */}
+                                <div className="bg-white px-5 py-4 pt-5 pb-5 flex justify-between items-center rounded-b-[24px]">
+                                    <div className="flex flex-col min-w-0">
+                                        <span className="text-[#1a1a1a] font-bold text-[22px] mb-1">
+                                            {issue.estimatedTimeMinutes > 0 ? `${(issue.estimatedTimeMinutes / 60).toFixed(1)}h` : 'No est.'}
+                                        </span>
+                                        <div className="flex flex-wrap items-center gap-1.5 text-gray-400 text-[14px] font-medium">
+                                            {issue.assignedTo ? (
+                                                <span className="truncate">{issue.assignedTo.firstName} {issue.assignedTo.lastName}</span>
+                                            ) : (
                                                 <span>Unassigned</span>
+                                            )}
+                                            
+                                            {/* Action Buttons within Bottom Left */}
+                                            {issue.assignedTo && String(issue.assignedTo._id) === String(user._id) && (
                                                 <button 
-                                                    onClick={(e) => handleClaim(e, issue._id)}
-                                                    className="ml-2 text-xs font-bold text-white hover:text-black bg-white/10 hover:bg-white border border-white/20 transition-all duration-200 px-2.5 py-1 rounded-lg shadow-sm active:scale-95"
+                                                    onClick={(e) => { e.stopPropagation(); handleUnclaim(e, issue._id); }}
+                                                    className="ml-1 text-[11px] font-bold text-red-500 hover:text-red-600 transition-colors bg-red-50 px-2 py-0.5 rounded"
+                                                >
+                                                    Unclaim
+                                                </button>
+                                            )}
+                                            {!issue.assignedTo && (
+                                                <button 
+                                                    onClick={(e) => { e.stopPropagation(); handleClaim(e, issue._id); }}
+                                                    className="ml-1 text-[11px] font-bold text-blue-600 hover:text-blue-700 transition-colors bg-blue-50 px-2 py-0.5 rounded"
                                                 >
                                                     Claim
                                                 </button>
-                                                {(myRole === 'leader' || myRole === 'admin') && (
-                                                    <div className="ml-2">
-                                                        <AssignIssueDropdown 
-                                                            teamId={teamId} 
-                                                            issueId={issue._id} 
-                                                            currentAssigneeId={null}
-                                                            onAssign={handleAssign}
-                                                        />
-                                                    </div>
-                                                )}
-                                            </div>
-                                        )}
+                                            )}
+                                            {(myRole === 'leader' || myRole === 'admin') && (
+                                                <div className="ml-1" onClick={e => e.stopPropagation()}>
+                                                    <AssignIssueDropdown 
+                                                        teamId={teamId} 
+                                                        issueId={issue._id} 
+                                                        currentAssigneeId={issue.assignedTo?._id || issue.assignedTo}
+                                                        onAssign={handleAssign}
+                                                        triggerClassName="text-[11px] font-bold text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded flex items-center gap-1 transition-colors"
+                                                    />
+                                                </div>
+                                            )}
+                                        </div>
                                     </div>
+                                    
+                                    <button className="bg-[#1a1a1a] text-white font-bold px-7 py-3 rounded-full text-[15px] hover:bg-black transition-colors shrink-0">
+                                        Details
+                                    </button>
                                 </div>
                             </div>
-
-                            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
-                                <span className={`text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border ${getStatusColor(issue.status)}`}>
-                                    {issue.status.replace('_', ' ')}
-                                </span>
-                                <span className={`text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border ${getPriorityColor(issue.priority)}`}>
-                                    {issue.priority}
-                                </span>
-                                <span className={`text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border ${getDeadlineSlang(issue.deadline, issue.status).color}`}>
-                                    {getDeadlineSlang(issue.deadline, issue.status).text}
-                                </span>
-                            </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             )}
 

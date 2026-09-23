@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import AssignmentBadge from './AssignmentBadge';
 import AssignIssueDropdown from './AssignIssueDropdown';
 import DeleteConfirmModal from '../DeleteConfirmModal';
@@ -68,6 +69,7 @@ const getDeadlineSlang = (deadline, status) => {
 };
 
 const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
+    const navigate = useNavigate();
     const user = useSelector(store => store.user?.user?.DATA || store.user);
     const [issue, setIssue] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -273,54 +275,66 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                 Back to Issues
             </button>
 
-            <div className="absolute top-6 right-6 z-20" ref={menuRef}>
+            <div className="absolute top-6 right-6 z-20 flex items-center gap-2" ref={menuRef}>
                 <button
-                    onClick={() => setIsMenuOpen(!isMenuOpen)}
-                    title="Issue Options"
+                    onClick={() => navigate('/app/discussions', { state: { openTeamId: teamId, openConversationId: issueId } })}
+                    title="Open Discussion"
                     className="p-2.5 text-zinc-400 hover:text-white bg-[#000000] hover:bg-white/[0.05] rounded-xl transition-colors border border-white/[0.06] flex items-center justify-center shadow-sm"
                 >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                     </svg>
                 </button>
 
-                {isMenuOpen && (
-                    <div className="absolute right-0 mt-2 w-52 bg-[#0a0a0a] border border-white/[0.08] rounded-xl shadow-2xl py-2 overflow-hidden animate-in fade-in zoom-in-95 duration-150 z-30">
-                        <button
-                            onClick={() => { setIsMenuOpen(false); setIsLinkModalOpen(true); }}
-                            className="w-full text-left px-4 py-2.5 text-xs font-bold text-white hover:bg-white/[0.05] flex items-center justify-between transition-colors"
-                        >
-                            <span className="flex items-center gap-2.5">
-                                <svg className="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
-                                Issue Links
-                            </span>
-                            <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded-full font-semibold text-zinc-300">
-                                {issue?.links?.length || 0}
-                            </span>
-                        </button>
-                        {(canArchive || canDelete) && (
-                            <div className="border-t border-white/[0.06] my-1" />
-                        )}
-                        {canArchive && (
+                <div className="relative">
+                    <button
+                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                        title="Issue Options"
+                        className="p-2.5 text-zinc-400 hover:text-white bg-[#000000] hover:bg-white/[0.05] rounded-xl transition-colors border border-white/[0.06] flex items-center justify-center shadow-sm"
+                    >
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                        </svg>
+                    </button>
+
+                    {isMenuOpen && (
+                        <div className="absolute right-0 mt-2 w-52 bg-[#0a0a0a] border border-white/[0.08] rounded-xl shadow-2xl py-2 overflow-hidden animate-in fade-in zoom-in-95 duration-150 z-30">
                             <button
-                                onClick={() => { setIsMenuOpen(false); setIsArchiveModalOpen(true); }}
-                                className="w-full text-left px-4 py-2.5 text-xs font-semibold text-amber-400 hover:bg-amber-500/10 flex items-center gap-2.5 transition-colors"
+                                onClick={() => { setIsMenuOpen(false); setIsLinkModalOpen(true); }}
+                                className="w-full text-left px-4 py-2.5 text-xs font-bold text-white hover:bg-white/[0.05] flex items-center justify-between transition-colors"
                             >
-                                <svg className="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
-                                Archive Issue
+                                <span className="flex items-center gap-2.5">
+                                    <svg className="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+                                    Issue Links
+                                </span>
+                                <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded-full font-semibold text-zinc-300">
+                                    {issue?.links?.length || 0}
+                                </span>
                             </button>
-                        )}
-                        {canDelete && (
-                            <button
-                                onClick={() => { setIsMenuOpen(false); setIsDeleteModalOpen(true); }}
-                                className="w-full text-left px-4 py-2.5 text-xs font-semibold text-red-400 hover:bg-red-500/10 flex items-center gap-2.5 transition-colors"
-                            >
-                                <svg className="w-4 h-4 text-red-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                                Delete Issue
-                            </button>
-                        )}
-                    </div>
-                )}
+                            {(canArchive || canDelete) && (
+                                <div className="border-t border-white/[0.06] my-1" />
+                            )}
+                            {canArchive && (
+                                <button
+                                    onClick={() => { setIsMenuOpen(false); setIsArchiveModalOpen(true); }}
+                                    className="w-full text-left px-4 py-2.5 text-xs font-semibold text-amber-400 hover:bg-amber-500/10 flex items-center gap-2.5 transition-colors"
+                                >
+                                    <svg className="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
+                                    Archive Issue
+                                </button>
+                            )}
+                            {canDelete && (
+                                <button
+                                    onClick={() => { setIsMenuOpen(false); setIsDeleteModalOpen(true); }}
+                                    className="w-full text-left px-4 py-2.5 text-xs font-semibold text-red-400 hover:bg-red-500/10 flex items-center gap-2.5 transition-colors"
+                                >
+                                    <svg className="w-4 h-4 text-red-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                    Delete Issue
+                                </button>
+                            )}
+                        </div>
+                    )}
+                </div>
             </div>
 
             {isEditing ? (
@@ -428,21 +442,30 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                         </div>
                     </div>
 
-                    <div className="pt-4 border-t border-white/[0.06] mb-8 grid grid-cols-1 xl:grid-cols-2 gap-8 items-start">
-                        <div className="overflow-hidden">
-                            <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2.5">Description</h3>
-                            <div className="bg-[#000000] border border-white/[0.05] rounded-xl p-3 md:p-5 sm:p-4 md:p-6 shadow-sm overflow-x-auto overflow-y-auto max-h-[800px] xl:h-[800px] scrollbar-none">
+                    <div className="pt-6 mt-6 border-t border-zinc-800/50 mb-8 grid grid-cols-1 xl:grid-cols-2 gap-8 items-stretch">
+                        <div className="flex flex-col h-full relative group">
+                            <h3 className="text-[11px] font-bold text-zinc-500 uppercase tracking-widest mb-3 flex items-center gap-2">
+                                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h7" /></svg>
+                                Issue Description
+                            </h3>
+                            <div className="flex-1 bg-[#09090b]/80 backdrop-blur-xl border border-zinc-800/80 rounded-2xl p-6 shadow-[0_0_40px_rgba(0,0,0,0.5)] overflow-x-auto overflow-y-auto max-h-[85vh] xl:max-h-none xl:h-full custom-scrollbar transition-all duration-300 group-hover:border-zinc-700/80">
                                 <ProjectMarkdownRenderer content={issue.description} />
                             </div>
                         </div>
                         
-                        <div className="flex flex-col h-full xl:mt-[22px]">
-                            <VerificationContractView 
-                                teamId={teamId} 
-                                issueId={issueId} 
-                                myRole={myRole} 
-                                onContractChange={(hasContract) => setHasActiveContract(Boolean(hasContract))}
-                            />
+                        <div className="flex flex-col h-full relative group">
+                            <h3 className="text-[11px] font-bold text-zinc-500 uppercase tracking-widest mb-3 flex items-center gap-2">
+                                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                Verification Contract
+                            </h3>
+                            <div className="flex-1 shadow-[0_0_40px_rgba(0,0,0,0.5)] rounded-2xl overflow-hidden transition-all duration-300 group-hover:shadow-[0_0_50px_rgba(16,185,129,0.05)]">
+                                <VerificationContractView 
+                                    teamId={teamId} 
+                                    issueId={issueId} 
+                                    myRole={myRole} 
+                                    onContractChange={(hasContract) => setHasActiveContract(Boolean(hasContract))}
+                                />
+                            </div>
                         </div>
                     </div>
 
