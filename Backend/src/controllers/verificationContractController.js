@@ -1,5 +1,6 @@
 const VerificationContract = require("../models/verificationContract");
 const Issue = require("../models/issue");
+const LedgerTransaction = require("../models/ledgerTransaction");
 const TeamMember = require('../models/teamMember');
 const VerificationContractGeneration = require('../models/verificationContractGeneration');
 const { verificationQueue } = require('../workers/verificationContractWorker');
@@ -226,13 +227,27 @@ async function approveContract(req, res) {
         contract.approvedAt = new Date();
         await contract.save();
 
+        const issue = await Issue.findById(issueId);
+        if (issue) {
+            issue.allocatedTime = (contract.totalEstimatedMinutes || 0) / 60;
+            await issue.save();
+
+            // ALLOCATE transaction
+            await LedgerTransaction.create({
+                issueId: issue._id,
+                contractId: contract._id,
+                type: 'ALLOCATE',
+                hours: issue.allocatedTime,
+                createdBy: req.user._id
+            });
+        }
+
         res.json({ contract });
     } catch (err) {
         return handleRouteError(err, res);
     }
 }
 
-// Delete contract
 async function deleteContract(req, res) {
     try {
         const { teamId, issueId } = req.params;

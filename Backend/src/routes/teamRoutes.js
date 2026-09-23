@@ -45,8 +45,11 @@ router.post('/', createTeam);
 router.get('/mine', listMyTeams);
 router.post('/join', joinLimiter, joinTeam);
 
+const ledgerController = require('../controllers/ledgerController');
+
 // Routes requiring team membership
 router.get('/:teamId', requireTeamMembership, getTeamDetails);
+router.get('/:teamId/capacity-heatmap', requireTeamMembership, ledgerController.getTeamCapacityHeatmap);
 router.get('/:teamId/workspace', requireTeamMembership, getTeamWorkspace);
 router.get('/:teamId/members', requireTeamMembership, listMembers);
 router.post('/:teamId/leave', requireTeamMembership, leaveTeam);

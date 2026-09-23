@@ -6,6 +6,8 @@ const Team = require("../models/team");
 const Conversation = require("../models/conversation");
 const Message = require("../models/message");
 const AssignmentEvent = require("../models/assignmentEvent");
+const LedgerTransaction = require("../models/ledgerTransaction");
+const DeveloperCapacity = require("../models/developerCapacity");
 const Goals = require("../models/goals");
 const { broadcastToTeam } = require("../Socket/Services/teamBroadcast");
 const { handleRouteError } = require("../utils/handleRouteError");
@@ -306,12 +308,9 @@ async function assignIssue(req, res) {
       return res.status(404).json({ error: 'Issue not found' });
     }
 
-    if (existingIssue.linkedGoalId && existingIssue.assignedTo) {
-      await Goals.updateOne(
-        { _id: existingIssue.linkedGoalId },
-        { status: 'Reassigned', isArchived: true, lastUpdated: Date.now() },
-        { session }
-      );
+    if (existingIssue.assignedTo) {
+      await session.abortTransaction();
+      return res.status(400).json({ error: 'Issue is already assigned. Use reassign endpoint.' });
     }
 
     const issue = await Issue.findOneAndUpdate(
@@ -320,12 +319,34 @@ async function assignIssue(req, res) {
         assignedTo: userId,
         assignmentSource: 'leader_assigned',
         assignedAt: new Date(),
+        ledgerStatus: 'ASSIGNED',
         status: 'in_progress'
       },
       { returnDocument: 'after', session }
     ).populate('assignedTo', 'firstName lastName photoUrl email');
 
+    // We do not have createLinkedGoal in scope here? 
+    // Yes it is defined earlier in issueController.
     await createLinkedGoal(issue, userId, session);
+
+    // Ledger Transaction: ASSIGN
+    let devCapacity = await DeveloperCapacity.findOne({ developerId: userId }).session(session);
+    if (!devCapacity) {
+      devCapacity = new DeveloperCapacity({ developerId: userId, teamId });
+    }
+    const allocatedHours = issue.allocatedTime || 0;
+    devCapacity.committedHours += allocatedHours;
+    devCapacity.activeIssueCount += 1;
+    await devCapacity.save({ session });
+
+    await LedgerTransaction.create([{
+      developerId: userId,
+      issueId: issue._id,
+      type: 'ASSIGN',
+      hours: allocatedHours,
+      resultingBalance: devCapacity.committedHours,
+      createdBy: req.user._id
+    }], { session });
 
     // Log the assignment event
     await AssignmentEvent.create([{
@@ -340,10 +361,131 @@ async function assignIssue(req, res) {
     await logIssueActivity(issueId, 'STATUS_CHANGE', { fromStatus: existingIssue.status, toStatus: 'in_progress' }, 'Status updated to in_progress upon assignment.', req.user._id);
 
     await session.commitTransaction();
+
     res.json({ issue });
   } catch (err) {
     await session.abortTransaction();
-    return handleRouteError(err, res);
+    console.error("Assign issue error:", err);
+    return res.status(500).json({ error: "Internal server error" });
+  } finally {
+    session.endSession();
+  }
+}
+
+async function reassignIssue(req, res) {
+  const { teamId, issueId } = req.params;
+  const { newUserId, reason } = req.body;
+
+  if (!newUserId || !reason) {
+    return res.status(400).json({ error: 'Target user ID and reason are required' });
+  }
+
+  const targetMembership = await TeamMember.findOne({
+    teamId, userId: newUserId, status: 'active'
+  });
+
+  if (!targetMembership) {
+    return res.status(400).json({ error: 'Target user is not an active member of this team' });
+  }
+
+  const session = await mongoose.startSession();
+  session.startTransaction();
+  try {
+    const existingIssue = await Issue.findOne({ _id: issueId, teamId, archivedAt: null }).session(session);
+    if (!existingIssue) {
+      await session.abortTransaction();
+      return res.status(404).json({ error: 'Issue not found' });
+    }
+
+    if (!existingIssue.assignedTo) {
+      await session.abortTransaction();
+      return res.status(400).json({ error: 'Issue is not currently assigned. Use assign endpoint.' });
+    }
+
+    const oldUserId = existingIssue.assignedTo;
+    const allocatedHours = existingIssue.allocatedTime || 0;
+    const reassignmentGroupId = new mongoose.Types.ObjectId().toString();
+
+    // Deduct from old developer
+    let oldDevCapacity = await DeveloperCapacity.findOne({ developerId: oldUserId }).session(session);
+    if (oldDevCapacity) {
+      oldDevCapacity.committedHours = Math.max(0, oldDevCapacity.committedHours - allocatedHours);
+      oldDevCapacity.activeIssueCount = Math.max(0, oldDevCapacity.activeIssueCount - 1);
+      await oldDevCapacity.save({ session });
+
+      await LedgerTransaction.create([{
+        developerId: oldUserId,
+        issueId: existingIssue._id,
+        type: 'REASSIGN',
+        hours: -allocatedHours,
+        resultingBalance: oldDevCapacity.committedHours,
+        reason: reason,
+        reassignmentGroupId,
+        createdBy: req.user._id
+      }], { session });
+    }
+
+    // Add to new developer
+    let newDevCapacity = await DeveloperCapacity.findOne({ developerId: newUserId }).session(session);
+    if (!newDevCapacity) {
+      newDevCapacity = new DeveloperCapacity({ developerId: newUserId, teamId });
+    }
+    newDevCapacity.committedHours += allocatedHours;
+    newDevCapacity.activeIssueCount += 1;
+    await newDevCapacity.save({ session });
+
+    await LedgerTransaction.create([{
+      developerId: newUserId,
+      issueId: existingIssue._id,
+      type: 'REASSIGN',
+      hours: allocatedHours,
+      resultingBalance: newDevCapacity.committedHours,
+      reason: reason,
+      reassignmentGroupId,
+      createdBy: req.user._id
+    }], { session });
+
+    if (existingIssue.linkedGoalId) {
+      const Goals = mongoose.model('Goals');
+      await Goals.updateOne(
+        { _id: existingIssue.linkedGoalId },
+        { status: 'Reassigned', isArchived: true, lastUpdated: Date.now() },
+        { session }
+      );
+    }
+
+    const issue = await Issue.findOneAndUpdate(
+      { _id: issueId, teamId, archivedAt: null },
+      {
+        assignedTo: newUserId,
+        assignmentSource: 'leader_assigned',
+        assignedAt: new Date(),
+        ledgerStatus: 'ASSIGNED',
+        status: 'in_progress'
+      },
+      { returnDocument: 'after', session }
+    ).populate('assignedTo', 'firstName lastName photoUrl email');
+
+    await createLinkedGoal(issue, newUserId, session);
+
+    // Logging
+    await AssignmentEvent.create([{
+      teamId,
+      issueId,
+      userId: newUserId,
+      action: 'reassigned',
+      actorId: req.user._id
+    }], { session });
+
+    await logIssueActivity(issueId, 'ASSIGNED', { reason }, `Issue reassigned to user`, req.user._id);
+
+    await session.commitTransaction();
+
+    res.json({ issue });
+  } catch (err) {
+    await session.abortTransaction();
+    console.error("Reassign issue error:", err);
+    return res.status(500).json({ error: "Internal server error" });
   } finally {
     session.endSession();
   }
@@ -426,7 +568,22 @@ async function deleteIssue(req, res) {
 }
 
 
+
+async function getIssueLedger(req, res) {
+    try {
+        const { issueId } = req.params;
+        const LedgerTransaction = require('../models/ledgerTransaction');
+        const transactions = await LedgerTransaction.find({ issueId }).sort({ createdAt: -1 });
+        res.json({ success: true, history: transactions });
+    } catch (err) {
+        console.error("Get issue ledger error:", err);
+        res.status(500).json({ error: "Internal server error" });
+    }
+}
+
 module.exports = {
+  getIssueLedger,
+  reassignIssue,
   createIssue,
   listIssues,
   getIssueDetails,

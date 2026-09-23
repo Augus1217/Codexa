@@ -4,14 +4,21 @@ const crypto = require("crypto");
 const verificationPolicy = require("../configs/verificationPolicy");
 
 // ─── Gemini Configuration ───────────────────────────────────────────────────
-const apiKey = process.env.GEMINI_VERIFICATION_ENGINE_API_KEY ||
-               process.env.GEMINI_CHAT_API_KEY ||
-               'dummy_key_for_testing';
+const API_KEYS = [
+    process.env.GEMINI_VERIFICATION_ENGINE_API_KEY,
+    process.env.GEMINI_VERIFICATION_CONTRACT_API_KEY,
+    process.env.GEMINI_RESUME_API_KEY2,
+    process.env.GEMINI_CHAT_API_KEY
+].filter(Boolean);
 
-const aiClient = new OpenAI({
-    apiKey,
+if (API_KEYS.length === 0) {
+    API_KEYS.push('dummy_key_for_testing');
+}
+
+const aiClients = API_KEYS.map(key => new OpenAI({
+    apiKey: key,
     baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/"
-});
+}));
 
 // All three agents use Gemini 3.6 Flash
 const CLAIMANT_MODEL = process.env.CLAIMANT_MODEL || "gemini-3.6-flash";
@@ -433,9 +440,17 @@ async function runAgentCall(model, systemPrompt, userPrompt, agentName) {
     const startTime = Date.now();
     let success = false;
     let schemaValid = false;
-    let retries = 2;
+    
+    // We try each key twice max (in case of transient 503s), but rotate aggressively on 429
+    let maxTotalAttempts = aiClients.length * 2;
+    let currentKeyIndex = 0;
+    let attempt = 0;
 
-    while (retries >= 0) {
+    while (attempt < maxTotalAttempts) {
+        attempt++;
+        const aiClient = aiClients[currentKeyIndex];
+        const keyLabel = `key${currentKeyIndex + 1}/${aiClients.length}`;
+
         try {
             const response = await aiClient.chat.completions.create({
                 model,
@@ -475,9 +490,7 @@ async function runAgentCall(model, systemPrompt, userPrompt, agentName) {
                 parsed = JSON.parse(repaired);
             }
 
-            success = true;
             const endTime = Date.now();
-
             return {
                 result: parsed,
                 observability: {
@@ -488,12 +501,23 @@ async function runAgentCall(model, systemPrompt, userPrompt, agentName) {
                     durationMs: endTime - startTime,
                     success: true,
                     schemaValid: null, // Set by caller after validation
-                    retryCount: 2 - retries
+                    retryCount: attempt - 1
                 }
             };
         } catch (error) {
-            retries--;
-            if (retries < 0) {
+            const isRateLimit = error.status === 429;
+            const isServiceUnavailable = error.status === 503;
+
+            if ((isRateLimit || isServiceUnavailable) && attempt < maxTotalAttempts) {
+                // If it's a 429 rate limit, always switch to the next key immediately
+                if (isRateLimit && aiClients.length > 1) {
+                    currentKeyIndex = (currentKeyIndex + 1) % aiClients.length;
+                }
+                
+                const waitTime = isRateLimit ? 3000 : 5000;
+                console.warn(`[VerificationEngine] ${agentName} (${keyLabel}) unavailable (${error.status}). Next attempt on key${currentKeyIndex + 1}, retrying in ${waitTime/1000}s...`);
+                await new Promise(resolve => setTimeout(resolve, waitTime));
+            } else {
                 const endTime = Date.now();
                 console.error(`[VerificationEngine] ${agentName} failed after all retries:`, error.message);
                 return {
@@ -507,12 +531,10 @@ async function runAgentCall(model, systemPrompt, userPrompt, agentName) {
                         durationMs: endTime - startTime,
                         success: false,
                         error: error.message,
-                        retryCount: 3
+                        retryCount: attempt
                     }
                 };
             }
-            // Brief pause before retry
-            await new Promise(resolve => setTimeout(resolve, 1500 * (3 - retries)));
         }
     }
 }

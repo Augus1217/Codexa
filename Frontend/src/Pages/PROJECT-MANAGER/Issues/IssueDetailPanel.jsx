@@ -5,8 +5,9 @@ import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import AssignmentBadge from './AssignmentBadge';
 import AssignIssueDropdown from './AssignIssueDropdown';
-import DeleteConfirmModal from '../DeleteConfirmModal';
-import AlertModal from '../AlertModal';
+import DeleteConfirmModal from "../DeleteConfirmModal";
+import AlertModal from "../AlertModal";
+import IssueLedgerHistory from "../../../components/Issues/IssueLedgerHistory";
 import IssueLinksModal from './IssueLinksModal';
 import IssueComments from './IssueComments';
 import TitleImprover from './TitleImprover';
@@ -78,6 +79,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
     const [deleting, setDeleting] = useState(false);
     const [isArchiveModalOpen, setIsArchiveModalOpen] = useState(false);
     const [archiving, setArchiving] = useState(false);
+    const [ledgerHistory, setLedgerHistory] = useState([]);
     const [alertData, setAlertData] = useState(null);
     const [hasActiveContract, setHasActiveContract] = useState(false);
     const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
@@ -101,6 +103,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
             const updatedLinks = [...(issue.links || []), linkData];
             const res = await axios.patch(`${BASE_URL}/teams/${teamId}/issues/${issueId}`, { links: updatedLinks }, { withCredentials: true });
             setIssue(res.data.issue);
+            try { const ledgerRes = await axios.get(`${BASE_URL}/issues/${issueId}/ledger`, { withCredentials: true }); setLedgerHistory(ledgerRes.data.history || []); } catch(e) {}
             setAlertData({ type: 'success', message: 'Issue link saved successfully!' });
             if (callback) callback(true);
         } catch (err) {
@@ -554,6 +557,10 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                 hasActiveContract={hasActiveContract}
                                 isAssigned={Boolean(issue.assignedTo)}
                             />
+                        </div>
+
+                        <div className="mt-8">
+                            <IssueLedgerHistory history={ledgerHistory} />
                         </div>
                     </div>
 

@@ -90,7 +90,7 @@ app.use("/api/github/webhook", webhookRouter);
 app.use("/api/attachments", attachmentRoutes);
 app.use("/api/public", publicRoutes);
 app.use("/api/explore", exploreRoutes);
-
+app.use("/api", require("./routes/ledgerRoutes"));
 
 app.use("/", authRouter);
 app.use("/", profileRouter);

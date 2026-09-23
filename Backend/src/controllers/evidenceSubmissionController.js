@@ -1,4 +1,5 @@
 const EvidenceSubmission = require("../models/evidenceSubmission");
+const DeveloperCapacity = require("../models/developerCapacity");
 const VerificationResult = require("../models/verificationResult");
 const Issue = require("../models/issue");
 const VerificationContract = require("../models/verificationContract");
@@ -68,6 +69,16 @@ exports.submitEvidence = async (req, res) => {
         await submission.save();
 
         // Enqueue the background BullMQ worker job
+        // Update ledgerStatus directly since issue is already fetched
+        issue.ledgerStatus = 'PENDING_VERIFICATION';
+        await issue.save();
+        if (issue.assignedTo) {
+            await DeveloperCapacity.updateOne(
+                { developerId: issue.assignedTo },
+                { lastActivityAt: new Date() }
+            );
+        }
+
         await evidenceQueue.add('collect-evidence', {
             submissionId: submission._id,
             issueId,
@@ -168,6 +179,20 @@ exports.runVerification = async (req, res) => {
 
         latestSubmission.status = 'QUEUED';
         await latestSubmission.save();
+
+        const Issue = require('../models/issue');
+        const issue = await Issue.findById(issueId);
+        if (issue) {
+            issue.ledgerStatus = 'PENDING_VERIFICATION';
+            await issue.save();
+            
+            if (issue.assignedTo) {
+                await DeveloperCapacity.updateOne(
+                    { developerId: issue.assignedTo },
+                    { lastActivityAt: new Date() }
+                );
+            }
+        }
 
         await evidenceQueue.add('collect-evidence', {
             submissionId: latestSubmission._id,

@@ -37,6 +37,79 @@ import {
     Info
 } from 'lucide-react';
 
+const PROCESSING_MESSAGES = [
+    { text: "The Claimant is building the strongest case for your code...", icon: Shield },
+    { text: "The Skeptic is putting your code through rigorous adversarial testing...", icon: Swords },
+    { text: "The Judge is reviewing the evidence carefully...", icon: Gavel },
+    { text: "Our AI agents are analyzing your commit history...", icon: GitCommit },
+    { text: "Cross-referencing checkpoints against reality...", icon: Scale },
+    { text: "Uncovering the ground truth of your implementation...", icon: Search },
+    { text: "Brewing some coffee for the Judge... ☕", icon: Flame },
+    { text: "Patience, your wait will be worth it! 🚀", icon: Sparkles }
+];
+
+const ProcessingView = ({ status }) => {
+    const [msgIndex, setMsgIndex] = useState(0);
+
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setMsgIndex(prev => (prev + 1) % PROCESSING_MESSAGES.length);
+        }, 3500);
+        return () => clearInterval(timer);
+    }, []);
+
+    const CurrentIcon = PROCESSING_MESSAGES[msgIndex].icon;
+
+    return (
+        <div className="flex flex-col items-center justify-center h-full space-y-8 max-w-xl mx-auto text-center px-4">
+            <div className="relative w-24 h-24 flex items-center justify-center">
+                <div className="absolute inset-0 border-t-2 border-r-2 border-blue-500/30 rounded-full animate-[spin_3s_linear_infinite]" />
+                <div className="absolute inset-2 border-b-2 border-l-2 border-purple-500/30 rounded-full animate-[spin_2s_linear_infinite_reverse]" />
+                <div className="absolute inset-4 border-t-2 border-l-2 border-emerald-500/30 rounded-full animate-[spin_4s_linear_infinite]" />
+                <div className="w-10 h-10 bg-zinc-900 rounded-full flex items-center justify-center shadow-lg border border-white/5 relative z-10">
+                    <Activity className="w-5 h-5 text-zinc-300 animate-pulse" />
+                </div>
+            </div>
+
+            <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold tracking-widest uppercase">
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    {status?.replace('_', ' ') || 'ANALYZING'}
+                </div>
+
+                <div className="h-24 w-full flex items-center justify-center">
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={msgIndex}
+                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                            transition={{ duration: 0.4, ease: "easeOut" }}
+                            className="flex flex-col items-center justify-center gap-3"
+                        >
+                            <CurrentIcon className="w-6 h-6 text-zinc-500" />
+                            <p className="text-base font-medium text-zinc-300 w-[500px] max-w-full">
+                                {PROCESSING_MESSAGES[msgIndex].text}
+                            </p>
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
+            </div>
+            
+            <div className="flex gap-1.5">
+                {PROCESSING_MESSAGES.map((_, i) => (
+                    <div 
+                        key={i} 
+                        className={`h-1 rounded-full transition-all duration-500 ${
+                            i === msgIndex ? 'w-4 bg-blue-500' : 'w-1.5 bg-white/10'
+                        }`}
+                    />
+                ))}
+            </div>
+        </div>
+    );
+};
+
 const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onResubmit }) => {
     const [submissionData, setSubmissionData] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -56,7 +129,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
     useEffect(() => {
         let intervalId;
         const status = submissionData?.submission?.status;
-        if (status === 'PENDING' || status === 'IN_PROGRESS') {
+        if (status === 'QUEUED' || status === 'COLLECTING_EVIDENCE' || status === 'ANALYZING') {
             intervalId = setInterval(() => {
                 fetchSubmissionDetails(true);
             }, 3000);
@@ -287,6 +360,8 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
         );
     };
 
+    const isProcessing = submission?.status === 'QUEUED' || submission?.status === 'COLLECTING_EVIDENCE' || submission?.status === 'ANALYZING';
+
     return (
         <div className="fixed inset-0 z-[115] flex items-center justify-center bg-[#0a0a0a]/95 backdrop-blur-none p-3 sm:p-6 font-sans animate-fade-in" onClick={onClose}>
             <div 
@@ -429,6 +504,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                         </div>
 
                         {/* 2.2 TAB NAVIGATION */}
+                        {!isProcessing && (
                         <div className="px-6 border-b border-white/[0.06] bg-[#000000] flex items-center gap-4 shrink-0 overflow-x-auto">
                             {isThreeAgent && (
                                 <button
@@ -478,9 +554,13 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                 {isThreeAgent ? 'Observability' : 'Multi-Pass Signals'}
                             </button>
                         </div>
+                        )}
 
-                        {/* 2.3 MAIN TAB PANELS */}
+                        {/* 2.3 MAIN TAB PANELS OR LOADING */}
                         <div className="flex-1 overflow-y-auto p-6 custom-scrollbar bg-[#000000]">
+                            {isProcessing ? (
+                                <ProcessingView status={submission?.status} />
+                            ) : (
                             <AnimatePresence mode="wait">
                             
                             {/* TAB: CONTRACT BREAKDOWN (Three-agent per-requirement view) */}
@@ -971,6 +1051,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                 </div>
                             )}
                             </AnimatePresence>
+                            )}
                         </div>
 
                         {/* 2.4 FOOTER ACTIONS */}

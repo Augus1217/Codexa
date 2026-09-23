@@ -264,6 +264,10 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                     {issues.map(issue => {
+                        const now = new Date();
+                        const lastActivity = new Date(issue.updatedAt || issue.createdAt);
+                        const diffDays = Math.floor((now - lastActivity) / (1000 * 60 * 60 * 24));
+                        const isIdleIssue = (issue.ledgerStatus === 'ASSIGNED' || issue.ledgerStatus === 'PENDING_VERIFICATION') && diffDays >= 3;
                         const theme = getColorTheme(issue._id);
                         return (
                             <div
@@ -291,6 +295,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                         <div className="flex-1 min-w-0 pt-1">
                                             <p className={`${theme.text} text-[15px] font-semibold mb-2 capitalize`}>{issue.type}</p>
                                             <h3 className={`${theme.text} text-[26px] font-bold leading-[1.2] line-clamp-3 pr-2`}>{issue.title}</h3>
+        {isIdleIssue && <span className="inline-block mt-2 bg-black text-white border border-black text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wider" title={`Idle for ${diffDays} days`}>Idle ${diffDays}d</span>}
                                         </div>
                                         <div className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-white shadow-sm border border-black/5 mt-1 relative">
                                             {issue.assignedTo ? (

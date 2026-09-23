@@ -11,6 +11,24 @@ import {
 import { getVanityProjectUrl } from '../utils/vanityUrls';
 import DynamicBanner from '../components/DynamicBanner';
 
+const pastelCards = [
+    { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
+    { topBg: 'bg-[#E0F8EC]', text: 'text-[#111f18]', tagBorder: 'border-[#111f18]/20', tagText: 'text-[#111f18]' }, // Soft Green
+    { topBg: 'bg-[#E9E0FD]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
+    { topBg: 'bg-[#E0F2FD]', text: 'text-[#11181f]', tagBorder: 'border-[#11181f]/20', tagText: 'text-[#11181f]' }, // Soft Blue
+    { topBg: 'bg-[#FDE0EA]', text: 'text-[#1f1116]', tagBorder: 'border-[#1f1116]/20', tagText: 'text-[#1f1116]' }, // Soft Pink
+    { topBg: 'bg-[#F0F2F5]', text: 'text-[#1a1a1a]', tagBorder: 'border-[#1a1a1a]/20', tagText: 'text-[#1a1a1a]' }  // Soft Gray
+];
+
+const getColorTheme = (str) => {
+    if (!str) return pastelCards[0];
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    return pastelCards[Math.abs(hash) % pastelCards.length];
+};
+
 // Components
 const MetricCard = ({ title, value, icon: Icon, colorClass }) => (
     <div className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-5 hover:border-white/10 transition-colors">
@@ -24,64 +42,99 @@ const MetricCard = ({ title, value, icon: Icon, colorClass }) => (
     </div>
 );
 
-const ProjectCard = ({ project, navigate }) => (
-    <div 
-        onClick={() => navigate(`/p/${project.publicSlug || project._id}`)}
-        className="group relative bg-[#0A0A0A] border border-white/5 rounded-2xl overflow-hidden cursor-pointer hover:border-white/20 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-white/5"
-    >
-        {/* Banner */}
-        <div className="w-full aspect-[2/1] bg-zinc-900 relative overflow-hidden">
-            {project.banner?.url ? (
-                <img src={project.banner.url} alt={project.title} className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" />
-            ) : (
-                <div className="w-full h-full group-hover:scale-105 transition-transform duration-500">
-                    <DynamicBanner project={project} />
-                </div>
-            )}
-            {/* Subtle bottom gradient to blend with card body */}
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0A0A0A] to-transparent opacity-90" />
-            <div className="absolute top-3 left-3 bg-white/10 backdrop-blur-md border border-white/10 px-2 py-0.5 rounded text-[10px] font-bold text-white uppercase tracking-wider flex items-center gap-1">
-                <Globe size={10} /> PUBLIC
-            </div>
-        </div>
+const ProjectCard = ({ project, navigate }) => {
+    const theme = getColorTheme(project._id);
+    const creatorPhoto = project.createdBy?.photoUrl?.url;
+    const hasPhoto = creatorPhoto && creatorPhoto !== "https://geographyandyou.com/images/user-profile.png";
+    const creatorInitials = `${project.createdBy?.firstName ? project.createdBy.firstName[0].toUpperCase() : 'U'}${project.createdBy?.lastName ? project.createdBy.lastName[0].toUpperCase() : ''}`;
+    const creatorName = `${project.createdBy?.firstName || 'Unknown'} ${project.createdBy?.lastName || ''}`.trim();
 
-        {/* Content */}
-        <div className="p-5 flex flex-col h-full">
-            <h3 className="text-lg font-bold text-white mb-1 group-hover:text-blue-400 transition-colors line-clamp-1">{project.title}</h3>
-            <p className="text-sm text-zinc-400 line-clamp-2 mb-4 h-10">{project.description || "No description provided."}</p>
-            
-            <div className="mt-auto flex items-center justify-between pt-4 border-t border-white/5">
-                <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-zinc-800 border border-white/10 overflow-hidden">
-                        {project.createdBy?.photoUrl?.url && project.createdBy.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
-                            <img src={project.createdBy.photoUrl.url} className="w-full h-full object-cover" alt="creator" />
+    return (
+        <div
+            onClick={() => navigate(`/p/${project.publicSlug || project._id}`)}
+            className="flex flex-col bg-white rounded-[32px] cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl border border-gray-200 p-2 group"
+        >
+            {/* Inner Colored Top Section */}
+            <div className={`${theme.topBg} p-6 flex-1 flex flex-col rounded-[24px] relative overflow-hidden`}>
+                {/* Banner overlay with low opacity if exists */}
+                {project.banner?.url && (
+                    <div className="absolute inset-0 z-0 opacity-20">
+                        <img src={project.banner.url} alt="banner" className="w-full h-full object-cover" />
+                    </div>
+                )}
+                
+                <div className="relative z-10 flex flex-col h-full">
+                    {/* Team Name & Github */}
+                    <div className="flex justify-between items-start mb-8">
+                        <div className="bg-white text-black text-[14px] font-bold px-4 py-2 rounded-full shadow-sm flex items-center gap-2">
+                            <Globe size={14} className="text-blue-500" />
+                            PUBLIC
+                        </div>
+                        {project.githubRepo ? (
+                            <a 
+                                href={project.githubRepo.startsWith('http') ? project.githubRepo : `https://github.com/${project.githubRepo}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-black hover:bg-gray-50 transition-colors shadow-sm shrink-0"
+                                title="View on GitHub"
+                            >
+                                <Github size={18} />
+                            </a>
                         ) : (
-                            <div className="w-full h-full flex items-center justify-center text-[8px] font-bold text-white">
-                                {project.createdBy?.firstName?.charAt(0) || "U"}
-                            </div>
+                            <button className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-black hover:bg-gray-50 transition-colors shadow-sm shrink-0">
+                                <svg className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" /></svg>
+                            </button>
                         )}
                     </div>
-                    <span className="text-xs text-zinc-300 font-medium">@{project.createdBy?.username || "unknown"}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                    {project.githubRepo && (
-                        <a 
-                            href={project.githubRepo.startsWith('http') ? project.githubRepo : `https://github.com/${project.githubRepo}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="text-zinc-500 hover:text-white transition-colors"
-                            title="View on GitHub"
-                        >
-                            <Github size={14} />
-                        </a>
-                    )}
-                    <span className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">{project.status}</span>
+
+                    {/* Role, Title & Logo */}
+                    <div className="flex justify-between items-start gap-4 mb-8 mt-auto">
+                        <div className="flex-1 min-w-0 pt-1">
+                            <p className={`${theme.text} text-[15px] font-semibold mb-2 uppercase tracking-wide`}>Community Project</p>
+                            <h3 className={`${theme.text} text-[26px] font-bold leading-[1.2] line-clamp-3 pr-2`}>{project.title}</h3>
+                        </div>
+                        <div className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-white shadow-sm border border-black/5 mt-1 relative">
+                            {hasPhoto ? (
+                                <img src={creatorPhoto} alt={creatorName} className="w-full h-full object-cover" />
+                            ) : (
+                                <span className="text-lg font-bold text-black">{creatorInitials}</span>
+                            )}
+                            <div className="absolute inset-0 bg-black opacity-10"></div>
+                        </div>
+                    </div>
+
+                    {/* Tags */}
+                    <div className="flex flex-wrap gap-2 mt-auto">
+                        <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide bg-white/50 uppercase`}>
+                            {project.status ? project.status.replace('_', ' ') : 'PLANNING'}
+                        </span>
+                        <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide bg-white/50 uppercase`}>
+                            {project.priority || 'MEDIUM'}
+                        </span>
+                    </div>
                 </div>
             </div>
+
+            {/* Bottom Section */}
+            <div className="bg-white px-5 py-4 pt-5 pb-5 flex justify-between items-center rounded-b-[24px]">
+                <div className="flex flex-col min-w-0">
+                    <span className="text-[#1a1a1a] font-bold text-[20px] mb-1 truncate max-w-[150px]">
+                        @{project.createdBy?.username || "unknown"}
+                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5 text-gray-400 text-[14px] font-medium">
+                        <span>Created</span>
+                        <span>{project.createdAt ? new Date(project.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recently'}</span>
+                    </div>
+                </div>
+                
+                <button className="bg-[#1a1a1a] text-white font-bold px-7 py-3 rounded-full text-[15px] hover:bg-black transition-colors shrink-0">
+                    Explore
+                </button>
+            </div>
         </div>
-    </div>
-);
+    );
+};
 
 const DeveloperCard = ({ dev, onConnect, pendingAction, isSent, isRemoving }) => (
     <div className={`bg-[#0A0A0A] border border-white/5 rounded-2xl p-6 hover:border-white/10 transition-all duration-500 flex flex-col items-center text-center relative overflow-hidden group ${

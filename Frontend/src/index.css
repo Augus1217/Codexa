@@ -207,3 +207,13 @@ input:-webkit-autofill:active {
     */
     transform: translateX(min(0px, calc(100cqi - 100%)));
 }
+@layer utilities {
+  .curly-bottom {
+    mask-image: 
+      linear-gradient(to bottom, black calc(100% - 12px), transparent 100%),
+      radial-gradient(circle at bottom center, transparent 12px, black 13px);
+    mask-size: 100% 100%, 24px 100%;
+    mask-position: 0 0, 0 100%;
+    mask-repeat: no-repeat, repeat-x;
+  }
+}

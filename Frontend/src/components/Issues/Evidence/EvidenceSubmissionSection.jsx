@@ -50,10 +50,10 @@ const EvidenceSubmissionSection = ({
         );
 
         if (hasProcessing) {
-            const timer = setTimeout(() => {
+            const timer = setInterval(() => {
                 fetchSubmissions();
-            }, 3500);
-            return () => clearTimeout(timer);
+            }, 5000);
+            return () => clearInterval(timer);
         }
     }, [submissions]);
 
