@@ -280,6 +280,25 @@ async function claimIssue(req, res) {
 
     await createLinkedGoal(issue, req.user._id, session);
 
+    // Ledger Transaction & Developer Capacity: CLAIM / ASSIGN
+    let devCapacity = await DeveloperCapacity.findOne({ developerId: req.user._id }).session(session);
+    if (!devCapacity) {
+      devCapacity = new DeveloperCapacity({ developerId: req.user._id, teamId });
+    }
+    const allocatedHours = issue.allocatedTime || 0;
+    devCapacity.committedHours += allocatedHours;
+    devCapacity.activeIssueCount += 1;
+    await devCapacity.save({ session });
+
+    await LedgerTransaction.create([{
+      developerId: req.user._id,
+      issueId: issue._id,
+      type: 'ASSIGN',
+      hours: allocatedHours,
+      resultingBalance: devCapacity.committedHours,
+      createdBy: req.user._id
+    }], { session });
+
     // Log the assignment event
     await AssignmentEvent.create([{
       teamId,
@@ -520,6 +539,7 @@ async function unclaimIssue(req, res) {
         assignedTo: null,
         assignmentSource: 'unassigned',
         assignedAt: null,
+        ledgerStatus: 'UNASSIGNED',
         status: 'open'
       },
       { returnDocument: 'after' }
@@ -533,6 +553,25 @@ async function unclaimIssue(req, res) {
       await Goals.updateOne({ _id: issue.linkedGoalId }, { status: 'Removed', isArchived: true, lastUpdated: Date.now() });
       await Issue.updateOne({ _id: issue._id }, { linkedGoalId: null });
       issue.linkedGoalId = null;
+    }
+
+    // Release capacity & create ledger transaction
+    const allocatedHours = issue.allocatedTime || 0;
+    let devCapacity = await DeveloperCapacity.findOne({ developerId: req.user._id });
+    if (devCapacity) {
+      devCapacity.committedHours = Math.max(0, devCapacity.committedHours - allocatedHours);
+      devCapacity.activeIssueCount = Math.max(0, devCapacity.activeIssueCount - 1);
+      await devCapacity.save();
+
+      await LedgerTransaction.create({
+        developerId: req.user._id,
+        issueId: issue._id,
+        type: 'REASSIGN',
+        hours: -allocatedHours,
+        resultingBalance: devCapacity.committedHours,
+        reason: 'Issue unclaimed by developer',
+        createdBy: req.user._id
+      });
     }
 
     // Log the assignment event (for unclaim, userId is the user who was assigned)

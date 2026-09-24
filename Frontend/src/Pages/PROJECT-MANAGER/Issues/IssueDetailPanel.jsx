@@ -103,7 +103,12 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
             const updatedLinks = [...(issue.links || []), linkData];
             const res = await axios.patch(`${BASE_URL}/teams/${teamId}/issues/${issueId}`, { links: updatedLinks }, { withCredentials: true });
             setIssue(res.data.issue);
-            try { const ledgerRes = await axios.get(`${BASE_URL}/issues/${issueId}/ledger`, { withCredentials: true }); setLedgerHistory(ledgerRes.data.history || []); } catch(e) {}
+            try { 
+                const ledgerRes = await axios.get(`${BASE_URL}/issues/${issueId}/ledger`, { withCredentials: true }); 
+                setLedgerHistory(ledgerRes.data.history || []); 
+            } catch {
+                // Ignore ledger refresh failure
+            }
             setAlertData({ type: 'success', message: 'Issue link saved successfully!' });
             if (callback) callback(true);
         } catch (err) {
@@ -173,7 +178,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
     const handleSave = async () => {
         setSaving(true);
         try {
-            const res = await axios.patch(`${BASE_URL}/teams/${teamId}/issues/${issueId}`, editData, { withCredentials: true });
+            await axios.patch(`${BASE_URL}/teams/${teamId}/issues/${issueId}`, editData, { withCredentials: true });
 
             // Note: The patch might not return populated assignedTo if the backend doesn't populate it on patch,
             // so we might just fetch the issue again to ensure we have the populated object.
@@ -506,6 +511,8 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                                 <AssignIssueDropdown
                                                     teamId={teamId}
                                                     issueId={issue._id}
+                                                    issueTitle={issue.title}
+                                                    issueAllocatedHours={issue.allocatedTime || (issue.estimatedTimeMinutes ? issue.estimatedTimeMinutes / 60 : 0)}
                                                     currentAssigneeId={issue.assignedTo._id}
                                                     onAssign={() => fetchIssue()}
                                                 />
@@ -538,6 +545,8 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                                 <AssignIssueDropdown
                                                     teamId={teamId}
                                                     issueId={issue._id}
+                                                    issueTitle={issue.title}
+                                                    issueAllocatedHours={issue.allocatedTime || (issue.estimatedTimeMinutes ? issue.estimatedTimeMinutes / 60 : 0)}
                                                     currentAssigneeId={null}
                                                     onAssign={() => fetchIssue()}
                                                 />
