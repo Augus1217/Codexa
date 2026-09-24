@@ -8,6 +8,26 @@ import { setTeams, addTeam } from "../utils/projectSlice";
 import CreateTeamModal from "./PROJECT-MANAGER/Teams/CreateTeamModal";
 import JoinTeamForm from "./PROJECT-MANAGER/Teams/JoinTeamForm";
 import TeamDetail from "./PROJECT-MANAGER/Teams/TeamDetail";
+import { Users } from 'lucide-react';
+
+const pastelCards = [
+    { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
+    { topBg: 'bg-[#E0F8EC]', text: 'text-[#111f18]', tagBorder: 'border-[#111f18]/20', tagText: 'text-[#111f18]' }, // Soft Green
+    { topBg: 'bg-[#E9E0FD]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
+    { topBg: 'bg-[#E0F2FD]', text: 'text-[#11181f]', tagBorder: 'border-[#11181f]/20', tagText: 'text-[#11181f]' }, // Soft Blue
+    { topBg: 'bg-[#FDE0EA]', text: 'text-[#1f1116]', tagBorder: 'border-[#1f1116]/20', tagText: 'text-[#1f1116]' }, // Soft Pink
+    { topBg: 'bg-[#F0F2F5]', text: 'text-[#1a1a1a]', tagBorder: 'border-[#1a1a1a]/20', tagText: 'text-[#1a1a1a]' }  // Soft Gray
+];
+
+const getColorTheme = (str) => {
+    if (!str) return pastelCards[0];
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    return pastelCards[Math.abs(hash) % pastelCards.length];
+};
+
 
 const Teams = () => {
     const navigate = useNavigate();
@@ -108,63 +128,95 @@ const Teams = () => {
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {teams.map(team => (
-                            <div
-                                key={team._id}
-                                onClick={() => navigate(getVanityTeamUrl(team))}
-                                className="group relative bg-[#0a0a0a] hover:bg-white/5 border border-white/10 hover:border-white/20 rounded-2xl p-6 cursor-pointer transition-all overflow-hidden"
-                            >
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-[#534AB7]/10 rounded-full blur-3xl group-hover:bg-[#534AB7]/20 transition-colors pointer-events-none" />
+                        {teams.map(team => {
+                            const theme = getColorTheme(team._id);
 
-                                <div className="flex justify-between items-start mb-4">
-                                    <h3 className="text-xl font-bold text-white truncate pr-4">{team.name}</h3>
-                                    {team.myRole === 'leader' && (
-                                        <span className="flex-shrink-0 bg-[#A7A0F8]/10 text-[#A7A0F8] text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded border border-[#A7A0F8]/20">
-                                            Leader
-                                        </span>
-                                    )}
-                                </div>
-
-                                <p className="text-sm text-zinc-400 line-clamp-2 mb-6 min-h-[40px]">
-                                    {team.description || "No description provided."}
-                                </p>
-
-                                <div className="flex items-center justify-between pt-4 border-t border-white/10">
-                                    <div className="flex items-center gap-2.5">
-                                        <div className="flex -space-x-2 overflow-hidden">
-                                            {(team.members && team.members.length > 0 ? team.members.slice(0, 4) : team.ownerId ? [team.ownerId] : []).map((member, idx) => {
-                                                const hasPhoto = member?.photoUrl?.url && member.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png";
-                                                return (
-                                                    <div
-                                                        key={member._id || idx}
-                                                        title={`${member.firstName || ''} ${member.lastName || ''} (${member.role || 'Leader'})`}
-                                                        className={`w-7 h-7 rounded-full border-2 border-[#0a0a0a] flex items-center justify-center overflow-hidden shrink-0 ${member.role === 'leader' || idx === 0 ? 'bg-gradient-to-br from-zinc-700 to-zinc-900 text-white' : 'bg-zinc-800 text-zinc-300'}`}
-                                                    >
-                                                        {hasPhoto ? (
-                                                            <img src={member.photoUrl.url} alt={member.firstName || 'Member'} className="w-full h-full object-cover" />
-                                                        ) : (
-                                                            <span className="text-[10px] font-extrabold tracking-tight">
-                                                                {member.firstName ? member.firstName.charAt(0).toUpperCase() : 'U'}
-                                                                {member.lastName ? member.lastName.charAt(0).toUpperCase() : ''}
-                                                            </span>
-                                                        )}
-                                                    </div>
-                                                );
-                                            })}
-                                            {team.memberCount > 4 && (
-                                                <div className="w-7 h-7 rounded-full bg-zinc-900 border-2 border-[#0a0a0a] flex items-center justify-center text-[9px] font-bold text-white shrink-0">
-                                                    +{team.memberCount - 4}
-                                                </div>
-                                            )}
+                            return (
+                                <div
+                                    key={team._id}
+                                    onClick={() => navigate(getVanityTeamUrl(team))}
+                                    className="flex flex-col bg-white rounded-[32px] cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl border border-gray-200 p-2 group"
+                                >
+                                    {/* Inner Colored Top Section */}
+                                    <div className={`${theme.topBg} p-6 flex-1 flex flex-col rounded-[24px]`}>
+                                        {/* Tag & Icon */}
+                                        <div className="flex justify-between items-start mb-8">
+                                            <div className="bg-white text-black text-[14px] font-bold px-4 py-2 rounded-full shadow-sm flex items-center gap-2">
+                                                <span className="w-2 h-2 rounded-full bg-black/80" />
+                                                Team Workspace
+                                            </div>
+                                            <button className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-black hover:bg-gray-50 transition-colors shadow-sm shrink-0">
+                                                <svg className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" /></svg>
+                                            </button>
                                         </div>
-                                        <span className="text-xs text-zinc-400 font-semibold">{team.memberCount} {team.memberCount === 1 ? 'Member' : 'Members'}</span>
+
+                                        {/* Role & Title */}
+                                        <div className="flex justify-between items-start gap-4 mb-8">
+                                            <div className="flex-1 min-w-0 pt-1">
+                                                <p className={`${theme.text} text-[15px] font-semibold mb-2 uppercase tracking-wide`}>
+                                                    {team.myRole === 'leader' ? 'Leader' : team.myRole || 'Member'}
+                                                </p>
+                                                <h3 className={`${theme.text} text-[26px] font-bold leading-[1.2] line-clamp-3 pr-2`}>{team.name}</h3>
+                                            </div>
+                                            <div className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-white shadow-sm border border-black/5 mt-1 relative text-black">
+                                                {team.logo ? (
+                                                    <img src={team.logo} alt={`${team.name} logo`} className="w-full h-full object-cover relative z-10" />
+                                                ) : (
+                                                    <Users size={24} />
+                                                )}
+                                                <div className="absolute inset-0 bg-black opacity-10 pointer-events-none"></div>
+                                            </div>
+                                        </div>
+
+                                        {/* Description excerpt */}
+                                        <div className="mt-auto">
+                                            <p className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-3 rounded-2xl text-[13px] font-medium leading-relaxed bg-transparent line-clamp-3`}>
+                                                {team.description || "No description provided."}
+                                            </p>
+                                        </div>
                                     </div>
-                                    <div className="text-zinc-600 group-hover:text-white transition-colors">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 12h14m-7-7l7 7l-7 7" /></svg>
+
+                                    {/* Bottom Section */}
+                                    <div className="bg-white px-5 py-4 pt-5 pb-5 flex justify-between items-center rounded-b-[24px]">
+                                        <div className="flex flex-col min-w-0">
+                                            <span className="text-[#1a1a1a] font-bold text-[20px] mb-1 truncate max-w-[150px]">
+                                                {team.memberCount} {team.memberCount === 1 ? 'Member' : 'Members'}
+                                            </span>
+                                            <div className="flex flex-wrap items-center gap-1.5 text-gray-400 text-[14px] font-medium">
+                                                <div className="flex -space-x-2 overflow-hidden mt-1">
+                                                    {(team.members && team.members.length > 0 ? team.members.slice(0, 3) : []).map((member, idx) => {
+                                                        const hasPhoto = member?.photoUrl?.url && member.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png";
+                                                        return (
+                                                            <div
+                                                                key={member._id || idx}
+                                                                className="w-6 h-6 rounded-full border border-white flex items-center justify-center overflow-hidden shrink-0 bg-gray-100 text-gray-600"
+                                                            >
+                                                                {hasPhoto ? (
+                                                                    <img src={member.photoUrl.url} alt="Member" className="w-full h-full object-cover" />
+                                                                ) : (
+                                                                    <span className="text-[9px] font-extrabold tracking-tight">
+                                                                        {member.firstName ? member.firstName.charAt(0).toUpperCase() : 'U'}
+                                                                    </span>
+                                                                )}
+                                                            </div>
+                                                        );
+                                                    })}
+                                                    {team.memberCount > 3 && (
+                                                        <div className="w-6 h-6 rounded-full bg-gray-100 border border-white flex items-center justify-center text-[9px] font-bold text-gray-600 shrink-0">
+                                                            +{team.memberCount - 3}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <button className="bg-[#1a1a1a] text-white font-bold px-7 py-3 rounded-full text-[15px] hover:bg-black transition-colors shrink-0">
+                                            Enter
+                                        </button>
                                     </div>
                                 </div>
-                            </div>
-                        ))}
+                            );
+                        })}
                     </div>
                 )}
             </div>

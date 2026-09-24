@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
+import { SocketContext } from '../../../socket/SocketContext';
 import CreateIssueModal from './CreateIssueModal';
 import IssueDetailPanel from './IssueDetailPanel';
 import AssignmentBadge from './AssignmentBadge';
@@ -10,6 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import AlertModal from '../AlertModal';
 import { getVanityIssueUrl, getVanityProjectUrl } from '../../../utils/vanityUrls';
 import { setProjectIssues, updateIssueInProject, addIssueToProject } from '../../../utils/projectSlice';
+import { AlertTriangle } from 'lucide-react';
 
 const pastelCards = [
     { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
@@ -92,6 +94,40 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
     const [createModalOpen, setCreateModalOpen] = useState(false);
     const [selectedIssueId, setSelectedIssueId] = useState(initialIssueId || null);
     const [alertData, setAlertData] = useState(null);
+    const { socket } = useContext(SocketContext);
+
+    useEffect(() => {
+        if (!socket) return;
+
+        const handleGenerationStage = (data) => {
+            if (data.projectId === projectId || issues.some(i => i._id === data.issueId)) {
+                if (data.stage === 'completed' || data.stage === 'contract_assembly_completed' || data.status === 'APPROVED' || data.status === 'DRAFT' || data.status === 'ACTIVE') {
+                    setIssues(prevIssues => prevIssues.map(i => {
+                        if (i._id === data.issueId) {
+                            return { ...i, hasActiveContract: true };
+                        }
+                        return i;
+                    }));
+                }
+            }
+        };
+
+        const handleContractUpdated = (data) => {
+            if (data.issueId && (data.status === 'ACTIVE' || data.status === 'APPROVED' || data.status === 'DRAFT')) {
+                 setIssues(prevIssues => prevIssues.map(i => i._id === data.issueId ? { ...i, hasActiveContract: true } : i));
+            }
+        };
+
+        socket.on('verification:generation:stage', handleGenerationStage);
+        socket.on('verification:contract:updated', handleContractUpdated);
+        socket.on('verification:contract:created', handleContractUpdated);
+
+        return () => {
+            socket.off('verification:generation:stage', handleGenerationStage);
+            socket.off('verification:contract:updated', handleContractUpdated);
+            socket.off('verification:contract:created', handleContractUpdated);
+        };
+    }, [socket, projectId, issues]);
 
     // Filters
     const [typeFilter, setTypeFilter] = useState('');
@@ -141,6 +177,11 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
         try {
             const res = await axios.post(`${BASE_URL}/teams/${teamId}/issues/${issueId}/claim`, {}, { withCredentials: true });
             const updatedIssue = res.data.issue;
+            
+            // Preserve hasActiveContract from the existing issue
+            const oldIssue = issues.find(i => i._id === issueId);
+            updatedIssue.hasActiveContract = oldIssue?.hasActiveContract;
+
             setIssues(issues.map(i => i._id === issueId ? updatedIssue : i));
             dispatch(updateIssueInProject({ projectId, issue: updatedIssue }));
         } catch (err) {
@@ -153,6 +194,11 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
         try {
             const res = await axios.post(`${BASE_URL}/teams/${teamId}/issues/${issueId}/unclaim`, {}, { withCredentials: true });
             const updatedIssue = res.data.issue;
+            
+            // Preserve hasActiveContract from the existing issue
+            const oldIssue = issues.find(i => i._id === issueId);
+            updatedIssue.hasActiveContract = oldIssue?.hasActiveContract;
+
             setIssues(issues.map(i => i._id === issueId ? updatedIssue : i));
             dispatch(updateIssueInProject({ projectId, issue: updatedIssue }));
         } catch (err) {
@@ -161,6 +207,10 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
     };
 
     const handleAssign = (updatedIssue) => {
+        // Preserve hasActiveContract from the existing issue
+        const oldIssue = issues.find(i => i._id === updatedIssue._id);
+        updatedIssue.hasActiveContract = oldIssue?.hasActiveContract;
+
         setIssues(issues.map(i => i._id === updatedIssue._id ? updatedIssue : i));
         dispatch(updateIssueInProject({ projectId, issue: updatedIssue }));
     };
@@ -269,6 +319,20 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                         const diffDays = Math.floor((now - lastActivity) / (1000 * 60 * 60 * 24));
                         const isIdleIssue = (issue.ledgerStatus === 'ASSIGNED' || issue.ledgerStatus === 'PENDING_VERIFICATION') && diffDays >= 3;
                         const theme = getColorTheme(issue._id);
+
+                        const alertReasons = [];
+                        if (!issue.hasActiveContract) alertReasons.push("Verification contract missing or unapproved");
+                        if (!issue.assignedTo) alertReasons.push("Issue is not assigned to anyone");
+                        if (issue.deadline) {
+                            const target = new Date(issue.deadline);
+                            target.setHours(0, 0, 0, 0);
+                            const today = new Date();
+                            today.setHours(0, 0, 0, 0);
+                            if (target.getTime() < today.getTime() && issue.status !== 'done') {
+                                alertReasons.push("Deadline crossed");
+                            }
+                        }
+
                         return (
                             <div
                                 key={issue._id}
@@ -280,14 +344,30 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                             >
                                 {/* Inner Colored Top Section */}
                                 <div className={`${theme.topBg} p-6 flex-1 flex flex-col rounded-[24px]`}>
-                                    {/* Date & Bookmark */}
-                                    <div className="flex justify-between items-start mb-8">
-                                        <div className="bg-white text-black text-[14px] font-bold px-4 py-2 rounded-full shadow-sm">
+                                    {/* Date & Bookmark / Alert */}
+                                    <div className="flex justify-between items-start mb-8 relative">
+                                        <div className="bg-white text-black text-[14px] font-bold px-4 py-2 rounded-full shadow-sm z-10">
                                             {issue.deadline ? new Date(issue.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'No deadline'}
                                         </div>
-                                        <button className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-black hover:bg-gray-50 transition-colors shadow-sm shrink-0">
-                                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>
-                                        </button>
+                                        {alertReasons.length > 0 ? (
+                                            <div 
+                                                className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-500 shadow-sm shrink-0 relative group z-10"
+                                            >
+                                                <AlertTriangle className="w-5 h-5" />
+                                                <div className="absolute right-0 top-12 w-52 bg-black text-white text-xs rounded-xl p-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-[60] shadow-2xl border border-white/10 pointer-events-none">
+                                                    <div className="font-bold mb-2 text-red-400 uppercase tracking-wider text-[10px]">Action Required</div>
+                                                    <ul className="list-disc pl-4 space-y-1">
+                                                        {alertReasons.map((reason, idx) => (
+                                                            <li key={idx} className="text-zinc-300 leading-snug">{reason}</li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <button className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-black hover:bg-gray-50 transition-colors shadow-sm shrink-0 z-10">
+                                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>
+                                            </button>
+                                        )}
                                     </div>
 
                                     {/* Type, Title & Logo */}

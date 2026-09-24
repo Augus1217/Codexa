@@ -115,9 +115,28 @@ async function listIssues(req, res) {
     if (status) filter.status = status;
     if (priority) filter.priority = priority;
 
-    const issues = await Issue.find(filter)
+    const issuesData = await Issue.find(filter)
       .sort({ createdAt: -1 })
-      .populate('assignedTo', 'firstName lastName photoUrl email');
+      .populate('assignedTo', 'firstName lastName photoUrl email')
+      .lean();
+
+    const VerificationContract = require('../models/verificationContract');
+    const issueIds = issuesData.map(i => i._id);
+    const contracts = await VerificationContract.find({ issueId: { $in: issueIds } }).sort({ version: -1 }).lean();
+    
+    const contractsMap = {};
+    for (const c of contracts) {
+      if (!contractsMap[c.issueId]) {
+        contractsMap[c.issueId] = c;
+      }
+    }
+    
+    const issues = issuesData.map(issue => {
+      const contract = contractsMap[issue._id];
+      issue.hasActiveContract = Boolean(contract && (contract.status === 'ACTIVE' || contract.status === 'APPROVED' || contract.status === 'DRAFT'));
+      return issue;
+    });
+
     res.json({ issues });
   } catch (err) {
     return handleRouteError(err, res);

@@ -2,9 +2,93 @@ import React, { useState, useEffect, useContext, useRef } from 'react';
 import { generateContract, regenerateContract, getCurrentContract, getGenerationState, approveContract, updateContract, createManualContract, deleteContract } from "../../../api/verificationContract.api";
 import { SocketContext } from "../../../socket/SocketContext";
 import { motion, AnimatePresence } from 'framer-motion';
-import { Loader2, CheckCircle2, AlertTriangle, ChevronDown, ChevronUp, History, PenLine, Trash2, Clock, Map, AlertCircle, Sparkles, Network } from 'lucide-react';
+import { Loader2, CheckCircle2, AlertTriangle, ChevronDown, ChevronUp, History, PenLine, Trash2, Clock, Map, AlertCircle, Sparkles, Network, Activity, FileSearch, Code, BrainCircuit, RefreshCw } from 'lucide-react';
 import ContractEditor from "./ContractEditor";
 import DeleteConfirmModal from "../../../Pages/PROJECT-MANAGER/DeleteConfirmModal";
+
+const GENERATING_MESSAGES = [
+    { text: "Analyzing issue context and requirements...", icon: FileSearch },
+    { text: "Scanning repository for code structure and standards...", icon: Code },
+    { text: "Designing implementation subtasks...", icon: Network },
+    { text: "Estimating complexity and developer effort...", icon: Activity },
+    { text: "Formulating strict verification checkpoints...", icon: CheckCircle2 },
+    { text: "Consulting our AI for edge cases...", icon: BrainCircuit },
+    { text: "Assembling final verification contract...", icon: Sparkles }
+];
+
+const GeneratingContractView = ({ status, stalled, handleForceRegenerate }) => {
+    const [msgIndex, setMsgIndex] = useState(0);
+
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setMsgIndex(prev => (prev + 1) % GENERATING_MESSAGES.length);
+        }, 3500);
+        return () => clearInterval(timer);
+    }, []);
+
+    const CurrentIcon = GENERATING_MESSAGES[msgIndex].icon;
+
+    return (
+        <div className="flex flex-col items-center justify-center h-full min-h-[400px] py-12 space-y-8 max-w-xl mx-auto text-center px-4">
+            <div className="relative w-24 h-24 flex items-center justify-center">
+                <div className="absolute inset-0 border-t-2 border-r-2 border-emerald-500/30 rounded-full animate-[spin_3s_linear_infinite]" />
+                <div className="absolute inset-2 border-b-2 border-l-2 border-cyan-500/30 rounded-full animate-[spin_2s_linear_infinite_reverse]" />
+                <div className="absolute inset-4 border-t-2 border-l-2 border-teal-500/30 rounded-full animate-[spin_4s_linear_infinite]" />
+                <div className="w-10 h-10 bg-zinc-900 rounded-full flex items-center justify-center shadow-lg border border-white/5 relative z-10">
+                    <Activity className="w-5 h-5 text-emerald-400 animate-pulse" />
+                </div>
+            </div>
+
+            <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold tracking-widest uppercase">
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    {status || 'GENERATING'}
+                </div>
+
+                <div className="h-24 w-full flex flex-col items-center justify-center gap-2">
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={msgIndex}
+                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                            transition={{ duration: 0.4, ease: "easeOut" }}
+                            className="flex flex-col items-center justify-center gap-3"
+                        >
+                            <CurrentIcon className="w-6 h-6 text-emerald-500/70" />
+                            <p className="text-base font-medium text-zinc-300 w-[500px] max-w-full">
+                                {GENERATING_MESSAGES[msgIndex].text}
+                            </p>
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
+            </div>
+            
+            <div className="flex gap-1.5 mb-4">
+                {GENERATING_MESSAGES.map((_, i) => (
+                    <div 
+                        key={i} 
+                        className={`h-1 rounded-full transition-all duration-500 ${
+                            i === msgIndex ? 'w-4 bg-emerald-500' : 'w-1.5 bg-white/10'
+                        }`}
+                    />
+                ))}
+            </div>
+
+            <p className="text-xs text-zinc-500 mt-2">This is handled securely in the background. You may close this page.</p>
+
+            {stalled && (
+                <button 
+                    onClick={handleForceRegenerate}
+                    className="px-4 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 text-sm rounded-lg transition-colors border border-red-500/20 flex items-center gap-2 mt-4"
+                >
+                    <History className="w-4 h-4" />
+                    Force Regenerate
+                </button>
+            )}
+        </div>
+    );
+};
 
 const VerificationContractView = ({ teamId, issueId, myRole, onContractChange }) => {
   const [contract, setContract] = useState(null);
@@ -234,35 +318,25 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
     }
   };
 
-  if (generationState) {
-    const stageTitles = {
-      queued: "Queued for Generation",
-      issue_analysis: "Analyzing Issue Requirements",
-      repository_analysis: "Scanning Repository Context",
-      subtask_generation: "Designing Implementation Subtasks",
-      effort_estimation: "Predicting Task Effort",
-      contract_assembly: "Assembling Verification Contract",
-      completed: "Finalizing",
-      failed: "Failed"
-    };
-    return (
-      <div className="flex flex-col items-center justify-center py-12 text-zinc-400">
-        <Loader2 className="w-8 h-8 animate-spin text-emerald-500 mb-4" />
-        <h3 className="text-zinc-200 text-lg mb-2">Generating AI Verification Contract...</h3>
-        <p className="text-sm">Status: <span className="text-emerald-400 font-medium">{stageTitles[generationState.stage] || generationState.stage}</span></p>
-        <p className={`text-xs text-zinc-500 mt-2 ${stalled ? 'mb-4' : ''}`}>This is handled securely in the background. You may close this page.</p>
-        {stalled && (
-          <button 
-             onClick={handleForceRegenerate}
-             className="px-4 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 text-sm rounded-lg transition-colors border border-red-500/20 flex items-center gap-2 mt-2"
-          >
-             <History className="w-4 h-4" />
-             Force Regenerate
-          </button>
-        )}
-      </div>
-    );
-  }
+    if (generationState) {
+      const stageTitles = {
+        queued: "Queued for Generation",
+        issue_analysis: "Analyzing Issue Requirements",
+        repository_analysis: "Scanning Repository Context",
+        subtask_generation: "Designing Implementation Subtasks",
+        effort_estimation: "Predicting Task Effort",
+        contract_assembly: "Assembling Verification Contract",
+        completed: "Finalizing",
+        failed: "Failed"
+      };
+      return (
+        <GeneratingContractView 
+          status={stageTitles[generationState.stage] || generationState.stage} 
+          stalled={stalled} 
+          handleForceRegenerate={handleForceRegenerate} 
+        />
+      );
+    }
 
   if (loading && !contract) {
     return (
