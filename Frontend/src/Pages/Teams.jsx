@@ -8,6 +8,40 @@ import { setTeams, addTeam } from "../utils/projectSlice";
 import CreateTeamModal from "./PROJECT-MANAGER/Teams/CreateTeamModal";
 import JoinTeamForm from "./PROJECT-MANAGER/Teams/JoinTeamForm";
 import TeamDetail from "./PROJECT-MANAGER/Teams/TeamDetail";
+import { Users, Bookmark, AlignLeft, MoreHorizontal, Pin, Settings, Archive } from 'lucide-react';
+
+const formatTimeAgo = (dateStr) => {
+    if (!dateStr) return '';
+    const diff = Date.now() - new Date(dateStr).getTime();
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    if (days === 0) return 'Today';
+    if (days === 1) return '1 day ago';
+    if (days < 30) return `${days} days ago`;
+    const months = Math.floor(days / 30);
+    if (months === 1) return '1 month ago';
+    if (months < 12) return `${months} months ago`;
+    const years = Math.floor(days / 365);
+    return `${years} year${years > 1 ? 's' : ''} ago`;
+};
+
+const pastelCards = [
+    { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
+    { topBg: 'bg-[#E0F8EC]', text: 'text-[#111f18]', tagBorder: 'border-[#111f18]/20', tagText: 'text-[#111f18]' }, // Soft Green
+    { topBg: 'bg-[#E9E0FD]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
+    { topBg: 'bg-[#E0F2FD]', text: 'text-[#11181f]', tagBorder: 'border-[#11181f]/20', tagText: 'text-[#11181f]' }, // Soft Blue
+    { topBg: 'bg-[#FDE0EA]', text: 'text-[#1f1116]', tagBorder: 'border-[#1f1116]/20', tagText: 'text-[#1f1116]' }, // Soft Pink
+    { topBg: 'bg-[#F0F2F5]', text: 'text-[#1a1a1a]', tagBorder: 'border-[#1a1a1a]/20', tagText: 'text-[#1a1a1a]' }  // Soft Gray
+];
+
+const getColorTheme = (str) => {
+    if (!str) return pastelCards[0];
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    return pastelCards[Math.abs(hash) % pastelCards.length];
+};
+
 
 const Teams = () => {
     const navigate = useNavigate();
@@ -19,6 +53,26 @@ const Teams = () => {
     const { teamId: routeTeamId } = useParams();
     const selectedTeamId = routeTeamId || null;
     const [searchParams, setSearchParams] = useSearchParams();
+    const [activeMenuId, setActiveMenuId] = useState(null);
+
+    const handlePinTeam = async (teamId) => {
+        try {
+            await axios.patch(`${BASE_URL}/teams/${teamId}/pin`, {}, { withCredentials: true });
+            fetchMyTeams();
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
+    const handleArchiveTeam = async (teamId) => {
+        if (!window.confirm("Are you sure you want to archive this team?")) return;
+        try {
+            await axios.patch(`${BASE_URL}/teams/${teamId}/archive`, {}, { withCredentials: true });
+            fetchMyTeams();
+        } catch (err) {
+            console.error(err);
+        }
+    };
 
     useEffect(() => {
         const action = searchParams.get('action');
@@ -108,63 +162,133 @@ const Teams = () => {
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {teams.map(team => (
-                            <div
-                                key={team._id}
-                                onClick={() => navigate(getVanityTeamUrl(team))}
-                                className="group relative bg-[#0a0a0a] hover:bg-white/5 border border-white/10 hover:border-white/20 rounded-2xl p-6 cursor-pointer transition-all overflow-hidden"
-                            >
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-[#534AB7]/10 rounded-full blur-3xl group-hover:bg-[#534AB7]/20 transition-colors pointer-events-none" />
+                        {teams.map(team => {
+                            return (
+                                <div
+                                    key={team._id}
+                                    onClick={() => navigate(getVanityTeamUrl(team))}
+                                    className="bg-white rounded-[24px] p-5 shadow-sm border border-gray-100 flex flex-col gap-4 group cursor-pointer hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                                >
+                                    {/* Top Section */}
+                                    <div className="flex items-start justify-between">
+                                        <div className="flex gap-3">
+                                            <div className="w-12 h-12 rounded-full flex items-center justify-center overflow-hidden border border-gray-100 shrink-0 bg-white shadow-sm">
+                                                {team.logo ? (
+                                                    <img src={team.logo} className="w-full h-full object-cover" alt={team.name} />
+                                                ) : (
+                                                    <Users className="text-black" size={24} />
+                                                )}
+                                            </div>
+                                            <div className="pt-0.5">
+                                                <h3 className="font-bold text-[#1f2937] text-lg leading-tight line-clamp-1">{team.name}</h3>
+                                                <p className="text-gray-400 text-[13px] font-medium mt-0.5">
+                                                    {team.owner?.firstName ? `Owner: ${team.owner.firstName}` : 'Workspace'}
+                                                </p>
+                                            </div>
+                                        </div>
 
-                                <div className="flex justify-between items-start mb-4">
-                                    <h3 className="text-xl font-bold text-white truncate pr-4">{team.name}</h3>
-                                    {team.myRole === 'leader' && (
-                                        <span className="flex-shrink-0 bg-[#A7A0F8]/10 text-[#A7A0F8] text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded border border-[#A7A0F8]/20">
-                                            Leader
+                                    </div>
+                                    
+                                    {/* Tags under Title */}
+                                    <div className="flex gap-2">
+                                        <span className="bg-[#fcf3e3] text-[#c28e46] font-bold text-[10px] px-3 py-1.5 rounded-lg uppercase tracking-wider">
+                                            {team.status || 'ACTIVE'}
                                         </span>
-                                    )}
-                                </div>
+                                        <span className="bg-[#fcf3e3] text-[#c28e46] font-bold text-[10px] px-3 py-1.5 rounded-lg uppercase tracking-wider">
+                                            {team.myRole === 'leader' ? 'LEADER' : team.myRole || 'MEMBER'}
+                                        </span>
+                                    </div>
 
-                                <p className="text-sm text-zinc-400 line-clamp-2 mb-6 min-h-[40px]">
-                                    {team.description || "No description provided."}
-                                </p>
-
-                                <div className="flex items-center justify-between pt-4 border-t border-white/10">
-                                    <div className="flex items-center gap-2.5">
-                                        <div className="flex -space-x-2 overflow-hidden">
-                                            {(team.members && team.members.length > 0 ? team.members.slice(0, 4) : team.ownerId ? [team.ownerId] : []).map((member, idx) => {
+                                    {/* Gray info block */}
+                                    <div className="bg-[#f5f6fb] rounded-[20px] p-4 flex flex-col gap-3 mt-1">
+                                        <div className="flex items-center gap-2 text-gray-600 text-[13px] font-semibold">
+                                            <Users size={15} className="text-gray-500" />
+                                            <span>{team.memberCount} Team {team.memberCount === 1 ? 'Member' : 'Members'}</span>
+                                        </div>
+                                        <div className="flex items-start gap-2 text-gray-600 text-[13px] font-medium">
+                                            <AlignLeft size={15} className="shrink-0 mt-0.5 text-gray-500" />
+                                            <span className="line-clamp-2 leading-relaxed text-gray-500">{team.description || "No description provided."}</span>
+                                        </div>
+                                        
+                                        {/* Member Avatars */}
+                                        <div className="flex -space-x-2 overflow-hidden mt-2 ml-1">
+                                            {(team.members && team.members.length > 0 ? team.members.slice(0, 5) : []).map(member => {
                                                 const hasPhoto = member?.photoUrl?.url && member.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png";
                                                 return (
-                                                    <div
-                                                        key={member._id || idx}
-                                                        title={`${member.firstName || ''} ${member.lastName || ''} (${member.role || 'Leader'})`}
-                                                        className={`w-7 h-7 rounded-full border-2 border-[#0a0a0a] flex items-center justify-center overflow-hidden shrink-0 ${member.role === 'leader' || idx === 0 ? 'bg-gradient-to-br from-zinc-700 to-zinc-900 text-white' : 'bg-zinc-800 text-zinc-300'}`}
+                                                    <div 
+                                                        key={member._id}
+                                                        className="w-8 h-8 rounded-full border-2 border-[#f5f6fb] flex items-center justify-center overflow-hidden shrink-0 bg-white shadow-sm"
+                                                        title={`${member.firstName} ${member.lastName}`}
                                                     >
                                                         {hasPhoto ? (
-                                                            <img src={member.photoUrl.url} alt={member.firstName || 'Member'} className="w-full h-full object-cover" />
+                                                            <img src={member.photoUrl.url} alt={member.firstName} className="w-full h-full object-cover" />
                                                         ) : (
-                                                            <span className="text-[10px] font-extrabold tracking-tight">
+                                                            <span className="text-[10px] font-extrabold tracking-tight text-[#c28e46]">
                                                                 {member.firstName ? member.firstName.charAt(0).toUpperCase() : 'U'}
-                                                                {member.lastName ? member.lastName.charAt(0).toUpperCase() : ''}
                                                             </span>
                                                         )}
                                                     </div>
                                                 );
                                             })}
-                                            {team.memberCount > 4 && (
-                                                <div className="w-7 h-7 rounded-full bg-zinc-900 border-2 border-[#0a0a0a] flex items-center justify-center text-[9px] font-bold text-white shrink-0">
-                                                    +{team.memberCount - 4}
+                                            {team.memberCount > 5 && (
+                                                <div className="w-8 h-8 rounded-full border-2 border-[#f5f6fb] flex items-center justify-center shrink-0 bg-white shadow-sm">
+                                                    <span className="text-[10px] font-extrabold tracking-tight text-gray-500">
+                                                        +{team.memberCount - 5}
+                                                    </span>
                                                 </div>
                                             )}
                                         </div>
-                                        <span className="text-xs text-zinc-400 font-semibold">{team.memberCount} {team.memberCount === 1 ? 'Member' : 'Members'}</span>
                                     </div>
-                                    <div className="text-zinc-600 group-hover:text-white transition-colors">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 12h14m-7-7l7 7l-7 7" /></svg>
+
+                                    {/* Footer (Button) */}
+                                    <div className="flex items-center gap-3 mt-2">
+                                        <div className="relative" onMouseLeave={() => setActiveMenuId(null)}>
+                                            <button 
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setActiveMenuId(activeMenuId === team._id ? null : team._id);
+                                                }}
+                                                className="w-12 h-12 flex items-center justify-center rounded-full border border-gray-200 text-[#5a67f8] hover:bg-gray-50 transition-colors shrink-0 shadow-sm"
+                                            >
+                                                <MoreHorizontal size={20} className="text-gray-500" />
+                                            </button>
+                                            
+                                            {activeMenuId === team._id && (
+                                                <div className="absolute bottom-full left-0 mb-2 w-48 bg-white border border-gray-100 shadow-xl rounded-2xl overflow-hidden z-50">
+                                                    <button 
+                                                        onClick={(e) => { e.stopPropagation(); handlePinTeam(team._id); setActiveMenuId(null); }}
+                                                        className="w-full text-left px-4 py-3 text-[13px] font-semibold text-gray-700 hover:bg-gray-50 flex items-center gap-3 border-b border-gray-50 transition-colors"
+                                                    >
+                                                        <Pin size={16} className={team.isPinned ? "fill-current" : ""} /> {team.isPinned ? 'Unpin Team' : 'Pin Team'}
+                                                    </button>
+                                                    <button 
+                                                        onClick={(e) => { 
+                                                            e.stopPropagation(); 
+                                                            navigate(getVanityTeamUrl(team), { state: { initialTab: 'settings' } }); 
+                                                            setActiveMenuId(null); 
+                                                        }}
+                                                        className="w-full text-left px-4 py-3 text-[13px] font-semibold text-gray-700 hover:bg-gray-50 flex items-center gap-3 border-b border-gray-50 transition-colors"
+                                                    >
+                                                        <Settings size={16} /> Open Settings
+                                                    </button>
+                                                    {team.myRole === 'leader' && (
+                                                        <button 
+                                                            onClick={(e) => { e.stopPropagation(); handleArchiveTeam(team._id); setActiveMenuId(null); }}
+                                                            className="w-full text-left px-4 py-3 text-[13px] font-semibold text-red-500 hover:bg-red-50 flex items-center gap-3 transition-colors"
+                                                        >
+                                                            <Archive size={16} /> Archive Team
+                                                        </button>
+                                                    )}
+                                                </div>
+                                            )}
+                                        </div>
+                                        <button className="flex-1 bg-[#5a67f8] hover:bg-[#4c57d8] text-white font-semibold py-3.5 rounded-full shadow-sm transition-colors text-[15px]">
+                                            Open Workspace
+                                        </button>
                                     </div>
                                 </div>
-                            </div>
-                        ))}
+                            );
+                        })}
                     </div>
                 )}
             </div>

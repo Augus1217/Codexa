@@ -199,7 +199,7 @@ const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
         });
         throw error;
     }
-}, { connection });
+}, { connection, skipConfigCheck: true });
 
 evidenceCollectorWorker.on('completed', job => {
     console.log(`[EvidenceCollectorWorker] Job ${job.id} completed successfully`);

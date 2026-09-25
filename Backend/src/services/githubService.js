@@ -369,7 +369,7 @@ async function getInstallationCommits(installationId, owner, repo, sha, page = 1
         }
       );
       if (Array.isArray(response.data) && response.data.length > 0) {
-        return response.data;
+        return { commits: response.data, linkHeader: response.headers?.link || null };
       }
     } catch (authErr) {
       console.warn(`Authenticated GitHub commit fetch failed for ${owner}/${repo}: ${authErr.message}. Trying public API...`);
@@ -393,13 +393,13 @@ async function getInstallationCommits(installationId, owner, repo, sha, page = 1
       }
     );
     if (Array.isArray(response.data) && response.data.length > 0) {
-      return response.data;
+      return { commits: response.data, linkHeader: response.headers?.link || null };
     }
   } catch (publicErr) {
     console.error(`Public GitHub API fetch error for ${owner}/${repo}:`, publicErr.message);
   }
 
-  return [];
+  return { commits: [], linkHeader: null };
 }
 
 async function getInstallationPullRequests(installationId, owner, repo, state = "open", perPage = 30) {

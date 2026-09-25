@@ -11,7 +11,8 @@ import ProjectLinksModal from './ProjectLinksModal';
 import ProjectDashboard from './ProjectDashboard';
 import ProjectNotificationsPage from './Notifications/ProjectNotificationsPage';
 import { useNavigate } from 'react-router-dom';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Users } from 'lucide-react';
+import { getVanityTeamUrl } from '../../../utils/vanityUrls';
 
 const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId }) => {
     const navigate = useNavigate();
@@ -528,13 +529,22 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
             <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-2xl p-4 md:p-6 relative shadow-lg">
                 <div className="absolute top-6 right-6 z-20 flex gap-2 items-center">
                     {teamId && teamId !== 'null' && (
-                        <button 
-                            onClick={() => navigate('/app/discussions', { state: { openTeamId: teamId, openProjectId: project?._id } })} 
-                            className="p-2 text-zinc-400 hover:text-white bg-[#000000] hover:bg-white/[0.05] rounded-xl transition-colors border border-white/[0.06] flex items-center justify-center"
-                            title="Project Discussion"
-                        >
-                            <MessageCircle size={20} />
-                        </button>
+                        <>
+                            <button 
+                                onClick={() => navigate(getVanityTeamUrl({ _id: teamId, name: project?.teamName || 'team' }))} 
+                                className="p-2 text-zinc-400 hover:text-white bg-[#000000] hover:bg-white/[0.05] rounded-xl transition-colors border border-white/[0.06] flex items-center justify-center"
+                                title="Go to Team"
+                            >
+                                <Users size={20} />
+                            </button>
+                            <button 
+                                onClick={() => navigate('/app/discussions', { state: { openTeamId: teamId, openProjectId: project?._id } })} 
+                                className="p-2 text-zinc-400 hover:text-white bg-[#000000] hover:bg-white/[0.05] rounded-xl transition-colors border border-white/[0.06] flex items-center justify-center"
+                                title="Project Discussion"
+                            >
+                                <MessageCircle size={20} />
+                            </button>
+                        </>
                     )}
                     <div ref={menuRef} className="relative">
                         <button

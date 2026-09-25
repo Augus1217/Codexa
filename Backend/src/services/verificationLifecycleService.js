@@ -29,22 +29,33 @@ async function handleVerificationVerdict(verificationResult) {
     let newStatus = oldStatus;
     let newVerificationStatus = verificationResult.status;
 
-    // Phase 2 Section 7.1: Lifecycle Integration
+    let transactionType = null;
+    let hoursDelta = 0;
+    const allocatedHours = issue.allocatedTime || 0;
+
     if (verificationResult.verdict === 'Verified') {
         newStatus = 'done';
+        issue.ledgerStatus = 'VERIFIED';
+        issue.verifiedAt = new Date();
+        transactionType = 'VERIFY';
+        hoursDelta = -allocatedHours; // reduce committed load
     } else if (verificationResult.verdict === 'Needs Human Review') {
         newStatus = 'needs_review';
+        issue.ledgerStatus = 'HUMAN_REVIEW';
+        transactionType = 'NEEDS_HUMAN_REVIEW';
+        hoursDelta = 0;
     } else if (verificationResult.verdict === 'Rejected') {
         newStatus = 'changes_requested';
+        issue.ledgerStatus = 'REJECTED';
+        transactionType = 'REJECT';
+        hoursDelta = 0; // time stays on developer
         
-        // Attach Judge's summary and blocking issues to the Issue
         let blockingText = "";
         if (verificationResult.judgeVerdict?.blocking_issues?.length > 0) {
             blockingText = `\n\n**[System] Verification Rejected (${new Date().toLocaleDateString()})**\n*Summary:* ${verificationResult.judgeVerdict.summary}\n\n*Blocking Issues:*\n- ${verificationResult.judgeVerdict.blocking_issues.join('\n- ')}`;
         } else if (verificationResult.summary) {
             blockingText = `\n\n**[System] Verification Rejected (${new Date().toLocaleDateString()})**\n*Summary:* ${verificationResult.summary}`;
         }
-        
         if (blockingText) {
             issue.description = (issue.description || "") + blockingText;
         }
@@ -54,6 +65,28 @@ async function handleVerificationVerdict(verificationResult) {
     issue.verificationStatus = newVerificationStatus;
     issue.lastVerifiedAt = new Date();
     await issue.save();
+
+    // Handle Ledger Transactions
+    if (transactionType && issue.assignedTo) {
+        let devCapacity = await DeveloperCapacity.findOne({ developerId: issue.assignedTo });
+        if (devCapacity) {
+            devCapacity.committedHours = Math.max(0, devCapacity.committedHours + hoursDelta);
+            if (transactionType === 'VERIFY') {
+                devCapacity.verifiedHoursTotal += allocatedHours;
+                devCapacity.activeIssueCount = Math.max(0, devCapacity.activeIssueCount - 1);
+            }
+            await devCapacity.save();
+
+            await LedgerTransaction.create({
+                developerId: issue.assignedTo,
+                issueId: issue._id,
+                type: transactionType,
+                hours: hoursDelta,
+                resultingBalance: devCapacity.committedHours,
+                reason: verificationResult.summary || verificationResult.verdict
+            });
+        }
+    }
 
     if (oldStatus !== newStatus) {
         await logIssueActivity(
@@ -91,9 +124,6 @@ async function handleVerificationVerdict(verificationResult) {
     return issue;
 }
 
-/**
- * Process a human review decision (override or approve).
- */
 async function processHumanReview(verificationResultId, reviewerId, action, justification) {
     const result = await VerificationResult.findById(verificationResultId).populate('issueId submissionId');
     if (!result) throw new Error("Verification result not found");
@@ -101,12 +131,10 @@ async function processHumanReview(verificationResultId, reviewerId, action, just
     const issue = result.issueId;
     const oldStatus = issue.status;
     
-    // Validate action
     if (!['APPROVE', 'OVERRIDE_REJECT'].includes(action)) {
         throw new Error("Invalid human review action");
     }
 
-    // Update Verification Result
     result.humanReviewDecision = {
         reviewerId,
         action,
@@ -117,31 +145,61 @@ async function processHumanReview(verificationResultId, reviewerId, action, just
     
     let newStatus = oldStatus;
     let newVerificationStatus = result.status;
+    let transactionType = null;
+    let hoursDelta = 0;
+    const allocatedHours = issue.allocatedTime || 0;
 
     if (action === 'APPROVE') {
         result.finalStatus = 'HUMAN_APPROVED';
         newStatus = 'done';
-        newVerificationStatus = 'VERIFIED'; // Or HUMAN_APPROVED based on preference, using VERIFIED for consistency in UI
+        newVerificationStatus = 'VERIFIED';
+        issue.ledgerStatus = 'VERIFIED';
+        issue.verifiedAt = new Date();
+        transactionType = 'VERIFY';
+        hoursDelta = -allocatedHours;
     } else if (action === 'OVERRIDE_REJECT') {
         result.finalStatus = 'HUMAN_REJECTED';
         newStatus = 'changes_requested';
-        newVerificationStatus = 'NOT_VERIFIED'; // Or HUMAN_REJECTED
+        newVerificationStatus = 'NOT_VERIFIED';
+        issue.ledgerStatus = 'REJECTED';
+        transactionType = 'REJECT';
+        hoursDelta = 0;
     }
 
     await result.save();
 
-    // Update Issue
     issue.status = newStatus;
     issue.verificationStatus = newVerificationStatus;
     await issue.save();
 
-    // Update Submission
     if (result.submissionId) {
         result.submissionId.status = newVerificationStatus;
         await result.submissionId.save();
     }
 
-    // Log the human review decision
+    // Handle Ledger Transactions
+    if (transactionType && issue.assignedTo) {
+        let devCapacity = await DeveloperCapacity.findOne({ developerId: issue.assignedTo });
+        if (devCapacity) {
+            devCapacity.committedHours = Math.max(0, devCapacity.committedHours + hoursDelta);
+            if (transactionType === 'VERIFY') {
+                devCapacity.verifiedHoursTotal += allocatedHours;
+                devCapacity.activeIssueCount = Math.max(0, devCapacity.activeIssueCount - 1);
+            }
+            await devCapacity.save();
+
+            await LedgerTransaction.create({
+                developerId: issue.assignedTo,
+                issueId: issue._id,
+                type: transactionType,
+                hours: hoursDelta,
+                resultingBalance: devCapacity.committedHours,
+                reason: justification,
+                createdBy: reviewerId
+            });
+        }
+    }
+
     await logIssueActivity(
         issue._id,
         'HUMAN_REVIEW_DECISION',

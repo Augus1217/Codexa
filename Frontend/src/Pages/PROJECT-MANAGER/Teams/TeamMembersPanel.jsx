@@ -1,30 +1,61 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { MoreVertical, Search, Shield, User, Clock, CheckCircle, AlertCircle, XCircle } from 'lucide-react';
 import BASE_URL from '../../auth/baseURL';
+import { useSelector } from 'react-redux';
 import TransferOwnershipModal from './TransferOwnershipModal';
 import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
+import TeamCapacityHeatmap from './TeamCapacityHeatmap';
 
-const TeamMembersPanel = ({ teamId, myRole, ownerId }) => {
-    const [members, setMembers] = useState([]);
+const TeamMembersPanel = ({ teamId }) => {
+    const [heatmapData, setHeatmapData] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [activeDropdown, setActiveDropdown] = useState(null);
+
     const [transferModalOpen, setTransferModalOpen] = useState(false);
     const [removingUserId, setRemovingUserId] = useState(null);
     const [removing, setRemoving] = useState(false);
     const [alertData, setAlertData] = useState(null);
 
-    useEffect(() => {
-        fetchMembers();
-    }, [teamId]);
+    const currentUser = useSelector(store => store.user?.user?.DATA || store.user);
+    const [myRole, setMyRole] = useState(null);
 
     const fetchMembers = async () => {
         try {
-            const res = await axios.get(`${BASE_URL}/teams/${teamId}/members`, { withCredentials: true });
-            setMembers(res.data.members);
+            const res = await axios.get(`${BASE_URL}/teams/${teamId}/capacity-heatmap`, { withCredentials: true });
+            setHeatmapData(res.data.heatmapData);
+
+            if (currentUser) {
+                const me = res.data.heatmapData.find(m => m.developer && m.developer._id === currentUser._id);
+                if (me) setMyRole(me.role);
+            }
         } catch (err) {
-            console.error("Failed to fetch members", err);
+            console.error("Failed to fetch team members", err);
+            setAlertData({ type: 'error', message: "Failed to load team analytics." });
         } finally {
             setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchMembers();
+    }, [teamId, currentUser]);
+
+    // Close dropdown on outside click
+    useEffect(() => {
+        const handleClickOutside = () => setActiveDropdown(null);
+        document.addEventListener('click', handleClickOutside);
+        return () => document.removeEventListener('click', handleClickOutside);
+    }, []);
+
+    const handleRoleChange = async (userId, newRole) => {
+        try {
+            await axios.patch(`${BASE_URL}/teams/${teamId}/members/${userId}/role`, { role: newRole }, { withCredentials: true });
+            fetchMembers();
+        } catch (err) {
+            setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to update role" });
         }
     };
 
@@ -33,8 +64,8 @@ const TeamMembersPanel = ({ teamId, myRole, ownerId }) => {
         setRemoving(true);
         try {
             await axios.delete(`${BASE_URL}/teams/${teamId}/members/${removingUserId}`, { withCredentials: true });
-            setMembers(members.filter(m => m.userId._id !== removingUserId));
             setRemovingUserId(null);
+            fetchMembers();
         } catch (err) {
             setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to remove member" });
         } finally {
@@ -42,99 +73,193 @@ const TeamMembersPanel = ({ teamId, myRole, ownerId }) => {
         }
     };
 
-    const handleRoleChange = async (userId, newRole) => {
-        try {
-            await axios.patch(`${BASE_URL}/teams/${teamId}/members/${userId}/role`, { role: newRole }, { withCredentials: true });
-            setMembers(members.map(m => m.userId._id === userId ? { ...m, role: newRole } : m));
-            setAlertData({ type: 'success', title: 'Role Updated', message: `Member role successfully changed to ${newRole}.` });
-        } catch (err) {
-            setAlertData({ type: 'error', message: err.response?.data?.error || `Failed to change member role to ${newRole}` });
-        }
-    };
+    const filteredMembers = heatmapData.filter(m => {
+        if (!m.developer) return false;
+        const search = searchQuery.toLowerCase();
+        return (m.developer.firstName?.toLowerCase().includes(search) ||
+            m.developer.lastName?.toLowerCase().includes(search) ||
+            m.developer.email?.toLowerCase().includes(search));
+    });
 
-    if (loading) return <div className="text-zinc-500 animate-pulse">Loading members...</div>;
+    if (loading) {
+        return <div className="animate-pulse flex space-x-4"><div className="flex-1 space-y-4 py-1"><div className="h-4 bg-white/10 rounded w-3/4"></div><div className="space-y-2"><div className="h-4 bg-white/10 rounded"></div><div className="h-4 bg-white/10 rounded w-5/6"></div></div></div></div>;
+    }
 
     return (
-        <div className="bg-[#0a0a0a] rounded-2xl overflow-hidden shadow-2xl">
-            <div className="px-4 md:px-6 py-4 flex justify-between items-center bg-black/40">
-                <h3 className="text-lg font-bold text-white">Team Members</h3>
-                <span className="bg-black text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-inner">
-                    {members.length} Members
-                </span>
+        <div className="bg-[#111111] rounded-2xl p-6 shadow-xl border border-white/5 min-h-[500px]">
+            <div className="mb-8">
+                <TeamCapacityHeatmap teamId={teamId} />
             </div>
 
-            <div className="flex flex-col gap-1 p-2 max-h-[400px] overflow-y-auto custom-scrollbar">
-                {members.map(member => {
-                    const user = member.userId;
-                    if (!user) return null;
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 className="text-xl font-bold text-white tracking-tight">Team Analytics & Members</h2>
+                    <p className="text-sm text-zinc-500 mt-1">Detailed productivity and quality metrics for all active members.</p>
+                </div>
+                <div className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+                    <input
+                        type="text"
+                        placeholder="Search members..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="pl-9 pr-4 py-2 bg-black border border-white/10 rounded-xl text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/20 transition-colors w-full md:w-64"
+                    />
+                </div>
+            </div>
 
-                    const isLeader = member.role === 'leader';
-                    const isAdmin = member.role === 'admin';
+            <div className="space-y-4">
+                {filteredMembers.map((item) => {
+                    const user = item.developer;
+                    const role = item.role;
+                    const isLeader = role === 'leader';
+                    const isAdmin = role === 'admin';
+                    const capacity = item.capacity;
+                    const stats = item.stats || { totalAssigned: 0, verified: 0, rejected: 0, pendingReview: 0, needsHumanReview: 0 };
+                    
+                    const now = new Date();
+                    const lastActive = capacity.lastActivityAt ? new Date(capacity.lastActivityAt) : null;
+                    const diffDays = lastActive ? Math.floor((now - lastActive) / (1000 * 60 * 60 * 24)) : Infinity;
+                    const isIdle = diffDays >= 3;
 
                     return (
-                        <div key={member._id} className="flex items-center justify-between px-5 py-3.5 hover:bg-[#121212] rounded-xl transition-colors">
-                            <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#534AB7] to-[#A7A0F8] p-[2px]">
-                                    <div className="w-full h-full rounded-full bg-black flex items-center justify-center overflow-hidden">
-                                        {user.photoUrl?.url && user.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
-                                            <img src={user.photoUrl.url} alt="Profile" className="w-full h-full object-cover" />
-                                        ) : (
-                                            <span className="text-white font-medium">{user.firstName?.charAt(0).toUpperCase()}</span>
-                                        )}
+                        <div key={user._id} className="bg-[#0a0a0a] border border-white/[0.08] rounded-xl p-5 hover:border-white/[0.15] transition-colors relative">
+                            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                                
+                                {/* Identity Block */}
+                                <div className="flex items-center gap-4 lg:w-1/3">
+                                    <div className="relative">
+                                        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#534AB7] to-[#A7A0F8] p-[2px]">
+                                            <div className="w-full h-full rounded-full bg-black flex items-center justify-center overflow-hidden">
+                                                {user.photoUrl?.url && user.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
+                                                    <img src={user.photoUrl.url} alt="Profile" className="w-full h-full object-cover" />
+                                                ) : (
+                                                    <span className="text-white text-lg font-medium">{user.firstName?.charAt(0).toUpperCase()}</span>
+                                                )}
+                                            </div>
+                                        </div>
+                                        <div 
+                                            className={`absolute -bottom-0.5 -right-0.5 w-4 h-4 border-2 border-[#0a0a0a] rounded-full ${isIdle ? 'bg-amber-500' : 'bg-emerald-500'}`} 
+                                            title={isIdle ? 'Idle' : 'Active'}
+                                        />
+                                    </div>
+                                    <div>
+                                        <div className="flex items-center gap-2 mb-0.5">
+                                            <span className="text-base font-bold text-white">{user.firstName} {user.lastName}</span>
+                                            {isLeader && (
+                                                <span className="flex items-center gap-1 text-[9px] uppercase tracking-wider font-bold text-[#A7A0F8] bg-black px-2 py-0.5 rounded shadow-inner border border-white/5">
+                                                    <Shield className="w-3 h-3" /> Leader
+                                                </span>
+                                            )}
+                                            {isAdmin && (
+                                                <span className="flex items-center gap-1 text-[9px] uppercase tracking-wider font-bold text-emerald-400 bg-black px-2 py-0.5 rounded shadow-inner border border-white/5">
+                                                    <User className="w-3 h-3" /> Admin
+                                                </span>
+                                            )}
+                                        </div>
+                                        <span className="text-xs text-zinc-500 block mb-1.5">{user.email}</span>
+                                        <div className={`text-[10px] font-bold uppercase tracking-wider ${isIdle ? 'text-amber-500/80' : 'text-emerald-500/80'}`}>
+                                            {isIdle ? `Inactive for ${diffDays === Infinity ? 'Unknown' : diffDays} days` : 'Currently Active'}
+                                        </div>
                                     </div>
                                 </div>
-                                <div>
-                                    <div className="flex items-center gap-2">
-                                        <span className="text-sm font-bold text-white">{user.firstName} {user.lastName}</span>
-                                        {isLeader && (
-                                            <span className="flex items-center gap-1 text-[10px] uppercase tracking-wider font-bold text-[#A7A0F8] bg-black px-2.5 py-0.5 rounded shadow-inner">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2L9 8H3l5 5l-2 7l6-4l6 4l-2-7l5-5h-6z" /></svg>
-                                                Leader
-                                            </span>
-                                        )}
-                                        {isAdmin && (
-                                            <span className="flex items-center gap-1 text-[10px] uppercase tracking-wider font-bold text-emerald-400 bg-black px-2.5 py-0.5 rounded shadow-inner">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12c5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4l1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" /></svg>
-                                                Admin
-                                            </span>
-                                        )}
-                                    </div>
-                                    <span className="text-xs text-zinc-500 font-medium">{user.email}</span>
-                                </div>
-                            </div>
 
-                            {/* Leader Actions */}
-                            {myRole === 'leader' && !isLeader && (
-                                <div className="flex gap-2">
-                                    {isAdmin ? (
-                                        <button
-                                            onClick={() => handleRoleChange(user._id, 'member')}
-                                            className="text-xs font-bold text-zinc-400 hover:text-zinc-200 bg-black hover:bg-[#1a1a1a] px-3.5 py-2 rounded-lg transition-colors shadow-sm"
-                                        >
-                                            Remove Admin
-                                        </button>
-                                    ) : (
-                                        <button
-                                            onClick={() => handleRoleChange(user._id, 'admin')}
-                                            className="text-xs font-bold text-emerald-400/80 hover:text-emerald-400 bg-black hover:bg-[#1a1a1a] px-3.5 py-2 rounded-lg transition-colors shadow-sm"
-                                        >
-                                            Make Admin
-                                        </button>
-                                    )}
-                                    <button
-                                        onClick={() => setTransferModalOpen(user._id)}
-                                        className="text-xs font-bold text-zinc-400 hover:text-white bg-black hover:bg-[#1a1a1a] px-3.5 py-2 rounded-lg transition-colors shadow-sm"
-                                    >
-                                        Make Leader
-                                    </button>
-                                    <button
-                                        onClick={() => setRemovingUserId(user._id)}
-                                        className="text-xs font-bold text-amber-500/80 hover:text-amber-400 bg-black hover:bg-[#1a1a1a] px-3.5 py-2 rounded-lg transition-colors shadow-sm"
-                                    >
-                                        Remove
-                                    </button>
+                                {/* Analytics Blocks */}
+                                <div className="flex-1 grid grid-cols-2 lg:grid-cols-4 gap-3 lg:pr-12">
+                                    
+                                    {/* Workload */}
+                                    <div className="bg-[#111111] p-3.5 rounded-xl border border-white/5 flex flex-col justify-between">
+                                        <div className="text-[10px] text-zinc-500 uppercase tracking-wider mb-2 flex items-center gap-1.5"><Clock className="w-3 h-3" /> Load</div>
+                                        <div className="flex items-baseline gap-1">
+                                            <span className="text-xl font-bold text-white">{capacity.committedHours.toFixed(1)}</span>
+                                            <span className="text-[10px] text-zinc-500">/ {capacity.capacityCeiling}h</span>
+                                        </div>
+                                        <div className="w-full bg-black rounded-full h-1 mt-2 border border-white/5 overflow-hidden">
+                                            <div className={`h-full rounded-full ${capacity.committedHours > capacity.capacityCeiling ? 'bg-amber-500' : 'bg-white/40'}`} style={{ width: `${Math.min(100, (capacity.committedHours / capacity.capacityCeiling) * 100)}%` }} />
+                                        </div>
+                                    </div>
+
+                                    {/* Output Velocity */}
+                                    <div className="bg-[#111111] p-3.5 rounded-xl border border-white/5 flex flex-col justify-between">
+                                        <div className="text-[10px] text-zinc-500 uppercase tracking-wider mb-2 flex items-center gap-1.5"><CheckCircle className="w-3 h-3" /> Verified Time</div>
+                                        <div>
+                                            <span className="text-xl font-bold text-emerald-400">{capacity.verifiedHoursTotal.toFixed(1)}</span>
+                                            <span className="text-[10px] text-zinc-500 ml-1">hrs total</span>
+                                        </div>
+                                        <div className="text-[10px] text-zinc-600 mt-2">Lifetime productive hours</div>
+                                    </div>
+
+                                    {/* Volume */}
+                                    <div className="bg-[#111111] p-3.5 rounded-xl border border-white/5 flex flex-col justify-between">
+                                        <div className="text-[10px] text-zinc-500 uppercase tracking-wider mb-2">Total Issues</div>
+                                        <div className="text-xl font-bold text-white">{stats.totalAssigned}</div>
+                                        <div className="text-[10px] text-zinc-500 mt-2">
+                                            <span className="text-white/80">{capacity.activeIssueCount}</span> currently active
+                                        </div>
+                                    </div>
+
+                                    {/* Quality Proxy */}
+                                    <div className="bg-[#111111] p-3.5 rounded-xl border border-white/5 flex flex-col justify-between">
+                                        <div className="text-[10px] text-zinc-500 uppercase tracking-wider mb-2">Code Quality</div>
+                                        <div className="flex gap-2.5 items-end">
+                                            <div className="flex flex-col items-center">
+                                                <span className="text-sm font-bold text-emerald-400">{stats.verified}</span>
+                                                <span className="text-[8px] uppercase text-zinc-500 mt-0.5">Pass</span>
+                                            </div>
+                                            <div className="flex flex-col items-center">
+                                                <span className="text-sm font-bold text-amber-500">{stats.pendingReview + stats.needsHumanReview}</span>
+                                                <span className="text-[8px] uppercase text-zinc-500 mt-0.5">Pend</span>
+                                            </div>
+                                            <div className="flex flex-col items-center">
+                                                <span className="text-sm font-bold text-red-400">{stats.rejected}</span>
+                                                <span className="text-[8px] uppercase text-zinc-500 mt-0.5">Fail</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                 </div>
-                            )}
+
+                                {/* Leader Actions */}
+                                {(myRole === 'leader' || myRole === 'admin') && !isLeader && (
+                                    <div className="absolute right-4 top-4 lg:relative lg:right-auto lg:top-auto">
+                                        <button 
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                setActiveDropdown(activeDropdown === user._id ? null : user._id);
+                                            }}
+                                            className="p-2 text-zinc-400 hover:text-white hover:bg-white/10 rounded-full transition-colors"
+                                        >
+                                            <MoreVertical className="w-5 h-5" />
+                                        </button>
+
+                                        {activeDropdown === user._id && (
+                                            <div 
+                                                className="absolute right-0 top-full mt-1 w-40 bg-[#1a1a1a] border border-[#333] rounded-xl shadow-2xl py-1 z-20"
+                                                onClick={(e) => e.stopPropagation()}
+                                            >
+                                                {isAdmin ? (
+                                                    <button onClick={() => { handleRoleChange(user._id, 'member'); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-zinc-300 hover:bg-white/5 hover:text-white transition-colors">
+                                                        Remove Admin
+                                                    </button>
+                                                ) : (
+                                                    <button onClick={() => { handleRoleChange(user._id, 'admin'); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-emerald-400 hover:bg-white/5 hover:text-emerald-300 transition-colors">
+                                                        Make Admin
+                                                    </button>
+                                                )}
+                                                {myRole === 'leader' && (
+                                                    <button onClick={() => { setTransferModalOpen(user._id); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-zinc-300 hover:bg-white/5 hover:text-white transition-colors">
+                                                        Make Leader
+                                                    </button>
+                                                )}
+                                                <div className="h-px bg-[#333] my-1 mx-2"></div>
+                                                <button onClick={() => { setRemovingUserId(user._id); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-amber-500 hover:bg-white/5 hover:text-amber-400 transition-colors">
+                                                    Remove
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     );
                 })}
@@ -145,10 +270,10 @@ const TeamMembersPanel = ({ teamId, myRole, ownerId }) => {
                 onClose={() => setTransferModalOpen(false)}
                 teamId={teamId}
                 targetUserId={transferModalOpen}
-                members={members}
+                members={heatmapData.map(d => ({ userId: d.developer, role: d.role }))} // Mock standard members array format
                 onSuccess={() => {
                     setTransferModalOpen(false);
-                    window.location.reload(); // Quick refresh to update full state
+                    window.location.reload();
                 }}
             />
             <DeleteConfirmModal
@@ -158,7 +283,7 @@ const TeamMembersPanel = ({ teamId, myRole, ownerId }) => {
                 title="Remove Member"
                 itemType="Member"
                 itemName={(() => {
-                    const u = members.find(m => m.userId?._id === removingUserId)?.userId;
+                    const u = heatmapData.find(m => m.developer?._id === removingUserId)?.developer;
                     return u ? `${u.firstName || ''} ${u.lastName || ''}`.trim() || u.email : '';
                 })()}
                 requiredText="REMOVE"

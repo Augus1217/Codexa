@@ -21,6 +21,7 @@ import Sidebar from "../components/docs/Sidebar";
 import CodeBlock from "../components/docs/CodeBlock";
 import EmptyState from "../components/docs/EmptyState";
 import { getFlashcardsForTech } from "../data/flashcards";
+import { techIconsMap } from "../data/techIcons";
 
 export default function DocPage() {
   const { techId } = useParams();
@@ -227,7 +228,7 @@ export default function DocPage() {
   };
 
   if (!tech) return <Navigate to="/" replace />;
-  const Icon = Icons[tech.icon] ?? Icons.Code2;
+  const Icon = techIconsMap[tech.id] || Icons[tech.icon] || Icons.Code2;
 
   return (
     <main ref={mainRef} className="mx-auto  px-4 md:px-20 pb-24 bg-black">

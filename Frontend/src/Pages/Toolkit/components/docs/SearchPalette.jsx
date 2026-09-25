@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Fuse from "fuse.js";
 import { Search, CornerDownLeft, BookOpen, Layers, Code2, FileText } from "lucide-react";
 import * as Icons from "lucide-react";
+import { techIconsMap } from "../../data/techIcons";
 import { technologies } from "../../data/technologies";
 import { getContentForTech } from "../../data/content";
 import { blogData } from "../../blogs/blogData";
@@ -228,7 +229,7 @@ export default function SearchPalette({ open, onClose }) {
                       </div>
                       <div className="flex flex-col gap-1">
                         {groupedResults.techs.map((item) => {
-                          const IconComp = Icons[item.icon] ?? Icons.Code2;
+                          const IconComp = techIconsMap[item.techId] || Icons[item.icon] || Icons.Code2;
                           return (
                             <button
                               key={item.id}
@@ -270,7 +271,7 @@ export default function SearchPalette({ open, onClose }) {
                       </div>
                       <div className="flex flex-col gap-1">
                         {groupedResults.blogs.map((item) => {
-                          const IconComp = Icons[item.icon] ?? Icons.BookOpen;
+                          const IconComp = techIconsMap[item.techId] || Icons[item.icon] || Icons.BookOpen;
                           return (
                             <button
                               key={item.id}

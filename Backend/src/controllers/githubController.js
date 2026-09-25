@@ -55,7 +55,7 @@ exports.getProjectCommits = async (req, res) => {
 
         // Fetch live commits from GitHub REST API
         const { getInstallationCommits } = require("../services/githubService");
-        const fetchedCommits = await getInstallationCommits(
+        const result = await getInstallationCommits(
             project.githubInstallationId || repository?.installationId || 99999,
             owner,
             name,
@@ -63,6 +63,9 @@ exports.getProjectCommits = async (req, res) => {
             pageNum,
             pageSize
         );
+
+        const fetchedCommits = result.commits || [];
+        const linkHeader = result.linkHeader || null;
 
         let finalCommits = [];
 
@@ -120,21 +123,85 @@ exports.getProjectCommits = async (req, res) => {
         // Apply in-memory search or author filter if present
         if (search) {
             const s = search.toLowerCase();
-            finalCommits = finalCommits.filter(c => 
-                c.message?.toLowerCase().includes(s) || 
+            finalCommits = finalCommits.filter(c =>
+                c.message?.toLowerCase().includes(s) ||
                 c.sha?.toLowerCase().includes(s)
             );
         }
 
         if (author && author !== 'All') {
             const a = author.toLowerCase();
-            finalCommits = finalCommits.filter(c => 
-                c.author?.name?.toLowerCase().includes(a) || 
+            finalCommits = finalCommits.filter(c =>
+                c.author?.name?.toLowerCase().includes(a) ||
                 c.author?.username?.toLowerCase().includes(a)
             );
         }
 
-        const hasNextPage = finalCommits.length >= pageSize;
+        // Parse the GitHub Link header to determine real total commit count
+        // Link header format: <url?page=N>; rel="last", <url?page=N>; rel="next", ...
+        let totalCommits = null;
+        let lastPage = null;
+        if (linkHeader) {
+            const lastMatch = linkHeader.match(/<[^>]*[?&]page=(\d+)[^>]*>;\s*rel="last"/);
+            if (lastMatch) {
+                lastPage = parseInt(lastMatch[1], 10);
+                // If we're on the last page, exact total = (lastPage - 1) * pageSize + current count
+                // Otherwise, approximate: lastPage * pageSize (will be exact when the last page is full)
+                if (pageNum === lastPage) {
+                    totalCommits = ((lastPage - 1) * pageSize) + finalCommits.length;
+                } else {
+                    totalCommits = lastPage * pageSize;
+                }
+            }
+        }
+
+        // Fallback: if no Link header (single page of results), total is the current count
+        if (totalCommits === null) {
+            totalCommits = ((pageNum - 1) * pageSize) + finalCommits.length;
+        }
+
+        const hasNextPage = finalCommits.length >= pageSize && (linkHeader ? linkHeader.includes('rel="next"') : true);
+
+        // Derive latestCommitDate from current page (page 1 always has the newest)
+        const latestCommitDate = finalCommits.length > 0
+            ? (finalCommits[0].timestamp || null)
+            : null;
+
+        // Derive firstCommitDate:
+        // - If all commits fit on one page, the oldest is the last item in finalCommits.
+        // - If multiple pages exist, fetch the very last commit from the last page (per_page=1).
+        let firstCommitDate = null;
+        if (!lastPage || lastPage <= 1) {
+            // Single page — the last item in the array (sorted newest-first) is the oldest commit
+            if (finalCommits.length > 0) {
+                firstCommitDate = finalCommits[finalCommits.length - 1].timestamp || null;
+            }
+        } else {
+            // Multiple pages — fetch page=lastPage with per_page=1 to get the actual first commit
+            try {
+                const firstCommitResult = await getInstallationCommits(
+                    project.githubInstallationId || repository?.installationId || 99999,
+                    owner,
+                    name,
+                    targetBranch,
+                    lastPage,
+                    pageSize
+                );
+                const firstPageCommits = firstCommitResult.commits || [];
+                if (firstPageCommits.length > 0) {
+                    const oldestRaw = firstPageCommits[firstPageCommits.length - 1];
+                    firstCommitDate = oldestRaw?.commit?.author?.date || oldestRaw?.commit?.committer?.date || null;
+                    // Refine totalCommits with exact count from last page
+                    totalCommits = ((lastPage - 1) * pageSize) + firstPageCommits.length;
+                }
+            } catch (err) {
+                console.warn("Failed to fetch first commit date:", err.message);
+                // Fall back to oldest in current batch
+                if (finalCommits.length > 0) {
+                    firstCommitDate = finalCommits[finalCommits.length - 1].timestamp || null;
+                }
+            }
+        }
 
         res.json({
             success: true,
@@ -143,9 +210,13 @@ exports.getProjectCommits = async (req, res) => {
                 pagination: {
                     page: pageNum,
                     limit: pageSize,
-                    total: hasNextPage ? (pageNum * pageSize) + 30 : ((pageNum - 1) * pageSize) + finalCommits.length,
+                    total: totalCommits,
                     hasNextPage,
                     hasPreviousPage: pageNum > 1
+                },
+                repoMeta: {
+                    firstCommitDate,
+                    latestCommitDate
                 }
             }
         });
