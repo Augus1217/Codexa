@@ -14,6 +14,7 @@ const {
   getTeamDetails,
   updateTeam,
   archiveTeam,
+  togglePinTeam,
   deleteTeam,
   generateInviteCode,
   joinTeam,
@@ -53,6 +54,7 @@ router.get('/:teamId/capacity-heatmap', requireTeamMembership, ledgerController.
 router.get('/:teamId/workspace', requireTeamMembership, getTeamWorkspace);
 router.get('/:teamId/members', requireTeamMembership, listMembers);
 router.post('/:teamId/leave', requireTeamMembership, leaveTeam);
+router.patch('/:teamId/pin', requireTeamMembership, togglePinTeam);
 
 // Routes requiring leader access
 router.patch('/:teamId', requireTeamMembership, requireTeamLeader, updateTeam);

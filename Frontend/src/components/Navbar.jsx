@@ -17,13 +17,27 @@ import { removeUser } from "../utils/userSlice";
 import axios from "axios";
 import BASE_URL from "../Pages/auth/baseURL";
 import Search from "./navSearch";
-import { useLocation } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
+import { FileText, Layers, BookOpen } from "lucide-react";
 
 const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
     const location = useLocation();
+    const [searchParams] = useSearchParams();
 
+    // Toolkit-specific navigation logic
+    const isToolkit = location.pathname.startsWith("/app/toolkit");
+    let activeTab = "docs";
+    if (location.pathname.includes("/blogs") || searchParams.get("tab") === "blogs") {
+        activeTab = "blogs";
+    } else if (searchParams.get("tab") === "flashcards") {
+        activeTab = "flashcards";
+    }
 
-
+    const handleToolkitTabClick = (tab) => {
+        if (tab === "docs") navigate("/app/toolkit");
+        if (tab === "flashcards") navigate("/app/toolkit?tab=flashcards");
+        if (tab === "blogs") navigate("/app/toolkit/blogs");
+    };
 
     const [showSidebar, setShowSidebar] = useState(false);
     const [showProfile, setShowProfile] = useState(false);
@@ -470,10 +484,50 @@ group-hover:after:w-full font-bold font-poppins">
                             {activePage}
                         </div>
                     </div>
-
-
-
                 </div >
+
+                {isToolkit && (
+                    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 md:absolute md:top-1/2 md:-translate-y-1/2 md:bottom-auto flex items-center justify-center pointer-events-auto">
+                        <div className="inline-flex items-center gap-1 rounded-full md:rounded-2xl bg-[#0d0d12]/95 border border-white/10 p-1.5 shadow-[0_8px_30px_rgb(0,0,0,0.6)] md:shadow-inner backdrop-blur-xl transition-all duration-300 hover:border-white/20">
+                            <button
+                                type="button"
+                                onClick={() => handleToolkitTabClick("docs")}
+                                className={`flex items-center gap-2 px-4 py-2 md:py-1.5 rounded-full md:rounded-xl text-sm font-bold transition-all duration-200 cursor-pointer ${
+                                    activeTab === "docs"
+                                    ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.25)] scale-[1.02]"
+                                    : "text-zinc-400 hover:text-white hover:bg-white/5"
+                                }`}
+                            >
+                                <FileText size={14} className={activeTab === "docs" ? "text-black" : "text-zinc-400"} />
+                                <span>Docs</span>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => handleToolkitTabClick("flashcards")}
+                                className={`flex items-center gap-2 px-4 py-2 md:py-1.5 rounded-full md:rounded-xl text-sm font-bold transition-all duration-200 cursor-pointer ${
+                                    activeTab === "flashcards"
+                                    ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.25)] scale-[1.02]"
+                                    : "text-zinc-400 hover:text-white hover:bg-white/5"
+                                }`}
+                            >
+                                <Layers size={14} className={activeTab === "flashcards" ? "text-black" : "text-zinc-400"} />
+                                <span>Flashcards</span>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => handleToolkitTabClick("blogs")}
+                                className={`flex items-center gap-2 px-4 py-2 md:py-1.5 rounded-full md:rounded-xl text-sm font-bold transition-all duration-200 cursor-pointer ${
+                                    activeTab === "blogs"
+                                    ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.25)] scale-[1.02]"
+                                    : "text-zinc-400 hover:text-white hover:bg-white/5"
+                                }`}
+                            >
+                                <BookOpen size={14} className={activeTab === "blogs" ? "text-black" : "text-zinc-400"} />
+                                <span>Blogs</span>
+                            </button>
+                        </div>
+                    </div>
+                )}
 
 
 

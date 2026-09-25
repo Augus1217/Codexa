@@ -2,11 +2,12 @@ import { useRef, useState } from "react";
 import { motion, useSpring } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import * as Icons from "lucide-react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Code2 } from "lucide-react";
+import { techIconsMap } from "../../data/techIcons";
 
 export default function TechBlock({ tech, index, available, isSaved, onToggleSave, targetUrl }) {
   const navigate = useNavigate();
-  const Icon = Icons[tech.icon] ?? Icons.Code2;
+  const Icon = techIconsMap[tech.id] || Icons[tech.icon] || Code2;
   const cardRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -43,10 +44,11 @@ export default function TechBlock({ tech, index, available, isSaved, onToggleSav
   return (
     <div
       ref={cardRef}
-      style={{ perspective: "800px" }}
+      style={{ perspective: "1000px" }}
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      className="relative z-10 hover:z-20 pt-1" // Added padding top to prevent cutting off on rotation
     >
       <motion.button
         onClick={() => navigate(targetUrl || `/app/toolkit/docs/${tech.id}`)}
@@ -60,67 +62,80 @@ export default function TechBlock({ tech, index, available, isSaved, onToggleSav
           transformStyle: "preserve-3d",
           willChange: "transform",
         }}
-        className="group relative flex w-full flex-col items-start gap-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 text-left"
+        className="group relative flex w-full flex-col text-left outline-none pb-[44px]"
       >
-        {/* ambient glow on hover */}
+        {/* Background Base Card (Tinted) */}
         <div
-          className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full blur-3xl transition-opacity duration-300"
-          style={{
-            background: tech.color,
-            opacity: isHovered ? 0.2 : 0,
-          }}
+          className="absolute left-0 right-0 top-6 bottom-0 rounded-[20px] transition-transform duration-300 group-hover:translate-y-2"
+          style={{ backgroundColor: tech.color, opacity: 0.15 }}
         />
-
-        {/* Glossy highlight layer — floats above card surface in 3D */}
-        <div
-          className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
-          style={{
-            background:
-              "linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 60%)",
-            opacity: isHovered ? 1 : 0,
-            transform: "translateZ(1px)",
-          }}
-        />
-
-        <div className="flex w-full items-start justify-between relative z-10">
+        
+        {/* Background Base Card (Text Layer) */}
+        <div className="absolute left-0 right-0 top-6 bottom-0 rounded-[20px] flex items-end justify-center pb-[16px] transition-transform duration-300 group-hover:translate-y-2">
           <span
-            className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] shadow-sm"
+            className="text-[11px] font-black uppercase tracking-[0.2em]"
             style={{ color: tech.color }}
           >
-            <Icon size={24} strokeWidth={2} />
+            {available ? "FULL DOCUMENTATION" : "COMING SOON"}
           </span>
-          <div className="flex items-center gap-2">
+        </div>
+
+        {/* Top White Card */}
+        <div
+          className="relative w-full bg-white rounded-[20px] p-5 shadow-sm border border-gray-100 flex flex-col z-10 transition-transform duration-300 group-hover:-translate-y-1"
+          style={{ transform: "translateZ(20px)" }} // enhances the 3D pop effect
+        >
+          {/* Header */}
+          <div className="flex justify-between items-start mb-3">
+            <div className="flex items-center gap-2">
+              <Icon size={18} style={{ color: tech.color }} />
+              <span className="text-gray-800 font-extrabold text-[15px] tracking-tight">
+                {tech.name.toLowerCase()}
+              </span>
+            </div>
             <div
               onClick={(e) => {
                 e.stopPropagation();
                 onToggleSave?.(tech.id);
               }}
-              className="p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1 rounded-md hover:bg-gray-50 transition-colors"
             >
-              <Icons.Bookmark size={16} className={isSaved ? "fill-amber-400 text-amber-400" : "text-white/40 group-hover:text-white/70"} />
+              <Icons.Bookmark
+                size={16}
+                className={isSaved ? "fill-[#5a67f8] text-[#5a67f8]" : "text-gray-300 hover:text-gray-400"}
+              />
             </div>
-            <ArrowUpRight
-              size={18}
-              className="text-white/20 transition-all duration-200 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent"
-            />
+          </div>
+
+          {/* Body */}
+          <h3 className="text-gray-900 font-black text-[18px] leading-tight line-clamp-1">
+            {tech.tagline || tech.name}
+          </h3>
+          <p className="text-gray-400 font-semibold text-[12px] mt-1.5 line-clamp-1">
+            {tech.description || "Learn and master this technology."}
+          </p>
+
+          {/* Tags */}
+          <div className="flex gap-2 mt-4 flex-wrap">
+            <span className="border border-gray-200 text-[#5a67f8] font-bold text-[9px] px-2.5 py-1 rounded-md uppercase tracking-wider">
+              {tech.category || "TECH"}
+            </span>
+            {tech.tags && tech.tags.slice(0, 2).map((tag) => (
+              <span
+                key={tag}
+                className="border border-gray-200 text-[#5a67f8] font-bold text-[9px] px-2.5 py-1 rounded-md uppercase tracking-wider"
+              >
+                {tag}
+              </span>
+            ))}
+            {!available && (
+              <span className="border border-gray-200 text-gray-400 font-bold text-[9px] px-2.5 py-1 rounded-md uppercase tracking-wider">
+                PENDING
+              </span>
+            )}
           </div>
         </div>
-
-        <div className="flex flex-col gap-1.5 mt-2">
-          <h3 className="text-lg font-bold tracking-tight text-white mt-1">
-            {tech.name}
-          </h3>
-          <p className="text-sm text-white/50 leading-relaxed line-clamp-3">
-            {tech.description || tech.tagline}
-          </p>
-        </div>
-
-        {!available && (
-          <span className="absolute bottom-4 right-4 rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-white/35">
-            Coming soon
-          </span>
-        )}
       </motion.button>
-    </div >
+    </div>
   );
 }
