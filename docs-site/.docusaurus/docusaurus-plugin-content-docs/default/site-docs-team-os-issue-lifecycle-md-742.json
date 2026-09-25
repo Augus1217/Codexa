@@ -1,0 +1,29 @@
+{
+  "id": "team-os/issue-lifecycle",
+  "title": "Issue Lifecycle",
+  "description": "How to create, assign, track, and verify issues.",
+  "source": "@site/docs/team-os/issue-lifecycle.md",
+  "sourceDirName": "team-os",
+  "slug": "/team-os/issue-lifecycle",
+  "permalink": "/team-os/issue-lifecycle",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/team-os/issue-lifecycle.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 3,
+  "frontMatter": {
+    "sidebar_position": 3,
+    "title": "Issue Lifecycle",
+    "description": "How to create, assign, track, and verify issues."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Manage Team Members",
+    "permalink": "/team-os/manage-team-members"
+  },
+  "next": {
+    "title": "Verification Contracts",
+    "permalink": "/team-os/verification-contracts"
+  }
+}

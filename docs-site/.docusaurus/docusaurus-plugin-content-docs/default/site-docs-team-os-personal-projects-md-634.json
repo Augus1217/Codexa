@@ -1,0 +1,29 @@
+{
+  "id": "team-os/personal-projects",
+  "title": "Personal Projects",
+  "description": "How to manage standalone projects outside of a team structure.",
+  "source": "@site/docs/team-os/personal-projects.md",
+  "sourceDirName": "team-os",
+  "slug": "/team-os/personal-projects",
+  "permalink": "/team-os/personal-projects",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/team-os/personal-projects.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 9,
+  "frontMatter": {
+    "sidebar_position": 9,
+    "title": "Personal Projects",
+    "description": "How to manage standalone projects outside of a team structure."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Announcements",
+    "permalink": "/team-os/announcements"
+  },
+  "next": {
+    "title": "Public Project Pages",
+    "permalink": "/team-os/public-project-pages"
+  }
+}

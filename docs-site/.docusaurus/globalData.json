@@ -1,0 +1,278 @@
+{
+  "docusaurus-plugin-content-docs": {
+    "default": {
+      "path": "/",
+      "versions": [
+        {
+          "name": "current",
+          "label": "Next",
+          "isLast": true,
+          "path": "/",
+          "mainDocId": "intro",
+          "docs": [
+            {
+              "id": "api-reference/authentication",
+              "path": "/api-reference/authentication",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/chat",
+              "path": "/api-reference/chat",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/connections",
+              "path": "/api-reference/connections",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/explore",
+              "path": "/api-reference/explore",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/github",
+              "path": "/api-reference/github",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/goals-notes-schedules",
+              "path": "/api-reference/goals-notes-schedules",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/issues",
+              "path": "/api-reference/issues",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/overview",
+              "path": "/api-reference/overview",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/platform",
+              "path": "/api-reference/platform",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/profile",
+              "path": "/api-reference/profile",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/projects",
+              "path": "/api-reference/projects",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/resume",
+              "path": "/api-reference/resume",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/shastra-bot",
+              "path": "/api-reference/shastra-bot",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/teams",
+              "path": "/api-reference/teams",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/verification",
+              "path": "/api-reference/verification",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "api-reference/websocket",
+              "path": "/api-reference/websocket",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "architecture/auth-and-rbac",
+              "path": "/architecture/auth-and-rbac",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "architecture/background-jobs",
+              "path": "/architecture/background-jobs",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "architecture/real-time",
+              "path": "/architecture/real-time",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "architecture/system-overview",
+              "path": "/architecture/system-overview",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "architecture/verification-pipeline",
+              "path": "/architecture/verification-pipeline",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "contributing/code-style",
+              "path": "/contributing/code-style",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "contributing/development-setup",
+              "path": "/contributing/development-setup",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "data-models/models",
+              "path": "/data-models/models",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "dev-diary/convert-note-to-issue",
+              "path": "/dev-diary/convert-note-to-issue",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "dev-diary/goals",
+              "path": "/dev-diary/goals",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "dev-diary/notes-and-folders",
+              "path": "/dev-diary/notes-and-folders",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "dev-diary/schedules",
+              "path": "/dev-diary/schedules",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "devconnect/connections-and-feed",
+              "path": "/devconnect/connections-and-feed",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "devconnect/real-time-chat",
+              "path": "/devconnect/real-time-chat",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "devconnect/saved-messages",
+              "path": "/devconnect/saved-messages",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "getting-started/docker-deploy",
+              "path": "/getting-started/docker-deploy",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "getting-started/environment-variables",
+              "path": "/getting-started/environment-variables",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "getting-started/quickstart",
+              "path": "/getting-started/quickstart",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "interview-arena/ai-resume-pipeline",
+              "path": "/interview-arena/ai-resume-pipeline",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "interview-arena/build-resume",
+              "path": "/interview-arena/build-resume",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "interview-arena/career-intelligence",
+              "path": "/interview-arena/career-intelligence",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "interview-arena/shastra-ai-bot",
+              "path": "/interview-arena/shastra-ai-bot",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "interview-arena/text-to-speech",
+              "path": "/interview-arena/text-to-speech",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "intro",
+              "path": "/",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "team-os/analytics-and-insights",
+              "path": "/team-os/analytics-and-insights",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "team-os/announcements",
+              "path": "/team-os/announcements",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "team-os/create-team-and-project",
+              "path": "/team-os/create-team-and-project",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "team-os/github-integration",
+              "path": "/team-os/github-integration",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "team-os/issue-lifecycle",
+              "path": "/team-os/issue-lifecycle",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "team-os/manage-team-members",
+              "path": "/team-os/manage-team-members",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "team-os/personal-projects",
+              "path": "/team-os/personal-projects",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "team-os/public-project-pages",
+              "path": "/team-os/public-project-pages",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "team-os/submit-evidence",
+              "path": "/team-os/submit-evidence",
+              "sidebar": "docsSidebar"
+            },
+            {
+              "id": "team-os/verification-contracts",
+              "path": "/team-os/verification-contracts",
+              "sidebar": "docsSidebar"
+            }
+          ],
+          "draftIds": [],
+          "sidebars": {
+            "docsSidebar": {
+              "link": {
+                "path": "/",
+                "label": "intro"
+              }
+            }
+          }
+        }
+      ],
+      "breadcrumbs": true
+    }
+  }
+}

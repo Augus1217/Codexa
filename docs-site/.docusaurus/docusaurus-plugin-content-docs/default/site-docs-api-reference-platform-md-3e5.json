@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/platform",
+  "title": "Platform",
+  "description": "API reference for platform utilities like feedback, support, and payments.",
+  "source": "@site/docs/api-reference/platform.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/platform",
+  "permalink": "/api-reference/platform",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/platform.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 15,
+  "frontMatter": {
+    "sidebar_position": 15,
+    "title": "Platform",
+    "description": "API reference for platform utilities like feedback, support, and payments."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Explore",
+    "permalink": "/api-reference/explore"
+  },
+  "next": {
+    "title": "WebSocket",
+    "permalink": "/api-reference/websocket"
+  }
+}

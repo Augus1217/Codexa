@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/websocket",
+  "title": "WebSocket",
+  "description": "API reference for WebSocket events and message formats.",
+  "source": "@site/docs/api-reference/websocket.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/websocket",
+  "permalink": "/api-reference/websocket",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/websocket.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 16,
+  "frontMatter": {
+    "sidebar_position": 16,
+    "title": "WebSocket",
+    "description": "API reference for WebSocket events and message formats."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Platform",
+    "permalink": "/api-reference/platform"
+  },
+  "next": {
+    "title": "Data Models",
+    "permalink": "/data-models/models"
+  }
+}

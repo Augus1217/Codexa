@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/profile",
+  "title": "Profile",
+  "description": "API reference for user profile endpoints.",
+  "source": "@site/docs/api-reference/profile.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/profile",
+  "permalink": "/api-reference/profile",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/profile.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 3,
+  "frontMatter": {
+    "sidebar_position": 3,
+    "title": "Profile",
+    "description": "API reference for user profile endpoints."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Authentication",
+    "permalink": "/api-reference/authentication"
+  },
+  "next": {
+    "title": "Connections",
+    "permalink": "/api-reference/connections"
+  }
+}

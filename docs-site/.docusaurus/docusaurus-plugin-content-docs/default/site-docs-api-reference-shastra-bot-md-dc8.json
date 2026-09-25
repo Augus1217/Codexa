@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/shastra-bot",
+  "title": "Shastra Bot",
+  "description": "API reference for the Shastra AI chatbot.",
+  "source": "@site/docs/api-reference/shastra-bot.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/shastra-bot",
+  "permalink": "/api-reference/shastra-bot",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/shastra-bot.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 12,
+  "frontMatter": {
+    "sidebar_position": 12,
+    "title": "Shastra Bot",
+    "description": "API reference for the Shastra AI chatbot."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Resume",
+    "permalink": "/api-reference/resume"
+  },
+  "next": {
+    "title": "Goals, Notes, Schedules",
+    "permalink": "/api-reference/goals-notes-schedules"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/teams",
+  "title": "Teams",
+  "description": "API reference for team management endpoints.",
+  "source": "@site/docs/api-reference/teams.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/teams",
+  "permalink": "/api-reference/teams",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/teams.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 6,
+  "frontMatter": {
+    "sidebar_position": 6,
+    "title": "Teams",
+    "description": "API reference for team management endpoints."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Chat",
+    "permalink": "/api-reference/chat"
+  },
+  "next": {
+    "title": "Projects",
+    "permalink": "/api-reference/projects"
+  }
+}

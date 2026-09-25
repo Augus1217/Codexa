@@ -1,0 +1,29 @@
+{
+  "id": "team-os/analytics-and-insights",
+  "title": "Analytics and Insights",
+  "description": "How to use team analytics to track velocity and AI verification rates.",
+  "source": "@site/docs/team-os/analytics-and-insights.md",
+  "sourceDirName": "team-os",
+  "slug": "/team-os/analytics-and-insights",
+  "permalink": "/team-os/analytics-and-insights",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/team-os/analytics-and-insights.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 7,
+  "frontMatter": {
+    "sidebar_position": 7,
+    "title": "Analytics and Insights",
+    "description": "How to use team analytics to track velocity and AI verification rates."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "GitHub Integration",
+    "permalink": "/team-os/github-integration"
+  },
+  "next": {
+    "title": "Announcements",
+    "permalink": "/team-os/announcements"
+  }
+}

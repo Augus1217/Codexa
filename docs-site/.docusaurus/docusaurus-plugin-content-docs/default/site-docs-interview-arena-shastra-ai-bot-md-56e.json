@@ -1,0 +1,29 @@
+{
+  "id": "interview-arena/shastra-ai-bot",
+  "title": "Shastra AI Bot",
+  "description": "How to use the Shastra AI chatbot for developer assistance.",
+  "source": "@site/docs/interview-arena/shastra-ai-bot.md",
+  "sourceDirName": "interview-arena",
+  "slug": "/interview-arena/shastra-ai-bot",
+  "permalink": "/interview-arena/shastra-ai-bot",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/interview-arena/shastra-ai-bot.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 4,
+  "frontMatter": {
+    "sidebar_position": 4,
+    "title": "Shastra AI Bot",
+    "description": "How to use the Shastra AI chatbot for developer assistance."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Career Intelligence",
+    "permalink": "/interview-arena/career-intelligence"
+  },
+  "next": {
+    "title": "Text-to-Speech",
+    "permalink": "/interview-arena/text-to-speech"
+  }
+}

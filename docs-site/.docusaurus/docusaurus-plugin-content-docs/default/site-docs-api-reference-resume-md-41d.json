@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/resume",
+  "title": "Resume",
+  "description": "API reference for resume builder and AI analysis endpoints.",
+  "source": "@site/docs/api-reference/resume.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/resume",
+  "permalink": "/api-reference/resume",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/resume.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 11,
+  "frontMatter": {
+    "sidebar_position": 11,
+    "title": "Resume",
+    "description": "API reference for resume builder and AI analysis endpoints."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "GitHub",
+    "permalink": "/api-reference/github"
+  },
+  "next": {
+    "title": "Shastra Bot",
+    "permalink": "/api-reference/shastra-bot"
+  }
+}

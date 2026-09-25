@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/goals-notes-schedules",
+  "title": "Goals, Notes, Schedules",
+  "description": "API reference for Dev Diary endpoints.",
+  "source": "@site/docs/api-reference/goals-notes-schedules.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/goals-notes-schedules",
+  "permalink": "/api-reference/goals-notes-schedules",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/goals-notes-schedules.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 13,
+  "frontMatter": {
+    "sidebar_position": 13,
+    "title": "Goals, Notes, Schedules",
+    "description": "API reference for Dev Diary endpoints."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Shastra Bot",
+    "permalink": "/api-reference/shastra-bot"
+  },
+  "next": {
+    "title": "Explore",
+    "permalink": "/api-reference/explore"
+  }
+}

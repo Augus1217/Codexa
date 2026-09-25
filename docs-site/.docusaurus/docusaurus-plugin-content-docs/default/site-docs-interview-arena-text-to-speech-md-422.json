@@ -1,0 +1,29 @@
+{
+  "id": "interview-arena/text-to-speech",
+  "title": "Text-to-Speech",
+  "description": "How to use ElevenLabs TTS integration with the Shastra AI Bot.",
+  "source": "@site/docs/interview-arena/text-to-speech.md",
+  "sourceDirName": "interview-arena",
+  "slug": "/interview-arena/text-to-speech",
+  "permalink": "/interview-arena/text-to-speech",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/interview-arena/text-to-speech.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 5,
+  "frontMatter": {
+    "sidebar_position": 5,
+    "title": "Text-to-Speech",
+    "description": "How to use ElevenLabs TTS integration with the Shastra AI Bot."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Shastra AI Bot",
+    "permalink": "/interview-arena/shastra-ai-bot"
+  },
+  "next": {
+    "title": "Goals",
+    "permalink": "/dev-diary/goals"
+  }
+}

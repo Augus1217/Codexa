@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/connections",
+  "title": "Connections",
+  "description": "API reference for connection and social endpoints.",
+  "source": "@site/docs/api-reference/connections.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/connections",
+  "permalink": "/api-reference/connections",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/connections.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 4,
+  "frontMatter": {
+    "sidebar_position": 4,
+    "title": "Connections",
+    "description": "API reference for connection and social endpoints."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Profile",
+    "permalink": "/api-reference/profile"
+  },
+  "next": {
+    "title": "Chat",
+    "permalink": "/api-reference/chat"
+  }
+}

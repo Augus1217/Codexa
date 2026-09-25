@@ -1,0 +1,29 @@
+{
+  "id": "team-os/manage-team-members",
+  "title": "Manage Team Members",
+  "description": "How to invite members, assign roles, handle succession, and remove members.",
+  "source": "@site/docs/team-os/manage-team-members.md",
+  "sourceDirName": "team-os",
+  "slug": "/team-os/manage-team-members",
+  "permalink": "/team-os/manage-team-members",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/team-os/manage-team-members.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 2,
+  "frontMatter": {
+    "sidebar_position": 2,
+    "title": "Manage Team Members",
+    "description": "How to invite members, assign roles, handle succession, and remove members."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Create a Team and Project",
+    "permalink": "/team-os/create-team-and-project"
+  },
+  "next": {
+    "title": "Issue Lifecycle",
+    "permalink": "/team-os/issue-lifecycle"
+  }
+}

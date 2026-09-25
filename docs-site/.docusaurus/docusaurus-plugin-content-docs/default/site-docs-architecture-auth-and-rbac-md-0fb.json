@@ -1,0 +1,29 @@
+{
+  "id": "architecture/auth-and-rbac",
+  "title": "Auth and RBAC",
+  "description": "How authentication and role-based access control work in CodeSarthi.",
+  "source": "@site/docs/architecture/auth-and-rbac.md",
+  "sourceDirName": "architecture",
+  "slug": "/architecture/auth-and-rbac",
+  "permalink": "/architecture/auth-and-rbac",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/architecture/auth-and-rbac.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 5,
+  "frontMatter": {
+    "sidebar_position": 5,
+    "title": "Auth and RBAC",
+    "description": "How authentication and role-based access control work in CodeSarthi."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Real-time Architecture",
+    "permalink": "/architecture/real-time"
+  },
+  "next": {
+    "title": "Create a Team and Project",
+    "permalink": "/team-os/create-team-and-project"
+  }
+}

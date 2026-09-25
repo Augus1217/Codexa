@@ -1,0 +1,29 @@
+{
+  "id": "dev-diary/goals",
+  "title": "Goals",
+  "description": "How to track personal goals and objectives.",
+  "source": "@site/docs/dev-diary/goals.md",
+  "sourceDirName": "dev-diary",
+  "slug": "/dev-diary/goals",
+  "permalink": "/dev-diary/goals",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/dev-diary/goals.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "sidebar_position": 1,
+    "title": "Goals",
+    "description": "How to track personal goals and objectives."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Text-to-Speech",
+    "permalink": "/interview-arena/text-to-speech"
+  },
+  "next": {
+    "title": "Notes and Folders",
+    "permalink": "/dev-diary/notes-and-folders"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "devconnect/connections-and-feed",
+  "title": "Connections and Feed",
+  "description": "Tutorial: connect with developers, manage requests, and explore the feed.",
+  "source": "@site/docs/devconnect/connections-and-feed.md",
+  "sourceDirName": "devconnect",
+  "slug": "/devconnect/connections-and-feed",
+  "permalink": "/devconnect/connections-and-feed",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/devconnect/connections-and-feed.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "sidebar_position": 1,
+    "title": "Connections and Feed",
+    "description": "Tutorial: connect with developers, manage requests, and explore the feed."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Public Project Pages",
+    "permalink": "/team-os/public-project-pages"
+  },
+  "next": {
+    "title": "Real-time Chat",
+    "permalink": "/devconnect/real-time-chat"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "dev-diary/schedules",
+  "title": "Schedules",
+  "description": "How to manage your time and calendar events.",
+  "source": "@site/docs/dev-diary/schedules.md",
+  "sourceDirName": "dev-diary",
+  "slug": "/dev-diary/schedules",
+  "permalink": "/dev-diary/schedules",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/dev-diary/schedules.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 4,
+  "frontMatter": {
+    "sidebar_position": 4,
+    "title": "Schedules",
+    "description": "How to manage your time and calendar events."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Convert Note to Issue",
+    "permalink": "/dev-diary/convert-note-to-issue"
+  },
+  "next": {
+    "title": "API Overview",
+    "permalink": "/api-reference/overview"
+  }
+}

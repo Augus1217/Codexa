@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/explore",
+  "title": "Explore",
+  "description": "API reference for the global explore and search endpoints.",
+  "source": "@site/docs/api-reference/explore.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/explore",
+  "permalink": "/api-reference/explore",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/explore.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 14,
+  "frontMatter": {
+    "sidebar_position": 14,
+    "title": "Explore",
+    "description": "API reference for the global explore and search endpoints."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Goals, Notes, Schedules",
+    "permalink": "/api-reference/goals-notes-schedules"
+  },
+  "next": {
+    "title": "Platform",
+    "permalink": "/api-reference/platform"
+  }
+}

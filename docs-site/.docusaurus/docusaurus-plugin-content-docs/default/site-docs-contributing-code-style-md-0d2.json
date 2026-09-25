@@ -1,0 +1,25 @@
+{
+  "id": "contributing/code-style",
+  "title": "Code Style",
+  "description": "Coding conventions and style guidelines for contributors.",
+  "source": "@site/docs/contributing/code-style.md",
+  "sourceDirName": "contributing",
+  "slug": "/contributing/code-style",
+  "permalink": "/contributing/code-style",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/contributing/code-style.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 2,
+  "frontMatter": {
+    "sidebar_position": 2,
+    "title": "Code Style",
+    "description": "Coding conventions and style guidelines for contributors."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Development Setup",
+    "permalink": "/contributing/development-setup"
+  }
+}

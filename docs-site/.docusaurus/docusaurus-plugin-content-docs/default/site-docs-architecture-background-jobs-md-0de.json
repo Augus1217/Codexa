@@ -1,0 +1,29 @@
+{
+  "id": "architecture/background-jobs",
+  "title": "Background Jobs",
+  "description": "How BullMQ workers and the transactional outbox pattern process async tasks.",
+  "source": "@site/docs/architecture/background-jobs.md",
+  "sourceDirName": "architecture",
+  "slug": "/architecture/background-jobs",
+  "permalink": "/architecture/background-jobs",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/architecture/background-jobs.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 3,
+  "frontMatter": {
+    "sidebar_position": 3,
+    "title": "Background Jobs",
+    "description": "How BullMQ workers and the transactional outbox pattern process async tasks."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Verification Pipeline",
+    "permalink": "/architecture/verification-pipeline"
+  },
+  "next": {
+    "title": "Real-time Architecture",
+    "permalink": "/architecture/real-time"
+  }
+}

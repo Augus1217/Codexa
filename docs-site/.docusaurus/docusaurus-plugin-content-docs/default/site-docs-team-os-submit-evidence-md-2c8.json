@@ -1,0 +1,29 @@
+{
+  "id": "team-os/submit-evidence",
+  "title": "Submit Evidence",
+  "description": "How to submit code evidence for AI verification and read the verdict.",
+  "source": "@site/docs/team-os/submit-evidence.md",
+  "sourceDirName": "team-os",
+  "slug": "/team-os/submit-evidence",
+  "permalink": "/team-os/submit-evidence",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/team-os/submit-evidence.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 5,
+  "frontMatter": {
+    "sidebar_position": 5,
+    "title": "Submit Evidence",
+    "description": "How to submit code evidence for AI verification and read the verdict."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Verification Contracts",
+    "permalink": "/team-os/verification-contracts"
+  },
+  "next": {
+    "title": "GitHub Integration",
+    "permalink": "/team-os/github-integration"
+  }
+}

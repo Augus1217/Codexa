@@ -1,0 +1,29 @@
+{
+  "id": "devconnect/real-time-chat",
+  "title": "Real-time Chat",
+  "description": "How to use direct messages, group chats, and attachments.",
+  "source": "@site/docs/devconnect/real-time-chat.md",
+  "sourceDirName": "devconnect",
+  "slug": "/devconnect/real-time-chat",
+  "permalink": "/devconnect/real-time-chat",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/devconnect/real-time-chat.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 2,
+  "frontMatter": {
+    "sidebar_position": 2,
+    "title": "Real-time Chat",
+    "description": "How to use direct messages, group chats, and attachments."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Connections and Feed",
+    "permalink": "/devconnect/connections-and-feed"
+  },
+  "next": {
+    "title": "Saved Messages",
+    "permalink": "/devconnect/saved-messages"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/authentication",
+  "title": "Authentication",
+  "description": "API reference for authentication endpoints.",
+  "source": "@site/docs/api-reference/authentication.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/authentication",
+  "permalink": "/api-reference/authentication",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/authentication.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 2,
+  "frontMatter": {
+    "sidebar_position": 2,
+    "title": "Authentication",
+    "description": "API reference for authentication endpoints."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "API Overview",
+    "permalink": "/api-reference/overview"
+  },
+  "next": {
+    "title": "Profile",
+    "permalink": "/api-reference/profile"
+  }
+}

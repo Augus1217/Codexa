@@ -1,0 +1,29 @@
+{
+  "id": "getting-started/environment-variables",
+  "title": "Environment Variables",
+  "description": "Every environment variable used by the CodeSarthi backend.",
+  "source": "@site/docs/getting-started/environment-variables.md",
+  "sourceDirName": "getting-started",
+  "slug": "/getting-started/environment-variables",
+  "permalink": "/getting-started/environment-variables",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/getting-started/environment-variables.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 2,
+  "frontMatter": {
+    "sidebar_position": 2,
+    "title": "Environment Variables",
+    "description": "Every environment variable used by the CodeSarthi backend."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Quickstart",
+    "permalink": "/getting-started/quickstart"
+  },
+  "next": {
+    "title": "Docker Deploy",
+    "permalink": "/getting-started/docker-deploy"
+  }
+}

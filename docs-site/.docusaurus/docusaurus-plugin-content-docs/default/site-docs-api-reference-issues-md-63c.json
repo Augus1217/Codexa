@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/issues",
+  "title": "Issues",
+  "description": "API reference for issue management.",
+  "source": "@site/docs/api-reference/issues.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/issues",
+  "permalink": "/api-reference/issues",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/issues.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 8,
+  "frontMatter": {
+    "sidebar_position": 8,
+    "title": "Issues",
+    "description": "API reference for issue management."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Projects",
+    "permalink": "/api-reference/projects"
+  },
+  "next": {
+    "title": "Verification",
+    "permalink": "/api-reference/verification"
+  }
+}

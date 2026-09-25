@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/chat",
+  "title": "Chat",
+  "description": "API reference for chat, message, and attachment endpoints.",
+  "source": "@site/docs/api-reference/chat.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/chat",
+  "permalink": "/api-reference/chat",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/chat.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 5,
+  "frontMatter": {
+    "sidebar_position": 5,
+    "title": "Chat",
+    "description": "API reference for chat, message, and attachment endpoints."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Connections",
+    "permalink": "/api-reference/connections"
+  },
+  "next": {
+    "title": "Teams",
+    "permalink": "/api-reference/teams"
+  }
+}

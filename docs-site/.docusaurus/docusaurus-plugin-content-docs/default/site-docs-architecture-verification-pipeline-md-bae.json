@@ -1,0 +1,29 @@
+{
+  "id": "architecture/verification-pipeline",
+  "title": "Verification Pipeline",
+  "description": "How the 3-agent adversarial verification system (Pramana) works.",
+  "source": "@site/docs/architecture/verification-pipeline.md",
+  "sourceDirName": "architecture",
+  "slug": "/architecture/verification-pipeline",
+  "permalink": "/architecture/verification-pipeline",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/architecture/verification-pipeline.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 2,
+  "frontMatter": {
+    "sidebar_position": 2,
+    "title": "Verification Pipeline",
+    "description": "How the 3-agent adversarial verification system (Pramana) works."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "System Overview",
+    "permalink": "/architecture/system-overview"
+  },
+  "next": {
+    "title": "Background Jobs",
+    "permalink": "/architecture/background-jobs"
+  }
+}

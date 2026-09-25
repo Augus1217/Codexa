@@ -1,0 +1,29 @@
+{
+  "id": "team-os/create-team-and-project",
+  "title": "Create a Team and Project",
+  "description": "Tutorial: create your first team, invite members, and set up a project.",
+  "source": "@site/docs/team-os/create-team-and-project.md",
+  "sourceDirName": "team-os",
+  "slug": "/team-os/create-team-and-project",
+  "permalink": "/team-os/create-team-and-project",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/team-os/create-team-and-project.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "sidebar_position": 1,
+    "title": "Create a Team and Project",
+    "description": "Tutorial: create your first team, invite members, and set up a project."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Auth and RBAC",
+    "permalink": "/architecture/auth-and-rbac"
+  },
+  "next": {
+    "title": "Manage Team Members",
+    "permalink": "/team-os/manage-team-members"
+  }
+}

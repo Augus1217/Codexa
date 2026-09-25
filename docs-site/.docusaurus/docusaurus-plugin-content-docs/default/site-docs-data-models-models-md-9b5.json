@@ -1,0 +1,29 @@
+{
+  "id": "data-models/models",
+  "title": "Data Models",
+  "description": "Core Mongoose schemas powering the CodeSarthi backend.",
+  "source": "@site/docs/data-models/models.md",
+  "sourceDirName": "data-models",
+  "slug": "/data-models/models",
+  "permalink": "/data-models/models",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/data-models/models.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "sidebar_position": 1,
+    "title": "Data Models",
+    "description": "Core Mongoose schemas powering the CodeSarthi backend."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "WebSocket",
+    "permalink": "/api-reference/websocket"
+  },
+  "next": {
+    "title": "Development Setup",
+    "permalink": "/contributing/development-setup"
+  }
+}

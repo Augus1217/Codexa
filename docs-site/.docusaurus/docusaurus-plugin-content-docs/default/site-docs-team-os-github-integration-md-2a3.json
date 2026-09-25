@@ -1,0 +1,29 @@
+{
+  "id": "team-os/github-integration",
+  "title": "GitHub Integration",
+  "description": "How to install the GitHub App, connect a repository, and sync data.",
+  "source": "@site/docs/team-os/github-integration.md",
+  "sourceDirName": "team-os",
+  "slug": "/team-os/github-integration",
+  "permalink": "/team-os/github-integration",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/team-os/github-integration.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 6,
+  "frontMatter": {
+    "sidebar_position": 6,
+    "title": "GitHub Integration",
+    "description": "How to install the GitHub App, connect a repository, and sync data."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Submit Evidence",
+    "permalink": "/team-os/submit-evidence"
+  },
+  "next": {
+    "title": "Analytics and Insights",
+    "permalink": "/team-os/analytics-and-insights"
+  }
+}

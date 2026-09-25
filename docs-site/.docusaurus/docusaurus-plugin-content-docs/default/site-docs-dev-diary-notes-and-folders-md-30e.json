@@ -1,0 +1,29 @@
+{
+  "id": "dev-diary/notes-and-folders",
+  "title": "Notes and Folders",
+  "description": "How to organize your thoughts with block-editor notes and folders.",
+  "source": "@site/docs/dev-diary/notes-and-folders.md",
+  "sourceDirName": "dev-diary",
+  "slug": "/dev-diary/notes-and-folders",
+  "permalink": "/dev-diary/notes-and-folders",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/dev-diary/notes-and-folders.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 2,
+  "frontMatter": {
+    "sidebar_position": 2,
+    "title": "Notes and Folders",
+    "description": "How to organize your thoughts with block-editor notes and folders."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Goals",
+    "permalink": "/dev-diary/goals"
+  },
+  "next": {
+    "title": "Convert Note to Issue",
+    "permalink": "/dev-diary/convert-note-to-issue"
+  }
+}

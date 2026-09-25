@@ -1,0 +1,29 @@
+{
+  "id": "getting-started/docker-deploy",
+  "title": "Docker Deploy",
+  "description": "Deploy CodeSarthi with Docker Compose.",
+  "source": "@site/docs/getting-started/docker-deploy.md",
+  "sourceDirName": "getting-started",
+  "slug": "/getting-started/docker-deploy",
+  "permalink": "/getting-started/docker-deploy",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/getting-started/docker-deploy.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 3,
+  "frontMatter": {
+    "sidebar_position": 3,
+    "title": "Docker Deploy",
+    "description": "Deploy CodeSarthi with Docker Compose."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Environment Variables",
+    "permalink": "/getting-started/environment-variables"
+  },
+  "next": {
+    "title": "System Overview",
+    "permalink": "/architecture/system-overview"
+  }
+}

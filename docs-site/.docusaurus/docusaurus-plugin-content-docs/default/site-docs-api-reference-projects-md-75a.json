@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/projects",
+  "title": "Projects",
+  "description": "API reference for project endpoints.",
+  "source": "@site/docs/api-reference/projects.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/projects",
+  "permalink": "/api-reference/projects",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/projects.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 7,
+  "frontMatter": {
+    "sidebar_position": 7,
+    "title": "Projects",
+    "description": "API reference for project endpoints."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Teams",
+    "permalink": "/api-reference/teams"
+  },
+  "next": {
+    "title": "Issues",
+    "permalink": "/api-reference/issues"
+  }
+}

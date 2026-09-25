@@ -1,0 +1,29 @@
+{
+  "id": "interview-arena/ai-resume-pipeline",
+  "title": "AI Resume Pipeline",
+  "description": "How to run the 6-stage AI resume analysis and improvement pipeline.",
+  "source": "@site/docs/interview-arena/ai-resume-pipeline.md",
+  "sourceDirName": "interview-arena",
+  "slug": "/interview-arena/ai-resume-pipeline",
+  "permalink": "/interview-arena/ai-resume-pipeline",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/interview-arena/ai-resume-pipeline.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 2,
+  "frontMatter": {
+    "sidebar_position": 2,
+    "title": "AI Resume Pipeline",
+    "description": "How to run the 6-stage AI resume analysis and improvement pipeline."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Build Your Resume",
+    "permalink": "/interview-arena/build-resume"
+  },
+  "next": {
+    "title": "Career Intelligence",
+    "permalink": "/interview-arena/career-intelligence"
+  }
+}

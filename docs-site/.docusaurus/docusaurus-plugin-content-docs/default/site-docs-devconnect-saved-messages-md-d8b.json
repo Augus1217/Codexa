@@ -1,0 +1,29 @@
+{
+  "id": "devconnect/saved-messages",
+  "title": "Saved Messages",
+  "description": "How to use Saved Messages as a personal bookmarking system.",
+  "source": "@site/docs/devconnect/saved-messages.md",
+  "sourceDirName": "devconnect",
+  "slug": "/devconnect/saved-messages",
+  "permalink": "/devconnect/saved-messages",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/devconnect/saved-messages.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 3,
+  "frontMatter": {
+    "sidebar_position": 3,
+    "title": "Saved Messages",
+    "description": "How to use Saved Messages as a personal bookmarking system."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Real-time Chat",
+    "permalink": "/devconnect/real-time-chat"
+  },
+  "next": {
+    "title": "Build Your Resume",
+    "permalink": "/interview-arena/build-resume"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/verification",
+  "title": "Verification",
+  "description": "API reference for verification contracts and evidence submission.",
+  "source": "@site/docs/api-reference/verification.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/verification",
+  "permalink": "/api-reference/verification",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/verification.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 9,
+  "frontMatter": {
+    "sidebar_position": 9,
+    "title": "Verification",
+    "description": "API reference for verification contracts and evidence submission."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Issues",
+    "permalink": "/api-reference/issues"
+  },
+  "next": {
+    "title": "GitHub",
+    "permalink": "/api-reference/github"
+  }
+}

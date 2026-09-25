@@ -1,0 +1,29 @@
+{
+  "id": "api-reference/github",
+  "title": "GitHub",
+  "description": "API reference for GitHub App integration endpoints.",
+  "source": "@site/docs/api-reference/github.md",
+  "sourceDirName": "api-reference",
+  "slug": "/api-reference/github",
+  "permalink": "/api-reference/github",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/github.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 10,
+  "frontMatter": {
+    "sidebar_position": 10,
+    "title": "GitHub",
+    "description": "API reference for GitHub App integration endpoints."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Verification",
+    "permalink": "/api-reference/verification"
+  },
+  "next": {
+    "title": "Resume",
+    "permalink": "/api-reference/resume"
+  }
+}

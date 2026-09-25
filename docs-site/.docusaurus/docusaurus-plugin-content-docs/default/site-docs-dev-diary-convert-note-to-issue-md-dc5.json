@@ -1,0 +1,29 @@
+{
+  "id": "dev-diary/convert-note-to-issue",
+  "title": "Convert Note to Issue",
+  "description": "How to convert your personal notes directly into team issues.",
+  "source": "@site/docs/dev-diary/convert-note-to-issue.md",
+  "sourceDirName": "dev-diary",
+  "slug": "/dev-diary/convert-note-to-issue",
+  "permalink": "/dev-diary/convert-note-to-issue",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/dev-diary/convert-note-to-issue.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 3,
+  "frontMatter": {
+    "sidebar_position": 3,
+    "title": "Convert Note to Issue",
+    "description": "How to convert your personal notes directly into team issues."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Notes and Folders",
+    "permalink": "/dev-diary/notes-and-folders"
+  },
+  "next": {
+    "title": "Schedules",
+    "permalink": "/dev-diary/schedules"
+  }
+}

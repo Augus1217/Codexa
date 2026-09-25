@@ -1,0 +1,29 @@
+{
+  "id": "team-os/verification-contracts",
+  "title": "Verification Contracts",
+  "description": "How to generate, edit, and approve AI verification contracts.",
+  "source": "@site/docs/team-os/verification-contracts.md",
+  "sourceDirName": "team-os",
+  "slug": "/team-os/verification-contracts",
+  "permalink": "/team-os/verification-contracts",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/team-os/verification-contracts.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 4,
+  "frontMatter": {
+    "sidebar_position": 4,
+    "title": "Verification Contracts",
+    "description": "How to generate, edit, and approve AI verification contracts."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Issue Lifecycle",
+    "permalink": "/team-os/issue-lifecycle"
+  },
+  "next": {
+    "title": "Submit Evidence",
+    "permalink": "/team-os/submit-evidence"
+  }
+}

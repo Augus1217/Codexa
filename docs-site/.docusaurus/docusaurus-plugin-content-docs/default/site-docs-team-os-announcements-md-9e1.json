@@ -1,0 +1,29 @@
+{
+  "id": "team-os/announcements",
+  "title": "Announcements",
+  "description": "How to broadcast messages to your entire team.",
+  "source": "@site/docs/team-os/announcements.md",
+  "sourceDirName": "team-os",
+  "slug": "/team-os/announcements",
+  "permalink": "/team-os/announcements",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/team-os/announcements.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 8,
+  "frontMatter": {
+    "sidebar_position": 8,
+    "title": "Announcements",
+    "description": "How to broadcast messages to your entire team."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Analytics and Insights",
+    "permalink": "/team-os/analytics-and-insights"
+  },
+  "next": {
+    "title": "Personal Projects",
+    "permalink": "/team-os/personal-projects"
+  }
+}

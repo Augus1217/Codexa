@@ -1,0 +1,29 @@
+{
+  "id": "architecture/real-time",
+  "title": "Real-time Architecture",
+  "description": "How WebSocket connections power real-time chat and live updates.",
+  "source": "@site/docs/architecture/real-time.md",
+  "sourceDirName": "architecture",
+  "slug": "/architecture/real-time",
+  "permalink": "/architecture/real-time",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/architecture/real-time.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 4,
+  "frontMatter": {
+    "sidebar_position": 4,
+    "title": "Real-time Architecture",
+    "description": "How WebSocket connections power real-time chat and live updates."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "Background Jobs",
+    "permalink": "/architecture/background-jobs"
+  },
+  "next": {
+    "title": "Auth and RBAC",
+    "permalink": "/architecture/auth-and-rbac"
+  }
+}

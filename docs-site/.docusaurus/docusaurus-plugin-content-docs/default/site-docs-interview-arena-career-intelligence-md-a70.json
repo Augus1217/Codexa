@@ -1,0 +1,29 @@
+{
+  "id": "interview-arena/career-intelligence",
+  "title": "Career Intelligence",
+  "description": "How to leverage the platform's insights for career growth.",
+  "source": "@site/docs/interview-arena/career-intelligence.md",
+  "sourceDirName": "interview-arena",
+  "slug": "/interview-arena/career-intelligence",
+  "permalink": "/interview-arena/career-intelligence",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/interview-arena/career-intelligence.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 3,
+  "frontMatter": {
+    "sidebar_position": 3,
+    "title": "Career Intelligence",
+    "description": "How to leverage the platform's insights for career growth."
+  },
+  "sidebar": "docsSidebar",
+  "previous": {
+    "title": "AI Resume Pipeline",
+    "permalink": "/interview-arena/ai-resume-pipeline"
+  },
+  "next": {
+    "title": "Shastra AI Bot",
+    "permalink": "/interview-arena/shastra-ai-bot"
+  }
+}
