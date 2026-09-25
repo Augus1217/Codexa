@@ -50,10 +50,10 @@ const EvidenceSubmissionSection = ({
         );
 
         if (hasProcessing) {
-            const timer = setTimeout(() => {
+            const timer = setInterval(() => {
                 fetchSubmissions();
-            }, 3500);
-            return () => clearTimeout(timer);
+            }, 5000);
+            return () => clearInterval(timer);
         }
     }, [submissions]);
 
@@ -198,7 +198,7 @@ const EvidenceSubmissionSection = ({
                                 return (
                                     <div 
                                         key={sub._id} 
-                                        className="bg-[#0a0a0a] border border-white/[0.06] hover:border-white/[0.12] rounded-xl p-4.5 transition-all space-y-3"
+                                        className="bg-[#0a0a0a] border border-white/[0.06] hover:border-white/[0.12] rounded-xl p-6 transition-all space-y-3"
                                     >
                                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                             <div className="flex items-center gap-3 flex-wrap">

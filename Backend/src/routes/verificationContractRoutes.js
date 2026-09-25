@@ -8,17 +8,20 @@ const {
     updateContract,
     approveContract,
     createManualContract,
-    deleteContract
+    deleteContract,
+    getGenerationState,
+    regenerateContract
 } = require('../controllers/verificationContractController');
 
 // Mounted at /api/teams/:teamId/issues/:issueId/verification-contract
 router.post('/', userAuth, generateContract);
 router.post('/manual', userAuth, createManualContract);
 router.get('/', userAuth, getCurrentContract);
+router.get('/state', userAuth, getGenerationState);
 router.get('/versions', userAuth, getContractVersions);
 router.patch('/', userAuth, updateContract);
 router.post('/approve', userAuth, approveContract);
-router.post('/regenerate', userAuth, generateContract); // regenerate behaves same as generate (queues another job)
+router.post('/regenerate', userAuth, regenerateContract);
 router.delete('/', userAuth, deleteContract);
 
 module.exports = router;

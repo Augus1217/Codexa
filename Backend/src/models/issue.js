@@ -7,10 +7,10 @@ const IssueSchema = new Schema({
   type: { type: String, enum: ['feature', 'problem', 'issue'], required: true },
   title: { type: String, required: true, trim: true, maxlength: 150 },
   description: { type: String, maxlength: 10000, default: '' },
-  status: { type: String, enum: ['open', 'in_progress', 'done'], default: 'open' },
+  status: { type: String, enum: ['open', 'in_progress', 'done', 'needs_review', 'changes_requested'], default: 'open' },
   verificationStatus: { 
     type: String, 
-    enum: ['UNVERIFIED', 'VERIFIED', 'PARTIALLY_VERIFIED', 'NOT_ADDRESSED', 'NEEDS_HUMAN_REVIEW'], 
+    enum: ['UNVERIFIED', 'VERIFIED', 'PARTIALLY_VERIFIED', 'NOT_VERIFIED', 'NOT_ADDRESSED', 'NEEDS_HUMAN_REVIEW', 'HUMAN_APPROVED', 'HUMAN_REJECTED'], 
     default: 'UNVERIFIED' 
   },
   lastVerifiedAt: { type: Date, default: null },
@@ -37,9 +37,17 @@ const IssueSchema = new Schema({
     default: 'unassigned'
   }, // field exists now so Phase 3 doesn't need a migration; logic stays untouched here
   assignedAt: { type: Date, default: null },
+  allocatedTime: { type: Number, default: 0 }, // in hours
+  ledgerStatus: { 
+    type: String, 
+    enum: ['UNASSIGNED', 'ASSIGNED', 'PENDING_VERIFICATION', 'VERIFIED', 'REJECTED', 'HUMAN_REVIEW'],
+    default: 'UNASSIGNED' 
+  },
+  verifiedAt: { type: Date, default: null },
   archivedAt: { type: Date, default: null },
   conversationId: { type: Schema.Types.ObjectId, ref: 'conversation', default: null },
-  deadline: { type: Date, default: null }
+  deadline: { type: Date, default: null },
+  estimatedTimeMinutes: { type: Number, default: 0 }
 }, { timestamps: true });
 
 IssueSchema.index({ projectId: 1, status: 1 });

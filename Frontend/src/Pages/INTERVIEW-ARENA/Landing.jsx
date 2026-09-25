@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom';
 import ShortPreview from './MediumPreview';
 import { motion, AnimatePresence } from 'framer-motion';
 import ClickedInterviews from "./ClickedInterviews";
-import ClickedResume from "./ClickedResume";
 import ContentSecond2 from './ContentSecond2';
 import HowCareerProfile from './HowCareerProfile';
 import { Lock, Sparkles, TrendingUp, ShieldCheck, Cpu, Layers, Target, Award, ArrowRight, Check, X, Zap, LockIcon, CheckCircle2, Circle, MessageSquare, AlertCircle, RefreshCw, ChevronDown } from 'lucide-react';
@@ -374,7 +373,7 @@ const Landing = () => {
                 <button
                     onClick={() => handleAction(() => {
                         if (type === "career") {
-                            setClicked(prev => !prev);
+                            navigate('/app/career/resume-studio');
                         } else {
                             setClicked2(prev => !prev);
                         }
@@ -382,7 +381,7 @@ const Landing = () => {
                     className='h-[54px] text-base font-bold transition-all duration-200 bg-white hover:bg-zinc-200 text-black rounded-3xl px-8 flex justify-center items-center gap-2 shadow-lg w-full sm:flex-1'
                 >
                     <Sparkles className='w-5 h-5 fill-black/10' />
-                    <span>{type === "career" ? "Analyse Resume" : "Apply for Mock Interviews"}</span>
+                    <span>{type === "career" ? "Resume Studio" : "Apply for Mock Interviews"}</span>
                 </button>
 
                 {/* Secondary buttons -> #0a0a0a dark card styling with #212121 borders */}
@@ -398,15 +397,6 @@ const Landing = () => {
                 >
                     <span>{type === 'career' ? "Edit Career Profile" : "Past Analyses & Records"}</span>
                 </button>
-
-                {type === 'career' && (
-                    <button
-                        onClick={() => handleAction(() => navigate("/app/resume-templates"))}
-                        className='h-[54px] text-base font-bold transition-all duration-200 bg-white hover:bg-zinc-200 text-black rounded-3xl px-8 flex justify-center items-center gap-2 shadow-lg w-full sm:flex-1'
-                    >
-                        <span>Create Resume</span>
-                    </button>
-                )}
             </div>
         );
     };
@@ -493,7 +483,6 @@ const Landing = () => {
             </div>
 
             {/* Modals & Popups */}
-            {clicked && <ClickedResume clicked={clicked} setClicked={setClicked} />}
             {clicked2 && <ClickedInterviews clicked2={clicked2} setClicked2={setClicked2} />}
 
             <AnimatePresence>

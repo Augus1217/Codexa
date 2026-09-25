@@ -58,15 +58,15 @@ export const Pages = [
 
 export const CareerArenaPages = [
     { id: 1, name: "Career Profile", icon: <UserCircle size={18} />, path: "/career/profile" },
+    { id: 11, name: "Progress & Readiness", icon: <TrendingUp size={18} />, path: "/career/progress-readiness" },
+    { id: 6, name: "Resume Studio", icon: <FileText size={18} />, path: "/career/resume-studio" },
     { id: 3, name: "Career Roadmap", icon: <Map size={18} />, path: "/career/roadmap" },
     { id: 4, name: "Skill Arena", icon: <Target size={18} />, path: "/career/skill-arena" },
     { id: 5, name: "Project Intelligence", icon: <FolderKanban size={18} />, path: "/career/project-intelligence" },
-    { id: 6, name: "Resume Studio", icon: <FileText size={18} />, path: "/career/resume-studio" },
     { id: 7, name: "Job Match", icon: <Briefcase size={18} />, path: "/career/job-match" },
     { id: 8, name: "Application Command Center", icon: <Command size={18} />, path: "/career/application-command-center" },
     { id: 9, name: "Interview Lab", icon: <Microscope size={18} />, path: "/career/interview-lab" },
     { id: 10, name: "Interview Debrief", icon: <ClipboardCheck size={18} />, path: "/career/interview-debrief" },
-    { id: 11, name: "Progress & Readiness", icon: <TrendingUp size={18} />, path: "/career/progress-readiness" }
 ];
 export const NextPages = [
 

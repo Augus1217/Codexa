@@ -12,6 +12,8 @@ const {
   deleteIssue,
   claimIssue,
   assignIssue,
+  reassignIssue,
+  getIssueLedger,
   unclaimIssue
 } = require('../controllers/issueController');
 
@@ -34,6 +36,7 @@ router.delete('/:issueId', userAuth, requireTeamLeaderOrAdmin, deleteIssue);
 // Assignment flows
 router.post('/:issueId/claim', userAuth, claimIssue);
 router.post('/:issueId/assign', userAuth, requireTeamLeaderOrAdmin, assignIssue);
+router.post('/:issueId/reassign', userAuth, requireTeamLeaderOrAdmin, reassignIssue);
 router.post('/:issueId/unclaim', userAuth, unclaimIssue);
 
 // Comments
@@ -44,5 +47,7 @@ router.delete('/:issueId/comments/:commentId', userAuth, deleteIssueComment);
 
 // Verification Contract
 router.use('/:issueId/verification-contract', verificationContractRoutes);
+
+router.get("/:issueId/ledger", userAuth, getIssueLedger);
 
 module.exports = router;

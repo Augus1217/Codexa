@@ -311,7 +311,8 @@ const Project = ({ data }) => {
             setIsAiworking(true);
             const response = await axios.post(
                 `${BASE_URL}/generate-project-pointer`,
-                { name: selectedProjectName, stack: selectedProjectStack, description: selectedProjectDescription }
+                { name: selectedProjectName, stack: selectedProjectStack, description: selectedProjectDescription },
+                { withCredentials: true }
             );
 
             setBullets(response.data.data);
@@ -330,7 +331,8 @@ const Project = ({ data }) => {
             setEnhancerWorking(`${index}-${bulletIndex}`);
             const response = await axios.post(
                 `${BASE_URL}/improve-pointer`,
-                { bullet }
+                { bullet },
+                { withCredentials: true }
             );
             return response.data.data.bullet;
         } catch (err) {

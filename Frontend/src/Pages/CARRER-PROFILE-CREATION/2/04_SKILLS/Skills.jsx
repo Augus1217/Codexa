@@ -255,7 +255,8 @@ const Skills = ({ data }) => {
             setIsAiworking(true);
             const response = await axios.post(
                 `${BASE_URL}/generate-skills`,
-                { category: selectedCategory, }
+                { category: selectedCategory },
+                { withCredentials: true }
             );
 
             setCommonSkills(response.data.data);

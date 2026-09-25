@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
+
+import { Sparkles } from 'lucide-react';
 
 // ============================================================
 // UTILITY HOOKS
@@ -820,6 +822,14 @@ const Templates = () => {
     const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
     const [viewMode, setViewMode] = useState("grid");
     const Navigate = useNavigate();
+    const location = useLocation();
+    useEffect(() => {
+        if (location.state?.openAnalyseModal) {
+            Navigate("/app/career/progress-readiness");
+            // Clear state so it doesn't loop on refresh
+            window.history.replaceState({}, document.title);
+        }
+    }, [location.state, Navigate]);
 
     const filtered = templateMeta.filter((t) => {
         const matchFilter = activeFilter === "All" || t.tag === activeFilter;
@@ -869,37 +879,27 @@ const Templates = () => {
                         <span>Select any template below to explore comprehensive structural details and instant customization.</span>
                     </p>
 
-                    {/* Navigation Pills styled in #0a0a0a */}
-                    <div className="flex flex-wrap justify-center gap-3.5 mt-8 w-full">
+                    <div className="flex flex-col sm:flex-row justify-center gap-4 mt-10 w-full max-w-2xl mx-auto">
                         <button
-                            onClick={() => Navigate("/app/interview-arena")}
-                            className="w-full sm:w-auto min-w-[200px] rounded-full bg-[#0a0a0a] border border-[#222222] hover:border-white/50 px-6 py-3.5 text-neutral-300 hover:text-white text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2.5 shadow-lg transform hover:scale-[1.02]"
+                            onClick={() => Navigate("/app/career/progress-readiness")}
+                            className="h-[54px] text-base font-bold transition-all duration-200 bg-white hover:bg-zinc-200 text-black rounded-3xl px-8 flex justify-center items-center gap-2 shadow-lg w-full sm:flex-1"
                         >
-                            <span>Interview Arena</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>
+                            <Sparkles className='w-5 h-5 fill-black/10' />
+                            <span>Analyse Profile</span>
                         </button>
 
                         <button
-                            onClick={() => Navigate("/app/resume-examples")}
-                            className="w-full sm:w-auto min-w-[200px] rounded-full bg-[#0a0a0a] border border-[#222222] hover:border-white/50 px-6 py-3.5 text-neutral-300 hover:text-white text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2.5 shadow-lg transform hover:scale-[1.02]"
+                            onClick={() => Navigate("/app/build-resume")}
+                            className="h-[54px] text-base font-bold transition-all duration-200 bg-[#0a0a0a] hover:bg-zinc-900 border border-[#212121] hover:border-zinc-700 text-zinc-300 hover:text-white rounded-3xl px-8 flex justify-center items-center gap-2 shadow-md w-full sm:flex-1"
                         >
-                            <span>Live Examples</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>
-                        </button>
-
-                        <button
-                            onClick={() => Navigate("/app/build-resume/preview-content")}
-                            className="w-full sm:w-auto min-w-[200px] rounded-full bg-[#0a0a0a] border border-[#222222] hover:border-white/50 px-6 py-3.5 text-neutral-300 hover:text-white text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2.5 shadow-lg transform hover:scale-[1.02]"
-                        >
-                            <span>Your Career Profile</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>
+                            <span>Create Career Profile</span>
                         </button>
                     </div>
                 </div>
             </div>
 
             {/* ── STICKY CONTROLS BAR (REDESIGNED IN #0A0A0A WITH DARK THEME) ── */}
-            <div className="sticky top-4 z-40 max-w-7xl mx-auto w-[93%] sm:w-[95%] px-4 py-3.5 mt-6 mb-8 bg-[#0a0a0a]/95 backdrop-blur-xl rounded-2xl border border-[#222222] shadow-[0_12px_45px_rgba(0,0,0,0.9)] transition-all flex flex-wrap items-center justify-between gap-4">
+            <div className="sticky top-4 z-30 max-w-7xl mx-auto w-[93%] sm:w-[95%] px-4 py-3.5 mt-6 mb-8 bg-[#0a0a0a]/95 backdrop-blur-xl rounded-2xl border border-[#222222] shadow-[0_12px_45px_rgba(0,0,0,0.9)] transition-all flex flex-wrap items-center justify-between gap-4">
 
                 {/* Search Input */}
                 <div className="relative flex-1 min-w-[220px] sm:max-w-xs">

@@ -1,8 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { Plus, Calendar, ChevronRight, X, Sparkles, Folder, AlertCircle, Camera, Image as ImageIcon, Trash2, ExternalLink, Loader2 } from 'lucide-react';
+import { Plus, Calendar, ChevronRight, X, Sparkles, Folder, AlertCircle, Camera, Image as ImageIcon, Trash2, ExternalLink, Loader2, Target } from 'lucide-react';
 import BASE_URL from '../../Pages/auth/baseURL';
+
+const pastelCards = [
+    { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
+    { topBg: 'bg-[#E0F8EC]', text: 'text-[#111f18]', tagBorder: 'border-[#111f18]/20', tagText: 'text-[#111f18]' }, // Soft Green
+    { topBg: 'bg-[#E9E0FD]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
+    { topBg: 'bg-[#E0F2FD]', text: 'text-[#11181f]', tagBorder: 'border-[#11181f]/20', tagText: 'text-[#11181f]' }, // Soft Blue
+    { topBg: 'bg-[#FDE0EA]', text: 'text-[#1f1116]', tagBorder: 'border-[#1f1116]/20', tagText: 'text-[#1f1116]' }, // Soft Pink
+    { topBg: 'bg-[#F0F2F5]', text: 'text-[#1a1a1a]', tagBorder: 'border-[#1a1a1a]/20', tagText: 'text-[#1a1a1a]' }  // Soft Gray
+];
+
+const getColorTheme = (str) => {
+    if (!str) return pastelCards[0];
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    return pastelCards[Math.abs(hash) % pastelCards.length];
+};
 
 const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialOpenModal = false, initialGoalName = "", onModalClose }) => {
     const navigate = useNavigate();
@@ -30,15 +48,6 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
         }
     }, [initialOpenModal, initialGoalName]);
 
-    const statusColors = {
-        "Completed": "bg-green-500/20 text-green-400",
-        "In Progress": "bg-blue-500/20 text-blue-400",
-        "On Track": "bg-teal-500/20 text-teal-400",
-        "At Risk": "bg-red-500/20 text-red-400",
-        "Not Started": "bg-gray-500/20 text-gray-400",
-        "On Hold": "bg-yellow-500/20 text-yellow-400"
-    };
-
     const statusIndicators = {
         "Completed": "bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.8)]",
         "In Progress": "bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)]",
@@ -46,15 +55,6 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
         "At Risk": "bg-red-400 shadow-[0_0_8px_rgba(248,113,113,0.8)]",
         "Not Started": "bg-gray-400 shadow-[0_0_6px_rgba(156,163,175,0.5)]",
         "On Hold": "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]"
-    };
-
-    const statusButtonStyles = {
-        "Completed": "bg-green-500/15 text-green-300 border border-green-500/40 shadow-[0_0_15px_rgba(34,197,94,0.15)] font-bold",
-        "In Progress": "bg-blue-500/15 text-blue-300 border border-blue-500/40 shadow-[0_0_15px_rgba(59,130,246,0.15)] font-bold",
-        "On Track": "bg-teal-500/15 text-teal-300 border border-teal-500/40 shadow-[0_0_15px_rgba(20,184,166,0.15)] font-bold",
-        "At Risk": "bg-red-500/15 text-red-300 border border-red-500/40 shadow-[0_0_15px_rgba(239,68,68,0.15)] font-bold",
-        "Not Started": "bg-gray-500/15 text-gray-200 border border-gray-500/40 shadow-[0_0_15px_rgba(156,163,175,0.1)] font-bold",
-        "On Hold": "bg-amber-500/15 text-amber-300 border border-amber-500/40 shadow-[0_0_15px_rgba(245,158,11,0.15)] font-bold"
     };
 
     const priorities = ["Low", "Medium", "High", "Critical"];
@@ -336,213 +336,156 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
                 <>
                     {viewMode === 'grid' ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 pb-14">
-                            {goals.map((goal) => (
-                                <div
-                                    key={goal._id}
-                                    onClick={() => navigate(`/app/goals/${goal._id}`)}
-                                    className={`group relative hover:bg-[#121212] border hover:border-zinc-700 rounded-2xl p-4 md:p-6 cursor-pointer transition-all duration-700 hover:shadow-lg overflow-hidden ${goal.isNew ? 'bg-purple-900/10 border-purple-500 shadow-[0_0_30px_rgba(168,85,247,0.4)]' : 'bg-[#0a0a0a] border-[#212121]'}`}
-                                >
-                                    <div className="absolute top-0 right-0 w-32 h-32 bg-white/[0.02] rounded-full blur-3xl group-hover:bg-white/[0.05] transition-colors pointer-events-none" />
+                            {goals.map((goal) => {
+                                const theme = getColorTheme(goal._id);
 
-                                    <div className="relative z-10 flex flex-col h-full">
-                                        <div className="flex justify-between items-start mb-4">
-                                            <span className={`px-3 py-1 rounded-xl text-xs font-bold ${statusColors[goal.status] || statusColors["Not Started"]}`}>
-                                                {goal.status}
-                                            </span>
-                                            <div className="flex items-center gap-2 flex-wrap">
-                                                {goal.sourceIssueId && (
-                                                    <span
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            navigate('/app/projects', { state: { teamId: goal.sourceTeamId, issueId: goal.sourceIssueId } });
-                                                        }}
-                                                        title="Linked to TeamOS Issue — Click to view in TeamOS"
-                                                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black border border-[#212121] text-[11px] text-zinc-300 font-medium whitespace-nowrap hover:border-zinc-600 hover:bg-[#212121] transition-all cursor-pointer shadow-sm z-20"
-                                                    >
-                                                        <svg className="w-3.5 h-3.5 text-zinc-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                                                        </svg>
-                                                        <span>TeamOS Issue</span>
-                                                    </span>
-                                                )}
-                                                {goal.category && (
-                                                    <span className="text-[11px] font-semibold text-zinc-300 bg-black border border-[#212121] px-2.5 py-1 rounded-lg flex items-center gap-1">
-                                                        <Folder className="w-3 h-3 text-zinc-400" />
-                                                        {goal.category}
-                                                    </span>
-                                                )}
-                                                {goal.priority === 'Critical' && (
-                                                    <span title="Critical Priority" className="flex h-3 w-3 relative">
-                                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                                                        <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
-                                                    </span>
-                                                )}
+                                return (
+                                    <div
+                                        key={goal._id}
+                                        onClick={() => navigate(`/app/goals/${goal._id}`)}
+                                        className="flex flex-col bg-white rounded-[32px] cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl border border-gray-200 p-2 group"
+                                    >
+                                        {/* Inner Colored Top Section */}
+                                        <div className={`${theme.topBg} p-6 flex-1 flex flex-col rounded-[24px]`}>
+                                            {/* Status Badge & Icon */}
+                                            <div className="flex justify-between items-start mb-8">
+                                                <div className="bg-white text-black text-[14px] font-bold px-4 py-2 rounded-full shadow-sm flex items-center gap-2">
+                                                    <span className="w-2 h-2 rounded-full bg-black/80" />
+                                                    {goal.status || 'Not Started'}
+                                                </div>
+                                                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-black hover:bg-gray-50 transition-colors shadow-sm shrink-0">
+                                                    <svg className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" /></svg>
+                                                </div>
+                                            </div>
+
+                                            {/* Category & Title */}
+                                            <div className="flex justify-between items-start gap-4 mb-8">
+                                                <div className="flex-1 min-w-0 pt-1">
+                                                    <p className={`${theme.text} text-[15px] font-semibold mb-2 uppercase tracking-wide flex items-center gap-2`}>
+                                                        {goal.category || 'Goal'}
+                                                        {goal.priority === 'Critical' && (
+                                                            <span title="Critical Priority" className="flex h-2.5 w-2.5 relative ml-1">
+                                                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                                                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                                                            </span>
+                                                        )}
+                                                    </p>
+                                                    <h3 className={`${theme.text} text-[26px] font-bold leading-[1.2] line-clamp-3 pr-2`}>
+                                                        {goal.name}
+                                                    </h3>
+                                                </div>
+                                                <div className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-white shadow-sm border border-black/5 mt-1 relative text-black">
+                                                    <Target size={24} />
+                                                    <div className="absolute inset-0 bg-black opacity-10 pointer-events-none"></div>
+                                                </div>
+                                            </div>
+
+                                            {/* Goal Description block */}
+                                            <div className="mt-auto">
+                                                <p className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-3 rounded-2xl text-[13px] font-medium leading-relaxed bg-transparent line-clamp-2`}>
+                                                    {goal.description || "No description provided."}
+                                                </p>
                                             </div>
                                         </div>
 
-                                        <h3 className="text-xl font-bold text-white mb-2 line-clamp-1 group-hover:text-white transition-colors pr-2">
-                                            {goal.name}
-                                        </h3>
-
-                                        <p className="text-zinc-400 text-sm line-clamp-2 mb-4 flex-1 font-normal min-h-[40px]">
-                                            {goal.description || "No description provided."}
-                                        </p>
-
-                                        {goal.photos && goal.photos.length > 0 && (
-                                            <div className="flex items-center gap-2 mb-4 overflow-x-auto pb-1 scrollbar-none" onClick={e => e.stopPropagation()}>
-                                                {goal.photos.slice(0, 4).map((photo, pIdx) => (
+                                        {/* Bottom Section */}
+                                        <div className="bg-white px-5 py-4 pt-5 pb-5 flex flex-col rounded-b-[24px] gap-4">
+                                            {/* Progress row */}
+                                            <div className="flex flex-col gap-1.5 w-full">
+                                                <div className="flex justify-between text-[13px] font-bold text-gray-800">
+                                                    <span>Progress</span>
+                                                    <span>{goal.progress || 0}%</span>
+                                                </div>
+                                                <div className="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
                                                     <div
-                                                        key={pIdx}
-                                                        onClick={() => setLightboxImage(photo.url)}
-                                                        title="Click to view high-res photo"
-                                                        className="relative group/thumb w-11 h-11 rounded-xl overflow-hidden bg-black border border-[#212121] shrink-0 cursor-pointer hover:border-zinc-500 hover:shadow-md transition-all duration-200"
-                                                    >
-                                                        <img src={photo.url} alt="Goal attachment" className="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-300" />
-                                                        {pIdx === 3 && goal.photos.length > 4 && (
-                                                            <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px] flex items-center justify-center text-[10px] font-bold text-white">
-                                                                +{goal.photos.length - 3}
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                ))}
-                                                <span className="text-[11px] font-semibold text-zinc-500 ml-1 flex items-center gap-1">
-                                                    <Camera className="w-3.5 h-3.5 text-zinc-400" />
-                                                    {goal.photos.length}
-                                                </span>
-                                            </div>
-                                        )}
-
-                                        <div className="mt-auto">
-                                            <div className="flex justify-between text-xs text-zinc-400 mb-2 font-semibold">
-                                                <span>Completion Progress</span>
-                                                <span className="text-white font-bold">{goal.progress || 0}%</span>
-                                            </div>
-                                            <div className="w-full bg-black border border-[#212121] rounded-full h-2 overflow-hidden mb-4">
-                                                <div
-                                                    className="bg-white h-full rounded-full transition-all duration-300"
-                                                    style={{ width: `${Math.min(Math.max(goal.progress || 0, 4), 100)}%` }}
-                                                ></div>
+                                                        className="bg-black h-full rounded-full transition-all duration-300"
+                                                        style={{ width: `${Math.min(Math.max(goal.progress || 0, 4), 100)}%` }}
+                                                    ></div>
+                                                </div>
                                             </div>
 
-                                            <div className="flex justify-between items-center pt-4 border-t border-[#212121]">
-                                                <div className="flex flex-wrap gap-1.5 items-center">
-                                                    <div className="text-xs font-semibold text-zinc-300 flex items-center gap-1.5 bg-black px-2.5 py-1 rounded-lg border border-[#212121]">
-                                                        <Calendar className="w-3.5 h-3.5 text-zinc-400" />
-                                                        {goal.targetDate ? new Date(goal.targetDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'No date'}
+                                            {/* Footer stats */}
+                                            <div className="flex justify-between items-center">
+                                                <div className="flex flex-wrap items-center gap-3 text-gray-500 text-[14px] font-medium">
+                                                    <div className="flex items-center gap-1.5">
+                                                        <Calendar className="w-4 h-4" />
+                                                        <span>{goal.targetDate ? new Date(goal.targetDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'No date'}</span>
                                                     </div>
-                                                    {goal.tags && goal.tags.slice(0, 2).map((tag, idx) => (
-                                                        <span key={idx} className="text-[10px] uppercase font-bold tracking-wider text-zinc-400 bg-black px-2 py-1 rounded-md border border-[#212121]">
-                                                            #{tag}
-                                                        </span>
-                                                    ))}
-                                                    {goal.tags && goal.tags.length > 2 && (
-                                                        <span className="text-[10px] font-semibold text-zinc-400 bg-black px-1.5 py-1 rounded-md border border-[#212121]">+{goal.tags.length - 2}</span>
+                                                    {goal.photos && goal.photos.length > 0 && (
+                                                        <div className="flex items-center gap-1.5 cursor-pointer hover:text-black transition-colors" onClick={(e) => { e.stopPropagation(); setLightboxImage(goal.photos[0]?.url); }}>
+                                                            <Camera className="w-4 h-4" />
+                                                            <span>{goal.photos.length}</span>
+                                                        </div>
                                                     )}
                                                 </div>
-                                                <div className="text-zinc-600 group-hover:text-white transition-colors ml-2">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 12h14m-7-7l7 7l-7 7" /></svg>
-                                                </div>
+                                                
+                                                <button className="bg-[#1a1a1a] text-white font-bold px-6 py-2.5 rounded-full text-[14px] hover:bg-black transition-colors shrink-0">
+                                                    Track
+                                                </button>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     ) : (
                         <div className="flex flex-col gap-3.5 pb-14">
-                            {goals.map((goal) => (
-                                <div
-                                    key={goal._id}
-                                    onClick={() => navigate(`/app/goals/${goal._id}`)}
-                                    className={`group relative hover:bg-[#121212] border hover:border-zinc-700 rounded-2xl px-4 md:px-6 py-4 cursor-pointer transition-all duration-700 hover:shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4 overflow-hidden ${goal.isNew ? 'bg-purple-900/10 border-purple-500 shadow-[0_0_30px_rgba(168,85,247,0.4)]' : 'bg-[#0a0a0a] border-[#212121]'}`}
-                                >
-                                    <div className="absolute top-0 right-0 w-32 h-32 bg-white/[0.02] rounded-full blur-3xl group-hover:bg-white/[0.05] transition-colors pointer-events-none" />
-
-                                    {/* Left section: Status & Title */}
-                                    <div className="flex items-center gap-4 md:w-1/3 min-w-0 relative z-10">
-                                        <span className={`px-3 py-1 rounded-xl text-[11px] font-bold shrink-0 ${statusColors[goal.status] || statusColors["Not Started"]}`}>
-                                            {goal.status}
-                                        </span>
-                                        <div className="min-w-0 flex-1">
-                                            <div className="flex items-center gap-2 flex-wrap">
-                                                <h3 className="text-base font-bold text-white group-hover:text-white transition-colors truncate">
-                                                    {goal.name}
-                                                </h3>
-                                                {goal.sourceIssueId && (
-                                                    <span
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            navigate('/app/projects', { state: { teamId: goal.sourceTeamId, issueId: goal.sourceIssueId } });
-                                                        }}
-                                                        title="Linked to TeamOS Issue — Click to view in TeamOS"
-                                                        className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black border border-[#212121] text-[10px] text-zinc-300 font-medium whitespace-nowrap hover:border-zinc-600 hover:bg-[#212121] transition-all cursor-pointer shadow-sm z-20"
-                                                    >
-                                                        <svg className="w-3 h-3 text-zinc-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                                                        </svg>
-                                                        <span>TeamOS Issue</span>
-                                                    </span>
-                                                )}
-                                                {goal.priority === 'Critical' && (
-                                                    <span className="w-2 h-2 rounded-full bg-red-500 shrink-0" title="Critical Priority"></span>
-                                                )}
+                            {goals.map((goal) => {
+                                const theme = getColorTheme(goal._id);
+                                return (
+                                    <div
+                                        key={goal._id}
+                                        onClick={() => navigate(`/app/goals/${goal._id}`)}
+                                        className="flex flex-col md:flex-row bg-white rounded-[24px] cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border border-gray-200 p-2 group"
+                                    >
+                                        <div className={`${theme.topBg} p-4 md:w-1/3 flex flex-col rounded-[20px]`}>
+                                            <div className="flex justify-between items-start mb-4">
+                                                <div className="bg-white text-black text-[12px] font-bold px-3 py-1.5 rounded-full shadow-sm flex items-center gap-1.5">
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-black/80" />
+                                                    {goal.status || 'Not Started'}
+                                                </div>
+                                                <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-black shrink-0 shadow-sm">
+                                                    <Target size={16} />
+                                                </div>
                                             </div>
-                                            {goal.category && (
-                                                <p className="text-xs text-zinc-400 font-medium truncate mt-0.5 flex items-center gap-1">
-                                                    <Folder className="w-3 h-3 text-zinc-500" /> {goal.category}
-                                                </p>
-                                            )}
+                                            <p className={`${theme.text} text-[13px] font-semibold mb-1 uppercase tracking-wide`}>
+                                                {goal.category || 'Goal'}
+                                            </p>
+                                            <h3 className={`${theme.text} text-[18px] font-bold leading-[1.2] line-clamp-2`}>
+                                                {goal.name}
+                                            </h3>
+                                        </div>
+
+                                        <div className="px-5 py-4 flex-1 flex flex-col justify-between bg-white rounded-r-[24px]">
+                                            <p className="text-gray-600 text-[14px] line-clamp-2 mb-4 font-medium leading-relaxed">
+                                                {goal.description || "No description provided."}
+                                            </p>
+                                            
+                                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-auto">
+                                                <div className="flex flex-col gap-1 w-full sm:max-w-[200px]">
+                                                    <div className="flex justify-between text-[12px] font-bold text-gray-800">
+                                                        <span>Progress</span>
+                                                        <span>{goal.progress || 0}%</span>
+                                                    </div>
+                                                    <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
+                                                        <div className="bg-black h-full rounded-full transition-all duration-300" style={{ width: `${Math.min(Math.max(goal.progress || 0, 4), 100)}%` }}></div>
+                                                    </div>
+                                                </div>
+
+                                                <div className="flex items-center gap-4 justify-between sm:justify-end shrink-0">
+                                                    <div className="flex items-center gap-1.5 text-gray-500 text-[13px] font-medium">
+                                                        <Calendar className="w-4 h-4" />
+                                                        <span>{goal.targetDate ? new Date(goal.targetDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'No date'}</span>
+                                                    </div>
+                                                    <button className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 group-hover:bg-[#1a1a1a] group-hover:text-white transition-colors">
+                                                        <svg className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" /></svg>
+                                                    </button>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-
-                                    {/* Middle section: Crisp info */}
-                                    <div className="flex items-center justify-between md:justify-start gap-6 md:w-1/3 text-sm text-zinc-400 min-w-0 relative z-10">
-                                        <p className="truncate text-zinc-400 text-xs md:text-sm max-w-[240px] xl:max-w-[320px] hidden sm:block">
-                                            {goal.description}
-                                        </p>
-                                        <div className="text-xs font-semibold text-zinc-300 shrink-0 flex items-center gap-1.5 bg-black border border-[#212121] px-3 py-1.5 rounded-xl">
-                                            <Calendar className="w-3.5 h-3.5 text-zinc-400" />
-                                            {goal.targetDate ? new Date(goal.targetDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: '2-digit' }) : 'No date'}
-                                        </div>
-                                        {goal.photos && goal.photos.length > 0 && (
-                                            <div
-                                                onClick={(e) => { e.stopPropagation(); setLightboxImage(goal.photos[0]?.url); }}
-                                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black border border-[#212121] text-zinc-300 text-xs font-semibold cursor-pointer hover:bg-[#212121] transition-all shrink-0"
-                                                title="Click to view photo preview"
-                                            >
-                                                <Camera className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                                                <span>{goal.photos.length} Photo{goal.photos.length > 1 ? 's' : ''}</span>
-                                            </div>
-                                        )}
-                                    </div>
-
-                                    {/* Right section: Progress bar */}
-                                    <div className="flex items-center justify-between md:justify-end gap-6 md:w-1/3 shrink-0 relative z-10">
-                                        <div className="flex flex-col gap-1.5 w-full max-w-[150px]">
-                                            <div className="flex justify-between text-[11px] font-bold">
-                                                <span className="text-zinc-400">Progress</span>
-                                                <span className="text-white">{goal.progress || 0}%</span>
-                                            </div>
-                                            <div className="w-full bg-black border border-[#212121] rounded-full h-1.5 overflow-hidden">
-                                                <div
-                                                    className="bg-white h-full rounded-full"
-                                                    style={{ width: `${Math.min(Math.max(goal.progress || 0, 4), 100)}%` }}
-                                                ></div>
-                                            </div>
-                                        </div>
-
-                                        <span className={`hidden xl:inline-block text-xs font-bold px-3 py-1 rounded-xl ${goal.priority === 'High' || goal.priority === 'Critical' ? 'bg-red-500/20 text-red-400 border border-red-500/20' :
-                                            goal.priority === 'Medium' ? 'bg-blue-500/20 text-blue-400 border border-blue-500/20' : 'bg-black text-zinc-300 border border-[#212121]'
-                                            }`}>
-                                            {goal.priority || 'Low'}
-                                        </span>
-
-                                        <div className="w-9 h-9 rounded-xl bg-black group-hover:bg-white border border-[#212121] text-zinc-400 group-hover:text-black flex items-center justify-center transition-all shrink-0">
-                                            <ChevronRight className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     )}
 

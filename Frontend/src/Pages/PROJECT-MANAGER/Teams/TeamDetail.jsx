@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import { setTeamDetail, removeTeam } from '../../../utils/projectSlice';
@@ -21,7 +21,8 @@ const TeamDetail = ({ teamId, onBack }) => {
     const [membership, setMembership] = useState(cachedDetail?.membership || null);
     const [loading, setLoading] = useState(!cachedDetail?.isFetched);
     const [error, setError] = useState(null);
-    const [activeTab, setActiveTab] = useState('projects');
+    const location = useLocation();
+    const [activeTab, setActiveTab] = useState(location.state?.initialTab || 'projects');
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
     const [deleting, setDeleting] = useState(false);
     const [isArchiveModalOpen, setIsArchiveModalOpen] = useState(false);

@@ -7,7 +7,8 @@ const TeamMemberSchema = new Schema({
   role: { type: String, enum: ['leader', 'admin', 'member'], default: 'member' },
   status: { type: String, enum: ['active', 'removed', 'left'], default: 'active' },
   joinedAt: { type: Date, default: Date.now },
-  invitedBy: { type: Schema.Types.ObjectId, ref: 'Users', default: null }
+  invitedBy: { type: Schema.Types.ObjectId, ref: 'Users', default: null },
+  isPinned: { type: Boolean, default: false }
 }, { timestamps: true });
 
 TeamMemberSchema.index({ teamId: 1, userId: 1 }, { unique: true });

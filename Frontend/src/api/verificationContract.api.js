@@ -22,6 +22,11 @@ export const getCurrentContract = async (teamId, issueId) => {
   return res.data;
 };
 
+export const getGenerationState = async (teamId, issueId) => {
+  const res = await axios.get(`${BASE_URL}/teams/${teamId}/issues/${issueId}/verification-contract/state`, getAuthHeaders());
+  return res.data;
+};
+
 export const getContractVersions = async (teamId, issueId) => {
   const res = await axios.get(`${BASE_URL}/teams/${teamId}/issues/${issueId}/verification-contract/versions`, getAuthHeaders());
   return res.data;

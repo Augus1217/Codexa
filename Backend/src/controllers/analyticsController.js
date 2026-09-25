@@ -231,10 +231,56 @@ async function getContributionTrend(req, res) {
   }
 }
 
+async function getVerificationActivity(req, res) {
+  try {
+    const { teamId } = req.params;
+    const limit = Number(req.query.limit) || 20;
+
+    const results = await require("../models/verificationResult").aggregate([
+      {
+        $lookup: {
+          from: "issues",
+          localField: "issueId",
+          foreignField: "_id",
+          as: "issue"
+        }
+      },
+      { $unwind: "$issue" },
+      { $match: { "issue.teamId": new mongoose.Types.ObjectId(teamId) } },
+      { $sort: { createdAt: -1 } },
+      { $limit: limit },
+      {
+        $project: {
+          _id: 1,
+          verificationRunId: 1,
+          status: 1,
+          verdict: 1,
+          confidence: 1,
+          summary: 1,
+          humanReviewRequired: 1,
+          pipelineDurationMs: 1,
+          createdAt: 1,
+          "issue._id": 1,
+          "issue.title": 1,
+          "qualityMetrics.claimant_skeptic_agreement_rate": 1,
+          "qualityMetrics.agent_failure_count": 1,
+          humanReviewDecision: 1,
+          finalStatus: 1
+        }
+      }
+    ]);
+
+    res.json({ results });
+  } catch (err) {
+    return handleRouteError(err, res);
+  }
+}
+
 module.exports = {
   getCompletionRate,
   getAssignmentSplit,
   getIdleMembers,
   getProjectBreakdown,
-  getContributionTrend
+  getContributionTrend,
+  getVerificationActivity
 };

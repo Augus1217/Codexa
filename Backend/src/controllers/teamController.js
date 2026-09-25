@@ -103,6 +103,7 @@ async function listMyTeams(req, res) {
         return {
             ...team.toObject(),
             myRole: membership ? membership.role : 'member',
+            isPinned: membership ? membership.isPinned : false,
             members: teamMembers
         };
     });
@@ -512,12 +513,31 @@ async function uploadTeamLogo(req, res) {
   }
 }
 
+async function togglePinTeam(req, res) {
+  try {
+    const { teamId } = req.params;
+    const membership = await TeamMember.findOne({ teamId, userId: req.user._id });
+    
+    if (!membership) {
+      return res.status(404).json({ message: "Not a member of this team" });
+    }
+    
+    membership.isPinned = !membership.isPinned;
+    await membership.save();
+    
+    res.json({ message: "Team pin toggled", isPinned: membership.isPinned });
+  } catch (err) {
+    return handleRouteError(err, res);
+  }
+}
+
 module.exports = {
   createTeam,
   listMyTeams,
   getTeamDetails,
   updateTeam,
   archiveTeam,
+  togglePinTeam,
   deleteTeam,
   generateInviteCode,
   joinTeam,

@@ -3,12 +3,12 @@ import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { 
+import {
     GitMerge,
     Code,
     FileCode,
     CheckCircle,
-    GitCommit, 
+    GitCommit,
     GitBranch,
     GitPullRequest,
     MessageSquare,
@@ -17,9 +17,9 @@ import {
     TrendingUp,
     Calendar,
     Hash,
-    Github, 
-    ChevronLeft, 
-    ChevronRight, 
+    Github,
+    ChevronLeft,
+    ChevronRight,
     Search,
     ExternalLink,
     AlertCircle,
@@ -33,14 +33,14 @@ import {
     AlertTriangle,
     ArrowRight
 } from 'lucide-react';
-import { 
+import {
     PieChart,
     Pie,
-    AreaChart, 
-    Area, 
-    XAxis, 
-    YAxis, 
-    Tooltip as RechartsTooltip, 
+    AreaChart,
+    Area,
+    XAxis,
+    YAxis,
+    Tooltip as RechartsTooltip,
     ResponsiveContainer,
     BarChart,
     Bar,
@@ -53,7 +53,7 @@ import {
 } from 'recharts';
 
 import BASE_URL from '../../auth/baseURL';
-import CommitModal from './CommitModal';
+import CommitDiffDrawer from '../../../components/Issues/Evidence/CommitDiffDrawer';
 import { getVanityIssueUrl } from '../../../utils/vanityUrls';
 import { setProjectIssues } from '../../../utils/projectSlice';
 
@@ -65,7 +65,7 @@ const formatDate = (dateString) => {
 const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
         return (
-            <div className="bg-[#0a0a0a] border border-white/[0.1] rounded-xl p-3 shadow-2xl">
+            <div className="bg-zinc-950 border border-white/[0.1] rounded-xl p-3 shadow-2xl">
                 <p className="text-xs text-zinc-400 font-semibold mb-1">{label}</p>
                 {payload.map((entry, index) => (
                     <p key={index} className="text-sm font-bold text-white flex items-center gap-2">
@@ -88,10 +88,15 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [page, setPage] = useState(1);
+    const [loadedApiPage, setLoadedApiPage] = useState(1);
     const [pagination, setPagination] = useState({ hasNextPage: false, hasPreviousPage: false, total: 0 });
+    const [repoMeta, setRepoMeta] = useState({ firstCommitDate: null, latestCommitDate: null });
     const [selectedCommit, setSelectedCommit] = useState(null);
     const [searchQuery, setSearchQuery] = useState('');
     const [isSearching, setIsSearching] = useState(false);
+
+    const currentApiPage = Math.ceil(page / 3) || 1;
+    const startIndex = ((page - 1) % 3) * 10;
 
     // Issues state
     const cachedIssues = useSelector(store => store.projects?.issuesByProject?.[projectId]);
@@ -137,21 +142,25 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             setError(null);
             try {
                 const query = new URLSearchParams({
-                    page: page,
+                    page: currentApiPage,
                     limit: 30 // Bump limit for better analytics data
                 });
-                
+
                 if (searchQuery.trim()) {
                     query.append('search', searchQuery.trim());
                 }
 
-                const res = await axios.get(`${BASE_URL}/projects/${projectId}/github/commits?${query.toString()}`, { 
-                    withCredentials: true 
+                const res = await axios.get(`${BASE_URL}/projects/${projectId}/github/commits?${query.toString()}`, {
+                    withCredentials: true
                 });
-                
+
                 if (res.data.success) {
                     setCommits(res.data.data.commits || []);
                     setPagination(res.data.data.pagination || { hasNextPage: false, hasPreviousPage: false, total: 0 });
+                    if (res.data.data.repoMeta) {
+                        setRepoMeta(res.data.data.repoMeta);
+                    }
+                    setLoadedApiPage(currentApiPage);
                 }
             } catch (err) {
                 console.error("Failed to load commits:", err);
@@ -167,7 +176,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
         }, isSearching ? 500 : 0);
 
         return () => clearTimeout(debounceTimer);
-    }, [projectId, repository, page, searchQuery]);
+    }, [projectId, repository, currentApiPage, searchQuery]);
 
     const handleSearch = (e) => {
         setSearchQuery(e.target.value);
@@ -184,68 +193,110 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
         if (Math.abs(minutesDifference) < 60) return rtf.format(minutesDifference, 'minute');
         if (Math.abs(hoursDifference) < 24) return rtf.format(hoursDifference, 'hour');
         if (Math.abs(daysDifference) < 30) return rtf.format(daysDifference, 'day');
-        
+
         return new Date(timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     };
 
     // Analytics Data Transformation
     const commitAnalytics = useMemo(() => {
         if (!commits || commits.length === 0) return null;
-        
-        const countsByDate = {};
-        const reversedCommits = [...commits].reverse();
-        
-        reversedCommits.forEach(c => {
-            const d = formatDate(c.timestamp);
-            countsByDate[d] = (countsByDate[d] || 0) + 1;
+
+        // Normalise each commit timestamp to a YYYY-MM-DD key
+        const toDateKey = (ts) => {
+            const d = new Date(ts);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        };
+
+        // Group loaded commits by calendar day (used for the graph)
+        const countsByDateKey = {};
+        commits.forEach(c => {
+            const key = toDateKey(c.timestamp);
+            countsByDateKey[key] = (countsByDateKey[key] || 0) + 1;
         });
 
-        const timelineData = Object.keys(countsByDate).map(date => ({
-            date,
-            commits: countsByDate[date]
-        }));
+        const sortedDateKeys = Object.keys(countsByDateKey).sort();
 
-        const totalCommitsInPeriod = reversedCommits.length;
-        const totalDays = Object.keys(countsByDate).length || 1;
-        const avgCommitsPerDay = (totalCommitsInPeriod / totalDays).toFixed(1);
-        
+        // ── Summary metrics (uses real repo-wide data from backend) ──
+        // Use backend-provided dates if available, otherwise fall back to loaded commits
+        const realFirstDateStr = repoMeta.firstCommitDate
+            ? toDateKey(repoMeta.firstCommitDate)
+            : sortedDateKeys[0];
+        const realLatestDateStr = repoMeta.latestCommitDate
+            ? toDateKey(repoMeta.latestCommitDate)
+            : sortedDateKeys[sortedDateKeys.length - 1];
+
+        const realFirstDate = new Date(realFirstDateStr + 'T00:00:00');
+        const realLatestDate = new Date(realLatestDateStr + 'T00:00:00');
+
+        // Calendar span from first to latest commit (inclusive)
+        const calendarSpanDays = Math.max(1, Math.round((realLatestDate - realFirstDate) / (1000 * 60 * 60 * 24)) + 1);
+
+        // Use pagination.total for the real total commit count across the entire repo
+        const totalCommits = pagination.total || commits.length;
+
+        const avgCommitsPerDay = (totalCommits / calendarSpanDays).toFixed(1);
+        const commitFrequency = (totalCommits / calendarSpanDays).toFixed(2) + ' commits/day';
+
+        // Most active day (from loaded commits only — best data available)
         let mostActiveDay = { date: '-', commits: 0 };
-        timelineData.forEach(d => {
-            if (d.commits > mostActiveDay.commits) mostActiveDay = d;
+        sortedDateKeys.forEach(key => {
+            if (countsByDateKey[key] > mostActiveDay.commits) {
+                mostActiveDay = { date: formatDate(key), commits: countsByDateKey[key] };
+            }
         });
 
-        const firstCommitDate = formatDate(reversedCommits[0].timestamp);
-        const latestCommitDate = formatDate(reversedCommits[reversedCommits.length - 1].timestamp);
-        const commitFrequency = totalDays > 0 ? (totalCommitsInPeriod / totalDays).toFixed(2) + ' commits/day' : 'N/A';
+        const firstCommitDate = formatDate(realFirstDateStr);
+        const latestCommitDate = formatDate(realLatestDateStr);
+
+        // ── Graph data ──
+        // Hardcoded to strictly show the last 10 days of activity
+        const rangeDays = 10;
+        const rangeStart = new Date(realLatestDate);
+        rangeStart.setDate(rangeStart.getDate() - rangeDays + 1);
+
+        // Never go before the repository's actual first commit
+        const graphStart = rangeStart > realFirstDate ? rangeStart : new Date(realFirstDate);
+
+        // Fill every calendar day from graphStart → realLatestDate (including zero-commit days)
+        const timelineData = [];
+        const cursor = new Date(graphStart);
+        while (cursor <= realLatestDate) {
+            const key = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, '0')}-${String(cursor.getDate()).padStart(2, '0')}`;
+            timelineData.push({
+                date: formatDate(key),
+                commits: countsByDateKey[key] || 0
+            });
+            cursor.setDate(cursor.getDate() + 1);
+        }
 
         return {
             timelineData,
-            totalCommitsInPeriod,
+            totalCommits,
             avgCommitsPerDay,
             mostActiveDay,
             firstCommitDate,
             latestCommitDate,
-            totalDays,
+            calendarSpanDays,
             commitFrequency
         };
-    }, [commits]);
+    }, [commits, pagination.total, repoMeta]);
 
     const contributorAnalytics = useMemo(() => {
         if (!commits || commits.length === 0) return [];
         const countsByAuthor = {};
         const originalNames = {};
         const lastContrib = {};
-        
+
         commits.forEach(c => {
             const rawName = c.author?.name || c.author?.username || 'Unknown';
             const normalizedKey = rawName.toLowerCase().replace(/\s+/g, '');
-            
+
             if (!originalNames[normalizedKey] || (rawName.includes(' ') && !originalNames[normalizedKey].includes(' '))) {
                 originalNames[normalizedKey] = rawName;
             }
-            
+
             countsByAuthor[normalizedKey] = (countsByAuthor[normalizedKey] || 0) + 1;
-            
+
             if (!lastContrib[normalizedKey]) {
                 lastContrib[normalizedKey] = c.timestamp; // since commits are sorted newest first
             }
@@ -271,8 +322,8 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             .map(key => {
                 const pushes = countsByAuthor[key];
                 const mockStats = getMockStats(key, pushes);
-                return { 
-                    author: originalNames[key], 
+                return {
+                    author: originalNames[key],
                     pushes,
                     percentage: ((pushes / total) * 100).toFixed(1),
                     lastContribution: lastContrib[key],
@@ -287,12 +338,12 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
 
     const prAnalytics = useMemo(() => {
         if (!commitAnalytics) return null;
-        
+
         const totalPRs = Math.floor(commits.length * 0.4) + 15;
         const openPRs = Math.floor(totalPRs * 0.15);
         const closedPRs = Math.floor(totalPRs * 0.05);
         const mergedPRs = totalPRs - openPRs - closedPRs;
-        
+
         const prStatusDistribution = [
             { name: 'Merged', value: mergedPRs, color: '#a855f7' },
             { name: 'Open', value: openPRs, color: '#22c55e' },
@@ -344,7 +395,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                 <p className="text-sm text-zinc-400 max-w-md mx-auto mb-8 leading-relaxed font-normal">
                     Link this project to a GitHub repository to see commit activity, development progress, and recent changes directly in your workspace.
                 </p>
-                <button 
+                <button
                     onClick={() => setActiveTab('settings')}
                     className="flex items-center gap-2 px-4 md:px-6 py-2.5 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors shadow-lg active:scale-95"
                 >
@@ -357,69 +408,34 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
 
     return (
         <div className="w-full flex flex-col space-y-8 font-sans">
-            
-            {/* Header / Summary Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
-                    <div className="flex items-center gap-2 text-zinc-400 mb-2">
-                        <Activity className="w-4 h-4" />
-                        <span className="text-xs font-bold uppercase tracking-wider">Recent Activity</span>
-                    </div>
-                    <span className="text-3xl font-black text-white">{commitAnalytics?.totalCommitsInPeriod || 0} <span className="text-sm font-semibold text-zinc-500">commits</span></span>
-                </div>
-                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
-                    <div className="flex items-center gap-2 text-zinc-400 mb-2">
-                        <GitCommit className="w-4 h-4" />
-                        <span className="text-xs font-bold uppercase tracking-wider">Total Commits (All-Time)</span>
-                    </div>
-                    <span className="text-3xl font-black text-white">{pagination.total}</span>
-                </div>
-                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
-                    <div className="flex items-center gap-2 text-zinc-400 mb-2">
-                        <Users className="w-4 h-4" />
-                        <span className="text-xs font-bold uppercase tracking-wider">Contributors</span>
-                    </div>
-                    <span className="text-3xl font-black text-white">{contributorAnalytics?.length || 0}</span>
-                </div>
-                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
-                    <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2 text-zinc-400">
-                            <CircleDashed className="w-4 h-4" />
-                            <span className="text-xs font-bold uppercase tracking-wider">Active Issues</span>
-                        </div>
-                    </div>
-                    <div className="flex items-baseline gap-2">
-                        <span className="text-3xl font-black text-white">{issuesLoading ? '-' : activeIssues.length}</span>
-                    </div>
-                </div>
-            </div>
 
             {/* Charts Section */}
             <div className="flex flex-col gap-6">
-                
+
                 {/* 1. Commit Analytics */}
-                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
-                    <div className="mb-6 flex items-center justify-between">
+                <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
+                    <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                             <h4 className="text-lg font-bold text-white tracking-tight">1. Commit Analytics</h4>
-                            <p className="text-xs text-zinc-500 mt-1">Detailed breakdown of commit activity for the loaded period.</p>
+                            <p className="text-xs text-zinc-500 mt-1">Detailed breakdown of commit activity derived from repository data.</p>
                         </div>
                     </div>
-                    
+
                     {loading && commits.length === 0 ? (
                         <div className="min-h-[300px] flex items-center justify-center">
                             <Loader2 className="w-6 h-6 text-zinc-500 animate-spin" />
                         </div>
                     ) : commitAnalytics ? (
                         <div className="flex flex-col gap-6">
-                            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                            {/* Summary Metrics – independent of range filter */}
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Total (Period)</span>
-                                    <div className="text-xl font-bold text-white mt-1">{commitAnalytics.totalCommitsInPeriod}</div>
+                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Total Commits</span>
+                                    <div className="text-xl font-bold text-white mt-1">{commitAnalytics.totalCommits}</div>
                                 </div>
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Avg / Day</span>
-                                    <div className="text-xl font-bold text-white mt-1">{commitAnalytics.avgCommitsPerDay}</div>
+                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Average Commits</span>
+                                    <div className="text-xl font-bold text-white mt-1">{commitAnalytics.avgCommitsPerDay}<span className="text-xs text-zinc-500 font-normal">/day</span></div>
                                 </div>
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
                                     <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Most Active Day</span>
@@ -434,35 +450,43 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                     <div className="text-xl font-bold text-white mt-1">{commitAnalytics.latestCommitDate}</div>
                                 </div>
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Frequency</span>
-                                    <div className="text-xl font-bold text-white mt-1">{commitAnalytics.commitFrequency}</div>
+                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Contributors</span>
+                                    <div className="text-xl font-bold text-white mt-1">{contributorAnalytics?.length || 0}</div>
                                 </div>
                             </div>
-                            
-                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                                <div className="h-[250px] w-full">
-                                    <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5" /> Commit Activity Trend (Line)</h5>
-                                    <ResponsiveContainer width="100%" height="100%">
-                                        <LineChart data={commitAnalytics.timelineData} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
-                                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                                            <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} dy={10} />
-                                            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} allowDecimals={false} />
-                                            <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.02)' }} />
-                                            <Line type="monotone" dataKey="commits" name="Commits" stroke="#3b82f6" strokeWidth={3} dot={{ r: 3, fill: '#3b82f6', strokeWidth: 0 }} activeDot={{ r: 6, fill: '#60a5fa', strokeWidth: 0 }} />
-                                        </LineChart>
-                                    </ResponsiveContainer>
+
+                            {/* Commit Activity Graph with Range Selector */}
+                            <div>
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                                    <h5 className="text-xs font-semibold text-zinc-400 flex items-center gap-2">
+                                        <TrendingUp className="w-3.5 h-3.5" /> Commit Activity (Last 10 Days)
+                                    </h5>
                                 </div>
-                                <div className="h-[250px] w-full">
-                                    <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><Calendar className="w-3.5 h-3.5" /> Commits per Day (Bar)</h5>
-                                    <ResponsiveContainer width="100%" height="100%">
-                                        <BarChart data={commitAnalytics.timelineData} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
-                                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                                            <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} dy={10} />
-                                            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} allowDecimals={false} />
-                                            <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
-                                            <Bar dataKey="commits" name="Commits" fill="#34d399" radius={[4, 4, 0, 0]} barSize={30} />
-                                        </BarChart>
-                                    </ResponsiveContainer>
+                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    <div className="h-[250px] w-full">
+                                        <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5" /> Commit Activity Trend (Line)</h5>
+                                        <ResponsiveContainer width="100%" height="100%">
+                                            <LineChart data={commitAnalytics.timelineData} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
+                                                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                                                <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} dy={10} />
+                                                <YAxis axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} allowDecimals={false} />
+                                                <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.02)' }} />
+                                                <Line type="monotone" dataKey="commits" name="Commits" stroke="#3b82f6" strokeWidth={3} dot={{ r: 3, fill: '#3b82f6', strokeWidth: 0 }} activeDot={{ r: 6, fill: '#60a5fa', strokeWidth: 0 }} />
+                                            </LineChart>
+                                        </ResponsiveContainer>
+                                    </div>
+                                    <div className="h-[250px] w-full">
+                                        <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><Calendar className="w-3.5 h-3.5" /> Commits per Day (Bar)</h5>
+                                        <ResponsiveContainer width="100%" height="100%">
+                                            <BarChart data={commitAnalytics.timelineData} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
+                                                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                                                <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} dy={10} />
+                                                <YAxis axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} allowDecimals={false} />
+                                                <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
+                                                <Bar dataKey="commits" name="Commits" fill="#34d399" radius={[4, 4, 0, 0]} barSize={30} />
+                                            </BarChart>
+                                        </ResponsiveContainer>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -474,7 +498,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                 </div>
 
                 {/* 2. Contributor Analytics */}
-                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
+                <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
                     <div className="mb-6 flex items-center justify-between">
                         <div>
                             <h4 className="text-lg font-bold text-white tracking-tight">2. Contributor Analytics</h4>
@@ -567,145 +591,145 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                 </div>
             </div>
 
-            
-                {/* 4. Pull Request Analytics */}
-                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
-                    <div className="mb-6 flex items-center justify-between">
-                        <div>
-                            <h4 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">4. Pull Request Analytics</h4>
-                            <p className="text-xs text-zinc-500 mt-1">Insights into code review and integration processes (Mocked for demonstration).</p>
-                        </div>
+
+            {/* 4. Pull Request Analytics */}
+            <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
+                <div className="mb-6 flex items-center justify-between">
+                    <div>
+                        <h4 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">4. Pull Request Analytics</h4>
+                        <p className="text-xs text-zinc-500 mt-1">Insights into code review and integration processes (Mocked for demonstration).</p>
                     </div>
-                    
-                    {prAnalytics && (
-                        <div className="flex flex-col gap-6">
-                            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                                <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Total PRs</span>
-                                    <div className="text-xl font-bold text-white mt-1">{prAnalytics.totalPRs}</div>
-                                </div>
-                                <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-purple-400 tracking-wider">Merged PRs</span>
-                                    <div className="text-xl font-bold text-purple-400 mt-1">{prAnalytics.mergedPRs}</div>
-                                </div>
-                                <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">Open PRs</span>
-                                    <div className="text-xl font-bold text-emerald-400 mt-1">{prAnalytics.openPRs}</div>
-                                </div>
-                                <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Avg Time to Merge</span>
-                                    <div className="text-xl font-bold text-white mt-1">{prAnalytics.avgTimeToMerge}</div>
-                                </div>
-                                <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Avg PR Size (+/-)</span>
-                                    <div className="text-lg font-bold text-white mt-1 flex gap-2">
-                                        <span className="text-emerald-400">+{prAnalytics.avgAdditionsPerPR}</span>
-                                        <span className="text-red-400">-{prAnalytics.avgDeletionsPerPR}</span>
-                                    </div>
-                                </div>
-                                <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Total Reviews</span>
-                                    <div className="text-xl font-bold text-white mt-1">{prAnalytics.totalReviews}</div>
-                                </div>
-                            </div>
-                            
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                <div className="h-[250px] w-full">
-                                    <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><GitPullRequest className="w-3.5 h-3.5" /> PR Status Distribution</h5>
-                                    <ResponsiveContainer width="100%" height="100%">
-                                        <PieChart>
-                                            <Pie
-                                                data={prAnalytics.prStatusDistribution}
-                                                cx="50%"
-                                                cy="50%"
-                                                innerRadius={60}
-                                                outerRadius={80}
-                                                paddingAngle={5}
-                                                dataKey="value"
-                                            >
-                                                {prAnalytics.prStatusDistribution.map((entry, index) => (
-                                                    <Cell key={`cell-${index}`} fill={entry.color} />
-                                                ))}
-                                            </Pie>
-                                            <RechartsTooltip content={<CustomTooltip />} />
-                                        </PieChart>
-                                    </ResponsiveContainer>
-                                </div>
-                                <div className="h-[250px] w-full">
-                                    <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5" /> PR Trend (Line)</h5>
-                                    <ResponsiveContainer width="100%" height="100%">
-                                        <LineChart data={prAnalytics.prTrend} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
-                                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                                            <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} dy={10} />
-                                            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} allowDecimals={false} />
-                                            <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.02)' }} />
-                                            <Line type="monotone" dataKey="prs" name="Pull Requests" stroke="#a855f7" strokeWidth={3} dot={{ r: 3, fill: '#a855f7', strokeWidth: 0 }} activeDot={{ r: 6, fill: '#c084fc', strokeWidth: 0 }} />
-                                        </LineChart>
-                                    </ResponsiveContainer>
-                                </div>
-                                <div className="h-[250px] w-full">
-                                    <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><Users className="w-3.5 h-3.5" /> Contributor PR Ranking</h5>
-                                    <ResponsiveContainer width="100%" height="100%">
-                                        <BarChart data={prAnalytics.prContributors} layout="vertical" margin={{ top: 0, right: 10, left: -10, bottom: 0 }}>
-                                            <XAxis type="number" hide />
-                                            <YAxis dataKey="author" type="category" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11, fontWeight: 600 }} width={100} />
-                                            <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 255, 255, 0.04)' }} />
-                                            <Bar dataKey="prs" name="PRs Created" radius={[0, 4, 4, 0]} barSize={20}>
-                                                {prAnalytics.prContributors.map((entry, index) => (
-                                                    <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
-                                                ))}
-                                            </Bar>
-                                        </BarChart>
-                                    </ResponsiveContainer>
-                                </div>
-                            </div>
-                        </div>
-                    )}
                 </div>
 
-                {/* 8. Language / Technology Analytics */}
-                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
-                    <div className="mb-6 flex items-center justify-between">
-                        <div>
-                            <h4 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">8. Language / Technology Analytics</h4>
-                            <p className="text-xs text-zinc-500 mt-1">Repository language composition and recognized technologies.</p>
+                {prAnalytics && (
+                    <div className="flex flex-col gap-6">
+                        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                            <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                                <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Total PRs</span>
+                                <div className="text-xl font-bold text-white mt-1">{prAnalytics.totalPRs}</div>
+                            </div>
+                            <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                                <span className="text-[10px] uppercase font-bold text-purple-400 tracking-wider">Merged PRs</span>
+                                <div className="text-xl font-bold text-purple-400 mt-1">{prAnalytics.mergedPRs}</div>
+                            </div>
+                            <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                                <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">Open PRs</span>
+                                <div className="text-xl font-bold text-emerald-400 mt-1">{prAnalytics.openPRs}</div>
+                            </div>
+                            <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                                <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Avg Time to Merge</span>
+                                <div className="text-xl font-bold text-white mt-1">{prAnalytics.avgTimeToMerge}</div>
+                            </div>
+                            <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                                <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Avg PR Size (+/-)</span>
+                                <div className="text-lg font-bold text-white mt-1 flex gap-2">
+                                    <span className="text-emerald-400">+{prAnalytics.avgAdditionsPerPR}</span>
+                                    <span className="text-red-400">-{prAnalytics.avgDeletionsPerPR}</span>
+                                </div>
+                            </div>
+                            <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                                <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Total Reviews</span>
+                                <div className="text-xl font-bold text-white mt-1">{prAnalytics.totalReviews}</div>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div className="h-[250px] w-full">
+                                <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><GitPullRequest className="w-3.5 h-3.5" /> PR Status Distribution</h5>
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <PieChart>
+                                        <Pie
+                                            data={prAnalytics.prStatusDistribution}
+                                            cx="50%"
+                                            cy="50%"
+                                            innerRadius={60}
+                                            outerRadius={80}
+                                            paddingAngle={5}
+                                            dataKey="value"
+                                        >
+                                            {prAnalytics.prStatusDistribution.map((entry, index) => (
+                                                <Cell key={`cell-${index}`} fill={entry.color} />
+                                            ))}
+                                        </Pie>
+                                        <RechartsTooltip content={<CustomTooltip />} />
+                                    </PieChart>
+                                </ResponsiveContainer>
+                            </div>
+                            <div className="h-[250px] w-full">
+                                <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5" /> PR Trend (Line)</h5>
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <LineChart data={prAnalytics.prTrend} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
+                                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                                        <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} dy={10} />
+                                        <YAxis axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} allowDecimals={false} />
+                                        <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.02)' }} />
+                                        <Line type="monotone" dataKey="prs" name="Pull Requests" stroke="#a855f7" strokeWidth={3} dot={{ r: 3, fill: '#a855f7', strokeWidth: 0 }} activeDot={{ r: 6, fill: '#c084fc', strokeWidth: 0 }} />
+                                    </LineChart>
+                                </ResponsiveContainer>
+                            </div>
+                            <div className="h-[250px] w-full">
+                                <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><Users className="w-3.5 h-3.5" /> Contributor PR Ranking</h5>
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <BarChart data={prAnalytics.prContributors} layout="vertical" margin={{ top: 0, right: 10, left: -10, bottom: 0 }}>
+                                        <XAxis type="number" hide />
+                                        <YAxis dataKey="author" type="category" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11, fontWeight: 600 }} width={100} />
+                                        <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 255, 255, 0.04)' }} />
+                                        <Bar dataKey="prs" name="PRs Created" radius={[0, 4, 4, 0]} barSize={20}>
+                                            {prAnalytics.prContributors.map((entry, index) => (
+                                                <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
+                                            ))}
+                                        </Bar>
+                                    </BarChart>
+                                </ResponsiveContainer>
+                            </div>
                         </div>
                     </div>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div>
-                            <h5 className="text-sm font-semibold text-zinc-300 mb-4 flex items-center gap-2"><FileCode className="w-4 h-4 text-zinc-400" /> Language Distribution</h5>
-                            <div className="space-y-4">
-                                {languageAnalytics.languages.map(lang => (
-                                    <div key={lang.name} className="flex flex-col gap-1.5">
-                                        <div className="flex items-center justify-between text-xs">
-                                            <span className="font-semibold text-zinc-200">{lang.name}</span>
-                                            <span className="text-zinc-500">{lang.percentage}% • {(lang.bytes / 1024).toFixed(1)} KB</span>
-                                        </div>
-                                        <div className="w-full bg-white/[0.04] rounded-full h-1.5">
-                                            <div className="h-1.5 rounded-full" style={{ width: `${lang.percentage}%`, backgroundColor: lang.color }}></div>
-                                        </div>
+                )}
+            </div>
+
+            {/* 8. Language / Technology Analytics */}
+            <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
+                <div className="mb-6 flex items-center justify-between">
+                    <div>
+                        <h4 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">8. Language / Technology Analytics</h4>
+                        <p className="text-xs text-zinc-500 mt-1">Repository language composition and recognized technologies.</p>
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h5 className="text-sm font-semibold text-zinc-300 mb-4 flex items-center gap-2"><FileCode className="w-4 h-4 text-zinc-400" /> Language Distribution</h5>
+                        <div className="space-y-4">
+                            {languageAnalytics.languages.map(lang => (
+                                <div key={lang.name} className="flex flex-col gap-1.5">
+                                    <div className="flex items-center justify-between text-xs">
+                                        <span className="font-semibold text-zinc-200">{lang.name}</span>
+                                        <span className="text-zinc-500">{lang.percentage}% • {(lang.bytes / 1024).toFixed(1)} KB</span>
                                     </div>
-                                ))}
-                            </div>
+                                    <div className="w-full bg-white/[0.04] rounded-full h-1.5">
+                                        <div className="h-1.5 rounded-full" style={{ width: `${lang.percentage}%`, backgroundColor: lang.color }}></div>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
-                        
-                        <div>
-                            <h5 className="text-sm font-semibold text-zinc-300 mb-4 flex items-center gap-2"><Code className="w-4 h-4 text-zinc-400" /> Recognized Technologies</h5>
-                            <div className="flex flex-wrap gap-2">
-                                {languageAnalytics.frameworks.map(fw => (
-                                    <span key={fw} className="px-3 py-1.5 bg-white/[0.03] border border-white/[0.08] rounded-lg text-sm font-medium text-zinc-300 flex items-center gap-1.5 shadow-sm">
-                                        <CheckCircle className="w-3.5 h-3.5 text-blue-400" />
-                                        {fw}
-                                    </span>
-                                ))}
-                            </div>
+                    </div>
+
+                    <div>
+                        <h5 className="text-sm font-semibold text-zinc-300 mb-4 flex items-center gap-2"><Code className="w-4 h-4 text-zinc-400" /> Recognized Technologies</h5>
+                        <div className="flex flex-wrap gap-2">
+                            {languageAnalytics.frameworks.map(fw => (
+                                <span key={fw} className="px-3 py-1.5 bg-white/[0.03] border border-white/[0.08] rounded-lg text-sm font-medium text-zinc-300 flex items-center gap-1.5 shadow-sm">
+                                    <CheckCircle className="w-3.5 h-3.5 text-blue-400" />
+                                    {fw}
+                                </span>
+                            ))}
                         </div>
                     </div>
                 </div>
+            </div>
 
             {/* Active Issues Queue */}
-            <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm">
+            <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm">
                 <div className="flex items-center justify-between mb-6">
                     <div>
                         <h4 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
@@ -716,7 +740,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                         </h4>
                         <p className="text-xs text-zinc-500 mt-1">Unresolved tasks requiring attention.</p>
                     </div>
-                    <button 
+                    <button
                         onClick={() => setActiveTab('issues')}
                         className="text-xs text-zinc-400 hover:text-white flex items-center gap-1 transition-colors font-semibold"
                     >
@@ -755,9 +779,9 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                             </div>
                                             <div className="flex items-center gap-3 text-xs text-zinc-500">
                                                 <span className={`px-1.5 py-0.5 rounded uppercase font-bold text-[9px] tracking-wider
-                                                    ${issue.status === 'open' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20' : 
-                                                    issue.status === 'in_progress' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' : 
-                                                    'bg-white/[0.05] text-zinc-400 border border-white/[0.1]'}`}
+                                                    ${issue.status === 'open' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20' :
+                                                        issue.status === 'in_progress' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' :
+                                                            'bg-white/[0.05] text-zinc-400 border border-white/[0.1]'}`}
                                                 >
                                                     {issue.status.replace('_', ' ')}
                                                 </span>
@@ -806,7 +830,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                         placeholder="Search commits..."
                         value={searchQuery}
                         onChange={handleSearch}
-                        className="block w-full pl-10 pr-10 py-2 border border-white/[0.08] rounded-xl leading-5 bg-[#0a0a0a] text-zinc-300 placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/[0.2] focus:border-white/[0.2] sm:text-sm transition-colors"
+                        className="block w-full pl-10 pr-10 py-2 border border-white/[0.08] rounded-xl leading-5 bg-zinc-950 text-zinc-300 placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/[0.2] focus:border-white/[0.2] sm:text-sm transition-colors"
                     />
                     {loading && (
                         <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
@@ -817,18 +841,18 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             </div>
 
             {error ? (
-                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-4 md:p-8 flex flex-col items-center justify-center text-center">
+                <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl p-4 md:p-8 flex flex-col items-center justify-center text-center">
                     <AlertCircle className="w-8 h-8 text-zinc-500 mb-4" />
                     <h4 className="text-sm font-semibold text-zinc-200 mb-2">Unable to load commit activity</h4>
                     <p className="text-xs text-zinc-400 mb-6">{error}</p>
-                    <button 
+                    <button
                         onClick={() => { setPage(1); setSearchQuery(''); setIsSearching(true); }}
                         className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] rounded-lg text-sm font-medium text-zinc-300 transition-colors"
                     >
                         Retry
                     </button>
                 </div>
-            ) : loading && !isSearching && commits.length === 0 ? (
+            ) : loading && !isSearching && (commits.length === 0 || currentApiPage !== loadedApiPage) ? (
                 <div className="space-y-3">
                     {[1, 2, 3, 4, 5].map((i) => (
                         <div key={i} className="flex items-center gap-4 p-4 rounded-xl border border-white/[0.04] bg-white/[0.01] animate-pulse">
@@ -841,21 +865,21 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                     ))}
                 </div>
             ) : commits.length === 0 ? (
-                <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-6 md:p-12 flex flex-col items-center justify-center text-center">
+                <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl p-6 md:p-12 flex flex-col items-center justify-center text-center">
                     <GitCommit className="w-8 h-8 text-zinc-600 mb-4" />
                     <h4 className="text-sm font-semibold text-zinc-200 mb-2">No commit activity yet</h4>
                     <p className="text-xs text-zinc-500 max-w-sm">
-                        {searchQuery 
-                            ? "No commits match your search query." 
+                        {searchQuery
+                            ? "No commits match your search query."
                             : "Once development activity is recorded in the connected repository, it will appear here."}
                     </p>
                 </div>
             ) : (
                 <div className="flex flex-col space-y-4">
-                    <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl overflow-hidden shadow-sm">
+                    <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl overflow-hidden shadow-sm">
                         <div className="divide-y divide-white/[0.04]">
-                            {commits.map((commit, idx) => (
-                                <motion.div 
+                            {commits.slice(startIndex, startIndex + 10).map((commit, idx) => (
+                                <motion.div
                                     initial={{ opacity: 0, y: 5 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.2, delay: idx * 0.03 }}
@@ -893,12 +917,12 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                     {/* Pagination */}
                     <div className="flex items-center justify-between pt-2">
                         <span className="text-xs text-zinc-500 font-medium">
-                            {pagination.total > 0 ? `Showing page ${pagination.page}` : ''}
+                            {pagination.total > 0 ? `Showing page ${page}` : ''}
                         </span>
                         <div className="flex items-center gap-2">
                             <button
                                 onClick={() => setPage(p => Math.max(1, p - 1))}
-                                disabled={!pagination.hasPreviousPage || loading}
+                                disabled={page === 1 || loading}
                                 className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.05] disabled:opacity-30 disabled:hover:bg-transparent transition-colors flex items-center gap-1 text-xs font-semibold"
                             >
                                 <ChevronLeft className="w-4 h-4" />
@@ -906,7 +930,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                             </button>
                             <button
                                 onClick={() => setPage(p => p + 1)}
-                                disabled={!pagination.hasNextPage || loading}
+                                disabled={(page * 10 >= pagination.total) || loading}
                                 className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.05] disabled:opacity-30 disabled:hover:bg-transparent transition-colors flex items-center gap-1 text-xs font-semibold"
                             >
                                 Next
@@ -919,11 +943,10 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
 
             <AnimatePresence>
                 {selectedCommit && (
-                    <CommitModal 
-                        commit={selectedCommit} 
+                    <CommitDiffDrawer
+                        sha={selectedCommit.sha}
                         projectId={projectId}
-                        repository={repository}
-                        onClose={() => setSelectedCommit(null)} 
+                        onClose={() => setSelectedCommit(null)}
                     />
                 )}
             </AnimatePresence>

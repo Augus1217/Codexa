@@ -17,13 +17,27 @@ import { removeUser } from "../utils/userSlice";
 import axios from "axios";
 import BASE_URL from "../Pages/auth/baseURL";
 import Search from "./navSearch";
-import { useLocation } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
+import { FileText, Layers, BookOpen } from "lucide-react";
 
 const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
     const location = useLocation();
+    const [searchParams] = useSearchParams();
 
+    // Toolkit-specific navigation logic
+    const isToolkit = location.pathname.startsWith("/app/toolkit");
+    let activeTab = "docs";
+    if (location.pathname.includes("/blogs") || searchParams.get("tab") === "blogs") {
+        activeTab = "blogs";
+    } else if (searchParams.get("tab") === "flashcards") {
+        activeTab = "flashcards";
+    }
 
-
+    const handleToolkitTabClick = (tab) => {
+        if (tab === "docs") navigate("/app/toolkit");
+        if (tab === "flashcards") navigate("/app/toolkit?tab=flashcards");
+        if (tab === "blogs") navigate("/app/toolkit/blogs");
+    };
 
     const [showSidebar, setShowSidebar] = useState(false);
     const [showProfile, setShowProfile] = useState(false);
@@ -254,10 +268,32 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                     <div className="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar p-2 pb-6">
                                         <nav className="p-1 space-y-1 border-b mb-5 pb-5 border-secondary">
                                             {Pages.map((item, index) => (
+                                                item.name === "Meeting" ? (
+                                                    <div
+                                                        key={item.id}
+                                                        className="group relative flex items-center justify-between py-2.5 px-4 w-full text-left text-gray-500 cursor-not-allowed"
+                                                    >
+                                                        <div className="flex items-center gap-3">
+                                                            <span className="w-1 h-6 rounded-md transition-all duration-200 bg-transparent"></span>
+                                                            <span className="font-medium font-normal opacity-50">
+                                                                {item.icon}
+                                                            </span>
+                                                            <span className="font-medium font-normal opacity-70">
+                                                                {item.name}
+                                                            </span>
+                                                        </div>
+                                                        <div className="flex items-center">
+                                                            <span className="flex items-center gap-1.5 text-[10px] font-semibold text-orange-500 bg-orange-500/10 px-2 py-0.5 rounded-full whitespace-nowrap">
+                                                                Coming soon
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-80"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                ) : (
                                                 <button
                                                     key={item.id}
                                                     onClick={() => {
-                                                        setActivePage(item.name); closeSidebar(); navigate(`/app/${item.path}`)
+                                                        setActivePage(item.name); closeSidebar(); navigate(`/app${item.path}`)
                                                     }}
                                                     className={`group relative flex items-center gap-3 py-2.5 px-4 w-full text-left ${activePage === item.name
                                                         ? "bg-gradient-to-r from-gray-600/20 to-gray-500/10 rounded-l-xl text-white "
@@ -276,6 +312,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                         {item.name}
                                                     </span>
                                                 </button>
+                                                )
                                             ))}
 
                                             {/* Career Arena Dropdown */}
@@ -309,7 +346,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                 <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isCareerArenaOpen ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
                                                     <div className="pl-4 mt-1 space-y-1">
                                                         {CareerArenaPages.map((item) => (
-                                                            item.name === "Career Profile" ? (
+                                                            (item.name === "Career Profile" || item.name === "Progress & Readiness" || item.name === "Resume Studio" || item.name === "Project Intelligence" || item.name === "Career Roadmap" || item.name === "Job Match" || item.name === "Skill Arena" || item.name === "Application Command Center" || item.name === "Interview Brief" || item.name === "Interview Debrief" || item.name === "Interview Lab") ? (
                                                                 <button
                                                                     key={item.id}
                                                                     onClick={() => {
@@ -447,10 +484,50 @@ group-hover:after:w-full font-bold font-poppins">
                             {activePage}
                         </div>
                     </div>
-
-
-
                 </div >
+
+                {isToolkit && (
+                    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 md:absolute md:top-1/2 md:-translate-y-1/2 md:bottom-auto flex items-center justify-center pointer-events-auto">
+                        <div className="inline-flex items-center gap-1 rounded-full md:rounded-2xl bg-[#0d0d12]/95 border border-white/10 p-1.5 shadow-[0_8px_30px_rgb(0,0,0,0.6)] md:shadow-inner backdrop-blur-xl transition-all duration-300 hover:border-white/20">
+                            <button
+                                type="button"
+                                onClick={() => handleToolkitTabClick("docs")}
+                                className={`flex items-center gap-2 px-4 py-2 md:py-1.5 rounded-full md:rounded-xl text-sm font-bold transition-all duration-200 cursor-pointer ${
+                                    activeTab === "docs"
+                                    ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.25)] scale-[1.02]"
+                                    : "text-zinc-400 hover:text-white hover:bg-white/5"
+                                }`}
+                            >
+                                <FileText size={14} className={activeTab === "docs" ? "text-black" : "text-zinc-400"} />
+                                <span>Docs</span>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => handleToolkitTabClick("flashcards")}
+                                className={`flex items-center gap-2 px-4 py-2 md:py-1.5 rounded-full md:rounded-xl text-sm font-bold transition-all duration-200 cursor-pointer ${
+                                    activeTab === "flashcards"
+                                    ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.25)] scale-[1.02]"
+                                    : "text-zinc-400 hover:text-white hover:bg-white/5"
+                                }`}
+                            >
+                                <Layers size={14} className={activeTab === "flashcards" ? "text-black" : "text-zinc-400"} />
+                                <span>Flashcards</span>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => handleToolkitTabClick("blogs")}
+                                className={`flex items-center gap-2 px-4 py-2 md:py-1.5 rounded-full md:rounded-xl text-sm font-bold transition-all duration-200 cursor-pointer ${
+                                    activeTab === "blogs"
+                                    ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.25)] scale-[1.02]"
+                                    : "text-zinc-400 hover:text-white hover:bg-white/5"
+                                }`}
+                            >
+                                <BookOpen size={14} className={activeTab === "blogs" ? "text-black" : "text-zinc-400"} />
+                                <span>Blogs</span>
+                            </button>
+                        </div>
+                    </div>
+                )}
 
 
 
@@ -471,7 +548,13 @@ group-hover:after:w-full font-bold font-poppins">
                     {(activePage !== "Discussions" || !selectedChatUser?.info) && (
                         <button
                             onClick={openProfile}
-                            className="h-10 rounded-full overflow-hidden bg-black cursor-pointer transition-all duration-300  relative group"
+                            className={`h-10 w-10 rounded-full overflow-hidden bg-black cursor-pointer transition-all duration-300 relative group flex items-center justify-center ${
+                                user?.tier === "Saarthi Pro"
+                                    ? "border-2 border-[#d4af37] shadow-[0_0_10px_rgba(212,175,55,0.4)]"
+                                    : user?.tier === "Saarthi Team"
+                                    ? "border-2 border-[#3b82f6] shadow-[0_0_10px_rgba(59,130,246,0.4)]"
+                                    : ""
+                            }`}
                             aria-label="Open profile menu"
                         >
                             <div className="h-full w-full rounded-full overflow-hidden  ">
@@ -519,7 +602,13 @@ group-hover:after:w-full font-bold font-poppins">
 
                             <button
                                 onClick={openProfile}
-                                className="h-10 rounded-full overflow-hidden bg-black cursor-pointer transition-all duration-300  relative group border-2 border-green-500"
+                                className={`h-10 w-10 rounded-full overflow-hidden bg-black cursor-pointer transition-all duration-300 relative group flex items-center justify-center ${
+                                    user?.tier === "Saarthi Pro"
+                                        ? "border-2 border-[#d4af37] shadow-[0_0_10px_rgba(212,175,55,0.4)]"
+                                        : user?.tier === "Saarthi Team"
+                                        ? "border-2 border-[#3b82f6] shadow-[0_0_10px_rgba(59,130,246,0.4)]"
+                                        : "border-2 border-green-500"
+                                }`}
                                 aria-label="Open profile menu"
                             >
                                 <div className="h-full w-full rounded-full overflow-hidden  ">
@@ -556,7 +645,13 @@ group-hover:after:w-full font-bold font-poppins">
                                     {/* Profile header */}
                                     <div className="flex items-center justify-between p-6 border-b border-secondary shrink-0">
                                         <div className="flex items-center gap-3">
-                                            <div className="h-[55px] w-[55px] rounded-full overflow-hidden border-secondary border-[2px]">
+                                            <div className={`h-[55px] w-[55px] rounded-full overflow-hidden flex items-center justify-center ${
+                                                user?.tier === "Saarthi Pro"
+                                                    ? "border-2 border-[#d4af37] shadow-[0_0_12px_rgba(212,175,55,0.5)]"
+                                                    : user?.tier === "Saarthi Team"
+                                                    ? "border-2 border-[#3b82f6] shadow-[0_0_12px_rgba(59,130,246,0.5)]"
+                                                    : "border-secondary border-[2px]"
+                                            }`}>
                                                 <img
                                                     src={user?.photoUrl?.url}
                                                     alt="Profile"

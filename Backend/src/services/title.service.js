@@ -4,7 +4,7 @@ const groq = new Groq({
   apiKey: process.env.GROQ_DESCRIPTION_API_KEY,
 });
 
-const MODEL_NAME = "groq/compound-mini";
+const MODEL_NAME = "openai/gpt-oss-20b";
 
 const SYSTEM_PROMPT = `
 You are CodeSarthi's senior software-engineering requirements analyst. Your task is to evaluate and improve an issue title.
