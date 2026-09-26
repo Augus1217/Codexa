@@ -97,7 +97,8 @@ const VerificationResultSchema = new Schema({
   promptVersions: {
     claimant: { type: String, default: null },
     skeptic: { type: String, default: null },
-    judge: { type: String, default: null }
+    judge: { type: String, default: null },
+    diagnostician: { type: String, default: null }
   },
   
   // Deterministic facts
@@ -115,10 +116,11 @@ const VerificationResultSchema = new Schema({
   confidenceReason: { type: String, default: '' },
   summary: { type: String, required: true },
 
-  // ─── Three-agent full outputs (immutable audit trail) ────────────────
+  // ─── Four-agent full outputs (immutable audit trail) ────────────────
   claimantAnalysis: { type: Schema.Types.Mixed, default: null },
   skepticAnalysis: { type: Schema.Types.Mixed, default: null },
   judgeVerdict: { type: Schema.Types.Mixed, default: null },
+  diagnosticianAnalysis: { type: Schema.Types.Mixed, default: null },
 
   // ─── Backward-compatible multi-pass audit details ────────────────────
   pass1_intent: {

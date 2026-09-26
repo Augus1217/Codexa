@@ -2,6 +2,8 @@ const Issue = require('../models/issue');
 const IssueActivity = require('../models/issueActivity');
 const VerificationResult = require('../models/verificationResult');
 const EvidenceSubmission = require('../models/evidenceSubmission');
+const DeveloperCapacity = require('../models/developerCapacity');
+const LedgerTransaction = require('../models/ledgerTransaction');
 
 /**
  * Log an activity in the issue's audit trail.

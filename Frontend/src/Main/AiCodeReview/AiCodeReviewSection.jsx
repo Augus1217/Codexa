@@ -49,20 +49,14 @@ const AiCodeReviewSection = () => {
               : "https://res.cloudinary.com/dggoaxqxl/image/upload/v1790412795/Screenshot_2026-09-26_at_2.22.51_PM_cm7qin.png"
             }
             alt="Code Review Step"
-            className="absolute inset-0 w-full h-full object-cover object-right opacity-80"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-80"
           />
         </AnimatePresence>
 
         {/* Smog Gradient */}
-        {/* Desktop left-to-right gradient */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10 w-full lg:w-[60%] hidden lg:block"></div>
-        
-        {/* Mobile/Tablet solid or top-to-bottom overlay for text readability */}
-        <div className="absolute inset-0 bg-black/80 lg:hidden z-10"></div>
-        
-        {/* General subtle dark overlay everywhere */}
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/40 to-transparent z-10 w-full"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black z-10"></div>
+        <div className="absolute inset-0 bg-black/70 lg:bg-transparent z-10 pointer-events-none"></div>
+        <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent z-10 w-[60%] pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black z-10 pointer-events-none"></div>
       </div>
 
       {/* Main Content Container */}

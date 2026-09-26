@@ -236,6 +236,7 @@ async function collectEvidencePackage({ submissionId, issueId, artifacts = [], d
         },
         repository: repository ? {
             id: repository._id ? repository._id.toString() : null,
+            installationId: repository.installationId,
             owner: repository.owner,
             name: repository.name,
             defaultBranch: repository.defaultBranch || 'main'

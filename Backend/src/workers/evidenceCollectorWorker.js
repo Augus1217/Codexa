@@ -93,6 +93,7 @@ const evidenceCollectorWorker = new Worker('evidence-collection', async job => {
                 claimantAnalysis: verdictData.claimantAnalysis,
                 skepticAnalysis: verdictData.skepticAnalysis,
                 judgeVerdict: verdictData.judgeVerdict,
+                diagnosticianAnalysis: verdictData.diagnosticianAnalysis || null,
 
                 // Backward-compatible pass signals
                 pass1_intent: verdictData.pass1_intent,

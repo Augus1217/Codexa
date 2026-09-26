@@ -18,7 +18,7 @@ import Safety from "./Main/PagesMain/Main-Category/Safety";
 import Blogs from "./Main/PagesMain/Main-Category/Blogs";
 import Support from "./Main/PagesMain/Main-Category/Support";
 import Developers from "./Main/PagesMain/Main-Category/Developers";
-
+import AiCodeReview from "./Main/AiCodeReview/Main"
 /* =====Sub - CATEGORIES ===== */
 
 import Engineering from "./Main/PagesMain/Sub-Category/Blog-Category/Engineering";
@@ -71,6 +71,7 @@ import Notes from "./Pages/Notes";
 import EditProfile from "./personalPages/editProfile";
 import Connections from "./personalPages/Connections";
 import Collab from "./Pages/Collab";
+
 // import HTML from "./Pages/Toolkit/Htmlw";
 // import Css from "./Pages/Toolkit/Css";
 // import Toolkit from "./Pages/Toolkit/components/home/TechBlock";
@@ -170,6 +171,7 @@ const App = () => {
           <Route path="/support" element={<Support />} />
           <Route path="/book-session" element={<SessionHero />} />
           <Route path="/fuel-my-next-commit" element={<BuyMeChai />} />
+          <Route path="/ai-code-reviews" element={<AiCodeReview />} />
 
           {/*  <Route path="/feedback" element={<Feedback />} />
            this lines means connect the route "/feedback" to the "Feedback component"

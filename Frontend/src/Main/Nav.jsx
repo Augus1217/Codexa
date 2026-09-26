@@ -34,6 +34,108 @@ const socials = [
     },
 ];
 
+const platformCategories = [
+    [
+        {
+            title: "AI IMPACT",
+            items: [
+                { name: "AI Code Reviews", desc: "Catch security risks, bugs, and spec mismatches", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><circle cx="10" cy="13" r="2"></circle><path d="m14 17-2.5-2.5"></path></svg>, path: "/ai-code-reviews" },
+                { name: "AI & Productivity Insights", desc: "See how AI tools affect cycle time and delivery speed", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>, path: "/ai-insights" },
+                { name: "Measure AI Impact", desc: "Track AI adoption and tie it to delivery outcomes", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"></circle><path d="m12 8 4 4"></path><path d="M12 16h.01"></path></svg>, path: "/measure-ai" },
+                { name: "MCP Server", desc: "Chat with your data to spot patterns and boost output", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>, path: "/mcp-server" }
+            ]
+        },
+        {
+            title: "EFFICIENCY",
+            items: [
+                { name: "DevOps Workflow Automation", desc: "Policy-based PR routing, approvals, and tests", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>, path: "/devops-automation" },
+                { name: "AI Powered Support", desc: "Unify AI and human code delivery in one clear view", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>, path: "/ai-support" }
+            ]
+        }
+    ],
+    [
+        {
+            title: "PREDICTABLE DELIVERY",
+            items: [
+                { name: "Resource Allocation", desc: "Cost initiatives and shape your investment strategy", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M2 15h10"></path><path d="M2 18h10"></path></svg>, path: "/resource-allocation" },
+                { name: "Cost Capitalization", desc: "Capitalize engineering costs with audit-ready reports", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v8"></path><path d="M8 12h8"></path></svg>, path: "/cost-capitalization" },
+                { name: "Dev Team Management", desc: "Set targets and tie throughput to business outcomes", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>, path: "/team-management" }
+            ]
+        },
+        {
+            title: "DEVELOPER EXPERIENCE",
+            items: [
+                { name: "Optimization", desc: "Surface friction with feedback and MCP insights", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>, path: "/optimization" },
+                { name: "Reporting", desc: "Spot what's working and what needs attention", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>, path: "/reporting" },
+                { name: "Surveys", desc: "Turn developer feedback into actionable signals", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>, path: "/surveys" }
+            ]
+        }
+    ]
+];
+
+const blogsCategories = [
+    [
+        {
+            title: "BLOG DOCUMENTATION",
+            items: [
+                { name: "Terms and Conditions", desc: "Read our terms and conditions", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>, path: "/terms-and-conditions" },
+                { name: "Privacy & Policy Hub", desc: "Understand how we handle your data", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>, path: "/privacy-&-policy-hub" },
+                { name: "New Updates", desc: "Check out the latest features", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>, path: "/new-updates" }
+            ]
+        }
+    ],
+    [
+        {
+            title: "RESOURCES",
+            items: [
+                { name: "Engineering and Developers", desc: "Deep dives into our engineering", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M16 18l6-6-6-6"></path><path d="M8 6l-6 6 6 6"></path></svg>, path: "/engineering-and-developers" },
+                { name: "How to use CodeSarthi", desc: "Guides and tutorials", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>, path: "/how-to-use-codesarthi" }
+            ]
+        }
+    ]
+];
+
+const featuresCategories = [
+    [
+        {
+            title: "FEATURED",
+            items: [
+                { name: "Resume Builder", desc: "Build professional resumes in minutes", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>, path: "/resume-builder" },
+                { name: "Mock Interview", desc: "Practice with AI interviewers", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>, path: "/mock-interview" }
+            ]
+        }
+    ],
+    [
+        {
+            title: "TOOLS & COMMUNITY",
+            items: [
+                { name: "Developer Toolkit", desc: "Essential tools for everyday coding", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>, path: "/developer-toolkit" },
+                { name: "Global Developers Community", desc: "Connect with developers worldwide", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>, path: "/global-developers-community" }
+            ]
+        }
+    ]
+];
+
+const supportCategories = [
+    [
+        {
+            title: "RESOURCES",
+            items: [
+                { name: "Submit a Request", desc: "Get help from our support team", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>, path: "/submit-a-request" },
+                { name: "Feedback", desc: "Help us improve our platform", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>, path: "/feedback" }
+            ]
+        }
+    ],
+    [
+        {
+            title: "MORE",
+            items: [
+                { name: "Review", desc: "Read and write user reviews", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>, path: "/review" }
+            ]
+        }
+    ]
+];
+
 const Nav = ({ ctaData }) => {
     const navigate = useNavigate();
     const [hoveredItem, setHoveredItem] = useState(null);
@@ -83,58 +185,33 @@ const Nav = ({ ctaData }) => {
     }
 
     const navItems = [
-
-
+        {
+            id: "platform",
+            label: "Platform",
+            path: "/platform",
+            hasDropdown: true,
+            dropdown: <MegaMenuDropdown categories={platformCategories} />,
+        },
         {
             id: "blogs",
             label: "Blogs",
             path: "/terms-and-conditions",
             hasDropdown: true,
-            isSmall: true,
-            dropdown: (
-                <Dropdown
-                    title="Blog Documentation"
-                    items={[
-                        "Terms and Conditions",
-                        "Privacy & Policy Hub",
-                        "New Updates",
-                        "Engineering and Developers",
-                        "How to use CodeSarthi",
-                    ]}
-                />
-            ),
+            dropdown: <MegaMenuDropdown categories={blogsCategories} />,
         },
-
         {
             id: "features",
             label: "Features",
             path: "/features",
             hasDropdown: true,
-            isSmall: true,
-            dropdown: (
-                <Dropdown
-                    title="Featured"
-                    items={[
-                        "Resume Builder",
-                        "Mock Interview",
-                        "Developer Toolkit",
-                        "Global Developers Community",
-                    ]}
-                />
-            ),
+            dropdown: <MegaMenuDropdown categories={featuresCategories} />,
         },
         {
             id: "support",
             label: "Support",
             path: "/support",
             hasDropdown: true,
-            isSmall: true,
-            dropdown: (
-                <Dropdown
-                    title="Resources"
-                    items={["Submit a Request", "Feedback", "Review"]}
-                />
-            ),
+            dropdown: <MegaMenuDropdown categories={supportCategories} />,
         },
     ];
 
@@ -254,10 +331,7 @@ const Nav = ({ ctaData }) => {
                                         ref={(el) =>
                                             (dropdownRefs.current[item.id] = el)
                                         }
-                                        className={`absolute left-1/2 top-[3.8rem] 
-                                        -translate-x-1/2 rounded-3xl bg-white text-black
-                                        ${item.isSmall ? "w-[320px]" : "w-[620px]"}
-                                        p-5`}
+                                        className={`absolute left-1/2 top-[3.8rem] -translate-x-1/2`}
                                     >
                                         {item.dropdown}
                                     </div>
@@ -399,33 +473,86 @@ const Arrow = ({ active }) => (
         <path d="M831.872 340.864L512 652.672L192.128 340.864a30.59 30.59 0 0 0-42.752 0a29.12 29.12 0 0 0 0 41.6L489.664 714.24a32 32 0 0 0 44.672 0l340.288-331.712a29.12 29.12 0 0 0 0-41.728a30.59 30.59 0 0 0-42.752 0z" />
     </svg>
 );
-const Dropdown = ({ title, items }) => {
+const MegaMenuDropdown = ({ categories }) => {
     const navigate = useNavigate();
     return (
-        <div className="flex-1 rounded-2xl bg-[#00ff87] p-5">
-            <h1 className="text-black font-extrabold mb-3">{title}</h1>
-            <ul className="space-y-2">
-                {items.map((item) => (
-                    <li
-                        key={item}
-                        onClick={() =>
-                            navigate(`/${item.toLowerCase().replace(/\s+/g, "-")}`)
-                        }
-                        className="cursor-pointer font-medium hover:text-blue-500 transition"
-                    >
-                        {item}
-                    </li>
+        <div className="flex flex-col md:flex-row w-[90vw] md:w-max md:max-w-[1200px] md:min-w-[1050px] bg-white rounded-2xl shadow-xl overflow-hidden text-left cursor-default max-h-[80vh] md:max-h-none overflow-y-auto">
+            {/* Left Side: Categories */}
+            <div className="flex-1 p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
+                {categories.map((col, colIdx) => (
+                    <div key={colIdx} className="flex flex-col gap-10">
+                        {col.map((cat, catIdx) => (
+                            <div key={catIdx}>
+                                <div className="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-3 py-1 rounded-full w-fit mb-5 uppercase tracking-wider">
+                                    {cat.title}
+                                </div>
+                                <div className="flex flex-col gap-5">
+                                    {cat.items.map((item, idx) => (
+                                        <div 
+                                            key={idx} 
+                                            onClick={() => navigate(item.path)}
+                                            className="flex items-start gap-3 cursor-pointer group"
+                                        >
+                                            <div className="mt-0.5 text-gray-400 group-hover:text-indigo-600 transition-colors">
+                                                {item.icon}
+                                            </div>
+                                            <div>
+                                                <h3 className="text-sm font-bold text-gray-900 group-hover:text-indigo-600 transition-colors duration-300">{item.name}</h3>
+                                                {item.desc && (
+                                                    <p className="text-xs text-gray-500 mt-1 leading-snug">
+                                                        <span className="bg-gradient-to-r from-gray-400 to-gray-400 bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 ease-out group-hover:bg-[length:100%_1px] pb-[1px]">
+                                                            {item.desc}
+                                                        </span>
+                                                    </p>
+                                                )}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
                 ))}
-            </ul>
+            </div>
 
+            {/* Right Side */}
+            <div className="w-full md:w-[320px] p-6 flex flex-col gap-4 bg-indigo-50/30 border-t md:border-t-0 md:border-l border-gray-100">
+                <div 
+                    onClick={() => navigate("/platform-overview")}
+                    className="bg-indigo-100 hover:bg-indigo-200 transition-colors rounded-2xl p-6 flex items-center justify-between cursor-pointer group"
+                >
+                    <h3 className="text-lg font-bold text-gray-900">Platform overview</h3>
+                    <div className="w-10 h-10 rounded-full border border-gray-900 flex items-center justify-center group-hover:bg-gray-900 group-hover:text-white transition-colors">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
 
-
-
-
-
-
-
-
+                <div 
+                    className="flex-1 bg-[#a8eedb] rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between"
+                >
+                    <div className="relative z-10">
+                        <h3 className="text-[22px] font-bold text-gray-900 leading-tight">What your software factory is doing to your engineers</h3>
+                        <div 
+                            onClick={() => navigate("/register")}
+                            className="mt-6 flex items-center gap-1 text-[15px] font-bold text-gray-900 cursor-pointer hover:underline"
+                        >
+                            Register now 
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17l9.2-9.2M17 16.8V7H7.2"/></svg>
+                        </div>
+                        <div className="mt-8 text-[9px] font-bold bg-gray-800 text-white px-3 py-1.5 rounded-full w-fit">
+                            UPCOMING: October 8 | 10am PT
+                        </div>
+                    </div>
+                    {/* Decorative Background Graphics */}
+                    <div className="absolute -bottom-10 -right-6 w-56 h-56 opacity-80 pointer-events-none">
+                        <svg viewBox="0 0 100 100" className="w-full h-full text-[#048c66]">
+                           <path d="M50 30 L80 45 L50 60 L20 45 Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="0.5"/>
+                           <path d="M50 45 L80 60 L50 75 L20 60 Z" fill="currentColor" fillOpacity="0.5" stroke="currentColor" strokeWidth="0.5"/>
+                           <path d="M50 60 L80 75 L50 90 L20 75 Z" fill="currentColor" fillOpacity="1" stroke="currentColor" strokeWidth="0.5"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
         </div>
     );
 };

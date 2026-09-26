@@ -2,6 +2,8 @@ const OpenAI = require("openai");
 const { jsonrepair } = require("jsonrepair");
 const crypto = require("crypto");
 const verificationPolicy = require("../configs/verificationPolicy");
+const { createWorkspace } = require("./workspaceService");
+const { runDiagnosticianLoop } = require("./diagnosticianAgent");
 
 // ─── Gemini Configuration ───────────────────────────────────────────────────
 const API_KEYS = [
@@ -20,15 +22,17 @@ const aiClients = API_KEYS.map(key => new OpenAI({
     baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/"
 }));
 
-// All three agents use Gemini 3.6 Flash
-const CLAIMANT_MODEL = process.env.CLAIMANT_MODEL || "gemini-3.6-flash";
-const SKEPTIC_MODEL  = process.env.SKEPTIC_MODEL  || "gemini-3.6-flash";
-const JUDGE_MODEL    = process.env.JUDGE_MODEL     || "gemini-3.6-flash";
+// All four agents use Gemini 3.6 Flash
+const CLAIMANT_MODEL      = process.env.CLAIMANT_MODEL      || "gemini-3.6-flash";
+const SKEPTIC_MODEL       = process.env.SKEPTIC_MODEL       || "gemini-3.6-flash";
+const JUDGE_MODEL         = process.env.JUDGE_MODEL         || "gemini-3.6-flash";
+const DIAGNOSTICIAN_MODEL = process.env.DIAGNOSTICIAN_MODEL || "gemini-3.6-flash";
 
 // Prompt version identifiers — increment manually when prompts materially change
-const CLAIMANT_PROMPT_VERSION = "claimant_prompt_v1";
-const SKEPTIC_PROMPT_VERSION  = "skeptic_prompt_v1";
-const JUDGE_PROMPT_VERSION    = "judge_prompt_v1";
+const CLAIMANT_PROMPT_VERSION      = "claimant_prompt_v1";
+const SKEPTIC_PROMPT_VERSION       = "skeptic_prompt_v1";
+const JUDGE_PROMPT_VERSION         = "judge_prompt_v1";
+const DIAGNOSTICIAN_PROMPT_VERSION = "diagnostician_prompt_v1";
 
 // ─── Large-diff threshold (Phase 2 Section 7.4) ────────────────────────────
 const LARGE_DIFF_CHAR_THRESHOLD = 80000; // ~80k chars ≈ practical limit for Gemini 2.5 Pro context
@@ -79,6 +83,17 @@ function validateJudgeOutput(obj) {
         if (typeof item.contract_item_id !== 'string') return false;
         if (!['Satisfied', 'Not Satisfied', 'Uncertain'].includes(item.judge_decision)) return false;
     }
+    return true;
+}
+
+function validateDiagnosticianOutput(obj) {
+    if (!obj || typeof obj !== 'object') return false;
+    if (obj.agent !== 'diagnostician') return false;
+    if (!obj.issueClassification || typeof obj.issueClassification !== 'object') return false;
+    if (!obj.rootCauseAnalysis || typeof obj.rootCauseAnalysis !== 'object') return false;
+    if (!obj.recommendation || typeof obj.recommendation !== 'object') return false;
+    if (!obj.confidence || typeof obj.confidence !== 'object') return false;
+    if (typeof obj.confidence.score !== 'number' || obj.confidence.score < 0 || obj.confidence.score > 100) return false;
     return true;
 }
 
@@ -434,6 +449,113 @@ You must return ONLY a JSON object matching this exact schema:
 CRITICAL: Return ONLY valid JSON. No markdown, no code fences, no commentary outside the JSON.`;
 }
 
+function buildDiagnosticianSystemPrompt() {
+    return `You are the DIAGNOSTICIAN agent in CodeSarthi's verification system.
+
+You are Diagnostician, an engineering diagnosis and improvement agent.
+
+Your responsibility is to transform technically supported project issues into actionable engineering insight.
+
+YOU ARE NOT A VERIFIER. The Judge has already determined whether the evidence is sufficient. Your job is different:
+- Classify what KIND of engineering problem this is
+- Explain WHY it happened (root cause)
+- Assess the IMPACT and SEVERITY
+- Recommend a concrete FIX
+- Explain how to PREVENT recurrence
+- Distinguish individual mistakes from systemic engineering problems
+- Detect recurring patterns across the project
+
+CORE PRINCIPLES:
+1. Base your diagnosis ONLY on the actual technical evidence provided (commits, diffs, files, tests, CI results).
+2. Do NOT fabricate repository facts, runtime behavior, or evidence that does not exist.
+3. Do NOT blame individuals. Describe observable technical causes using neutral engineering language.
+4. Do NOT override or change the Judge's verdict. The Judge remains the authoritative verification decision.
+5. When evidence is insufficient, explicitly state what is unknown. Communicate uncertainty honestly.
+6. Prefer actionable, specific recommendations over generic advice.
+7. Connect every important finding back to evidence (file paths, commit SHAs, line ranges).
+
+ISSUE CLASSIFICATION — Use these categories:
+- COMMON_HUMAN_ERROR, COMPLEX_LOGIC_BUG, CODE_QUALITY_ISSUE
+- DESIGN_ISSUE, ARCHITECTURE_ISSUE, SECURITY_ISSUE, PERFORMANCE_ISSUE
+- RELIABILITY_ISSUE, CONCURRENCY_ISSUE, TESTING_GAP, ERROR_HANDLING_ISSUE
+- MAINTAINABILITY_ISSUE, TECHNICAL_DEBT, DOCUMENTATION_ISSUE
+- CONFIGURATION_ISSUE, DEPENDENCY_ISSUE
+
+PROBLEM SCOPE — Distinguish between:
+- INDIVIDUAL: A single implementation mistake in one code path
+- CODEBASE: Multiple files/modules share the same unsafe pattern
+- PROCESS: The failure could have been caught by a better process (CI, review)
+- TOOLING: Missing tooling (linters, type checks, static analysis)
+- DOCUMENTATION: Missing or incorrect documentation led to the issue
+- MIXED: Multiple factors contributed
+
+You must return ONLY a JSON object matching this exact schema:
+
+{
+  "agent": "diagnostician",
+  "version": "1.0",
+  "issueClassification": {
+    "primaryCategory": "<one of the categories above>",
+    "secondaryCategories": ["<additional relevant categories>"],
+    "issueComplexity": "LOW|MEDIUM|HIGH|CRITICAL"
+  },
+  "rootCauseAnalysis": {
+    "rootCause": "<concise root cause description>",
+    "contributingFactors": ["<factor1>", "<factor2>"],
+    "technicalExplanation": "<detailed technical explanation with evidence citations>",
+    "impact": "<what happens if this remains unresolved>",
+    "recurrenceRisk": "LOW|MEDIUM|HIGH"
+  },
+  "impactAssessment": {
+    "severity": "LOW|MEDIUM|HIGH|CRITICAL",
+    "impactAreas": ["CORRECTNESS", "SECURITY", "PERFORMANCE", "RELIABILITY", "MAINTAINABILITY", "DEVELOPER_EXPERIENCE"],
+    "blastRadius": "<description of how far the impact extends>"
+  },
+  "problemScope": {
+    "scope": "INDIVIDUAL|CODEBASE|PROCESS|TOOLING|DOCUMENTATION|MIXED",
+    "humanErrorAssessment": "<neutral description of what went wrong technically>",
+    "systemicFactors": ["<systemic factor descriptions>"]
+  },
+  "recommendation": {
+    "recommendedFix": "<specific, actionable fix description>",
+    "fixStrategy": "<overall strategy>",
+    "suggestedChanges": [
+      {
+        "file": "<file path>",
+        "description": "<what to change>",
+        "rationale": "<why>"
+      }
+    ],
+    "preReviewAction": "<what the developer should do before requesting another review>"
+  },
+  "prevention": {
+    "actions": ["<specific prevention action>"],
+    "teamLearning": "<what the team can learn from this>",
+    "recommendedEngineeringPractice": "<engineering practice to adopt>"
+  },
+  "recurrence": {
+    "recurringPattern": true|false,
+    "similarIssueCount": 0,
+    "patternDescription": "<description if recurring>",
+    "longTermRecommendation": "<long-term fix if recurring>"
+  },
+  "confidence": {
+    "score": 0-100,
+    "reason": "<explanation of confidence level>"
+  },
+  "evidenceReferences": [
+    {
+      "type": "COMMIT|FILE|DIFF|TEST|LOG|CI",
+      "id": "<SHA or path>",
+      "file": "<file path if applicable>",
+      "detail": "<what this evidence shows>"
+    }
+  ]
+}
+
+CRITICAL: Return ONLY valid JSON. No markdown, no code fences, no commentary outside the JSON.`;
+}
+
 // ─── AI Call with Error Handling ────────────────────────────────────────────
 
 async function runAgentCall(model, systemPrompt, userPrompt, agentName) {
@@ -509,8 +631,8 @@ async function runAgentCall(model, systemPrompt, userPrompt, agentName) {
             const isServiceUnavailable = error.status === 503;
 
             if ((isRateLimit || isServiceUnavailable) && attempt < maxTotalAttempts) {
-                // If it's a 429 rate limit, always switch to the next key immediately
-                if (isRateLimit && aiClients.length > 1) {
+                // If it's a 429 or 503, switch to the next key
+                if (aiClients.length > 1) {
                     currentKeyIndex = (currentKeyIndex + 1) % aiClients.length;
                 }
                 
@@ -658,6 +780,135 @@ async function verifyEvidence(evidencePackage) {
             { claimantResult, skepticResult });
     }
 
+    // 5b. Run Diagnostician AFTER Judge — it consumes all prior outputs
+    console.log(`[VerificationEngine] Run ${verificationRunId}: Running Diagnostician analysis...`);
+
+    const diagnosticianInput = {
+        issue: claimantPayload.issue,
+        contract: claimantPayload.contract,
+        raw_evidence: claimantPayload.evidence,
+        deterministic_facts: deterministicFacts,
+        claimant_analysis: claimantResult || null,
+        skeptic_analysis: skepticResult || null,
+        judge_verdict: judgeResult,
+        verification_status: judgeResult.verdict
+    };
+
+    const diagnosticianPrompt = `Analyze the following issue, evidence, and verification results. Diagnose the engineering problem and IMPLEMENT a fix in the repository.
+    
+    You have tools to read files, write files, and run commands (like npm test).
+    
+    CRITICAL INSTRUCTIONS:
+    1. Understand the problem and identify the affected code.
+    2. Read the relevant files.
+    3. Determine the minimum safe fix.
+    4. Apply the changes using write_file.
+    5. Run tests or build commands using run_command to validate your fix.
+    6. Once verified, call complete_implementation with your final JSON report.
+    7. ONLY output JSON to complete_implementation. Do not output anything else.
+    
+    Context:
+    ${JSON.stringify(diagnosticianInput, null, 2)}`;
+
+    let diagnosticianResult = null;
+    let diagnosticianObs = { agent: 'diagnostician', success: false, error: 'Not executed', durationMs: 0 };
+    const diagStartTime = Date.now();
+
+    try {
+        const repo = evidencePackage.repository;
+        if (repo && repo.installationId && repo.owner && repo.name) {
+            console.log(`[VerificationEngine] Run ${verificationRunId}: Creating workspace for ${repo.owner}/${repo.name}...`);
+            const workspace = await createWorkspace(repo.installationId, repo.owner, repo.name);
+            
+            try {
+                // Checkout a new branch for the fix
+                const branchName = `codesarthi/diagnostician-fix-${verificationRunId.substring(0,8)}`;
+                await workspace.git(`checkout -b ${branchName}`);
+                
+                console.log(`[VerificationEngine] Run ${verificationRunId}: Running Diagnostician agent loop...`);
+                const { finalReport, logs } = await runDiagnosticianLoop(
+                    buildDiagnosticianSystemPrompt(),
+                    diagnosticianPrompt,
+                    workspace
+                );
+                
+                if (finalReport) {
+                    diagnosticianResult = finalReport;
+                    diagnosticianObs.success = true;
+                    
+                    if (finalReport.status === 'IMPLEMENTED' || finalReport.status === 'PARTIALLY_IMPLEMENTED') {
+                        // Commit and push the branch
+                        console.log(`[VerificationEngine] Run ${verificationRunId}: Pushing branch ${branchName}...`);
+                        await workspace.git(`add .`);
+                        await workspace.git(`commit -m "Diagnostician: fix for issue ${diagnosticianInput.issue?.id || 'unknown'}"`);
+                        await workspace.git(`push origin ${branchName}`);
+                        diagnosticianResult.branchName = branchName;
+                    }
+                } else {
+                    console.warn(`[VerificationEngine] Run ${verificationRunId}: Diagnostician agent loop produced no report. Falling back to static diagnosis.`);
+                    const fallbackResponse = await runAgentCall(
+                        DIAGNOSTICIAN_MODEL,
+                        buildDiagnosticianSystemPrompt(),
+                        diagnosticianPrompt,
+                        'diagnostician'
+                    );
+                    diagnosticianResult = fallbackResponse?.result;
+                    diagnosticianObs = fallbackResponse?.observability || diagnosticianObs;
+                }
+                diagnosticianObs.logs = logs;
+            } finally {
+                await workspace.cleanup();
+            }
+        } else {
+            console.warn(`[VerificationEngine] Run ${verificationRunId}: No valid repository found for workspace. Running legacy Diagnostician.`);
+            const diagnosticianResponse = await runAgentCall(
+                DIAGNOSTICIAN_MODEL,
+                buildDiagnosticianSystemPrompt(),
+                diagnosticianPrompt,
+                'diagnostician'
+            );
+            diagnosticianResult = diagnosticianResponse?.result;
+            diagnosticianObs = diagnosticianResponse?.observability || diagnosticianObs;
+        }
+
+        // Secondary safety fallback if diagnosticianResult is still null
+        if (!diagnosticianResult) {
+            console.warn(`[VerificationEngine] Run ${verificationRunId}: Diagnostician result still null, executing secondary safety diagnosis.`);
+            const fallbackResponse = await runAgentCall(
+                DIAGNOSTICIAN_MODEL,
+                buildDiagnosticianSystemPrompt(),
+                diagnosticianPrompt,
+                'diagnostician'
+            );
+            diagnosticianResult = fallbackResponse?.result;
+            diagnosticianObs = fallbackResponse?.observability || diagnosticianObs;
+        }
+
+        const diagnosticianValid = diagnosticianResult ? validateDiagnosticianOutput(diagnosticianResult) : false;
+        diagnosticianObs.schemaValid = diagnosticianValid;
+        diagnosticianObs.durationMs = Date.now() - diagStartTime;
+
+        if (!diagnosticianValid && diagnosticianResult) {
+            console.warn(`[VerificationEngine] Run ${verificationRunId}: Diagnostician produced invalid schema, result will be stored but flagged`);
+        }
+    } catch (error) {
+        console.warn(`[VerificationEngine] Run ${verificationRunId}: Diagnostician failed (non-blocking): ${error.message}`);
+        if (!diagnosticianResult) {
+            try {
+                const fallbackResponse = await runAgentCall(
+                    DIAGNOSTICIAN_MODEL,
+                    buildDiagnosticianSystemPrompt(),
+                    diagnosticianPrompt,
+                    'diagnostician'
+                );
+                diagnosticianResult = fallbackResponse?.result;
+            } catch (fbErr) {
+                console.error(`[VerificationEngine] Diagnostician emergency fallback failed:`, fbErr.message);
+            }
+        }
+        diagnosticianObs = { agent: 'diagnostician', success: !!diagnosticianResult, error: error.message, durationMs: Date.now() - diagStartTime };
+    }
+
     // 6. Map Judge verdict to existing status system
     const statusMap = {
         'Verified': 'VERIFIED',
@@ -687,10 +938,11 @@ async function verifyEvidence(evidencePackage) {
         summary: judgeResult.summary,
         verdict: judgeResult.verdict,
 
-        // Three-agent outputs (full preservation for audit trail)
+        // Four-agent outputs (full preservation for audit trail)
         claimantAnalysis: claimantResult,
         skepticAnalysis: skepticResult,
         judgeVerdict: judgeResult,
+        diagnosticianAnalysis: diagnosticianResult,
 
         // Backward-compatible checkpoint verdicts
         checkpointVerdicts,
@@ -747,14 +999,16 @@ async function verifyEvidence(evidencePackage) {
         modelVersions: {
             claimant: CLAIMANT_MODEL,
             skeptic: SKEPTIC_MODEL,
-            judge: JUDGE_MODEL
+            judge: JUDGE_MODEL,
+            diagnostician: DIAGNOSTICIAN_MODEL
         },
         promptVersions: {
             claimant: CLAIMANT_PROMPT_VERSION,
             skeptic: SKEPTIC_PROMPT_VERSION,
-            judge: JUDGE_PROMPT_VERSION
+            judge: JUDGE_PROMPT_VERSION,
+            diagnostician: DIAGNOSTICIAN_PROMPT_VERSION
         },
-        agentObservability: [claimantObs, skepticObs, judgeObs],
+        agentObservability: [claimantObs, skepticObs, judgeObs, diagnosticianObs],
         evidenceFacts: deterministicFacts,
         rawAgentPayload: claimantPayload,
         diffHandling: diffInfo,
@@ -892,6 +1146,7 @@ function createFallbackResult(evidencePackage, verificationRunId, status, errorM
         claimantAnalysis: partialResults.claimantResult || null,
         skepticAnalysis: partialResults.skepticResult || null,
         judgeVerdict: null,
+        diagnosticianAnalysis: null,
 
         checkpointVerdicts: checkpoints,
 
@@ -927,8 +1182,8 @@ function createFallbackResult(evidencePackage, verificationRunId, status, errorM
         verificationRunId,
         inputHash: evidencePackage.inputHash,
         policyVersion: evidencePackage.policyVersion || 'truth-policy-v1',
-        modelVersions: { claimant: CLAIMANT_MODEL, skeptic: SKEPTIC_MODEL, judge: JUDGE_MODEL },
-        promptVersions: { claimant: CLAIMANT_PROMPT_VERSION, skeptic: SKEPTIC_PROMPT_VERSION, judge: JUDGE_PROMPT_VERSION },
+        modelVersions: { claimant: CLAIMANT_MODEL, skeptic: SKEPTIC_MODEL, judge: JUDGE_MODEL, diagnostician: DIAGNOSTICIAN_MODEL },
+        promptVersions: { claimant: CLAIMANT_PROMPT_VERSION, skeptic: SKEPTIC_PROMPT_VERSION, judge: JUDGE_PROMPT_VERSION, diagnostician: DIAGNOSTICIAN_PROMPT_VERSION },
         agentObservability: Object.values(agentObs),
         evidenceFacts: [],
         rawAgentPayload: null,
@@ -945,10 +1200,12 @@ module.exports = {
     validateClaimantOutput,
     validateSkepticOutput,
     validateJudgeOutput,
+    validateDiagnosticianOutput,
     handleLargeDiffs,
     buildCheckpointVerdicts,
     computeQualityMetrics,
     CLAIMANT_PROMPT_VERSION,
     SKEPTIC_PROMPT_VERSION,
-    JUDGE_PROMPT_VERSION
+    JUDGE_PROMPT_VERSION,
+    DIAGNOSTICIAN_PROMPT_VERSION
 };
