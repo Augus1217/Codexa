@@ -11,6 +11,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@aws-sdk/client-kms": "^3.1142.0",
     "@google/genai": "^2.21.0",
     "axios": "^1.19.0",
     "bcryptjs": "^3.0.3",

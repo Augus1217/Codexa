@@ -55,8 +55,11 @@ const webhookRouter = require("./routes/webhookRoutes");
 const attachmentRoutes = require("./routes/attachmentRoutes");
 const publicRoutes = require("./routes/publicRoutes");
 const exploreRoutes = require("./routes/exploreRoutes");
+const environmentRoutes = require("./routes/environmentRoutes");
 require("./workers/evidenceCollectorWorker"); // Register worker
 require("./workers/verificationContractWorker"); // Register VC generation worker
+require("./workers/secrets/expirationWorker"); // Register secret expiration worker
+require("./workers/secrets/rotationWorker"); // Register secret rotation worker
 cloudinary.config({
     cloud_name: process.env.CLOUD_NAME,
     api_key: process.env.CLOUD_KEY,
@@ -90,6 +93,7 @@ app.use("/api/github/webhook", webhookRouter);
 app.use("/api/attachments", attachmentRoutes);
 app.use("/api/public", publicRoutes);
 app.use("/api/explore", exploreRoutes);
+app.use("/api/projects", environmentRoutes);
 app.use("/api", require("./routes/ledgerRoutes"));
 
 app.use("/", authRouter);

@@ -10,6 +10,7 @@ import AlertModal from '../AlertModal';
 import ProjectLinksModal from './ProjectLinksModal';
 import ProjectDashboard from './ProjectDashboard';
 import ProjectNotificationsPage from './Notifications/ProjectNotificationsPage';
+import ProjectEnvironmentsPage from './Environments/ProjectEnvironmentsPage';
 import { useNavigate } from 'react-router-dom';
 import { MessageCircle, Users } from 'lucide-react';
 import { getVanityTeamUrl } from '../../../utils/vanityUrls';
@@ -693,6 +694,15 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                         <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
                     )}
                 </button>
+                <button
+                    onClick={() => setActiveTab('environments')}
+                    className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'environments' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
+                >
+                    Environments
+                    {activeTab === 'environments' && (
+                        <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
+                    )}
+                </button>
             </div>
 
             {/* Tab Contents */}
@@ -721,6 +731,14 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
             ) : activeTab === 'notifications' ? (
                 <div className="bg-[#0a0a0a] border border-white/5 rounded-3xl overflow-hidden min-h-[500px]">
                     <ProjectNotificationsPage 
+                        teamId={teamId}
+                        projectId={projectId}
+                        myRole={myRole}
+                    />
+                </div>
+            ) : activeTab === 'environments' ? (
+                <div className="bg-[#0a0a0a] border border-white/5 rounded-3xl overflow-hidden min-h-[500px]">
+                    <ProjectEnvironmentsPage 
                         teamId={teamId}
                         projectId={projectId}
                         myRole={myRole}
