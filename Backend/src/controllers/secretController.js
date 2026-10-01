@@ -74,13 +74,9 @@ async function createSecret(req, res) {
  */
 async function updateSecret(req, res) {
   try {
-    const { value, description, expiresAt } = req.body;
+    const { key, value, description, expiresAt } = req.body;
 
-    if (value === undefined || value === null) {
-      return res.status(400).json({ success: false, message: 'Value is required' });
-    }
-
-    if (typeof value !== 'string') {
+    if (value !== undefined && value !== null && typeof value !== 'string') {
       return res.status(400).json({ success: false, message: 'Value must be a string' });
     }
 
@@ -89,6 +85,7 @@ async function updateSecret(req, res) {
       environmentId: req.environment._id,
       projectId: req.project._id,
       teamId: req.teamId,
+      key,
       value,
       description,
       expiresAt: expiresAt !== undefined ? (expiresAt ? new Date(expiresAt) : null) : undefined,

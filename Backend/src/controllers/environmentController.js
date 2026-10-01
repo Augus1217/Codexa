@@ -86,7 +86,12 @@ async function createEnvironment(req, res) {
       userAgent: auditService.getUserAgent(req),
     });
 
-    res.status(201).json({ success: true, environment });
+    const permissions = await accessPolicyService.getUserPermissions(
+      req.user._id, environment._id, req.membership
+    );
+    const envWithPermissions = { ...environment.toObject(), userPermissions: permissions };
+
+    res.status(201).json({ success: true, environment: envWithPermissions });
   } catch (err) {
     if (err.code === 11000) {
       return res.status(409).json({ success: false, message: 'An environment with this name already exists in this project' });

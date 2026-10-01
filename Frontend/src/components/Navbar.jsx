@@ -55,7 +55,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
     const [activePage, setActivePage] = useState("Dashboard");
 
     useEffect(() => {
-        setTimeout(() => {
+        const updateIndicator = () => {
             if (navContainerRef.current) {
                 const activeEl = navContainerRef.current.querySelector('[data-active="true"]');
                 if (activeEl) {
@@ -68,7 +68,15 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                     setIndicatorStyle(prev => ({ ...prev, opacity: 0 }));
                 }
             }
-        }, 50);
+        };
+
+        const timer1 = setTimeout(updateIndicator, 10);
+        const timer2 = setTimeout(updateIndicator, 320); // 320ms catches the end of the 300ms CSS max-height transition
+
+        return () => {
+            clearTimeout(timer1);
+            clearTimeout(timer2);
+        };
     }, [activePage, isSidebarHovered, isCareerArenaOpen, isTeamsProjectsOpen]);
 
     const sidebarRef = useRef(null);
@@ -279,19 +287,22 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                 {/* Career Arena Dropdown */}
                                 <div>
                                     <button
-                                        onClick={() => setIsCareerArenaOpen(!isCareerArenaOpen)}
-                                        className={`group relative flex items-center ${isSidebarHovered ? 'justify-between px-4' : 'justify-center'} py-2.5 w-full text-left text-theme-text-inverted hover:text-theme-text-inverted hover:bg-theme-text-inverted/10 rounded-xl`}
-                                    >
-                                        <div className={`flex items-center ${isSidebarHovered ? 'gap-3' : ''}`}>
-
-                                            <span className="font-medium font-normal">
-                                                {/* Career Arena Icon */}
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 15 15">
-                                                    <path fill="currentColor" d="M7 1v4.01c-2.83.094-4.998.957-5 1.99v4.5c0 1.105 2.462 2 5.5 2s5.5-.895 5.5-2V7c-.002-1.033-2.17-1.896-5-1.99v-.947l3-1.313zM3 8.147c.515.267 1.201.484 2 .632v2.967c-1.205-.269-2-.726-2-1.246zm9 .001V10.5c0 .52-.795.977-2 1.246V8.781c.799-.148 1.485-.366 2-.633m-6 .774a14.7 14.7 0 0 0 3 .002v2.984c-.471.056-.971.092-1.5.092s-1.029-.036-1.5-.092z"></path>
-                                                </svg>
-                                            </span>
-                                            <span className={`font-medium font-normal whitespace-nowrap ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}>Career Arena</span>
-                                        </div>
+        onClick={() => setIsCareerArenaOpen(!isCareerArenaOpen)}
+        data-active={(!isSidebarHovered || !isCareerArenaOpen) && CareerArenaPages.some(p => p.name === activePage)}
+        className={`group relative flex items-center ${isSidebarHovered ? 'justify-between px-4' : 'justify-center'} py-2.5 w-full text-left text-theme-text-inverted hover:text-theme-text-inverted hover:bg-theme-text-inverted/10 rounded-xl`}
+    >
+        <div className={`flex items-center ${isSidebarHovered ? 'gap-3' : ''}`}>
+            <span className="font-medium font-normal flex items-center justify-center">
+                {(!isSidebarHovered && CareerArenaPages.find(p => p.name === activePage)) ? (
+                    CareerArenaPages.find(p => p.name === activePage).icon
+                ) : (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 15 15">
+                        <path fill="currentColor" d="M7 1v4.01c-2.83.094-4.998.957-5 1.99v4.5c0 1.105 2.462 2 5.5 2s5.5-.895 5.5-2V7c-.002-1.033-2.17-1.896-5-1.99v-.947l3-1.313zM3 8.147c.515.267 1.201.484 2 .632v2.967c-1.205-.269-2-.726-2-1.246zm9 .001V10.5c0 .52-.795.977-2 1.246V8.781c.799-.148 1.485-.366 2-.633m-6 .774a14.7 14.7 0 0 0 3 .002v2.984c-.471.056-.971.092-1.5.092s-1.029-.036-1.5-.092z"></path>
+                    </svg>
+                )}
+            </span>
+            <span className={`font-medium font-normal whitespace-nowrap ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}>Career Arena</span>
+        </div>
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
                                             className={`h-4 w-4 transition-transform duration-300 ${isCareerArenaOpen ? "rotate-180" : ""} ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}
@@ -313,7 +324,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                         onClick={() => {
                                                             setActivePage(item.name); closeSidebar(); navigate(`/app${item.path}`)
                                                         }}
-                                                        data-active={activePage === item.name}
+                                                        data-active={isSidebarHovered && isCareerArenaOpen && activePage === item.name}
                                                         className={`group relative flex items-center py-2 w-full text-left text-sm ${isSidebarHovered ? 'px-4 gap-3' : 'justify-center'} text-theme-text-inverted ${activePage !== item.name ? "hover:bg-theme-text-inverted/10" : ""} rounded-xl`}
                                                     >
                                                         <span className={`absolute left-1.5 w-1 h-4 rounded-full transition-all duration-200 ${activePage === item.name && isSidebarHovered ? "bg-black" : "bg-transparent opacity-0"}`}></span>
@@ -352,19 +363,22 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                 {/* Teams & Projects Dropdown */}
                                 <div>
                                     <button
-                                        onClick={() => setIsTeamsProjectsOpen(!isTeamsProjectsOpen)}
-                                        className={`group relative flex items-center ${isSidebarHovered ? 'justify-between px-4' : 'justify-center'} py-2.5 w-full text-left text-theme-text-inverted hover:text-theme-text-inverted hover:bg-theme-text-inverted/10 rounded-xl`}
-                                    >
-                                        <div className={`flex items-center ${isSidebarHovered ? 'gap-3' : ''}`}>
-
-                                            <span className="font-medium font-normal">
-                                                {/* Teams & Projects Icon */}
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
-                                                    <path fill="currentColor" d="M12 10a4 4 0 1 0 0-8a4 4 0 0 0 0 8m-6.5 3a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5M21 10.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0m-9 .5a5 5 0 0 1 5 5v6H7v-6a5 5 0 0 1 5-5m-7 5c0-.693.1-1.362.288-1.994l-.17.014A3.5 3.5 0 0 0 2 17.5V22h3zm17 6v-4.5a3.5 3.5 0 0 0-3.288-3.494c.187.632.288 1.301.288 1.994v6z"></path>
-                                                </svg>
-                                            </span>
-                                            <span className={`font-medium font-normal whitespace-nowrap ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}>Teams & Projects</span>
-                                        </div>
+        onClick={() => setIsTeamsProjectsOpen(!isTeamsProjectsOpen)}
+        data-active={(!isSidebarHovered || !isTeamsProjectsOpen) && NextPages.some(p => p.name === activePage)}
+        className={`group relative flex items-center ${isSidebarHovered ? 'justify-between px-4' : 'justify-center'} py-2.5 w-full text-left text-theme-text-inverted hover:text-theme-text-inverted hover:bg-theme-text-inverted/10 rounded-xl`}
+    >
+        <div className={`flex items-center ${isSidebarHovered ? 'gap-3' : ''}`}>
+            <span className="font-medium font-normal flex items-center justify-center">
+                {(!isSidebarHovered && NextPages.find(p => p.name === activePage)) ? (
+                    NextPages.find(p => p.name === activePage).icon
+                ) : (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M12 10a4 4 0 1 0 0-8a4 4 0 0 0 0 8m-6.5 3a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5M21 10.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0m-9 .5a5 5 0 0 1 5 5v6H7v-6a5 5 0 0 1 5-5m-7 5c0-.693.1-1.362.288-1.994l-.17.014A3.5 3.5 0 0 0 2 17.5V22h3zm17 6v-4.5a3.5 3.5 0 0 0-3.288-3.494c.187.632.288 1.301.288 1.994v6z"></path>
+                    </svg>
+                )}
+            </span>
+            <span className={`font-medium font-normal whitespace-nowrap ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}>Teams & Projects</span>
+        </div>
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
                                             className={`h-4 w-4 transition-transform duration-300 ${isTeamsProjectsOpen ? "rotate-180" : ""} ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}
@@ -385,10 +399,10 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                     onClick={() => {
                                                         setActivePage(item.name); closeSidebar(); navigate(`/app${item.path}`)
                                                     }}
-                                                    data-active={activePage === item.name}
+                                                    data-active={isSidebarHovered && isTeamsProjectsOpen && activePage === item.name}
                                                     className={`group relative flex items-center py-2 w-full text-left text-sm ${isSidebarHovered ? 'px-4 gap-3' : 'justify-center'} text-theme-text-inverted ${activePage !== item.name ? "hover:bg-theme-text-inverted/10" : ""} rounded-xl`}
                                                 >
-                                                    <span className={`absolute left-1.5 w-1 h-4 rounded-full transition-all duration-200 ${activePage === item.name && isSidebarHovered ? "bg-pink-500 shadow-[0_0_8px_rgba(236,72,153,0.8)]" : "bg-transparent opacity-0"}`}></span>
+                                                    <span className={`absolute left-1.5 w-1 h-4 rounded-full transition-all duration-200 ${activePage === item.name && isSidebarHovered ? "bg-black" : "bg-transparent opacity-0"}`}></span>
                                                     <span className="flex items-center justify-center opacity-80">
                                                         {item.icon}
                                                     </span>

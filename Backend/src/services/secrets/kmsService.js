@@ -15,8 +15,19 @@ let _kmsClient = null;
 
 function getKmsClient() {
   if (!_kmsClient) {
+    let region = process.env.AWS_REGION || 'ap-south-1';
+    
+    // Extract region from ARN if AWS_KMS_KEY_ID is an ARN
+    const keyId = process.env.AWS_KMS_KEY_ID;
+    if (keyId && keyId.startsWith('arn:aws:kms:')) {
+      const parts = keyId.split(':');
+      if (parts.length >= 4) {
+        region = parts[3]; // The 4th part of the ARN is the region
+      }
+    }
+
     const config = {
-      region: process.env.AWS_REGION || 'ap-south-1',
+      region: region,
     };
 
     // In production on AWS infrastructure, prefer IAM role-based auth (no explicit keys needed).

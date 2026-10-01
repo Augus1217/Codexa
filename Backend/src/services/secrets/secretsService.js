@@ -58,7 +58,7 @@ async function createSecret({ projectId, environmentId, teamId, key, value, type
   // Check for duplicate key in this environment
   const existing = await Secret.findOne({ environmentId, key, isActive: true });
   if (existing) {
-    throw Object.assign(new Error(`Secret "${key}" already exists in this environment`), { isCustomValidation: true });
+    throw Object.assign(new Error(`Secret "${key}" already exists in this environment`), { isCustomValidation: true, code: 'DUPLICATE_ENV_KEY' });
   }
 
   const session = await mongoose.startSession();
@@ -131,7 +131,7 @@ async function createSecret({ projectId, environmentId, teamId, key, value, type
 /**
  * Update a secret — creates a new version, never overwrites.
  */
-async function updateSecret({ secretId, environmentId, projectId, value, description, expiresAt, userId, req, teamId }) {
+async function updateSecret({ secretId, environmentId, projectId, key, value, description, expiresAt, userId, req, teamId }) {
   const session = await mongoose.startSession();
   session.startTransaction();
 
@@ -147,32 +147,49 @@ async function updateSecret({ secretId, environmentId, projectId, value, descrip
       throw Object.assign(new Error('Secret not found'), { isCustomValidation: true });
     }
 
-    const newVersion = secret.currentVersion + 1;
+    if (key !== undefined && key !== secret.key) {
+      if (!validateSecretKey(key, secret.type)) {
+        const typeStr = secret.type === 'file' ? 'file name' : 'secret key name';
+        throw Object.assign(new Error(`Invalid ${typeStr}.`), { isCustomValidation: true });
+      }
 
-    // Encrypt the new value
-    const encryptedPayload = await cryptoService.encryptSecret(value);
+      const existing = await Secret.findOne({ environmentId, key, isActive: true }).session(session);
+      if (existing) {
+        throw Object.assign(new Error(`Secret "${key}" already exists in this environment`), { isCustomValidation: true, code: 'DUPLICATE_ENV_KEY' });
+      }
+    }
 
-    // Deactivate previous version
-    await SecretVersion.findOneAndUpdate(
-      { secretId: secret._id, version: secret.currentVersion, isActive: true },
-      { $set: { isActive: false } },
-      { session }
-    );
+    // Only create a new version if a value is provided
+    let newVersion = secret.currentVersion;
+    if (value !== undefined) {
+      newVersion = secret.currentVersion + 1;
 
-    // Create new version
-    await SecretVersion.create([{
-      secretId: secret._id,
-      version: newVersion,
-      encryptedValue: encryptedPayload,
-      createdBy: userId,
-      isActive: true,
-    }], { session });
+      // Encrypt the new value
+      const encryptedPayload = await cryptoService.encryptSecret(value);
+
+      // Deactivate previous version
+      await SecretVersion.findOneAndUpdate(
+        { secretId: secret._id, version: secret.currentVersion, isActive: true },
+        { $set: { isActive: false } },
+        { session }
+      );
+
+      // Create new version
+      await SecretVersion.create([{
+        secretId: secret._id,
+        version: newVersion,
+        encryptedValue: encryptedPayload,
+        createdBy: userId,
+        isActive: true,
+      }], { session });
+    }
 
     // Update secret metadata
     const updateFields = {
-      currentVersion: newVersion,
       updatedBy: userId,
     };
+    if (value !== undefined) updateFields.currentVersion = newVersion;
+    if (key !== undefined) updateFields.key = key;
     if (description !== undefined) updateFields.description = description;
     if (expiresAt !== undefined) updateFields.expiresAt = expiresAt;
 

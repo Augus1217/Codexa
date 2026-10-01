@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import BASE_URL from '../../../auth/baseURL';
-import { Plus, Trash2, ChevronDown, Wand2, Eye, EyeOff } from 'lucide-react';
+import { Plus, Trash2, ChevronDown, Wand2, Eye, EyeOff, Copy, MoreHorizontal } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import ImportPreviewModal from './ImportPreviewModal';
+import { parseEnvContent, isBulkEnvInput } from './utils/envParser';
 
 const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasRevealAccess, hasDeleteAccess }) => {
     const [secrets, setSecrets] = useState([]);
@@ -15,6 +17,23 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
     // For revealing existing secrets
     const [revealedValues, setRevealedValues] = useState({});
     const [revealingIds, setRevealingIds] = useState(new Set());
+    
+    // Bulk import state
+    const [previewData, setPreviewData] = useState(null);
+    const [activeMenuId, setActiveMenuId] = useState(null);
+
+    const validateKey = (key, currentId) => {
+        if (!key || !key.trim()) return 'Key is required.';
+        if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) return 'Use letters, numbers, and underscores. Keys cannot start with a number.';
+        
+        // Check duplicates
+        const isDuplicateInSecrets = secrets.some(s => s.key === key && s._id !== currentId);
+        const isDuplicateInNew = newRows.some(r => r.key === key && r.id !== currentId);
+        if (isDuplicateInSecrets || isDuplicateInNew) return 'This variable already exists.';
+        
+        return null;
+    };
+
 
     const fetchSecrets = async () => {
         try {
@@ -39,9 +58,22 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
         fetchSecrets();
     }, [environment._id]);
 
+    useEffect(() => {
+        const hasUnsavedChanges = newRows.length > 0 || Object.keys(editingRows).length > 0;
+        const handleBeforeUnload = (e) => {
+            if (hasUnsavedChanges) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        };
+
+        window.addEventListener('beforeunload', handleBeforeUnload);
+        return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+    }, [newRows, editingRows]);
+
     const handleAddRow = () => {
         setIsAdding(true);
-        setNewRows([...newRows, { id: Date.now(), key: '', value: '' }]);
+        setNewRows([...newRows, { id: Date.now(), key: '', value: '', description: '' }]);
     };
 
     const handleRemoveNewRow = (id) => {
@@ -50,22 +82,69 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
         if (updated.length === 0) setIsAdding(false);
     };
 
+    
+    const handleExistingChange = (secretId, field, val) => {
+        setEditingRows(prev => {
+            const existing = prev[secretId] || { 
+                key: secrets.find(s => s._id === secretId).key, 
+                description: secrets.find(s => s._id === secretId).description || '' 
+            };
+            return {
+                ...prev,
+                [secretId]: { ...existing, [field]: val }
+            };
+        });
+    };
+
     const updateNewRow = (id, field, val) => {
         setNewRows(newRows.map(r => r.id === id ? { ...r, [field]: val } : r));
     };
 
-    const generateRandomSecret = (id) => {
-        const array = new Uint8Array(32);
-        crypto.getRandomValues(array);
-        const randomString = Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
-        updateNewRow(id, 'value', randomString);
+    const handlePaste = (e) => {
+        const text = e.clipboardData.getData('text');
+        if (isBulkEnvInput(text)) {
+            e.preventDefault();
+            const parsed = parseEnvContent(text);
+            setPreviewData(parsed);
+        }
     };
+
+    const handleImport = (importedVariables) => {
+        if (importedVariables.length === 0) return;
+        
+        const newRowsToAdd = importedVariables.map((v, i) => ({
+            id: Date.now() + i,
+            key: v.key,
+            value: v.value,
+            description: ''
+        }));
+        
+        setNewRows(prev => {
+            const filtered = prev.filter(r => r.key.trim() || r.value.trim());
+            return [...filtered, ...newRowsToAdd];
+        });
+        
+        setIsAdding(true);
+    };
+
 
     const handleSave = async () => {
         if (!hasWriteAccess) return;
         
-        const validRows = newRows.filter(r => r.key.trim() && r.value.trim());
-        if (validRows.length === 0) {
+        // Ensure no validation errors in active rows
+        for (const row of newRows) {
+            const err = validateKey(row.key, row.id);
+            if (err) return alert(`Fix error in ${row.key || 'new variable'} before saving`);
+        }
+        for (const [id, data] of Object.entries(editingRows)) {
+            const err = validateKey(data.key, id);
+            if (err) return alert(`Fix error in ${data.key} before saving`);
+        }
+
+        const validNewRows = newRows.filter(r => r.key.trim());
+        const editKeys = Object.keys(editingRows);
+        
+        if (validNewRows.length === 0 && editKeys.length === 0) {
             setIsAdding(false);
             return;
         }
@@ -76,21 +155,52 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                 ? `${BASE_URL}/api/projects/${projectId}/environments/${environment._id}/secrets`
                 : `${BASE_URL}/api/personal-projects/${projectId}/environments/${environment._id}/secrets`;
             
-            // Note: If backend doesn't support bulk insert, we loop.
-            // Let's assume standard creation endpoint (looping for simplicity).
-            for (const row of validRows) {
-                await axios.post(endpoint, {
-                    key: row.key.trim(),
-                    value: row.value,
-                    type: 'variable'
+            // Handle new rows
+            for (const row of validNewRows) {
+                const existingSecret = secrets.find(s => s.key === row.key);
+                
+                if (existingSecret) {
+                    const updateEndpoint = teamId
+                        ? `${BASE_URL}/api/projects/${projectId}/environments/${environment._id}/secrets/${existingSecret._id}`
+                        : `${BASE_URL}/api/personal-projects/${projectId}/environments/${environment._id}/secrets/${existingSecret._id}`;
+                        
+                    await axios.patch(updateEndpoint, {
+                        value: row.value,
+                        description: row.description
+                    }, { withCredentials: true });
+                } else {
+                    await axios.post(endpoint, {
+                        key: row.key.trim(),
+                        value: row.value,
+                        description: row.description,
+                        type: 'variable'
+                    }, { withCredentials: true });
+                }
+            }
+
+            // Handle editing existing rows
+            for (const [id, data] of Object.entries(editingRows)) {
+                const updateEndpoint = teamId
+                    ? `${BASE_URL}/api/projects/${projectId}/environments/${environment._id}/secrets/${id}`
+                    : `${BASE_URL}/api/personal-projects/${projectId}/environments/${environment._id}/secrets/${id}`;
+                    
+                await axios.patch(updateEndpoint, {
+                    key: data.key,
+                    value: data.value, // might be undefined if not changed
+                    description: data.description
                 }, { withCredentials: true });
             }
             
             setNewRows([]);
+            setEditingRows({});
             setIsAdding(false);
             fetchSecrets();
         } catch (err) {
-            alert(err.response?.data?.message || 'Failed to save variables');
+            if (err.response?.data?.code === 'DUPLICATE_ENV_KEY') {
+                alert(`Duplicate key error: ${err.response.data.message}`);
+            } else {
+                alert(err.response?.data?.message || 'Failed to save variables');
+            }
         } finally {
             setSaving(false);
         }
@@ -147,8 +257,26 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
         }
     };
 
+    const handleCopy = (secret) => {
+        const valToCopy = revealedValues[secret._id];
+        if (valToCopy) {
+            navigator.clipboard.writeText(valToCopy);
+            // Optionally could add a toast here
+        } else {
+            // Either copy the key, or alert user to reveal first
+            navigator.clipboard.writeText(secret.key);
+        }
+    };
+
     return (
         <div className="border border-theme-border-primary/10 rounded-lg overflow-hidden bg-theme-bg-primary">
+            <ImportPreviewModal
+                isOpen={!!previewData}
+                onClose={() => setPreviewData(null)}
+                onImport={handleImport}
+                parsedData={previewData}
+                existingKeys={secrets.map(s => s.key)}
+            />
             <div className="p-6 border-b border-theme-border-primary/10">
                 <h2 className="text-lg font-semibold text-theme-text-primary mb-1">Environment Variables</h2>
                 <p className="text-sm text-theme-text-muted">
@@ -173,6 +301,26 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                 )}
             </div>
 
+            {secrets.length === 0 && !isAdding && (
+                <div className="flex flex-col items-center justify-center py-16 text-center">
+                    <div className="w-12 h-12 rounded-full bg-theme-border-primary/5 flex items-center justify-center mb-4">
+                        <Wand2 className="w-6 h-6 text-theme-text-muted" />
+                    </div>
+                    <h3 className="text-sm font-medium text-theme-text-primary mb-1">No environment variables yet</h3>
+                    <p className="text-sm text-theme-text-muted max-w-sm mb-6">
+                        Add your first variable or paste an entire .env file to get started.
+                    </p>
+                    {hasWriteAccess && (
+                        <button 
+                            onClick={handleAddRow}
+                            className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-white text-black hover:bg-gray-100 rounded transition-colors"
+                        >
+                            <Plus className="w-4 h-4" /> Add variable
+                        </button>
+                    )}
+                </div>
+            )}
+
             {/* Variable Table */}
             {(secrets.length > 0 || isAdding) && (
                 <div className="w-full">
@@ -184,98 +332,234 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
 
                     <div className="divide-y divide-white/5">
                         {/* Existing Secrets */}
-                        {secrets.map(secret => (
-                            <div key={secret._id} className="grid grid-cols-[1fr_2fr_auto] gap-4 px-6 py-3 items-start hover:bg-theme-bg-tertiary transition-colors group">
-                                <div>
-                                    <input 
-                                        type="text" 
-                                        value={secret.key}
-                                        readOnly
-                                        className="w-full bg-transparent border border-transparent px-3 py-1.5 text-sm font-mono text-theme-text-secondary focus:outline-none"
-                                    />
-                                </div>
-                                <div className="relative flex">
-                                    <textarea 
-                                        value={revealingIds.has(secret._id) ? 'Decrypting...' : revealedValues[secret._id] || '••••••••••••••••'}
-                                        readOnly
-                                        rows={1}
-                                        className="w-full bg-transparent border border-transparent px-3 py-1.5 text-sm font-mono text-theme-text-muted focus:outline-none resize-none overflow-hidden"
-                                    />
-                                </div>
-                                <div className="flex items-center justify-end gap-2 w-24 pt-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                                    {hasRevealAccess && (
-                                        <button 
-                                            onClick={() => handleReveal(secret)}
-                                            className="text-theme-text-disabled hover:text-theme-text-primary"
-                                            title="Reveal Value"
-                                        >
-                                            {revealedValues[secret._id] ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                                        </button>
+                        {secrets.map(secret => {
+                            const editing = editingRows[secret._id];
+                            const currentKey = editing !== undefined ? editing.key : secret.key;
+                            const currentDesc = editing !== undefined ? editing.description : (secret.description || '');
+                            const keyError = validateKey(currentKey, secret._id);
+                            const showNote = !!currentDesc || (editing && editing.forceShowNote);
+                            
+                            return (
+                                <div key={secret._id} className="flex flex-col gap-2 px-6 py-4 border-b border-white/5 hover:bg-theme-bg-tertiary transition-colors group">
+                                    <div className="grid grid-cols-[1fr_2fr_auto] gap-4 items-start">
+                                        <div>
+                                            <input 
+                                                type="text" 
+                                                value={currentKey}
+                                                onChange={(e) => handleExistingChange(secret._id, 'key', e.target.value.toUpperCase())}
+                                                readOnly={!hasWriteAccess}
+                                                className={`w-full bg-theme-bg-primary border rounded px-3 py-1.5 text-sm font-mono text-theme-text-secondary focus:outline-none ${keyError ? 'border-red-500/50 focus:border-red-500' : 'border-theme-border-primary/10 focus:border-[#a78bfa]'}`}
+                                            />
+                                            {keyError && <div className="text-red-400 text-xs mt-1.5 flex items-center gap-1">⚠ {keyError}</div>}
+                                        </div>
+                                        <div className="relative flex">
+                                            <textarea 
+                                                value={revealingIds.has(secret._id) ? 'Decrypting...' : (revealedValues[secret._id] ? revealedValues[secret._id].replace(/\\n/g, '\n') : (editing?.value !== undefined ? editing.value.replace(/\\n/g, '\n') : '••••••••••••••••'))}
+                                                onChange={(e) => handleExistingChange(secret._id, 'value', e.target.value)}
+                                                readOnly={!hasWriteAccess}
+                                                rows={revealedValues[secret._id] ? revealedValues[secret._id].replace(/\\n/g, '\n').split('\n').length : (editing?.value ? editing.value.replace(/\\n/g, '\n').split('\n').length : 1)}
+                                                className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-muted focus:outline-none focus:border-[#a78bfa] resize-none"
+                                            />
+                                        </div>
+                                        <div className="flex items-center justify-end gap-3 w-28 pt-1.5">
+                                            <button 
+                                                onClick={() => handleCopy(secret)}
+                                                className="text-theme-text-disabled hover:text-theme-text-primary"
+                                                title="Copy Key (or Value if revealed)"
+                                            >
+                                                <Copy className="w-4 h-4" />
+                                            </button>
+                                            {hasRevealAccess && (
+                                                <button 
+                                                    onClick={() => handleReveal(secret)}
+                                                    className="text-theme-text-disabled hover:text-theme-text-primary"
+                                                    title="Reveal Value"
+                                                >
+                                                    {revealedValues[secret._id] ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                                                </button>
+                                            )}
+                                            
+                                            <div className="relative">
+                                                <button 
+                                                    onClick={() => setActiveMenuId(activeMenuId === secret._id ? null : secret._id)}
+                                                    className="text-theme-text-disabled hover:text-theme-text-primary p-1"
+                                                >
+                                                    <MoreHorizontal className="w-4 h-4" />
+                                                </button>
+                                                
+                                                <AnimatePresence>
+                                                    {activeMenuId === secret._id && (
+                                                        <>
+                                                            <div 
+                                                                className="fixed inset-0 z-40" 
+                                                                onClick={() => setActiveMenuId(null)} 
+                                                            />
+                                                            <motion.div 
+                                                                initial={{ opacity: 0, scale: 0.95 }}
+                                                                animate={{ opacity: 1, scale: 1 }}
+                                                                exit={{ opacity: 0, scale: 0.95 }}
+                                                                className="absolute right-0 top-full mt-1 w-36 bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg shadow-xl overflow-hidden z-50 py-1"
+                                                            >
+                                                                {!showNote && (
+                                                                    <button 
+                                                                        onClick={() => { handleExistingChange(secret._id, 'forceShowNote', true); setActiveMenuId(null); }}
+                                                                        className="w-full text-left px-4 py-2 text-sm text-theme-text-secondary hover:bg-theme-border-primary/5 transition-colors"
+                                                                    >
+                                                                        Add Note
+                                                                    </button>
+                                                                )}
+                                                                {hasDeleteAccess && (
+                                                                    <button 
+                                                                        onClick={() => { handleDelete(secret._id); setActiveMenuId(null); }}
+                                                                        className="w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-red-500/10 transition-colors"
+                                                                    >
+                                                                        Delete
+                                                                    </button>
+                                                                )}
+                                                            </motion.div>
+                                                        </>
+                                                    )}
+                                                </AnimatePresence>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {showNote && (
+                                        <div className="mt-1 flex flex-col gap-1 w-full">
+                                            <span className="text-xs text-theme-text-muted ml-1">Note</span>
+                                            <div className="flex gap-2 items-start">
+                                                <textarea
+                                                    value={currentDesc}
+                                                    onChange={(e) => handleExistingChange(secret._id, 'description', e.target.value)}
+                                                    placeholder="Add a note about this variable..."
+                                                    rows={1}
+                                                    readOnly={!hasWriteAccess}
+                                                    className="flex-1 bg-transparent border border-transparent hover:border-theme-border-primary/10 rounded px-3 py-1.5 text-sm text-theme-text-secondary placeholder:text-zinc-600 focus:outline-none focus:border-theme-border-primary/20 resize-none transition-colors"
+                                                />
+                                                {hasWriteAccess && (
+                                                    <button
+                                                        onClick={handleSave}
+                                                        disabled={saving}
+                                                        className="px-3 py-1.5 text-xs font-medium bg-white text-black hover:bg-gray-100 rounded transition-colors disabled:opacity-50 flex-shrink-0"
+                                                    >
+                                                        {saving ? 'Saving...' : 'Save'}
+                                                    </button>
+                                                )}
+                                            </div>
+                                        </div>
                                     )}
-                                    {hasDeleteAccess && (
-                                        <button 
-                                            onClick={() => handleDelete(secret._id)}
-                                            className="text-theme-text-disabled hover:text-rose-400"
-                                        >
-                                            <Trash2 className="w-4 h-4" />
-                                        </button>
-                                    )}
                                 </div>
-                            </div>
-                        ))}
-
-                        {/* New Rows being added */}
-                        <AnimatePresence>
-                            {isAdding && newRows.map(row => (
+                            );
+                        })}
+{/* New Rows being added */}
+                            <AnimatePresence>
+                            {isAdding && newRows.map(row => {
+                                const keyError = validateKey(row.key, row.id);
+                                const showNote = !!row.description || row.forceShowNote;
+                                return (
                                 <motion.div 
                                     key={row.id}
                                     initial={{ opacity: 0, height: 0 }}
                                     animate={{ opacity: 1, height: 'auto' }}
                                     exit={{ opacity: 0, height: 0 }}
-                                    className="grid grid-cols-[1fr_2fr_auto] gap-4 px-6 py-3 items-start bg-[#161616]"
+                                    className="flex flex-col gap-2 px-6 py-4 items-start bg-black border-b border-theme-border-primary/10"
                                 >
-                                    <div>
-                                        <input 
-                                            type="text" 
-                                            placeholder="NAME_OF_VARIABLE"
-                                            value={row.key}
-                                            onChange={(e) => updateNewRow(row.id, 'key', e.target.value.toUpperCase())}
-                                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa]"
-                                        />
+                                    <div className="grid grid-cols-[1fr_2fr_auto] gap-4 items-start w-full">
+                                        <div>
+                                            <input 
+                                                type="text" 
+                                                placeholder="NAME_OF_VARIABLE"
+                                                value={row.key}
+                                                onChange={(e) => updateNewRow(row.id, 'key', e.target.value.toUpperCase())}
+                                                onPaste={handlePaste}
+                                                className={`w-full bg-theme-bg-primary border rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none ${keyError ? 'border-red-500/50 focus:border-red-500' : 'border-theme-border-primary/10 focus:border-[#a78bfa]'}`}
+                                            />
+                                            {keyError && <div className="text-red-400 text-xs mt-1.5 flex items-center gap-1">⚠ {keyError}</div>}
+                                        </div>
+                                        <div className="relative w-full">
+                                            <textarea 
+                                                placeholder="value"
+                                                value={row.value}
+                                                onChange={(e) => updateNewRow(row.id, 'value', e.target.value)}
+                                                onPaste={handlePaste}
+                                                rows={row.value ? row.value.replace(/\\n/g, '\n').split('\n').length : 1}
+                                                className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa] resize-none"
+                                            />
+                                        </div>
+                                        <div className="flex items-center justify-end gap-3 w-28 pt-1.5">
+                                            <div className="relative">
+                                                <button 
+                                                    onClick={() => setActiveMenuId(activeMenuId === row.id ? null : row.id)}
+                                                    className="text-theme-text-disabled hover:text-theme-text-primary p-1"
+                                                >
+                                                    <MoreHorizontal className="w-4 h-4" />
+                                                </button>
+                                                
+                                                <AnimatePresence>
+                                                    {activeMenuId === row.id && (
+                                                        <>
+                                                            <div 
+                                                                className="fixed inset-0 z-40" 
+                                                                onClick={() => setActiveMenuId(null)} 
+                                                            />
+                                                            <motion.div 
+                                                                initial={{ opacity: 0, scale: 0.95 }}
+                                                                animate={{ opacity: 1, scale: 1 }}
+                                                                exit={{ opacity: 0, scale: 0.95 }}
+                                                                className="absolute right-0 top-full mt-1 w-36 bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg shadow-xl overflow-hidden z-50 py-1"
+                                                            >
+                                                                {!showNote && (
+                                                                    <button 
+                                                                        onClick={() => { updateNewRow(row.id, 'forceShowNote', true); setActiveMenuId(null); }}
+                                                                        className="w-full text-left px-4 py-2 text-sm text-theme-text-secondary hover:bg-theme-border-primary/5 transition-colors"
+                                                                    >
+                                                                        Add Note
+                                                                    </button>
+                                                                )}
+                                                                <button 
+                                                                    onClick={() => { handleRemoveNewRow(row.id); setActiveMenuId(null); }}
+                                                                    className="w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-red-500/10 transition-colors"
+                                                                >
+                                                                    Delete
+                                                                </button>
+                                                            </motion.div>
+                                                        </>
+                                                    )}
+                                                </AnimatePresence>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div className="relative">
-                                        <textarea 
-                                            placeholder="value"
-                                            value={row.value}
-                                            onChange={(e) => updateNewRow(row.id, 'value', e.target.value)}
-                                            rows={1}
-                                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa] resize-none"
-                                        />
-                                    </div>
-                                    <div className="flex items-center justify-end gap-3 w-24 pt-1.5">
-                                        <button 
-                                            onClick={() => generateRandomSecret(row.id)}
-                                            className="flex items-center gap-1.5 text-xs text-[#a78bfa] hover:text-[#c4b5fd] font-medium"
-                                        >
-                                            <Wand2 className="w-3.5 h-3.5" /> Generate
-                                        </button>
-                                        <button 
-                                            onClick={() => handleRemoveNewRow(row.id)}
-                                            className="text-theme-text-disabled hover:text-rose-400"
-                                        >
-                                            <Trash2 className="w-4 h-4" />
-                                        </button>
-                                    </div>
+                                    {showNote && (
+                                        <div className="mt-1 flex flex-col gap-1 w-full">
+                                            <span className="text-xs text-theme-text-muted ml-1">Note</span>
+                                            <div className="flex gap-2 items-start">
+                                                <textarea
+                                                    value={row.description || ''}
+                                                    onChange={(e) => updateNewRow(row.id, 'description', e.target.value)}
+                                                    placeholder="Add a note about this variable..."
+                                                    rows={1}
+                                                    className="flex-1 bg-transparent border border-transparent hover:border-theme-border-primary/10 rounded px-3 py-1.5 text-sm text-theme-text-secondary placeholder:text-zinc-600 focus:outline-none focus:border-theme-border-primary/20 resize-none transition-colors"
+                                                />
+                                                <button
+                                                    onClick={handleSave}
+                                                    disabled={saving}
+                                                    className="px-3 py-1.5 text-xs font-medium bg-white text-black hover:bg-gray-100 rounded transition-colors disabled:opacity-50 flex-shrink-0"
+                                                >
+                                                    {saving ? 'Saving...' : 'Save'}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
                                 </motion.div>
-                            ))}
-                        </AnimatePresence>
+                                );
+                            })}
+</AnimatePresence>
                     </div>
                 </div>
             )}
 
             {/* Action Bar when adding */}
             <AnimatePresence>
-                {isAdding && (
+                {(isAdding || Object.keys(editingRows).length > 0) && (
                     <motion.div 
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -310,7 +594,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                 </button>
                             </div>
                             <button 
-                                onClick={() => { setIsAdding(false); setNewRows([]); }}
+                                onClick={() => { setIsAdding(false); setNewRows([]); setEditingRows({}); }}
                                 className="px-4 py-1.5 text-sm font-medium border border-theme-border-primary/10 rounded hover:bg-theme-border-primary/5 transition-colors"
                             >
                                 Cancel
