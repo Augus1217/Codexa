@@ -148,24 +148,24 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
     };
 
     return (
-        <div className="border border-white/10 rounded-lg overflow-hidden bg-[#111111]">
+        <div className="border border-theme-border-primary/10 rounded-lg overflow-hidden bg-[#111111]">
             <div className="p-6 border-b border-white/5">
-                <h2 className="text-lg font-semibold text-white mb-1">Environment Variables</h2>
-                <p className="text-sm text-zinc-400">
+                <h2 className="text-lg font-semibold text-theme-text-primary mb-1">Environment Variables</h2>
+                <p className="text-sm text-theme-text-muted">
                     Set environment-specific config and secrets (such as API keys), then read those values from your code. <a href="#" className="text-[#a78bfa] hover:underline">Learn more.</a>
                 </p>
                 
                 {!isAdding && hasWriteAccess && (
                     <div className="mt-6 flex">
-                        <div className="flex border border-white/10 rounded overflow-hidden">
+                        <div className="flex border border-theme-border-primary/10 rounded overflow-hidden">
                             <button 
                                 onClick={handleAddRow}
-                                className="flex items-center gap-2 px-4 py-1.5 text-sm font-medium hover:bg-white/5 transition-colors"
+                                className="flex items-center gap-2 px-4 py-1.5 text-sm font-medium hover:bg-theme-border-primary/5 transition-colors"
                             >
                                 <Plus className="w-4 h-4" /> Add variable
                             </button>
                             <div className="w-[1px] bg-white/10" />
-                            <button className="px-2 py-1.5 hover:bg-white/5 transition-colors">
+                            <button className="px-2 py-1.5 hover:bg-theme-border-primary/5 transition-colors">
                                 <ChevronDown className="w-4 h-4" />
                             </button>
                         </div>
@@ -176,7 +176,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
             {/* Variable Table */}
             {(secrets.length > 0 || isAdding) && (
                 <div className="w-full">
-                    <div className="grid grid-cols-[1fr_2fr_auto] gap-4 px-6 py-3 border-b border-white/5 text-xs font-semibold text-zinc-500 tracking-wider">
+                    <div className="grid grid-cols-[1fr_2fr_auto] gap-4 px-6 py-3 border-b border-white/5 text-xs font-semibold text-theme-text-disabled tracking-wider">
                         <div>KEY</div>
                         <div>VALUE</div>
                         <div className="w-24"></div>
@@ -191,7 +191,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                         type="text" 
                                         value={secret.key}
                                         readOnly
-                                        className="w-full bg-transparent border border-transparent px-3 py-1.5 text-sm font-mono text-zinc-300 focus:outline-none"
+                                        className="w-full bg-transparent border border-transparent px-3 py-1.5 text-sm font-mono text-theme-text-secondary focus:outline-none"
                                     />
                                 </div>
                                 <div className="relative flex">
@@ -199,14 +199,14 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                         value={revealingIds.has(secret._id) ? 'Decrypting...' : revealedValues[secret._id] || '••••••••••••••••'}
                                         readOnly
                                         rows={1}
-                                        className="w-full bg-transparent border border-transparent px-3 py-1.5 text-sm font-mono text-zinc-400 focus:outline-none resize-none overflow-hidden"
+                                        className="w-full bg-transparent border border-transparent px-3 py-1.5 text-sm font-mono text-theme-text-muted focus:outline-none resize-none overflow-hidden"
                                     />
                                 </div>
                                 <div className="flex items-center justify-end gap-2 w-24 pt-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                                     {hasRevealAccess && (
                                         <button 
                                             onClick={() => handleReveal(secret)}
-                                            className="text-zinc-500 hover:text-white"
+                                            className="text-theme-text-disabled hover:text-theme-text-primary"
                                             title="Reveal Value"
                                         >
                                             {revealedValues[secret._id] ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -215,7 +215,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                     {hasDeleteAccess && (
                                         <button 
                                             onClick={() => handleDelete(secret._id)}
-                                            className="text-zinc-500 hover:text-rose-400"
+                                            className="text-theme-text-disabled hover:text-rose-400"
                                         >
                                             <Trash2 className="w-4 h-4" />
                                         </button>
@@ -240,7 +240,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                             placeholder="NAME_OF_VARIABLE"
                                             value={row.key}
                                             onChange={(e) => updateNewRow(row.id, 'key', e.target.value.toUpperCase())}
-                                            className="w-full bg-[#0a0a0a] border border-white/10 rounded px-3 py-1.5 text-sm font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa]"
+                                            className="w-full bg-[#0a0a0a] border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa]"
                                         />
                                     </div>
                                     <div className="relative">
@@ -249,7 +249,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                             value={row.value}
                                             onChange={(e) => updateNewRow(row.id, 'value', e.target.value)}
                                             rows={1}
-                                            className="w-full bg-[#0a0a0a] border border-white/10 rounded px-3 py-1.5 text-sm font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa] resize-none"
+                                            className="w-full bg-[#0a0a0a] border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa] resize-none"
                                         />
                                     </div>
                                     <div className="flex items-center justify-end gap-3 w-24 pt-1.5">
@@ -261,7 +261,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                         </button>
                                         <button 
                                             onClick={() => handleRemoveNewRow(row.id)}
-                                            className="text-zinc-500 hover:text-rose-400"
+                                            className="text-theme-text-disabled hover:text-rose-400"
                                         >
                                             <Trash2 className="w-4 h-4" />
                                         </button>
@@ -282,7 +282,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                         exit={{ opacity: 0 }}
                         className="p-6 border-t border-white/5 flex justify-between items-center bg-[#111111]"
                     >
-                        <div className="flex border border-white/10 rounded overflow-hidden bg-white/5">
+                        <div className="flex border border-theme-border-primary/10 rounded overflow-hidden bg-theme-border-primary/5">
                             <button 
                                 onClick={handleAddRow}
                                 className="flex items-center gap-2 px-4 py-1.5 text-sm font-medium hover:bg-white/10 transition-colors"
@@ -304,14 +304,14 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                 >
                                     {saving ? 'Saving...' : 'Save variables'}
                                 </button>
-                                <div className="w-[1px] bg-black/20" />
+                                <div className="w-[1px] bg-theme-bg-primary/20" />
                                 <button className="px-2 py-1.5 text-black bg-white hover:bg-zinc-200 transition-colors">
                                     <ChevronDown className="w-4 h-4" />
                                 </button>
                             </div>
                             <button 
                                 onClick={() => { setIsAdding(false); setNewRows([]); }}
-                                className="px-4 py-1.5 text-sm font-medium border border-white/10 rounded hover:bg-white/5 transition-colors"
+                                className="px-4 py-1.5 text-sm font-medium border border-theme-border-primary/10 rounded hover:bg-theme-border-primary/5 transition-colors"
                             >
                                 Cancel
                             </button>

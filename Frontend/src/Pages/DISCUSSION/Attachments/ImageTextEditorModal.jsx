@@ -89,7 +89,7 @@ const ImageTextEditorModal = ({ fileObj, onClose, onDone }) => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-[10000] bg-black flex flex-col items-center justify-center overflow-hidden font-sans"
+                className="fixed inset-0 z-[10000] bg-theme-bg-primary flex flex-col items-center justify-center overflow-hidden font-sans"
             >
                 <div className="absolute top-0 left-0 w-full p-4 flex items-center justify-between z-50 bg-gradient-to-b from-black/80 to-transparent">
                     <button 
@@ -215,7 +215,7 @@ const ImageTextEditorModal = ({ fileObj, onClose, onDone }) => {
                 </div>
                 
                 {/* Cancel hint at bottom */}
-                <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-sm pointer-events-none">
+                <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-theme-text-primary/50 text-sm pointer-events-none">
                     Drag text to move • Tap outside to finish
                 </div>
 

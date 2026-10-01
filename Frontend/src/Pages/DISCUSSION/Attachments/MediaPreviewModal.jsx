@@ -45,18 +45,18 @@ const MediaPreviewModal = ({ item, allMedia = [], onClose, onSelect }) => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-sm"
+                className="fixed inset-0 z-[9999] flex items-center justify-center bg-theme-bg-primary/90 backdrop-blur-sm"
                 onClick={onClose}
             >
                 {/* Toolbar */}
-                <div className="absolute top-4 left-4 bg-[#212121]/80 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 z-50">
-                    <span className="text-white text-sm font-semibold truncate max-w-[200px] sm:max-w-md block">
+                <div className="absolute top-4 left-4 bg-[#212121]/80 backdrop-blur-md px-4 py-2 rounded-full border border-theme-border-primary/10 z-50">
+                    <span className="text-theme-text-primary text-sm font-semibold truncate max-w-[200px] sm:max-w-md block">
                         {item.originalName}
                     </span>
                 </div>
 
                 <div 
-                    className="absolute top-4 right-4 flex items-center gap-4 bg-[#212121]/80 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 z-50"
+                    className="absolute top-4 right-4 flex items-center gap-4 bg-[#212121]/80 backdrop-blur-md px-4 py-2 rounded-full border border-theme-border-primary/10 z-50"
                     onClick={(e) => e.stopPropagation()}
                 >
                     <a 
@@ -64,7 +64,7 @@ const MediaPreviewModal = ({ item, allMedia = [], onClose, onSelect }) => {
                         download={item.originalName}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-white/70 hover:text-white transition-colors"
+                        className="text-theme-text-primary/70 hover:text-theme-text-primary transition-colors"
                         title="Download"
                     >
                         <Download size={20} />
@@ -75,16 +75,16 @@ const MediaPreviewModal = ({ item, allMedia = [], onClose, onSelect }) => {
                             <div className="w-px h-5 bg-white/20"></div>
                             <button 
                                 onClick={() => setScale(s => Math.max(0.5, s - 0.25))}
-                                className="text-white/70 hover:text-white transition-colors"
+                                className="text-theme-text-primary/70 hover:text-theme-text-primary transition-colors"
                             >
                                 <ZoomOut size={20} />
                             </button>
-                            <span className="text-xs font-mono text-white/50 w-12 text-center">
+                            <span className="text-xs font-mono text-theme-text-primary/50 w-12 text-center">
                                 {Math.round(scale * 100)}%
                             </span>
                             <button 
                                 onClick={() => setScale(s => Math.min(3, s + 0.25))}
-                                className="text-white/70 hover:text-white transition-colors"
+                                className="text-theme-text-primary/70 hover:text-theme-text-primary transition-colors"
                             >
                                 <ZoomIn size={20} />
                             </button>
@@ -94,7 +94,7 @@ const MediaPreviewModal = ({ item, allMedia = [], onClose, onSelect }) => {
                     <div className="w-px h-5 bg-white/20"></div>
                     <button 
                         onClick={onClose}
-                        className="text-white/70 hover:text-white hover:bg-white/10 p-1 rounded-full transition-colors"
+                        className="text-theme-text-primary/70 hover:text-theme-text-primary hover:bg-white/10 p-1 rounded-full transition-colors"
                     >
                         <X size={20} />
                     </button>
@@ -119,13 +119,13 @@ const MediaPreviewModal = ({ item, allMedia = [], onClose, onSelect }) => {
                         <div className="relative w-full h-full flex flex-col items-center justify-center pt-10 pb-8">
                             {/* Video Trimmer Mockup (Top Bar) */}
                             <div className="absolute top-0 left-0 w-full px-4 pt-2">
-                                <div className="w-full h-12 bg-zinc-800/80 rounded-md border-2 border-white flex items-center relative overflow-hidden backdrop-blur-md">
+                                <div className="w-full h-12 bg-theme-bg-overlay/80 rounded-md border-2 border-white flex items-center relative overflow-hidden backdrop-blur-md">
                                     <div className="absolute left-0 top-0 bottom-0 w-2 bg-white flex items-center justify-center rounded-l-sm cursor-col-resize z-10">
-                                        <div className="w-0.5 h-4 bg-black/50 rounded-full" />
+                                        <div className="w-0.5 h-4 bg-theme-bg-primary/50 rounded-full" />
                                     </div>
                                     <div className="w-full h-full flex overflow-hidden opacity-50 bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20" />
                                     <div className="absolute right-0 top-0 bottom-0 w-2 bg-white flex items-center justify-center rounded-r-sm cursor-col-resize z-10">
-                                        <div className="w-0.5 h-4 bg-black/50 rounded-full" />
+                                        <div className="w-0.5 h-4 bg-theme-bg-primary/50 rounded-full" />
                                     </div>
                                 </div>
                             </div>
@@ -140,11 +140,11 @@ const MediaPreviewModal = ({ item, allMedia = [], onClose, onSelect }) => {
                                             setIsMuted(!isMuted);
                                         }
                                     }}
-                                    className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/30 transition-colors"
+                                    className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-theme-text-primary hover:bg-white/30 transition-colors"
                                 >
                                     {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                                 </button>
-                                <div className="px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold flex items-center shadow-sm">
+                                <div className="px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-theme-text-primary text-xs font-semibold flex items-center shadow-sm">
                                     <span>{Math.floor(duration / 60)}:{(Math.floor(duration % 60)).toString().padStart(2, '0')} {item.size ? `• ${formatBytes(item.size)}` : ''}</span>
                                 </div>
                             </div>
@@ -195,7 +195,7 @@ const MediaPreviewModal = ({ item, allMedia = [], onClose, onSelect }) => {
                 {/* Bottom Strip */}
                 {allMedia && allMedia.length > 1 && (
                     <div 
-                        className="absolute bottom-0 w-full h-[100px] bg-black/60 backdrop-blur-md border-t border-white/10 flex items-center px-6 overflow-x-auto gap-3 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent pb-2"
+                        className="absolute bottom-0 w-full h-[100px] bg-theme-bg-primary/60 backdrop-blur-md border-t border-theme-border-primary/10 flex items-center px-6 overflow-x-auto gap-3 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent pb-2"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {allMedia.map((mediaItem) => (
@@ -215,8 +215,8 @@ const MediaPreviewModal = ({ item, allMedia = [], onClose, onSelect }) => {
                                         className="w-full h-full object-cover"
                                     />
                                 ) : (
-                                    <div className="w-full h-full bg-zinc-800 flex items-center justify-center">
-                                        <span className="text-white text-[10px] font-bold">VIDEO</span>
+                                    <div className="w-full h-full bg-theme-bg-overlay flex items-center justify-center">
+                                        <span className="text-theme-text-primary text-[10px] font-bold">VIDEO</span>
                                     </div>
                                 )}
                             </div>

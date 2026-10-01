@@ -11,10 +11,10 @@ const DoneVsActuallyDoneSection = () => {
         <div className="text-xs font-mono text-cyan-400 tracking-widest uppercase mb-3">
           06 — "DONE" VS "ACTUALLY DONE"
         </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-6 leading-tight max-w-3xl">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-theme-text-primary mb-6 leading-tight max-w-3xl">
           From Subjective Claims to Verified Reality
         </h2>
-        <p className="text-sm sm:text-base text-zinc-300 max-w-3xl leading-relaxed mb-10">
+        <p className="text-sm sm:text-base text-theme-text-secondary max-w-3xl leading-relaxed mb-10">
           CodeSarthi evolved beyond traditional issue tracking. Instead of treating a checkbox as proof of completion, CodeSarthi evaluates completion claims against verifiable Git diffs, contracts, and repository activity.
         </p>
 
@@ -23,23 +23,23 @@ const DoneVsActuallyDoneSection = () => {
           {/* Left: Marked Done */}
           <div className="p-7 rounded-3xl bg-zinc-950/80 border border-white/[0.08] flex flex-col justify-between">
             <div>
-              <div className="text-xs font-mono text-zinc-500 uppercase tracking-widest mb-3 flex items-center gap-1.5">
-                <AlertCircle className="w-3.5 h-3.5 text-zinc-400" />
+              <div className="text-xs font-mono text-theme-text-disabled uppercase tracking-widest mb-3 flex items-center gap-1.5">
+                <AlertCircle className="w-3.5 h-3.5 text-theme-text-muted" />
                 CONVENTIONAL JIRA / TRELLO
               </div>
-              <div className="text-xl font-bold text-white mb-1">Issue #142: Implement Authentication</div>
-              <p className="text-xs text-zinc-400 mb-6">Claimed by assignee.</p>
+              <div className="text-xl font-bold text-theme-text-primary mb-1">Issue #142: Implement Authentication</div>
+              <p className="text-xs text-theme-text-muted mb-6">Claimed by assignee.</p>
 
               <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] text-center">
-                <div className="text-xs text-zinc-500 font-mono mb-1">CURRENT STATUS</div>
+                <div className="text-xs text-theme-text-disabled font-mono mb-1">CURRENT STATUS</div>
                 <div className="text-2xl font-black text-rose-300 flex items-center justify-center gap-2">
                   <CheckCircle2 className="w-6 h-6 text-rose-400" />
                   DONE
                 </div>
-                <div className="text-[11px] text-zinc-500 mt-2 font-mono">0 commits verified • 0 diffs inspected</div>
+                <div className="text-[11px] text-theme-text-disabled mt-2 font-mono">0 commits verified • 0 diffs inspected</div>
               </div>
             </div>
-            <div className="text-xs text-zinc-500 italic mt-6">
+            <div className="text-xs text-theme-text-disabled italic mt-6">
               Anyone can drag a card to "Done". That does not mean the code was shipped.
             </div>
           </div>
@@ -51,8 +51,8 @@ const DoneVsActuallyDoneSection = () => {
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 CODESARTHI GROUND TRUTH
               </div>
-              <div className="text-xl font-bold text-white mb-1">Issue #142: Verification Contract</div>
-              <p className="text-xs text-zinc-300 mb-6">Matched against repository commits.</p>
+              <div className="text-xl font-bold text-theme-text-primary mb-1">Issue #142: Verification Contract</div>
+              <p className="text-xs text-theme-text-secondary mb-6">Matched against repository commits.</p>
 
               <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
                 <div className="text-xs text-emerald-400 font-mono mb-1">ENGINEERING VERIFICATION</div>
@@ -67,7 +67,7 @@ const DoneVsActuallyDoneSection = () => {
             </div>
 
             <div className="flex items-center justify-between mt-6 pt-4 border-t border-emerald-500/20">
-              <span className="text-xs font-mono text-zinc-400">Interactive Simulator:</span>
+              <span className="text-xs font-mono text-theme-text-muted">Interactive Simulator:</span>
               <div className="flex gap-2">
                 {["DONE", "VERIFYING...", "ACTUALLY DONE"].map((s) => (
                   <button
@@ -76,7 +76,7 @@ const DoneVsActuallyDoneSection = () => {
                     className={`px-2.5 py-1 rounded-lg text-[10px] font-mono transition-all ${
                       stage === s
                         ? 'bg-emerald-400 text-black font-bold'
-                        : 'bg-white/5 text-zinc-400 hover:text-white'
+                        : 'bg-theme-border-primary/5 text-theme-text-muted hover:text-theme-text-primary'
                     }`}
                   >
                     {s}
@@ -89,8 +89,8 @@ const DoneVsActuallyDoneSection = () => {
 
         {/* Major Quote Callout */}
         <div className="p-8 rounded-3xl bg-gradient-to-r from-blue-900/20 via-purple-900/20 to-emerald-900/20 border border-white/15 text-center relative overflow-hidden">
-          <Quote className="w-8 h-8 text-white/10 mx-auto mb-2" />
-          <p className="text-2xl sm:text-3xl font-black text-white leading-snug">
+          <Quote className="w-8 h-8 text-theme-text-primary/10 mx-auto mb-2" />
+          <p className="text-2xl sm:text-3xl font-black text-theme-text-primary leading-snug">
             “Engineering status should be backed by engineering evidence.”
           </p>
         </div>

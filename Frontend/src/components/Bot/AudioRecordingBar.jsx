@@ -16,7 +16,7 @@ const AudioRecordingBar = ({ isListening, isPaused, onCancel, onSend, onTogglePa
         >
             {/* Live Text Preview Floating Above */}
             <div className="h-6 w-full flex items-center justify-center px-4">
-                <p className="text-zinc-300 text-sm font-medium italic line-clamp-1 text-center">
+                <p className="text-theme-text-secondary text-sm font-medium italic line-clamp-1 text-center">
                     {interimText || (isPaused ? "Paused" : "Listening...")}
                 </p>
             </div>
@@ -26,7 +26,7 @@ const AudioRecordingBar = ({ isListening, isPaused, onCancel, onSend, onTogglePa
                 {/* Cancel Button */}
                 <button
                     onClick={onCancel}
-                    className="w-10 h-10 flex items-center justify-center rounded-full text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                    className="w-10 h-10 flex items-center justify-center rounded-full text-theme-text-muted hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
                     title="Cancel recording"
                 >
                     <X className="w-5 h-5" />
@@ -54,7 +54,7 @@ const AudioRecordingBar = ({ isListening, isPaused, onCancel, onSend, onTogglePa
                     {/* Pause / Resume */}
                     <button
                         onClick={onTogglePause}
-                        className="w-10 h-10 flex items-center justify-center rounded-full text-zinc-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors cursor-pointer"
+                        className="w-10 h-10 flex items-center justify-center rounded-full text-theme-text-muted hover:text-blue-400 hover:bg-blue-500/10 transition-colors cursor-pointer"
                         title={isPaused ? "Resume" : "Pause"}
                     >
                         {isPaused ? <Play className="w-4 h-4 fill-current" /> : <Pause className="w-4 h-4 fill-current" />}

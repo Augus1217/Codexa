@@ -87,7 +87,7 @@ const PageNotFound = () => {
                 <div className="flex flex-col sm:flex-row items-center gap-6 mt-2" style={{ transform: "translateZ(60px)" }}>
                     <button
                         onClick={() => navigate('/')}
-                        className="flex items-center gap-3 px-8 py-3.5 bg-black text-white font-bold rounded-full hover:bg-gray-800 transition-all duration-300 active:scale-95 text-[15px]"
+                        className="flex items-center gap-3 px-8 py-3.5 bg-theme-bg-primary text-theme-text-primary font-bold rounded-full hover:bg-gray-800 transition-all duration-300 active:scale-95 text-[15px]"
                     >
                         <Home size={20} strokeWidth={2.5} />
                         Return Home

@@ -97,15 +97,15 @@ const SecretRow = ({ secret, environmentId, teamId, projectId, hasRevealAccess, 
                 <div className="flex flex-col gap-1">
                     <span className="font-mono text-sm font-bold text-emerald-400">{secret.key}</span>
                     {secret.description && (
-                        <span className="text-xs text-zinc-500 truncate max-w-xs">{secret.description}</span>
+                        <span className="text-xs text-theme-text-disabled truncate max-w-xs">{secret.description}</span>
                     )}
                 </div>
             </td>
             <td className="px-6 py-5">
                 <div className="flex items-center gap-3">
-                    <div className="font-mono text-sm text-zinc-300 bg-black/40 border border-white/5 px-3 py-1.5 rounded-lg flex-1 truncate">
+                    <div className="font-mono text-sm text-theme-text-secondary bg-theme-bg-primary/40 border border-white/5 px-3 py-1.5 rounded-lg flex-1 truncate">
                         {isRevealing ? (
-                            <span className="animate-pulse text-zinc-500">Decrypting...</span>
+                            <span className="animate-pulse text-theme-text-disabled">Decrypting...</span>
                         ) : revealedValue ? (
                             revealedValue
                         ) : (
@@ -127,7 +127,7 @@ const SecretRow = ({ secret, environmentId, teamId, projectId, hasRevealAccess, 
                             <button 
                                 onClick={handleReveal}
                                 disabled={isRevealing}
-                                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-all disabled:opacity-50"
+                                className="w-9 h-9 rounded-lg bg-theme-border-primary/5 hover:bg-white/10 flex items-center justify-center text-theme-text-muted hover:text-theme-text-primary transition-all disabled:opacity-50"
                                 title={revealedValue ? "Hide" : "Reveal"}
                             >
                                 {revealedValue ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -135,7 +135,7 @@ const SecretRow = ({ secret, environmentId, teamId, projectId, hasRevealAccess, 
                             <button 
                                 onClick={handleCopy}
                                 disabled={isRevealing}
-                                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-all disabled:opacity-50"
+                                className="w-9 h-9 rounded-lg bg-theme-border-primary/5 hover:bg-white/10 flex items-center justify-center text-theme-text-muted hover:text-theme-text-primary transition-all disabled:opacity-50"
                                 title="Copy to clipboard"
                             >
                                 {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -146,7 +146,7 @@ const SecretRow = ({ secret, environmentId, teamId, projectId, hasRevealAccess, 
                     {hasDeleteAccess && (
                         <button 
                             onClick={handleDelete}
-                            className="w-9 h-9 rounded-lg bg-white/5 hover:bg-rose-500/20 hover:text-rose-400 flex items-center justify-center text-zinc-500 transition-all ml-2"
+                            className="w-9 h-9 rounded-lg bg-theme-border-primary/5 hover:bg-rose-500/20 hover:text-rose-400 flex items-center justify-center text-theme-text-disabled transition-all ml-2"
                             title="Delete secret"
                         >
                             <Trash2 className="w-4 h-4" />

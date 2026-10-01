@@ -197,7 +197,7 @@ const DiscussionContent = () => {
       onContextMenu={(e) => {
         e.preventDefault();
       }}
-      className='h-full  w-screen bg-black flex gap-1 justify-center items-center p-2 md:p-4'>
+      className='h-full  w-screen bg-theme-bg-primary flex gap-1 justify-center items-center p-2 md:p-4'>
 
 
 
@@ -212,7 +212,7 @@ const DiscussionContent = () => {
           </div>
 
           {/* Chat area or Announcements area */}
-          <div className={` ${activeConversationId || activeView === 'announcements' || selectedChatUser?.info?.type === "saved_messages" ? "flex" : "hidden md:flex"} flex-1 h-full sm:relative bg-black rounded-2xl bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:40px_40px] flex justify-center items-center flex-col overflow-hidden`}>
+          <div className={` ${activeConversationId || activeView === 'announcements' || selectedChatUser?.info?.type === "saved_messages" ? "flex" : "hidden md:flex"} flex-1 h-full sm:relative bg-theme-bg-primary rounded-2xl bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:40px_40px] flex justify-center items-center flex-col overflow-hidden`}>
             {activeView === 'announcements' && activeTeamId ? (
               <AnnouncementsHub />
             ) : activeConversationId || selectedChatUser?.info?.type === "saved_messages" ? (
@@ -260,7 +260,7 @@ const DiscussionContent = () => {
           <div className={`  ${selectedChatUser?.info
             ? "flex"
             : "hidden md:flex"
-            }    flex-1 h-full   sm:relative bg-black rounded-2xl  bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)]
+            }    flex-1 h-full   sm:relative bg-theme-bg-primary rounded-2xl  bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)]
         bg-[size:40px_40px]  flex justify-center items-center flex-col`}>
 
 

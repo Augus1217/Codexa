@@ -1381,7 +1381,7 @@ const Notes = () => {
   };
 
   return (
-    <div className="flex h-[calc(100vh-53px)] bg-black text-white font-sans overflow-hidden">
+    <div className="flex h-[calc(100vh-53px)] bg-theme-bg-primary text-theme-text-primary font-sans overflow-hidden">
       {/* --- SIDEBAR PANEL (COLUMN 1) --- */}
       <AnimatePresence initial={false}>
         {!isSidebarCollapsed && (
@@ -1394,8 +1394,8 @@ const Notes = () => {
             {/* Header */}
             <div className="p-4 flex items-center justify-between border-b border-[#151515]">
               <div className="flex items-center gap-2">
-                <BookOpen className="text-white" size={18} />
-                <span className="font-semibold tracking-tight text-white">Dev Diary</span>
+                <BookOpen className="text-theme-text-primary" size={18} />
+                <span className="font-semibold tracking-tight text-theme-text-primary">Dev Diary</span>
               </div>
               <button
                 onClick={() => handleCreateNote("blank")}
@@ -1408,7 +1408,7 @@ const Notes = () => {
 
             {/* Quick Templates Dropdown Select */}
             <div className="px-4 py-2 border-b border-[#151515]">
-              <label className="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold mb-1 block">
+              <label className="text-[10px] uppercase tracking-wider text-theme-text-disabled font-semibold mb-1 block">
                 Templates
               </label>
               <div className="grid grid-cols-2 gap-1.5">
@@ -1416,7 +1416,7 @@ const Notes = () => {
                   <button
                     key={key}
                     onClick={() => handleCreateNote(key)}
-                    className="text-left text-xs px-2 py-1.5 rounded bg-[#0A0A0A] hover:bg-[#151515] text-zinc-400 hover:text-white border border-[#1a1a1a] truncate transition duration-150"
+                    className="text-left text-xs px-2 py-1.5 rounded bg-[#0A0A0A] hover:bg-[#151515] text-theme-text-muted hover:text-theme-text-primary border border-[#1a1a1a] truncate transition duration-150"
                   >
                     {NOTE_TEMPLATES[key].name.replace(" Log", "").replace(" Concept", "")}
                   </button>
@@ -1428,48 +1428,48 @@ const Notes = () => {
             <div className="p-3 space-y-1 overflow-y-auto scrollbar-none flex-1">
               <button
                 onClick={() => { setActiveFilter("all"); setSelectedTag(null); }}
-                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "all" && !selectedTag ? "bg-[#0A0A0A] text-white font-medium border border-[#222]" : "text-zinc-400 hover:text-white hover:bg-white/5"}`}
+                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "all" && !selectedTag ? "bg-[#0A0A0A] text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
               >
                 <span className="flex items-center gap-2.5">
                   <FileText size={15} /> All Notes
                 </span>
-                <span className="text-[10px] bg-[#151515] px-1.5 py-0.5 rounded text-zinc-500">
+                <span className="text-[10px] bg-[#151515] px-1.5 py-0.5 rounded text-theme-text-disabled">
                   {notes.filter(n => !n.isDeleted).length}
                 </span>
               </button>
 
               <button
                 onClick={() => { setActiveFilter("pinned"); setSelectedTag(null); }}
-                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "pinned" && !selectedTag ? "bg-[#0A0A0A] text-white font-medium border border-[#222]" : "text-zinc-400 hover:text-white hover:bg-white/5"}`}
+                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "pinned" && !selectedTag ? "bg-[#0A0A0A] text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
               >
                 <span className="flex items-center gap-2.5">
                   <Pin size={15} /> Pinned
                 </span>
-                <span className="text-[10px] bg-[#151515] px-1.5 py-0.5 rounded text-zinc-500">
+                <span className="text-[10px] bg-[#151515] px-1.5 py-0.5 rounded text-theme-text-disabled">
                   {notes.filter(n => n.pinned && !n.isDeleted).length}
                 </span>
               </button>
 
               <button
                 onClick={() => { setActiveFilter("favorite"); setSelectedTag(null); }}
-                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "favorite" && !selectedTag ? "bg-[#0A0A0A] text-white font-medium border border-[#222]" : "text-zinc-400 hover:text-white hover:bg-white/5"}`}
+                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "favorite" && !selectedTag ? "bg-[#0A0A0A] text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
               >
                 <span className="flex items-center gap-2.5">
                   <Star size={15} /> Favorites
                 </span>
-                <span className="text-[10px] bg-[#151515] px-1.5 py-0.5 rounded text-zinc-500">
+                <span className="text-[10px] bg-[#151515] px-1.5 py-0.5 rounded text-theme-text-disabled">
                   {notes.filter(n => n.favorite && !n.isDeleted).length}
                 </span>
               </button>
 
               <button
                 onClick={() => { setActiveFilter("deleted"); setSelectedTag(null); }}
-                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "deleted" && !selectedTag ? "bg-[#0A0A0A] text-white font-medium border border-[#222]" : "text-zinc-400 hover:text-white hover:bg-white/5"}`}
+                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "deleted" && !selectedTag ? "bg-[#0A0A0A] text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
               >
                 <span className="flex items-center gap-2.5">
                   <Trash2 size={15} /> Deleted
                 </span>
-                <span className="text-[10px] bg-[#151515] px-1.5 py-0.5 rounded text-zinc-500">
+                <span className="text-[10px] bg-[#151515] px-1.5 py-0.5 rounded text-theme-text-disabled">
                   {notes.filter(n => n.isDeleted).length}
                 </span>
               </button>
@@ -1477,12 +1477,12 @@ const Notes = () => {
               {/* Folders Section */}
               <div className="pt-4 mt-4 border-t border-[#151515] text-left">
                 <div className="flex items-center justify-between px-3 mb-2">
-                  <h3 className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                  <h3 className="text-[10px] font-semibold uppercase tracking-wider text-theme-text-disabled">
                     Folders
                   </h3>
                   <button
                     onClick={() => setIsCreateFolderOpen(true)}
-                    className="text-[10px] text-zinc-500 hover:text-white font-medium"
+                    className="text-[10px] text-theme-text-disabled hover:text-theme-text-primary font-medium"
                   >
                     + New
                   </button>
@@ -1498,7 +1498,7 @@ const Notes = () => {
                       return (
                         <div
                           key={folder._id}
-                          className={`group/folder flex items-center justify-between w-full px-3 py-1.5 rounded-lg text-xs transition duration-150 ${isFolderActive ? "bg-[#0A0A0A] text-white font-medium border border-[#222]" : "text-zinc-400 hover:text-white hover:bg-white/5"}`}
+                          className={`group/folder flex items-center justify-between w-full px-3 py-1.5 rounded-lg text-xs transition duration-150 ${isFolderActive ? "bg-[#0A0A0A] text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
                         >
                           <button
                             onClick={() => {
@@ -1510,7 +1510,7 @@ const Notes = () => {
                             }}
                             className="flex items-center gap-2 truncate flex-1 text-left"
                           >
-                            <Folder size={12} className="text-zinc-500" />
+                            <Folder size={12} className="text-theme-text-disabled" />
                             <span className="truncate">{folder.name}</span>
                           </button>
                           
@@ -1524,7 +1524,7 @@ const Notes = () => {
                                 setFolderToRename(folder);
                                 setIsRenameFolderOpen(true);
                               }}
-                              className="opacity-0 group-hover/folder:opacity-100 text-[10px] text-zinc-500 hover:text-white font-medium"
+                              className="opacity-0 group-hover/folder:opacity-100 text-[10px] text-theme-text-disabled hover:text-theme-text-primary font-medium"
                               title="Rename folder"
                             >
                               Edit
@@ -1535,7 +1535,7 @@ const Notes = () => {
                                 setFolderToDelete(folder);
                                 setIsDeleteFolderOpen(true);
                               }}
-                              className="opacity-0 group-hover/folder:opacity-100 text-[10px] text-zinc-500 hover:text-red-400 font-medium"
+                              className="opacity-0 group-hover/folder:opacity-100 text-[10px] text-theme-text-disabled hover:text-red-400 font-medium"
                               title="Delete folder"
                             >
                               &times;
@@ -1550,7 +1550,7 @@ const Notes = () => {
 
               {/* Tags Section */}
               <div className="pt-4 mt-4 border-t border-[#151515]">
-                <h3 className="px-3 text-[10px] font-semibold uppercase tracking-wider text-zinc-500 mb-2">
+                <h3 className="px-3 text-[10px] font-semibold uppercase tracking-wider text-theme-text-disabled mb-2">
                   Tags
                 </h3>
                 {allTags.length === 0 ? (
@@ -1561,10 +1561,10 @@ const Notes = () => {
                       <button
                         key={tag}
                         onClick={() => { setSelectedTag(tag); }}
-                        className={`flex items-center justify-between w-full px-3 py-1.5 rounded-lg text-xs transition duration-150 ${selectedTag === tag ? "bg-[#0A0A0A] text-white font-medium border border-[#222]" : "text-zinc-400 hover:text-white hover:bg-white/5"}`}
+                        className={`flex items-center justify-between w-full px-3 py-1.5 rounded-lg text-xs transition duration-150 ${selectedTag === tag ? "bg-[#0A0A0A] text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
                       >
                         <span className="flex items-center gap-2 truncate">
-                          <Tag size={12} className="text-zinc-500" /> #{tag}
+                          <Tag size={12} className="text-theme-text-disabled" /> #{tag}
                         </span>
                         <span className="text-[9px] bg-[#151515] px-1.5 py-0.2 rounded text-zinc-600">
                           {count}
@@ -1582,13 +1582,13 @@ const Notes = () => {
       </AnimatePresence>
 
       {/* Toggle Sidebar Collapse Handle Button */}
-      <div className="flex flex-col items-center justify-center bg-black border-r border-[#151515] px-0.5 hover:bg-zinc-950 transition duration-150 cursor-pointer w-3"
+      <div className="flex flex-col items-center justify-center bg-theme-bg-primary border-r border-[#151515] px-0.5 hover:bg-zinc-950 transition duration-150 cursor-pointer w-3"
            onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}>
-        <span className="h-8 w-1 rounded-full bg-zinc-800"></span>
+        <span className="h-8 w-1 rounded-full bg-theme-bg-overlay"></span>
       </div>
 
       {/* --- NOTES PREVIEW LIST (COLUMN 2) --- */}
-      <div className="w-[320px] flex-shrink-0 bg-black border-r border-[#151515] flex flex-col">
+      <div className="w-[320px] flex-shrink-0 bg-theme-bg-primary border-r border-[#151515] flex flex-col">
         {/* Search & Sort Panel */}
         <div className="p-4 space-y-3 border-b border-[#151515]">
           <div className="relative">
@@ -1597,18 +1597,18 @@ const Notes = () => {
               placeholder="Search title, tags, code..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#0A0A0A] border border-[#1a1a1a] rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#333] transition"
+              className="w-full bg-[#0A0A0A] border border-[#1a1a1a] rounded-lg pl-9 pr-4 py-2 text-sm text-theme-text-primary placeholder-zinc-500 focus:outline-none focus:border-[#333] transition"
             />
-            <Search className="absolute left-3 top-2.5 text-zinc-500" size={16} />
+            <Search className="absolute left-3 top-2.5 text-theme-text-disabled" size={16} />
           </div>
 
-          <div className="flex items-center justify-between text-xs text-zinc-500">
+          <div className="flex items-center justify-between text-xs text-theme-text-disabled">
             <span>Sort by</span>
             <div className="flex items-center gap-1">
               <CustomSelect
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-transparent text-zinc-400 hover:text-white focus:outline-none cursor-pointer"
+                className="bg-transparent text-theme-text-muted hover:text-theme-text-primary focus:outline-none cursor-pointer"
               >
                 <option value="updatedAt">Updated Time</option>
                 <option value="createdAt">Created Time</option>
@@ -1621,7 +1621,7 @@ const Notes = () => {
         {/* Notes Listing */}
         <div className="flex-1 overflow-y-auto scrollbar-none divide-y divide-[#151515]">
           {filteredNotes.length === 0 ? (
-            <div className="p-8 text-center text-zinc-500 text-sm">
+            <div className="p-8 text-center text-theme-text-disabled text-sm">
               <AlertTriangle className="mx-auto mb-2 text-zinc-600" size={24} />
               No notes found.
             </div>
@@ -1641,11 +1641,11 @@ const Notes = () => {
                   className={`group p-4 cursor-pointer text-left transition duration-150 select-none relative ${isActive ? "bg-[#0A0A0A]" : "hover:bg-zinc-950/40"}`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className={`text-sm font-medium truncate ${isActive ? "text-white" : "text-zinc-300"} flex-1`}>
+                    <h3 className={`text-sm font-medium truncate ${isActive ? "text-theme-text-primary" : "text-theme-text-secondary"} flex-1`}>
                       {note.title || "Untitled Note"}
                     </h3>
                     <div className="flex items-center gap-1.5 flex-shrink-0 relative">
-                      {note.pinned && <Pin size={12} className="text-zinc-500 rotate-45" />}
+                      {note.pinned && <Pin size={12} className="text-theme-text-disabled rotate-45" />}
                       {note.favorite && <Star size={12} className="text-yellow-500 fill-yellow-500" />}
                       
                       <button
@@ -1653,7 +1653,7 @@ const Notes = () => {
                           e.stopPropagation();
                           setActiveMenuNoteId(activeMenuNoteId === note._id ? null : note._id);
                         }}
-                        className="p-1 rounded hover:bg-zinc-850 text-zinc-500 hover:text-white transition duration-150 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100"
+                        className="p-1 rounded hover:bg-zinc-850 text-theme-text-disabled hover:text-theme-text-primary transition duration-150 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100"
                         aria-label="Note actions"
                       >
                         <MoreHorizontal size={14} />
@@ -1661,14 +1661,14 @@ const Notes = () => {
 
                       {/* Dropdown Menu */}
                       {activeMenuNoteId === note._id && (
-                        <div className="absolute right-0 top-6 z-50 w-40 bg-[#0A0A0A] border border-zinc-800 rounded-lg shadow-2xl py-1 text-xs text-white">
+                        <div className="absolute right-0 top-6 z-50 w-40 bg-[#0A0A0A] border border-theme-border-subtle rounded-lg shadow-2xl py-1 text-xs text-theme-text-primary">
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
                               setActiveMenuNoteId(null);
                               loadNoteIntoEditor(note);
                             }}
-                            className="w-full text-left px-3 py-1.5 hover:bg-zinc-900 transition text-zinc-300 hover:text-white"
+                            className="w-full text-left px-3 py-1.5 hover:bg-theme-bg-elevated transition text-theme-text-secondary hover:text-theme-text-primary"
                           >
                             Open
                           </button>
@@ -1685,7 +1685,7 @@ const Notes = () => {
                                     if (activeNote && activeNote._id === note._id) setActiveNote(res.data.note);
                                   } catch (err) { console.error(err); }
                                 }}
-                                className="w-full text-left px-3 py-1.5 hover:bg-zinc-900 transition text-green-500 font-medium"
+                                className="w-full text-left px-3 py-1.5 hover:bg-theme-bg-elevated transition text-green-500 font-medium"
                               >
                                 Restore
                               </button>
@@ -1696,7 +1696,7 @@ const Notes = () => {
                                   setNoteToPermanentDelete(note);
                                   setIsPermanentDeleteOpen(true);
                                 }}
-                                className="w-full text-left px-3 py-1.5 hover:bg-zinc-900 transition text-red-500 font-medium"
+                                className="w-full text-left px-3 py-1.5 hover:bg-theme-bg-elevated transition text-red-500 font-medium"
                               >
                                 Delete Forever
                               </button>
@@ -1710,7 +1710,7 @@ const Notes = () => {
                                   setNoteToRename(note);
                                   setIsRenameNoteOpen(true);
                                 }}
-                                className="w-full text-left px-3 py-1.5 hover:bg-zinc-900 transition text-zinc-300 hover:text-white"
+                                className="w-full text-left px-3 py-1.5 hover:bg-theme-bg-elevated transition text-theme-text-secondary hover:text-theme-text-primary"
                               >
                                 Rename
                               </button>
@@ -1726,7 +1726,7 @@ const Notes = () => {
                                     if (activeNote && activeNote._id === note._id) setActiveNote(res.data);
                                   } catch (err) { console.error(err); }
                                 }}
-                                className="w-full text-left px-3 py-1.5 hover:bg-zinc-900 transition text-zinc-300 hover:text-white"
+                                className="w-full text-left px-3 py-1.5 hover:bg-theme-bg-elevated transition text-theme-text-secondary hover:text-theme-text-primary"
                               >
                                 {note.pinned ? "Unpin" : "Pin"}
                               </button>
@@ -1742,7 +1742,7 @@ const Notes = () => {
                                     if (activeNote && activeNote._id === note._id) setActiveNote(res.data);
                                   } catch (err) { console.error(err); }
                                 }}
-                                className="w-full text-left px-3 py-1.5 hover:bg-zinc-900 transition text-zinc-300 hover:text-white"
+                                className="w-full text-left px-3 py-1.5 hover:bg-theme-bg-elevated transition text-theme-text-secondary hover:text-theme-text-primary"
                               >
                                 {note.favorite ? "Remove from Favorites" : "Favorite"}
                               </button>
@@ -1753,7 +1753,7 @@ const Notes = () => {
                                   setActiveMenuNoteId(null);
                                   handleDuplicateNote(note);
                                 }}
-                                className="w-full text-left px-3 py-1.5 hover:bg-zinc-900 transition text-zinc-300 hover:text-white"
+                                className="w-full text-left px-3 py-1.5 hover:bg-theme-bg-elevated transition text-theme-text-secondary hover:text-theme-text-primary"
                               >
                                 Duplicate
                               </button>
@@ -1777,7 +1777,7 @@ const Notes = () => {
                                     }
                                   } catch (err) { console.error(err); }
                                 }}
-                                className="w-full text-left px-3 py-1.5 hover:bg-zinc-900 transition text-red-400 hover:text-red-300 font-medium border-t border-zinc-900 mt-1"
+                                className="w-full text-left px-3 py-1.5 hover:bg-theme-bg-elevated transition text-red-400 hover:text-red-300 font-medium border-t border-theme-border-subtle mt-1"
                               >
                                 Delete
                               </button>
@@ -1798,7 +1798,7 @@ const Notes = () => {
                                     }
                                   } catch (err) { console.error(err); }
                                 }}
-                                className="w-full bg-black text-zinc-500 hover:text-white px-2 py-1 text-[10px] focus:outline-none border-t border-zinc-900 mt-1 cursor-pointer font-mono"
+                                className="w-full bg-theme-bg-primary text-theme-text-disabled hover:text-theme-text-primary px-2 py-1 text-[10px] focus:outline-none border-t border-theme-border-subtle mt-1 cursor-pointer font-mono"
                               >
                                 <option value="">Move to: Personal</option>
                                 {projects.map(p => (
@@ -1822,7 +1822,7 @@ const Notes = () => {
                                     }
                                   } catch (err) { console.error(err); }
                                 }}
-                                className="w-full bg-black text-zinc-500 hover:text-white px-2 py-1 text-[10px] focus:outline-none border-t border-zinc-900 mt-1 cursor-pointer font-mono"
+                                className="w-full bg-theme-bg-primary text-theme-text-disabled hover:text-theme-text-primary px-2 py-1 text-[10px] focus:outline-none border-t border-theme-border-subtle mt-1 cursor-pointer font-mono"
                               >
                                 <option value="">Move to Folder: Unsorted</option>
                                 {folders.map(f => (
@@ -1836,7 +1836,7 @@ const Notes = () => {
                     </div>
                   </div>
 
-                  <p className="text-xs text-zinc-500 mt-1 line-clamp-2 h-8 leading-relaxed">
+                  <p className="text-xs text-theme-text-disabled mt-1 line-clamp-2 h-8 leading-relaxed">
                     {previewText || <span className="italic">No additional text</span>}
                   </p>
 
@@ -1854,7 +1854,7 @@ const Notes = () => {
                     {note.tags && note.tags.length > 0 && (
                       <div className="flex gap-1 overflow-hidden max-w-[150px]">
                         {note.tags.slice(0, 2).map(tag => (
-                          <span key={tag} className="px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800/50 text-zinc-500 max-w-[60px] truncate">
+                          <span key={tag} className="px-1.5 py-0.5 rounded bg-theme-bg-elevated border border-theme-border-subtle/50 text-theme-text-disabled max-w-[60px] truncate">
                             #{tag}
                           </span>
                         ))}
@@ -1869,24 +1869,24 @@ const Notes = () => {
       </div>
 
       {/* --- EDITOR CANVAS (COLUMN 3) --- */}
-      <div className="flex-1 bg-black flex flex-col overflow-hidden relative">
+      <div className="flex-1 bg-theme-bg-primary flex flex-col overflow-hidden relative">
         {activeNote ? (
           <>
             {/* Editor Top Navigation Header / Toolbar */}
-            <div className="h-14 border-b border-[#151515] px-6 flex items-center justify-between bg-black/60 backdrop-blur">
+            <div className="h-14 border-b border-[#151515] px-6 flex items-center justify-between bg-theme-bg-primary/60 backdrop-blur">
               <div className="flex items-center gap-4 text-xs">
                 {/* Autosave Status Indicator */}
-                <div className="flex items-center gap-1.5 text-zinc-500">
+                <div className="flex items-center gap-1.5 text-theme-text-disabled">
                   {saveStatus === "Saving..." && (
                     <>
-                      <RefreshCw size={12} className="animate-spin text-zinc-400" />
+                      <RefreshCw size={12} className="animate-spin text-theme-text-muted" />
                       <span>Saving...</span>
                     </>
                   )}
                   {saveStatus === "Saved" && (
                     <>
                       <Cloud size={14} className="text-green-500" />
-                      <span className="text-zinc-500">Saved</span>
+                      <span className="text-theme-text-disabled">Saved</span>
                     </>
                   )}
                   {saveStatus === "Offline" && (
@@ -1907,11 +1907,11 @@ const Notes = () => {
 
                 {/* Note Type Selector */}
                 <div className="flex items-center gap-1">
-                  <span className="text-zinc-500">Type:</span>
+                  <span className="text-theme-text-disabled">Type:</span>
                   <CustomSelect
                     value={noteType}
                     onChange={(e) => handleNoteUpdate("noteType", e.target.value)}
-                    className="bg-transparent text-zinc-300 font-semibold focus:outline-none border-b border-transparent hover:border-zinc-700 cursor-pointer"
+                    className="bg-transparent text-theme-text-secondary font-semibold focus:outline-none border-b border-transparent hover:border-theme-border-subtle cursor-pointer"
                   >
                     <option value="note">General Note</option>
                     <option value="diary">Dev Diary</option>
@@ -1932,10 +1932,10 @@ const Notes = () => {
                   <>
                     <button
                       onClick={() => fileInputRef.current?.click()}
-                      className="p-1.5 rounded-lg border border-transparent text-zinc-300 hover:bg-zinc-900 flex items-center gap-1.5 text-xs transition duration-150"
+                      className="p-1.5 rounded-lg border border-transparent text-theme-text-secondary hover:bg-theme-bg-elevated flex items-center gap-1.5 text-xs transition duration-150"
                       title="Insert Image (Upload/Paste)"
                     >
-                      <ImageIcon size={15} className="text-zinc-400" />
+                      <ImageIcon size={15} className="text-theme-text-muted" />
                       <span>Add Image</span>
                     </button>
                     <input
@@ -1956,7 +1956,7 @@ const Notes = () => {
 
                 <button
                   onClick={handleTogglePin}
-                  className={`p-1.5 rounded-lg hover:bg-zinc-900 border transition duration-150 ${activeNote.pinned ? "border-zinc-700 bg-zinc-900/60 text-white" : "border-transparent text-zinc-400"}`}
+                  className={`p-1.5 rounded-lg hover:bg-theme-bg-elevated border transition duration-150 ${activeNote.pinned ? "border-theme-border-subtle bg-theme-bg-elevated/60 text-theme-text-primary" : "border-transparent text-theme-text-muted"}`}
                   title="Pin Note"
                 >
                   <Pin size={15} className="rotate-45" />
@@ -1964,7 +1964,7 @@ const Notes = () => {
 
                 <button
                   onClick={handleToggleFavorite}
-                  className={`p-1.5 rounded-lg hover:bg-zinc-900 border transition duration-150 ${activeNote.favorite ? "border-zinc-700 bg-zinc-900/60 text-yellow-500" : "border-transparent text-zinc-400"}`}
+                  className={`p-1.5 rounded-lg hover:bg-theme-bg-elevated border transition duration-150 ${activeNote.favorite ? "border-theme-border-subtle bg-theme-bg-elevated/60 text-yellow-500" : "border-transparent text-theme-text-muted"}`}
                   title="Favorite Note"
                 >
                   <Star size={15} className={activeNote.favorite ? "fill-yellow-500 text-yellow-500" : ""} />
@@ -1972,7 +1972,7 @@ const Notes = () => {
 
                 <button
                   onClick={() => setShowShastraPanel(!showShastraPanel)}
-                  className={`p-1.5 rounded-lg border transition duration-150 flex items-center gap-1.5 text-xs ${showShastraPanel ? "border-blue-800 bg-blue-900/10 text-white font-medium" : "border-transparent text-zinc-300 hover:bg-zinc-900"}`}
+                  className={`p-1.5 rounded-lg border transition duration-150 flex items-center gap-1.5 text-xs ${showShastraPanel ? "border-blue-800 bg-blue-900/10 text-theme-text-primary font-medium" : "border-transparent text-theme-text-secondary hover:bg-theme-bg-elevated"}`}
                   title="Ask Shastra AI Assistant"
                 >
                   <Sparkles size={15} className="text-blue-400" />
@@ -1989,19 +1989,19 @@ const Notes = () => {
                         setIssueDeadline("");
                         setShowIssueModal(true);
                       }}
-                      className="p-1.5 rounded-lg border border-transparent text-zinc-300 hover:bg-zinc-900 flex items-center gap-1.5 text-xs transition duration-150"
+                      className="p-1.5 rounded-lg border border-transparent text-theme-text-secondary hover:bg-theme-bg-elevated flex items-center gap-1.5 text-xs transition duration-150"
                       title="Convert this note to a project issue"
                     >
-                      <PlusCircle size={15} className="text-zinc-400" />
+                      <PlusCircle size={15} className="text-theme-text-muted" />
                       <span>Convert to Issue</span>
                     </button>
 
                     <button
                       onClick={openDiscussionModal}
-                      className="p-1.5 rounded-lg border border-transparent text-zinc-300 hover:bg-zinc-900 flex items-center gap-1.5 text-xs transition duration-150"
+                      className="p-1.5 rounded-lg border border-transparent text-theme-text-secondary hover:bg-theme-bg-elevated flex items-center gap-1.5 text-xs transition duration-150"
                       title="Post this note to team discussion chats"
                     >
-                      <MessageSquare size={15} className="text-zinc-400" />
+                      <MessageSquare size={15} className="text-theme-text-muted" />
                       <span>Post to Chat</span>
                     </button>
                   </>
@@ -2013,7 +2013,7 @@ const Notes = () => {
                   <>
                     <button
                       onClick={handleRestoreNote}
-                      className="px-2.5 py-1.5 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-850 text-white border border-zinc-800 transition flex items-center gap-1"
+                      className="px-2.5 py-1.5 rounded-lg text-xs bg-theme-bg-elevated hover:bg-zinc-850 text-theme-text-primary border border-theme-border-subtle transition flex items-center gap-1"
                     >
                       <RefreshCw size={13} /> Restore
                     </button>
@@ -2027,7 +2027,7 @@ const Notes = () => {
                 ) : (
                   <button
                     onClick={handleDeleteNote}
-                    className="p-1.5 rounded-lg hover:bg-red-950/20 hover:text-red-400 border border-transparent text-zinc-400 transition"
+                    className="p-1.5 rounded-lg hover:bg-red-950/20 hover:text-red-400 border border-transparent text-theme-text-muted transition"
                     title="Move to Deleted"
                   >
                     <Trash2 size={15} />
@@ -2038,7 +2038,7 @@ const Notes = () => {
 
             {/* Note Metadata Details Bar (Project, Goal Links, Tags) */}
             {!activeNote.isDeleted && (
-              <div className="bg-[#050505] px-6 py-2 border-b border-[#151515] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-zinc-500">
+              <div className="bg-[#050505] px-6 py-2 border-b border-[#151515] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-theme-text-disabled">
                 {/* Project selector */}
                 <div className="flex items-center gap-1.5">
                   <Folder size={13} className="text-zinc-600" />
@@ -2046,7 +2046,7 @@ const Notes = () => {
                   <CustomSelect
                     value={selectedProject}
                     onChange={(e) => handleNoteUpdate("projectId", e.target.value)}
-                    className="bg-transparent text-zinc-300 focus:outline-none cursor-pointer"
+                    className="bg-transparent text-theme-text-secondary focus:outline-none cursor-pointer"
                   >
                     <option value="">None (Personal)</option>
                     {projects.map((p) => (
@@ -2064,7 +2064,7 @@ const Notes = () => {
                   <CustomSelect
                     value={selectedGoal}
                     onChange={(e) => handleNoteUpdate("goalId", e.target.value)}
-                    className="bg-transparent text-zinc-300 focus:outline-none cursor-pointer"
+                    className="bg-transparent text-theme-text-secondary focus:outline-none cursor-pointer"
                   >
                     <option value="">None</option>
                     {goals.map((g) => (
@@ -2082,7 +2082,7 @@ const Notes = () => {
                   <CustomSelect
                     value={selectedFolder}
                     onChange={(e) => handleNoteUpdate("folderId", e.target.value)}
-                    className="bg-transparent text-zinc-300 focus:outline-none cursor-pointer"
+                    className="bg-transparent text-theme-text-secondary focus:outline-none cursor-pointer"
                   >
                     <option value="">None (Unsorted)</option>
                     {folders.map((f) => (
@@ -2095,8 +2095,8 @@ const Notes = () => {
 
                 {/* Linked Issue Display */}
                 {activeNote.linkedIssueId && (
-                  <div className="flex items-center gap-1.5 border border-zinc-900 bg-zinc-950 px-2 py-0.5 rounded text-zinc-400">
-                    <AlertTriangle size={11} className="text-zinc-500" />
+                  <div className="flex items-center gap-1.5 border border-theme-border-subtle bg-zinc-950 px-2 py-0.5 rounded text-theme-text-muted">
+                    <AlertTriangle size={11} className="text-theme-text-disabled" />
                     <span>Linked Issue:</span>
                     <a
                       href={`/app/teams`}
@@ -2113,7 +2113,7 @@ const Notes = () => {
                   <span>Tags:</span>
                   <div className="flex items-center gap-1.5">
                     {editorTags.map((tag) => (
-                      <span key={tag} className="px-2 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-400 flex items-center gap-1">
+                      <span key={tag} className="px-2 py-0.5 rounded-full bg-theme-bg-elevated border border-theme-border-subtle text-[10px] text-theme-text-muted flex items-center gap-1">
                         #{tag}
                         <button
                           onClick={() => handleNoteUpdate("tags", editorTags.filter(t => t !== tag))}
@@ -2135,7 +2135,7 @@ const Notes = () => {
                           e.target.value = "";
                         }
                       }}
-                      className="bg-transparent border-none outline-none focus:ring-0 text-[10px] text-zinc-400 w-16"
+                      className="bg-transparent border-none outline-none focus:ring-0 text-[10px] text-theme-text-muted w-16"
                     />
                   </div>
                 </div>
@@ -2144,7 +2144,7 @@ const Notes = () => {
 
             {/* Note Editor Area */}
             <div
-              className={`flex-1 overflow-y-auto px-16 py-12 scrollbar-none flex flex-col transition-all duration-200 ${isDraggingOver ? "border-2 border-dashed border-zinc-800 bg-[#020202]" : ""}`}
+              className={`flex-1 overflow-y-auto px-16 py-12 scrollbar-none flex flex-col transition-all duration-200 ${isDraggingOver ? "border-2 border-dashed border-theme-border-subtle bg-[#020202]" : ""}`}
               onDragOver={(e) => {
                 e.preventDefault();
                 if (!activeNote.isDeleted) setIsDraggingOver(true);
@@ -2169,12 +2169,12 @@ const Notes = () => {
                   value={editorTitle}
                   onChange={(e) => handleNoteUpdate("title", e.target.value)}
                   placeholder="Note Title"
-                  className="text-3xl font-bold tracking-tight text-white border-none focus:ring-0 placeholder-zinc-700"
+                  className="text-3xl font-bold tracking-tight text-theme-text-primary border-none focus:ring-0 placeholder-zinc-700"
                   disabled={activeNote.isDeleted}
                 />
               </div>
 
-              <hr className="border-zinc-900 mb-8" />
+              <hr className="border-theme-border-subtle mb-8" />
 
               {/* Note Blocks Loop */}
               <div className="space-y-4 flex-1 pb-40">
@@ -2198,14 +2198,14 @@ const Notes = () => {
                             <button
                               onClick={() => moveBlock(block.id, "up")}
                               disabled={index === 0}
-                              className="p-0.5 text-zinc-600 hover:text-white disabled:opacity-20"
+                              className="p-0.5 text-zinc-600 hover:text-theme-text-primary disabled:opacity-20"
                             >
                               <ArrowUp size={10} />
                             </button>
                             <button
                               onClick={() => moveBlock(block.id, "down")}
                               disabled={index === editorBlocks.length - 1}
-                              className="p-0.5 text-zinc-600 hover:text-white disabled:opacity-20"
+                              className="p-0.5 text-zinc-600 hover:text-theme-text-primary disabled:opacity-20"
                             >
                               <ArrowDown size={10} />
                             </button>
@@ -2214,7 +2214,7 @@ const Notes = () => {
                           {/* Delete block */}
                           <button
                             onClick={() => deleteBlock(block.id)}
-                            className="p-1 rounded text-zinc-600 hover:text-red-400 hover:bg-zinc-900/60"
+                            className="p-1 rounded text-zinc-600 hover:text-red-400 hover:bg-theme-bg-elevated/60"
                             title="Delete Block"
                           >
                             <Trash2 size={12} />
@@ -2228,7 +2228,7 @@ const Notes = () => {
                         {block.type === "image" && (
                           <div className="group/image relative my-4 w-full">
                             {/* Image element */}
-                            <div className="relative rounded-lg overflow-hidden border border-zinc-900 bg-[#050505] inline-block max-w-full">
+                            <div className="relative rounded-lg overflow-hidden border border-theme-border-subtle bg-[#050505] inline-block max-w-full">
                               {block.content ? (
                                 <img
                                   src={block.content}
@@ -2241,24 +2241,24 @@ const Notes = () => {
                                 />
                               ) : (
                                 // Uploading state placeholder
-                                <div className="p-8 flex flex-col items-center justify-center border border-dashed border-zinc-800 rounded-lg w-[400px] max-w-full min-h-[150px] bg-[#0A0A0A]">
-                                  <div className="h-2 w-24 bg-zinc-800 rounded overflow-hidden relative">
+                                <div className="p-8 flex flex-col items-center justify-center border border-dashed border-theme-border-subtle rounded-lg w-[400px] max-w-full min-h-[150px] bg-[#0A0A0A]">
+                                  <div className="h-2 w-24 bg-theme-bg-overlay rounded overflow-hidden relative">
                                     <div className="h-full w-1/2 bg-blue-500 rounded animate-pulse"></div>
                                   </div>
-                                  <span className="text-xs text-zinc-500 mt-3 font-medium animate-pulse">Uploading image...</span>
+                                  <span className="text-xs text-theme-text-disabled mt-3 font-medium animate-pulse">Uploading image...</span>
                                 </div>
                               )}
 
                               {/* Overlay controls when hovering */}
                               {block.content && !activeNote.isDeleted && (
-                                <div className="absolute top-2 right-2 opacity-0 group-hover/image:opacity-100 transition duration-150 flex items-center gap-1.5 bg-black/80 backdrop-blur border border-zinc-800/80 rounded-md p-1">
+                                <div className="absolute top-2 right-2 opacity-0 group-hover/image:opacity-100 transition duration-150 flex items-center gap-1.5 bg-theme-bg-primary/80 backdrop-blur border border-theme-border-subtle/80 rounded-md p-1">
                                   {/* Resize options */}
                                   <CustomSelect
                                     value={block.properties?.width || "100%"}
                                     onChange={(e) => {
                                       updateBlockProperties(block.id, { width: e.target.value });
                                     }}
-                                    className="bg-transparent text-zinc-400 hover:text-white border-none outline-none text-[10px] font-medium cursor-pointer"
+                                    className="bg-transparent text-theme-text-muted hover:text-theme-text-primary border-none outline-none text-[10px] font-medium cursor-pointer"
                                   >
                                     <option value="25%">Small</option>
                                     <option value="50%">Medium</option>
@@ -2266,12 +2266,12 @@ const Notes = () => {
                                     <option value="100%">Full Width</option>
                                   </CustomSelect>
 
-                                  <div className="h-3 w-px bg-zinc-800"></div>
+                                  <div className="h-3 w-px bg-theme-bg-overlay"></div>
 
                                   {/* Delete */}
                                   <button
                                     onClick={() => deleteBlock(block.id)}
-                                    className="text-zinc-400 hover:text-red-400 p-0.5 hover:bg-zinc-900 rounded transition"
+                                    className="text-theme-text-muted hover:text-red-400 p-0.5 hover:bg-theme-bg-elevated rounded transition"
                                     title="Delete Image"
                                   >
                                     <Trash2 size={12} />
@@ -2291,7 +2291,7 @@ const Notes = () => {
                                     updateBlockProperties(block.id, { caption: e.target.value });
                                   }}
                                   disabled={activeNote.isDeleted}
-                                  className="bg-transparent border-none outline-none text-xs text-zinc-500 placeholder-zinc-700 w-full focus:text-zinc-300 transition font-sans"
+                                  className="bg-transparent border-none outline-none text-xs text-theme-text-disabled placeholder-zinc-700 w-full focus:text-theme-text-secondary transition font-sans"
                                 />
                               </div>
                             )}
@@ -2307,7 +2307,7 @@ const Notes = () => {
                                     updateBlockProperties(block.id, { alt: e.target.value });
                                   }}
                                   disabled={activeNote.isDeleted}
-                                  className="bg-transparent border-none outline-none text-[10px] text-zinc-600 placeholder-zinc-800 w-full focus:text-zinc-400 transition"
+                                  className="bg-transparent border-none outline-none text-[10px] text-zinc-600 placeholder-zinc-800 w-full focus:text-theme-text-muted transition"
                                 />
                               </div>
                             )}
@@ -2323,7 +2323,7 @@ const Notes = () => {
                             onKeyDown={(e) => handleBlockKeyDown(e, block, index)}
                             onPaste={(e) => handlePaste(e, block.id, index)}
                             placeholder="Type '/' for commands..."
-                            className="text-base text-zinc-300 font-normal leading-relaxed placeholder-zinc-800"
+                            className="text-base text-theme-text-secondary font-normal leading-relaxed placeholder-zinc-800"
                             disabled={activeNote.isDeleted}
                           />
                         )}
@@ -2337,7 +2337,7 @@ const Notes = () => {
                             onKeyDown={(e) => handleBlockKeyDown(e, block, index)}
                             onPaste={(e) => handlePaste(e, block.id, index)}
                             placeholder="Heading 1"
-                            className="text-2xl font-bold tracking-tight text-white placeholder-zinc-800"
+                            className="text-2xl font-bold tracking-tight text-theme-text-primary placeholder-zinc-800"
                             disabled={activeNote.isDeleted}
                           />
                         )}
@@ -2351,7 +2351,7 @@ const Notes = () => {
                             onKeyDown={(e) => handleBlockKeyDown(e, block, index)}
                             onPaste={(e) => handlePaste(e, block.id, index)}
                             placeholder="Heading 2"
-                            className="text-xl font-semibold text-white placeholder-zinc-800"
+                            className="text-xl font-semibold text-theme-text-primary placeholder-zinc-800"
                             disabled={activeNote.isDeleted}
                           />
                         )}
@@ -2365,7 +2365,7 @@ const Notes = () => {
                             onKeyDown={(e) => handleBlockKeyDown(e, block, index)}
                             onPaste={(e) => handlePaste(e, block.id, index)}
                             placeholder="Heading 3"
-                            className="text-lg font-medium text-white placeholder-zinc-800"
+                            className="text-lg font-medium text-theme-text-primary placeholder-zinc-800"
                             disabled={activeNote.isDeleted}
                           />
                         )}
@@ -2378,7 +2378,7 @@ const Notes = () => {
                                 if (activeNote.isDeleted) return;
                                 updateBlockProperties(block.id, { checked: !block.properties?.checked });
                               }}
-                              className="mt-1 text-zinc-500 hover:text-white transition flex-shrink-0"
+                              className="mt-1 text-theme-text-disabled hover:text-theme-text-primary transition flex-shrink-0"
                             >
                               {block.properties?.checked ? (
                                 <CheckSquare size={16} className="text-green-500" />
@@ -2393,7 +2393,7 @@ const Notes = () => {
                               onKeyDown={(e) => handleBlockKeyDown(e, block, index)}
                               onPaste={(e) => handlePaste(e, block.id, index)}
                               placeholder="To-do item"
-                              className={`text-base leading-relaxed ${block.properties?.checked ? "line-through text-zinc-500 decoration-zinc-700" : "text-zinc-300"}`}
+                              className={`text-base leading-relaxed ${block.properties?.checked ? "line-through text-theme-text-disabled decoration-zinc-700" : "text-theme-text-secondary"}`}
                               disabled={activeNote.isDeleted}
                             />
                           </div>
@@ -2402,7 +2402,7 @@ const Notes = () => {
                         {/* --- BULLET LIST BLOCK --- */}
                         {block.type === "bullet-list" && (
                           <div className="flex items-start gap-2.5">
-                            <span className="text-zinc-500 mt-1 select-none font-bold text-sm">•</span>
+                            <span className="text-theme-text-disabled mt-1 select-none font-bold text-sm">•</span>
                             <AutoResizeTextarea
                               textareaRef={(el) => (blockRefs.current[block.id] = el)}
                               value={block.content}
@@ -2410,7 +2410,7 @@ const Notes = () => {
                               onKeyDown={(e) => handleBlockKeyDown(e, block, index)}
                               onPaste={(e) => handlePaste(e, block.id, index)}
                               placeholder="List item"
-                              className="text-base text-zinc-300 leading-relaxed"
+                              className="text-base text-theme-text-secondary leading-relaxed"
                               disabled={activeNote.isDeleted}
                             />
                           </div>
@@ -2418,7 +2418,7 @@ const Notes = () => {
 
                         {/* --- QUOTE BLOCK --- */}
                         {block.type === "quote" && (
-                          <div className="border-l-2 border-zinc-700 pl-4 py-0.5 italic">
+                          <div className="border-l-2 border-theme-border-subtle pl-4 py-0.5 italic">
                             <AutoResizeTextarea
                               textareaRef={(el) => (blockRefs.current[block.id] = el)}
                               value={block.content}
@@ -2426,7 +2426,7 @@ const Notes = () => {
                               onKeyDown={(e) => handleBlockKeyDown(e, block, index)}
                               onPaste={(e) => handlePaste(e, block.id, index)}
                               placeholder="Empty quote..."
-                              className="text-base text-zinc-400 font-serif leading-relaxed"
+                              className="text-base text-theme-text-muted font-serif leading-relaxed"
                               disabled={activeNote.isDeleted}
                             />
                           </div>
@@ -2434,18 +2434,18 @@ const Notes = () => {
 
                         {/* --- CODE BLOCK --- */}
                         {block.type === "code" && (
-                          <div className="rounded-xl border border-zinc-900 bg-[#050505] overflow-hidden my-3 w-full max-w-full">
+                          <div className="rounded-xl border border-theme-border-subtle bg-[#050505] overflow-hidden my-3 w-full max-w-full">
                             {/* Code block header bar */}
-                            <div className="px-4 py-2 border-b border-zinc-900 bg-[#080808] flex items-center justify-between text-xs text-zinc-500">
+                            <div className="px-4 py-2 border-b border-theme-border-subtle bg-[#080808] flex items-center justify-between text-xs text-theme-text-disabled">
                               <div className="flex items-center gap-3">
-                                <Terminal size={14} className="text-zinc-400" />
+                                <Terminal size={14} className="text-theme-text-muted" />
                                 <CustomSelect
                                   value={block.properties?.language || "javascript"}
                                   onChange={(e) => {
                                     if (activeNote.isDeleted) return;
                                     updateBlockProperties(block.id, { language: e.target.value });
                                   }}
-                                  className="bg-transparent text-zinc-300 border-none outline-none font-mono cursor-pointer"
+                                  className="bg-transparent text-theme-text-secondary border-none outline-none font-mono cursor-pointer"
                                   disabled={activeNote.isDeleted}
                                 >
                                   <option value="javascript">JavaScript</option>
@@ -2470,7 +2470,7 @@ const Notes = () => {
                                     updateBlockProperties(block.id, { copied: true });
                                     setTimeout(() => updateBlockProperties(block.id, { copied: false }), 2000);
                                   }}
-                                  className="hover:text-white transition duration-150 flex items-center gap-1"
+                                  className="hover:text-theme-text-primary transition duration-150 flex items-center gap-1"
                                 >
                                   {block.properties?.copied ? (
                                     <>
@@ -2511,15 +2511,15 @@ const Notes = () => {
                         {block.type === "divider" && (
                           <div className="w-full py-3 flex items-center cursor-pointer select-none"
                                onClick={() => addBlockAfter(block.id, "paragraph")}>
-                            <hr className="w-full border-zinc-900 hover:border-zinc-800 transition" />
+                            <hr className="w-full border-theme-border-subtle hover:border-theme-border-subtle transition" />
                           </div>
                         )}
                       </div>
 
                       {/* --- SLASH COMMANDS DROPDOWN MENU --- */}
                       {slashMenuBlockId === block.id && (
-                        <div className="absolute left-0 top-8 z-50 w-64 bg-[#0A0A0A] border border-zinc-800 rounded-lg shadow-2xl overflow-hidden py-1">
-                          <div className="px-3 py-1.5 border-b border-zinc-900 flex items-center justify-between text-[10px] text-zinc-500 uppercase tracking-wider font-semibold">
+                        <div className="absolute left-0 top-8 z-50 w-64 bg-[#0A0A0A] border border-theme-border-subtle rounded-lg shadow-2xl overflow-hidden py-1">
+                          <div className="px-3 py-1.5 border-b border-theme-border-subtle flex items-center justify-between text-[10px] text-theme-text-disabled uppercase tracking-wider font-semibold">
                             <span>Insert Block</span>
                             <span>Type to search</span>
                           </div>
@@ -2532,14 +2532,14 @@ const Notes = () => {
                                 <button
                                   key={opt.type}
                                   onClick={() => convertBlockType(block.id, opt.type)}
-                                  className="w-full text-left px-3 py-2 hover:bg-zinc-900 transition duration-150 flex items-start gap-2.5"
+                                  className="w-full text-left px-3 py-2 hover:bg-theme-bg-elevated transition duration-150 flex items-start gap-2.5"
                                 >
-                                  <div className="mt-0.5 p-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 group-hover:text-white">
+                                  <div className="mt-0.5 p-1 rounded bg-theme-bg-elevated border border-theme-border-subtle text-theme-text-muted group-hover:text-theme-text-primary">
                                     {opt.icon}
                                   </div>
                                   <div>
-                                    <div className="text-xs font-medium text-white">{opt.name}</div>
-                                    <div className="text-[10px] text-zinc-500 mt-0.5">{opt.description}</div>
+                                    <div className="text-xs font-medium text-theme-text-primary">{opt.name}</div>
+                                    <div className="text-[10px] text-theme-text-disabled mt-0.5">{opt.description}</div>
                                   </div>
                                 </button>
                               ))
@@ -2555,7 +2555,7 @@ const Notes = () => {
           </>
         ) : (
           /* Empty Workspace Welcome Screen */
-          <div className="flex-1 flex flex-col items-center justify-center text-center p-8 bg-black">
+          <div className="flex-1 flex flex-col items-center justify-center text-center p-8 bg-theme-bg-primary">
             <div className="max-w-md space-y-6">
               {/* Graphic Logo */}
               <div className="relative inline-block">
@@ -2564,10 +2564,10 @@ const Notes = () => {
               </div>
 
               <div className="space-y-2">
-                <h2 className="text-xl font-semibold text-white tracking-tight">
+                <h2 className="text-xl font-semibold text-theme-text-primary tracking-tight">
                   Your developer memory starts here.
                 </h2>
-                <p className="text-zinc-500 text-sm max-w-sm leading-relaxed mx-auto">
+                <p className="text-theme-text-disabled text-sm max-w-sm leading-relaxed mx-auto">
                   Capture a bug you solved, write down daily lessons, or record system architecture trade-offs.
                 </p>
               </div>
@@ -2581,7 +2581,7 @@ const Notes = () => {
                 </button>
                 <button
                   onClick={() => handleCreateNote("diary")}
-                  className="w-full py-2 px-4 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-800 font-medium text-sm transition flex items-center justify-center gap-1.5"
+                  className="w-full py-2 px-4 rounded-lg bg-theme-bg-elevated hover:bg-theme-bg-overlay text-theme-text-primary border border-theme-border-subtle font-medium text-sm transition flex items-center justify-center gap-1.5"
                 >
                   <Plus size={14} /> Start Dev Diary
                 </button>
@@ -2609,14 +2609,14 @@ const Notes = () => {
               className="absolute right-0 top-0 h-full w-[360px] bg-[#050505] border-l border-[#151515] flex flex-col shadow-2xl z-[100]"
             >
               {/* Header */}
-              <div className="p-4 border-b border-[#151515] flex items-center justify-between bg-black">
-                <div className="flex items-center gap-2 text-white">
+              <div className="p-4 border-b border-[#151515] flex items-center justify-between bg-theme-bg-primary">
+                <div className="flex items-center gap-2 text-theme-text-primary">
                   <Sparkles size={16} className="text-blue-400 animate-pulse" />
                   <span className="font-semibold tracking-tight">Ask Shastra AI</span>
                 </div>
                 <button
                   onClick={() => setShowShastraPanel(false)}
-                  className="p-1 rounded-lg text-zinc-500 hover:text-white hover:bg-[#151515]"
+                  className="p-1 rounded-lg text-theme-text-disabled hover:text-theme-text-primary hover:bg-[#151515]"
                 >
                   <X size={16} />
                 </button>
@@ -2625,7 +2625,7 @@ const Notes = () => {
               {/* Config & Actions selection */}
               <div className="p-4 space-y-4 flex-1 overflow-y-auto scrollbar-none">
                 <div className="space-y-1.5">
-                  <label className="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">
+                  <label className="text-[10px] uppercase tracking-wider text-theme-text-disabled font-semibold">
                     Select AI Tool Action
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -2639,7 +2639,7 @@ const Notes = () => {
                       <button
                         key={opt.val}
                         onClick={() => setShastraActionType(opt.val)}
-                        className={`text-xs px-2.5 py-2 rounded-lg text-center font-medium border transition ${shastraActionType === opt.val ? "bg-blue-900/10 border-blue-800 text-blue-400" : "bg-[#0A0A0A] border-[#151515] text-zinc-400 hover:text-white"}`}
+                        className={`text-xs px-2.5 py-2 rounded-lg text-center font-medium border transition ${shastraActionType === opt.val ? "bg-blue-900/10 border-blue-800 text-blue-400" : "bg-[#0A0A0A] border-[#151515] text-theme-text-muted hover:text-theme-text-primary"}`}
                       >
                         {opt.label}
                       </button>
@@ -2650,14 +2650,14 @@ const Notes = () => {
                 {/* Custom Prompt Box */}
                 {shastraActionType === "custom" && (
                   <div className="space-y-1.5">
-                    <label className="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">
+                    <label className="text-[10px] uppercase tracking-wider text-theme-text-disabled font-semibold">
                       Your Instructions
                     </label>
                     <textarea
                       value={shastraCustomPrompt}
                       onChange={(e) => setShastraCustomPrompt(e.target.value)}
                       placeholder="e.g. Turn this note into a README.md snippet..."
-                      className="w-full bg-[#0A0A0A] border border-[#151515] rounded-lg p-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#333] resize-none h-20"
+                      className="w-full bg-[#0A0A0A] border border-[#151515] rounded-lg p-2.5 text-xs text-theme-text-primary placeholder-zinc-600 focus:outline-none focus:border-[#333] resize-none h-20"
                     />
                   </div>
                 )}
@@ -2666,7 +2666,7 @@ const Notes = () => {
                 <button
                   onClick={handleShastraRequest}
                   disabled={shastraLoading}
-                  className="w-full py-2 bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800/40 disabled:text-zinc-600 text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+                  className="w-full py-2 bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800/40 disabled:text-zinc-600 text-theme-text-primary rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition"
                 >
                   {shastraLoading ? (
                     <>
@@ -2683,7 +2683,7 @@ const Notes = () => {
                 {(shastraResult || shastraLoading) && (
                   <div className="pt-4 border-t border-[#151515] space-y-2 text-left">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">
+                      <span className="text-[10px] uppercase tracking-wider text-theme-text-disabled font-semibold">
                         Shastra Response
                       </span>
                       {shastraResult && !shastraLoading && (
@@ -2692,7 +2692,7 @@ const Notes = () => {
                             onClick={() => {
                               navigator.clipboard.writeText(shastraResult);
                             }}
-                            className="text-[10px] text-zinc-400 hover:text-white transition flex items-center gap-1"
+                            className="text-[10px] text-theme-text-muted hover:text-theme-text-primary transition flex items-center gap-1"
                           >
                             <Copy size={10} /> Copy
                           </button>
@@ -2709,12 +2709,12 @@ const Notes = () => {
                     <div className="bg-[#0A0A0A] border border-[#151515] rounded-lg p-3 max-h-[400px] overflow-y-auto scrollbar-none">
                       {shastraLoading ? (
                         <div className="space-y-2 py-4">
-                          <div className="h-3 bg-zinc-900 rounded animate-pulse w-3/4"></div>
-                          <div className="h-3 bg-zinc-900 rounded animate-pulse w-5/6"></div>
-                          <div className="h-3 bg-zinc-900 rounded animate-pulse w-2/3"></div>
+                          <div className="h-3 bg-theme-bg-elevated rounded animate-pulse w-3/4"></div>
+                          <div className="h-3 bg-theme-bg-elevated rounded animate-pulse w-5/6"></div>
+                          <div className="h-3 bg-theme-bg-elevated rounded animate-pulse w-2/3"></div>
                         </div>
                       ) : (
-                        <div className="text-xs text-zinc-300 whitespace-pre-wrap leading-relaxed font-mono">
+                        <div className="text-xs text-theme-text-secondary whitespace-pre-wrap leading-relaxed font-mono">
                           {shastraResult}
                         </div>
                       )}
@@ -2728,7 +2728,7 @@ const Notes = () => {
 
         {/* Undo Delete Toast */}
         {deletedNoteToast && (
-          <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-[#0A0A0A] border border-[#222] text-white px-4 py-3 rounded-lg shadow-2xl flex items-center gap-4 text-sm animate-fadeIn">
+          <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-[#0A0A0A] border border-[#222] text-theme-text-primary px-4 py-3 rounded-lg shadow-2xl flex items-center gap-4 text-sm animate-fadeIn">
             <span>Note moved to Recently Deleted</span>
             <button
               onClick={async () => {
@@ -2750,33 +2750,33 @@ const Notes = () => {
         )}
         {/* Convert to Issue Modal */}
         {showIssueModal && activeNote && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-            <div className="w-full max-w-md bg-[#0A0A0A] border border-zinc-900 rounded-xl shadow-2xl p-5 space-y-4 animate-in fade-in zoom-in-95 duration-150">
-              <div className="flex items-center justify-between border-b border-zinc-900/60 pb-3">
-                <h3 className="text-sm font-semibold text-white">Convert Note to CodeSarthi Issue</h3>
-                <button onClick={() => setShowIssueModal(false)} className="text-zinc-500 hover:text-white">
+          <div className="fixed inset-0 z-[110] flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-sm p-4">
+            <div className="w-full max-w-md bg-[#0A0A0A] border border-theme-border-subtle rounded-xl shadow-2xl p-5 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+              <div className="flex items-center justify-between border-b border-theme-border-subtle/60 pb-3">
+                <h3 className="text-sm font-semibold text-theme-text-primary">Convert Note to CodeSarthi Issue</h3>
+                <button onClick={() => setShowIssueModal(false)} className="text-theme-text-disabled hover:text-theme-text-primary">
                   <X size={15} />
                 </button>
               </div>
 
               <div className="space-y-3 text-left">
                 <div className="space-y-1">
-                  <label className="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Issue Title</label>
+                  <label className="text-[10px] uppercase tracking-wider text-theme-text-disabled font-semibold">Issue Title</label>
                   <input
                     type="text"
                     value={issueTitle}
                     onChange={(e) => setIssueTitle(e.target.value)}
-                    className="w-full bg-[#121212] border border-zinc-900 rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-700 focus:outline-none"
+                    className="w-full bg-[#121212] border border-theme-border-subtle rounded-lg px-3 py-2 text-xs text-theme-text-primary placeholder-zinc-700 focus:outline-none"
                     placeholder="e.g. WebSocket connection timeouts under heavy load"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Select Project</label>
+                  <label className="text-[10px] uppercase tracking-wider text-theme-text-disabled font-semibold">Select Project</label>
                   <CustomSelect
                     value={issueProjectId}
                     onChange={(e) => setIssueProjectId(e.target.value)}
-                    className="w-full bg-[#121212] border border-zinc-900 rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none"
+                    className="w-full bg-[#121212] border border-theme-border-subtle rounded-lg px-2.5 py-1.5 text-xs text-theme-text-secondary focus:outline-none"
                   >
                     <option value="">Choose Project...</option>
                     {projects.map(p => (
@@ -2786,30 +2786,30 @@ const Notes = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Issue Description</label>
+                  <label className="text-[10px] uppercase tracking-wider text-theme-text-disabled font-semibold">Issue Description</label>
                   <textarea
                     value={issueDescription}
                     onChange={(e) => setIssueDescription(e.target.value)}
-                    className="w-full h-32 bg-[#121212] border border-zinc-900 rounded-lg p-3 text-xs text-white placeholder-zinc-700 focus:outline-none resize-none font-mono"
+                    className="w-full h-32 bg-[#121212] border border-theme-border-subtle rounded-lg p-3 text-xs text-theme-text-primary placeholder-zinc-700 focus:outline-none resize-none font-mono"
                     placeholder="Write detailed logs/explanation..."
                   />
                 </div>
                 
                 <div className="space-y-1">
-                  <label className="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Deadline</label>
+                  <label className="text-[10px] uppercase tracking-wider text-theme-text-disabled font-semibold">Deadline</label>
                   <input
                     type="date"
                     value={issueDeadline}
                     onChange={(e) => setIssueDeadline(e.target.value)}
-                    className="w-full bg-[#121212] border border-zinc-900 rounded-lg px-3 py-2 text-xs text-white focus:outline-none"
+                    className="w-full bg-[#121212] border border-theme-border-subtle rounded-lg px-3 py-2 text-xs text-theme-text-primary focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 border-t border-zinc-900/60 pt-3">
+              <div className="flex justify-end gap-2 border-t border-theme-border-subtle/60 pt-3">
                 <button
                   onClick={() => setShowIssueModal(false)}
-                  className="px-3 py-1.5 bg-transparent border border-zinc-900 text-zinc-400 hover:text-white rounded-md text-xs transition"
+                  className="px-3 py-1.5 bg-transparent border border-theme-border-subtle text-theme-text-muted hover:text-theme-text-primary rounded-md text-xs transition"
                 >
                   Cancel
                 </button>
@@ -2818,7 +2818,7 @@ const Notes = () => {
                   isLoading={isLoading}
                   disabled={!issueProjectId || !issueTitle.trim()}
                   loadingText="Converting..."
-                  className="px-3 py-1.5 bg-white text-black font-semibold hover:bg-zinc-200 rounded-md text-xs transition disabled:bg-zinc-800 disabled:text-zinc-500"
+                  className="px-3 py-1.5 bg-white text-black font-semibold hover:bg-zinc-200 rounded-md text-xs transition disabled:bg-theme-bg-overlay disabled:text-theme-text-disabled"
                 >
                   Convert & Link
                 </LoadingButton>
@@ -2829,11 +2829,11 @@ const Notes = () => {
 
         {/* Post to Discussion Modal */}
         {showDiscussionModal && activeNote && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-            <div className="w-full max-w-lg bg-[#0A0A0A] border border-zinc-900 rounded-xl shadow-2xl p-5 space-y-4 animate-in fade-in zoom-in-95 duration-150">
-              <div className="flex items-center justify-between border-b border-zinc-900/60 pb-3">
-                <h3 className="text-sm font-semibold text-white">Post to Team Discussion Chat</h3>
-                <button onClick={() => setShowDiscussionModal(false)} className="text-zinc-500 hover:text-white">
+          <div className="fixed inset-0 z-[110] flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-sm p-4">
+            <div className="w-full max-w-lg bg-[#0A0A0A] border border-theme-border-subtle rounded-xl shadow-2xl p-5 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+              <div className="flex items-center justify-between border-b border-theme-border-subtle/60 pb-3">
+                <h3 className="text-sm font-semibold text-theme-text-primary">Post to Team Discussion Chat</h3>
+                <button onClick={() => setShowDiscussionModal(false)} className="text-theme-text-disabled hover:text-theme-text-primary">
                   <X size={15} />
                 </button>
               </div>
@@ -2841,11 +2841,11 @@ const Notes = () => {
               <div className="space-y-3 text-left">
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Select Chat Discussion</label>
+                    <label className="text-[10px] uppercase tracking-wider text-theme-text-disabled font-semibold">Select Chat Discussion</label>
                     <CustomSelect
                       value={selectedChatId}
                       onChange={(e) => setSelectedChatId(e.target.value)}
-                      className="w-full bg-[#121212] border border-zinc-900 rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none"
+                      className="w-full bg-[#121212] border border-theme-border-subtle rounded-lg px-2.5 py-1.5 text-xs text-theme-text-secondary focus:outline-none"
                     >
                       {discussionChats.length === 0 ? (
                         <option value="">No Active Chats Found</option>
@@ -2862,11 +2862,11 @@ const Notes = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Share Format</label>
+                    <label className="text-[10px] uppercase tracking-wider text-theme-text-disabled font-semibold">Share Format</label>
                     <CustomSelect
                       value={postFormat}
                       onChange={(e) => handlePostFormatChange(e.target.value)}
-                      className="w-full bg-[#121212] border border-zinc-900 rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none"
+                      className="w-full bg-[#121212] border border-theme-border-subtle rounded-lg px-2.5 py-1.5 text-xs text-theme-text-secondary focus:outline-none"
                     >
                       <option value="full">Full Note Text</option>
                       <option value="summary">AI-generated Shastra Summary</option>
@@ -2875,20 +2875,20 @@ const Notes = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Message Preview</label>
+                  <label className="text-[10px] uppercase tracking-wider text-theme-text-disabled font-semibold">Message Preview</label>
                   <textarea
                     value={discussionPreviewText}
                     onChange={(e) => setDiscussionPreviewText(e.target.value)}
-                    className="w-full h-40 bg-[#121212] border border-zinc-900 rounded-lg p-3 text-xs text-white focus:outline-none resize-none font-mono"
+                    className="w-full h-40 bg-[#121212] border border-theme-border-subtle rounded-lg p-3 text-xs text-theme-text-primary focus:outline-none resize-none font-mono"
                     placeholder="Content to share..."
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 border-t border-zinc-900/60 pt-3">
+              <div className="flex justify-end gap-2 border-t border-theme-border-subtle/60 pt-3">
                 <button
                   onClick={() => setShowDiscussionModal(false)}
-                  className="px-3 py-1.5 bg-transparent border border-zinc-900 text-zinc-400 hover:text-white rounded-md text-xs transition"
+                  className="px-3 py-1.5 bg-transparent border border-theme-border-subtle text-theme-text-muted hover:text-theme-text-primary rounded-md text-xs transition"
                 >
                   Cancel
                 </button>
@@ -2897,7 +2897,7 @@ const Notes = () => {
                   isLoading={discussionLoading}
                   disabled={!selectedChatId}
                   loadingText="Posting..."
-                  className="px-3 py-1.5 bg-white text-black font-semibold hover:bg-zinc-200 rounded-md text-xs transition disabled:bg-zinc-800 disabled:text-zinc-500"
+                  className="px-3 py-1.5 bg-white text-black font-semibold hover:bg-zinc-200 rounded-md text-xs transition disabled:bg-theme-bg-overlay disabled:text-theme-text-disabled"
                 >
                   Post Message
                 </LoadingButton>
@@ -2992,8 +2992,8 @@ const Notes = () => {
           closeOnBackdrop={true}
         >
           <div className="p-5 text-left">
-            <h3 className="text-sm font-semibold text-white tracking-tight">{errorModalTitle}</h3>
-            <p className="text-xs text-zinc-500 mt-2 leading-relaxed">{errorModalMsg}</p>
+            <h3 className="text-sm font-semibold text-theme-text-primary tracking-tight">{errorModalTitle}</h3>
+            <p className="text-xs text-theme-text-disabled mt-2 leading-relaxed">{errorModalMsg}</p>
             <div className="flex justify-end mt-5">
               <button
                 type="button"

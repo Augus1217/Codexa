@@ -31,10 +31,10 @@ const VerificationActivity = ({ teamId }) => {
     if (loading) {
         return (
             <div className="bg-[#18181b] border border-white/5 rounded-2xl p-6 shadow-sm animate-pulse">
-                <div className="h-6 bg-zinc-800 rounded w-1/3 mb-6"></div>
+                <div className="h-6 bg-theme-bg-overlay rounded w-1/3 mb-6"></div>
                 <div className="space-y-4">
-                    <div className="h-20 bg-zinc-800/50 rounded-xl"></div>
-                    <div className="h-20 bg-zinc-800/50 rounded-xl"></div>
+                    <div className="h-20 bg-theme-bg-overlay/50 rounded-xl"></div>
+                    <div className="h-20 bg-theme-bg-overlay/50 rounded-xl"></div>
                 </div>
             </div>
         );
@@ -62,7 +62,7 @@ const VerificationActivity = ({ teamId }) => {
 
     return (
         <div className="bg-[#18181b] border border-white/5 rounded-2xl p-6 shadow-sm lg:col-span-2">
-            <h3 className="text-sm font-semibold text-white tracking-wide flex items-center gap-2 mb-6 uppercase">
+            <h3 className="text-sm font-semibold text-theme-text-primary tracking-wide flex items-center gap-2 mb-6 uppercase">
                 <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
@@ -71,23 +71,23 @@ const VerificationActivity = ({ teamId }) => {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                 <div className="bg-[#121215] rounded-xl p-4 border border-white/5">
-                    <p className="text-xs text-zinc-500 font-medium mb-1">Total Runs</p>
-                    <p className="text-2xl font-bold text-white">{totalRuns}</p>
+                    <p className="text-xs text-theme-text-disabled font-medium mb-1">Total Runs</p>
+                    <p className="text-2xl font-bold text-theme-text-primary">{totalRuns}</p>
                 </div>
                 <div className="bg-[#121215] rounded-xl p-4 border border-white/5">
-                    <p className="text-xs text-zinc-500 font-medium mb-1">Needs Review</p>
-                    <p className={`text-2xl font-bold ${humanReviewNeeded > 0 ? 'text-amber-400' : 'text-zinc-300'}`}>
+                    <p className="text-xs text-theme-text-disabled font-medium mb-1">Needs Review</p>
+                    <p className={`text-2xl font-bold ${humanReviewNeeded > 0 ? 'text-amber-400' : 'text-theme-text-secondary'}`}>
                         {humanReviewNeeded}
                     </p>
                 </div>
                 <div className="bg-[#121215] rounded-xl p-4 border border-white/5">
-                    <p className="text-xs text-zinc-500 font-medium mb-1">Agent Agreement</p>
-                    <p className="text-2xl font-bold text-white">
+                    <p className="text-xs text-theme-text-disabled font-medium mb-1">Agent Agreement</p>
+                    <p className="text-2xl font-bold text-theme-text-primary">
                         {avgAgreement !== null ? `${(avgAgreement * 100).toFixed(0)}%` : 'N/A'}
                     </p>
                 </div>
                 <div className="bg-[#121215] rounded-xl p-4 border border-white/5">
-                    <p className="text-xs text-zinc-500 font-medium mb-1">Agent Failures</p>
+                    <p className="text-xs text-theme-text-disabled font-medium mb-1">Agent Failures</p>
                     <p className={`text-2xl font-bold ${totalFailures > 0 ? 'text-red-400' : 'text-emerald-400'}`}>
                         {totalFailures}
                     </p>
@@ -96,7 +96,7 @@ const VerificationActivity = ({ teamId }) => {
 
             {activities.length === 0 ? (
                 <div className="text-center py-8">
-                    <p className="text-sm text-zinc-500">No verification activity found.</p>
+                    <p className="text-sm text-theme-text-disabled">No verification activity found.</p>
                 </div>
             ) : (
                 <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
@@ -108,17 +108,17 @@ const VerificationActivity = ({ teamId }) => {
                                         activity.finalStatus === 'HUMAN_APPROVED' || activity.finalStatus === 'VERIFIED' ? 'bg-emerald-500/20 text-emerald-400' :
                                         activity.finalStatus === 'HUMAN_REJECTED' || activity.finalStatus === 'NOT_VERIFIED' ? 'bg-red-500/20 text-red-400' :
                                         activity.humanReviewRequired && !activity.humanReviewDecision ? 'bg-amber-500/20 text-amber-400 animate-pulse' :
-                                        'bg-zinc-500/20 text-zinc-400'
+                                        'bg-zinc-500/20 text-theme-text-muted'
                                     }`}>
                                         {activity.finalStatus || activity.verdict || activity.status}
                                     </span>
-                                    <span className="text-xs text-zinc-500 font-mono">#{activity.verificationRunId?.substring(0, 8)}</span>
+                                    <span className="text-xs text-theme-text-disabled font-mono">#{activity.verificationRunId?.substring(0, 8)}</span>
                                 </div>
                                 <h4 className="text-sm text-zinc-200 font-medium line-clamp-1">{activity.issue?.title || 'Unknown Issue'}</h4>
-                                <p className="text-xs text-zinc-500 line-clamp-1 mt-1">{activity.summary}</p>
+                                <p className="text-xs text-theme-text-disabled line-clamp-1 mt-1">{activity.summary}</p>
                             </div>
 
-                            <div className="flex items-center gap-4 text-xs text-zinc-500 md:w-1/3 justify-end whitespace-nowrap">
+                            <div className="flex items-center gap-4 text-xs text-theme-text-disabled md:w-1/3 justify-end whitespace-nowrap">
                                 {activity.humanReviewRequired && !activity.humanReviewDecision && (
                                     <span className="flex items-center gap-1.5 text-amber-400">
                                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
@@ -126,7 +126,7 @@ const VerificationActivity = ({ teamId }) => {
                                     </span>
                                 )}
                                 <span>{new Date(activity.createdAt).toLocaleDateString()}</span>
-                                <span className="font-mono bg-zinc-800/50 px-2 py-0.5 rounded">{(activity.pipelineDurationMs / 1000).toFixed(1)}s</span>
+                                <span className="font-mono bg-theme-bg-overlay/50 px-2 py-0.5 rounded">{(activity.pipelineDurationMs / 1000).toFixed(1)}s</span>
                             </div>
                         </div>
                     ))}

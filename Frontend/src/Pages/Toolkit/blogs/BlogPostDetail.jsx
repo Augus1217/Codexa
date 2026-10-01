@@ -98,7 +98,7 @@ export default function BlogPostDetail({ post, category, onBack, onSelectPost, i
   };
 
   return (
-    <div className="min-h-screen bg-[#000000] text-white pb-20 selection:bg-white/20 relative font-sans">
+    <div className="min-h-screen bg-[#000000] text-theme-text-primary pb-20 selection:bg-white/20 relative font-sans">
       <ReadingProgressBar />
 
       {/* ── Top Navigation & Actions Bar ──────────────────────────────────────── */}
@@ -106,9 +106,9 @@ export default function BlogPostDetail({ post, category, onBack, onSelectPost, i
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white/60 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-theme-text-primary/60 hover:text-theme-text-primary transition-colors cursor-pointer"
           >
-            <ArrowLeft size={16} className="text-white/80" />
+            <ArrowLeft size={16} className="text-theme-text-primary/80" />
             <span>Back to {category?.name || "All"} Articles</span>
           </button>
 
@@ -119,7 +119,7 @@ export default function BlogPostDetail({ post, category, onBack, onSelectPost, i
               title="Copy shareable link"
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${copiedLink
                 ? "bg-emerald-500/20 text-emerald-300"
-                : "bg-white/[0.06] text-white/80 hover:bg-white/15 hover:text-white"
+                : "bg-white/[0.06] text-theme-text-primary/80 hover:bg-white/15 hover:text-theme-text-primary"
                 }`}
             >
               {copiedLink ? <Check size={14} /> : <Share2 size={14} />}
@@ -131,11 +131,11 @@ export default function BlogPostDetail({ post, category, onBack, onSelectPost, i
               onClick={() => onToggleBookmark(post.id)}
               title={isBookmarked ? "Remove bookmark" : "Save for later"}
               className={`p-2 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 ${isBookmarked
-                ? "bg-white/20 text-white shadow-lg"
-                : "bg-white/[0.06] text-white/80 hover:bg-white/15 hover:text-white"
+                ? "bg-white/20 text-theme-text-primary shadow-lg"
+                : "bg-white/[0.06] text-theme-text-primary/80 hover:bg-white/15 hover:text-theme-text-primary"
                 }`}
             >
-              <Bookmark size={14} className={isBookmarked ? "fill-white text-white" : ""} />
+              <Bookmark size={14} className={isBookmarked ? "fill-white text-theme-text-primary" : ""} />
               <span className="hidden sm:inline">{isBookmarked ? "Saved" : "Save"}</span>
             </button>
           </div>
@@ -150,40 +150,40 @@ export default function BlogPostDetail({ post, category, onBack, onSelectPost, i
 
           {/* Article Header & Metadata */}
           <header className="space-y-4 pb-8 border-b border-white/[0.06] mb-8">
-            <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-white/50">
-              <span className="px-3 py-1 rounded-full bg-white/[0.08] text-white/90 uppercase tracking-wider font-mono">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-theme-text-primary/50">
+              <span className="px-3 py-1 rounded-full bg-white/[0.08] text-theme-text-primary/90 uppercase tracking-wider font-mono">
                 {category?.name || "Guide"}
               </span>
               <span>•</span>
-              <span className="flex items-center gap-1.5 text-white/70">
-                <Clock size={13} className="text-white/80" />
+              <span className="flex items-center gap-1.5 text-theme-text-primary/70">
+                <Clock size={13} className="text-theme-text-primary/80" />
                 <span>{readTimeMinutes} min read</span>
               </span>
               <span>•</span>
-              <time className="text-white/50">{post.publishedAt || "Feb 2025"}</time>
+              <time className="text-theme-text-primary/50">{post.publishedAt || "Feb 2025"}</time>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-theme-text-primary leading-[1.15]">
               {post.title}
             </h1>
 
             {post.excerpt && (
-              <p className="text-base sm:text-lg text-white/70 leading-relaxed max-w-3xl">
+              <p className="text-base sm:text-lg text-theme-text-primary/70 leading-relaxed max-w-3xl">
                 {post.excerpt}
               </p>
             )}
 
             {/* Author Line & Credibility Badge */}
             <div className="flex items-center gap-3.5 pt-4">
-              <div className="w-10 h-10 rounded-full bg-white/[0.08] flex items-center justify-center text-white">
+              <div className="w-10 h-10 rounded-full bg-white/[0.08] flex items-center justify-center text-theme-text-primary">
                 <User size={18} />
               </div>
               <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-                <span className="text-sm font-extrabold text-white">
+                <span className="text-sm font-extrabold text-theme-text-primary">
                   {post.author?.name || "CodeSarthi Team"}
                 </span>
                 {post.author?.credential && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.06] text-white/90 text-[11px] font-mono font-black tracking-wide w-fit">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.06] text-theme-text-primary/90 text-[11px] font-mono font-black tracking-wide w-fit">
                     <Award size={13} className="text-amber-400 shrink-0" />
                     <span>{post.author.credential}</span>
                   </span>
@@ -193,20 +193,20 @@ export default function BlogPostDetail({ post, category, onBack, onSelectPost, i
           </header>
 
           {/* ── Main Article Blocks Renderer ──────────────────────────────────── */}
-          <div className="w-full text-white/80">
+          <div className="w-full text-theme-text-primary/80">
             <BlockRenderer blocks={post.content} />
           </div>
 
           {/* Tags Footer */}
           {post.tags && post.tags.length > 0 && (
             <div className="mt-12 pt-6 border-t border-white/[0.06] flex items-center flex-wrap gap-2">
-              <span className="text-xs font-bold text-white/40 flex items-center gap-1.5 mr-2 font-mono uppercase tracking-wider">
+              <span className="text-xs font-bold text-theme-text-primary/40 flex items-center gap-1.5 mr-2 font-mono uppercase tracking-wider">
                 <Tag size={13} /> Tags:
               </span>
               {post.tags.map((tag, tIdx) => (
                 <span
                   key={tIdx}
-                  className="px-3.5 py-1.5 rounded-lg bg-white/[0.05] text-xs font-semibold text-white/60 hover:text-white transition-colors"
+                  className="px-3.5 py-1.5 rounded-lg bg-white/[0.05] text-xs font-semibold text-theme-text-primary/60 hover:text-theme-text-primary transition-colors"
                 >
                   #{tag}
                 </span>
@@ -217,13 +217,13 @@ export default function BlogPostDetail({ post, category, onBack, onSelectPost, i
           {/* ── Related Posts Footer ──────────────────────────────────────────── */}
           <div className="mt-16 pt-10 border-t border-white/[0.06]">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-extrabold text-white flex items-center gap-2.5">
-                <Trophy size={20} className="text-white/80" />
+              <h3 className="text-lg font-extrabold text-theme-text-primary flex items-center gap-2.5">
+                <Trophy size={20} className="text-theme-text-primary/80" />
                 <span>Continue Reading in {category?.fullName || category?.name}</span>
               </h3>
               <button
                 onClick={onBack}
-                className="text-xs font-semibold text-white/70 hover:text-white hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-xs font-semibold text-theme-text-primary/70 hover:text-theme-text-primary hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <span>View All</span>
                 <ChevronRight size={14} />
@@ -231,7 +231,7 @@ export default function BlogPostDetail({ post, category, onBack, onSelectPost, i
             </div>
 
             {relatedPosts.length === 0 ? (
-              <p className="text-xs text-white/40 italic py-4">You've reached the end of this series! Check back soon for new articles in {category?.name}.</p>
+              <p className="text-xs text-theme-text-primary/40 italic py-4">You've reached the end of this series! Check back soon for new articles in {category?.name}.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {relatedPosts.map((rel) => (
@@ -242,19 +242,19 @@ export default function BlogPostDetail({ post, category, onBack, onSelectPost, i
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-white/80 px-2.5 py-1 rounded bg-white/[0.06]">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-theme-text-primary/80 px-2.5 py-1 rounded bg-white/[0.06]">
                           {category?.name || "Article"}
                         </span>
-                        <span className="text-xs text-white/50">{rel.publishedAt || "2025"}</span>
+                        <span className="text-xs text-theme-text-primary/50">{rel.publishedAt || "2025"}</span>
                       </div>
-                      <h4 className="font-black text-white text-lg group-hover:text-white/90 transition-colors leading-snug">
+                      <h4 className="font-black text-theme-text-primary text-lg group-hover:text-theme-text-primary/90 transition-colors leading-snug">
                         {rel.title}
                       </h4>
-                      <p className="text-xs text-white/60 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-theme-text-primary/60 line-clamp-2 leading-relaxed">
                         {rel.excerpt}
                       </p>
                     </div>
-                    <div className="pt-4 mt-4 border-t border-white/[0.04] flex items-center justify-between text-xs font-bold text-white group-hover:translate-x-1 transition-transform">
+                    <div className="pt-4 mt-4 border-t border-white/[0.04] flex items-center justify-between text-xs font-bold text-theme-text-primary group-hover:translate-x-1 transition-transform">
                       <span>Read article →</span>
                     </div>
                   </div>

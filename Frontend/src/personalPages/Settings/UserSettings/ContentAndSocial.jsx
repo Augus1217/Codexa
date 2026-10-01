@@ -6,7 +6,7 @@ const RadioOption = ({ label, desc, selected, setSelected }) => {
     return (
         <div
             onClick={() => setSelected(label)}
-            className="flex items-start gap-4 cursor-pointer hover:bg-zinc-800/40 p-2 rounded-lg transition"
+            className="flex items-start gap-4 cursor-pointer hover:bg-theme-bg-overlay/40 p-2 rounded-lg transition"
         >
             <div
                 className={`w-5 h-5 rounded-full border flex items-center justify-center ${selected === label
@@ -79,35 +79,35 @@ const ContentAndSocial = () => {
             {/* CONTENT */}
             <h1 className="text-2xl sm:text-2xl sm:text-3xl font-semibold tracking-tight tracking-tight mb-6">Content</h1>
 
-            <div className="bg-zinc-900/70 backdrop-blur border border-zinc-800 hover:border-zinc-700 transition-all rounded-2xl p-5 sm:p-6 lg:p-8 space-y-6 shadow-sm">
+            <div className="bg-theme-bg-elevated/70 backdrop-blur border border-theme-border-subtle hover:border-theme-border-subtle transition-all rounded-2xl p-5 sm:p-6 lg:p-8 space-y-6 shadow-sm">
 
                 <div>
                     <h2 className="text-lg sm:text-xl font-semibold text-zinc-100 mb-2">
                         Sensitive content filters
                     </h2>
-                    <p className="text-sm text-zinc-400 leading-relaxed">
+                    <p className="text-sm text-theme-text-muted leading-relaxed">
                         Choose how you want to see image-based media detected by filters.
                     </p>
                 </div>
 
                 <div className="space-y-4">
 
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-zinc-800 pb-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-theme-border-subtle pb-3">
                         <div>
                             <p className="font-medium">Direct messages from friends</p>
                         </div>
-                        <CustomSelect className="bg-zinc-800 border border-zinc-700 hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                        <CustomSelect className="bg-theme-bg-overlay border border-theme-border-subtle hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
                             <option>Show</option>
                             <option>Blur</option>
                             <option>Block</option>
                         </CustomSelect>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-zinc-800/70 pb-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-theme-border-subtle/70 pb-4">
                         <div>
                             <p className="font-medium">Direct messages from others</p>
                         </div>
-                        <CustomSelect className="bg-zinc-800 border border-zinc-700 hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                        <CustomSelect className="bg-theme-bg-overlay border border-theme-border-subtle hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
                             <option>Show</option>
                             <option>Blur</option>
                             <option>Block</option>
@@ -118,7 +118,7 @@ const ContentAndSocial = () => {
                         <div>
                             <p className="font-medium">Messages in server channels</p>
                         </div>
-                        <CustomSelect className="bg-zinc-800 border border-zinc-700 hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                        <CustomSelect className="bg-theme-bg-overlay border border-theme-border-subtle hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
                             <option>Show</option>
                             <option>Blur</option>
                             <option>Block</option>
@@ -172,7 +172,7 @@ const ContentAndSocial = () => {
                 </div>
 
                 {/* AGE RESTRICTED COMMANDS */}
-                <div className="border-t border-zinc-800 pt-10 space-y-10">
+                <div className="border-t border-theme-border-subtle pt-10 space-y-10">
 
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div className="max-w-xl">
@@ -207,13 +207,13 @@ const ContentAndSocial = () => {
 
                 </div>
             </div>
-            <div className="border-t border-zinc-800 pt-12"></div>
+            <div className="border-t border-theme-border-subtle pt-12"></div>
             {/* SOCIAL PERMISSIONS */}
             <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight mt-12 mb-6">
                 Social Permissions
             </h1>
 
-            <div className="bg-zinc-900/70 backdrop-blur border border-zinc-800 hover:border-zinc-700 transition rounded-2xl p-5 sm:p-6 lg:p-8 space-y-8">
+            <div className="bg-theme-bg-elevated/70 backdrop-blur border border-theme-border-subtle hover:border-theme-border-subtle transition rounded-2xl p-5 sm:p-6 lg:p-8 space-y-8">
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div>
@@ -238,13 +238,13 @@ const ContentAndSocial = () => {
                 </div>
 
             </div>
-            <div className="border-t border-zinc-800 pt-12"></div>
+            <div className="border-t border-theme-border-subtle pt-12"></div>
             {/* FRIEND REQUESTS */}
             <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight mt-12 mb-6">
                 Friend Requests
             </h1>
 
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-6">
+            <div className="bg-theme-bg-elevated border border-theme-border-subtle rounded-xl p-6 space-y-6">
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <p>Everyone</p>

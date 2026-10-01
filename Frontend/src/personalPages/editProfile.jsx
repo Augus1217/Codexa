@@ -344,10 +344,10 @@ const EditProfile = () => {
     };
 
     return (
-        <div className="w-screen min-h-screen bg-bg-100 flex justify-center items-start px-3 sm:px-6 md:px-10 py-6 overflow-y-auto bg-black">
+        <div className="w-screen min-h-screen bg-bg-100 flex justify-center items-start px-3 sm:px-6 md:px-10 py-6 overflow-y-auto bg-theme-bg-primary">
             <ToastContainer toasts={toasts} removeToast={removeToast} />
 
-            <div className="w-full  relative mx-auto p-5 sm:p-8 md:p-10 rounded-[36px] bg-black shadow-[0_20px_80px_rgba(0,0,0,0.8)] flex flex-col gap-8 overflow-hidden">
+            <div className="w-full  relative mx-auto p-5 sm:p-8 md:p-10 rounded-[36px] bg-theme-bg-primary shadow-[0_20px_80px_rgba(0,0,0,0.8)] flex flex-col gap-8 overflow-hidden">
 
                 {/* Ambient Background Gradients */}
                 
@@ -355,10 +355,10 @@ const EditProfile = () => {
                 <div className="pointer-events-none absolute inset-0 rounded-[36px] bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.02),transparent_70%)]" />
 
                 {/* ================= HERO HEADER ================= */}
-                <div className="w-full flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 pb-6 border-b border-white/10 z-10">
+                <div className="w-full flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 pb-6 border-b border-theme-border-primary/10 z-10">
                     <div>
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-3">
-                            <Sparkles className="text-white w-4 h-4" />
+                            <Sparkles className="text-theme-text-primary w-4 h-4" />
                             <span className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Identity Hub</span>
                         </div>
                         <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black bg-gradient-to-r from-white via-gray-100 to-cyan-400 bg-clip-text text-transparent tracking-tight">
@@ -390,25 +390,25 @@ const EditProfile = () => {
                                     alt="Profile avatar"
                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                                 />
-                                <div className={`absolute inset-0 bg-black/60 backdrop-blur-sm flex flex-col gap-1 justify-center items-center transition-all duration-300 ${hoveringImg ? "opacity-100" : "opacity-0"}`}>
-                                    <Pencil className="text-white w-8 h-8 drop-shadow-md" />
-                                    <span className="text-[11px] font-semibold tracking-wider uppercase text-white mt-1">Change Photo</span>
+                                <div className={`absolute inset-0 bg-theme-bg-primary/60 backdrop-blur-sm flex flex-col gap-1 justify-center items-center transition-all duration-300 ${hoveringImg ? "opacity-100" : "opacity-0"}`}>
+                                    <Pencil className="text-theme-text-primary w-8 h-8 drop-shadow-md" />
+                                    <span className="text-[11px] font-semibold tracking-wider uppercase text-theme-text-primary mt-1">Change Photo</span>
                                 </div>
                             </div>
-                            <div className="absolute -bottom-2 -right-2 bg-base-100 border border-white/20 rounded-full p-2 text-white shadow-lg group-hover:bg-white group-hover:text-black transition-colors duration-300">
+                            <div className="absolute -bottom-2 -right-2 bg-base-100 border border-white/20 rounded-full p-2 text-theme-text-primary shadow-lg group-hover:bg-white group-hover:text-black transition-colors duration-300">
                                 <Pencil className="w-4 h-4" />
                             </div>
                         </div>
 
                         {/* Name & Username */}
                         <div className="text-center mt-6">
-                            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center justify-center gap-2">
+                            <h2 className="text-2xl sm:text-3xl font-bold text-theme-text-primary tracking-tight flex items-center justify-center gap-2">
                                 {user?.firstName || "User"} {user?.middleName ? `${user.middleName} ` : ""}{user?.lastName || ""}
                             </h2>
                             <p className="text-sm font-medium text-gray-400 mt-1 flex justify-center items-center gap-1.5">
                                 @{user?.username || "username"}
                                 {user?.isVerified && (
-                                    <span className="text-white" title="Verified Member">
+                                    <span className="text-theme-text-primary" title="Verified Member">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
                                             <path fill="currentColor" fillRule="evenodd" d="M9.592 3.2a6 6 0 0 1-.495.399c-.298.2-.633.338-.985.408c-.153.03-.313.043-.632.068c-.801.064-1.202.096-1.536.214a2.71 2.71 0 0 0-1.655 1.655c-.118.334-.15.735-.214 1.536a6 6 0 0 1-.068.632c-.07.352-.208.687-.408.985c-.087.13-.191.252-.399.495c-.521.612-.782.918-.935 1.238c-.353.74-.353 1.6 0 2.34c.153.32.414.626.935 1.238c.208.243.312.365.399.495c.2.298.338.633.408.985c.03.153.043.313.068.632c.064.801.096 1.202.214 1.536a2.71 2.71 0 0 0 1.655 1.655c.334.118.735.15 1.536.214c.319.025.479.038.632.068c.352.07.687.209.985.408c.13.087.252.191.495.399c.612.521.918.782 1.238.935c.74.353 1.6.353 2.34 0c.32-.153.626-.414 1.238-.935c.243-.208.365-.312.495-.399c.298-.2.633-.338.985-.408c.153-.03.313-.043.632-.068c.801-.064 1.202-.096 1.536-.214a2.71 2.71 0 0 0 1.655-1.655c.118-.334.15-.735.214-1.536c.025-.319.038-.479.068-.632c.07-.352.209-.687.408-.985c.087-.13.191-.252.399-.495c.521-.612.782-.918.935-1.238c.353-.74.353-1.6 0-2.34c-.153-.32-.414-.626-.935-1.238a6 6 0 0 1-.399-.495a2.7 2.7 0 0 1-.408-.985a6 6 0 0 1-.068-.632c-.064-.801-.096-1.202-.214-1.536a2.71 2.71 0 0 0-1.655-1.655c-.334-.118-.735-.15-1.536-.214a6 6 0 0 1-.632-.068a2.7 2.7 0 0 1-.985-.408a6 6 0 0 1-.495-.399c-.612-.521-.918-.782-1.238-.935a2.71 2.71 0 0 0-2.34 0c-.32.153-.626.414-1.238.935" clipRule="evenodd" />
                                         </svg>
@@ -428,7 +428,7 @@ const EditProfile = () => {
                             <button
                                 onClick={() => handleCopyEmail(user?.gmail)}
                                 title="Copy Email"
-                                className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-all duration-200 shrink-0"
+                                className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-theme-text-primary transition-all duration-200 shrink-0"
                             >
                                 {copiedEmail ? <Check className="w-4 h-4 text-emerald-400 animate-in zoom-in-50" /> : <Copy className="w-4 h-4" />}
                             </button>
@@ -442,23 +442,23 @@ const EditProfile = () => {
 
                             {/* Institution / College */}
                             <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#0a0a0a]  transition-colors">
-                                <div className="p-2.5 rounded-xl  text-white">
+                                <div className="p-2.5 rounded-xl  text-theme-text-primary">
                                     <Building2 className="w-6 h-6" />
                                 </div>
                                 <div className="flex flex-col min-w-0">
                                     <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Institution / Organization</span>
-                                    <span className="text-sm font-semibold text-white truncate">{user?.college || "Not specified"}</span>
+                                    <span className="text-sm font-semibold text-theme-text-primary truncate">{user?.college || "Not specified"}</span>
                                 </div>
                             </div>
 
                             {/* Profession */}
                             <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#0a0a0a]  transition-colors">
-                                <div className="p-2.5 rounded-xl text-white">
+                                <div className="p-2.5 rounded-xl text-theme-text-primary">
                                     <Briefcase className="w-6 h-6" />
                                 </div>
                                 <div className="flex flex-col min-w-0">
                                     <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Professional Title</span>
-                                    <span className="text-sm font-semibold text-white truncate">{user?.profession || "Developer"}</span>
+                                    <span className="text-sm font-semibold text-theme-text-primary truncate">{user?.profession || "Developer"}</span>
                                 </div>
                             </div>
 
@@ -466,18 +466,18 @@ const EditProfile = () => {
                             <div className="grid grid-cols-2 gap-3">
                                 <div className="p-3.5 rounded-2xl bg-[#0a0a0a] flex flex-col">
                                     <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Gender</span>
-                                    <span className="text-sm font-semibold text-white capitalize mt-1">{user?.gender || "Unspecified"}</span>
+                                    <span className="text-sm font-semibold text-theme-text-primary capitalize mt-1">{user?.gender || "Unspecified"}</span>
                                 </div>
                                 <div className="p-3.5 rounded-2xl bg-[#0a0a0a] flex flex-col">
                                     <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Age</span>
-                                    <span className="text-sm font-semibold text-white mt-1">{user?.age ? `${user.age} yrs` : "N/A"}</span>
+                                    <span className="text-sm font-semibold text-theme-text-primary mt-1">{user?.age ? `${user.age} yrs` : "N/A"}</span>
                                 </div>
                             </div>
 
                             {/* About Bio */}
                             <div className="p-4 rounded-2xl bg-[#0a0a0a] space-y-2">
                                 <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
-                                    <FileText className="w-3.5 h-3.5 text-white" /> Bio & About
+                                    <FileText className="w-3.5 h-3.5 text-theme-text-primary" /> Bio & About
                                 </span>
                                 <p className="text-xs sm:text-sm text-gray-300 leading-relaxed break-words">
                                     {user?.about || "Complete your profile to share your journey and background here!"}
@@ -487,7 +487,7 @@ const EditProfile = () => {
                             {/* Tech Stack Chips */}
                             <div className="p-4 rounded-2xl bg-[#0a0a0a] space-y-3">
                                 <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
-                                    <Code2 className="w-3.5 h-3.5 text-white" /> Primary Tech Stack
+                                    <Code2 className="w-3.5 h-3.5 text-theme-text-primary" /> Primary Tech Stack
                                 </span>
                                 <div className="flex flex-wrap gap-2">
                                     {Array.isArray(user?.skills) && user.skills.length > 0 ? (
@@ -519,8 +519,8 @@ const EditProfile = () => {
                     <div className="xl:col-span-8 rounded-[32px] p-6 sm:p-10 bg-[#0a0a0a] shadow-xl flex flex-col justify-between relative overflow-hidden">
 
                         <div>
-                            <div className="mb-8 border-b border-white/10 pb-5">
-                                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+                            <div className="mb-8 border-b border-theme-border-primary/10 pb-5">
+                                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-theme-text-primary tracking-tight">
                                     Profile Settings
                                 </h2>
                                 <p className="text-sm sm:text-base text-gray-400 mt-1">
@@ -532,7 +532,7 @@ const EditProfile = () => {
 
                                 {/* SECTION 1: PERSONAL IDENTITY */}
                                 <div className="space-y-4">
-                                    <h3 className="text-sm font-semibold text-white uppercase tracking-wider flex items-center gap-2">
+                                    <h3 className="text-sm font-semibold text-theme-text-primary uppercase tracking-wider flex items-center gap-2">
                                         <User className="w-4 h-4" /> 1. Personal Identity
                                     </h3>
 
@@ -543,7 +543,7 @@ const EditProfile = () => {
                                                 id="firstName"
                                                 type="text"
                                                 placeholder="e.g. Vineet"
-                                                className="w-full rounded-2xl bg-black px-4 py-3 text-white placeholder-gray-600 text-sm transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
+                                                className="w-full rounded-2xl bg-theme-bg-primary px-4 py-3 text-theme-text-primary placeholder-gray-600 text-sm transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
                                                 value={formData.firstName}
                                                 onChange={handleChange}
                                             />
@@ -555,7 +555,7 @@ const EditProfile = () => {
                                                 id="middleName"
                                                 type="text"
                                                 placeholder="Middle Name"
-                                                className="w-full rounded-2xl bg-black px-4 py-3 text-white placeholder-gray-600 text-sm transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
+                                                className="w-full rounded-2xl bg-theme-bg-primary px-4 py-3 text-theme-text-primary placeholder-gray-600 text-sm transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
                                                 value={formData.middleName}
                                                 onChange={handleChange}
                                             />
@@ -567,7 +567,7 @@ const EditProfile = () => {
                                                 id="lastName"
                                                 type="text"
                                                 placeholder="e.g. Chandel"
-                                                className="w-full rounded-2xl bg-black px-4 py-3 text-white placeholder-gray-600 text-sm transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
+                                                className="w-full rounded-2xl bg-theme-bg-primary px-4 py-3 text-theme-text-primary placeholder-gray-600 text-sm transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
                                                 value={formData.lastName}
                                                 onChange={handleChange}
                                             />
@@ -580,14 +580,14 @@ const EditProfile = () => {
                                             <div className="relative">
                                                 <CustomSelect
                                                     id="gender"
-                                                    className="w-full rounded-2xl bg-black px-4 py-3 text-white text-sm appearance-none cursor-pointer transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
+                                                    className="w-full rounded-2xl bg-theme-bg-primary px-4 py-3 text-theme-text-primary text-sm appearance-none cursor-pointer transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
                                                     value={formData.gender}
                                                     onChange={handleChange}
                                                 >
                                                     <option value="" disabled className="text-gray-500">Select Gender</option>
-                                                    <option value="male" className="bg-gray-900 text-white">Male</option>
-                                                    <option value="female" className="bg-gray-900 text-white">Female</option>
-                                                    <option value="other" className="bg-gray-900 text-white">Other</option>
+                                                    <option value="male" className="bg-gray-900 text-theme-text-primary">Male</option>
+                                                    <option value="female" className="bg-gray-900 text-theme-text-primary">Female</option>
+                                                    <option value="other" className="bg-gray-900 text-theme-text-primary">Other</option>
                                                 </CustomSelect>
                                                 <div className="pointer-events-none absolute inset-y-0 right-4 flex items-center px-2 text-gray-400">
                                                     <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" /></svg>
@@ -603,7 +603,7 @@ const EditProfile = () => {
                                                 min="10"
                                                 max="100"
                                                 placeholder="e.g. 21"
-                                                className="w-full rounded-2xl bg-black px-4 py-3 text-white placeholder-gray-600 text-sm transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                                className="w-full rounded-2xl bg-theme-bg-primary px-4 py-3 text-theme-text-primary placeholder-gray-600 text-sm transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                                 value={formData.age}
                                                 onChange={handleChange}
                                             />
@@ -612,8 +612,8 @@ const EditProfile = () => {
                                 </div>
 
                                 {/* SECTION 2: PROFESSIONAL & ACADEMICS */}
-                                <div className="space-y-4 pt-4 border-t border-white/10">
-                                    <h3 className="text-sm font-semibold text-white uppercase tracking-wider flex items-center gap-2">
+                                <div className="space-y-4 pt-4 border-t border-theme-border-primary/10">
+                                    <h3 className="text-sm font-semibold text-theme-text-primary uppercase tracking-wider flex items-center gap-2">
                                         <Briefcase className="w-4 h-4" /> 2. Academic & Professional Background
                                     </h3>
 
@@ -624,7 +624,7 @@ const EditProfile = () => {
                                                 id="college"
                                                 type="text"
                                                 placeholder="e.g. IIT Kanpur / Google"
-                                                className="w-full rounded-2xl bg-black px-4 py-3 text-white placeholder-gray-600 text-sm transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
+                                                className="w-full rounded-2xl bg-theme-bg-primary px-4 py-3 text-theme-text-primary placeholder-gray-600 text-sm transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
                                                 value={formData.college}
                                                 onChange={handleChange}
                                             />
@@ -636,7 +636,7 @@ const EditProfile = () => {
                                                 id="profession"
                                                 type="text"
                                                 placeholder="e.g. Full-Stack Engineer / AI Researcher"
-                                                className="w-full rounded-2xl bg-black px-4 py-3 text-white placeholder-gray-600 text-sm transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
+                                                className="w-full rounded-2xl bg-theme-bg-primary px-4 py-3 text-theme-text-primary placeholder-gray-600 text-sm transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
                                                 value={formData.profession}
                                                 onChange={handleChange}
                                             />
@@ -645,9 +645,9 @@ const EditProfile = () => {
                                 </div>
 
                                 {/* SECTION 3: BIO & TECH STACK */}
-                                <div className="space-y-6 pt-4 border-t border-white/10">
+                                <div className="space-y-6 pt-4 border-t border-theme-border-primary/10">
                                     <div>
-                                        <h3 className="text-sm font-semibold text-white uppercase tracking-wider flex items-center gap-2">
+                                        <h3 className="text-sm font-semibold text-theme-text-primary uppercase tracking-wider flex items-center gap-2">
                                             <Code2 className="w-4 h-4" /> 3. Bio & Tech Stack Studio
                                         </h3>
                                         <p className="text-xs text-gray-400 mt-1">
@@ -655,13 +655,13 @@ const EditProfile = () => {
                                         </p>
 
                                         {/* Segmented Mode Toggle Control */}
-                                        <div className="inline-flex rounded-xl bg-black p-1 mt-4 mb-1">
+                                        <div className="inline-flex rounded-xl bg-theme-bg-primary p-1 mt-4 mb-1">
                                             <button
                                                 type="button"
                                                 onClick={() => handleSwitchSkillMode("simple")}
                                                 className={`px-5 py-2 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer ${
                                                     skillInputMode === "simple"
-                                                        ? "bg-[#2b2b2b] text-white shadow-sm"
+                                                        ? "bg-[#2b2b2b] text-theme-text-primary shadow-sm"
                                                         : "text-gray-400 hover:text-gray-200"
                                                 }`}
                                             >
@@ -672,7 +672,7 @@ const EditProfile = () => {
                                                 onClick={() => handleSwitchSkillMode("categorized")}
                                                 className={`px-5 py-2 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer ${
                                                     skillInputMode === "categorized"
-                                                        ? "bg-[#2b2b2b] text-white shadow-sm"
+                                                        ? "bg-[#2b2b2b] text-theme-text-primary shadow-sm"
                                                         : "text-gray-400 hover:text-gray-200"
                                                 }`}
                                             >
@@ -684,7 +684,7 @@ const EditProfile = () => {
                                     {/* MODE A: SIMPLE LIST */}
                                     {skillInputMode === "simple" ? (
                                         <div className="space-y-4">
-                                            <div className="p-4 rounded-2xl bg-black space-y-2.5">
+                                            <div className="p-4 rounded-2xl bg-theme-bg-primary space-y-2.5">
                                                 <div className="flex justify-between items-center text-xs text-gray-300 font-semibold">
                                                     <span>Active Tech Stack ({formData.skills?.length || 0} configured)</span>
                                                     {formData.skills?.length > 0 && (
@@ -730,7 +730,7 @@ const EditProfile = () => {
                                                     id="flat-skills-input"
                                                     type="text"
                                                     placeholder="e.g. react, nextjs, nodejs, css"
-                                                    className="w-full rounded-2xl bg-black px-4 py-3 text-white placeholder-gray-600 text-sm transition-all duration-200 focus:outline-none focus:border-white/40 focus:ring-2 focus:ring-white/5"
+                                                    className="w-full rounded-2xl bg-theme-bg-primary px-4 py-3 text-theme-text-primary placeholder-gray-600 text-sm transition-all duration-200 focus:outline-none focus:border-white/40 focus:ring-2 focus:ring-white/5"
                                                     value={flatSkillsInput}
                                                     onChange={handleFlatSkillsChange}
                                                 />
@@ -744,7 +744,7 @@ const EditProfile = () => {
                                         <div className="space-y-4">
                                             <div className="space-y-3">
                                                 {categorizedRows.map((row, index) => (
-                                                    <div key={row.id || index} className="p-4 rounded-2xl bg-black space-y-3">
+                                                    <div key={row.id || index} className="p-4 rounded-2xl bg-theme-bg-primary space-y-3">
                                                         <div className="flex items-center justify-between gap-3">
                                                             <div className="w-[200px] sm:w-[260px]">
                                                                 <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">
@@ -755,7 +755,7 @@ const EditProfile = () => {
                                                                     placeholder="e.g. frontend, backend, database"
                                                                     value={row.category}
                                                                     onChange={(e) => handleRowChange(index, "category", e.target.value)}
-                                                                    className="w-full rounded-xl bg-[#0a0a0a] px-3 py-1.5 text-white text-xs uppercase tracking-wider font-semibold placeholder:normal-case placeholder:font-normal placeholder-gray-600 focus:outline-none focus:border-white/40"
+                                                                    className="w-full rounded-xl bg-[#0a0a0a] px-3 py-1.5 text-theme-text-primary text-xs uppercase tracking-wider font-semibold placeholder:normal-case placeholder:font-normal placeholder-gray-600 focus:outline-none focus:border-white/40"
                                                                 />
                                                             </div>
                                                             {categorizedRows.length > 1 && (
@@ -778,7 +778,7 @@ const EditProfile = () => {
                                                                 placeholder="e.g. react, tailwind, nextjs"
                                                                 value={row.skillsInput}
                                                                 onChange={(e) => handleRowChange(index, "skillsInput", e.target.value)}
-                                                                className="w-full rounded-xl bg-[#0a0a0a] px-3.5 py-2.5 text-white placeholder-gray-600 text-sm focus:outline-none focus:border-white/40"
+                                                                className="w-full rounded-xl bg-[#0a0a0a] px-3.5 py-2.5 text-theme-text-primary placeholder-gray-600 text-sm focus:outline-none focus:border-white/40"
                                                             />
                                                         </div>
                                                         {/* Live chips preview for this category row */}
@@ -804,7 +804,7 @@ const EditProfile = () => {
                                                 <button
                                                     type="button"
                                                     onClick={handleAddCategoryRow}
-                                                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-black hover:bg-[#2a2a2a] text-white text-xs font-semibold transition-all cursor-pointer shadow-sm"
+                                                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-theme-bg-primary hover:bg-[#2a2a2a] text-theme-text-primary text-xs font-semibold transition-all cursor-pointer shadow-sm"
                                                 >
                                                     <span>+ Add Category</span>
                                                 </button>
@@ -822,7 +822,7 @@ const EditProfile = () => {
                                             id="about"
                                             rows={4}
                                             placeholder="Tell the community about your passions, achievements, and technical goals..."
-                                            className="w-full rounded-2xl bg-black px-4 py-3 text-white placeholder-gray-600 text-sm leading-relaxed resize-y transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
+                                            className="w-full rounded-2xl bg-theme-bg-primary px-4 py-3 text-theme-text-primary placeholder-gray-600 text-sm leading-relaxed resize-y transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
                                             value={formData.about}
                                             onChange={handleChange}
                                         />
@@ -830,7 +830,7 @@ const EditProfile = () => {
                                 </div>
 
                                 {/* SUBMIT BUTTON */}
-                                <div className="pt-6 border-t border-white/10 flex justify-end">
+                                <div className="pt-6 border-t border-theme-border-primary/10 flex justify-end">
                                     <button
                                         type="submit"
                                         disabled={saving}
@@ -860,7 +860,7 @@ const EditProfile = () => {
             {/* ================= PROFILE PHOTO MODAL ================= */}
             {editProfileIMG && (
                 <div
-                    className="z-50 fixed inset-0 bg-black/80 backdrop-blur-sm animate-fadeIn flex justify-center items-center p-4"
+                    className="z-50 fixed inset-0 bg-theme-bg-primary/80 backdrop-blur-sm animate-fadeIn flex justify-center items-center p-4"
                     onClick={() => editProfileIMGisOpen(false)}
                 >
                     <div
@@ -870,13 +870,13 @@ const EditProfile = () => {
                         <div className="absolute inset-x-0 top-0 h-[2px] hidden opacity-80" />
 
                         {/* HEADER */}
-                        <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
+                        <div className="flex items-center justify-between px-6 py-5 border-b border-theme-border-primary/10">
                             <div className="flex items-center gap-3.5">
-                                <div className="flex items-center justify-center w-11 h-11 rounded-2xl bg-[#0a0a0a] text-white">
+                                <div className="flex items-center justify-center w-11 h-11 rounded-2xl bg-[#0a0a0a] text-theme-text-primary">
                                     <Sparkles className="w-5 h-5" />
                                 </div>
                                 <div>
-                                    <h2 className="text-lg font-bold tracking-tight text-white">
+                                    <h2 className="text-lg font-bold tracking-tight text-theme-text-primary">
                                         Update Profile Avatar
                                     </h2>
                                     <p className="text-xs text-gray-400">
@@ -887,7 +887,7 @@ const EditProfile = () => {
 
                             <button
                                 onClick={() => editProfileIMGisOpen(false)}
-                                className="w-8 h-8 rounded-xl flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"
+                                className="w-8 h-8 rounded-xl flex items-center justify-center text-gray-400 hover:text-theme-text-primary hover:bg-white/10 transition-all"
                             >
                                 ✕
                             </button>
@@ -927,10 +927,10 @@ const EditProfile = () => {
                         </div>
 
                         {/* FOOTER */}
-                        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-white/10 bg-white/[0.02]">
+                        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-theme-border-primary/10 bg-white/[0.02]">
                             <button
                                 onClick={() => editProfileIMGisOpen(false)}
-                                className="px-5 py-2 rounded-xl text-sm font-medium text-gray-400 hover:bg-white/5 hover:text-white transition-all"
+                                className="px-5 py-2 rounded-xl text-sm font-medium text-gray-400 hover:bg-theme-border-primary/5 hover:text-theme-text-primary transition-all"
                             >
                                 Close
                             </button>
@@ -941,19 +941,19 @@ const EditProfile = () => {
 
             {/* ================= UPLOADING LOADER MODAL ================= */}
             {uploading && (
-                <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/80 backdrop-blur-md px-4 animate-in fade-in duration-200">
-                    <div className="absolute w-[450px] h-[450px] bg-white/5 blur-[120px] rounded-full animate-pulse" />
+                <div className="fixed inset-0 z-[999] flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-md px-4 animate-in fade-in duration-200">
+                    <div className="absolute w-[450px] h-[450px] bg-theme-border-primary/5 blur-[120px] rounded-full animate-pulse" />
 
                     <div className="relative w-full max-w-[640px] overflow-hidden rounded-[36px] border border-white/15 bg-base-200 shadow-[0_25px_80px_rgba(0,0,0,0.7)] p-8 sm:p-12 flex flex-col items-center text-center">
                         <div className="absolute inset-x-0 top-0 h-[2px] hidden opacity-90" />
 
                         <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white text-black px-4 py-1.5 text-xs font-semibold">
-                            <span className="h-2 w-2 rounded-full bg-black animate-ping" />
+                            <span className="h-2 w-2 rounded-full bg-theme-bg-primary animate-ping" />
                             Secure Cloud Synchronization
                         </div>
 
                         <div className="relative my-2">
-                            <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-white/5 shadow-2xl">
+                            <div className="relative overflow-hidden rounded-[28px] border border-theme-border-primary/10 bg-theme-border-primary/5 shadow-2xl">
                                 <img
                                     src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1778989004/CS_Identity_Manager_amyjyi.webp"
                                     alt="NOVA Identity Manager"
@@ -963,8 +963,8 @@ const EditProfile = () => {
                             </div>
                         </div>
 
-                        <h3 className="text-2xl sm:text-3xl font-black text-white mt-6 tracking-tight">
-                            NOVA is upgrading <span className="text-white">your digital avatar</span>
+                        <h3 className="text-2xl sm:text-3xl font-black text-theme-text-primary mt-6 tracking-tight">
+                            NOVA is upgrading <span className="text-theme-text-primary">your digital avatar</span>
                         </h3>
 
                         <div className="flex justify-center mt-5 gap-2">

@@ -137,7 +137,7 @@ export default function NotificationStack({ projectId, teamId }) {
                 {notifications.some(n => !n.readAt) && (
                     <button 
                         onClick={markAllAsRead}
-                        className="text-xs px-3 py-1.5 rounded-md border border-white/10 text-zinc-400 hover:text-white hover:bg-white/5 transition-all"
+                        className="text-xs px-3 py-1.5 rounded-md border border-theme-border-primary/10 text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5 transition-all"
                     >
                         Mark all as read
                     </button>

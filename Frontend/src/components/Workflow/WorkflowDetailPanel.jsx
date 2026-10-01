@@ -99,7 +99,7 @@ export default function WorkflowDetailPanel({ isOpen, stage, onClose }) {
             
             <div className="p-4 border-t border-gray-100 bg-gray-50">
                 <button className={`w-full py-2.5 rounded-lg text-sm font-semibold transition-colors shadow-sm ${
-                    isCompleted ? 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50' : 'bg-gray-900 hover:bg-gray-800 text-white'
+                    isCompleted ? 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50' : 'bg-gray-900 hover:bg-gray-800 text-theme-text-primary'
                 }`}>
                     {isCompleted ? 'Review Stage' : 'Continue Workflow'}
                 </button>

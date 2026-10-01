@@ -261,7 +261,7 @@ const SystemAIComposer = ({ onSend, onStop, isStreaming, inChat = false }) => {
                             onPaste={handlePaste}
                             disabled={isStreaming}
                             placeholder={inChat ? "Message Shastra AI..." : "Ask Shastra anything..."}
-                            className="w-full bg-transparent text-sm sm:text-base text-zinc-100 placeholder:text-zinc-500 focus:outline-none resize-none scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent leading-relaxed"
+                            className="w-full bg-transparent text-sm sm:text-base text-zinc-100 placeholder:text-theme-text-disabled focus:outline-none resize-none scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent leading-relaxed"
                             rows={1}
                             style={{ minHeight: "28px", maxHeight: "240px" }}
                         />
@@ -273,7 +273,7 @@ const SystemAIComposer = ({ onSend, onStop, isStreaming, inChat = false }) => {
                         <div className="relative" ref={menuRef}>
                             <button
                                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                                className={`flex items-center justify-center h-8 w-8 rounded-full transition-all duration-200 bg-white/[0.03] hover:bg-white/10 text-zinc-400 hover:text-white border border-white/[0.05] shadow-sm ${isMenuOpen ? "bg-white/10 text-white border-white/20" : ""}`}
+                                className={`flex items-center justify-center h-8 w-8 rounded-full transition-all duration-200 bg-white/[0.03] hover:bg-white/10 text-theme-text-muted hover:text-theme-text-primary border border-white/[0.05] shadow-sm ${isMenuOpen ? "bg-white/10 text-theme-text-primary border-white/20" : ""}`}
                                 title="Attach context"
                             >
                                 <Plus className={`w-4 h-4 transition-transform duration-200 ${isMenuOpen ? "rotate-45" : ""}`} />
@@ -293,7 +293,7 @@ const SystemAIComposer = ({ onSend, onStop, isStreaming, inChat = false }) => {
                                                 setIsMenuOpen(false);
                                                 setIsCodeEntryOpen(true);
                                             }}
-                                            className="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+                                            className="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-theme-text-secondary hover:bg-white/[0.06] hover:text-theme-text-primary transition-colors"
                                         >
                                             <div className="w-6 h-6 rounded-md bg-white/[0.05] flex items-center justify-center">
                                                 <Code className="w-3.5 h-3.5 text-purple-400" />
@@ -305,7 +305,7 @@ const SystemAIComposer = ({ onSend, onStop, isStreaming, inChat = false }) => {
                                                 setIsMenuOpen(false);
                                                 setIsCodeEntryOpen(true);
                                             }}
-                                            className="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+                                            className="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-theme-text-secondary hover:bg-white/[0.06] hover:text-theme-text-primary transition-colors"
                                         >
                                             <div className="w-6 h-6 rounded-md bg-white/[0.05] flex items-center justify-center">
                                                 <AlignLeft className="w-3.5 h-3.5 text-blue-400" />
@@ -355,7 +355,7 @@ const SystemAIComposer = ({ onSend, onStop, isStreaming, inChat = false }) => {
                 )}
             </AnimatePresence>
 
-            <div className="mt-2 text-center text-[11px] text-zinc-500 font-medium px-4">
+            <div className="mt-2 text-center text-[11px] text-theme-text-disabled font-medium px-4">
                 Shastra AI can make mistakes. Check important info before use.
             </div>
         </motion.div>

@@ -114,8 +114,8 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
     return (
         <div className="flex flex-col items-center justify-center py-32 px-4 bg-[#0e0e0e] min-h-screen relative overflow-hidden text-center rounded-3xl">
             <Server className="w-20 h-20 text-zinc-700 mb-6 drop-shadow-xl" />
-            <h3 className="text-2xl font-bold text-white mb-3">No Environments Yet</h3>
-            <p className="text-zinc-400 max-w-sm mb-8">
+            <h3 className="text-2xl font-bold text-theme-text-primary mb-3">No Environments Yet</h3>
+            <p className="text-theme-text-muted max-w-sm mb-8">
                 Create your first environment to securely store API keys, database URLs, and other sensitive credentials.
             </p>
             {(myRole === 'leader' || myRole === 'admin') && (
@@ -131,32 +131,32 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
             {/* Create Modal */}
             <AnimatePresence>
                 {isCreateModalOpen && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/60 backdrop-blur-sm">
+                    <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-theme-bg-primary/60 backdrop-blur-sm">
                         <motion.div 
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="bg-[#111111] border border-white/10 rounded-2xl p-6 w-full max-w-md shadow-2xl relative"
+                            className="bg-[#111111] border border-theme-border-primary/10 rounded-2xl p-6 w-full max-w-md shadow-2xl relative"
                         >
-                            <h2 className="text-xl font-bold text-white mb-6 text-left">New Environment</h2>
+                            <h2 className="text-xl font-bold text-theme-text-primary mb-6 text-left">New Environment</h2>
                             <form onSubmit={handleCreateEnvironment} className="space-y-4 text-left">
                                 <div>
-                                    <label className="block text-sm font-medium text-zinc-400 mb-1.5">Environment Name</label>
+                                    <label className="block text-sm font-medium text-theme-text-muted mb-1.5">Environment Name</label>
                                     <input
                                         type="text"
                                         required
                                         value={newEnvData.name}
                                         onChange={e => setNewEnvData({ ...newEnvData, name: e.target.value })}
-                                        className="w-full bg-[#0a0a0a] border border-white/10 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#a78bfa] transition-colors"
+                                        className="w-full bg-[#0a0a0a] border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#a78bfa] transition-colors"
                                         placeholder="e.g., Production, Staging"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-zinc-400 mb-1.5">Type</label>
+                                    <label className="block text-sm font-medium text-theme-text-muted mb-1.5">Type</label>
                                     <CustomSelect
                                         value={newEnvData.type}
                                         onChange={e => setNewEnvData({ ...newEnvData, type: e.target.value })}
-                                        className="w-full bg-[#0a0a0a] border border-white/10 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#a78bfa] transition-colors appearance-none"
+                                        className="w-full bg-[#0a0a0a] border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#a78bfa] transition-colors appearance-none"
                                     >
                                         <option value="development">Development</option>
                                         <option value="staging">Staging</option>
@@ -168,7 +168,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
                                     <button
                                         type="button"
                                         onClick={() => setIsCreateModalOpen(false)}
-                                        className="flex-1 px-4 py-2.5 rounded-lg font-medium border border-white/10 text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
+                                        className="flex-1 px-4 py-2.5 rounded-lg font-medium border border-theme-border-primary/10 text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5 transition-colors"
                                     >
                                         Cancel
                                     </button>

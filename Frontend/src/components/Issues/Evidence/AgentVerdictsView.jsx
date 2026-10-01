@@ -200,7 +200,7 @@ const AgentVerdictsView = ({ result, setActiveTab }) => {
                             onClick={() => setStatusFilter(filter)}
                             className={`px-3 py-1.5 rounded-md text-[12px] font-bold whitespace-nowrap transition-colors ${
                                 statusFilter === filter 
-                                    ? 'bg-gray-900 text-white' 
+                                    ? 'bg-gray-900 text-theme-text-primary' 
                                     : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 shadow-sm'
                             }`}
                         >

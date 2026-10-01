@@ -93,17 +93,17 @@ const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, on
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 font-poppins">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-theme-bg-primary/60 backdrop-blur-sm p-4 font-poppins">
             <div className="bg-[#121212] border border-[#2a2a2a] rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300 flex flex-col max-h-[90vh]">
                 <div className="p-5 border-b border-[#2a2a2a] flex justify-between items-center bg-[#1a1a1a] shrink-0">
-                    <h3 className="text-xl font-bold text-white flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-theme-text-primary flex items-center gap-2">
                         {scheduleToEdit ? (
                             <><svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg> Edit Schedule</>
                         ) : (
                             <><svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4"></path></svg> New Schedule</>
                         )}
                     </h3>
-                    <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors bg-[#2a2a2a] hover:bg-[#333] p-1.5 rounded-lg">
+                    <button onClick={onClose} className="text-gray-400 hover:text-theme-text-primary transition-colors bg-[#2a2a2a] hover:bg-[#333] p-1.5 rounded-lg">
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                 </div>
@@ -118,7 +118,7 @@ const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, on
                             disabled={!!scheduleToEdit} // Usually don't change goal after scheduling
                             value={formData.goal}
                             onChange={e => setFormData({ ...formData, goal: e.target.value })}
-                            className="w-full bg-[#1a1a1a] border border-[#333] rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors disabled:opacity-50"
+                            className="w-full bg-[#1a1a1a] border border-[#333] rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-blue-500 transition-colors disabled:opacity-50"
                         >
                             <option value="" disabled>Select a goal...</option>
                             {goals.map(g => (
@@ -135,7 +135,7 @@ const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, on
                             type="text"
                             value={formData.title}
                             onChange={e => setFormData({ ...formData, title: e.target.value })}
-                            className="w-full bg-[#1a1a1a] border border-[#333] rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors"
+                            className="w-full bg-[#1a1a1a] border border-[#333] rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-blue-500 transition-colors"
                             placeholder="e.g. Design System Mockup session"
                         />
                     </div>
@@ -149,7 +149,7 @@ const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, on
                                 type="datetime-local"
                                 value={formData.startTime}
                                 onChange={e => setFormData({ ...formData, startTime: e.target.value })}
-                                className="w-full bg-[#1a1a1a] border border-[#333] rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors [&::-webkit-calendar-picker-indicator]:filter [&::-webkit-calendar-picker-indicator]:invert"
+                                className="w-full bg-[#1a1a1a] border border-[#333] rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-blue-500 transition-colors [&::-webkit-calendar-picker-indicator]:filter [&::-webkit-calendar-picker-indicator]:invert"
                             />
                         </div>
                         <div>
@@ -159,7 +159,7 @@ const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, on
                                 type="datetime-local"
                                 value={formData.endTime}
                                 onChange={e => setFormData({ ...formData, endTime: e.target.value })}
-                                className="w-full bg-[#1a1a1a] border border-[#333] rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors [&::-webkit-calendar-picker-indicator]:filter [&::-webkit-calendar-picker-indicator]:invert"
+                                className="w-full bg-[#1a1a1a] border border-[#333] rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-blue-500 transition-colors [&::-webkit-calendar-picker-indicator]:filter [&::-webkit-calendar-picker-indicator]:invert"
                             />
                         </div>
                     </div>
@@ -193,7 +193,7 @@ const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, on
                             rows="2"
                             value={formData.notes}
                             onChange={e => setFormData({ ...formData, notes: e.target.value })}
-                            className="w-full bg-[#1a1a1a] border border-[#333] rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 transition-colors resize-none custom-scrollbar"
+                            className="w-full bg-[#1a1a1a] border border-[#333] rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-blue-500 transition-colors resize-none custom-scrollbar"
                             placeholder="Any notes about this session..."
                         ></textarea>
                     </div>
@@ -209,10 +209,10 @@ const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, on
                         <div></div>
                     )}
                     <div className="flex gap-3">
-                        <button type="button" onClick={onClose} disabled={loading} className="px-5 py-2.5 rounded-xl text-sm font-medium text-gray-400 hover:text-white hover:bg-[#2a2a2a] transition-colors">
+                        <button type="button" onClick={onClose} disabled={loading} className="px-5 py-2.5 rounded-xl text-sm font-medium text-gray-400 hover:text-theme-text-primary hover:bg-[#2a2a2a] transition-colors">
                             Cancel
                         </button>
-                        <button type="submit" disabled={loading} onClick={handleSubmit} className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2.5 rounded-xl text-sm font-medium transition-colors shadow-lg shadow-blue-500/20 flex items-center gap-2 disabled:opacity-50">
+                        <button type="submit" disabled={loading} onClick={handleSubmit} className="bg-blue-600 hover:bg-blue-500 text-theme-text-primary px-6 py-2.5 rounded-xl text-sm font-medium transition-colors shadow-lg shadow-blue-500/20 flex items-center gap-2 disabled:opacity-50">
                             {loading && <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>}
                             {scheduleToEdit ? 'Save Changes' : 'Schedule'}
                         </button>

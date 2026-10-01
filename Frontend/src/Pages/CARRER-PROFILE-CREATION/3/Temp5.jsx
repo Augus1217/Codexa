@@ -14,7 +14,7 @@ const DynamicResume = ({ data, ref }) => {
     return (
         <div ref={ref} className="max-w-4xl mx-auto bg-white shadow-2xl font-sans text-slate-800">
             {/* Header Section */}
-            <header className="bg-[#1a1a1a] text-white p-12 flex items-center gap-10">
+            <header className="bg-[#1a1a1a] text-theme-text-primary p-12 flex items-center gap-10">
                 <div className="w-36 h-36 rounded-full border-4 border-white overflow-hidden bg-slate-300 shrink-0">
                     {/* Placeholder for Profile Image */}
 

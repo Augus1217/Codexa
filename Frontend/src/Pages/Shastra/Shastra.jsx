@@ -117,7 +117,7 @@ const Hero = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ scale: 1.05 }}
-                className="relative flex h-[130px] w-[130px] items-center justify-center rounded-3xl border border-white/10 bg-white shadow-[0_10px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl"
+                className="relative flex h-[130px] w-[130px] items-center justify-center rounded-3xl border border-theme-border-primary/10 bg-white shadow-[0_10px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl"
             >
                 <svg className="w-full" viewBox="0 0 960 960" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g opacity="0.1">
@@ -233,7 +233,7 @@ const Hero = () => {
                 <h1 className="text-3xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 sm:text-5xl lg:text-6xl pb-2">
                     Hello there, {displayName}.
                 </h1>
-                <h2 className="mt-1 text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-300">
+                <h2 className="mt-1 text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-theme-text-secondary">
                     How can Shastra assist you today?
                 </h2>
             </motion.div>
@@ -242,7 +242,7 @@ const Hero = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-4 text-center text-sm text-zinc-400 sm:text-base max-w-lg mx-auto leading-relaxed"
+                className="mt-4 text-center text-sm text-theme-text-muted sm:text-base max-w-lg mx-auto leading-relaxed"
             >
                 Powered by advanced intelligence. Ask anything, brainstorm ideas, or explore deep technical solutions.
             </motion.p>
@@ -266,11 +266,11 @@ const SuggestionCard = ({ label, sub, icon: Icon, onSend }) => (
             <span className="text-sm font-semibold text-zinc-200 group-hover:text-purple-300 transition-colors">
                 {label}
             </span>
-            <div className="p-2 rounded-xl bg-white/[0.04] text-zinc-400 group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-all">
+            <div className="p-2 rounded-xl bg-white/[0.04] text-theme-text-muted group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-all">
                 <Icon className="h-4 w-4" />
             </div>
         </div>
-        <span className="text-xs text-zinc-500 line-clamp-1">{sub}</span>
+        <span className="text-xs text-theme-text-disabled line-clamp-1">{sub}</span>
     </motion.button>
 );
 
@@ -314,7 +314,7 @@ const Footer = () => (
             Shastra AI by{" "}
             <a
                 href="#"
-                className="relative text-zinc-400 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-zinc-400 after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
+                className="relative text-theme-text-muted after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-zinc-400 after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
             >
                 CodeSarthi
             </a>
@@ -407,7 +407,7 @@ export default function AetherAI() {
             {/* Mobile Sidebar Overlay Dim backdrop */}
             {isMobile && isMobileSidebarOpen && (
                 <div
-                    className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+                    className="fixed inset-0 z-40 bg-theme-bg-primary/60 backdrop-blur-sm"
                     onClick={() => setIsMobileSidebarOpen(false)}
                 />
             )}
@@ -422,10 +422,10 @@ export default function AetherAI() {
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 onClick={() => setIsMobileSidebarOpen(true)}
-                                className="flex items-center gap-2 rounded-xl border border-white/15 bg-[#18181c]/90 p-2 text-zinc-200 backdrop-blur-xl shadow-lg transition-all hover:bg-white/10 hover:border-white/25 hover:text-white cursor-pointer"
+                                className="flex items-center gap-2 rounded-xl border border-white/15 bg-[#18181c]/90 p-2 text-zinc-200 backdrop-blur-xl shadow-lg transition-all hover:bg-white/10 hover:border-white/25 hover:text-theme-text-primary cursor-pointer"
                                 title="Open Chats"
                             >
-                                <PanelLeftOpen className="h-5 w-5 text-zinc-300" />
+                                <PanelLeftOpen className="h-5 w-5 text-theme-text-secondary" />
                                 <span className="text-xs font-bold pr-1">Chats</span>
                             </motion.button>
                         )}
@@ -457,7 +457,7 @@ export default function AetherAI() {
                                 onClick={() => setIsShareModalOpen(true)}
                                 whileHover={{ scale: 1.04 }}
                                 whileTap={{ scale: 0.96 }}
-                                className="flex items-center gap-2 rounded-full border border-white/15 bg-[#18181c]/80 px-4 py-2 text-xs sm:text-sm text-zinc-200 backdrop-blur-xl shadow-lg transition-all hover:bg-white/10 hover:border-white/25 hover:text-white"
+                                className="flex items-center gap-2 rounded-full border border-white/15 bg-[#18181c]/80 px-4 py-2 text-xs sm:text-sm text-zinc-200 backdrop-blur-xl shadow-lg transition-all hover:bg-white/10 hover:border-white/25 hover:text-theme-text-primary"
                                 title="Share chat"
                             >
                                 <Share2 className="h-4 w-4 text-emerald-400" />
@@ -469,7 +469,7 @@ export default function AetherAI() {
                                 onClick={clearMessages}
                                 whileHover={{ scale: 1.04 }}
                                 whileTap={{ scale: 0.96 }}
-                                className="flex items-center gap-2 rounded-full border border-white/15 bg-[#18181c]/80 px-4 py-2 text-xs sm:text-sm text-zinc-200 backdrop-blur-xl shadow-lg transition-all hover:bg-white/10 hover:border-white/25 hover:text-white"
+                                className="flex items-center gap-2 rounded-full border border-white/15 bg-[#18181c]/80 px-4 py-2 text-xs sm:text-sm text-zinc-200 backdrop-blur-xl shadow-lg transition-all hover:bg-white/10 hover:border-white/25 hover:text-theme-text-primary"
                                 title="Start a new chat"
                             >
                                 <Plus className="h-4 w-4 text-purple-400" />

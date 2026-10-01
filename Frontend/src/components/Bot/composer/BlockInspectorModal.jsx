@@ -33,7 +33,7 @@ const BlockInspectorModal = ({ isOpen, onClose, block }) => {
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
                         onClick={onClose}
-                        className="absolute inset-0 bg-black/60 backdrop-blur-sm cursor-pointer"
+                        className="absolute inset-0 bg-theme-bg-primary/60 backdrop-blur-sm cursor-pointer"
                     />
 
                     {/* Modal Content */}
@@ -42,7 +42,7 @@ const BlockInspectorModal = ({ isOpen, onClose, block }) => {
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 10 }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="relative w-full max-w-4xl max-h-[85vh] bg-[#111116] border border-white/10 shadow-2xl rounded-2xl overflow-hidden flex flex-col z-10"
+                        className="relative w-full max-w-4xl max-h-[85vh] bg-[#111116] border border-theme-border-primary/10 shadow-2xl rounded-2xl overflow-hidden flex flex-col z-10"
                         onClick={(e) => e.stopPropagation()} // Prevent clicking modal from closing it
                     >
                         {/* Header */}
@@ -57,14 +57,14 @@ const BlockInspectorModal = ({ isOpen, onClose, block }) => {
                                     <span className="text-sm font-semibold tracking-wide">
                                         {block.title || "Attached Context"}
                                     </span>
-                                    <span className="text-[10px] text-zinc-500 uppercase tracking-wider">
+                                    <span className="text-[10px] text-theme-text-disabled uppercase tracking-wider">
                                         {block.language || block.type}
                                     </span>
                                 </div>
                             </div>
                             <button
                                 onClick={onClose}
-                                className="p-1.5 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+                                className="p-1.5 rounded-lg hover:bg-white/10 text-theme-text-muted hover:text-theme-text-primary transition-colors"
                             >
                                 <X className="w-5 h-5" />
                             </button>
@@ -79,7 +79,7 @@ const BlockInspectorModal = ({ isOpen, onClose, block }) => {
                                     filename={block.title}
                                 />
                             ) : (
-                                <div className="p-4 text-zinc-300 font-mono text-sm leading-relaxed whitespace-pre-wrap">
+                                <div className="p-4 text-theme-text-secondary font-mono text-sm leading-relaxed whitespace-pre-wrap">
                                     {block.content}
                                 </div>
                             )}

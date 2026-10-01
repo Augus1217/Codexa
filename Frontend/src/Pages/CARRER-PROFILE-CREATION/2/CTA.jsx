@@ -59,7 +59,7 @@ const CTA = ({ type, saveHandler, resumeData }) => {
                 saveHandler();
             }} className={` flex items-center justify-between cursor-pointer text-black  font-bold `}>
 
-                <span className="text-white">
+                <span className="text-theme-text-primary">
                     <svg height="40" viewBox="0 0 15 40" width="15" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlnsXlink="http://www.w3.org/1999/xlink" transform="matrix(-1,0,0,1,0,0)">
                         <path d="M0 .5h11A3.5 3.5 0 0 1 14.5 4v20.523a5.5 5.5 0 0 1-1.416 3.684l-8.547 9.477A5.5 5.5 0 0 1 .453 39.5H0" data-stroke="true"
                             fill="#fff"
@@ -67,7 +67,7 @@ const CTA = ({ type, saveHandler, resumeData }) => {
                     </svg>
                 </span>
                 <button className="bg-white flex px-4 py-[7.5px] "><p className='font-extrabold'>SAVE</p>  </button>
-                <span className="text-white">
+                <span className="text-theme-text-primary">
                     <svg height="40" viewBox="0 0 15 40" width="15" xmlns="http://www.w3.org/2000/svg">
                         <path
                             d="M0 .5h11A3.5 3.5 0 0 1 14.5 4v20.523a5.5 5.5 0 0 1-1.416 3.684l-8.547 9.477A5.5 5.5 0 0 1 .453 39.5H0"
@@ -84,7 +84,7 @@ const CTA = ({ type, saveHandler, resumeData }) => {
                 });
             }} className={` flex items-center justify-between cursor-pointer text-black  font-bold `}>
 
-                <span className="text-white">
+                <span className="text-theme-text-primary">
                     <svg height="40" viewBox="0 0 15 40" width="15" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlnsXlink="http://www.w3.org/1999/xlink" transform="matrix(-1,0,0,1,0,0)">
                         <path d="M0 .5h11A3.5 3.5 0 0 1 14.5 4v20.523a5.5 5.5 0 0 1-1.416 3.684l-8.547 9.477A5.5 5.5 0 0 1 .453 39.5H0" data-stroke="true"
                             fill="#fff"
@@ -92,7 +92,7 @@ const CTA = ({ type, saveHandler, resumeData }) => {
                     </svg>
                 </span>
                 <button className="bg-white flex px-4 py-[7.5px] "><p className='font-extrabold'>Next:</p>  {config.title} </button>
-                <span className="text-white">
+                <span className="text-theme-text-primary">
                     <svg height="40" viewBox="0 0 15 40" width="15" xmlns="http://www.w3.org/2000/svg">
                         <path
                             d="M0 .5h11A3.5 3.5 0 0 1 14.5 4v20.523a5.5 5.5 0 0 1-1.416 3.684l-8.547 9.477A5.5 5.5 0 0 1 .453 39.5H0"

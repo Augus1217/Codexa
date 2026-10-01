@@ -7,14 +7,14 @@ const FirstVersionSection = () => {
   return (
     <section id="done-pause" className="py-36 px-4 w-full text-center relative select-none">
       {/* Background Section Index Number */}
-      <div className="absolute top-10 right-8 text-[120px] font-black text-white/[0.02] font-mono select-none pointer-events-none">
+      <div className="absolute top-10 right-8 text-[120px] font-black text-theme-text-primary/[0.02] font-mono select-none pointer-events-none">
         03
       </div>
 
       {/* Atmospheric Focus Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="text-xs font-mono text-zinc-500 uppercase tracking-[0.3em] mb-8">
+      <div className="text-xs font-mono text-theme-text-disabled uppercase tracking-[0.3em] mb-8">
         THE CRITICAL TURNING POINT
       </div>
 
@@ -47,16 +47,16 @@ const FirstVersionSection = () => {
           )}
         </AnimatePresence>
 
-        <div className="text-[11px] font-mono text-zinc-600 mt-4 tracking-widest uppercase group-hover:text-zinc-400 transition-colors">
+        <div className="text-[11px] font-mono text-zinc-600 mt-4 tracking-widest uppercase group-hover:text-theme-text-muted transition-colors">
           Click to reveal the difference ➔
         </div>
       </div>
 
-      <p className="text-xl sm:text-3xl font-light text-zinc-300 max-w-2xl mx-auto leading-relaxed mt-8">
-        Can we trust the status of an issue just because someone marked it <span className="text-white font-medium">Done</span>?
+      <p className="text-xl sm:text-3xl font-light text-theme-text-secondary max-w-2xl mx-auto leading-relaxed mt-8">
+        Can we trust the status of an issue just because someone marked it <span className="text-theme-text-primary font-medium">Done</span>?
       </p>
 
-      <p className="text-sm font-mono text-zinc-500 max-w-xl mx-auto mt-6">
+      <p className="text-sm font-mono text-theme-text-disabled max-w-xl mx-auto mt-6">
         An issue claiming to be completed must be evaluated against the verifiable changes made in the repository.
       </p>
     </section>

@@ -48,9 +48,9 @@ export const InputModal = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose} closeOnBackdrop={true} size="md">
       <form onSubmit={handleSubmit} className="p-5 text-left">
-        <h3 className="text-sm font-semibold text-white tracking-tight">{title}</h3>
+        <h3 className="text-sm font-semibold text-theme-text-primary tracking-tight">{title}</h3>
         {description && (
-          <p className="text-xs text-zinc-500 mt-1 leading-relaxed">{description}</p>
+          <p className="text-xs text-theme-text-disabled mt-1 leading-relaxed">{description}</p>
         )}
         
         <div className="mt-4">
@@ -64,7 +64,7 @@ export const InputModal = ({
             }}
             placeholder={placeholder}
             disabled={isLoading}
-            className="w-full bg-[#121212] border border-white/10 rounded-md px-3 py-2 text-xs text-white focus:outline-none focus:border-white/20 transition-all duration-150 placeholder-zinc-700"
+            className="w-full bg-[#121212] border border-theme-border-primary/10 rounded-md px-3 py-2 text-xs text-theme-text-primary focus:outline-none focus:border-white/20 transition-all duration-150 placeholder-zinc-700"
           />
           {error && (
             <p className="text-[11px] text-red-500 mt-1.5 font-medium">{error}</p>
@@ -76,7 +76,7 @@ export const InputModal = ({
             type="button"
             disabled={isLoading}
             onClick={onClose}
-            className="px-3 py-1.5 rounded bg-[#121212] hover:bg-[#1a1a1a] text-xs font-medium text-zinc-400 hover:text-white border border-white/5 transition duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-3 py-1.5 rounded bg-[#121212] hover:bg-[#1a1a1a] text-xs font-medium text-theme-text-muted hover:text-theme-text-primary border border-white/5 transition duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {cancelText}
           </button>

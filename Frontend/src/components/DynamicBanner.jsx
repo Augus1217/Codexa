@@ -22,7 +22,7 @@ const DynamicBanner = ({ project }) => {
         Avatar = () => <img src={project.createdBy.photoUrl.url} alt="Creator" className="w-12 h-12 rounded-full object-cover border-2 border-white/20" />;
     } else {
         Avatar = () => (
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-lg border-2 border-white/20">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-theme-text-primary font-bold text-xl shadow-lg border-2 border-white/20">
                 {title.charAt(0).toUpperCase()}
             </div>
         );
@@ -52,16 +52,16 @@ const DynamicBanner = ({ project }) => {
         
         // 2. Deep Space Cyber (Dark, Glowing)
         (
-            <div className="w-full h-full bg-[#09090b] flex items-center p-8 relative overflow-hidden text-white">
+            <div className="w-full h-full bg-[#09090b] flex items-center p-8 relative overflow-hidden text-theme-text-primary">
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-900/40 via-[#09090b] to-[#09090b]" />
                 <div className="absolute bottom-0 left-1/4 w-96 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent blur-[2px] opacity-70" />
                 <div className="relative z-10 w-full flex gap-6 items-center">
-                    <div className="shrink-0 bg-white/5 p-3 rounded-2xl border border-white/10 shadow-[0_0_15px_rgba(34,211,238,0.15)]">
+                    <div className="shrink-0 bg-theme-border-primary/5 p-3 rounded-2xl border border-theme-border-primary/10 shadow-[0_0_15px_rgba(34,211,238,0.15)]">
                         <Cpu className="w-8 h-8 text-cyan-400" />
                     </div>
                     <div>
                         <h2 className="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60 mb-1">{title}</h2>
-                        {shortDesc && <p className="text-zinc-400 text-sm">{shortDesc}</p>}
+                        {shortDesc && <p className="text-theme-text-muted text-sm">{shortDesc}</p>}
                     </div>
                 </div>
             </div>
@@ -69,13 +69,13 @@ const DynamicBanner = ({ project }) => {
 
         // 3. Modern Glassmorphism
         (
-            <div className="w-full h-full bg-slate-900 flex flex-col justify-center p-8 relative overflow-hidden text-white">
+            <div className="w-full h-full bg-slate-900 flex flex-col justify-center p-8 relative overflow-hidden text-theme-text-primary">
                 <div className="absolute top-1/4 -left-12 w-40 h-40 bg-purple-600 rounded-full blur-[60px] opacity-60" />
                 <div className="absolute bottom-1/4 -right-12 w-48 h-48 bg-emerald-500 rounded-full blur-[70px] opacity-40" />
-                <div className="relative z-10 glass-panel bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 w-full shadow-2xl flex justify-between items-center">
+                <div className="relative z-10 glass-panel bg-theme-border-primary/5 backdrop-blur-md border border-theme-border-primary/10 rounded-2xl p-6 w-full shadow-2xl flex justify-between items-center">
                     <div className="max-w-[70%]">
-                        <h2 className="text-2xl font-bold text-white mb-1">{title}</h2>
-                        {shortDesc && <p className="text-white/60 text-sm leading-relaxed">{shortDesc}</p>}
+                        <h2 className="text-2xl font-bold text-theme-text-primary mb-1">{title}</h2>
+                        {shortDesc && <p className="text-theme-text-primary/60 text-sm leading-relaxed">{shortDesc}</p>}
                     </div>
                     <Avatar />
                 </div>
@@ -89,7 +89,7 @@ const DynamicBanner = ({ project }) => {
                 <div className="absolute top-0 right-16 w-px h-16 bg-zinc-200" />
                 <div className="flex items-center gap-3 relative z-10">
                     <Avatar />
-                    <span className="font-semibold text-xs tracking-wider uppercase text-zinc-500">{creatorName}</span>
+                    <span className="font-semibold text-xs tracking-wider uppercase text-theme-text-disabled">{creatorName}</span>
                 </div>
                 <div className="relative z-10">
                     <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-zinc-900 mb-1">{title}</h2>
@@ -114,7 +114,7 @@ const DynamicBanner = ({ project }) => {
 
         // 6. Soft Sunset Gradient
         (
-            <div className="w-full h-full bg-gradient-to-br from-rose-400 via-fuchsia-500 to-indigo-500 flex items-end p-6 relative overflow-hidden text-white">
+            <div className="w-full h-full bg-gradient-to-br from-rose-400 via-fuchsia-500 to-indigo-500 flex items-end p-6 relative overflow-hidden text-theme-text-primary">
                 <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-black/20 to-transparent" />
                 <div className="relative z-10 w-full flex justify-between items-end">
                     <div className="flex-1 mr-6">
@@ -122,7 +122,7 @@ const DynamicBanner = ({ project }) => {
                             Project
                         </div>
                         <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-1 drop-shadow-md">{title}</h2>
-                        {shortDesc && <p className="text-white/90 text-sm font-medium drop-shadow-sm">{shortDesc}</p>}
+                        {shortDesc && <p className="text-theme-text-primary/90 text-sm font-medium drop-shadow-sm">{shortDesc}</p>}
                     </div>
                     <div className="shrink-0 mb-1">
                         <Avatar />
@@ -133,7 +133,7 @@ const DynamicBanner = ({ project }) => {
 
         // 7. Blueprint Grid
         (
-            <div className="w-full h-full bg-blue-600 flex items-center justify-center p-8 relative overflow-hidden text-white"
+            <div className="w-full h-full bg-blue-600 flex items-center justify-center p-8 relative overflow-hidden text-theme-text-primary"
                  style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px)', backgroundSize: '20px 20px' }}>
                 <div className="relative z-10 bg-blue-700/80 backdrop-blur-sm border-2 border-white/40 p-6 w-full rounded shadow-xl flex items-start gap-4">
                     <div className="mt-1"><Layers className="w-6 h-6 text-blue-200" /></div>
@@ -173,18 +173,18 @@ const DynamicBanner = ({ project }) => {
         // 10. Minimal Split Split
         (
             <div className="w-full h-full flex relative overflow-hidden">
-                <div className="w-2/3 h-full bg-zinc-900 p-8 flex flex-col justify-center relative z-10">
-                    <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">{title}</h2>
-                    {shortDesc && <p className="text-zinc-400 text-sm leading-relaxed">{shortDesc}</p>}
+                <div className="w-2/3 h-full bg-theme-bg-elevated p-8 flex flex-col justify-center relative z-10">
+                    <h2 className="text-2xl md:text-3xl font-bold text-theme-text-primary mb-2">{title}</h2>
+                    {shortDesc && <p className="text-theme-text-muted text-sm leading-relaxed">{shortDesc}</p>}
                 </div>
                 <div className="w-1/3 h-full bg-indigo-500 relative flex flex-col items-center justify-center">
                     <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                     <div className="relative z-10 flex flex-col items-center">
                         <Avatar />
-                        <span className="mt-3 text-xs font-bold text-white uppercase tracking-wider">{creatorName}</span>
+                        <span className="mt-3 text-xs font-bold text-theme-text-primary uppercase tracking-wider">{creatorName}</span>
                     </div>
                 </div>
-                <div className="absolute top-0 left-[66.66%] w-8 h-full bg-zinc-900 -skew-x-12 origin-top transform -translate-x-4 z-20 border-r-4 border-indigo-400" />
+                <div className="absolute top-0 left-[66.66%] w-8 h-full bg-theme-bg-elevated -skew-x-12 origin-top transform -translate-x-4 z-20 border-r-4 border-indigo-400" />
             </div>
         )
     ];

@@ -17,7 +17,7 @@ const AmanGuptaDynamicTimeline = ({ data }) => {
             <div className="flex justify-between items-center p-10 pb-6">
                 <div className="flex items-center gap-6">
                     <div className="w-24 h-24 rounded-full bg-slate-900 overflow-hidden border-2 border-white shadow-sm flex items-center justify-center">
-                        <span className="text-white text-3xl font-black">
+                        <span className="text-theme-text-primary text-3xl font-black">
                             {name.split(' ').map(n => n[0]).join('')}
                         </span>
                     </div>

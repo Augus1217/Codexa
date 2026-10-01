@@ -67,7 +67,7 @@ const InputField = ({ label, id, value, type = "text", placeholder, onChange, on
     flex items-center gap-2 w-full
     bg-base-100 border border-accent
     rounded-xl px-4 py-3
-    text-white text-sm sm:text-base font-medium
+    text-theme-text-primary text-sm sm:text-base font-medium
     shadow-md hover:shadow-lg
     hover:border-info
     focus-within:border-info
@@ -123,7 +123,7 @@ const InputField = ({ label, id, value, type = "text", placeholder, onChange, on
                 className="
         w-full bg-transparent
         border-none outline-none
-h-full text-white
+h-full text-theme-text-primary
         focus:ring-0 placeholder:text-info
     "
             />}
@@ -164,7 +164,7 @@ const SocialField = ({ icon, id, value, placeholder, onChange }) => (
             value={value}
             placeholder={placeholder}
             onChange={(e) => onChange(id, e.target.value)}
-            className="flex-1 bg-transparent border-none outline-none text-[13px] font-medium text-white
+            className="flex-1 bg-transparent border-none outline-none text-[13px] font-medium text-theme-text-primary
                  placeholder:text-info"
         />
     </div>
@@ -369,7 +369,7 @@ const StartHeader = ({ data }) => {
 
     return (
         <div className="h-full box-border w-full flex flex-col p-0 pt-3 bg-base-100 overflow-hidden">
-            {globalProfileLoading && <div className='fixed bg-black/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
+            {globalProfileLoading && <div className='fixed bg-theme-bg-primary/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
                 <motion.svg
                     animate={{
                         scale: [2, 1, 1, 1, 2, 2, 1, 1, 1, 2],
@@ -460,8 +460,8 @@ const StartHeader = ({ data }) => {
 
 
                                     <div
-                                        className={`absolute inset-0 bg-black/40 backdrop-blur-[2px] flex flex-col items-center justify-center
-                                text-white transition-opacity duration-200 rounded-2xl ${hoveringImg ? "opacity-100" : "opacity-0"}`}
+                                        className={`absolute inset-0 bg-theme-bg-primary/40 backdrop-blur-[2px] flex flex-col items-center justify-center
+                                text-theme-text-primary transition-opacity duration-200 rounded-2xl ${hoveringImg ? "opacity-100" : "opacity-0"}`}
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
                                             <path d="M0 0h24v24H0z" fill="none" />
@@ -523,7 +523,7 @@ const StartHeader = ({ data }) => {
                         </div>
 
                         {/* social links */}
-                        <p className="text-[20px] font-bold uppercase tracking-widest text-white mb-3">
+                        <p className="text-[20px] font-bold uppercase tracking-widest text-theme-text-primary mb-3">
                             Online presence
                         </p>
                         <div className="flex flex-col gap-2.5">
@@ -547,7 +547,7 @@ const StartHeader = ({ data }) => {
                                 placeholder="github.com/yourname"
                                 onChange={handleChange}
                                 icon={
-                                    <div className="w-6 h-6 rounded-md bg-base-100 flex items-center justify-center text-white">
+                                    <div className="w-6 h-6 rounded-md bg-base-100 flex items-center justify-center text-theme-text-primary">
                                         <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24">
                                             <path fill="currentcolor" fillRule="evenodd" d="M11.999 1C5.926 1 1 5.925 1 12c0 4.86 3.152 8.983 7.523 10.437c.55.102.75-.238.75-.53c0-.26-.009-.952-.014-1.87c-3.06.664-3.706-1.475-3.706-1.475c-.5-1.27-1.221-1.61-1.221-1.61c-.999-.681.075-.668.075-.668c1.105.078 1.685 1.134 1.685 1.134c.981 1.68 2.575 1.195 3.202.914c.1-.71.384-1.195.698-1.47c-2.442-.278-5.01-1.222-5.01-5.437c0-1.2.428-2.183 1.132-2.952c-.114-.278-.491-1.397.108-2.91c0 0 .923-.297 3.025 1.127A10.5 10.5 0 0 1 12 6.32a10.5 10.5 0 0 1 2.754.37c2.1-1.424 3.022-1.128 3.022-1.128c.6 1.514.223 2.633.11 2.911c.705.769 1.13 1.751 1.13 2.952c0 4.226-2.572 5.156-5.022 5.428c.395.34.747 1.01.747 2.037c0 1.47-.014 2.657-.014 3.017c0 .295.199.637.756.53C19.851 20.979 23 16.859 23 12c0-6.075-4.926-11-11.001-11"></path>
                                         </svg>
@@ -560,7 +560,7 @@ const StartHeader = ({ data }) => {
                                 placeholder="yourportfolio.dev"
                                 onChange={handleChange}
                                 icon={
-                                    <div className="w-6 h-6 rounded-md bg-base-100 flex items-center justify-center text-white">
+                                    <div className="w-6 h-6 rounded-md bg-base-100 flex items-center justify-center text-theme-text-primary">
                                         <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24">
                                             <path fill="currentcolor" d="M14.721 22.66c4.447-1.13 7.812-4.971 8.234-9.66h-4.981c-.186 3.547-1.356 6.847-3.253 9.66M22.955 11c-.422-4.69-3.79-8.532-8.238-9.662c1.898 2.814 3.07 6.114 3.257 9.662zM9.284 1.338C4.834 2.468 1.468 6.31 1.044 11h4.982c.187-3.548 1.359-6.848 3.258-9.662M1.045 13a11.01 11.01 0 0 0 8.234 9.66C7.382 19.847 6.212 16.547 6.026 13zM12 22.962C9.693 20.177 8.248 16.741 8.03 13h7.941c-.22 3.74-1.664 7.177-3.97 9.962M12 1.043c2.307 2.784 3.75 6.219 3.97 9.957H8.03C8.25 7.262 9.694 3.827 12 1.043"></path>
                                         </svg>

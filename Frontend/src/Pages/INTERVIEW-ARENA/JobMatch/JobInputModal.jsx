@@ -50,7 +50,7 @@ const JobInputModal = ({ isOpen, onClose }) => {
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-theme-bg-primary/80 backdrop-blur-sm">
             <motion.div 
                 initial={{ opacity: 0, scale: 0.95, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -64,14 +64,14 @@ const JobInputModal = ({ isOpen, onClose }) => {
                             <Search size={20} />
                         </div>
                         <div>
-                            <h2 className="text-xl font-bold text-white">Analyze Opportunity</h2>
-                            <p className="text-sm text-zinc-400">Discover if this job fits your career profile.</p>
+                            <h2 className="text-xl font-bold text-theme-text-primary">Analyze Opportunity</h2>
+                            <p className="text-sm text-theme-text-muted">Discover if this job fits your career profile.</p>
                         </div>
                     </div>
                     {!isAnalyzing && (
                         <button 
                             onClick={onClose}
-                            className="p-2 hover:bg-[#1a1a1a] rounded-xl text-zinc-400 transition-colors"
+                            className="p-2 hover:bg-[#1a1a1a] rounded-xl text-theme-text-muted transition-colors"
                         >
                             <X size={20} />
                         </button>
@@ -86,7 +86,7 @@ const JobInputModal = ({ isOpen, onClose }) => {
                                 <Search size={24} className="text-orange-500 animate-pulse" />
                             </div>
                         </div>
-                        <h3 className="text-lg font-bold text-white mb-6">ANALYZING OPPORTUNITY</h3>
+                        <h3 className="text-lg font-bold text-theme-text-primary mb-6">ANALYZING OPPORTUNITY</h3>
                         
                         <div className="w-full max-w-md space-y-4">
                             {steps.map((step, idx) => (
@@ -96,9 +96,9 @@ const JobInputModal = ({ isOpen, onClose }) => {
                                     ) : idx === analysisStep ? (
                                         <Loader size={18} className="text-orange-500 animate-spin" />
                                     ) : (
-                                        <div className="w-[18px] h-[18px] rounded-full border border-zinc-700"></div>
+                                        <div className="w-[18px] h-[18px] rounded-full border border-theme-border-subtle"></div>
                                     )}
-                                    <span className={`text-sm ${idx === analysisStep ? 'text-white font-medium' : 'text-zinc-400'}`}>
+                                    <span className={`text-sm ${idx === analysisStep ? 'text-theme-text-primary font-medium' : 'text-theme-text-muted'}`}>
                                         {step}
                                     </span>
                                 </div>
@@ -113,8 +113,8 @@ const JobInputModal = ({ isOpen, onClose }) => {
                                 onClick={() => setActiveTab('paste')}
                                 className={`flex-1 py-2 px-4 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-all ${
                                     activeTab === 'paste' 
-                                    ? 'bg-[#2a2a2a] text-white shadow-sm' 
-                                    : 'text-zinc-400 hover:text-white hover:bg-[#1a1a1a]'
+                                    ? 'bg-[#2a2a2a] text-theme-text-primary shadow-sm' 
+                                    : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-[#1a1a1a]'
                                 }`}
                             >
                                 <FileText size={16} />
@@ -124,8 +124,8 @@ const JobInputModal = ({ isOpen, onClose }) => {
                                 onClick={() => setActiveTab('url')}
                                 className={`flex-1 py-2 px-4 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-all ${
                                     activeTab === 'url' 
-                                    ? 'bg-[#2a2a2a] text-white shadow-sm' 
-                                    : 'text-zinc-400 hover:text-white hover:bg-[#1a1a1a]'
+                                    ? 'bg-[#2a2a2a] text-theme-text-primary shadow-sm' 
+                                    : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-[#1a1a1a]'
                                 }`}
                             >
                                 <LinkIcon size={16} />
@@ -137,27 +137,27 @@ const JobInputModal = ({ isOpen, onClose }) => {
                         <div className="min-h-[250px]">
                             {activeTab === 'paste' ? (
                                 <div className="space-y-4">
-                                    <p className="text-sm text-zinc-400">Paste the full job description below for the most accurate analysis.</p>
+                                    <p className="text-sm text-theme-text-muted">Paste the full job description below for the most accurate analysis.</p>
                                     <textarea 
                                         value={jobText}
                                         onChange={(e) => setJobText(e.target.value)}
                                         placeholder="E.g. We are looking for a Backend Engineer with 2+ years of experience in Node.js..."
-                                        className="w-full h-48 bg-[#121212] border border-[#2a2a2a] rounded-xl p-4 text-zinc-300 placeholder:text-zinc-600 focus:outline-none focus:border-orange-500/50 resize-none transition-colors"
+                                        className="w-full h-48 bg-[#121212] border border-[#2a2a2a] rounded-xl p-4 text-theme-text-secondary placeholder:text-zinc-600 focus:outline-none focus:border-orange-500/50 resize-none transition-colors"
                                     />
                                 </div>
                             ) : (
                                 <div className="space-y-4">
-                                    <p className="text-sm text-zinc-400">If URL parsing is unavailable, please paste the description instead.</p>
+                                    <p className="text-sm text-theme-text-muted">If URL parsing is unavailable, please paste the description instead.</p>
                                     <div className="relative">
                                         <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                            <LinkIcon size={18} className="text-zinc-500" />
+                                            <LinkIcon size={18} className="text-theme-text-disabled" />
                                         </div>
                                         <input 
                                             type="url"
                                             value={jobUrl}
                                             onChange={(e) => setJobUrl(e.target.value)}
                                             placeholder="https://company.com/careers/job-123"
-                                            className="w-full bg-[#121212] border border-[#2a2a2a] rounded-xl py-4 pl-11 pr-4 text-zinc-300 placeholder:text-zinc-600 focus:outline-none focus:border-orange-500/50 transition-colors"
+                                            className="w-full bg-[#121212] border border-[#2a2a2a] rounded-xl py-4 pl-11 pr-4 text-theme-text-secondary placeholder:text-zinc-600 focus:outline-none focus:border-orange-500/50 transition-colors"
                                         />
                                     </div>
                                     
@@ -175,7 +175,7 @@ const JobInputModal = ({ isOpen, onClose }) => {
                         <div className="mt-8 pt-6 border-t border-[#1a1a1a] flex justify-end gap-3">
                             <button 
                                 onClick={onClose}
-                                className="px-6 py-2.5 rounded-xl font-medium text-zinc-300 hover:text-white hover:bg-[#1a1a1a] transition-all"
+                                className="px-6 py-2.5 rounded-xl font-medium text-theme-text-secondary hover:text-theme-text-primary hover:bg-[#1a1a1a] transition-all"
                             >
                                 Cancel
                             </button>

@@ -88,12 +88,12 @@ const AnnouncementsHub = () => {
   }, [socketRef, teamId, activeScope, selectedProjectId]);
 
   return (
-    <div className="flex flex-col w-full h-full text-white bg-black/40 rounded-2xl relative overflow-hidden">
+    <div className="flex flex-col w-full h-full text-theme-text-primary bg-theme-bg-primary/40 rounded-2xl relative overflow-hidden">
       {/* Header */}
       <div className="h-16 px-6 border-b border-white/5 flex items-center justify-between shrink-0 bg-[#0a0a0a]">
         <div>
           <h2 className="text-lg font-bold font-poppins">Announcements Hub</h2>
-          <p className="text-[10px] text-zinc-500 font-medium">Important updates from your team and projects.</p>
+          <p className="text-[10px] text-theme-text-disabled font-medium">Important updates from your team and projects.</p>
         </div>
         {isLeaderOrAdmin && (
           <button
@@ -107,7 +107,7 @@ const AnnouncementsHub = () => {
       </div>
 
       {/* Main Layout: Filters on left (desktop), feed on right */}
-      <div className="flex-1 flex flex-col md:flex-row overflow-hidden bg-black">
+      <div className="flex-1 flex flex-col md:flex-row overflow-hidden bg-theme-bg-primary">
         {/* Left Sidebar (Filters) */}
         <div className="w-full md:w-64 border-r border-white/5 bg-[#0a0a0a] shrink-0 overflow-y-auto scrollbar-none p-4">
            <AnnouncementFilter 

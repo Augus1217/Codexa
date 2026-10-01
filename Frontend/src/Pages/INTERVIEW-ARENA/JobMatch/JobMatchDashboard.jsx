@@ -44,7 +44,7 @@ const ScoreRing = ({ score, size = 50, strokeWidth = 4 }) => {
                 />
             </svg>
             <div className="absolute flex flex-col items-center justify-center">
-                <span className="text-sm font-bold text-white">{score}</span>
+                <span className="text-sm font-bold text-theme-text-primary">{score}</span>
             </div>
         </div>
     );
@@ -55,32 +55,32 @@ const OpportunityCard = ({ job, onClick }) => {
         switch(priority) {
             case 'HIGH': return 'bg-green-500/10 text-green-500 border-green-500/20';
             case 'MEDIUM': return 'bg-orange-500/10 text-orange-500 border-orange-500/20';
-            case 'LOW': return 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20';
-            default: return 'bg-[#1a1a1a] text-zinc-400 border-[#2a2a2a]';
+            case 'LOW': return 'bg-zinc-500/10 text-theme-text-muted border-zinc-500/20';
+            default: return 'bg-[#1a1a1a] text-theme-text-muted border-[#2a2a2a]';
         }
     };
 
     return (
         <div 
             onClick={onClick}
-            className="bg-[#0a0a0a] border border-[#212121] hover:border-zinc-700 hover:bg-[#121212] rounded-3xl p-6 transition-all duration-300 cursor-pointer group flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+            className="bg-[#0a0a0a] border border-[#212121] hover:border-theme-border-subtle hover:bg-[#121212] rounded-3xl p-6 transition-all duration-300 cursor-pointer group flex flex-col sm:flex-row sm:items-center justify-between gap-6"
         >
             <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
-                    <h3 className="text-lg font-bold text-white group-hover:text-orange-500 transition-colors">{job.title}</h3>
+                    <h3 className="text-lg font-bold text-theme-text-primary group-hover:text-orange-500 transition-colors">{job.title}</h3>
                     <span className={`text-[10px] uppercase font-bold px-2 py-1 rounded border ${getPriorityColor(job.priority)}`}>
                         {job.priority} PRIORITY
                     </span>
                 </div>
-                <div className="text-sm text-zinc-400 font-medium flex items-center gap-2">
-                    <span className="text-white">{job.company}</span>
+                <div className="text-sm text-theme-text-muted font-medium flex items-center gap-2">
+                    <span className="text-theme-text-primary">{job.company}</span>
                     <span>•</span>
                     <span>{job.location}</span>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">
-                    <span className="text-xs bg-[#1a1a1a] text-zinc-300 px-3 py-1 rounded-full">{job.experienceLevel}</span>
-                    <span className="text-xs bg-[#1a1a1a] text-zinc-300 px-3 py-1 rounded-full">{job.workMode}</span>
-                    <span className="text-xs bg-[#1a1a1a] text-zinc-300 px-3 py-1 rounded-full flex items-center gap-1">
+                    <span className="text-xs bg-[#1a1a1a] text-theme-text-secondary px-3 py-1 rounded-full">{job.experienceLevel}</span>
+                    <span className="text-xs bg-[#1a1a1a] text-theme-text-secondary px-3 py-1 rounded-full">{job.workMode}</span>
+                    <span className="text-xs bg-[#1a1a1a] text-theme-text-secondary px-3 py-1 rounded-full flex items-center gap-1">
                         <Target size={12} className="text-blue-400" />
                         Alignment: {job.careerValue}
                     </span>
@@ -90,15 +90,15 @@ const OpportunityCard = ({ job, onClick }) => {
             <div className="flex items-center gap-6 sm:pl-6 sm:border-l border-[#1a1a1a]">
                 <div className="flex gap-6">
                     <div className="flex flex-col items-center">
-                        <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2">Match</span>
+                        <span className="text-xs font-bold text-theme-text-disabled uppercase tracking-wider mb-2">Match</span>
                         <ScoreRing score={job.match.overall} />
                     </div>
                     <div className="flex flex-col items-center">
-                        <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2">Readiness</span>
+                        <span className="text-xs font-bold text-theme-text-disabled uppercase tracking-wider mb-2">Readiness</span>
                         <ScoreRing score={job.readiness.overall} />
                     </div>
                 </div>
-                <div className="hidden md:flex p-3 bg-[#1a1a1a] group-hover:bg-white text-zinc-400 group-hover:text-black rounded-xl transition-all">
+                <div className="hidden md:flex p-3 bg-[#1a1a1a] group-hover:bg-white text-theme-text-muted group-hover:text-black rounded-xl transition-all">
                     <ChevronRight size={20} />
                 </div>
             </div>
@@ -111,11 +111,11 @@ const CustomTooltip = ({ active, payload }) => {
         const data = payload[0].payload;
         return (
             <div className="bg-[#0a0a0a] border border-[#2a2a2a] p-4 rounded-xl shadow-xl">
-                <p className="font-bold text-white mb-2">{data.name}</p>
+                <p className="font-bold text-theme-text-primary mb-2">{data.name}</p>
                 <div className="space-y-1 text-sm">
-                    <p className="text-zinc-400">Match: <span className="text-white font-medium">{data.x}%</span></p>
-                    <p className="text-zinc-400">Alignment: <span className="text-white font-medium">{data.y}%</span></p>
-                    <p className="text-zinc-400">Prep Effort: <span className="text-white font-medium">{data.effortText}</span></p>
+                    <p className="text-theme-text-muted">Match: <span className="text-theme-text-primary font-medium">{data.x}%</span></p>
+                    <p className="text-theme-text-muted">Alignment: <span className="text-theme-text-primary font-medium">{data.y}%</span></p>
+                    <p className="text-theme-text-muted">Prep Effort: <span className="text-theme-text-primary font-medium">{data.effortText}</span></p>
                 </div>
             </div>
         );
@@ -152,16 +152,16 @@ const JobMatchDashboard = () => {
                             </div>
                             <span className="text-sm font-bold text-orange-500 uppercase tracking-widest">Opportunity Intelligence</span>
                         </div>
-                        <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-2">Job Match</h1>
-                        <p className="text-zinc-400 max-w-2xl">
+                        <h1 className="text-3xl sm:text-4xl font-extrabold text-theme-text-primary mb-2">Job Match</h1>
+                        <p className="text-theme-text-muted max-w-2xl">
                             Find opportunities that fit your career profile, not just your resume keywords.
                         </p>
                     </div>
 
                     <div className="flex flex-col items-end gap-4">
                         <div className="bg-[#121212] border border-[#2a2a2a] px-4 py-2 rounded-xl flex flex-col">
-                            <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">Your Target</span>
-                            <span className="text-sm font-medium text-white">Backend Engineer • Entry Level</span>
+                            <span className="text-[10px] text-theme-text-disabled font-bold uppercase tracking-wider">Your Target</span>
+                            <span className="text-sm font-medium text-theme-text-primary">Backend Engineer • Entry Level</span>
                         </div>
                         <button 
                             onClick={() => setIsInputModalOpen(true)}
@@ -176,27 +176,27 @@ const JobMatchDashboard = () => {
                 {/* Dashboard Stats */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div className="bg-[#121212] border border-[#1a1a1a] rounded-2xl p-6">
-                        <div className="text-3xl font-bold text-white mb-1">{dashboardStats.saved}</div>
-                        <div className="text-sm text-zinc-400 font-medium">Saved Jobs</div>
+                        <div className="text-3xl font-bold text-theme-text-primary mb-1">{dashboardStats.saved}</div>
+                        <div className="text-sm text-theme-text-muted font-medium">Saved Jobs</div>
                     </div>
                     <div className="bg-green-500/5 border border-green-500/10 rounded-2xl p-6">
                         <div className="text-3xl font-bold text-green-500 mb-1">{dashboardStats.strongMatches}</div>
-                        <div className="text-sm text-zinc-400 font-medium">Strong Matches</div>
+                        <div className="text-sm text-theme-text-muted font-medium">Strong Matches</div>
                     </div>
                     <div className="bg-orange-500/5 border border-orange-500/10 rounded-2xl p-6">
                         <div className="text-3xl font-bold text-orange-500 mb-1">{dashboardStats.partialMatches}</div>
-                        <div className="text-sm text-zinc-400 font-medium">Partial Matches</div>
+                        <div className="text-sm text-theme-text-muted font-medium">Partial Matches</div>
                     </div>
                     <div className="bg-zinc-500/5 border border-zinc-500/10 rounded-2xl p-6">
-                        <div className="text-3xl font-bold text-zinc-500 mb-1">{dashboardStats.lowAlignment}</div>
-                        <div className="text-sm text-zinc-400 font-medium">Low Alignment</div>
+                        <div className="text-3xl font-bold text-theme-text-disabled mb-1">{dashboardStats.lowAlignment}</div>
+                        <div className="text-sm text-theme-text-muted font-medium">Low Alignment</div>
                     </div>
                 </div>
 
                 {/* Opportunity Portfolio */}
                 <div className="space-y-6">
-                    <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                        <Target className="text-zinc-400" size={20} />
+                    <h2 className="text-xl font-bold text-theme-text-primary flex items-center gap-2">
+                        <Target className="text-theme-text-muted" size={20} />
                         Your Opportunity Portfolio
                     </h2>
                     
@@ -205,8 +205,8 @@ const JobMatchDashboard = () => {
                             <div className="absolute top-0 right-0 w-32 h-32 bg-green-500/5 rounded-full blur-3xl group-hover:bg-green-500/10 transition-colors"></div>
                             <div className="relative z-10">
                                 <span className="text-xs font-bold text-green-500 uppercase tracking-wider block mb-2">Apply Now</span>
-                                <div className="text-4xl font-extrabold text-white mb-2">{opportunityPortfolio.applyNow}</div>
-                                <p className="text-xs text-zinc-400">Strong match, low preparation gap</p>
+                                <div className="text-4xl font-extrabold text-theme-text-primary mb-2">{opportunityPortfolio.applyNow}</div>
+                                <p className="text-xs text-theme-text-muted">Strong match, low preparation gap</p>
                             </div>
                         </div>
 
@@ -214,8 +214,8 @@ const JobMatchDashboard = () => {
                             <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/5 rounded-full blur-3xl group-hover:bg-orange-500/10 transition-colors"></div>
                             <div className="relative z-10">
                                 <span className="text-xs font-bold text-orange-500 uppercase tracking-wider block mb-2">Prepare First</span>
-                                <div className="text-4xl font-extrabold text-white mb-2">{opportunityPortfolio.prepareThenApply}</div>
-                                <p className="text-xs text-zinc-400">Strong potential, meaningful gaps</p>
+                                <div className="text-4xl font-extrabold text-theme-text-primary mb-2">{opportunityPortfolio.prepareThenApply}</div>
+                                <p className="text-xs text-theme-text-muted">Strong potential, meaningful gaps</p>
                             </div>
                         </div>
 
@@ -223,16 +223,16 @@ const JobMatchDashboard = () => {
                             <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-3xl group-hover:bg-blue-500/10 transition-colors"></div>
                             <div className="relative z-10">
                                 <span className="text-xs font-bold text-blue-500 uppercase tracking-wider block mb-2">Stretch</span>
-                                <div className="text-4xl font-extrabold text-white mb-2">{opportunityPortfolio.stretch}</div>
-                                <p className="text-xs text-zinc-400">High alignment, large experience gap</p>
+                                <div className="text-4xl font-extrabold text-theme-text-primary mb-2">{opportunityPortfolio.stretch}</div>
+                                <p className="text-xs text-theme-text-muted">High alignment, large experience gap</p>
                             </div>
                         </div>
 
-                        <div className="bg-[#0a0a0a] border border-zinc-700/50 rounded-2xl p-6 relative overflow-hidden group hover:border-zinc-500 transition-colors">
+                        <div className="bg-[#0a0a0a] border border-theme-border-subtle/50 rounded-2xl p-6 relative overflow-hidden group hover:border-zinc-500 transition-colors">
                             <div className="relative z-10">
-                                <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider block mb-2">Explore Later</span>
-                                <div className="text-4xl font-extrabold text-white mb-2">{opportunityPortfolio.saveForLater}</div>
-                                <p className="text-xs text-zinc-500">Low alignment or unrelated</p>
+                                <span className="text-xs font-bold text-theme-text-muted uppercase tracking-wider block mb-2">Explore Later</span>
+                                <div className="text-4xl font-extrabold text-theme-text-primary mb-2">{opportunityPortfolio.saveForLater}</div>
+                                <p className="text-xs text-theme-text-disabled">Low alignment or unrelated</p>
                             </div>
                         </div>
                     </div>
@@ -248,14 +248,14 @@ const JobMatchDashboard = () => {
                             <div className="p-2 bg-blue-500/10 rounded-xl border border-blue-500/20 text-blue-400">
                                 <BarChart2 size={18} />
                             </div>
-                            <h2 className="text-lg font-bold text-white">Opportunity Map</h2>
+                            <h2 className="text-lg font-bold text-theme-text-primary">Opportunity Map</h2>
                         </div>
-                        <ChevronRight className={`w-5 h-5 text-zinc-500 transition-transform duration-300 ${showMap ? "rotate-90" : ""}`} />
+                        <ChevronRight className={`w-5 h-5 text-theme-text-disabled transition-transform duration-300 ${showMap ? "rotate-90" : ""}`} />
                     </div>
                     
                     {showMap && (
                         <div className="p-6 pt-0 border-t border-[#1a1a1a]">
-                            <p className="text-sm text-zinc-400 mb-6">
+                            <p className="text-sm text-theme-text-muted mb-6">
                                 Visualize your opportunities. Top right is ideal (high match + high alignment). Bubble size indicates preparation effort.
                             </p>
                             <div className="h-[400px] w-full">
@@ -281,15 +281,15 @@ const JobMatchDashboard = () => {
                             <div className="flex justify-center gap-6 mt-4 pt-4 border-t border-[#1a1a1a]">
                                 <div className="flex items-center gap-2">
                                     <div className="w-3 h-3 rounded-full bg-green-500 opacity-60"></div>
-                                    <span className="text-xs text-zinc-400">High Priority</span>
+                                    <span className="text-xs text-theme-text-muted">High Priority</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <div className="w-3 h-3 rounded-full bg-orange-500 opacity-60"></div>
-                                    <span className="text-xs text-zinc-400">Medium Priority</span>
+                                    <span className="text-xs text-theme-text-muted">Medium Priority</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <div className="w-3 h-3 rounded-full bg-zinc-500 opacity-60"></div>
-                                    <span className="text-xs text-zinc-400">Low Priority</span>
+                                    <span className="text-xs text-theme-text-muted">Low Priority</span>
                                 </div>
                             </div>
                         </div>
@@ -299,8 +299,8 @@ const JobMatchDashboard = () => {
                 {/* Top Opportunities List */}
                 <div className="space-y-4">
                     <div className="flex items-center justify-between mb-2">
-                        <h2 className="text-xl font-bold text-white">Top Opportunities</h2>
-                        <button className="text-sm font-medium text-zinc-400 hover:text-white transition-colors">
+                        <h2 className="text-xl font-bold text-theme-text-primary">Top Opportunities</h2>
+                        <button className="text-sm font-medium text-theme-text-muted hover:text-theme-text-primary transition-colors">
                             View All →
                         </button>
                     </div>

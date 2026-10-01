@@ -263,10 +263,10 @@ const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwar
                                                 }
                                                 setActiveTeam(team._id);
                                             }}
-                                            className="group text-white h-auto w-full cursor-pointer rounded-2xl my-2 flex items-center gap-2 p-1.5 hover:bg-white/5 transition-colors bg-transparent border border-white/5"
+                                            className="group text-theme-text-primary h-auto w-full cursor-pointer rounded-2xl my-2 flex items-center gap-2 p-1.5 hover:bg-theme-border-primary/5 transition-colors bg-transparent border border-white/5"
                                         >
                                             <div className='w-full flex items-center gap-1 h-full bg-transparent rounded-2xl'>
-                                                <div className="w-[60px] h-[60px] rounded-xl bg-zinc-950 border border-white/10 flex items-center justify-center text-white text-xl font-extrabold shrink-0 overflow-hidden">
+                                                <div className="w-[60px] h-[60px] rounded-xl bg-zinc-950 border border-theme-border-primary/10 flex items-center justify-center text-theme-text-primary text-xl font-extrabold shrink-0 overflow-hidden">
                                                     {team.logo ? (
                                                         <img src={team.logo} className="w-full h-full object-cover" alt="" />
                                                     ) : (
@@ -275,7 +275,7 @@ const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwar
                                                 </div>
                                                 <div className='w-full h-full rounded-2xl bg-transparent px-1'>
                                                     <div className="flex justify-between items-center ">
-                                                        <span className="font-semibold text-md truncate text-white">{team.name}</span>
+                                                        <span className="font-semibold text-md truncate text-theme-text-primary">{team.name}</span>
                                                         <span className="text-sm text-gray-400">
                                                             {chatUser?.lastMessage?.updatedAt ?
                                                                 new Date(chatUser?.lastMessage?.updatedAt).toLocaleTimeString("en-US", {
@@ -288,7 +288,7 @@ const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwar
                                                         </span>
                                                     </div>
                                                     <div className="flex justify-between items-center ">
-                                                        <span className="text-sm pl-1 line-clamp-1 break-words text-zinc-500">
+                                                        <span className="text-sm pl-1 line-clamp-1 break-words text-theme-text-disabled">
                                                             {chatUser?.type === "team_general" ? (team.description || "No description") : "Issue thread"}
                                                         </span>
                                                         <div className="flex items-center gap-1">
@@ -352,11 +352,11 @@ const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwar
                                                 fullChatInfo: chatUser
                                             }));
                                         }}
-                                        className={`${selectedChatUser?.id === user._id ? "bg-white/20" : "bg-transparent"} group text-white h-auto w-full  cursor-pointer  rounded-2xl my-2 flex items-center gap-2 p-1.5`}>
+                                        className={`${selectedChatUser?.id === user._id ? "bg-white/20" : "bg-transparent"} group text-theme-text-primary h-auto w-full  cursor-pointer  rounded-2xl my-2 flex items-center gap-2 p-1.5`}>
 
 
                                         <div className='w-full flex items-center gap-1 h-full bg-transparent rounded-2xl'>
-                                            <div className="w-[60px] h-[60px] rounded-xl bg-black flex items-center  justify-center overflow-hidden shrink-0">
+                                            <div className="w-[60px] h-[60px] rounded-xl bg-theme-bg-primary flex items-center  justify-center overflow-hidden shrink-0">
 
                                                 {selectedChatUser?.id !== user._id &&
                                                     <>
@@ -414,7 +414,7 @@ const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwar
                                             </div>
                                             {< div className='w-full h-full rounded-2xl bg-transparent px-1'>
                                                 <div className="flex justify-between items-center ">
-                                                    <span className={`font-semibold text-md truncate text-white`}>{user.firstName + ' ' + user.lastName}</span>
+                                                    <span className={`font-semibold text-md truncate text-theme-text-primary`}>{user.firstName + ' ' + user.lastName}</span>
                                                     <span className={`text-sm  text-gray-300`}>{lastMsgStatus?.convoId === chatUser?._id && lastMsgStatus?.msgId ?
                                                         lastMsgStatus?.lastMsgTime ?
                                                             new Date(lastMsgStatus?.lastMsgTime).toLocaleTimeString("en-US", {
@@ -452,7 +452,7 @@ const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwar
                         {chatsARR.length <= 5 && chatsARR.length >= 0 && availableConnections.length !== 0 && <div>
 
 
-                            <div className="w-full px-3 my-4 h-10 rounded-xl bg-black flex items-center  justify-center overflow-hidden shrink-0 bg-white">
+                            <div className="w-full px-3 my-4 h-10 rounded-xl bg-theme-bg-primary flex items-center  justify-center overflow-hidden shrink-0 bg-white">
 
 
 
@@ -499,11 +499,11 @@ const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwar
 
 
                                     }}
-                                    className={`${selectedChatUser?.id === user._id ? "bg-white" : "bg-white/20"} group text-white h-auto w-full  cursor-pointer  rounded-2xl my-2 flex items-center gap-2 p-1.5`}>
+                                    className={`${selectedChatUser?.id === user._id ? "bg-white" : "bg-white/20"} group text-theme-text-primary h-auto w-full  cursor-pointer  rounded-2xl my-2 flex items-center gap-2 p-1.5`}>
 
 
                                     <div className='w-full flex items-center gap-1 h-full bg-transparent rounded-2xl'>
-                                        <div className="w-[60px] h-[60px] rounded-xl bg-black flex items-center  justify-center overflow-hidden shrink-0">
+                                        <div className="w-[60px] h-[60px] rounded-xl bg-theme-bg-primary flex items-center  justify-center overflow-hidden shrink-0">
 
                                             {selectedChatUser?.id !== user._id &&
                                                 <>
@@ -561,7 +561,7 @@ const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwar
                                         </div>
                                         <div className='w-full h-full rounded-2xl bg-transparent px-1'>
                                             <div className="flex justify-between items-center ">
-                                                <span className={`font-semibold text-md truncate ${selectedChatUser?.id === user._id ? "text-black" : "text-white"}`}>{user.firstName + ' ' + user.lastName}</span>
+                                                <span className={`font-semibold text-md truncate ${selectedChatUser?.id === user._id ? "text-black" : "text-theme-text-primary"}`}>{user.firstName + ' ' + user.lastName}</span>
                                                 <span className={`text-sm  ${selectedChatUser?.id === user._id ? "text-black/60" : "text-gray-400"}`}>10:30 AM</span>
                                             </div>
                                             <div className="flex justify-between items-center ">

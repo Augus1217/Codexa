@@ -7,9 +7,9 @@ const AlertModal = ({ isOpen, onClose, title, message, type = 'info' }) => {
         // Base styling for the dark minimal theme
         const base = {
             modalBg: 'bg-[#0a0a0a]',
-            border: 'border border-white/10',
+            border: 'border border-theme-border-primary/10',
             buttonBg: 'bg-white text-black hover:bg-zinc-200 active:bg-zinc-300',
-            bgIcon: 'bg-white/5 border border-white/10 text-white',
+            bgIcon: 'bg-theme-border-primary/5 border border-theme-border-primary/10 text-theme-text-primary',
         };
 
         switch (type) {
@@ -66,7 +66,7 @@ const AlertModal = ({ isOpen, onClose, title, message, type = 'info' }) => {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+                    className="absolute inset-0 bg-theme-bg-primary/70 backdrop-blur-sm"
                     onClick={onClose}
                 />
                 <motion.div
@@ -80,13 +80,13 @@ const AlertModal = ({ isOpen, onClose, title, message, type = 'info' }) => {
                             {theme.icon}
                         </div>
                         <div className="flex-1 min-w-0 pt-2">
-                            <h3 className="text-base font-semibold text-white tracking-tight leading-tight">
+                            <h3 className="text-base font-semibold text-theme-text-primary tracking-tight leading-tight">
                                 {title || theme.defaultTitle}
                             </h3>
                         </div>
                     </div>
 
-                    <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+                    <p className="text-sm text-theme-text-muted leading-relaxed mb-6">
                         {message}
                     </p>
 

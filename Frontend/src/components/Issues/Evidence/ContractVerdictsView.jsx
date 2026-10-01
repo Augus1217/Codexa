@@ -154,7 +154,7 @@ const ContractVerdictsView = ({ result, setActiveTab }) => {
                             onClick={() => setStatusFilter(filter)}
                             className={`px-3 py-1.5 rounded-md text-[12px] font-bold whitespace-nowrap transition-colors ${
                                 statusFilter === filter 
-                                    ? 'bg-gray-900 text-white' 
+                                    ? 'bg-gray-900 text-theme-text-primary' 
                                     : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
                             }`}
                         >
@@ -219,9 +219,9 @@ const ContractVerdictsView = ({ result, setActiveTab }) => {
                                                 <div className="w-32 flex flex-col items-start md:items-center">
                                                     <div className="flex items-center gap-1.5">
                                                         <div className="flex -space-x-1">
-                                                            <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold text-white border border-white z-30 ${consensus.c ? 'bg-emerald-500' : 'bg-rose-500'}`} title="Claimant">C</div>
-                                                            <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold text-white border border-white z-20 ${consensus.s ? 'bg-emerald-500' : 'bg-rose-500'}`} title="Skeptic">S</div>
-                                                            <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold text-white border border-white z-10 ${consensus.j ? 'bg-emerald-500' : 'bg-rose-500'}`} title="Judge">J</div>
+                                                            <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold text-theme-text-primary border border-white z-30 ${consensus.c ? 'bg-emerald-500' : 'bg-rose-500'}`} title="Claimant">C</div>
+                                                            <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold text-theme-text-primary border border-white z-20 ${consensus.s ? 'bg-emerald-500' : 'bg-rose-500'}`} title="Skeptic">S</div>
+                                                            <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold text-theme-text-primary border border-white z-10 ${consensus.j ? 'bg-emerald-500' : 'bg-rose-500'}`} title="Judge">J</div>
                                                         </div>
                                                     </div>
                                                     <span className="text-[11px] text-gray-500 mt-1">{consensus.agreeCount}/3 agreed</span>

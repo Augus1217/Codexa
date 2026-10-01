@@ -5,28 +5,28 @@ const GitConnectionSection = () => {
   return (
     <section id="git-connection" className="py-32 px-4 w-full relative">
       {/* Background Section Index Number */}
-      <div className="absolute top-10 right-8 text-[120px] font-black text-white/[0.02] font-mono select-none pointer-events-none">
+      <div className="absolute top-10 right-8 text-[120px] font-black text-theme-text-primary/[0.02] font-mono select-none pointer-events-none">
         04
       </div>
 
-      <div className="text-xs font-mono text-zinc-500 uppercase tracking-[0.3em] mb-4">
+      <div className="text-xs font-mono text-theme-text-disabled uppercase tracking-[0.3em] mb-4">
         GIT INTEGRATION
       </div>
 
-      <h2 className="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight max-w-4xl mb-8">
+      <h2 className="text-4xl sm:text-6xl font-black text-theme-text-primary tracking-tight leading-tight max-w-4xl mb-8">
         The Project Meets the Repository.
       </h2>
 
-      <p className="text-lg sm:text-xl text-zinc-400 max-w-3xl leading-relaxed font-light mb-16">
+      <p className="text-lg sm:text-xl text-theme-text-muted max-w-3xl leading-relaxed font-light mb-16">
         Projects can now be associated with their actual codebases, allowing CodeSarthi to look beyond what developers <span className="text-zinc-200 font-normal">say</span> they completed and start examining what they <span className="text-emerald-400 font-semibold">actually pushed</span>.
       </p>
 
       {/* Living Git Graph Visual (Thin Luminous Vector Paths) */}
       <div className="my-16 flex flex-col items-center justify-center font-mono select-none">
         {/* Main Branch Line */}
-        <div className="flex items-center gap-3 text-xs text-zinc-400">
+        <div className="flex items-center gap-3 text-xs text-theme-text-muted">
           <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
-          <span className="text-white font-bold">branch: main</span>
+          <span className="text-theme-text-primary font-bold">branch: main</span>
           <span className="text-zinc-600">─────────────────────────</span>
         </div>
 
@@ -39,10 +39,10 @@ const GitConnectionSection = () => {
         </svg>
 
         {/* Feature Branch & Commits */}
-        <div className="flex flex-col sm:flex-row items-center gap-6 text-xs text-zinc-300">
+        <div className="flex flex-col sm:flex-row items-center gap-6 text-xs text-theme-text-secondary">
           <span className="text-emerald-400 font-bold">branch: feat/authentication</span>
           <span className="text-zinc-600 hidden sm:inline">•</span>
-          <span className="text-zinc-400">linked to <strong className="text-white">Issue #142</strong></span>
+          <span className="text-theme-text-muted">linked to <strong className="text-theme-text-primary">Issue #142</strong></span>
           <span className="text-zinc-600 hidden sm:inline">•</span>
           <div className="flex items-center gap-2 text-cyan-300">
             <span>commit a82f91</span>
@@ -53,7 +53,7 @@ const GitConnectionSection = () => {
       </div>
 
       <div className="text-center max-w-xl mx-auto mt-16">
-        <p className="text-base sm:text-lg font-medium text-zinc-300">
+        <p className="text-base sm:text-lg font-medium text-theme-text-secondary">
           Commits become an irreplaceable source of truth.
         </p>
       </div>

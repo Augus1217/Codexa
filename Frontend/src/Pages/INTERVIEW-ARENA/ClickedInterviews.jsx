@@ -141,7 +141,7 @@ const ClickedInterviews = ({ clicked2, setClicked2 }) => {
 
 
             <>
-                <div className="fixed inset-0 bg-black/60 z-[100] flex items-center justify-center">
+                <div className="fixed inset-0 bg-theme-bg-primary/60 z-[100] flex items-center justify-center">
                     <div
                         className="
     relative
@@ -242,8 +242,8 @@ transition-all
 border
 
 ${jd.BroadRole === subRole
-                                                            ? "bg-[#A7A0F8] text-white border-[#A7A0F8]"
-                                                            : "bg-black text-white border-black hover:bg-[#A7A0F8]"
+                                                            ? "bg-[#A7A0F8] text-theme-text-primary border-[#A7A0F8]"
+                                                            : "bg-theme-bg-primary text-theme-text-primary border-black hover:bg-[#A7A0F8]"
                                                         }
 `}
                                                 >
@@ -420,7 +420,7 @@ transition
           py-3
           rounded-xl
           bg-[#A7A0F8]
-          text-white
+          text-theme-text-primary
           font-semibold
           disabled:opacity-50
         "

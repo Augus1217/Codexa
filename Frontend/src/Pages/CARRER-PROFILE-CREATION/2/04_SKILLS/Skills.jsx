@@ -330,7 +330,7 @@ const Skills = ({ data }) => {
     const [skillIndex, setSkillIndex] = useState("");
     return (
         <div className="h-full box-border w-full flex flex-col p-0 pt-3 bg-base-100 overflow-hidden">
-            {globalProfileLoading && <div className='fixed bg-black/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
+            {globalProfileLoading && <div className='fixed bg-theme-bg-primary/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
                 <motion.svg
                     animate={{
                         scale: [2, 1, 1, 1, 2, 2, 1, 1, 1, 2],
@@ -432,7 +432,7 @@ const Skills = ({ data }) => {
                                     <div className="flex justify-between items-start gap-2 flex-col ">
                                         <label
                                             htmlFor="skills-category"
-                                            className="text-[13px] font-semibold uppercase tracking-widest text-info group-focus-within:text-white transition-colors ml-0.5"
+                                            className="text-[13px] font-semibold uppercase tracking-widest text-info group-focus-within:text-theme-text-primary transition-colors ml-0.5"
                                         >
                                             Skills Category
                                         </label>
@@ -451,7 +451,7 @@ const Skills = ({ data }) => {
           border border-accent
           rounded-xl
           px-4 py-3
-          text-white
+          text-theme-text-primary
           text-sm sm:text-base
           font-medium
           outline-none
@@ -496,7 +496,7 @@ const Skills = ({ data }) => {
                                     <div className="flex flex-col gap-2 mt-4 mb-3">
                                         <label
                                             htmlFor="skills-category"
-                                            className="text-[13px] font-semibold uppercase tracking-widest text-info group-focus-within:text-white transition-colors ml-0.5"
+                                            className="text-[13px] font-semibold uppercase tracking-widest text-info group-focus-within:text-theme-text-primary transition-colors ml-0.5"
                                         >
                                             Add Skills
                                         </label>
@@ -523,7 +523,7 @@ const Skills = ({ data }) => {
         rounded-2xl
         bg-accent
         text-secondary-content
-        border border-white/10
+        border border-theme-border-primary/10
 
 
         flex items-center justify-between gap-2
@@ -546,7 +546,7 @@ const Skills = ({ data }) => {
           flex items-center justify-center
           rounded-full
           p-1
-          text-white/70
+          text-theme-text-primary/70
           transition-all duration-300 ease-out
           hover:bg-red-500/15
           hover:text-red-400
@@ -590,7 +590,7 @@ const Skills = ({ data }) => {
           border border-accent
           rounded-xl
           px-4 py-3
-          text-white
+          text-theme-text-primary
           text-sm sm:text-base
           font-medium
           outline-none

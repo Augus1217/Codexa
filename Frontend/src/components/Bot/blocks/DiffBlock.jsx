@@ -17,14 +17,14 @@ export default function DiffBlock({ rawCode }) {
             <div className="flex items-center justify-between px-4 py-2 bg-[#16161f]/80 select-none">
                 <div className="flex items-center gap-2">
                     <GitCompare className="w-3.5 h-3.5 text-purple-400" />
-                    <span className="font-semibold text-zinc-300 text-xs uppercase tracking-wider">
+                    <span className="font-semibold text-theme-text-secondary text-xs uppercase tracking-wider">
                         Git Diff / Code Changes
                     </span>
                 </div>
 
                 <button
                     onClick={handleCopy}
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/10 text-zinc-300 hover:text-white transition-all text-xs font-medium cursor-pointer"
+                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/10 text-theme-text-secondary hover:text-theme-text-primary transition-all text-xs font-medium cursor-pointer"
                     title="Copy diff"
                 >
                     {copied ? (
@@ -34,7 +34,7 @@ export default function DiffBlock({ rawCode }) {
                         </>
                     ) : (
                         <>
-                            <Copy className="w-3.5 h-3.5 text-zinc-400" />
+                            <Copy className="w-3.5 h-3.5 text-theme-text-muted" />
                             <span>Copy</span>
                         </>
                     )}
@@ -48,7 +48,7 @@ export default function DiffBlock({ rawCode }) {
                     const isDeletion = line.startsWith("-") && !line.startsWith("---");
                     const isHeader = line.startsWith("@@") || line.startsWith("diff ") || line.startsWith("index ");
 
-                    let lineStyle = "text-zinc-300";
+                    let lineStyle = "text-theme-text-secondary";
                     let bgStyle = "";
 
                     if (isAddition) {

@@ -47,7 +47,7 @@ const ProjectEnvironmentSettings = ({ teamId, projectId, myRole }) => {
     }, [projectId, teamId]);
 
     if (loading) {
-        return <div className="text-zinc-500 text-sm p-4">Loading environment settings...</div>;
+        return <div className="text-theme-text-disabled text-sm p-4">Loading environment settings...</div>;
     }
 
     if (error) {
@@ -68,17 +68,17 @@ const ProjectEnvironmentSettings = ({ teamId, projectId, myRole }) => {
             <div className="absolute top-0 left-0 right-0 h-px bg-white/10" />
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h4 className="text-lg font-bold text-white mb-1 tracking-tight flex items-center gap-2">
-                        <Settings className="w-5 h-5 text-zinc-400" />
+                    <h4 className="text-lg font-bold text-theme-text-primary mb-1 tracking-tight flex items-center gap-2">
+                        <Settings className="w-5 h-5 text-theme-text-muted" />
                         Environment Settings
                     </h4>
-                    <p className="text-xs text-zinc-400">Manage access controls for project environments.</p>
+                    <p className="text-xs text-theme-text-muted">Manage access controls for project environments.</p>
                 </div>
                 
                 <CustomSelect
                     value={selectedEnvId}
                     onChange={(e) => setSelectedEnvId(e.target.value)}
-                    className="bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-white/[0.2] appearance-none"
+                    className="bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-2 text-theme-text-primary text-sm focus:outline-none focus:border-white/[0.2] appearance-none"
                 >
                     {environments.map(env => (
                         <option key={env._id} value={env._id}>{env.name}</option>
@@ -94,7 +94,7 @@ const ProjectEnvironmentSettings = ({ teamId, projectId, myRole }) => {
                         projectId={projectId}
                     />
                 ) : (
-                    <div className="text-zinc-500 text-sm italic">You do not have permission to manage access for this environment.</div>
+                    <div className="text-theme-text-disabled text-sm italic">You do not have permission to manage access for this environment.</div>
                 )
             )}
         </div>

@@ -93,17 +93,17 @@ const TeamMembersPanel = ({ teamId }) => {
 
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                 <div>
-                    <h2 className="text-xl font-bold text-white tracking-tight">Team Analytics & Members</h2>
-                    <p className="text-sm text-zinc-500 mt-1">Detailed productivity and quality metrics for all active members.</p>
+                    <h2 className="text-xl font-bold text-theme-text-primary tracking-tight">Team Analytics & Members</h2>
+                    <p className="text-sm text-theme-text-disabled mt-1">Detailed productivity and quality metrics for all active members.</p>
                 </div>
                 <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-theme-text-muted" />
                     <input
                         type="text"
                         placeholder="Search members..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-9 pr-4 py-2 bg-black border border-white/10 rounded-xl text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/20 transition-colors w-full md:w-64"
+                        className="pl-9 pr-4 py-2 bg-theme-bg-primary border border-theme-border-primary/10 rounded-xl text-sm text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-white/20 transition-colors w-full md:w-64"
                     />
                 </div>
             </div>
@@ -130,11 +130,11 @@ const TeamMembersPanel = ({ teamId }) => {
                                 <div className="flex items-center gap-4 lg:w-1/3">
                                     <div className="relative">
                                         <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#534AB7] to-[#A7A0F8] p-[2px]">
-                                            <div className="w-full h-full rounded-full bg-black flex items-center justify-center overflow-hidden">
+                                            <div className="w-full h-full rounded-full bg-theme-bg-primary flex items-center justify-center overflow-hidden">
                                                 {user.photoUrl?.url && user.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
                                                     <img src={user.photoUrl.url} alt="Profile" className="w-full h-full object-cover" />
                                                 ) : (
-                                                    <span className="text-white text-lg font-medium">{user.firstName?.charAt(0).toUpperCase()}</span>
+                                                    <span className="text-theme-text-primary text-lg font-medium">{user.firstName?.charAt(0).toUpperCase()}</span>
                                                 )}
                                             </div>
                                         </div>
@@ -145,19 +145,19 @@ const TeamMembersPanel = ({ teamId }) => {
                                     </div>
                                     <div>
                                         <div className="flex items-center gap-2 mb-0.5">
-                                            <span className="text-base font-bold text-white">{user.firstName} {user.lastName}</span>
+                                            <span className="text-base font-bold text-theme-text-primary">{user.firstName} {user.lastName}</span>
                                             {isLeader && (
-                                                <span className="flex items-center gap-1 text-[9px] uppercase tracking-wider font-bold text-[#A7A0F8] bg-black px-2 py-0.5 rounded shadow-inner border border-white/5">
+                                                <span className="flex items-center gap-1 text-[9px] uppercase tracking-wider font-bold text-[#A7A0F8] bg-theme-bg-primary px-2 py-0.5 rounded shadow-inner border border-white/5">
                                                     <Shield className="w-3 h-3" /> Leader
                                                 </span>
                                             )}
                                             {isAdmin && (
-                                                <span className="flex items-center gap-1 text-[9px] uppercase tracking-wider font-bold text-emerald-400 bg-black px-2 py-0.5 rounded shadow-inner border border-white/5">
+                                                <span className="flex items-center gap-1 text-[9px] uppercase tracking-wider font-bold text-emerald-400 bg-theme-bg-primary px-2 py-0.5 rounded shadow-inner border border-white/5">
                                                     <User className="w-3 h-3" /> Admin
                                                 </span>
                                             )}
                                         </div>
-                                        <span className="text-xs text-zinc-500 block mb-1.5">{user.email}</span>
+                                        <span className="text-xs text-theme-text-disabled block mb-1.5">{user.email}</span>
                                         <div className={`text-[10px] font-bold uppercase tracking-wider ${isIdle ? 'text-amber-500/80' : 'text-emerald-500/80'}`}>
                                             {isIdle ? `Inactive for ${diffDays === Infinity ? 'Unknown' : diffDays} days` : 'Currently Active'}
                                         </div>
@@ -169,50 +169,50 @@ const TeamMembersPanel = ({ teamId }) => {
                                     
                                     {/* Workload */}
                                     <div className="bg-[#111111] p-3.5 rounded-xl border border-white/5 flex flex-col justify-between">
-                                        <div className="text-[10px] text-zinc-500 uppercase tracking-wider mb-2 flex items-center gap-1.5"><Clock className="w-3 h-3" /> Load</div>
+                                        <div className="text-[10px] text-theme-text-disabled uppercase tracking-wider mb-2 flex items-center gap-1.5"><Clock className="w-3 h-3" /> Load</div>
                                         <div className="flex items-baseline gap-1">
-                                            <span className="text-xl font-bold text-white">{capacity.committedHours.toFixed(1)}</span>
-                                            <span className="text-[10px] text-zinc-500">/ {capacity.capacityCeiling}h</span>
+                                            <span className="text-xl font-bold text-theme-text-primary">{capacity.committedHours.toFixed(1)}</span>
+                                            <span className="text-[10px] text-theme-text-disabled">/ {capacity.capacityCeiling}h</span>
                                         </div>
-                                        <div className="w-full bg-black rounded-full h-1 mt-2 border border-white/5 overflow-hidden">
+                                        <div className="w-full bg-theme-bg-primary rounded-full h-1 mt-2 border border-white/5 overflow-hidden">
                                             <div className={`h-full rounded-full ${capacity.committedHours > capacity.capacityCeiling ? 'bg-amber-500' : 'bg-white/40'}`} style={{ width: `${Math.min(100, (capacity.committedHours / capacity.capacityCeiling) * 100)}%` }} />
                                         </div>
                                     </div>
 
                                     {/* Output Velocity */}
                                     <div className="bg-[#111111] p-3.5 rounded-xl border border-white/5 flex flex-col justify-between">
-                                        <div className="text-[10px] text-zinc-500 uppercase tracking-wider mb-2 flex items-center gap-1.5"><CheckCircle className="w-3 h-3" /> Verified Time</div>
+                                        <div className="text-[10px] text-theme-text-disabled uppercase tracking-wider mb-2 flex items-center gap-1.5"><CheckCircle className="w-3 h-3" /> Verified Time</div>
                                         <div>
                                             <span className="text-xl font-bold text-emerald-400">{capacity.verifiedHoursTotal.toFixed(1)}</span>
-                                            <span className="text-[10px] text-zinc-500 ml-1">hrs total</span>
+                                            <span className="text-[10px] text-theme-text-disabled ml-1">hrs total</span>
                                         </div>
                                         <div className="text-[10px] text-zinc-600 mt-2">Lifetime productive hours</div>
                                     </div>
 
                                     {/* Volume */}
                                     <div className="bg-[#111111] p-3.5 rounded-xl border border-white/5 flex flex-col justify-between">
-                                        <div className="text-[10px] text-zinc-500 uppercase tracking-wider mb-2">Total Issues</div>
-                                        <div className="text-xl font-bold text-white">{stats.totalAssigned}</div>
-                                        <div className="text-[10px] text-zinc-500 mt-2">
-                                            <span className="text-white/80">{capacity.activeIssueCount}</span> currently active
+                                        <div className="text-[10px] text-theme-text-disabled uppercase tracking-wider mb-2">Total Issues</div>
+                                        <div className="text-xl font-bold text-theme-text-primary">{stats.totalAssigned}</div>
+                                        <div className="text-[10px] text-theme-text-disabled mt-2">
+                                            <span className="text-theme-text-primary/80">{capacity.activeIssueCount}</span> currently active
                                         </div>
                                     </div>
 
                                     {/* Quality Proxy */}
                                     <div className="bg-[#111111] p-3.5 rounded-xl border border-white/5 flex flex-col justify-between">
-                                        <div className="text-[10px] text-zinc-500 uppercase tracking-wider mb-2">Code Quality</div>
+                                        <div className="text-[10px] text-theme-text-disabled uppercase tracking-wider mb-2">Code Quality</div>
                                         <div className="flex gap-2.5 items-end">
                                             <div className="flex flex-col items-center">
                                                 <span className="text-sm font-bold text-emerald-400">{stats.verified}</span>
-                                                <span className="text-[8px] uppercase text-zinc-500 mt-0.5">Pass</span>
+                                                <span className="text-[8px] uppercase text-theme-text-disabled mt-0.5">Pass</span>
                                             </div>
                                             <div className="flex flex-col items-center">
                                                 <span className="text-sm font-bold text-amber-500">{stats.pendingReview + stats.needsHumanReview}</span>
-                                                <span className="text-[8px] uppercase text-zinc-500 mt-0.5">Pend</span>
+                                                <span className="text-[8px] uppercase text-theme-text-disabled mt-0.5">Pend</span>
                                             </div>
                                             <div className="flex flex-col items-center">
                                                 <span className="text-sm font-bold text-red-400">{stats.rejected}</span>
-                                                <span className="text-[8px] uppercase text-zinc-500 mt-0.5">Fail</span>
+                                                <span className="text-[8px] uppercase text-theme-text-disabled mt-0.5">Fail</span>
                                             </div>
                                         </div>
                                     </div>
@@ -227,7 +227,7 @@ const TeamMembersPanel = ({ teamId }) => {
                                                 e.stopPropagation();
                                                 setActiveDropdown(activeDropdown === user._id ? null : user._id);
                                             }}
-                                            className="p-2 text-zinc-400 hover:text-white hover:bg-white/10 rounded-full transition-colors"
+                                            className="p-2 text-theme-text-muted hover:text-theme-text-primary hover:bg-white/10 rounded-full transition-colors"
                                         >
                                             <MoreVertical className="w-5 h-5" />
                                         </button>
@@ -238,21 +238,21 @@ const TeamMembersPanel = ({ teamId }) => {
                                                 onClick={(e) => e.stopPropagation()}
                                             >
                                                 {isAdmin ? (
-                                                    <button onClick={() => { handleRoleChange(user._id, 'member'); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-zinc-300 hover:bg-white/5 hover:text-white transition-colors">
+                                                    <button onClick={() => { handleRoleChange(user._id, 'member'); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-theme-text-secondary hover:bg-theme-border-primary/5 hover:text-theme-text-primary transition-colors">
                                                         Remove Admin
                                                     </button>
                                                 ) : (
-                                                    <button onClick={() => { handleRoleChange(user._id, 'admin'); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-emerald-400 hover:bg-white/5 hover:text-emerald-300 transition-colors">
+                                                    <button onClick={() => { handleRoleChange(user._id, 'admin'); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-emerald-400 hover:bg-theme-border-primary/5 hover:text-emerald-300 transition-colors">
                                                         Make Admin
                                                     </button>
                                                 )}
                                                 {myRole === 'leader' && (
-                                                    <button onClick={() => { setTransferModalOpen(user._id); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-zinc-300 hover:bg-white/5 hover:text-white transition-colors">
+                                                    <button onClick={() => { setTransferModalOpen(user._id); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-theme-text-secondary hover:bg-theme-border-primary/5 hover:text-theme-text-primary transition-colors">
                                                         Make Leader
                                                     </button>
                                                 )}
                                                 <div className="h-px bg-[#333] my-1 mx-2"></div>
-                                                <button onClick={() => { setRemovingUserId(user._id); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-amber-500 hover:bg-white/5 hover:text-amber-400 transition-colors">
+                                                <button onClick={() => { setRemovingUserId(user._id); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-amber-500 hover:bg-theme-border-primary/5 hover:text-amber-400 transition-colors">
                                                     Remove
                                                 </button>
                                             </div>

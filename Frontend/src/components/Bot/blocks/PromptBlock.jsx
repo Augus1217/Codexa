@@ -26,12 +26,12 @@ export default function PromptBlock({ rawPrompt }) {
 
                 <button
                     onClick={handleCopy}
-                    className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition-all text-xs font-semibold shadow-md cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-theme-text-primary transition-all text-xs font-semibold shadow-md cursor-pointer"
                     title="Copy prompt for Cursor / Antigravity"
                 >
                     {copied ? (
                         <>
-                            <Check className="w-3.5 h-3.5 text-white" />
+                            <Check className="w-3.5 h-3.5 text-theme-text-primary" />
                             <span>Copied</span>
                         </>
                     ) : (

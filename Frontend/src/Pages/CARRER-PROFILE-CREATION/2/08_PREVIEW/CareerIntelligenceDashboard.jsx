@@ -13,7 +13,7 @@ const CareerIntelligenceDashboard = () => {
 
     const intelligence = useMemo(() => generateCareerIntelligence(resData), [resData]);
 
-    if (!intelligence) return <div className="p-10 text-white">Loading Intelligence...</div>;
+    if (!intelligence) return <div className="p-10 text-theme-text-primary">Loading Intelligence...</div>;
 
     const { 
         overallStrength, signals, gaps, topActions, components 
@@ -49,10 +49,10 @@ const CareerIntelligenceDashboard = () => {
                 {/* HEADER / NAVIGATION */}
                 <div className="flex items-center justify-between border-b border-slate-800 pb-6">
                     <div>
-                        <h1 className="text-3xl font-black tracking-tight text-white">Career Profile Intelligence</h1>
+                        <h1 className="text-3xl font-black tracking-tight text-theme-text-primary">Career Profile Intelligence</h1>
                         <p className="text-slate-400 mt-2 text-sm">Auditing your professional identity and evidence strength.</p>
                     </div>
-                    <button onClick={() => navigate('/app/build-resume/preview-content')} className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold text-white transition-all">
+                    <button onClick={() => navigate('/app/build-resume/preview-content')} className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold text-theme-text-primary transition-all">
                         View Resume PDF
                     </button>
                 </div>
@@ -69,7 +69,7 @@ const CareerIntelligenceDashboard = () => {
                                 <circle cx="50" cy="50" r="45" fill="none" stroke={overallStrength >= 80 ? "#10b981" : overallStrength >= 50 ? "#f59e0b" : "#ef4444"} strokeWidth="6" strokeLinecap="round" strokeDasharray={`${overallStrength * 2.82} 282`} className="transition-all duration-1000 ease-out" />
                             </svg>
                             <div className="absolute flex flex-col items-center justify-center">
-                                <span className="text-5xl font-black text-white">{overallStrength}</span>
+                                <span className="text-5xl font-black text-theme-text-primary">{overallStrength}</span>
                                 <span className="text-[10px] text-slate-400 uppercase mt-1 font-bold">out of 100</span>
                             </div>
                         </div>
@@ -112,7 +112,7 @@ const CareerIntelligenceDashboard = () => {
                         </h3>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {topActions.map((action, i) => (
-                                <div key={i} onClick={() => navigate(action.link)} className="bg-black/40 border border-slate-800/60 hover:border-blue-500/50 rounded-2xl p-6 cursor-pointer transition-all hover:-translate-y-1 hover:shadow-[0_10px_30px_-10px_rgba(59,130,246,0.2)] group">
+                                <div key={i} onClick={() => navigate(action.link)} className="bg-theme-bg-primary/40 border border-slate-800/60 hover:border-blue-500/50 rounded-2xl p-6 cursor-pointer transition-all hover:-translate-y-1 hover:shadow-[0_10px_30px_-10px_rgba(59,130,246,0.2)] group">
                                     <div className="flex justify-between items-start mb-4">
                                         <span className="text-3xl font-black text-slate-800 group-hover:text-blue-900/50 transition-colors">0{i+1}</span>
                                         <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider ${action.severity === 'HIGH' ? 'bg-red-500/10 text-red-400' : 'bg-amber-500/10 text-amber-400'}`}>{action.severity} IMPACT</span>
@@ -146,7 +146,7 @@ const CareerIntelligenceDashboard = () => {
                             </ResponsiveContainer>
                         </div>
                         <div className="mt-6 pt-6 border-t border-slate-800/50">
-                            <p className="text-sm text-slate-400"><strong className="text-white">Proof Density: {components.experience.proofDensity}%</strong> — {components.experience.proofDensity > 50 ? 'Strong evidence of impact.' : 'Experience lacks measurable outcomes.'}</p>
+                            <p className="text-sm text-slate-400"><strong className="text-theme-text-primary">Proof Density: {components.experience.proofDensity}%</strong> — {components.experience.proofDensity > 50 ? 'Strong evidence of impact.' : 'Experience lacks measurable outcomes.'}</p>
                         </div>
                     </div>
 

@@ -48,18 +48,18 @@ const AnnouncementItem = ({ announcement, teamId, onUpdated }) => {
   };
 
   return (
-    <div className="w-full bg-[#0a0a0a] border border-white/5 rounded-2xl p-5 hover:border-white/10 transition-colors relative group">
+    <div className="w-full bg-[#0a0a0a] border border-white/5 rounded-2xl p-5 hover:border-theme-border-primary/10 transition-colors relative group">
       
       {/* Scope Badge & Pinned Indicator */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           {announcement.scope === 'TEAM' ? (
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 border border-white/5 text-[10px] font-bold text-zinc-300 uppercase tracking-widest">
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-theme-border-primary/5 border border-white/5 text-[10px] font-bold text-theme-text-secondary uppercase tracking-widest">
               <Users className="w-3 h-3" />
               Team Wide
             </div>
           ) : (
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 border border-white/5 text-[10px] font-bold text-zinc-300 uppercase tracking-widest">
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-theme-border-primary/5 border border-white/5 text-[10px] font-bold text-theme-text-secondary uppercase tracking-widest">
               <FolderDot className="w-3 h-3 text-info" />
               {announcement.projectId?.title || 'Project'}
             </div>
@@ -77,18 +77,18 @@ const AnnouncementItem = ({ announcement, teamId, onUpdated }) => {
           <div className="relative">
             <button 
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-1.5 text-zinc-500 hover:text-white hover:bg-white/10 rounded-lg transition-colors opacity-0 group-hover:opacity-100"
+              className="p-1.5 text-theme-text-disabled hover:text-theme-text-primary hover:bg-white/10 rounded-lg transition-colors opacity-0 group-hover:opacity-100"
             >
               <MoreVertical className="w-4 h-4" />
             </button>
             {isMenuOpen && (
               <>
                 <div className="fixed inset-0 z-10" onClick={() => setIsMenuOpen(false)} />
-                <div className="absolute right-0 mt-1 w-32 bg-[#121212] border border-white/10 rounded-xl shadow-xl py-1 z-20">
+                <div className="absolute right-0 mt-1 w-32 bg-[#121212] border border-theme-border-primary/10 rounded-xl shadow-xl py-1 z-20">
                   <button
                     onClick={handleDelete}
                     disabled={isDeleting}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-xs text-red-500 hover:bg-white/5 transition-colors font-medium text-left"
+                    className="w-full flex items-center gap-2 px-3 py-2 text-xs text-red-500 hover:bg-theme-border-primary/5 transition-colors font-medium text-left"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     {isDeleting ? 'Deleting...' : 'Delete'}
@@ -105,23 +105,23 @@ const AnnouncementItem = ({ announcement, teamId, onUpdated }) => {
         <img 
           src={announcement.authorId?.photoUrl?.url || 'https://via.placeholder.com/150'} 
           alt="author" 
-          className="w-10 h-10 rounded-full object-cover border border-white/10"
+          className="w-10 h-10 rounded-full object-cover border border-theme-border-primary/10"
         />
         <div>
-          <h4 className="text-sm font-bold text-white">
+          <h4 className="text-sm font-bold text-theme-text-primary">
             {announcement.authorId?.firstName} {announcement.authorId?.lastName}
           </h4>
-          <span className="text-[10px] text-zinc-500 font-medium">
+          <span className="text-[10px] text-theme-text-disabled font-medium">
             {timeAgo(new Date(announcement.publishedAt))}
           </span>
         </div>
       </div>
 
       {/* Content */}
-      <h3 className="text-lg font-black text-white mb-2 leading-tight">
+      <h3 className="text-lg font-black text-theme-text-primary mb-2 leading-tight">
         {announcement.title}
       </h3>
-      <div className="text-sm text-zinc-300 whitespace-pre-wrap leading-relaxed mb-4">
+      <div className="text-sm text-theme-text-secondary whitespace-pre-wrap leading-relaxed mb-4">
         {announcement.content}
       </div>
 
@@ -130,11 +130,11 @@ const AnnouncementItem = ({ announcement, teamId, onUpdated }) => {
         <div className="flex flex-wrap gap-2 mb-4">
           {announcement.attachments.map((file, i) => (
              file.type?.startsWith('image') ? (
-                <a key={i} href={file.url} target="_blank" rel="noopener noreferrer" className="block w-full max-w-sm rounded-xl overflow-hidden border border-white/10">
+                <a key={i} href={file.url} target="_blank" rel="noopener noreferrer" className="block w-full max-w-sm rounded-xl overflow-hidden border border-theme-border-primary/10">
                   <img src={file.url} alt="attachment" className="w-full h-auto object-cover" />
                 </a>
              ) : (
-                <a key={i} href={file.url} target="_blank" rel="noopener noreferrer" className="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-lg text-xs font-medium text-zinc-300 transition-colors flex items-center gap-2">
+                <a key={i} href={file.url} target="_blank" rel="noopener noreferrer" className="px-3 py-2 bg-theme-border-primary/5 hover:bg-white/10 border border-white/5 rounded-lg text-xs font-medium text-theme-text-secondary transition-colors flex items-center gap-2">
                   <FolderDot className="w-4 h-4" />
                   {file.name || 'Download Attachment'}
                 </a>

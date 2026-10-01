@@ -60,20 +60,20 @@ const HowCareerProfile = () => {
         <div className="flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-16 justify-between max-w-7xl mx-auto py-12 px-4 w-full">
             {/* Left sticky anatomy showcase */}
             <div className="w-full lg:w-5/12 lg:sticky lg:top-24 bg-[#0a0a0a] border border-[#212121] rounded-3xl p-5 sm:p-7 shadow-2xl">
-                <div className="relative overflow-hidden rounded-2xl border border-[#212121] bg-black">
+                <div className="relative overflow-hidden rounded-2xl border border-[#212121] bg-theme-bg-primary">
                     <img
                         className="w-full h-auto object-cover opacity-95 hover:opacity-100 transition-opacity duration-300"
                         src="https://res.cloudinary.com/dj0ivep44/image/upload/v1784994346/resume-examples-anatomy-image_n9yxhz.avif"
                         alt="Resume examples anatomy image illustrating proper contact, summary, skills, and experience section placement"
                     />
                 </div>
-                <div className="mt-6 p-5 rounded-2xl bg-black border border-[#212121] text-zinc-400 text-sm leading-relaxed flex flex-col gap-2">
-                    <div className="flex items-center gap-2 text-white font-bold text-base">
+                <div className="mt-6 p-5 rounded-2xl bg-theme-bg-primary border border-[#212121] text-theme-text-muted text-sm leading-relaxed flex flex-col gap-2">
+                    <div className="flex items-center gap-2 text-theme-text-primary font-bold text-base">
                         <span className="w-2.5 h-2.5 rounded-full bg-white inline-block"></span>
                         Shastra AI Intelligence
                     </div>
                     <p>
-                        Recruiters and hiring managers spend an average of <strong className="text-white font-semibold">6 seconds</strong> scanning a profile. Our system automatically optimizes section hierarchy so your top technical competencies and high-impact achievements appear in the primary scanning pattern.
+                        Recruiters and hiring managers spend an average of <strong className="text-theme-text-primary font-semibold">6 seconds</strong> scanning a profile. Our system automatically optimizes section hierarchy so your top technical competencies and high-impact achievements appear in the primary scanning pattern.
                     </p>
                 </div>
             </div>
@@ -81,10 +81,10 @@ const HowCareerProfile = () => {
             {/* Right checklist column */}
             <div className="w-full lg:w-7/12">
                 <div className="w-full mb-10 text-center lg:text-left">
-                    <h2 className="font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight text-white mb-4 tracking-tight">
+                    <h2 className="font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight text-theme-text-primary mb-4 tracking-tight">
                         How to Customize Your Career Profile
                     </h2>
-                    <p className="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+                    <p className="text-theme-text-muted text-base sm:text-lg leading-relaxed max-w-2xl">
                         Your career page is your definitive professional highlight reel. Follow this structured AI checklist to bypass ATS filters and stand out to technical hiring committees.
                     </p>
                 </div>
@@ -93,7 +93,7 @@ const HowCareerProfile = () => {
                     {resumeCompletionChecklist.map((item) => (
                         <div
                             key={item.id}
-                            className="relative rounded-3xl bg-[#0a0a0a] border border-[#212121] hover:border-zinc-700 p-6 sm:p-8 transition-all duration-300 hover:shadow-2xl group overflow-visible"
+                            className="relative rounded-3xl bg-[#0a0a0a] border border-[#212121] hover:border-theme-border-subtle p-6 sm:p-8 transition-all duration-300 hover:shadow-2xl group overflow-visible"
                         >
                             {/* Step badge */}
                             <div className="absolute -top-3.5 -left-3.5 w-11 h-11 rounded-2xl bg-white text-black font-black text-sm flex items-center justify-center shadow-xl border border-black/10 transition-transform duration-300 group-hover:scale-105">
@@ -101,17 +101,17 @@ const HowCareerProfile = () => {
                             </div>
 
                             <div className="flex flex-col gap-2 pl-2 sm:pl-4">
-                                <h3 className="text-xl font-bold text-white group-hover:text-zinc-200 transition-colors">
+                                <h3 className="text-xl font-bold text-theme-text-primary group-hover:text-zinc-200 transition-colors">
                                     {item.title}
                                 </h3>
 
-                                <p className="text-sm sm:text-base leading-relaxed text-zinc-400">
+                                <p className="text-sm sm:text-base leading-relaxed text-theme-text-muted">
                                     {item.description}
                                 </p>
 
-                                <div className="mt-4 pt-4 border-t border-[#212121] flex items-center justify-between text-xs font-bold uppercase tracking-wider text-zinc-500">
+                                <div className="mt-4 pt-4 border-t border-[#212121] flex items-center justify-between text-xs font-bold uppercase tracking-wider text-theme-text-disabled">
                                     <span>Section &bull; {item.section}</span>
-                                    <span onClick={() => navigate(item.path)} className="cursor-pointer text-white bg-white/10 group-hover:bg-white group-hover:text-black px-3 py-1.5 rounded-xl transition-all duration-300 flex items-center gap-1">
+                                    <span onClick={() => navigate(item.path)} className="cursor-pointer text-theme-text-primary bg-white/10 group-hover:bg-white group-hover:text-black px-3 py-1.5 rounded-xl transition-all duration-300 flex items-center gap-1">
                                         {item.action} &rarr;
                                     </span>
                                 </div>

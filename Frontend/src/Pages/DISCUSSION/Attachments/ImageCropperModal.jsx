@@ -87,7 +87,7 @@ const ImageCropperModal = ({ fileObj, onClose, onDone }) => {
                         onCropComplete={onCropComplete}
                         onZoomChange={setZoom}
                         classes={{
-                            containerClassName: 'bg-black',
+                            containerClassName: 'bg-theme-bg-primary',
                             cropAreaClassName: 'border-2 border-white'
                         }}
                     />
@@ -98,12 +98,12 @@ const ImageCropperModal = ({ fileObj, onClose, onDone }) => {
                     
                     {/* Compass Dial (Simulated) */}
                     <div className="w-full flex flex-col items-center justify-center pt-4 pb-2 border-t border-[#333]">
-                        <div className="text-white/70 text-xs mb-2 font-mono tabular-nums tracking-widest flex items-center justify-center w-full px-8 relative">
+                        <div className="text-theme-text-primary/70 text-xs mb-2 font-mono tabular-nums tracking-widest flex items-center justify-center w-full px-8 relative">
                             {/* Visual ticks */}
                             <div className="flex items-end justify-between w-[300px] h-6 border-b-2 border-white/30 relative">
                                 {[-45, -30, -15, 0, 15, 30, 45].map((tick) => (
                                     <div key={tick} className="flex flex-col items-center">
-                                        <span className="text-[10px] text-white/50 mb-1">{tick}</span>
+                                        <span className="text-[10px] text-theme-text-primary/50 mb-1">{tick}</span>
                                         <div className={`w-0.5 bg-white/50 ${tick === 0 ? 'h-3' : 'h-2'}`}></div>
                                     </div>
                                 ))}
@@ -123,7 +123,7 @@ const ImageCropperModal = ({ fileObj, onClose, onDone }) => {
                         
                         <button 
                             onClick={handleReset}
-                            className="mt-4 text-white/70 hover:text-white text-sm font-medium transition-colors"
+                            className="mt-4 text-theme-text-primary/70 hover:text-theme-text-primary text-sm font-medium transition-colors"
                         >
                             Reset
                         </button>
@@ -136,7 +136,7 @@ const ImageCropperModal = ({ fileObj, onClose, onDone }) => {
                         <div className="w-16 flex justify-start">
                             <button 
                                 onClick={handleRotate90}
-                                className="text-white hover:bg-white/10 p-2 rounded-lg transition-colors"
+                                className="text-theme-text-primary hover:bg-white/10 p-2 rounded-lg transition-colors"
                             >
                                 <RotateCcw className="w-5 h-5" />
                             </button>
@@ -146,13 +146,13 @@ const ImageCropperModal = ({ fileObj, onClose, onDone }) => {
                         <div className="w-16 flex justify-end relative">
                             <button 
                                 onClick={() => setAspectMenuOpen(!aspectMenuOpen)}
-                                className="text-white hover:bg-white/10 p-2 rounded-lg transition-colors"
+                                className="text-theme-text-primary hover:bg-white/10 p-2 rounded-lg transition-colors"
                             >
                                 <Monitor className="w-5 h-5" />
                             </button>
 
                             {aspectMenuOpen && (
-                                <div className="absolute bottom-12 right-0 w-48 bg-[#2C2C2C] rounded-2xl overflow-hidden shadow-2xl border border-white/10 py-2 z-50">
+                                <div className="absolute bottom-12 right-0 w-48 bg-[#2C2C2C] rounded-2xl overflow-hidden shadow-2xl border border-theme-border-primary/10 py-2 z-50">
                                     {ASPECT_RATIOS.map((ratio, idx) => (
                                         <button
                                             key={ratio.label}
@@ -161,7 +161,7 @@ const ImageCropperModal = ({ fileObj, onClose, onDone }) => {
                                                 setAspectMenuOpen(false);
                                             }}
                                             className={`w-full text-center px-4 py-3 text-sm font-medium hover:bg-white/10 transition-colors ${
-                                                aspectRatio === ratio.value ? 'text-[#00A884]' : 'text-white'
+                                                aspectRatio === ratio.value ? 'text-[#00A884]' : 'text-theme-text-primary'
                                             } ${idx !== ASPECT_RATIOS.length - 1 ? 'border-b border-white/5' : ''}`}
                                         >
                                             {ratio.label}
@@ -170,7 +170,7 @@ const ImageCropperModal = ({ fileObj, onClose, onDone }) => {
                                     <div className="w-full px-4 pt-2">
                                         <button 
                                             onClick={() => setAspectMenuOpen(false)}
-                                            className="w-full text-center px-4 py-2 mt-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors"
+                                            className="w-full text-center px-4 py-2 mt-2 rounded-lg bg-white/10 hover:bg-white/20 text-theme-text-primary text-sm font-medium transition-colors"
                                         >
                                             Cancel
                                         </button>
@@ -185,13 +185,13 @@ const ImageCropperModal = ({ fileObj, onClose, onDone }) => {
                     <div className="w-full flex items-center justify-between px-6 pt-2 border-t border-[#333]">
                         <button 
                             onClick={onClose}
-                            className="text-white/70 hover:text-white py-4 px-2 text-sm font-medium transition-colors"
+                            className="text-theme-text-primary/70 hover:text-theme-text-primary py-4 px-2 text-sm font-medium transition-colors"
                         >
                             Cancel
                         </button>
                         <button 
                             onClick={handleDone}
-                            className="text-white font-bold py-4 px-2 text-sm hover:text-white/80 transition-colors"
+                            className="text-theme-text-primary font-bold py-4 px-2 text-sm hover:text-theme-text-primary/80 transition-colors"
                         >
                             Done
                         </button>

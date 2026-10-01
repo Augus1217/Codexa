@@ -54,7 +54,7 @@ const DeleteConfirmModal = ({
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+                        className="absolute inset-0 bg-theme-bg-primary/70 backdrop-blur-sm"
                         onClick={loading ? undefined : onClose}
                     />
                     <motion.div
@@ -66,7 +66,7 @@ const DeleteConfirmModal = ({
                         {/* Top warning accent */}
                         {/* <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${accentLine}`} /> */}
 
-                        <h2 className="text-xl font-bold text-white mb-2 tracking-tight flex items-center gap-2.5">
+                        <h2 className="text-xl font-bold text-theme-text-primary mb-2 tracking-tight flex items-center gap-2.5">
                             <span className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${iconBoxClass}`}>
                                 {requiredText === 'DELETE' ? (
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 6h18m-2 0v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6m3 0V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2m-6 5v6m4-6v6" /></svg>
@@ -79,10 +79,10 @@ const DeleteConfirmModal = ({
                             {title || defaultTitle}
                         </h2>
 
-                        <div className="text-sm text-zinc-300 mt-3 mb-3 leading-relaxed">
+                        <div className="text-sm text-theme-text-secondary mt-3 mb-3 leading-relaxed">
                             {description || (
                                 <>
-                                    You are about to perfectly confirm this action for {itemType.toLowerCase()}{itemName ? <span>: <strong className="text-white font-semibold">{itemName}</strong></span> : '.'}
+                                    You are about to perfectly confirm this action for {itemType.toLowerCase()}{itemName ? <span>: <strong className="text-theme-text-primary font-semibold">{itemName}</strong></span> : '.'}
                                 </>
                             )}
                         </div>
@@ -110,8 +110,8 @@ const DeleteConfirmModal = ({
 
                         <form onSubmit={handleSubmit}>
                             <div className="mb-6">
-                                <label className="block text-xs text-zinc-400 font-medium mb-2">
-                                    To confirm this action, type <strong className="text-white select-all font-mono bg-white/10 px-1.5 py-0.5 rounded">{requiredText}</strong> below:
+                                <label className="block text-xs text-theme-text-muted font-medium mb-2">
+                                    To confirm this action, type <strong className="text-theme-text-primary select-all font-mono bg-white/10 px-1.5 py-0.5 rounded">{requiredText}</strong> below:
                                 </label>
                                 <input
                                     type="text"
@@ -120,7 +120,7 @@ const DeleteConfirmModal = ({
                                     placeholder={`Type ${requiredText} to confirm`}
                                     disabled={loading}
                                     autoFocus
-                                    className={`w-full bg-black border border-[#212121] ${focusClass} focus:outline-none focus:ring-1 rounded-xl px-3.5 py-2.5 text-white font-mono text-sm tracking-widest uppercase placeholder:text-zinc-600 placeholder:tracking-normal placeholder:font-sans transition-all`}
+                                    className={`w-full bg-theme-bg-primary border border-[#212121] ${focusClass} focus:outline-none focus:ring-1 rounded-xl px-3.5 py-2.5 text-theme-text-primary font-mono text-sm tracking-widest uppercase placeholder:text-zinc-600 placeholder:tracking-normal placeholder:font-sans transition-all`}
                                 />
                             </div>
 
@@ -129,14 +129,14 @@ const DeleteConfirmModal = ({
                                     type="button"
                                     onClick={onClose}
                                     disabled={loading}
-                                    className="flex-1 bg-[#212121] hover:bg-zinc-800 text-zinc-300 font-bold py-2.5 px-4 rounded-xl transition-colors border border-transparent text-sm"
+                                    className="flex-1 bg-[#212121] hover:bg-theme-bg-overlay text-theme-text-secondary font-bold py-2.5 px-4 rounded-xl transition-colors border border-transparent text-sm"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={!isConfirmed || loading}
-                                    className={`flex-1 text-white font-medium py-2.5 px-4 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed text-sm flex items-center justify-center gap-2 ${submitBtnClass}`}
+                                    className={`flex-1 text-theme-text-primary font-medium py-2.5 px-4 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed text-sm flex items-center justify-center gap-2 ${submitBtnClass}`}
                                 >
                                     {loading ? (
                                         <>

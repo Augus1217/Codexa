@@ -10,7 +10,7 @@ const DataAndPrivacy = () => {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.1 }}
-                    className="flex items-center justify-between p-3 bg-black/20 border border-cyan-500/20 rounded-lg"
+                    className="flex items-center justify-between p-3 bg-theme-bg-primary/20 border border-cyan-500/20 rounded-lg"
                 >
                     <span className="font-mono text-sm">{perm}</span>
 

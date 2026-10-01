@@ -28,8 +28,8 @@ const InterviewBriefDashboard = () => {
                             </div>
                             <span className="text-sm font-bold text-blue-500 uppercase tracking-widest">Career Arena</span>
                         </div>
-                        <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-2">Interview Brief</h1>
-                        <p className="text-zinc-400 max-w-xl">
+                        <h1 className="text-3xl sm:text-4xl font-extrabold text-theme-text-primary mb-2">Interview Brief</h1>
+                        <p className="text-theme-text-muted max-w-xl">
                             The post-interview intelligence engine. Turn every interview into structured learning and actionable career insights.
                         </p>
                     </div>
@@ -52,8 +52,8 @@ const InterviewBriefDashboard = () => {
                             <span className="text-[10px] font-bold text-green-500 uppercase tracking-widest flex items-center gap-1 mb-3">
                                 <Zap size={12} fill="currentColor" /> Recurring Strength
                             </span>
-                            <h3 className="text-xl font-bold text-white mb-2">{strength.topic}</h3>
-                            <p className="text-sm text-zinc-400">{strength.description}</p>
+                            <h3 className="text-xl font-bold text-theme-text-primary mb-2">{strength.topic}</h3>
+                            <p className="text-sm text-theme-text-muted">{strength.description}</p>
                         </div>
                     ))}
                     {globalPatterns.recurringWeaknesses.map((weakness, idx) => (
@@ -64,9 +64,9 @@ const InterviewBriefDashboard = () => {
                             <span className="text-[10px] font-bold text-orange-500 uppercase tracking-widest flex items-center gap-1 mb-3">
                                 <Activity size={12} /> Recurring Pattern
                             </span>
-                            <h3 className="text-xl font-bold text-white mb-2">{weakness.topic}</h3>
-                            <p className="text-sm text-zinc-400 mb-4">{weakness.description}</p>
-                            <button className="text-xs font-bold text-white border border-[#2a2a2a] bg-[#1a1a1a] hover:bg-[#212121] px-4 py-2 rounded-lg transition-colors">
+                            <h3 className="text-xl font-bold text-theme-text-primary mb-2">{weakness.topic}</h3>
+                            <p className="text-sm text-theme-text-muted mb-4">{weakness.description}</p>
+                            <button className="text-xs font-bold text-theme-text-primary border border-[#2a2a2a] bg-[#1a1a1a] hover:bg-[#212121] px-4 py-2 rounded-lg transition-colors">
                                 Practice in Skill Arena
                             </button>
                         </div>
@@ -76,18 +76,18 @@ const InterviewBriefDashboard = () => {
                 {/* 3. Interview List */}
                 <div className="space-y-6">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-                            <BarChart2 className="text-zinc-400" size={24} />
+                        <h2 className="text-2xl font-bold text-theme-text-primary flex items-center gap-2">
+                            <BarChart2 className="text-theme-text-muted" size={24} />
                             Recorded Intelligence
                         </h2>
                         <div className="relative">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 w-4 h-4" />
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-theme-text-disabled w-4 h-4" />
                             <input 
                                 type="text" 
                                 placeholder="Search interviews..." 
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="bg-[#121212] border border-[#2a2a2a] text-sm text-white rounded-xl pl-9 pr-4 py-2 focus:outline-none focus:border-blue-500 transition-colors w-full sm:w-64"
+                                className="bg-[#121212] border border-[#2a2a2a] text-sm text-theme-text-primary rounded-xl pl-9 pr-4 py-2 focus:outline-none focus:border-blue-500 transition-colors w-full sm:w-64"
                             />
                         </div>
                     </div>
@@ -102,36 +102,36 @@ const InterviewBriefDashboard = () => {
                                 >
                                     <div className="flex justify-between items-start mb-4">
                                         <div>
-                                            <h3 className="font-bold text-white text-lg group-hover:text-blue-400 transition-colors">{inv.role}</h3>
-                                            <div className="text-xs text-zinc-400 flex items-center gap-1 mt-1">
+                                            <h3 className="font-bold text-theme-text-primary text-lg group-hover:text-blue-400 transition-colors">{inv.role}</h3>
+                                            <div className="text-xs text-theme-text-muted flex items-center gap-1 mt-1">
                                                 <Briefcase size={12} /> {inv.company}
                                             </div>
                                         </div>
                                         <div className="text-right">
-                                            <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest block">{inv.date}</span>
+                                            <span className="text-[10px] font-bold text-theme-text-disabled uppercase tracking-widest block">{inv.date}</span>
                                             <span className="text-[10px] text-zinc-600">{inv.roundType}</span>
                                         </div>
                                     </div>
                                     
                                     <div className="bg-[#121212] border border-[#1a1a1a] rounded-xl p-4 mb-4 flex-1">
-                                        <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest flex items-center gap-1 mb-2">
+                                        <span className="text-[10px] font-bold text-theme-text-disabled uppercase tracking-widest flex items-center gap-1 mb-2">
                                             <CheckCircle2 size={12} className="text-green-500" /> Key Lesson
                                         </span>
-                                        <p className="text-xs text-zinc-300 italic">
+                                        <p className="text-xs text-theme-text-secondary italic">
                                             "{inv.biggestLearning.title}: {inv.biggestLearning.description.substring(0, 80)}..."
                                         </p>
                                     </div>
 
                                     <div className="flex items-center justify-between mt-auto pt-4 border-t border-[#1a1a1a]">
                                         <div className="flex items-center gap-2">
-                                            <span className="text-xs font-bold text-white bg-[#1a1a1a] px-2 py-1 rounded border border-[#2a2a2a]">
+                                            <span className="text-xs font-bold text-theme-text-primary bg-[#1a1a1a] px-2 py-1 rounded border border-[#2a2a2a]">
                                                 Score: {inv.performance.overall}
                                             </span>
-                                            <span className="text-[10px] font-bold text-zinc-500 uppercase">
+                                            <span className="text-[10px] font-bold text-theme-text-disabled uppercase">
                                                 {inv.outcome}
                                             </span>
                                         </div>
-                                        <ChevronRight size={16} className="text-zinc-500 group-hover:text-blue-400 transition-colors" />
+                                        <ChevronRight size={16} className="text-theme-text-disabled group-hover:text-blue-400 transition-colors" />
                                     </div>
                                 </div>
                             ))}
@@ -139,8 +139,8 @@ const InterviewBriefDashboard = () => {
                     ) : (
                         <div className="bg-[#0a0a0a] border border-[#212121] border-dashed rounded-3xl p-12 text-center">
                             <Activity size={48} className="text-zinc-700 mx-auto mb-4" />
-                            <h3 className="text-xl font-bold text-white mb-2">No Interviews Recorded</h3>
-                            <p className="text-zinc-500 text-sm mb-6 max-w-md mx-auto">
+                            <h3 className="text-xl font-bold text-theme-text-primary mb-2">No Interviews Recorded</h3>
+                            <p className="text-theme-text-disabled text-sm mb-6 max-w-md mx-auto">
                                 Your interview intelligence will appear here after your first recorded session.
                             </p>
                             <button className="bg-white text-black hover:bg-zinc-200 px-6 py-3 rounded-xl font-bold text-sm transition-all inline-flex items-center gap-2">

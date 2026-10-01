@@ -81,25 +81,25 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
     return (
         <div className="space-y-6">
             <div className="bg-[#0a0a0a] rounded-2xl p-7 shadow-2xl">
-                <h3 className="text-lg font-bold text-white mb-6">General Settings</h3>
+                <h3 className="text-lg font-bold text-theme-text-primary mb-6">General Settings</h3>
 
                 {/* Logo picker */}
                 <div className="flex items-center gap-4 mb-6">
-                    <div className="w-[80px] h-[80px] rounded-2xl bg-black border border-white/10 flex items-center justify-center text-white text-2xl font-black shrink-0 overflow-hidden relative group">
+                    <div className="w-[80px] h-[80px] rounded-2xl bg-theme-bg-primary border border-theme-border-primary/10 flex items-center justify-center text-theme-text-primary text-2xl font-black shrink-0 overflow-hidden relative group">
                         {logoPreview ? (
                             <img src={logoPreview} className="w-full h-full object-cover" alt="" />
                         ) : (
                             name?.[0]?.toUpperCase() || 'T'
                         )}
                         {uploadingLogo && (
-                            <div className="absolute inset-0 bg-black/70 flex items-center justify-center">
+                            <div className="absolute inset-0 bg-theme-bg-primary/70 flex items-center justify-center">
                                 <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                             </div>
                         )}
                     </div>
                     {isLeader && (
                         <div>
-                            <label className="cursor-pointer bg-[#121212] hover:bg-white hover:text-black text-white text-xs font-bold py-2 px-4 rounded-xl border border-white/10 transition-all select-none">
+                            <label className="cursor-pointer bg-[#121212] hover:bg-white hover:text-black text-theme-text-primary text-xs font-bold py-2 px-4 rounded-xl border border-theme-border-primary/10 transition-all select-none">
                                 {uploadingLogo ? 'Uploading...' : 'Change Logo'}
                                 <input
                                     type="file"
@@ -109,30 +109,30 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
                                     disabled={uploadingLogo}
                                 />
                             </label>
-                            <span className="block text-[10px] text-zinc-500 mt-1.5 font-medium">Recommended: Square image, max 2MB.</span>
+                            <span className="block text-[10px] text-theme-text-disabled mt-1.5 font-medium">Recommended: Square image, max 2MB.</span>
                         </div>
                     )}
                 </div>
 
                 <form onSubmit={handleSave} className="space-y-4">
                     <div>
-                        <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Team Name</label>
+                        <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Team Name</label>
                         <input
                             type="text"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             disabled={!isLeader}
-                            className="w-full bg-black rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-white transition-all shadow-inner disabled:opacity-50"
+                            className="w-full bg-theme-bg-primary rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:ring-1 focus:ring-white transition-all shadow-inner disabled:opacity-50"
                         />
                     </div>
                     <div>
-                        <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Description</label>
+                        <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Description</label>
                         <textarea
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
                             disabled={!isLeader}
                             rows={3}
-                            className="w-full bg-black rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-white transition-all resize-none shadow-inner disabled:opacity-50"
+                            className="w-full bg-theme-bg-primary rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:ring-1 focus:ring-white transition-all resize-none shadow-inner disabled:opacity-50"
                         />
                     </div>
                     {isLeader && (
@@ -151,20 +151,20 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
 
             {isLeader && (
                 <div className="bg-[#0a0a0a] rounded-2xl p-7 shadow-2xl">
-                    <h3 className="text-lg font-bold text-white mb-2">Invite Link</h3>
-                    <p className="text-sm text-zinc-400 mb-6">Share this link with others so they can join your team.</p>
+                    <h3 className="text-lg font-bold text-theme-text-primary mb-2">Invite Link</h3>
+                    <p className="text-sm text-theme-text-muted mb-6">Share this link with others so they can join your team.</p>
 
                     <div className="flex items-center gap-4">
-                        <div className="bg-black rounded-xl px-4 py-3.5 flex-1 flex items-center justify-between shadow-inner overflow-hidden">
-                            <span className="font-mono text-sm text-zinc-300 truncate mr-2">{window.location.origin}/invite/{inviteCode}</span>
-                            <button onClick={copyCode} className="text-zinc-400 hover:text-white transition-colors shrink-0" title="Copy to clipboard">
+                        <div className="bg-theme-bg-primary rounded-xl px-4 py-3.5 flex-1 flex items-center justify-between shadow-inner overflow-hidden">
+                            <span className="font-mono text-sm text-theme-text-secondary truncate mr-2">{window.location.origin}/invite/{inviteCode}</span>
+                            <button onClick={copyCode} className="text-theme-text-muted hover:text-theme-text-primary transition-colors shrink-0" title="Copy to clipboard">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 8m0 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z" /><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
                             </button>
                         </div>
                         <button
                             onClick={() => setIsRegenerateModalOpen(true)}
                             disabled={generatingCode}
-                            className="bg-[#121212] hover:bg-white hover:text-black text-white font-bold py-3.5 px-5 rounded-xl transition-all disabled:opacity-50 whitespace-nowrap shadow-sm"
+                            className="bg-[#121212] hover:bg-white hover:text-black text-theme-text-primary font-bold py-3.5 px-5 rounded-xl transition-all disabled:opacity-50 whitespace-nowrap shadow-sm"
                         >
                             Revoke Link
                         </button>
@@ -176,13 +176,13 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
                 <div className="bg-red-500/[0.02] border border-red-500/20 rounded-2xl p-4 md:p-6 space-y-6">
                     <div>
                         <h3 className="text-lg font-medium text-red-400 mb-1">Danger Zone</h3>
-                        <p className="text-sm text-zinc-400">Irreversible and destructive team governance actions.</p>
+                        <p className="text-sm text-theme-text-muted">Irreversible and destructive team governance actions.</p>
                     </div>
 
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-4 border-t border-red-500/10">
                         <div>
-                            <div className="text-sm font-medium text-white mb-0.5">Archive Team</div>
-                            <div className="text-xs text-zinc-400">Temporarily deactivate this team and hide it from active workspaces.</div>
+                            <div className="text-sm font-medium text-theme-text-primary mb-0.5">Archive Team</div>
+                            <div className="text-xs text-theme-text-muted">Temporarily deactivate this team and hide it from active workspaces.</div>
                         </div>
                         <button
                             onClick={onArchive}
@@ -194,8 +194,8 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
 
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2 border-t border-red-500/10">
                         <div>
-                            <div className="text-sm font-medium text-white mb-0.5">Delete Team</div>
-                            <div className="text-xs text-zinc-400">Permanently eradicate this team along with all associated projects, issues, and contributions.</div>
+                            <div className="text-sm font-medium text-theme-text-primary mb-0.5">Delete Team</div>
+                            <div className="text-xs text-theme-text-muted">Permanently eradicate this team along with all associated projects, issues, and contributions.</div>
                         </div>
                         <button
                             onClick={onDelete}

@@ -79,7 +79,7 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
 
 
     return (
-        <div className='relative z-10 text-white  h-full w-full flex flex-col justify-end items-end '>
+        <div className='relative z-10 text-theme-text-primary  h-full w-full flex flex-col justify-end items-end '>
 
             {messageTab?.isOpen && (
                 <div
@@ -148,18 +148,18 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
                                         <div className="flex-1 space-y-2">
                                             <div className="flex items-center justify-between">
                                                 <span className="text-[9px] font-black uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded-full border border-amber-400/20">GitHub Integration Request</span>
-                                                <span className="text-[9px] text-zinc-500 font-mono">
+                                                <span className="text-[9px] text-theme-text-disabled font-mono">
                                                     {new Date(items.createdAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true })}
                                                 </span>
                                             </div>
-                                            <p className="text-xs font-medium text-zinc-300 leading-relaxed">
-                                                <span className="text-white font-bold">{notificationData?.senderName || "A team member"}</span> requested the team leader to connect the project <span className="text-amber-300 font-bold">"{notificationData?.projectName || "Untitled"}"</span> with a GitHub repository to enable issue tracking.
+                                            <p className="text-xs font-medium text-theme-text-secondary leading-relaxed">
+                                                <span className="text-theme-text-primary font-bold">{notificationData?.senderName || "A team member"}</span> requested the team leader to connect the project <span className="text-amber-300 font-bold">"{notificationData?.projectName || "Untitled"}"</span> with a GitHub repository to enable issue tracking.
                                             </p>
-                                            <div className="bg-[#000000] border border-white/[0.05] rounded-lg px-2.5 py-1.5 flex items-center justify-between text-[10px] text-zinc-500 font-mono">
+                                            <div className="bg-[#000000] border border-white/[0.05] rounded-lg px-2.5 py-1.5 flex items-center justify-between text-[10px] text-theme-text-disabled font-mono">
                                                 <span className="truncate">ID: {notificationData?.projectId}</span>
                                                 <button 
                                                     onClick={() => navigator.clipboard.writeText(notificationData?.projectId)}
-                                                    className="hover:text-white transition-colors"
+                                                    className="hover:text-theme-text-primary transition-colors"
                                                     type="button"
                                                 >
                                                     Copy
@@ -198,14 +198,14 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
                                                 <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border ${labelBgColor}`}>
                                                     {isVerification ? "Verification Result" : "Project Announcement"}
                                                 </span>
-                                                <span className="text-[9px] text-zinc-500 font-mono">
+                                                <span className="text-[9px] text-theme-text-disabled font-mono">
                                                     {new Date(items.createdAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true })}
                                                 </span>
                                             </div>
-                                            <p className="text-xs font-medium text-zinc-300 leading-relaxed">
-                                                <span className="text-white font-bold">{projectNotificationData?.title || (isVerification ? "Verification Completed" : "New Announcement")}</span> for <span className={`${highlightText} font-bold`}>"{projectNotificationData?.projectName || "Project"}"</span>.
+                                            <p className="text-xs font-medium text-theme-text-secondary leading-relaxed">
+                                                <span className="text-theme-text-primary font-bold">{projectNotificationData?.title || (isVerification ? "Verification Completed" : "New Announcement")}</span> for <span className={`${highlightText} font-bold`}>"{projectNotificationData?.projectName || "Project"}"</span>.
                                             </p>
-                                            <p className="text-[11px] text-zinc-400 leading-relaxed italic border-l-2 border-white/10 pl-2">
+                                            <p className="text-[11px] text-theme-text-muted leading-relaxed italic border-l-2 border-theme-border-primary/10 pl-2">
                                                 "{projectNotificationData?.message || "Check the project dashboard for details."}"
                                             </p>
                                         </div>
@@ -293,7 +293,7 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
                                 {(!prev ||
                                     new Date(prev.updatedAt).toDateString() !==
                                     new Date(items.updatedAt).toDateString()) && (
-                                        <div className="my-7 sm:my-15  flex justify-center text-xs font-poppins text-white/60 items-center bg-[#242424]  w-fit mx-auto px-2 py-1 rounded-lg">
+                                        <div className="my-7 sm:my-15  flex justify-center text-xs font-poppins text-theme-text-primary/60 items-center bg-[#242424]  w-fit mx-auto px-2 py-1 rounded-lg">
                                             {new Date(items.updatedAt).toLocaleDateString(
                                                 "en-US",
                                                 new Date(items.updatedAt).getFullYear() === new Date().getFullYear()
@@ -323,7 +323,7 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
                                                 setMsg: items
                                             });
                                         }}
-                                        className={`${messageTab.idx == idx ? "bg-white/5 absolute w-full inset-0 rounded-2xl" : "bg-transparent"} transition-all duration-300 w-full flex items-end gap-2 justify-start pl-2  ${marginClass}  relative`}>
+                                        className={`${messageTab.idx == idx ? "bg-theme-border-primary/5 absolute w-full inset-0 rounded-2xl" : "bg-transparent"} transition-all duration-300 w-full flex items-end gap-2 justify-start pl-2  ${marginClass}  relative`}>
 
 
                                         {/* Sender avatar */}
@@ -340,7 +340,7 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
                                         <div className="flex flex-col min-w-0 max-w-[80%] md:max-w-[65%] xl:max-w-[55%]">
                                             {/* Sender name */}
                                             {showName && senderName && (
-                                                <span className="text-[11px] font-semibold text-zinc-400 mb-0.5 ml-1 truncate">
+                                                <span className="text-[11px] font-semibold text-theme-text-muted mb-0.5 ml-1 truncate">
                                                     {senderName}
                                                 </span>
                                             )}
@@ -355,7 +355,7 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
 
 
                                                 <div
-                                                    className="w-full  mb-1 mt-4 rounded-xl border-l-4 border-blue-500 bg-black/80  px-3 py-2 cursor-pointer   transition-all duration-200"
+                                                    className="w-full  mb-1 mt-4 rounded-xl border-l-4 border-blue-500 bg-theme-bg-primary/80  px-3 py-2 cursor-pointer   transition-all duration-200"
                                                     onClick={() => {
                                                         // Scroll to original message
                                                         document
@@ -394,7 +394,7 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
 
                                                         {/* Preview */}
                                                         <div className="flex-1 overflow-hidden">
-                                                            <p className="text-lg font-semibold text-white truncate">
+                                                            <p className="text-lg font-semibold text-theme-text-primary truncate">
                                                                 {items.replyTo?.userId === user._id
                                                                     ? "You"
                                                                     : activeTeamId
@@ -476,7 +476,7 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
                                                 setMsg: items
                                             });
                                         }}
-                                        className={` ${messageTab.idx == idx ? "bg-white/5 absolute w-full inset-0 rounded-2xl" : "bg-transparent"} w-full flex flex-col items-end justify-end   ${marginClass}  relative`}>
+                                        className={` ${messageTab.idx == idx ? "bg-theme-border-primary/5 absolute w-full inset-0 rounded-2xl" : "bg-transparent"} w-full flex flex-col items-end justify-end   ${marginClass}  relative`}>
 
                                         <motion.div
 
@@ -491,7 +491,7 @@ xl:max-w-[55%] break-words [overflow-wrap:anywhere]   whitespace-pre-wrap overfl
 
 
                                                 <div
-                                                    className="w-full  mb-1 mt-4 rounded-xl border-l-4 border-blue-500 bg-black/80  px-3 py-2 cursor-pointer   transition-all duration-200"
+                                                    className="w-full  mb-1 mt-4 rounded-xl border-l-4 border-blue-500 bg-theme-bg-primary/80  px-3 py-2 cursor-pointer   transition-all duration-200"
                                                     onClick={() => {
                                                         // Scroll to original message
                                                         document
@@ -530,7 +530,7 @@ xl:max-w-[55%] break-words [overflow-wrap:anywhere]   whitespace-pre-wrap overfl
 
                                                         {/* Preview */}
                                                         <div className="flex-1 overflow-hidden">
-                                                            <p className="text-lg font-semibold text-white truncate">
+                                                            <p className="text-lg font-semibold text-theme-text-primary truncate">
                                                                 {items.replyTo?.userId === user._id
                                                                     ? "You"
                                                                     : activeTeamId
@@ -596,7 +596,7 @@ xl:max-w-[55%] break-words [overflow-wrap:anywhere]   whitespace-pre-wrap overfl
                                             }} className='w-full flex items-center justify-center '>
 
 
-                                                {<svg className={`cursor-pointer hover:bg-black/10 p-1 rounded-full transition-all duration-300 ${readMore.idx === idx && readMore.isOpen ? "" : "rotate-180"
+                                                {<svg className={`cursor-pointer hover:bg-theme-bg-primary/10 p-1 rounded-full transition-all duration-300 ${readMore.idx === idx && readMore.isOpen ? "" : "rotate-180"
                                                     }`} width="35" height="35" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <path d="M18 15L12 9L6 15" stroke="#7f7c7cff" strokeWidth="2" />
                                                 </svg>}

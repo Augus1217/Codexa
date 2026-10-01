@@ -92,7 +92,7 @@ export default function Sidebar({ topics = [], categories = null, activeTopic, o
       className="sticky top-20 hidden h-[85vh] w-64 shrink-0 overflow-y-auto pr-3 lg:block scrollbar-none"
     >
       <div className="mb-4 px-2 flex items-center justify-between">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-white/65 flex items-center gap-1.5">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-theme-text-primary/65 flex items-center gap-1.5">
           <Layers size={13} className="text-blue-400" />
           Table of Contents
         </p>
@@ -115,21 +115,21 @@ export default function Sidebar({ topics = [], categories = null, activeTopic, o
                   className={clsx(
                     "group flex items-center justify-between w-full rounded-lg px-2.5 py-2 text-left text-[13px] font-semibold transition-all duration-200 border",
                     hasActiveTopic
-                      ? "bg-blue-500/10 text-white border-blue-500/40 shadow-sm"
-                      : "bg-white/[0.02] text-white/80 hover:bg-white/[0.05] hover:text-white border-white/5"
+                      ? "bg-blue-500/10 text-theme-text-primary border-blue-500/40 shadow-sm"
+                      : "bg-white/[0.02] text-theme-text-primary/80 hover:bg-white/[0.05] hover:text-theme-text-primary border-white/5"
                   )}
                 >
                   <div className="flex items-center gap-2 truncate pr-2">
                     <motion.span
                       animate={{ rotate: isExpanded ? 90 : 0 }}
                       transition={{ duration: 0.2, ease: "easeInOut" }}
-                      className="text-white/40 group-hover:text-white/70 flex shrink-0"
+                      className="text-theme-text-primary/40 group-hover:text-theme-text-primary/70 flex shrink-0"
                     >
                       <ChevronRight size={14} />
                     </motion.span>
                     <span className="truncate">{category.title}</span>
                   </div>
-                  <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-mono text-white/60 shrink-0">
+                  <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-mono text-theme-text-primary/60 shrink-0">
                     {category.topics.length}
                   </span>
                 </button>
@@ -145,7 +145,7 @@ export default function Sidebar({ topics = [], categories = null, activeTopic, o
                       transition={{ duration: 0.25, ease: [0.04, 0.62, 0.23, 0.98] }}
                       className="overflow-hidden"
                     >
-                      <div className="ml-3 pl-2.5 border-l border-white/10 flex flex-col gap-0.5 my-1.5">
+                      <div className="ml-3 pl-2.5 border-l border-theme-border-primary/10 flex flex-col gap-0.5 my-1.5">
                         {category.topics.map((topic) => {
                           const isActive = activeTopic === topic.id;
                           const displayTitle = topic.shortTitle || topic.title;
@@ -159,7 +159,7 @@ export default function Sidebar({ topics = [], categories = null, activeTopic, o
                                 "group relative flex items-center justify-between rounded-md px-2.5 py-1.5 text-left text-[12px] transition-all duration-150",
                                 isActive
                                   ? "bg-blue-500/15 font-semibold text-blue-400 border-l-2 border-blue-500 pl-2"
-                                  : "text-white/60 hover:bg-white/[0.04] hover:text-white/90"
+                                  : "text-theme-text-primary/60 hover:bg-white/[0.04] hover:text-theme-text-primary/90"
                               )}
                             >
                               <span className="truncate pr-2">{displayTitle}</span>
@@ -188,7 +188,7 @@ export default function Sidebar({ topics = [], categories = null, activeTopic, o
                   "group relative flex items-center justify-between rounded-lg px-3 py-2 text-left text-[13px] transition-all duration-150",
                   isActive
                     ? "bg-blue-500/10 font-medium text-blue-500 border-l-2 border-blue-500 pl-2.5"
-                    : "text-white/50 hover:bg-white/[0.04] hover:text-white/85"
+                    : "text-theme-text-primary/50 hover:bg-white/[0.04] hover:text-theme-text-primary/85"
                 )}
               >
                 <span className="truncate pr-2">{topic.shortTitle || topic.title}</span>
@@ -198,7 +198,7 @@ export default function Sidebar({ topics = [], categories = null, activeTopic, o
                       "rounded px-1.5 py-0.5 text-[10px] font-mono transition-colors",
                       isActive
                         ? "bg-accent/20 text-accent font-semibold"
-                        : "bg-white/[0.04] text-white/30 group-hover:text-white/50"
+                        : "bg-white/[0.04] text-theme-text-primary/30 group-hover:text-theme-text-primary/50"
                     )}
                   >
                     {sectionCount}

@@ -430,7 +430,7 @@ const PasswordSecuritySettings = () => {
 
                 <div>
                     <div className="flex items-center justify-between mb-8 ml-10">
-                        <span className="text-white text-xl sm:text-2xl md:text-3xl font-extrabold flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" className='w-8 h-8 sm:w-10 sm:h-10' viewBox="0 0 24 24">
+                        <span className="text-theme-text-primary text-xl sm:text-2xl md:text-3xl font-extrabold flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" className='w-8 h-8 sm:w-10 sm:h-10' viewBox="0 0 24 24">
                             <path fill="#fff" d="M2 12c0-3.771 0-5.657 1.172-6.828S6.229 4 10 4h4c3.771 0 5.657 0 6.828 1.172S22 8.229 22 12s0 5.657-1.172 6.828S17.771 20 14 20h-4c-3.771 0-5.657 0-6.828-1.172S2 15.771 2 12" opacity="0.3" />
                             <path fill="#fff" d="M12.75 10a.75.75 0 0 0-1.5 0v.701l-.607-.35a.75.75 0 1 0-.75 1.298l.607.35l-.607.351a.75.75 0 1 0 .75 1.3l.607-.351V14a.75.75 0 1 0 1.5 0v-.7l.607.35a.75.75 0 0 0 .75-1.3L13.5 12l.607-.35a.75.75 0 0 0-.75-1.3l-.607.35zm-6.017-.75a.75.75 0 0 1 .75.75v.7l.606-.35a.75.75 0 0 1 .75 1.3l-.607.35l.607.35a.75.75 0 1 1-.75 1.3l-.606-.35v.7a.75.75 0 0 1-1.5 0v-.701l-.608.35a.75.75 0 0 1-.75-1.298L5.232 12l-.607-.35a.75.75 0 1 1 .75-1.3l.608.351V10a.75.75 0 0 1 .75-.75m11.285.75a.75.75 0 0 0-1.5 0v.701l-.607-.35a.75.75 0 1 0-.75 1.298l.607.35l-.607.351a.75.75 0 0 0 .75 1.3l.607-.351V14a.75.75 0 0 0 1.5 0v-.7l.607.35a.75.75 0 0 0 .75-1.3l-.607-.35l.607-.35a.75.75 0 1 0-.75-1.3l-.607.35z" />
                         </svg> Change Credentials</span>
@@ -438,24 +438,24 @@ const PasswordSecuritySettings = () => {
 
                     {allChanges.map((items) => (
                         <div key={items.index} className="flex flex-col justify-center ml-0 sm:ml-11 ">
-                            <span onClick={() => { setEditPrivateisOpen(true); setActiveIndex(items.index); closEverything() }} className="text-white/50 ">
-                                <div className="text-white flex items-center justify-between gap-3 mb-5 sm:mb-7 flex-wrap bg-base-100 rounded-3xl px-4 py-3 cursor-pointer border border-base-300 hover hover:bg-base-300 hover-border hover:border-white  group transition-all duration-300">
+                            <span onClick={() => { setEditPrivateisOpen(true); setActiveIndex(items.index); closEverything() }} className="text-theme-text-primary/50 ">
+                                <div className="text-theme-text-primary flex items-center justify-between gap-3 mb-5 sm:mb-7 flex-wrap bg-base-100 rounded-3xl px-4 py-3 cursor-pointer border border-base-300 hover hover:bg-base-300 hover-border hover:border-white  group transition-all duration-300">
 
                                     <div className="  text-lg sm:text-xl md:text-2xl flex items-center gap-5 font-extrabold px-4 py-3 ">
                                         {items.svg} {items.Tag}<svg className='group-hover:translate-x-5 transition-all duration-500 rotate-90' xmlns="http://www.w3.org/2000/svg" width={30} height={30} viewBox="0 0 20 20"><g fill="#fff" fillRule="evenodd" clipRule="evenodd"><g opacity={0.2}><path d="M6.848 9.794A1.5 1.5 0 0 1 7.04 7.68l4-3.333a1.5 1.5 0 0 1 1.92 2.304l-4 3.334a1.5 1.5 0 0 1-2.112-.192"></path><path d="M17.152 9.794a1.5 1.5 0 0 1-2.112.192l-4-3.334a1.5 1.5 0 1 1 1.92-2.304l4 3.333a1.5 1.5 0 0 1 .192 2.113"></path><path d="M12 6a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-3 0v-8A1.5 1.5 0 0 1 12 6"></path></g><path d="M5.616 8.653a.5.5 0 0 1 .064-.704l4-3.333a.5.5 0 1 1 .64.768l-4 3.333a.5.5 0 0 1-.704-.064"></path><path d="M14.384 8.653a.5.5 0 0 1-.704.064l-4-3.333a.5.5 0 1 1 .64-.768l4 3.333a.5.5 0 0 1 .064.704"></path><path d="M10 5a.5.5 0 0 1 .5.5V15a.5.5 0 0 1-1 0V5.5A.5.5 0 0 1 10 5"></path></g></svg>
                                     </div>
-                                    {(items.index === 5) && (<div className="text-white/50 bg-base-100 px-6 py-[5px] border border-white rounded-xl"><p className='text-white inline'>Username : </p>{user.username} </div>)}
-                                    {(items.index === 1) && (<div className="text-white/50 bg-base-100 px-6 py-[5px] border border-white rounded-xl"><div className='flex gap-2'><p className='text-white'> Gmail :</p>{user.gmail} <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M9 17.192V6.808L17.154 12z"></path></svg>
+                                    {(items.index === 5) && (<div className="text-theme-text-primary/50 bg-base-100 px-6 py-[5px] border border-white rounded-xl"><p className='text-theme-text-primary inline'>Username : </p>{user.username} </div>)}
+                                    {(items.index === 1) && (<div className="text-theme-text-primary/50 bg-base-100 px-6 py-[5px] border border-white rounded-xl"><div className='flex gap-2'><p className='text-theme-text-primary'> Gmail :</p>{user.gmail} <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M9 17.192V6.808L17.154 12z"></path></svg>
                                         {user.isVerified ? (
                                             <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" fillRule="evenodd" d="M13.11 13.5a1.71 1.71 0 0 0-2.22 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973a1.71 1.71 0 0 0 0 2.219a1.7 1.7 0 0 1 .403.973a1.71 1.71 0 0 0 1.57 1.57c.358.028.699.169.973.402a1.71 1.71 0 0 0 2.218 0a1.7 1.7 0 0 1 .973-.403a1.71 1.71 0 0 0 1.57-1.569c.028-.358.169-.7.402-.973a1.71 1.71 0 0 0 0-2.219a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403m.902 3.603a.75.75 0 1 0-1.024-1.097l-1.63 1.523l-.346-.323a.75.75 0 0 0-1.024 1.097l.857.8a.75.75 0 0 0 1.024 0z" clipRule="evenodd"></path><path fill="#fff" d="M2 12V8c0-2.828 0-4.243.879-5.121C3.757 2 5.172 2 8 2h8c2.828 0 4.243 0 5.121.879C22 3.757 22 5.172 22 8v4c0 2.828 0 4.243-.879 5.121c-.835.836-2.156.877-4.717.879a1.71 1.71 0 0 0-.35-1.555a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403a1.71 1.71 0 0 0-2.219 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973A1.71 1.71 0 0 0 7.595 18c-2.56-.002-3.88-.043-4.716-.879C2 16.243 2 14.828 2 12" opacity={0.25}></path><path fill="#fff" d="M8.25 6A.75.75 0 0 1 9 5.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 6M7 8.75a.75.75 0 0 0 0 1.5h10a.75.75 0 0 0 0-1.5z"></path></svg>
                                         ) : (
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="#fff" d="M14.5 2.5c0 1.5-1.5 6-1.5 6h-2S9.5 4 9.5 2.5a2.5 2.5 0 0 1 5 0M12 10c-1.1 0-2 .9-2 2s.9 2 2 2s2-.9 2-2s-.9-2-2-2m4.08-4.89c.18-.75.33-1.47.39-2.06A10 10 0 0 1 22 12c0 5.52-4.48 10-10 10S2 17.52 2 12c0-3.92 2.25-7.31 5.53-8.95c.07.59.21 1.32.39 2.06A8.03 8.03 0 0 0 4 12c0 4.42 3.58 8 8 8s8-3.58 8-8c0-2.93-1.58-5.49-3.92-6.89M18 12c0 3.31-2.69 6-6 6s-6-2.69-6-6c0-2 .98-3.77 2.48-4.86c.23.81.65 2.07.65 2.07C8.43 9.93 8 10.92 8 12c0 2.21 1.79 4 4 4s4-1.79 4-4c0-1.08-.43-2.07-1.13-2.79c0 0 .41-1.22.65-2.07A6 6 0 0 1 18 12" /></svg>)}</div></div>)}
-                                    {(items.index === 4) && (<div className="text-white/50 bg-base-100 px-6 py-[5px] border border-white rounded-xl"><div className='flex gap-2'><p className='text-white'> Gmail :</p>{user.gmail} <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M9 17.192V6.808L17.154 12z"></path></svg>
+                                    {(items.index === 4) && (<div className="text-theme-text-primary/50 bg-base-100 px-6 py-[5px] border border-white rounded-xl"><div className='flex gap-2'><p className='text-theme-text-primary'> Gmail :</p>{user.gmail} <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M9 17.192V6.808L17.154 12z"></path></svg>
                                         {user.isVerified ? (
                                             <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" fillRule="evenodd" d="M13.11 13.5a1.71 1.71 0 0 0-2.22 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973a1.71 1.71 0 0 0 0 2.219a1.7 1.7 0 0 1 .403.973a1.71 1.71 0 0 0 1.57 1.57c.358.028.699.169.973.402a1.71 1.71 0 0 0 2.218 0a1.7 1.7 0 0 1 .973-.403a1.71 1.71 0 0 0 1.57-1.569c.028-.358.169-.7.402-.973a1.71 1.71 0 0 0 0-2.219a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403m.902 3.603a.75.75 0 1 0-1.024-1.097l-1.63 1.523l-.346-.323a.75.75 0 0 0-1.024 1.097l.857.8a.75.75 0 0 0 1.024 0z" clipRule="evenodd"></path><path fill="#fff" d="M2 12V8c0-2.828 0-4.243.879-5.121C3.757 2 5.172 2 8 2h8c2.828 0 4.243 0 5.121.879C22 3.757 22 5.172 22 8v4c0 2.828 0 4.243-.879 5.121c-.835.836-2.156.877-4.717.879a1.71 1.71 0 0 0-.35-1.555a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403a1.71 1.71 0 0 0-2.219 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973A1.71 1.71 0 0 0 7.595 18c-2.56-.002-3.88-.043-4.716-.879C2 16.243 2 14.828 2 12" opacity={0.25}></path><path fill="#fff" d="M8.25 6A.75.75 0 0 1 9 5.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 6M7 8.75a.75.75 0 0 0 0 1.5h10a.75.75 0 0 0 0-1.5z"></path></svg>
                                         ) : (
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="#fff" d="M14.5 2.5c0 1.5-1.5 6-1.5 6h-2S9.5 4 9.5 2.5a2.5 2.5 0 0 1 5 0M12 10c-1.1 0-2 .9-2 2s.9 2 2 2s2-.9 2-2s-.9-2-2-2m4.08-4.89c.18-.75.33-1.47.39-2.06A10 10 0 0 1 22 12c0 5.52-4.48 10-10 10S2 17.52 2 12c0-3.92 2.25-7.31 5.53-8.95c.07.59.21 1.32.39 2.06A8.03 8.03 0 0 0 4 12c0 4.42 3.58 8 8 8s8-3.58 8-8c0-2.93-1.58-5.49-3.92-6.89M18 12c0 3.31-2.69 6-6 6s-6-2.69-6-6c0-2 .98-3.77 2.48-4.86c.23.81.65 2.07.65 2.07C8.43 9.93 8 10.92 8 12c0 2.21 1.79 4 4 4s4-1.79 4-4c0-1.08-.43-2.07-1.13-2.79c0 0 .41-1.22.65-2.07A6 6 0 0 1 18 12" /></svg>)}</div></div>)}
-                                    {((items.index === 2) || (items.index === 3)) && (<div className="text-white/50 bg-base-100 px-6 py-[5px] border border-white rounded-xl"><p className="text-white inline">Last updated on : </p>{user.dateOfPasswordChange
+                                    {((items.index === 2) || (items.index === 3)) && (<div className="text-theme-text-primary/50 bg-base-100 px-6 py-[5px] border border-white rounded-xl"><p className="text-theme-text-primary inline">Last updated on : </p>{user.dateOfPasswordChange
                                         ? new Date(user.dateOfPasswordChange).toLocaleString([], {
                                             dateStyle: "medium",
                                             timeStyle: "short"
@@ -471,7 +471,7 @@ const PasswordSecuritySettings = () => {
                 </div>
 
 
-                {editPrivate && (<div className="fixed inset-0 z-50 bg-black/70  flex justify-center items-center p-4 overflow-y-auto" onClick={() => { setEditPrivateisOpen(false); setError("") }}>
+                {editPrivate && (<div className="fixed inset-0 z-50 bg-theme-bg-primary/70  flex justify-center items-center p-4 overflow-y-auto" onClick={() => { setEditPrivateisOpen(false); setError("") }}>
 
                     {/* CARD */}
                     <div className="w-full max-w-[440px] rounded-3xl overflow-hidden bg-base-200 " onClick={(e) => e.stopPropagation()} >
@@ -492,7 +492,7 @@ const PasswordSecuritySettings = () => {
                             </div>
 
 
-                            <div onClick={() => { setEditPrivateisOpen(false); setError("") }} className='hover:bg-black/20 transition-all duration-300 cursor-pointer rounded-full p-1'>
+                            <div onClick={() => { setEditPrivateisOpen(false); setError("") }} className='hover:bg-theme-bg-primary/20 transition-all duration-300 cursor-pointer rounded-full p-1'>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
                                     <path fill="#000" d="m12 13.4l-4.9 4.9q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7l4.9-4.9l-4.9-4.9q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l4.9 4.9l4.9-4.9q.275-.275.7-.275t.7.275t.275.7t-.275.7L13.4 12l4.9 4.9q.275.275.275.7t-.275.7t-.7.275t-.7-.275z"></path>
                                 </svg>
@@ -510,18 +510,18 @@ const PasswordSecuritySettings = () => {
                                     {!isVerified && !otpSentEmail && (
 
                                         <div >
-                                            <div className="flex flex-col items-start gap-2 text-sm text-white/60 mb-4">
+                                            <div className="flex flex-col items-start gap-2 text-sm text-theme-text-primary/60 mb-4">
 
                                                 <span >
                                                     A one-time verification code will be sent to your email,
-                                                    <span className='text-white/80 bg-white/10 px-3 flex items-center justify-center w-fit rounded-md mt-1'>  {user.gmail} </span>
+                                                    <span className='text-theme-text-primary/80 bg-white/10 px-3 flex items-center justify-center w-fit rounded-md mt-1'>  {user.gmail} </span>
                                                 </span>
                                                 <span className='mt-1'>
                                                     Enter the code to verify your identity and continue.
 
                                                 </span>
                                             </div>
-                                            <button className="w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100  transition-all duration-300 flex justify-center items-center gap-4 text-white/70 hover:text-white/90" onClick={sendVerificationEmail}>
+                                            <button className="w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100  transition-all duration-300 flex justify-center items-center gap-4 text-theme-text-primary/70 hover:text-theme-text-primary/90" onClick={sendVerificationEmail}>
                                                 {isSending ? (
                                                     <div className='flex gap-3 justify-center items-center'>
 
@@ -553,16 +553,16 @@ const PasswordSecuritySettings = () => {
                                                         value={digit}
                                                         onChange={(e) => handleChange(e.target.value, index)}
                                                         onKeyDown={(e) => handleKeyDown(e, index)}
-                                                        className="w-12 h-14 sm:w-14 sm:h-16 rounded-xl border border-white/20 bg-base-100 text-center text-xl font-semibold text-white outline-none transition-all duration-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"
+                                                        className="w-12 h-14 sm:w-14 sm:h-16 rounded-xl border border-white/20 bg-base-100 text-center text-xl font-semibold text-theme-text-primary outline-none transition-all duration-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"
                                                     />
                                                 ))}
                                             </div>
 
                                             <button
-                                                className="flex text-white/50 hover:text-white/90 justify-center items-center gap-2 w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100  transition-all duration-300 text-white"
+                                                className="flex text-theme-text-primary/50 hover:text-theme-text-primary/90 justify-center items-center gap-2 w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100  transition-all duration-300 text-theme-text-primary"
                                                 onClick={verifyOTP}
                                             >
-                                                {isSending ? (<><span className="text-white/50 flex gap-2 justify-center items-center">Verifying  OTP</span><svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity={0.25}></path><path fill="#fff" d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg></>) :
+                                                {isSending ? (<><span className="text-theme-text-primary/50 flex gap-2 justify-center items-center">Verifying  OTP</span><svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity={0.25}></path><path fill="#fff" d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg></>) :
                                                     (<>
                                                         <span className=" flex gap-2 justify-center items-center">Verify OTP </span></>)}
                                             </button>
@@ -573,7 +573,7 @@ const PasswordSecuritySettings = () => {
                                             < div >
                                                 <svg xmlns="http://www.w3.org/2000/svg" className="w-24 h-24 sm:w-32 sm:h-32" viewBox="0 0 24 24"><path fill="#fff" fillRule="evenodd" d="M13.11 13.5a1.71 1.71 0 0 0-2.22 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973a1.71 1.71 0 0 0 0 2.219a1.7 1.7 0 0 1 .403.973a1.71 1.71 0 0 0 1.57 1.57c.358.028.699.169.973.402a1.71 1.71 0 0 0 2.218 0a1.7 1.7 0 0 1 .973-.403a1.71 1.71 0 0 0 1.57-1.569c.028-.358.169-.7.402-.973a1.71 1.71 0 0 0 0-2.219a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403m.902 3.603a.75.75 0 1 0-1.024-1.097l-1.63 1.523l-.346-.323a.75.75 0 0 0-1.024 1.097l.857.8a.75.75 0 0 0 1.024 0z" clipRule="evenodd" /><path fill="#fff" d="M2 12V8c0-2.828 0-4.243.879-5.121C3.757 2 5.172 2 8 2h8c2.828 0 4.243 0 5.121.879C22 3.757 22 5.172 22 8v4c0 2.828 0 4.243-.879 5.121c-.835.836-2.156.877-4.717.879a1.71 1.71 0 0 0-.35-1.555a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403a1.71 1.71 0 0 0-2.219 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973A1.71 1.71 0 0 0 7.595 18c-2.56-.002-3.88-.043-4.716-.879C2 16.243 2 14.828 2 12" opacity="0.3" /><path fill="#fff" d="M8.25 6A.75.75 0 0 1 9 5.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 6M7 8.75a.75.75 0 0 0 0 1.5h10a.75.75 0 0 0 0-1.5z" /></svg>
                                             </div>
-                                            <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-white">
+                                            <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-theme-text-primary">
                                                 Email Verified
                                             </h2>
                                         </div>
@@ -594,10 +594,10 @@ const PasswordSecuritySettings = () => {
                                     < div >
                                         <svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 24 24"><path fill="#15ff00ff" fillRule="evenodd" d="M13.11 13.5a1.71 1.71 0 0 0-2.22 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973a1.71 1.71 0 0 0 0 2.219a1.7 1.7 0 0 1 .403.973a1.71 1.71 0 0 0 1.57 1.57c.358.028.699.169.973.402a1.71 1.71 0 0 0 2.218 0a1.7 1.7 0 0 1 .973-.403a1.71 1.71 0 0 0 1.57-1.569c.028-.358.169-.7.402-.973a1.71 1.71 0 0 0 0-2.219a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403m.902 3.603a.75.75 0 1 0-1.024-1.097l-1.63 1.523l-.346-.323a.75.75 0 0 0-1.024 1.097l.857.8a.75.75 0 0 0 1.024 0z" clipRule="evenodd" /><path fill="#15ff00ff" d="M2 12V8c0-2.828 0-4.243.879-5.121C3.757 2 5.172 2 8 2h8c2.828 0 4.243 0 5.121.879C22 3.757 22 5.172 22 8v4c0 2.828 0 4.243-.879 5.121c-.835.836-2.156.877-4.717.879a1.71 1.71 0 0 0-.35-1.555a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403a1.71 1.71 0 0 0-2.219 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973A1.71 1.71 0 0 0 7.595 18c-2.56-.002-3.88-.043-4.716-.879C2 16.243 2 14.828 2 12" opacity="0.3" /><path fill="#15ff00ff" d="M8.25 6A.75.75 0 0 1 9 5.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 6M7 8.75a.75.75 0 0 0 0 1.5h10a.75.75 0 0 0 0-1.5z" /></svg>
                                     </div>
-                                    <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-white">
+                                    <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-theme-text-primary">
                                         Verified
                                     </h2>
-                                    <p className="text-sm sm:text-base text-white/50">You have sucessfully verified account</p>
+                                    <p className="text-sm sm:text-base text-theme-text-primary/50">You have sucessfully verified account</p>
 
                                 </div>
                             ))
@@ -609,20 +609,20 @@ const PasswordSecuritySettings = () => {
                                     {!isVerified2 && !otpSentForgot && (
 
                                         <div >
-                                            <div className="flex flex-col items-start gap-2 text-sm text-white/60 mb-4">
+                                            <div className="flex flex-col items-start gap-2 text-sm text-theme-text-primary/60 mb-4">
 
                                                 <span >
                                                     A one-time verification code will be sent to your email,
-                                                    <span className='text-white/80 bg-white/10 px-3 flex items-center justify-center w-fit rounded-md mt-1'>  {user.gmail} </span>
+                                                    <span className='text-theme-text-primary/80 bg-white/10 px-3 flex items-center justify-center w-fit rounded-md mt-1'>  {user.gmail} </span>
                                                 </span>
                                                 <span className='mt-1'>
                                                     Enter the code to verify your identity and continue.
 
                                                 </span>
                                             </div>
-                                            <button className="text-white/60 hover:text-white/90 w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 transition-all duration-300 flex justify-center items-center gap-4" onClick={sendForgotPassEmail}>
+                                            <button className="text-theme-text-primary/60 hover:text-theme-text-primary/90 w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 transition-all duration-300 flex justify-center items-center gap-4" onClick={sendForgotPassEmail}>
                                                 {isSending ? (
-                                                    <div className="flex gap-2 justify-center items-center text-white/50">
+                                                    <div className="flex gap-2 justify-center items-center text-theme-text-primary/50">
                                                         <div className="flex items-end gap-1">
                                                             <span className="w-2 h-2 rounded-full bg-gray-500 animate-bounce [animation-delay:0ms]" />
                                                             <span className="w-2 h-2 rounded-full bg-gray-500 animate-bounce [animation-delay:200ms]" />
@@ -641,16 +641,16 @@ const PasswordSecuritySettings = () => {
                                         <div className=" flex flex-col gap-5">
                                             <input
                                                 placeholder="Enter the OTP sent by ASTRA"
-                                                className="focus:placeholder:text-white-content w-full text-center py-2.5 sm:py-3 px-4 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none focus:placeholder:text-white-content placeholder:text-neutral text-white" type="number"
+                                                className="focus:placeholder:text-theme-text-primary-content w-full text-center py-2.5 sm:py-3 px-4 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none focus:placeholder:text-theme-text-primary-content placeholder:text-neutral text-theme-text-primary" type="number"
                                                 value={newOTP}
                                                 onChange={(e) => setOTP(e.target.value.trim())} />
                                             <button
-                                                className="flex justify-center items-center gap-2 w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 focus:border-white outline-none transition-all duration-300 text-white"
+                                                className="flex justify-center items-center gap-2 w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 focus:border-white outline-none transition-all duration-300 text-theme-text-primary"
                                                 onClick={verifyForgotPassOTP}
                                             >
                                                 {isSending ? (
-                                                    <span className="text-white/50 flex gap-2 justify-center items-center">Verifying  OTP<svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity={0.25}></path><path fill="#fff" d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg></span>
-                                                ) : (<span className="text-white/50 flex gap-2 justify-center items-center">Verify OTP <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}><path d="M7.51 14.353V6.096c0-.821.609-1.59 1.432-1.59s1.577.653 1.577 1.474v4.281m0 0l-.009 1.176m.009-1.176c.562-2.117 3.152-1.305 2.994.356c-.003.03 0 .738 0 .738m0 0v1.14m0-1.14c.283-1.91 3.422-1.963 3.022.95m0 0l-.023.688m.023-.688c.469-2.01 3.035-1.577 2.967.276v3.687c-.003 1.576-.311 2.33-1.125 3.279c-.16.186-.316.379-.432.595c-.428.793-.232 1.01-.303 1.85M7.51 10.414c-1.32 1.194-2.209 2.284-2.475 2.61c-.89 1.351-.663 2.237.601 4.04c.941 1.34 1.806 2.304 1.872 2.38c.673.76.614 1.263.614 2.558"></path><path d="M13.034 6c0-2.21-1.795-4-4.01-4a4.005 4.005 0 0 0-4.008 4"></path></g></svg></span>
+                                                    <span className="text-theme-text-primary/50 flex gap-2 justify-center items-center">Verifying  OTP<svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity={0.25}></path><path fill="#fff" d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg></span>
+                                                ) : (<span className="text-theme-text-primary/50 flex gap-2 justify-center items-center">Verify OTP <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}><path d="M7.51 14.353V6.096c0-.821.609-1.59 1.432-1.59s1.577.653 1.577 1.474v4.281m0 0l-.009 1.176m.009-1.176c.562-2.117 3.152-1.305 2.994.356c-.003.03 0 .738 0 .738m0 0v1.14m0-1.14c.283-1.91 3.422-1.963 3.022.95m0 0l-.023.688m.023-.688c.469-2.01 3.035-1.577 2.967.276v3.687c-.003 1.576-.311 2.33-1.125 3.279c-.16.186-.316.379-.432.595c-.428.793-.232 1.01-.303 1.85M7.51 10.414c-1.32 1.194-2.209 2.284-2.475 2.61c-.89 1.351-.663 2.237.601 4.04c.941 1.34 1.806 2.304 1.872 2.38c.673.76.614 1.263.614 2.558"></path><path d="M13.034 6c0-2.21-1.795-4-4.01-4a4.005 4.005 0 0 0-4.008 4"></path></g></svg></span>
                                                 )}
 
                                             </button>
@@ -658,8 +658,8 @@ const PasswordSecuritySettings = () => {
                                             <div className='w-full border border-white/50 bg-[#370a0020] rounded-2xl p-4 flex gap-3 items-start  transition-all duration-300 hover:bg-[#370a0040] hover:border-white'>
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" className="shrink-0 mt-0.5 animate-pulse"><path fill="#fff" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" /></svg>
                                                 <div className="flex flex-col gap-1">
-                                                    <div className="font-bold text-white text-sm tracking-widest uppercase">Note</div>
-                                                    <div className="text-neutral text-xs sm:text-sm leading-relaxed">If you want to resend the OTP, kindly cancel this request and <span className='text-white font-semibold'>send OTP again</span>.</div>
+                                                    <div className="font-bold text-theme-text-primary text-sm tracking-widest uppercase">Note</div>
+                                                    <div className="text-neutral text-xs sm:text-sm leading-relaxed">If you want to resend the OTP, kindly cancel this request and <span className='text-theme-text-primary font-semibold'>send OTP again</span>.</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -669,7 +669,7 @@ const PasswordSecuritySettings = () => {
 
                                             <input
                                                 placeholder="Enter the new password"
-                                                className="focus:placeholder:text-white-content w-full text-center py-2.5 sm:py-3 px-4 pr-12 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none placeholder:text-neutral text-white"
+                                                className="focus:placeholder:text-theme-text-primary-content w-full text-center py-2.5 sm:py-3 px-4 pr-12 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none placeholder:text-neutral text-theme-text-primary"
                                                 type={showNewPass1 ? "text" : "password"}
                                                 value={newPaass1}
                                                 onChange={(e) => setNewPaass1(e.target.value.trim())}
@@ -688,16 +688,16 @@ const PasswordSecuritySettings = () => {
 
                                         </div>
                                         <button
-                                            className="flex justify-center items-center gap-2 w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 focus:border-white outline-none transition-all duration-300 text-white"
+                                            className="flex justify-center items-center gap-2 w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 focus:border-white outline-none transition-all duration-300 text-theme-text-primary"
                                             onClick={() => { newForgotPassChange(); setShowNewPass1(prev => !prev); }}
                                         >
-                                            {isSending ? (<div><span className="text-white/50 flex gap-2 justify-center items-center">Setting up your account <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity={0.25}></path><path fill="#fff" d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg></span></div>) : "Confirm New Password"}
+                                            {isSending ? (<div><span className="text-theme-text-primary/50 flex gap-2 justify-center items-center">Setting up your account <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity={0.25}></path><path fill="#fff" d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg></span></div>) : "Confirm New Password"}
                                         </button>
                                         <div className='w-full border border-white/50 bg-[#370a0020] rounded-2xl p-4 flex gap-3 items-start  transition-all duration-300 hover:bg-[#370a0040] hover:border-white'>
                                             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" className="shrink-0 mt-0.5 animate-pulse"><path fill="#fff" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" /></svg>
                                             <div className="flex flex-col gap-1">
-                                                <div className="font-bold text-white text-sm tracking-widest uppercase">Note</div>
-                                                <div className="text-neutral text-xs sm:text-sm leading-relaxed">If you want to resend the OTP, kindly cancel this request and <span className='text-white font-semibold'>send OTP again</span>.</div>
+                                                <div className="font-bold text-theme-text-primary text-sm tracking-widest uppercase">Note</div>
+                                                <div className="text-neutral text-xs sm:text-sm leading-relaxed">If you want to resend the OTP, kindly cancel this request and <span className='text-theme-text-primary font-semibold'>send OTP again</span>.</div>
                                             </div>
                                         </div>
                                     </div>)}
@@ -716,7 +716,7 @@ const PasswordSecuritySettings = () => {
                                             < div >
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 24 24"><path fill="#fff" fillRule="evenodd" d="M13.11 13.5a1.71 1.71 0 0 0-2.22 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973a1.71 1.71 0 0 0 0 2.219a1.7 1.7 0 0 1 .403.973a1.71 1.71 0 0 0 1.57 1.57c.358.028.699.169.973.402a1.71 1.71 0 0 0 2.218 0a1.7 1.7 0 0 1 .973-.403a1.71 1.71 0 0 0 1.57-1.569c.028-.358.169-.7.402-.973a1.71 1.71 0 0 0 0-2.219a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403m.902 3.603a.75.75 0 1 0-1.024-1.097l-1.63 1.523l-.346-.323a.75.75 0 0 0-1.024 1.097l.857.8a.75.75 0 0 0 1.024 0z" clipRule="evenodd" /><path fill="#fff" d="M2 12V8c0-2.828 0-4.243.879-5.121C3.757 2 5.172 2 8 2h8c2.828 0 4.243 0 5.121.879C22 3.757 22 5.172 22 8v4c0 2.828 0 4.243-.879 5.121c-.835.836-2.156.877-4.717.879a1.71 1.71 0 0 0-.35-1.555a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403a1.71 1.71 0 0 0-2.219 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973A1.71 1.71 0 0 0 7.595 18c-2.56-.002-3.88-.043-4.716-.879C2 16.243 2 14.828 2 12" opacity="0.3" /><path fill="#fff" d="M8.25 6A.75.75 0 0 1 9 5.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 6M7 8.75a.75.75 0 0 0 0 1.5h10a.75.75 0 0 0 0-1.5z" /></svg>
                                             </div>
-                                            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-white">
+                                            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-theme-text-primary">
                                                 Password has been changed
                                             </h2>
                                         </div>
@@ -732,7 +732,7 @@ const PasswordSecuritySettings = () => {
                                     {!isVerified4 && (<div className='flex flex-col gap-3'>
                                         <input
                                             placeholder="Old Password"
-                                            className="focus:placeholder:text-white-content w-full text-center py-2.5 sm:py-3 px-4 pr-12 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none placeholder:text-neutral text-white"
+                                            className="focus:placeholder:text-theme-text-primary-content w-full text-center py-2.5 sm:py-3 px-4 pr-12 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none placeholder:text-neutral text-theme-text-primary"
 
                                             value={oldPass}
                                             onChange={(e) => setOldPass(e.target.value.trim())}
@@ -740,12 +740,12 @@ const PasswordSecuritySettings = () => {
 
                                         <input
                                             placeholder="New Password"
-                                            className="focus:placeholder:text-white-content w-full text-center py-2.5 sm:py-3 px-4 pr-12 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none placeholder:text-neutral text-white"
+                                            className="focus:placeholder:text-theme-text-primary-content w-full text-center py-2.5 sm:py-3 px-4 pr-12 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none placeholder:text-neutral text-theme-text-primary"
                                             value={newPaass2}
                                             onChange={(e) => setNewPaass2(e.target.value.trim())}
                                         />
                                         <button
-                                            className="flex justify-center items-center gap-2 w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 focus:border-white outline-none transition-all duration-300 text-white"
+                                            className="flex justify-center items-center gap-2 w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 focus:border-white outline-none transition-all duration-300 text-theme-text-primary"
                                             onClick={newRenewPassChange}
 
                                         >
@@ -774,7 +774,7 @@ const PasswordSecuritySettings = () => {
                                             < div >
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 24 24"><path fill="#fff" fillRule="evenodd" d="M13.11 13.5a1.71 1.71 0 0 0-2.22 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973a1.71 1.71 0 0 0 0 2.219a1.7 1.7 0 0 1 .403.973a1.71 1.71 0 0 0 1.57 1.57c.358.028.699.169.973.402a1.71 1.71 0 0 0 2.218 0a1.7 1.7 0 0 1 .973-.403a1.71 1.71 0 0 0 1.57-1.569c.028-.358.169-.7.402-.973a1.71 1.71 0 0 0 0-2.219a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403m.902 3.603a.75.75 0 1 0-1.024-1.097l-1.63 1.523l-.346-.323a.75.75 0 0 0-1.024 1.097l.857.8a.75.75 0 0 0 1.024 0z" clipRule="evenodd" /><path fill="#fff" d="M2 12V8c0-2.828 0-4.243.879-5.121C3.757 2 5.172 2 8 2h8c2.828 0 4.243 0 5.121.879C22 3.757 22 5.172 22 8v4c0 2.828 0 4.243-.879 5.121c-.835.836-2.156.877-4.717.879a1.71 1.71 0 0 0-.35-1.555a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403a1.71 1.71 0 0 0-2.219 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973A1.71 1.71 0 0 0 7.595 18c-2.56-.002-3.88-.043-4.716-.879C2 16.243 2 14.828 2 12" opacity="0.3" /><path fill="#fff" d="M8.25 6A.75.75 0 0 1 9 5.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 6M7 8.75a.75.75 0 0 0 0 1.5h10a.75.75 0 0 0 0-1.5z" /></svg>
                                             </div>
-                                            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-white">
+                                            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-theme-text-primary">
                                                 Password has been changed
                                             </h2>
                                         </div>
@@ -786,8 +786,8 @@ const PasswordSecuritySettings = () => {
                                 <div>
                                     {(!otpSentEmail1 && !show1) && (
 
-                                        <button className="text-white w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 border border-white transition-all duration-300 flex justify-center items-center gap-4" onClick={sendVerificationEmailForGmailChange}>
-                                            {isSending1 ? (<div className="flex gap-2 justify-center items-center text-white/50"> Sending Verification OTP<svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity={0.25}></path><path fill="#fff" d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg></div>) : (<div className="flex gap-2 justify-center items-center text-white/50">
+                                        <button className="text-theme-text-primary w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 border border-white transition-all duration-300 flex justify-center items-center gap-4" onClick={sendVerificationEmailForGmailChange}>
+                                            {isSending1 ? (<div className="flex gap-2 justify-center items-center text-theme-text-primary/50"> Sending Verification OTP<svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity={0.25}></path><path fill="#fff" d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg></div>) : (<div className="flex gap-2 justify-center items-center text-theme-text-primary/50">
                                                 Send Verification OTP <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}><path d="M7.51 14.353V6.096c0-.821.609-1.59 1.432-1.59s1.577.653 1.577 1.474v4.281m0 0l-.009 1.176m.009-1.176c.562-2.117 3.152-1.305 2.994.356c-.003.03 0 .738 0 .738m0 0v1.14m0-1.14c.283-1.91 3.422-1.963 3.022.95m0 0l-.023.688m.023-.688c.469-2.01 3.035-1.577 2.967.276v3.687c-.003 1.576-.311 2.33-1.125 3.279c-.16.186-.316.379-.432.595c-.428.793-.232 1.01-.303 1.85M7.51 10.414c-1.32 1.194-2.209 2.284-2.475 2.61c-.89 1.351-.663 2.237.601 4.04c.941 1.34 1.806 2.304 1.872 2.38c.673.76.614 1.263.614 2.558"></path><path d="M13.034 6c0-2.21-1.795-4-4.01-4a4.005 4.005 0 0 0-4.008 4"></path></g></svg></div>
                                             )}
                                         </button>
@@ -796,29 +796,29 @@ const PasswordSecuritySettings = () => {
                                         <div className=" flex flex-col gap-5">
                                             <input
                                                 placeholder="Enter the OTP sent by ASTRA"
-                                                className="focus:placeholder:text-white-content w-full text-center py-2.5 sm:py-3 px-4 pr-12 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none placeholder:text-neutral text-white"
+                                                className="focus:placeholder:text-theme-text-primary-content w-full text-center py-2.5 sm:py-3 px-4 pr-12 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none placeholder:text-neutral text-theme-text-primary"
                                                 type="number"
                                                 value={newOTP}
                                                 onChange={(e) => setOTP(e.target.value.trim())} />
                                             <input
                                                 placeholder="Hey NOVA here ! Enter new GmailID"
-                                                className="focus:placeholder:text-white-content w-full text-center py-2.5 sm:py-3 px-4 pr-12 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none placeholder:text-neutral text-white"
+                                                className="focus:placeholder:text-theme-text-primary-content w-full text-center py-2.5 sm:py-3 px-4 pr-12 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none placeholder:text-neutral text-theme-text-primary"
                                                 value={newGmail}
                                                 onChange={(e) => setNewGmailId(e.target.value.trim())} />
 
                                             <button
-                                                className="text-white w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 border border-white transition-all duration-300 flex justify-center items-center gap-4"
+                                                className="text-theme-text-primary w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 border border-white transition-all duration-300 flex justify-center items-center gap-4"
                                                 onClick={patchiandOtpForGmailChange}
                                             >
-                                                {isUpdating ? (<div className="flex gap-2 justify-center items-center text-white/50"> Updating Gmail<svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity={0.25}></path><path fill="#fff" d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg></div>) : (<div className="flex gap-2 justify-center items-center text-white/50">
+                                                {isUpdating ? (<div className="flex gap-2 justify-center items-center text-theme-text-primary/50"> Updating Gmail<svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity={0.25}></path><path fill="#fff" d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg></div>) : (<div className="flex gap-2 justify-center items-center text-theme-text-primary/50">
                                                     Update Gmail <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}><path d="M7.51 14.353V6.096c0-.821.609-1.59 1.432-1.59s1.577.653 1.577 1.474v4.281m0 0l-.009 1.176m.009-1.176c.562-2.117 3.152-1.305 2.994.356c-.003.03 0 .738 0 .738m0 0v1.14m0-1.14c.283-1.91 3.422-1.963 3.022.95m0 0l-.023.688m.023-.688c.469-2.01 3.035-1.577 2.967.276v3.687c-.003 1.576-.311 2.33-1.125 3.279c-.16.186-.316.379-.432.595c-.428.793-.232 1.01-.303 1.85M7.51 10.414c-1.32 1.194-2.209 2.284-2.475 2.61c-.89 1.351-.663 2.237.601 4.04c.941 1.34 1.806 2.304 1.872 2.38c.673.76.614 1.263.614 2.558"></path><path d="M13.034 6c0-2.21-1.795-4-4.01-4a4.005 4.005 0 0 0-4.008 4"></path></g></svg></div>
                                                 )}
                                             </button>
                                             <div className='w-full border border-white/50 bg-[#370a0020] rounded-2xl p-4 flex gap-3 items-start  transition-all duration-300 hover:bg-[#370a0040] hover:border-white'>
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" className="shrink-0 mt-0.5 animate-pulse"><path fill="#fff" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" /></svg>
                                                 <div className="flex flex-col gap-1">
-                                                    <div className="font-bold text-white text-sm tracking-widest uppercase">Note</div>
-                                                    <div className="text-neutral text-xs sm:text-sm leading-relaxed">If you want to resend the OTP, kindly cancel this request and <span className='text-white font-semibold'>send OTP again</span>.</div>
+                                                    <div className="font-bold text-theme-text-primary text-sm tracking-widest uppercase">Note</div>
+                                                    <div className="text-neutral text-xs sm:text-sm leading-relaxed">If you want to resend the OTP, kindly cancel this request and <span className='text-theme-text-primary font-semibold'>send OTP again</span>.</div>
                                                 </div>
                                             </div>
                                             {errrorInVerification && (<div className="space-y-2 mt-5">
@@ -840,7 +840,7 @@ const PasswordSecuritySettings = () => {
                                             < div >
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 24 24"><path fill="#fff" fillRule="evenodd" d="M13.11 13.5a1.71 1.71 0 0 0-2.22 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973a1.71 1.71 0 0 0 0 2.219a1.7 1.7 0 0 1 .403.973a1.71 1.71 0 0 0 1.57 1.57c.358.028.699.169.973.402a1.71 1.71 0 0 0 2.218 0a1.7 1.7 0 0 1 .973-.403a1.71 1.71 0 0 0 1.57-1.569c.028-.358.169-.7.402-.973a1.71 1.71 0 0 0 0-2.219a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403m.902 3.603a.75.75 0 1 0-1.024-1.097l-1.63 1.523l-.346-.323a.75.75 0 0 0-1.024 1.097l.857.8a.75.75 0 0 0 1.024 0z" clipRule="evenodd" /><path fill="#fff" d="M2 12V8c0-2.828 0-4.243.879-5.121C3.757 2 5.172 2 8 2h8c2.828 0 4.243 0 5.121.879C22 3.757 22 5.172 22 8v4c0 2.828 0 4.243-.879 5.121c-.835.836-2.156.877-4.717.879a1.71 1.71 0 0 0-.35-1.555a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403a1.71 1.71 0 0 0-2.219 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973A1.71 1.71 0 0 0 7.595 18c-2.56-.002-3.88-.043-4.716-.879C2 16.243 2 14.828 2 12" opacity="0.3" /><path fill="#fff" d="M8.25 6A.75.75 0 0 1 9 5.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 6M7 8.75a.75.75 0 0 0 0 1.5h10a.75.75 0 0 0 0-1.5z" /></svg>
                                             </div>
-                                            <h2 className="text-4xl font-semibold text-white">
+                                            <h2 className="text-4xl font-semibold text-theme-text-primary">
                                                 GmailID Updated
                                             </h2>
                                         </div>
@@ -863,8 +863,8 @@ const PasswordSecuritySettings = () => {
 
                                 <div>{!otpSentEmail1 && (
 
-                                    <button className="text-white w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 border border-white transition-all duration-300 flex justify-center items-center gap-4" onClick={sendVerificationEmailForGmailChange}>
-                                        {isSending1 ? (<div className="flex gap-2 justify-center items-center text-white/50"> Sending Verification OTP<svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity={0.25}></path><path fill="#fff" d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg></div>) : (<div className="flex gap-2 justify-center items-center text-white/50">
+                                    <button className="text-theme-text-primary w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 border border-white transition-all duration-300 flex justify-center items-center gap-4" onClick={sendVerificationEmailForGmailChange}>
+                                        {isSending1 ? (<div className="flex gap-2 justify-center items-center text-theme-text-primary/50"> Sending Verification OTP<svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="#fff" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity={0.25}></path><path fill="#fff" d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg></div>) : (<div className="flex gap-2 justify-center items-center text-theme-text-primary/50">
                                             Send Verification OTP <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}><path d="M7.51 14.353V6.096c0-.821.609-1.59 1.432-1.59s1.577.653 1.577 1.474v4.281m0 0l-.009 1.176m.009-1.176c.562-2.117 3.152-1.305 2.994.356c-.003.03 0 .738 0 .738m0 0v1.14m0-1.14c.283-1.91 3.422-1.963 3.022.95m0 0l-.023.688m.023-.688c.469-2.01 3.035-1.577 2.967.276v3.687c-.003 1.576-.311 2.33-1.125 3.279c-.16.186-.316.379-.432.595c-.428.793-.232 1.01-.303 1.85M7.51 10.414c-1.32 1.194-2.209 2.284-2.475 2.61c-.89 1.351-.663 2.237.601 4.04c.941 1.34 1.806 2.304 1.872 2.38c.673.76.614 1.263.614 2.558"></path><path d="M13.034 6c0-2.21-1.795-4-4.01-4a4.005 4.005 0 0 0-4.008 4"></path></g></svg></div>
                                         )}
                                     </button>
@@ -873,18 +873,18 @@ const PasswordSecuritySettings = () => {
                                         <div className=" flex flex-col gap-5">
                                             <input
                                                 placeholder="Enter the OTP sent by ASTRA"
-                                                className="focus:placeholder:text-white-content w-full text-center py-2.5 sm:py-3 px-4 pr-12 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none placeholder:text-neutral text-white"
+                                                className="focus:placeholder:text-theme-text-primary-content w-full text-center py-2.5 sm:py-3 px-4 pr-12 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none placeholder:text-neutral text-theme-text-primary"
                                                 value={newOTP}
                                                 type="number"
                                                 onChange={(e) => setOTP(e.target.value.trim())} />
                                             <input
                                                 placeholder="Hey NOVA here ! Enter new Username"
 
-                                                className="focus:placeholder:text-white-content w-full text-center py-2.5 sm:py-3 px-4 pr-12 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none placeholder:text-neutral text-white"
+                                                className="focus:placeholder:text-theme-text-primary-content w-full text-center py-2.5 sm:py-3 px-4 pr-12 text-sm sm:text-base rounded-xl bg-base-100 border border-white/50 outline-none placeholder:text-neutral text-theme-text-primary"
                                                 value={newUsername}
                                                 onChange={(e) => setNewUsername(e.target.value.trim())} />
                                             <button
-                                                className="text-white w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 border border-white transition-all duration-300 flex justify-center items-center gap-4"
+                                                className="text-theme-text-primary w-[70%] mx-auto py-2.5 sm:py-3 text-sm sm:text-base rounded-xl bg-base-100 border border-white transition-all duration-300 flex justify-center items-center gap-4"
                                                 onClick={patchiandOtpForUsernameChange}
                                             >
                                                 {isSending ? (
@@ -895,8 +895,8 @@ const PasswordSecuritySettings = () => {
                                             <div className='w-full border border-white/50 bg-[#370a0020] rounded-2xl p-4 flex gap-3 items-start  transition-all duration-300 hover:bg-[#370a0040] hover:border-white'>
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" className="shrink-0 mt-0.5 animate-pulse"><path fill="#fff" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" /></svg>
                                                 <div className="flex flex-col gap-1">
-                                                    <div className="font-bold text-white text-sm tracking-widest uppercase">Note</div>
-                                                    <div className="text-neutral text-xs sm:text-sm leading-relaxed">If you want to resend the OTP, kindly cancel this request and <span className='text-white font-semibold'>send OTP again</span>.</div>
+                                                    <div className="font-bold text-theme-text-primary text-sm tracking-widest uppercase">Note</div>
+                                                    <div className="text-neutral text-xs sm:text-sm leading-relaxed">If you want to resend the OTP, kindly cancel this request and <span className='text-theme-text-primary font-semibold'>send OTP again</span>.</div>
                                                 </div>
                                             </div>
                                             {errrorInVerification && (<div className="space-y-2 mt-5">
@@ -916,7 +916,7 @@ const PasswordSecuritySettings = () => {
                                             < div >
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 24 24"><path fill="#fff" fillRule="evenodd" d="M13.11 13.5a1.71 1.71 0 0 0-2.22 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973a1.71 1.71 0 0 0 0 2.219a1.7 1.7 0 0 1 .403.973a1.71 1.71 0 0 0 1.57 1.57c.358.028.699.169.973.402a1.71 1.71 0 0 0 2.218 0a1.7 1.7 0 0 1 .973-.403a1.71 1.71 0 0 0 1.57-1.569c.028-.358.169-.7.402-.973a1.71 1.71 0 0 0 0-2.219a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403m.902 3.603a.75.75 0 1 0-1.024-1.097l-1.63 1.523l-.346-.323a.75.75 0 0 0-1.024 1.097l.857.8a.75.75 0 0 0 1.024 0z" clipRule="evenodd" /><path fill="#fff" d="M2 12V8c0-2.828 0-4.243.879-5.121C3.757 2 5.172 2 8 2h8c2.828 0 4.243 0 5.121.879C22 3.757 22 5.172 22 8v4c0 2.828 0 4.243-.879 5.121c-.835.836-2.156.877-4.717.879a1.71 1.71 0 0 0-.35-1.555a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403a1.71 1.71 0 0 0-2.219 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973A1.71 1.71 0 0 0 7.595 18c-2.56-.002-3.88-.043-4.716-.879C2 16.243 2 14.828 2 12" opacity="0.3" /><path fill="#fff" d="M8.25 6A.75.75 0 0 1 9 5.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 6M7 8.75a.75.75 0 0 0 0 1.5h10a.75.75 0 0 0 0-1.5z" /></svg>
                                             </div>
-                                            <h2 className="text-4xl font-semibold text-white">
+                                            <h2 className="text-4xl font-semibold text-theme-text-primary">
                                                 Username Updated
                                             </h2>
                                         </div>
@@ -928,7 +928,7 @@ const PasswordSecuritySettings = () => {
 
                         {/* FOOTER */}
                         <div className="border-t border-white/50">
-                            <button className="w-full py-2.5 sm:py-3 text-sm sm:text-base text-white/50 hover:text-white transition" onClick={() => { setEditPrivateisOpen(false); setError(""); closEverything() }}>
+                            <button className="w-full py-2.5 sm:py-3 text-sm sm:text-base text-theme-text-primary/50 hover:text-theme-text-primary transition" onClick={() => { setEditPrivateisOpen(false); setError(""); closEverything() }}>
                                 Cancel
                             </button>
                         </div>

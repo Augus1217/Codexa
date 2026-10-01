@@ -164,7 +164,7 @@ const ProfileOther = () => {
     }
 
     return (
-        <div className="h-auto bg-[#000] p-1 text-white min-h-screen font-sans">
+        <div className="h-auto bg-[#000] p-1 text-theme-text-primary min-h-screen font-sans">
             <div className="w-full h-full mx-auto flex xl:flex-row flex-col gap-4 p-2">
 
                 {/* LEFT PROFILE CARD */}
@@ -180,7 +180,7 @@ const ProfileOther = () => {
                         </div>
 
                         <div className="text-center mt-6 space-y-2">
-                            <h1 className="text-2xl md:text-3xl font-bold tracking-wide text-white">
+                            <h1 className="text-2xl md:text-3xl font-bold tracking-wide text-theme-text-primary">
                                 {user?.firstName} {user?.middleName} {user?.lastName}
                             </h1>
 
@@ -190,7 +190,7 @@ const ProfileOther = () => {
                                     handleCopy(user?.username); setCopied1(true); setCopied2(false); setTimeout(() => {
                                         setCopied1(false)
                                     }, 5000);
-                                }} className="cursor-copy hover:text-white transition-colors">
+                                }} className="cursor-copy hover:text-theme-text-primary transition-colors">
                                     {!copied1 ? (
                                         <svg xmlns="http://www.w3.org/2000/svg" width="0.9em" height="0.9em" viewBox="0 0 24 24">
                                             <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}>
@@ -240,7 +240,7 @@ const ProfileOther = () => {
                                     handleCopy(user?.gmail); setCopied2(true); setCopied1(false); setTimeout(() => {
                                         setCopied2(false)
                                     }, 5000);
-                                }} className="cursor-copy hover:text-white transition-colors">
+                                }} className="cursor-copy hover:text-theme-text-primary transition-colors">
                                     {!copied2 ? (
                                         <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24">
                                             <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}>
@@ -259,7 +259,7 @@ const ProfileOther = () => {
 
                         {/* About */}
                         <div className="w-full mt-4 bg-[#111] border border-[#1a1a1a] p-5 rounded-2xl">
-                            <h3 className="text-xl font-semibold mb-3 text-white">
+                            <h3 className="text-xl font-semibold mb-3 text-theme-text-primary">
                                 About
                             </h3>
                             <p className="text-gray-400 leading-relaxed text-sm">
@@ -273,14 +273,14 @@ const ProfileOther = () => {
                         {user?.profession && (
                             <div>
                                 <h4 className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Profession</h4>
-                                <p className="text-white text-sm mt-1">{user?.profession}</p>
+                                <p className="text-theme-text-primary text-sm mt-1">{user?.profession}</p>
                             </div>
                         )}
 
                         {user?.college && (
                             <div>
                                 <h4 className="text-xs text-gray-500 uppercase tracking-wider font-semibold">College</h4>
-                                <p className="text-white text-sm mt-1">{user?.college}</p>
+                                <p className="text-theme-text-primary text-sm mt-1">{user?.college}</p>
                             </div>
                         )}
 
@@ -302,13 +302,13 @@ const ProfileOther = () => {
                                 {user?.age && (
                                     <div>
                                         <h4 className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Age</h4>
-                                        <p className="text-white text-sm mt-1">{user?.age}</p>
+                                        <p className="text-theme-text-primary text-sm mt-1">{user?.age}</p>
                                     </div>
                                 )}
                                 {user?.gender && (
                                     <div>
                                         <h4 className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Gender</h4>
-                                        <p className="text-white text-sm mt-1 capitalize">{user?.gender}</p>
+                                        <p className="text-theme-text-primary text-sm mt-1 capitalize">{user?.gender}</p>
                                     </div>
                                 )}
                             </div>
@@ -322,7 +322,7 @@ const ProfileOther = () => {
                     <div className="lg:col-span-2 space-y-4">
                         {/* Career Profile Preview */}
                         <div className="bg-[#0a0a0a] border border-[#1a1a1a] rounded-3xl p-4 shadow-xl">
-                            <h2 className="text-2xl font-bold text-white mb-4 ml-1 flex items-center gap-2">
+                            <h2 className="text-2xl font-bold text-theme-text-primary mb-4 ml-1 flex items-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 18a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2"/><rect width="18" height="18" x="3" y="4" rx="2"/><circle cx="12" cy="10" r="2"/><line x1="8" x2="8" y1="2" y2="4"/><line x1="16" x2="16" y1="2" y2="4"/></svg>
                                 Career Profile Preview
                             </h2>

@@ -54,14 +54,14 @@ export default function ShareConversationModal({ isOpen, onClose, conversationId
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     onClick={onClose}
-                    className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+                    className="absolute inset-0 bg-theme-bg-primary/60 backdrop-blur-sm"
                 />
                 
                 <motion.div
                     initial={{ opacity: 0, scale: 0.95, y: 10 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                    className="relative w-full max-w-md bg-[#16161a] border border-white/10 rounded-2xl p-6 shadow-2xl overflow-hidden"
+                    className="relative w-full max-w-md bg-[#16161a] border border-theme-border-primary/10 rounded-2xl p-6 shadow-2xl overflow-hidden"
                 >
                     <div className="flex items-start justify-between mb-4">
                         <div className="flex flex-col">
@@ -69,13 +69,13 @@ export default function ShareConversationModal({ isOpen, onClose, conversationId
                                 <Share2 className="w-5 h-5 text-purple-400" />
                                 Share Conversation
                             </h3>
-                            <p className="text-sm text-zinc-400 mt-1">
+                            <p className="text-sm text-theme-text-muted mt-1">
                                 Create a public, read-only link to share this chat.
                             </p>
                         </div>
                         <button
                             onClick={onClose}
-                            className="p-1.5 rounded-lg hover:bg-white/10 text-zinc-400 transition-colors"
+                            className="p-1.5 rounded-lg hover:bg-white/10 text-theme-text-muted transition-colors"
                         >
                             <X className="w-4 h-4" />
                         </button>
@@ -92,7 +92,7 @@ export default function ShareConversationModal({ isOpen, onClose, conversationId
                             <button
                                 onClick={() => handleShare(true)}
                                 disabled={isLoading}
-                                className="w-full flex items-center justify-center gap-2 py-2.5 bg-purple-500 hover:bg-purple-600 text-white rounded-xl font-medium transition-colors shadow-lg shadow-purple-500/20 disabled:opacity-50"
+                                className="w-full flex items-center justify-center gap-2 py-2.5 bg-purple-500 hover:bg-purple-600 text-theme-text-primary rounded-xl font-medium transition-colors shadow-lg shadow-purple-500/20 disabled:opacity-50"
                             >
                                 {isLoading ? (
                                     <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -106,7 +106,7 @@ export default function ShareConversationModal({ isOpen, onClose, conversationId
                         </div>
                     ) : (
                         <div className="flex flex-col gap-4 mt-2">
-                            <div className="flex items-center gap-2 p-3 bg-[#0d0d0f] border border-white/10 rounded-xl">
+                            <div className="flex items-center gap-2 p-3 bg-[#0d0d0f] border border-theme-border-primary/10 rounded-xl">
                                 <input
                                     type="text"
                                     readOnly
@@ -122,7 +122,7 @@ export default function ShareConversationModal({ isOpen, onClose, conversationId
                                 </button>
                             </div>
                             
-                            <p className="text-[11px] text-zinc-500 leading-relaxed">
+                            <p className="text-[11px] text-theme-text-disabled leading-relaxed">
                                 Anyone with this link can view the conversation. 
                                 They will not be able to send new messages or see your private details.
                             </p>

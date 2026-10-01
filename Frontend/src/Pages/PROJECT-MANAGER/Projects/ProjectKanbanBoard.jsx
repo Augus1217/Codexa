@@ -4,7 +4,7 @@ import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 
 const getDeadlineSlang = (deadline, status) => {
-    if (!deadline) return { text: "No rush... for now 👀", color: "text-zinc-500 bg-zinc-500/10 border-zinc-500/20" };
+    if (!deadline) return { text: "No rush... for now 👀", color: "text-theme-text-disabled bg-zinc-500/10 border-zinc-500/20" };
     if (status === 'done') return { text: "Done & dusted! ✅", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20" };
 
     const now = new Date();
@@ -53,15 +53,15 @@ const getDeadlineSlang = (deadline, status) => {
         return { text: `${diffDays} days left! Hurry! 🏃‍♂️`, color: "text-yellow-400 bg-yellow-400/10 border-yellow-400/20 font-medium" };
     }
 
-    return { text: `${diffDays} days left. Cool 😎`, color: "text-zinc-400 bg-zinc-400/10 border-zinc-400/20" };
+    return { text: `${diffDays} days left. Cool 😎`, color: "text-theme-text-muted bg-zinc-400/10 border-zinc-400/20" };
 };
 
 const KanbanColumn = ({ title, priority, issues, colorClass, teamId, onRefresh }) => {
     return (
         <div className="flex flex-col bg-[#0a0a0a] rounded-2xl border border-white/[0.05] shadow-lg flex-1 min-w-[250px]">
             <div className={`p-4 border-b border-white/[0.05] flex justify-between items-center ${colorClass}`}>
-                <h3 className="font-bold text-white tracking-tight">{title}</h3>
-                <span className="text-xs font-mono font-black bg-black px-2 py-0.5 rounded-full shadow-inner">{issues.length}</span>
+                <h3 className="font-bold text-theme-text-primary tracking-tight">{title}</h3>
+                <span className="text-xs font-mono font-black bg-theme-bg-primary px-2 py-0.5 rounded-full shadow-inner">{issues.length}</span>
             </div>
             <div className="p-3 space-y-3 overflow-y-auto flex-1 max-h-[70vh] custom-scrollbar">
                 {issues.length > 0 ? issues.map((issue) => (
@@ -79,10 +79,10 @@ const KanbanCard = ({ issue, teamId, onRefresh }) => {
 
     const getStatusColor = (status) => {
         switch ((status || '').toLowerCase()) {
-            case 'open': return 'bg-[#000000] text-zinc-300 border-white/[0.08]';
+            case 'open': return 'bg-[#000000] text-theme-text-secondary border-white/[0.08]';
             case 'in_progress': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
-            case 'done': return 'bg-white/[0.08] text-white border-white/[0.12]';
-            default: return 'bg-[#000000] text-zinc-400 border-white/[0.06]';
+            case 'done': return 'bg-white/[0.08] text-theme-text-primary border-white/[0.12]';
+            default: return 'bg-[#000000] text-theme-text-muted border-white/[0.06]';
         }
     };
 
@@ -116,8 +116,8 @@ const KanbanCard = ({ issue, teamId, onRefresh }) => {
             className="bg-[#000000] border border-white/[0.08] rounded-xl p-4 shadow-sm hover:border-white/[0.2] transition-colors group relative"
         >
             {claiming && (
-                <div className="absolute inset-0 bg-black/60 rounded-xl flex items-center justify-center z-10 backdrop-blur-[1px]">
-                    <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <div className="absolute inset-0 bg-theme-bg-primary/60 rounded-xl flex items-center justify-center z-10 backdrop-blur-[1px]">
+                    <svg className="animate-spin h-5 w-5 text-theme-text-primary" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                 </div>
             )}
             <div className="flex justify-between items-start mb-2">
@@ -126,7 +126,7 @@ const KanbanCard = ({ issue, teamId, onRefresh }) => {
                     {(issue.status || 'open').replace('_', ' ')}
                 </span>
             </div>
-            <h4 className="text-sm font-bold text-white mb-2 line-clamp-2 leading-tight group-hover:text-zinc-200 transition-colors">
+            <h4 className="text-sm font-bold text-theme-text-primary mb-2 line-clamp-2 leading-tight group-hover:text-zinc-200 transition-colors">
                 {issue.title}
             </h4>
             
@@ -142,16 +142,16 @@ const KanbanCard = ({ issue, teamId, onRefresh }) => {
             <div className="flex items-center justify-between mt-auto pt-3 border-t border-white/[0.05]">
                 {issue.assignedTo ? (
                     <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center overflow-hidden border border-white/10 shrink-0">
+                        <div className="w-6 h-6 rounded-full bg-theme-bg-overlay flex items-center justify-center overflow-hidden border border-theme-border-primary/10 shrink-0">
                             {issue.assignedTo.photoUrl?.url && issue.assignedTo.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
                                 <img src={issue.assignedTo.photoUrl.url} alt={issue.assignedTo.firstName} className="w-full h-full object-cover" />
                             ) : (
-                                <span className="text-[9px] font-bold text-white">
+                                <span className="text-[9px] font-bold text-theme-text-primary">
                                     {issue.assignedTo.firstName?.charAt(0)}{issue.assignedTo.lastName?.charAt(0)}
                                 </span>
                             )}
                         </div>
-                        <span className="text-xs font-semibold text-zinc-300 truncate max-w-[120px]">
+                        <span className="text-xs font-semibold text-theme-text-secondary truncate max-w-[120px]">
                             {issue.assignedTo.firstName} {issue.assignedTo.lastName}
                         </span>
                     </div>
@@ -166,7 +166,7 @@ const KanbanCard = ({ issue, teamId, onRefresh }) => {
                 )}
                 
                 {issue.links?.length > 0 && (
-                    <span className="text-[10px] text-zinc-500 flex items-center gap-1">
+                    <span className="text-[10px] text-theme-text-disabled flex items-center gap-1">
                         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
                         {issue.links.length}
                     </span>

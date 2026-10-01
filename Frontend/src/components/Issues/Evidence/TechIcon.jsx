@@ -16,7 +16,7 @@ import {
 
 export const TechIcon = ({ filename, className = "w-4 h-4" }) => {
     if (!filename) {
-        return <File className={`${className} text-zinc-400`} />;
+        return <File className={`${className} text-theme-text-muted`} />;
     }
 
     const lower = filename.toLowerCase();
@@ -239,7 +239,7 @@ export const TechIcon = ({ filename, className = "w-4 h-4" }) => {
             return <FileArchive className={`${className} text-amber-500`} />;
 
         default:
-            return <FileCode2 className={`${className} text-zinc-400`} />;
+            return <FileCode2 className={`${className} text-theme-text-muted`} />;
     }
 };
 

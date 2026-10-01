@@ -349,10 +349,10 @@ const GoalDetail = () => {
 
     if (error || !goal) {
         return (
-            <div className="bg-black min-h-screen p-4 md:p-8 text-white flex justify-center mt-20">
+            <div className="bg-theme-bg-primary min-h-screen p-4 md:p-8 text-theme-text-primary flex justify-center mt-20">
                 <div className="text-center">
                     <h2 className="text-2xl font-bold mb-4">{error || "Goal not found"}</h2>
-                    <button onClick={() => navigate('/app/goals')} className="text-white underline font-bold">
+                    <button onClick={() => navigate('/app/goals')} className="text-theme-text-primary underline font-bold">
                         Return to Goals
                     </button>
                 </div>
@@ -388,7 +388,7 @@ const GoalDetail = () => {
     };
 
     return (
-        <div className="bg-black min-h-screen p-4 md:p-8 text-white flex justify-center relative">
+        <div className="bg-theme-bg-primary min-h-screen p-4 md:p-8 text-theme-text-primary flex justify-center relative">
             {/* DESKTOP-ONLY LEFT SIDE HOVER STRIP FOR QUICK GOALS */}
             <div
                 onMouseEnter={() => setSidebarOpen(true)}
@@ -396,7 +396,7 @@ const GoalDetail = () => {
                 className="fixed left-0 top-1/2 -translate-y-1/2 z-30 hidden md:flex items-center justify-center bg-white text-black font-bold py-4 md:py-8 px-2 rounded-r-2xl cursor-pointer hover:pl-3 transition-all duration-300 group shadow-xl shadow-black/50"
             >
                 <div style={{ writingMode: 'vertical-rl' }} className="text-xs uppercase tracking-widest flex items-center gap-2.5 rotate-180">
-                    <span className="w-2 h-2 rounded-full bg-black animate-pulse"></span>
+                    <span className="w-2 h-2 rounded-full bg-theme-bg-primary animate-pulse"></span>
                     <span>Quick Goals Panel</span>
                 </div>
             </div>
@@ -410,23 +410,23 @@ const GoalDetail = () => {
                     }`}
             >
                 {/* Sidebar Header */}
-                <div className="p-4 md:p-6 border-b border-[#212121] flex items-center justify-between bg-black">
+                <div className="p-4 md:p-6 border-b border-[#212121] flex items-center justify-between bg-theme-bg-primary">
                     <div className="flex items-center gap-3">
-                        <Target className="w-5 h-5 text-white" />
+                        <Target className="w-5 h-5 text-theme-text-primary" />
                         <div>
-                            <h3 className="text-lg font-bold text-white leading-none">Quick Goals Panel</h3>
-                            <p className="text-xs text-zinc-400 mt-1">Switch goals & instant progress</p>
+                            <h3 className="text-lg font-bold text-theme-text-primary leading-none">Quick Goals Panel</h3>
+                            <p className="text-xs text-theme-text-muted mt-1">Switch goals & instant progress</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-2">
                         {sidebarPinned && (
-                            <span className="text-[10px] font-bold uppercase bg-[#212121] text-white px-2 py-0.5 rounded border border-zinc-700">
+                            <span className="text-[10px] font-bold uppercase bg-[#212121] text-theme-text-primary px-2 py-0.5 rounded border border-theme-border-subtle">
                                 Pinned
                             </span>
                         )}
                         <button
                             onClick={() => { setSidebarOpen(false); setSidebarPinned(false); }}
-                            className="w-8 h-8 rounded-xl bg-[#212121] hover:bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center transition-colors"
+                            className="w-8 h-8 rounded-xl bg-[#212121] hover:bg-theme-bg-overlay text-theme-text-muted hover:text-theme-text-primary flex items-center justify-center transition-colors"
                             title="Close panel"
                         >
                             <X className="w-4 h-4" />
@@ -448,9 +448,9 @@ const GoalDetail = () => {
                         <span>Create New Goal</span>
                     </button>
 
-                    <h4 className="text-xs font-extrabold uppercase text-zinc-400 tracking-wider px-1 flex items-center justify-between">
+                    <h4 className="text-xs font-extrabold uppercase text-theme-text-muted tracking-wider px-1 flex items-center justify-between">
                         <span>All Active Goals</span>
-                        <span className="text-white">{allGoals.length} goals</span>
+                        <span className="text-theme-text-primary">{allGoals.length} goals</span>
                     </h4>
                     <div className="space-y-3">
                         {allGoals.map((g) => {
@@ -463,21 +463,21 @@ const GoalDetail = () => {
                                         if (!sidebarPinned) setSidebarOpen(false);
                                     }}
                                     className={`p-4 rounded-2xl transition-all duration-200 cursor-pointer flex flex-col gap-2.5 ${isCurrent
-                                        ? 'bg-[#212121] border border-zinc-700 shadow-md'
-                                        : 'bg-black hover:bg-[#121212] border border-[#212121]'
+                                        ? 'bg-[#212121] border border-theme-border-subtle shadow-md'
+                                        : 'bg-theme-bg-primary hover:bg-[#121212] border border-[#212121]'
                                         }`}
                                 >
                                     <div className="flex items-center justify-between gap-2">
                                         <div className="flex items-center gap-2 min-w-0">
                                             <span className={`w-2 h-2 rounded-full shrink-0 ${isCurrent ? 'bg-white animate-pulse' : 'bg-zinc-600'}`}></span>
-                                            <span className="text-sm font-bold text-white truncate max-w-[200px]">
+                                            <span className="text-sm font-bold text-theme-text-primary truncate max-w-[200px]">
                                                 {g.name}
                                             </span>
                                         </div>
                                         <div className="flex items-center gap-1.5 shrink-0">
                                             {g.photos && g.photos.length > 0 && (
-                                                <span title={`${g.photos.length} attached photos`} className="flex items-center gap-1 text-[11px] font-bold text-zinc-300 bg-black px-1.5 py-0.5 rounded-md border border-[#212121]">
-                                                    <Camera className="w-3 h-3 text-zinc-400" />
+                                                <span title={`${g.photos.length} attached photos`} className="flex items-center gap-1 text-[11px] font-bold text-theme-text-secondary bg-theme-bg-primary px-1.5 py-0.5 rounded-md border border-[#212121]">
+                                                    <Camera className="w-3 h-3 text-theme-text-muted" />
                                                     {g.photos.length}
                                                 </span>
                                             )}
@@ -486,17 +486,17 @@ const GoalDetail = () => {
                                             </span>
                                         </div>
                                     </div>
-                                    <p className="text-xs text-zinc-400 line-clamp-1 pl-4">
+                                    <p className="text-xs text-theme-text-muted line-clamp-1 pl-4">
                                         {g.description || "No description provided."}
                                     </p>
                                     <div className="flex items-center gap-3 pl-4 pt-1">
-                                        <div className="flex-1 bg-black border border-[#212121] rounded-full h-1.5 overflow-hidden">
+                                        <div className="flex-1 bg-theme-bg-primary border border-[#212121] rounded-full h-1.5 overflow-hidden">
                                             <div
                                                 className="bg-white h-full rounded-full transition-all duration-300"
                                                 style={{ width: `${Math.min(Math.max(g.progress || 0, 4), 100)}%` }}
                                             ></div>
                                         </div>
-                                        <span className="text-xs font-bold text-white shrink-0 w-9 text-right">
+                                        <span className="text-xs font-bold text-theme-text-primary shrink-0 w-9 text-right">
                                             {g.progress || 0}%
                                         </span>
                                     </div>
@@ -511,7 +511,7 @@ const GoalDetail = () => {
                 {/* Back Button */}
                 <button
                     onClick={() => navigate('/app/goals')}
-                    className="mb-6 flex items-center text-zinc-400 hover:text-white transition-colors"
+                    className="mb-6 flex items-center text-theme-text-muted hover:text-theme-text-primary transition-colors"
                 >
                     <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                     Back to Goals
@@ -525,14 +525,14 @@ const GoalDetail = () => {
                     <div className="absolute top-6 right-6 flex gap-3 z-20">
                         <button
                             onClick={openEditModal}
-                            className="px-4 py-2 bg-[#212121] hover:bg-white hover:text-black border border-zinc-700 rounded-xl text-sm font-bold transition-all duration-300 text-zinc-300 flex items-center gap-2"
+                            className="px-4 py-2 bg-[#212121] hover:bg-white hover:text-black border border-theme-border-subtle rounded-xl text-sm font-bold transition-all duration-300 text-theme-text-secondary flex items-center gap-2"
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
                             Edit
                         </button>
                         <button
                             onClick={handleArchiveGoal}
-                            className="px-4 py-2 bg-[#212121] hover:bg-zinc-800 border border-zinc-700 rounded-xl text-sm font-bold transition-all duration-300 text-zinc-300 flex items-center gap-2"
+                            className="px-4 py-2 bg-[#212121] hover:bg-theme-bg-overlay border border-theme-border-subtle rounded-xl text-sm font-bold transition-all duration-300 text-theme-text-secondary flex items-center gap-2"
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
                             {goal.isArchived ? "Unarchive" : "Archive"}
@@ -552,7 +552,7 @@ const GoalDetail = () => {
                                 <span className={`px-3 py-1 rounded-full text-xs font-bold ${statusColors[goal.status] || statusColors["Not Started"]}`}>
                                     {goal.status}
                                 </span>
-                                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#212121] border border-zinc-800 text-zinc-300">
+                                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#212121] border border-theme-border-subtle text-theme-text-secondary">
                                     Priority: {goal.priority}
                                 </span>
                                 {goal.sourceIssueId && (
@@ -562,9 +562,9 @@ const GoalDetail = () => {
                                             navigate('/app/projects', { state: { teamId: goal.sourceTeamId, issueId: goal.sourceIssueId } });
                                         }}
                                         title="Linked to TeamOS Issue — Click to view in TeamOS"
-                                        className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black border border-[#212121] text-xs text-zinc-300 font-semibold whitespace-nowrap hover:border-zinc-600 hover:bg-[#212121] transition-all cursor-pointer shadow-sm"
+                                        className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-theme-bg-primary border border-[#212121] text-xs text-theme-text-secondary font-semibold whitespace-nowrap hover:border-zinc-600 hover:bg-[#212121] transition-all cursor-pointer shadow-sm"
                                     >
-                                        <svg className="w-3.5 h-3.5 text-zinc-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg className="w-3.5 h-3.5 text-theme-text-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                                         </svg>
                                         <span>TeamOS Issue</span>
@@ -572,10 +572,10 @@ const GoalDetail = () => {
                                 )}
                             </div>
                             <h1 className="text-4xl font-bold tracking-tight mb-2">{goal.name}</h1>
-                            <p className="text-zinc-400 text-lg">{goal.description}</p>
+                            <p className="text-theme-text-muted text-lg">{goal.description}</p>
                         </div>
                         <div className="text-right">
-                            <div className="text-zinc-400 text-sm mb-1">Target Date</div>
+                            <div className="text-theme-text-muted text-sm mb-1">Target Date</div>
                             <div className="text-xl font-medium">{goal.targetDate ? new Date(goal.targetDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'None'}</div>
                         </div>
                     </div>
@@ -588,10 +588,10 @@ const GoalDetail = () => {
                         <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-6">
                             <h2 className="text-xl font-semibold mb-4">Goal Progress</h2>
                             <div className="flex justify-between text-sm mb-2">
-                                <span className="text-zinc-400">Milestones Progress</span>
-                                <span className="font-bold text-white">{goal.progress || 0}%</span>
+                                <span className="text-theme-text-muted">Milestones Progress</span>
+                                <span className="font-bold text-theme-text-primary">{goal.progress || 0}%</span>
                             </div>
-                            <div className="w-full bg-black border border-[#212121] rounded-full h-3 overflow-hidden">
+                            <div className="w-full bg-theme-bg-primary border border-[#212121] rounded-full h-3 overflow-hidden">
                                 <div
                                     className="bg-white h-full rounded-full transition-all duration-1000 ease-out"
                                     style={{ width: `${goal.progress || 0}%` }}
@@ -602,25 +602,25 @@ const GoalDetail = () => {
                         {/* Related Photos & Attachments Section */}
                         <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-6">
                             <div className="flex items-center justify-between mb-6">
-                                <h2 className="text-xl font-semibold flex items-center gap-2 text-white">
-                                    <Camera className="w-5 h-5 text-zinc-400" />
+                                <h2 className="text-xl font-semibold flex items-center gap-2 text-theme-text-primary">
+                                    <Camera className="w-5 h-5 text-theme-text-muted" />
                                     Related Photos & Attachments
-                                    <span className="text-xs font-bold bg-[#212121] border border-zinc-800 px-2.5 py-0.5 rounded-full text-zinc-300 ml-2">
+                                    <span className="text-xs font-bold bg-[#212121] border border-theme-border-subtle px-2.5 py-0.5 rounded-full text-theme-text-secondary ml-2">
                                         {goal.photos?.length || 0}/5
                                     </span>
                                 </h2>
                                 <button
                                     onClick={openEditModal}
-                                    className="text-xs font-bold bg-[#212121] hover:bg-white hover:text-black text-zinc-300 border border-zinc-700 px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
+                                    className="text-xs font-bold bg-[#212121] hover:bg-white hover:text-black text-theme-text-secondary border border-theme-border-subtle px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
                                 >
                                     <Plus className="w-3.5 h-3.5" />
                                     <span>Manage Photos</span>
                                 </button>
                             </div>
                             {(!goal.photos || goal.photos.length === 0) ? (
-                                <div className="text-center py-5 md:py-10 border border-dashed border-[#212121] rounded-xl bg-black">
+                                <div className="text-center py-5 md:py-10 border border-dashed border-[#212121] rounded-xl bg-theme-bg-primary">
                                     <ImageIcon className="w-10 h-10 text-zinc-600 mx-auto mb-2" />
-                                    <p className="text-sm font-medium text-zinc-400 mb-1">No related photos attached to this goal</p>
+                                    <p className="text-sm font-medium text-theme-text-muted mb-1">No related photos attached to this goal</p>
                                     <p className="text-xs text-zinc-600">You can upload up to 5 reference screenshots, design mockups, or documents.</p>
                                 </div>
                             ) : (
@@ -629,13 +629,13 @@ const GoalDetail = () => {
                                         <div
                                             key={pIdx}
                                             onClick={() => setLightboxImage(photo.url)}
-                                            className="group relative rounded-xl overflow-hidden bg-black border border-[#212121] aspect-video cursor-pointer hover:border-zinc-500 hover:shadow-md transition-all duration-300"
+                                            className="group relative rounded-xl overflow-hidden bg-theme-bg-primary border border-[#212121] aspect-video cursor-pointer hover:border-zinc-500 hover:shadow-md transition-all duration-300"
                                         >
                                             <img src={photo.url} alt={`Goal photo ${pIdx + 1}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-3">
-                                                <div className="flex items-center justify-between text-white">
+                                                <div className="flex items-center justify-between text-theme-text-primary">
                                                     <span className="text-xs font-bold truncate">Photo {pIdx + 1}</span>
-                                                    <ExternalLink className="w-4 h-4 text-zinc-300" />
+                                                    <ExternalLink className="w-4 h-4 text-theme-text-secondary" />
                                                 </div>
                                             </div>
                                         </div>
@@ -647,13 +647,13 @@ const GoalDetail = () => {
                         {/* Comments Section */}
                         <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-6">
                             <h2 className="text-xl font-semibold mb-6 flex items-center">
-                                <svg className="w-5 h-5 mr-2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                                <svg className="w-5 h-5 mr-2 text-theme-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
                                 Discussion
                             </h2>
 
                             <div className="space-y-6 mb-6 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
                                 {comments.length === 0 ? (
-                                    <p className="text-zinc-500 text-center py-4">No comments yet. Be the first to start the discussion!</p>
+                                    <p className="text-theme-text-disabled text-center py-4">No comments yet. Be the first to start the discussion!</p>
                                 ) : (
                                     comments.map((comment, index) => {
                                         const isAuthor = currentUser && comment.byUser && comment.byUser._id === currentUser._id;
@@ -680,15 +680,15 @@ const GoalDetail = () => {
                                                     {displayUser?.photoUrl?.url && displayUser.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
                                                         <img src={displayUser.photoUrl.url} alt="Profile" className="w-full h-full object-cover" />
                                                     ) : (
-                                                        <div className="w-full h-full bg-black border border-zinc-700 flex items-center justify-center text-white font-bold">
+                                                        <div className="w-full h-full bg-theme-bg-primary border border-theme-border-subtle flex items-center justify-center text-theme-text-primary font-bold">
                                                             {displayUser?.firstName ? displayUser.firstName.charAt(0).toUpperCase() : "U"}
                                                         </div>
                                                     )}
                                                 </div>
-                                                <div className="flex-1 bg-black rounded-2xl rounded-tl-none p-4 border border-[#212121]">
+                                                <div className="flex-1 bg-theme-bg-primary rounded-2xl rounded-tl-none p-4 border border-[#212121]">
                                                     <div className="flex justify-between items-baseline mb-2">
                                                         <span className="font-semibold text-sm">{displayUser ? `${displayUser.firstName} ${displayUser.lastName || ''}`.trim() : "User"}</span>
-                                                        <span className="text-xs text-zinc-500 flex items-center gap-2">
+                                                        <span className="text-xs text-theme-text-disabled flex items-center gap-2">
                                                             {formatCommentDate(comment.timestamp)}
 
                                                             {/* Actions Menu */}
@@ -697,7 +697,7 @@ const GoalDetail = () => {
                                                                     <button onClick={() => {
                                                                         setEditingCommentId(comment._id);
                                                                         setEditCommentText(comment.text);
-                                                                    }} className="text-zinc-300 hover:text-white font-semibold">Edit</button>
+                                                                    }} className="text-theme-text-secondary hover:text-theme-text-primary font-semibold">Edit</button>
                                                                 )}
                                                                 {canDelete && (
                                                                     <button onClick={() => initiateDeleteComment(comment._id)} className="text-red-400 hover:text-red-300 font-semibold">Delete</button>
@@ -711,7 +711,7 @@ const GoalDetail = () => {
                                                             <textarea
                                                                 value={editCommentText}
                                                                 onChange={(e) => setEditCommentText(e.target.value)}
-                                                                className="w-full bg-[#0a0a0a] border border-[#212121] rounded-lg px-3 py-2 text-white focus:outline-none focus:border-white text-sm resize-none mb-2"
+                                                                className="w-full bg-[#0a0a0a] border border-[#212121] rounded-lg px-3 py-2 text-theme-text-primary focus:outline-none focus:border-white text-sm resize-none mb-2"
                                                                 rows="2"
                                                             ></textarea>
                                                             <div className="flex gap-2">
@@ -719,12 +719,12 @@ const GoalDetail = () => {
                                                                 <button onClick={() => {
                                                                     setEditingCommentId(null);
                                                                     setEditCommentText('');
-                                                                }} className="bg-[#212121] hover:bg-zinc-800 text-zinc-300 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Cancel</button>
+                                                                }} className="bg-[#212121] hover:bg-theme-bg-overlay text-theme-text-secondary px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Cancel</button>
                                                             </div>
                                                         </div>
                                                     ) : (
                                                         <>
-                                                            <p className="text-zinc-300 text-sm leading-relaxed mb-3">{comment.text}</p>
+                                                            <p className="text-theme-text-secondary text-sm leading-relaxed mb-3">{comment.text}</p>
 
                                                             {/* Reactions */}
                                                             <div className="flex flex-wrap gap-2 mt-2 pt-2 border-t border-[#212121]">
@@ -735,7 +735,7 @@ const GoalDetail = () => {
                                                                         <button
                                                                             key={emoji}
                                                                             onClick={() => handleReactionToggle(comment._id, emoji)}
-                                                                            className={`px-2 py-1 rounded-full flex items-center gap-1 text-xs transition-colors ${hasReacted ? 'bg-white text-black font-bold shadow-sm' : 'bg-[#212121] hover:bg-zinc-800 border border-transparent text-zinc-400'}`}
+                                                                            className={`px-2 py-1 rounded-full flex items-center gap-1 text-xs transition-colors ${hasReacted ? 'bg-white text-black font-bold shadow-sm' : 'bg-[#212121] hover:bg-theme-bg-overlay border border-transparent text-theme-text-muted'}`}
                                                                         >
                                                                             <span>{emoji}</span>
                                                                             {count > 0 && <span>{count}</span>}
@@ -759,7 +759,7 @@ const GoalDetail = () => {
                                     value={newComment}
                                     onChange={(e) => setNewComment(e.target.value)}
                                     placeholder="Add a comment..."
-                                    className="flex-1 bg-black border border-[#212121] rounded-xl px-4 py-3 focus:outline-none focus:border-white transition-colors text-sm text-white"
+                                    className="flex-1 bg-theme-bg-primary border border-[#212121] rounded-xl px-4 py-3 focus:outline-none focus:border-white transition-colors text-sm text-theme-text-primary"
                                 />
                                 <button
                                     type="submit"
@@ -777,32 +777,32 @@ const GoalDetail = () => {
                             <h3 className="text-lg font-semibold mb-4 border-b border-[#212121] pb-3">Info</h3>
                             <ul className="space-y-4">
                                 <li>
-                                    <span className="block text-zinc-500 text-xs uppercase tracking-wider mb-1">Owner</span>
+                                    <span className="block text-theme-text-disabled text-xs uppercase tracking-wider mb-1">Owner</span>
                                     <div className="flex items-center gap-2">
                                         <div className="w-6 h-6 rounded-full bg-[#212121] flex items-center justify-center text-xs overflow-hidden ring-1 ring-zinc-700">
                                             {currentUser?.photoUrl?.url && currentUser.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
                                                 <img src={currentUser.photoUrl.url} alt="Profile" className="w-full h-full object-cover" />
                                             ) : (
-                                                <div className="w-full h-full bg-black text-white font-bold flex items-center justify-center text-xs">
+                                                <div className="w-full h-full bg-theme-bg-primary text-theme-text-primary font-bold flex items-center justify-center text-xs">
                                                     {currentUser?.firstName ? currentUser.firstName.charAt(0).toUpperCase() : "U"}
                                                 </div>
                                             )}
                                         </div>
-                                        <span className="font-medium text-sm text-zinc-300">
+                                        <span className="font-medium text-sm text-theme-text-secondary">
                                             {currentUser ? `${currentUser.firstName} ${currentUser.lastName || ''}`.trim() : "User"}
                                         </span>
                                     </div>
                                 </li>
                                 <li>
-                                    <span className="block text-zinc-500 text-xs uppercase tracking-wider mb-1">Category</span>
+                                    <span className="block text-theme-text-disabled text-xs uppercase tracking-wider mb-1">Category</span>
                                     <span className="font-medium text-sm">{goal.category}</span>
                                 </li>
                                 <li>
-                                    <span className="block text-zinc-500 text-xs uppercase tracking-wider mb-1">Following</span>
+                                    <span className="block text-theme-text-disabled text-xs uppercase tracking-wider mb-1">Following</span>
                                     <span className="font-medium text-sm">{goal.following ? 'Yes' : 'No'}</span>
                                 </li>
                                 <li>
-                                    <span className="block text-zinc-500 text-xs uppercase tracking-wider mb-1">Last Updated</span>
+                                    <span className="block text-theme-text-disabled text-xs uppercase tracking-wider mb-1">Last Updated</span>
                                     <span className="font-medium text-sm">{goal.lastUpdated ? new Date(goal.lastUpdated).toLocaleDateString() : 'Never'}</span>
                                 </li>
                             </ul>
@@ -812,11 +812,11 @@ const GoalDetail = () => {
                             <h3 className="text-lg font-semibold mb-4 border-b border-[#212121] pb-3">Tags</h3>
                             <div className="flex flex-wrap gap-2">
                                 {goal.tags && goal.tags.length > 0 ? goal.tags.map((tag, idx) => (
-                                    <span key={idx} className="bg-black border border-[#212121] px-3 py-1.5 rounded-lg text-xs text-zinc-300">
+                                    <span key={idx} className="bg-theme-bg-primary border border-[#212121] px-3 py-1.5 rounded-lg text-xs text-theme-text-secondary">
                                         {tag}
                                     </span>
                                 )) : (
-                                    <span className="text-zinc-500 text-sm">No tags added</span>
+                                    <span className="text-theme-text-disabled text-sm">No tags added</span>
                                 )}
                             </div>
                         </div>
@@ -826,16 +826,16 @@ const GoalDetail = () => {
 
             {/* Edit Goal Modal */}
             {showEditModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-sm p-4">
                     <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
-                        <div className="p-4 md:p-6 border-b border-[#212121] flex justify-between items-center bg-black">
-                            <h3 className="text-xl font-bold text-white flex gap-1.5 items-center">
+                        <div className="p-4 md:p-6 border-b border-[#212121] flex justify-between items-center bg-theme-bg-primary">
+                            <h3 className="text-xl font-bold text-theme-text-primary flex gap-1.5 items-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 24 24">
                                     <path fill="#fff" d="M4 11a1 1 0 0 1 .117 1.993L4 13H3a1 1 0 0 1-.117-1.993L3 11zm8-9a1 1 0 0 1 .993.883L13 3v1a1 1 0 0 1-1.993.117L11 4V3a1 1 0 0 1 1-1m9 9a1 1 0 0 1 .117 1.993L21 13h-1a1 1 0 0 1-.117-1.993L20 11zM4.893 4.893a1 1 0 0 1 1.32-.083l.094.083l.7.7a1 1 0 0 1-1.32 1.497l-.094-.083l-.7-.7a1 1 0 0 1 0-1.414m12.8 0a1 1 0 0 1 1.497 1.32l-.083.094l-.7.7a1 1 0 0 1-1.497-1.32l.083-.094zM14 18a1 1 0 0 1 1 1a3 3 0 0 1-6 0a1 1 0 0 1 .883-.993L10 18zM12 6a6 6 0 0 1 3.6 10.8a1 1 0 0 1-.471.192L15 17H9a1 1 0 0 1-.6-.2A6 6 0 0 1 12 6"></path>
                                 </svg>
                                 Edit Goal
                             </h3>
-                            <button onClick={() => setShowEditModal(false)} className="w-8 h-8 rounded-xl bg-[#212121] hover:bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center transition-colors">
+                            <button onClick={() => setShowEditModal(false)} className="w-8 h-8 rounded-xl bg-[#212121] hover:bg-theme-bg-overlay text-theme-text-muted hover:text-theme-text-primary flex items-center justify-center transition-colors">
                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                             </button>
                         </div>
@@ -844,40 +844,40 @@ const GoalDetail = () => {
                             {/* Name & Category */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-zinc-400 mb-1">Goal Name *</label>
-                                    <input required type="text" value={editFormData.name} onChange={e => setEditFormData({ ...editFormData, name: e.target.value })} className="w-full bg-black border border-[#212121] rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white transition-colors" placeholder="e.g. Launch Beta Version" />
+                                    <label className="block text-sm font-medium text-theme-text-muted mb-1">Goal Name *</label>
+                                    <input required type="text" value={editFormData.name} onChange={e => setEditFormData({ ...editFormData, name: e.target.value })} className="w-full bg-theme-bg-primary border border-[#212121] rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-white transition-colors" placeholder="e.g. Launch Beta Version" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-zinc-400 mb-1">Category *</label>
-                                    <input required type="text" value={editFormData.category} onChange={e => setEditFormData({ ...editFormData, category: e.target.value })} className="w-full bg-black border border-[#212121] rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white transition-colors" placeholder="e.g. Product" />
+                                    <label className="block text-sm font-medium text-theme-text-muted mb-1">Category *</label>
+                                    <input required type="text" value={editFormData.category} onChange={e => setEditFormData({ ...editFormData, category: e.target.value })} className="w-full bg-theme-bg-primary border border-[#212121] rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-white transition-colors" placeholder="e.g. Product" />
                                 </div>
                             </div>
 
                             {/* Description */}
                             <div>
-                                <label className="block text-sm font-medium text-zinc-400 mb-1">Description *</label>
-                                <textarea required rows="5" value={editFormData.description} onChange={e => setEditFormData({ ...editFormData, description: e.target.value })} className="w-full bg-black border border-[#212121] rounded-lg px-4 py-2.5 text-white focus:outline-none focus:ring-0 transition-colors resize-none scrollbar-none" placeholder="What does achieving this goal look like?"></textarea>
+                                <label className="block text-sm font-medium text-theme-text-muted mb-1">Description *</label>
+                                <textarea required rows="5" value={editFormData.description} onChange={e => setEditFormData({ ...editFormData, description: e.target.value })} className="w-full bg-theme-bg-primary border border-[#212121] rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:ring-0 transition-colors resize-none scrollbar-none" placeholder="What does achieving this goal look like?"></textarea>
                             </div>
 
                             <hr className="border-[#212121]" />
 
                             {/* Interactive Date Chooser */}
                             <div>
-                                <label className="block text-sm font-medium text-zinc-400 mb-2">Target Date *</label>
+                                <label className="block text-sm font-medium text-theme-text-muted mb-2">Target Date *</label>
                                 <div className="flex flex-col sm:flex-row gap-3">
-                                    <input required type="date" value={editFormData.targetDate} onChange={e => setEditFormData({ ...editFormData, targetDate: e.target.value })} className="bg-black border border-[#212121] rounded-lg px-4 py-2 text-white focus:outline-none focus:border-white transition-colors [&::-webkit-calendar-picker-indicator]:filter [&::-webkit-calendar-picker-indicator]:invert w-full sm:w-auto" />
+                                    <input required type="date" value={editFormData.targetDate} onChange={e => setEditFormData({ ...editFormData, targetDate: e.target.value })} className="bg-theme-bg-primary border border-[#212121] rounded-lg px-4 py-2 text-theme-text-primary focus:outline-none focus:border-white transition-colors [&::-webkit-calendar-picker-indicator]:filter [&::-webkit-calendar-picker-indicator]:invert w-full sm:w-auto" />
                                     <div className="flex gap-2 overflow-x-auto custom-scrollbar pb-1">
-                                        <button type="button" onClick={() => setQuickEditDate(0)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-[#212121] text-zinc-300 hover:bg-zinc-800 hover:text-white transition-all font-bold">Today</button>
-                                        <button type="button" onClick={() => setQuickEditDate(1)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-[#212121] text-zinc-300 hover:bg-zinc-800 hover:text-white transition-all font-bold">Tomorrow</button>
-                                        <button type="button" onClick={() => setQuickEditDate(7)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-[#212121] text-zinc-300 hover:bg-zinc-800 hover:text-white transition-all font-bold">Next Week</button>
-                                        <button type="button" onClick={() => setQuickEditDate(30)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-[#212121] text-zinc-300 hover:bg-zinc-800 hover:text-white transition-all font-bold">Next Month</button>
+                                        <button type="button" onClick={() => setQuickEditDate(0)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-all font-bold">Today</button>
+                                        <button type="button" onClick={() => setQuickEditDate(1)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-all font-bold">Tomorrow</button>
+                                        <button type="button" onClick={() => setQuickEditDate(7)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-all font-bold">Next Week</button>
+                                        <button type="button" onClick={() => setQuickEditDate(30)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-all font-bold">Next Month</button>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Interactive Priority Chooser */}
                             <div>
-                                <label className="block text-sm font-medium text-zinc-400 mb-2">Priority</label>
+                                <label className="block text-sm font-medium text-theme-text-muted mb-2">Priority</label>
                                 <div className="flex flex-wrap gap-2">
                                     {priorities.map(p => (
                                         <button
@@ -886,7 +886,7 @@ const GoalDetail = () => {
                                             onClick={() => setEditFormData({ ...editFormData, priority: p })}
                                             className={`px-4 py-2 rounded-xl text-sm transition-all duration-200 ${editFormData.priority === p
                                                 ? 'bg-white text-black font-bold shadow-sm'
-                                                : 'bg-[#212121] text-zinc-400 hover:bg-zinc-800 hover:text-white font-medium'
+                                                : 'bg-[#212121] text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary font-medium'
                                                 }`}
                                         >
                                             {p}
@@ -897,7 +897,7 @@ const GoalDetail = () => {
 
                             {/* Interactive Status Chooser */}
                             <div>
-                                <label className="block text-sm font-medium text-zinc-400 mb-2.5">Status</label>
+                                <label className="block text-sm font-medium text-theme-text-muted mb-2.5">Status</label>
                                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                                     {statuses.map(s => {
                                         const isSelected = editFormData.status === s;
@@ -908,7 +908,7 @@ const GoalDetail = () => {
                                                 onClick={() => setEditFormData({ ...editFormData, status: s })}
                                                 className={`group px-3.5 py-2.5 rounded-xl text-sm transition-all duration-200 flex items-center gap-2.5 ${isSelected
                                                     ? statusButtonStyles[s]
-                                                    : 'bg-[#212121] text-zinc-400 hover:bg-zinc-800 hover:text-white border border-transparent font-medium'
+                                                    : 'bg-[#212121] text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary border border-transparent font-medium'
                                                     }`}
                                             >
                                                 <span className={`w-2.5 h-2.5 rounded-full shrink-0 transition-all ${isSelected
@@ -924,7 +924,7 @@ const GoalDetail = () => {
 
                             {/* Progress Slider */}
                             <div>
-                                <label className="block text-sm font-medium text-zinc-400 mb-2">Progress: {editFormData.progress}%</label>
+                                <label className="block text-sm font-medium text-theme-text-muted mb-2">Progress: {editFormData.progress}%</label>
                                 <input
                                     type="range"
                                     min="0"
@@ -937,7 +937,7 @@ const GoalDetail = () => {
 
                             {/* Interactive Tags Chooser */}
                             <div>
-                                <label className="block text-sm font-medium text-zinc-400 mb-2">Tags</label>
+                                <label className="block text-sm font-medium text-theme-text-muted mb-2">Tags</label>
                                 <div className="flex flex-wrap gap-2 mb-3">
                                     {popularTags.map(t => {
                                         const currentTagsArray = editFormData.tags.split(',').map(tag => tag.trim()).filter(Boolean);
@@ -949,7 +949,7 @@ const GoalDetail = () => {
                                                 onClick={() => toggleEditTag(t)}
                                                 className={`px-3.5 py-1.5 rounded-xl text-xs transition-all duration-200 ${isSelected
                                                     ? 'bg-white text-black font-bold'
-                                                    : 'bg-[#212121] text-zinc-400 hover:bg-zinc-800 hover:text-white font-medium'
+                                                    : 'bg-[#212121] text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary font-medium'
                                                     }`}
                                             >
                                                 {isSelected ? '✓ ' : '+ '}{t}
@@ -961,7 +961,7 @@ const GoalDetail = () => {
                                     type="text"
                                     value={editFormData.tags}
                                     onChange={e => setEditFormData({ ...editFormData, tags: e.target.value })}
-                                    className="w-full bg-black border border-[#212121] rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white transition-colors"
+                                    className="w-full bg-theme-bg-primary border border-[#212121] rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-white transition-colors"
                                     placeholder="Or type custom tags (comma separated)..."
                                 />
                             </div>
@@ -969,48 +969,48 @@ const GoalDetail = () => {
                             {/* Photo Attachments (Max 5) */}
                             <div>
                                 <div className="flex justify-between items-center mb-2">
-                                    <label className="block text-sm font-medium text-zinc-400 flex items-center gap-2">
-                                        <Camera className="w-4 h-4 text-zinc-400" />
+                                    <label className="block text-sm font-medium text-theme-text-muted flex items-center gap-2">
+                                        <Camera className="w-4 h-4 text-theme-text-muted" />
                                         Related Photos (Max 5)
                                     </label>
-                                    <span className="text-xs font-semibold text-zinc-500">
+                                    <span className="text-xs font-semibold text-theme-text-disabled">
                                         {(editFormData.photos?.length || 0) + uploadingBlocks.length}/5 photos
                                     </span>
                                 </div>
                                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-3">
                                     {editFormData.photos && editFormData.photos.map((photo, idx) => (
-                                        <div key={idx} className="relative group rounded-xl overflow-hidden bg-black border border-[#212121] aspect-video flex items-center justify-center">
+                                        <div key={idx} className="relative group rounded-xl overflow-hidden bg-theme-bg-primary border border-[#212121] aspect-video flex items-center justify-center">
                                             <img src={photo.url} alt={`Attachment ${idx + 1}`} className="w-full h-full object-cover" />
                                             <button
                                                 type="button"
                                                 onClick={() => handleRemovePhoto(idx, photo.id, true)}
-                                                className="absolute top-2 right-2 bg-black/70 hover:bg-red-600 text-white p-1.5 rounded-lg opacity-80 group-hover:opacity-100 transition-all shadow-md"
+                                                className="absolute top-2 right-2 bg-theme-bg-primary/70 hover:bg-red-600 text-theme-text-primary p-1.5 rounded-lg opacity-80 group-hover:opacity-100 transition-all shadow-md"
                                                 title="Remove photo"
                                             >
                                                 <Trash2 className="w-3.5 h-3.5" />
                                             </button>
-                                            <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm text-[10px] text-zinc-300 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-theme-bg-primary/60 backdrop-blur-sm text-[10px] text-theme-text-secondary font-medium opacity-0 group-hover:opacity-100 transition-opacity">
                                                 Photo {idx + 1}
                                             </span>
                                         </div>
                                     ))}
                                     {uploadingBlocks.map((block) => (
-                                        <div key={block.id} className="relative rounded-xl overflow-hidden bg-black border border-[#212121] aspect-video flex flex-col items-center justify-center gap-2 animate-pulse">
-                                            <Loader2 className="w-6 h-6 text-white animate-spin" />
-                                            <span className="text-xs font-bold text-white text-center px-2 truncate w-full">
+                                        <div key={block.id} className="relative rounded-xl overflow-hidden bg-theme-bg-primary border border-[#212121] aspect-video flex flex-col items-center justify-center gap-2 animate-pulse">
+                                            <Loader2 className="w-6 h-6 text-theme-text-primary animate-spin" />
+                                            <span className="text-xs font-bold text-theme-text-primary text-center px-2 truncate w-full">
                                                 Uploading...
                                             </span>
-                                            <span className="text-[10px] text-zinc-500 px-2 truncate w-full text-center">
+                                            <span className="text-[10px] text-theme-text-disabled px-2 truncate w-full text-center">
                                                 {block.name}
                                             </span>
                                         </div>
                                     ))}
                                     {(editFormData.photos?.length || 0) + uploadingBlocks.length < 5 && (
-                                        <label className="border border-dashed border-[#212121] hover:border-zinc-500 rounded-xl bg-black hover:bg-[#121212] cursor-pointer aspect-video flex flex-col items-center justify-center gap-2 transition-all group">
-                                            <div className="w-8 h-8 rounded-full bg-[#212121] group-hover:bg-zinc-800 flex items-center justify-center text-zinc-400 group-hover:text-white transition-colors">
+                                        <label className="border border-dashed border-[#212121] hover:border-zinc-500 rounded-xl bg-theme-bg-primary hover:bg-[#121212] cursor-pointer aspect-video flex flex-col items-center justify-center gap-2 transition-all group">
+                                            <div className="w-8 h-8 rounded-full bg-[#212121] group-hover:bg-theme-bg-overlay flex items-center justify-center text-theme-text-muted group-hover:text-theme-text-primary transition-colors">
                                                 <Plus className="w-4 h-4" />
                                             </div>
-                                            <span className="text-xs font-medium text-zinc-400 group-hover:text-white transition-colors">
+                                            <span className="text-xs font-medium text-theme-text-muted group-hover:text-theme-text-primary transition-colors">
                                                 Add Photo
                                             </span>
                                             <input
@@ -1033,14 +1033,14 @@ const GoalDetail = () => {
                                         type="checkbox"
                                         checked={editFormData.following}
                                         onChange={e => setEditFormData({ ...editFormData, following: e.target.checked })}
-                                        className="w-5 h-5 bg-black border-[#212121] rounded focus:ring-white accent-white cursor-pointer"
+                                        className="w-5 h-5 bg-theme-bg-primary border-[#212121] rounded focus:ring-white accent-white cursor-pointer"
                                     />
-                                    <span className="text-sm font-medium text-zinc-400 select-none">Follow this goal (Receive notifications/updates)</span>
+                                    <span className="text-sm font-medium text-theme-text-muted select-none">Follow this goal (Receive notifications/updates)</span>
                                 </label>
                             </div>
 
                             <div className="pt-4 border-t border-[#212121] flex justify-end gap-3">
-                                <button type="button" onClick={() => setShowEditModal(false)} className="px-5 py-2.5 rounded-xl font-bold text-zinc-400 hover:text-white bg-[#212121] hover:bg-zinc-800 transition-colors">
+                                <button type="button" onClick={() => setShowEditModal(false)} className="px-5 py-2.5 rounded-xl font-bold text-theme-text-muted hover:text-theme-text-primary bg-[#212121] hover:bg-theme-bg-overlay transition-colors">
                                     Cancel
                                 </button>
                                 <button type="submit" className="bg-white hover:bg-zinc-200 text-black px-4 md:px-6 py-2.5 rounded-xl font-bold transition-all shadow-sm">
@@ -1054,14 +1054,14 @@ const GoalDetail = () => {
 
             {/* Create Goal Modal triggered from Sidebar */}
             {showCreateModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-md p-4">
                     <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
-                        <div className="p-4 md:p-6 border-b border-[#212121] flex justify-between items-center bg-black">
-                            <h3 className="text-xl font-bold text-white flex gap-2 items-center">
-                                <Sparkles className="w-5 h-5 text-white" />
+                        <div className="p-4 md:p-6 border-b border-[#212121] flex justify-between items-center bg-theme-bg-primary">
+                            <h3 className="text-xl font-bold text-theme-text-primary flex gap-2 items-center">
+                                <Sparkles className="w-5 h-5 text-theme-text-primary" />
                                 Create New Goal
                             </h3>
-                            <button onClick={() => setShowCreateModal(false)} className="text-zinc-400 hover:text-white bg-[#212121] hover:bg-zinc-800 p-2 rounded-xl transition-colors">
+                            <button onClick={() => setShowCreateModal(false)} className="text-theme-text-muted hover:text-theme-text-primary bg-[#212121] hover:bg-theme-bg-overlay p-2 rounded-xl transition-colors">
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
@@ -1069,40 +1069,40 @@ const GoalDetail = () => {
                             {/* Name & Category */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-zinc-400 mb-1">Goal Name *</label>
-                                    <input required type="text" value={createFormData.name} onChange={e => setCreateFormData({ ...createFormData, name: e.target.value })} className="w-full bg-black rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white transition-all border border-[#212121]" placeholder="e.g. Launch Beta Version" />
+                                    <label className="block text-sm font-medium text-theme-text-muted mb-1">Goal Name *</label>
+                                    <input required type="text" value={createFormData.name} onChange={e => setCreateFormData({ ...createFormData, name: e.target.value })} className="w-full bg-theme-bg-primary rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-white transition-all border border-[#212121]" placeholder="e.g. Launch Beta Version" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-zinc-400 mb-1">Category *</label>
-                                    <input required type="text" value={createFormData.category} onChange={e => setCreateFormData({ ...createFormData, category: e.target.value })} className="w-full bg-black rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white transition-all border border-[#212121]" placeholder="e.g. Product" />
+                                    <label className="block text-sm font-medium text-theme-text-muted mb-1">Category *</label>
+                                    <input required type="text" value={createFormData.category} onChange={e => setCreateFormData({ ...createFormData, category: e.target.value })} className="w-full bg-theme-bg-primary rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-white transition-all border border-[#212121]" placeholder="e.g. Product" />
                                 </div>
                             </div>
 
                             {/* Description */}
                             <div>
-                                <label className="block text-sm font-medium text-zinc-400 mb-1">Description *</label>
-                                <textarea required rows="5" value={createFormData.description} onChange={e => setCreateFormData({ ...createFormData, description: e.target.value })} className="w-full bg-black border border-[#212121] rounded-lg px-4 py-2.5 text-white focus:outline-none focus:ring-0 transition-all resize-none scrollbar-none" placeholder="What does achieving this goal look like?"></textarea>
+                                <label className="block text-sm font-medium text-theme-text-muted mb-1">Description *</label>
+                                <textarea required rows="5" value={createFormData.description} onChange={e => setCreateFormData({ ...createFormData, description: e.target.value })} className="w-full bg-theme-bg-primary border border-[#212121] rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:ring-0 transition-all resize-none scrollbar-none" placeholder="What does achieving this goal look like?"></textarea>
                             </div>
 
                             <div className="h-[1px] bg-[#212121] my-2"></div>
 
                             {/* Interactive Date Chooser */}
                             <div>
-                                <label className="block text-sm font-medium text-zinc-400 mb-2">Target Date *</label>
+                                <label className="block text-sm font-medium text-theme-text-muted mb-2">Target Date *</label>
                                 <div className="flex flex-col sm:flex-row gap-3">
-                                    <input required type="date" value={createFormData.targetDate} onChange={e => setCreateFormData({ ...createFormData, targetDate: e.target.value })} className="bg-black rounded-lg px-4 py-2 text-white focus:outline-none focus:border-white transition-all [&::-webkit-calendar-picker-indicator]:filter [&::-webkit-calendar-picker-indicator]:invert w-full sm:w-auto border border-[#212121]" />
+                                    <input required type="date" value={createFormData.targetDate} onChange={e => setCreateFormData({ ...createFormData, targetDate: e.target.value })} className="bg-theme-bg-primary rounded-lg px-4 py-2 text-theme-text-primary focus:outline-none focus:border-white transition-all [&::-webkit-calendar-picker-indicator]:filter [&::-webkit-calendar-picker-indicator]:invert w-full sm:w-auto border border-[#212121]" />
                                     <div className="flex gap-2 overflow-x-auto custom-scrollbar pb-1">
-                                        <button type="button" onClick={() => setQuickCreateDate(0)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-[#212121] text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors font-bold">Today</button>
-                                        <button type="button" onClick={() => setQuickCreateDate(1)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-[#212121] text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors font-bold">Tomorrow</button>
-                                        <button type="button" onClick={() => setQuickCreateDate(7)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-[#212121] text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors font-bold">Next Week</button>
-                                        <button type="button" onClick={() => setQuickCreateDate(30)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-[#212121] text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors font-bold">Next Month</button>
+                                        <button type="button" onClick={() => setQuickCreateDate(0)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-colors font-bold">Today</button>
+                                        <button type="button" onClick={() => setQuickCreateDate(1)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-colors font-bold">Tomorrow</button>
+                                        <button type="button" onClick={() => setQuickCreateDate(7)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-colors font-bold">Next Week</button>
+                                        <button type="button" onClick={() => setQuickCreateDate(30)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-colors font-bold">Next Month</button>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Interactive Priority Chooser */}
                             <div>
-                                <label className="block text-sm font-medium text-zinc-400 mb-2">Priority</label>
+                                <label className="block text-sm font-medium text-theme-text-muted mb-2">Priority</label>
                                 <div className="flex flex-wrap gap-2">
                                     {priorities.map(p => (
                                         <button
@@ -1111,7 +1111,7 @@ const GoalDetail = () => {
                                             onClick={() => setCreateFormData({ ...createFormData, priority: p })}
                                             className={`px-4 py-2 rounded-lg text-sm transition-all duration-200 ${createFormData.priority === p
                                                 ? 'bg-white text-black font-bold shadow-sm'
-                                                : 'bg-[#212121] text-zinc-400 hover:bg-zinc-800 hover:text-white font-medium'
+                                                : 'bg-[#212121] text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary font-medium'
                                                 }`}
                                         >
                                             {p}
@@ -1122,7 +1122,7 @@ const GoalDetail = () => {
 
                             {/* Interactive Status Chooser */}
                             <div>
-                                <label className="block text-sm font-medium text-zinc-400 mb-2.5">Status</label>
+                                <label className="block text-sm font-medium text-theme-text-muted mb-2.5">Status</label>
                                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                                     {statuses.map(s => {
                                         const isSelected = createFormData.status === s;
@@ -1133,7 +1133,7 @@ const GoalDetail = () => {
                                                 onClick={() => setCreateFormData({ ...createFormData, status: s })}
                                                 className={`group px-3.5 py-2.5 rounded-xl text-sm transition-all duration-200 flex items-center gap-2.5 ${isSelected
                                                     ? statusButtonStyles[s]
-                                                    : 'bg-[#212121] text-zinc-400 hover:bg-zinc-800 hover:text-white border border-transparent font-medium'
+                                                    : 'bg-[#212121] text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary border border-transparent font-medium'
                                                     }`}
                                             >
                                                 <span className={`w-2.5 h-2.5 rounded-full shrink-0 transition-all ${isSelected
@@ -1149,7 +1149,7 @@ const GoalDetail = () => {
 
                             {/* Interactive Tags Chooser */}
                             <div>
-                                <label className="block text-sm font-medium text-zinc-400 mb-2">Tags</label>
+                                <label className="block text-sm font-medium text-theme-text-muted mb-2">Tags</label>
                                 <div className="flex flex-wrap gap-2 mb-3">
                                     {popularTags.map(t => {
                                         const currentTagsArray = createFormData.tags.split(',').map(tag => tag.trim()).filter(Boolean);
@@ -1161,7 +1161,7 @@ const GoalDetail = () => {
                                                 onClick={() => toggleCreateTag(t)}
                                                 className={`px-3 py-1.5 rounded-full text-xs transition-all duration-200 ${isSelected
                                                     ? 'bg-white text-black font-bold'
-                                                    : 'bg-[#212121] text-zinc-400 hover:bg-zinc-800 hover:text-white font-semibold'
+                                                    : 'bg-[#212121] text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary font-semibold'
                                                     }`}
                                             >
                                                 {isSelected ? '✓ ' : '+ '}{t}
@@ -1173,7 +1173,7 @@ const GoalDetail = () => {
                                     type="text"
                                     value={createFormData.tags}
                                     onChange={e => setCreateFormData({ ...createFormData, tags: e.target.value })}
-                                    className="w-full bg-black rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white transition-all border border-[#212121]"
+                                    className="w-full bg-theme-bg-primary rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-white transition-all border border-[#212121]"
                                     placeholder="Or type custom tags (comma separated)..."
                                 />
                             </div>
@@ -1181,48 +1181,48 @@ const GoalDetail = () => {
                             {/* Photo Attachments (Max 5) */}
                             <div>
                                 <div className="flex justify-between items-center mb-2">
-                                    <label className="block text-sm font-medium text-zinc-400 flex items-center gap-2">
-                                        <Camera className="w-4 h-4 text-zinc-400" />
+                                    <label className="block text-sm font-medium text-theme-text-muted flex items-center gap-2">
+                                        <Camera className="w-4 h-4 text-theme-text-muted" />
                                         Related Photos (Max 5)
                                     </label>
-                                    <span className="text-xs font-semibold text-zinc-500">
+                                    <span className="text-xs font-semibold text-theme-text-disabled">
                                         {(createFormData.photos?.length || 0) + uploadingBlocks.length}/5 photos
                                     </span>
                                 </div>
                                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-3">
                                     {createFormData.photos && createFormData.photos.map((photo, idx) => (
-                                        <div key={idx} className="relative group rounded-xl overflow-hidden bg-black border border-[#212121] aspect-video flex items-center justify-center">
+                                        <div key={idx} className="relative group rounded-xl overflow-hidden bg-theme-bg-primary border border-[#212121] aspect-video flex items-center justify-center">
                                             <img src={photo.url} alt={`Attachment ${idx + 1}`} className="w-full h-full object-cover" />
                                             <button
                                                 type="button"
                                                 onClick={() => handleRemovePhoto(idx, photo.id, false)}
-                                                className="absolute top-2 right-2 bg-black/70 hover:bg-red-600 text-white p-1.5 rounded-lg opacity-80 group-hover:opacity-100 transition-all shadow-md"
+                                                className="absolute top-2 right-2 bg-theme-bg-primary/70 hover:bg-red-600 text-theme-text-primary p-1.5 rounded-lg opacity-80 group-hover:opacity-100 transition-all shadow-md"
                                                 title="Remove photo"
                                             >
                                                 <Trash2 className="w-3.5 h-3.5" />
                                             </button>
-                                            <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm text-[10px] text-zinc-300 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-theme-bg-primary/60 backdrop-blur-sm text-[10px] text-theme-text-secondary font-medium opacity-0 group-hover:opacity-100 transition-opacity">
                                                 Photo {idx + 1}
                                             </span>
                                         </div>
                                     ))}
                                     {uploadingBlocks.map((block) => (
-                                        <div key={block.id} className="relative rounded-xl overflow-hidden bg-black border border-[#212121] aspect-video flex flex-col items-center justify-center gap-2 animate-pulse">
-                                            <Loader2 className="w-6 h-6 text-white animate-spin" />
-                                            <span className="text-xs font-bold text-white text-center px-2 truncate w-full">
+                                        <div key={block.id} className="relative rounded-xl overflow-hidden bg-theme-bg-primary border border-[#212121] aspect-video flex flex-col items-center justify-center gap-2 animate-pulse">
+                                            <Loader2 className="w-6 h-6 text-theme-text-primary animate-spin" />
+                                            <span className="text-xs font-bold text-theme-text-primary text-center px-2 truncate w-full">
                                                 Uploading...
                                             </span>
-                                            <span className="text-[10px] text-zinc-500 px-2 truncate w-full text-center">
+                                            <span className="text-[10px] text-theme-text-disabled px-2 truncate w-full text-center">
                                                 {block.name}
                                             </span>
                                         </div>
                                     ))}
                                     {(createFormData.photos?.length || 0) + uploadingBlocks.length < 5 && (
-                                        <label className="border border-dashed border-[#212121] hover:border-zinc-500 rounded-xl bg-black hover:bg-[#121212] cursor-pointer aspect-video flex flex-col items-center justify-center gap-2 transition-all group">
-                                            <div className="w-8 h-8 rounded-full bg-[#212121] group-hover:bg-zinc-800 flex items-center justify-center text-zinc-400 group-hover:text-white transition-colors">
+                                        <label className="border border-dashed border-[#212121] hover:border-zinc-500 rounded-xl bg-theme-bg-primary hover:bg-[#121212] cursor-pointer aspect-video flex flex-col items-center justify-center gap-2 transition-all group">
+                                            <div className="w-8 h-8 rounded-full bg-[#212121] group-hover:bg-theme-bg-overlay flex items-center justify-center text-theme-text-muted group-hover:text-theme-text-primary transition-colors">
                                                 <Plus className="w-4 h-4" />
                                             </div>
-                                            <span className="text-xs font-medium text-zinc-400 group-hover:text-white transition-colors">
+                                            <span className="text-xs font-medium text-theme-text-muted group-hover:text-theme-text-primary transition-colors">
                                                 Add Photo
                                             </span>
                                             <input
@@ -1239,7 +1239,7 @@ const GoalDetail = () => {
                             </div>
 
                             <div className="pt-4 border-t border-[#212121] flex justify-end gap-3">
-                                <button type="button" onClick={() => setShowCreateModal(false)} className="px-5 py-2.5 rounded-xl font-bold text-zinc-400 hover:text-white bg-[#212121] hover:bg-zinc-800 transition-colors">
+                                <button type="button" onClick={() => setShowCreateModal(false)} className="px-5 py-2.5 rounded-xl font-bold text-theme-text-muted hover:text-theme-text-primary bg-[#212121] hover:bg-theme-bg-overlay transition-colors">
                                     Cancel
                                 </button>
                                 <button type="submit" className="bg-white hover:bg-zinc-200 text-black px-4 md:px-6 py-2.5 rounded-xl font-bold transition-all shadow-sm">
@@ -1253,22 +1253,22 @@ const GoalDetail = () => {
 
             {/* Custom Delete Goal Modal with Typo Confirmation */}
             {showDeleteGoalModal && (
-                <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
+                <div className="fixed inset-0 z-[70] flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
                     <div className="bg-[#0a0a0a] border border-red-500/30 rounded-2xl w-full max-w-lg p-7 overflow-hidden shadow-2xl flex flex-col">
                         <div className="flex items-center gap-3 mb-4 text-red-400">
                             <div className="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center border border-red-500/20 shrink-0">
                                 <Trash2 className="w-5 h-5" />
                             </div>
                             <div>
-                                <h3 className="text-xl font-bold text-white">Delete Goal</h3>
+                                <h3 className="text-xl font-bold text-theme-text-primary">Delete Goal</h3>
                                 <p className="text-xs text-red-400/80">This action is permanent and irreversible</p>
                             </div>
                         </div>
-                        <p className="text-zinc-300 text-sm mb-5 leading-relaxed bg-black p-4 rounded-xl border border-[#212121]">
-                            You are about to permanently delete <strong className="text-white font-semibold">"{goal?.name}"</strong> and remove all associated updates and timeline history.
+                        <p className="text-theme-text-secondary text-sm mb-5 leading-relaxed bg-theme-bg-primary p-4 rounded-xl border border-[#212121]">
+                            You are about to permanently delete <strong className="text-theme-text-primary font-semibold">"{goal?.name}"</strong> and remove all associated updates and timeline history.
                         </p>
                         <div className="mb-6">
-                            <label className="block text-sm font-medium text-zinc-300 mb-2">
+                            <label className="block text-sm font-medium text-theme-text-secondary mb-2">
                                 To confirm deletion, type <code className="text-red-400 bg-red-500/10 px-2 py-0.5 rounded font-mono font-bold">delete {goal?.name}</code> below:
                             </label>
                             <input
@@ -1276,7 +1276,7 @@ const GoalDetail = () => {
                                 value={deleteConfirmInput}
                                 onChange={(e) => setDeleteConfirmInput(e.target.value)}
                                 placeholder={`delete ${goal?.name}`}
-                                className="w-full bg-black border border-red-500/30 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-red-500 transition-all font-mono text-sm"
+                                className="w-full bg-theme-bg-primary border border-red-500/30 rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-red-500 transition-all font-mono text-sm"
                                 autoFocus
                             />
                         </div>
@@ -1284,7 +1284,7 @@ const GoalDetail = () => {
                             <button
                                 type="button"
                                 onClick={() => setShowDeleteGoalModal(false)}
-                                className="px-5 py-2.5 rounded-xl font-bold text-zinc-400 hover:text-white bg-[#212121] hover:bg-zinc-800 transition-colors"
+                                className="px-5 py-2.5 rounded-xl font-bold text-theme-text-muted hover:text-theme-text-primary bg-[#212121] hover:bg-theme-bg-overlay transition-colors"
                             >
                                 Cancel
                             </button>
@@ -1292,7 +1292,7 @@ const GoalDetail = () => {
                                 type="button"
                                 disabled={deleteConfirmInput.trim().toLowerCase() !== `delete ${goal?.name}`.trim().toLowerCase()}
                                 onClick={executeDeleteGoal}
-                                className={`bg-red-600 hover:bg-red-500 text-white font-bold px-4 md:px-6 py-2.5 rounded-xl transition-all shadow-lg shadow-red-500/20 flex items-center gap-2 ${deleteConfirmInput.trim().toLowerCase() !== `delete ${goal?.name}`.trim().toLowerCase()
+                                className={`bg-red-600 hover:bg-red-500 text-theme-text-primary font-bold px-4 md:px-6 py-2.5 rounded-xl transition-all shadow-lg shadow-red-500/20 flex items-center gap-2 ${deleteConfirmInput.trim().toLowerCase() !== `delete ${goal?.name}`.trim().toLowerCase()
                                         ? 'opacity-40 cursor-not-allowed pointer-events-none'
                                         : ''
                                     }`}
@@ -1307,27 +1307,27 @@ const GoalDetail = () => {
 
             {/* Custom Delete Comment Modal */}
             {commentToDelete && (
-                <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
+                <div className="fixed inset-0 z-[70] flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
                     <div className="bg-[#0a0a0a] border border-red-500/30 rounded-2xl w-full max-w-md p-4 md:p-6 overflow-hidden shadow-2xl text-center flex flex-col items-center">
                         <div className="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 mb-4">
                             <Trash2 className="w-6 h-6" />
                         </div>
-                        <h3 className="text-lg font-bold text-white mb-2">Delete Comment?</h3>
-                        <p className="text-zinc-300 text-sm mb-6 leading-relaxed">
+                        <h3 className="text-lg font-bold text-theme-text-primary mb-2">Delete Comment?</h3>
+                        <p className="text-theme-text-secondary text-sm mb-6 leading-relaxed">
                             Are you sure you want to delete this comment? Once removed, it cannot be recovered.
                         </p>
                         <div className="flex gap-3 w-full">
                             <button
                                 type="button"
                                 onClick={() => setCommentToDelete(null)}
-                                className="flex-1 py-2.5 rounded-xl font-bold text-zinc-300 hover:text-white bg-[#212121] hover:bg-zinc-800 transition-colors"
+                                className="flex-1 py-2.5 rounded-xl font-bold text-theme-text-secondary hover:text-theme-text-primary bg-[#212121] hover:bg-theme-bg-overlay transition-colors"
                             >
                                 Cancel
                             </button>
                             <button
                                 type="button"
                                 onClick={executeDeleteComment}
-                                className="flex-1 bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 rounded-xl transition-all shadow-lg shadow-red-500/20"
+                                className="flex-1 bg-red-600 hover:bg-red-500 text-theme-text-primary font-bold py-2.5 rounded-xl transition-all shadow-lg shadow-red-500/20"
                             >
                                 Delete Comment
                             </button>
@@ -1338,13 +1338,13 @@ const GoalDetail = () => {
 
             {/* Custom Notice / Error Modal */}
             {noticeModal.show && (
-                <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
+                <div className="fixed inset-0 z-[80] flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
                     <div className="bg-[#0a0a0a] border border-amber-500/30 rounded-2xl w-full max-w-md p-4 md:p-6 overflow-hidden shadow-2xl text-center flex flex-col items-center">
                         <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-4">
                             <AlertTriangle className="w-6 h-6" />
                         </div>
-                        <h3 className="text-lg font-bold text-white mb-2">{noticeModal.title || 'Notice'}</h3>
-                        <p className="text-zinc-300 text-sm mb-6 leading-relaxed">
+                        <h3 className="text-lg font-bold text-theme-text-primary mb-2">{noticeModal.title || 'Notice'}</h3>
+                        <p className="text-theme-text-secondary text-sm mb-6 leading-relaxed">
                             {noticeModal.message}
                         </p>
                         <button
@@ -1360,16 +1360,16 @@ const GoalDetail = () => {
 
             {/* Fullscreen Lightbox Modal */}
             {lightboxImage && (
-                <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/90 backdrop-blur-lg p-4 animate-in fade-in duration-200" onClick={() => setLightboxImage(null)}>
+                <div className="fixed inset-0 z-[90] flex items-center justify-center bg-theme-bg-primary/90 backdrop-blur-lg p-4 animate-in fade-in duration-200" onClick={() => setLightboxImage(null)}>
                     <div className="relative max-w-5xl max-h-[90vh] flex items-center justify-center w-full" onClick={e => e.stopPropagation()}>
                         <button
                             onClick={() => setLightboxImage(null)}
-                            className="absolute -top-12 right-0 md:-right-12 bg-white/10 hover:bg-red-600/80 text-white p-2.5 rounded-full transition-all"
+                            className="absolute -top-12 right-0 md:-right-12 bg-white/10 hover:bg-red-600/80 text-theme-text-primary p-2.5 rounded-full transition-all"
                             title="Close preview"
                         >
                             <X className="w-6 h-6" />
                         </button>
-                        <img src={lightboxImage} alt="Goal high-res view" className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl border border-white/10" />
+                        <img src={lightboxImage} alt="Goal high-res view" className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl border border-theme-border-primary/10" />
                     </div>
                 </div>
             )}

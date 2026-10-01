@@ -45,20 +45,20 @@ const SecretTable = ({ environment, teamId, projectId, hasWriteAccess, userPermi
         <div className="space-y-6">
             <div className="flex flex-col sm:flex-row justify-between gap-4">
                 <div className="relative w-full sm:w-96">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-theme-text-disabled" />
                     <input 
                         type="text" 
                         placeholder="Search variables by name..." 
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all"
+                        className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl pl-11 pr-4 py-3 text-sm text-theme-text-primary placeholder:text-theme-text-disabled focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all"
                     />
                 </div>
                 
                 {hasWriteAccess && (
                     <button 
                         onClick={() => setIsAddModalOpen(true)}
-                        className="flex items-center justify-center gap-2 px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl text-sm font-bold transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)] whitespace-nowrap"
+                        className="flex items-center justify-center gap-2 px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-theme-text-primary rounded-xl text-sm font-bold transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)] whitespace-nowrap"
                     >
                         <Plus className="w-4 h-4" /> Add Variable
                     </button>
@@ -76,18 +76,18 @@ const SecretTable = ({ environment, teamId, projectId, hasWriteAccess, userPermi
                 <table className="w-full text-left border-collapse">
                     <thead>
                         <tr className="border-b border-white/[0.05] bg-white/[0.02]">
-                            <th className="px-6 py-4 text-xs font-extrabold text-zinc-400 uppercase tracking-wider w-1/3">Key</th>
-                            <th className="px-6 py-4 text-xs font-extrabold text-zinc-400 uppercase tracking-wider w-1/3">Value</th>
-                            <th className="px-6 py-4 text-xs font-extrabold text-zinc-400 uppercase tracking-wider text-right">Actions</th>
+                            <th className="px-6 py-4 text-xs font-extrabold text-theme-text-muted uppercase tracking-wider w-1/3">Key</th>
+                            <th className="px-6 py-4 text-xs font-extrabold text-theme-text-muted uppercase tracking-wider w-1/3">Value</th>
+                            <th className="px-6 py-4 text-xs font-extrabold text-theme-text-muted uppercase tracking-wider text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-white/[0.05]">
                         {loading ? (
                             [1, 2, 3].map(i => (
                                 <tr key={i} className="animate-pulse">
-                                    <td className="px-6 py-6"><div className="h-5 bg-white/5 rounded w-48" /></td>
-                                    <td className="px-6 py-6"><div className="h-5 bg-white/5 rounded w-32" /></td>
-                                    <td className="px-6 py-6"><div className="h-5 bg-white/5 rounded w-24 ml-auto" /></td>
+                                    <td className="px-6 py-6"><div className="h-5 bg-theme-border-primary/5 rounded w-48" /></td>
+                                    <td className="px-6 py-6"><div className="h-5 bg-theme-border-primary/5 rounded w-32" /></td>
+                                    <td className="px-6 py-6"><div className="h-5 bg-theme-border-primary/5 rounded w-24 ml-auto" /></td>
                                 </tr>
                             ))
                         ) : filteredSecrets.length === 0 ? (
@@ -95,8 +95,8 @@ const SecretTable = ({ environment, teamId, projectId, hasWriteAccess, userPermi
                                 <td colSpan={3} className="px-6 py-16 text-center">
                                     <div className="flex flex-col items-center justify-center">
                                         <KeyRound className="w-12 h-12 text-zinc-700 mb-4" />
-                                        <h3 className="text-lg font-bold text-white mb-2">No variables found</h3>
-                                        <p className="text-sm text-zinc-500 max-w-sm mx-auto">
+                                        <h3 className="text-lg font-bold text-theme-text-primary mb-2">No variables found</h3>
+                                        <p className="text-sm text-theme-text-disabled max-w-sm mx-auto">
                                             {searchQuery 
                                                 ? `No variables match "${searchQuery}"`
                                                 : "This environment has no variables yet. Add one to get started."}

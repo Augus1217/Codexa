@@ -26,7 +26,7 @@ const TTSButton = ({ messageId, text }) => {
     // Determine the icon and tooltip based on state
     let Icon = Volume2;
     let tooltip = "Listen";
-    let buttonClass = "text-zinc-400 hover:text-zinc-200 hover:bg-white/10";
+    let buttonClass = "text-theme-text-muted hover:text-zinc-200 hover:bg-white/10";
     let iconClass = "w-3.5 h-3.5";
 
     if (isActive) {

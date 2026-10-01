@@ -457,14 +457,14 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
 
             {/* Header / Breadcrumb (only in team mode or saved messages) */}
             {(activeTeamId && teamWorkspace) || selectedChatUser?.info?.type === "saved_messages" ? (
-                <div className="h-[53px] px-6 border-b border-white/5 flex items-center justify-between bg-[#0a0a0a] shrink-0 text-white select-none relative">
+                <div className="h-[53px] px-6 border-b border-white/5 flex items-center justify-between bg-[#0a0a0a] shrink-0 text-theme-text-primary select-none relative">
                     {activeTeamId && teamWorkspace ? (
                         <div className="flex items-center">
-                            <span className="text-xs text-zinc-500 font-medium uppercase tracking-wider">
+                            <span className="text-xs text-theme-text-disabled font-medium uppercase tracking-wider">
                                 {teamWorkspace.team?.name}
                             </span>
                             <span className="mx-2.5 text-zinc-700">/</span>
-                            <span className="text-xs font-bold text-white uppercase tracking-widest font-mono">
+                            <span className="text-xs font-bold text-theme-text-primary uppercase tracking-widest font-mono">
                                 {activeConversationId === teamWorkspace.generalConversationId
                                     ? 'general-chat'
                                     : getActiveIssueName()
@@ -474,7 +474,7 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
                     ) : (
                         <div className="flex items-center">
                             <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 24 24" fill="none" stroke="#edebebff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></svg>
-                            <span className="text-sm font-bold text-white uppercase tracking-widest font-mono">
+                            <span className="text-sm font-bold text-theme-text-primary uppercase tracking-widest font-mono">
                                 Saved Messages
                             </span>
                         </div>
@@ -482,11 +482,11 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
 
                     {selectedChatUser?.info?.type === "saved_messages" && (
                         <div className="relative group cursor-pointer p-2">
-                            <MoreVertical size={18} className="text-zinc-400 hover:text-white transition-colors" />
-                            <div className="absolute right-0 top-full mt-1 hidden group-hover:flex flex-col bg-[#212121] rounded-xl shadow-xl overflow-hidden z-50 w-48 border border-white/10">
+                            <MoreVertical size={18} className="text-theme-text-muted hover:text-theme-text-primary transition-colors" />
+                            <div className="absolute right-0 top-full mt-1 hidden group-hover:flex flex-col bg-[#212121] rounded-xl shadow-xl overflow-hidden z-50 w-48 border border-theme-border-primary/10">
                                 <button
                                     onClick={() => setShowDeleteConfirm(true)}
-                                    className="px-4 py-3 text-sm text-red-500 hover:bg-white/5 text-left flex items-center gap-2"
+                                    className="px-4 py-3 text-sm text-red-500 hover:bg-theme-border-primary/5 text-left flex items-center gap-2"
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg>
                                     Clear all messages
@@ -560,17 +560,17 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
                 <div className={`${replyHandeler.isOpen ? "bg-blue-300" : ""} w-full  rounded-xl flex-col flex gap-1  p-1`}>
 
                     {replyHandeler.isOpen && (
-                        <div className="flex items-stretch gap-3 bg-[#212121] px-4 py-3 rounded-t-xl border-b border-white/10">
+                        <div className="flex items-stretch gap-3 bg-[#212121] px-4 py-3 rounded-t-xl border-b border-theme-border-primary/10">
                             <div className="w-[3px] rounded-full bg-blue-500 shrink-0"></div>
 
                             <div className="flex flex-col flex-1 overflow-hidden">
                                 <span className="text-sm text-blue-400">
                                     Replying to{" "}
-                                    <span className="font-semibold text-white truncate max-w-[180px] block">
+                                    <span className="font-semibold text-theme-text-primary truncate max-w-[180px] block">
                                         {replyHandeler?.senderId === user?._id ? "You" : replyHandeler?.name}
                                     </span>
                                 </span>
-                                <p className="text-sm text-white/70 line-clamp-1 break-words">
+                                <p className="text-sm text-theme-text-primary/70 line-clamp-1 break-words">
                                     {replyHandeler?.msg}
                                 </p>
                             </div>
@@ -584,7 +584,7 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
                                         senderId: null,
                                     });
                                 }}
-                                className="flex items-center justify-center shrink-0 cursor-pointer text-white/50 hover:text-white transition-colors duration-200"
+                                className="flex items-center justify-center shrink-0 cursor-pointer text-theme-text-primary/50 hover:text-theme-text-primary transition-colors duration-200"
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -643,7 +643,7 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
                                 handelSend(selectedChatUser, currentText, "message", replyHandeler.isOpen);
                             }
                         }} 
-                        className="px-6 py-2.5 sm:py-3 rounded-2xl cursor-pointer bg-white/20 hover:bg-white text-white hover:text-black transition-colors duration-200 border border-white/20 flex items-center justify-center shrink-0"
+                        className="px-6 py-2.5 sm:py-3 rounded-2xl cursor-pointer bg-white/20 hover:bg-white text-theme-text-primary hover:text-black transition-colors duration-200 border border-white/20 flex items-center justify-center shrink-0"
                     >
                         <span className="font-semibold text-sm sm:text-base mr-2">Send</span>
                         <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24">

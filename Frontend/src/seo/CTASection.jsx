@@ -25,7 +25,7 @@ const CTASection = ({
   return (
     <section
       className={`py-16 px-6 text-center ${
-        isDark ? 'bg-black text-white' : 'bg-gray-100 text-black'
+        isDark ? 'bg-theme-bg-primary text-theme-text-primary' : 'bg-gray-100 text-black'
       }`}
     >
       <div className="max-w-2xl mx-auto">
@@ -48,7 +48,7 @@ const CTASection = ({
           className={`inline-flex items-center gap-2 px-8 py-3 rounded-full font-semibold font-poppins text-base transition-all duration-300 ${
             isDark
               ? 'bg-white text-black hover:bg-gray-200 hover:scale-105'
-              : 'bg-black text-white hover:bg-gray-800 hover:scale-105'
+              : 'bg-theme-bg-primary text-theme-text-primary hover:bg-gray-800 hover:scale-105'
           }`}
         >
           {buttonText}

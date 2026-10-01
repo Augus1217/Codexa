@@ -83,9 +83,9 @@ export default function Home({ initialTab = "docs" }) {
   const savedCount = activeTab === "blogs" ? savedBlogs.length : (activeTab === "flashcards" ? savedFlashcards.length : savedDocs.length);
 
   return (
-    <div className="pt-0 bg-black min-h-screen">
+    <div className="pt-0 bg-theme-bg-primary min-h-screen">
       <SearchPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
-      <main className="mx-auto px-6 pb-24 pt-4 bg-black">
+      <main className="mx-auto px-6 pb-24 pt-4 bg-theme-bg-primary">
 
         {activeTab === "blogs" ? (
           <BlogsSection
@@ -104,7 +104,7 @@ export default function Home({ initialTab = "docs" }) {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4 }}
-                  className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-600/0 px-3.5 py-1.5 text-xs font-medium text-white"
+                  className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-600/0 px-3.5 py-1.5 text-xs font-medium text-theme-text-primary"
                 >
                   <Sparkles size={13} />
                   {totalCount} technologies · 5 broad categories
@@ -114,17 +114,17 @@ export default function Home({ initialTab = "docs" }) {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.05 }}
-                  className="max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-6xl"
+                  className="max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight text-theme-text-primary md:text-6xl"
                 >
                   The syntax you already know,{" "}
-                  <span className="text-white/40">the moment you need it.</span>
+                  <span className="text-theme-text-primary/40">the moment you need it.</span>
                 </motion.h1>
 
                 <motion.p
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.1 }}
-                  className="mt-4 max-w-xl text-base text-white/50 md:text-lg"
+                  className="mt-4 max-w-xl text-base text-theme-text-primary/50 md:text-lg"
                 >
                   Instant, production-ready developer docs and guides for web dev, languages, mobile apps, databases, and core dev tools.
                 </motion.p>
@@ -142,23 +142,23 @@ export default function Home({ initialTab = "docs" }) {
                   className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-200 shadow-sm border cursor-pointer ${
                     showSavedOnly
                       ? "bg-amber-400 text-black border-amber-400 font-bold scale-[1.02]"
-                      : "bg-white/[0.04] text-white/70 border-white/10 hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+                      : "bg-white/[0.04] text-theme-text-primary/70 border-theme-border-primary/10 hover:border-white/25 hover:bg-white/[0.08] hover:text-theme-text-primary"
                   }`}
                 >
                   <Icons.Bookmark size={15} className={showSavedOnly ? "fill-black text-black" : "text-amber-400"} />
                   <span className="hidden sm:inline">Saved</span>
-                  <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${showSavedOnly ? "bg-black/20 text-black font-extrabold" : "bg-white/10 text-white/70"}`}>
+                  <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${showSavedOnly ? "bg-theme-bg-primary/20 text-black font-extrabold" : "bg-white/10 text-theme-text-primary/70"}`}>
                     {savedCount}
                   </span>
                 </button>
 
                 <button
                   onClick={() => setSearchOpen(true)}
-                  className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs sm:text-sm text-white/60 transition-all hover:border-white/25 hover:bg-white/[0.08] hover:text-white shadow-sm cursor-pointer"
+                  className="flex items-center gap-2 rounded-xl border border-theme-border-primary/10 bg-white/[0.04] px-3 py-1.5 text-xs sm:text-sm text-theme-text-primary/60 transition-all hover:border-white/25 hover:bg-white/[0.08] hover:text-theme-text-primary shadow-sm cursor-pointer"
                 >
                   <span className="hidden md:inline">Search docs & blogs…</span>
                   <span className="md:hidden">Search</span>
-                  <span className="flex items-center gap-0.5 rounded-md border border-white/15 bg-white/10 px-1.5 py-0.5 text-[10px] font-mono text-white/60">
+                  <span className="flex items-center gap-0.5 rounded-md border border-white/15 bg-white/10 px-1.5 py-0.5 text-[10px] font-mono text-theme-text-primary/60">
                     <Icons.Command size={10} /> K
                   </span>
                 </button>
@@ -168,13 +168,13 @@ export default function Home({ initialTab = "docs" }) {
             {/* ── Content Grid ────────────────────────────────────────── */}
             {showSavedOnly ? (
               <div className="flex flex-col gap-8">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <h2 className="text-lg font-semibold text-white">
+                <div className="flex items-center justify-between border-b border-theme-border-primary/10 pb-4">
+                  <h2 className="text-lg font-semibold text-theme-text-primary">
                     Saved {activeTab === "flashcards" ? "Flashcards" : "Documentation"}
                   </h2>
                 </div>
                 {(activeTab === "flashcards" ? savedFlashcards.length : savedDocs.length) === 0 ? (
-                  <div className="py-16 text-center text-sm text-white/40 bg-white/[0.02] rounded-2xl border border-white/[0.05]">
+                  <div className="py-16 text-center text-sm text-theme-text-primary/40 bg-white/[0.02] rounded-2xl border border-white/[0.05]">
                     You haven't saved any {activeTab === "flashcards" ? "flashcards" : "docs"} yet. Click the bookmark icon on any stack to save it!
                   </div>
                 ) : (
@@ -216,14 +216,14 @@ export default function Home({ initialTab = "docs" }) {
                     >
                       {/* Category header */}
                       <div className="mb-5 flex items-center gap-3">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04]">
-                          <CatIcon size={13} className="text-white/50" />
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-theme-border-primary/10 bg-white/[0.04]">
+                          <CatIcon size={13} className="text-theme-text-primary/50" />
                         </span>
-                        <h2 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/35">
+                        <h2 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-theme-text-primary/35">
                           {cat.label}
                         </h2>
                         <div className="h-px flex-1 bg-white/[0.06]" />
-                        <span className="text-[11px] text-white/20">
+                        <span className="text-[11px] text-theme-text-primary/20">
                           {catTechs.length}
                         </span>
                       </div>

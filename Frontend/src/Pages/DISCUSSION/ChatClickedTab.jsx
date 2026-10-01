@@ -116,14 +116,14 @@ const ChatClickedTab = ({ setChatTab, chatTab, selectedChatUser }) => {
                 scale: 1
             }}
             transition={{ duration: 0.3 }}
-            className=" z-50 p-2 w-[200px] rounded-3xl bg-white/20 text-white backdrop-blur-xl  shadow-xl overflow-hidden">
+            className=" z-50 p-2 w-[200px] rounded-3xl bg-white/20 text-theme-text-primary backdrop-blur-xl  shadow-xl overflow-hidden">
             {buttons.map((item, idx) => (
 
                 <>
                     <button
                         key={idx}
 
-                        className="relative z-30 flex items-center gap-2 w-full rounded-3xl px-3 py-2 text-white hover:bg-white/20 transition-all duration-200  "
+                        className="relative z-30 flex items-center gap-2 w-full rounded-3xl px-3 py-2 text-theme-text-primary hover:bg-white/20 transition-all duration-200  "
                     >
                         <span className="text-sm ">
 

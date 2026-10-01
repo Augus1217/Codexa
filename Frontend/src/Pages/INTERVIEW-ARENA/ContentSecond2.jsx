@@ -76,14 +76,14 @@ const ContentSecond2 = () => {
                 <div
                     key={currentId}
                     onClick={() => toggleFaq(currentId)}
-                    className="group rounded-3xl border border-[#212121] bg-[#0a0a0a] p-6 lg:p-7 hover:bg-[#121212] hover:border-zinc-700 transition-all duration-300 h-fit cursor-pointer select-none shadow-xl"
+                    className="group rounded-3xl border border-[#212121] bg-[#0a0a0a] p-6 lg:p-7 hover:bg-[#121212] hover:border-theme-border-subtle transition-all duration-300 h-fit cursor-pointer select-none shadow-xl"
                 >
                     <div className="flex justify-between items-start gap-4">
-                        <h3 className="text-lg lg:text-xl text-white font-bold group-hover:text-zinc-200 transition-colors duration-200">
+                        <h3 className="text-lg lg:text-xl text-theme-text-primary font-bold group-hover:text-zinc-200 transition-colors duration-200">
                             {faq.question}
                         </h3>
                         <button
-                            className="text-white border rounded-2xl border-[#212121] bg-black group-hover:bg-white group-hover:text-black group-hover:border-white p-2 h-10 w-10 flex items-center justify-center shrink-0 transition-all duration-300 shadow-sm"
+                            className="text-theme-text-primary border rounded-2xl border-[#212121] bg-theme-bg-primary group-hover:bg-white group-hover:text-black group-hover:border-white p-2 h-10 w-10 flex items-center justify-center shrink-0 transition-all duration-300 shadow-sm"
                             aria-label="Toggle Answer"
                         >
                             <svg
@@ -106,7 +106,7 @@ const ContentSecond2 = () => {
                     {/* CSS Smooth Transition Container */}
                     <div className={`grid transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100 mt-5 pt-4 border-t border-[#212121]' : 'grid-rows-[0fr] opacity-0 mt-0'}`}>
                         <div className="overflow-hidden">
-                            <p className="text-zinc-400 leading-relaxed text-sm lg:text-base">
+                            <p className="text-theme-text-muted leading-relaxed text-sm lg:text-base">
                                 {faq.answer}
                             </p>
                         </div>
@@ -119,11 +119,11 @@ const ContentSecond2 = () => {
     return (
         <div
             id="faqs"
-            className="w-full bg-black flex flex-col items-center py-20 px-4 md:px-8 font-poppins">
+            className="w-full bg-theme-bg-primary flex flex-col items-center py-20 px-4 md:px-8 font-poppins">
 
             {/* FAQ Header */}
             <div className="w-full  mb-14 text-center md:text-start mt-10">
-                <h2 className="font-semibold text-3xl sm:text-4xl lg:text-5xl leading-tight text-white mb-4">
+                <h2 className="font-semibold text-3xl sm:text-4xl lg:text-5xl leading-tight text-theme-text-primary mb-4">
                     Frequently asked questions
                 </h2>
                 <p className="text-gray-400 text-base md:text-lg max-w-xl leading-relaxed">

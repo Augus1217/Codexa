@@ -85,7 +85,7 @@ const AddLinkModal = ({ isOpen, onClose, onAddLink, loading }) => {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={loading ? null : onClose}
-                        className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+                        className="fixed inset-0 bg-theme-bg-primary/80 backdrop-blur-sm"
                     />
 
                     {/* Modal Content */}
@@ -98,20 +98,20 @@ const AddLinkModal = ({ isOpen, onClose, onAddLink, loading }) => {
                     >
                         <div className="flex justify-between items-center pb-4 border-b border-white/[0.06] mb-5">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-[#000000] border border-white/[0.08] flex items-center justify-center text-white shadow-sm">
+                                <div className="w-10 h-10 rounded-xl bg-[#000000] border border-white/[0.08] flex items-center justify-center text-theme-text-primary shadow-sm">
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                                     </svg>
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-bold text-white tracking-tight">Add Project Link</h3>
-                                    <p className="text-xs text-zinc-400">Attach repositories, live demos, or community pages.</p>
+                                    <h3 className="text-lg font-bold text-theme-text-primary tracking-tight">Add Project Link</h3>
+                                    <p className="text-xs text-theme-text-muted">Attach repositories, live demos, or community pages.</p>
                                 </div>
                             </div>
                             <button
                                 onClick={onClose}
                                 disabled={loading}
-                                className="text-zinc-500 hover:text-white transition-colors p-1"
+                                className="text-theme-text-disabled hover:text-theme-text-primary transition-colors p-1"
                             >
                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -128,7 +128,7 @@ const AddLinkModal = ({ isOpen, onClose, onAddLink, loading }) => {
                             )}
 
                             <div>
-                                <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+                                <label className="block text-xs font-semibold text-theme-text-secondary uppercase tracking-wider mb-2">
                                     Link Category
                                 </label>
                                 <div className="grid grid-cols-1 gap-2.5">
@@ -146,11 +146,11 @@ const AddLinkModal = ({ isOpen, onClose, onAddLink, loading }) => {
                                                     {cat.icon}
                                                 </div>
                                                 <div className="flex-1 min-w-0">
-                                                    <div className="text-sm font-bold text-white">{cat.name}</div>
-                                                    <div className="text-xs text-zinc-400 truncate">{cat.description}</div>
+                                                    <div className="text-sm font-bold text-theme-text-primary">{cat.name}</div>
+                                                    <div className="text-xs text-theme-text-muted truncate">{cat.description}</div>
                                                 </div>
                                                 {isSelected && (
-                                                    <svg className="w-5 h-5 text-white ml-auto shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <svg className="w-5 h-5 text-theme-text-primary ml-auto shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                                                     </svg>
                                                 )}
@@ -161,7 +161,7 @@ const AddLinkModal = ({ isOpen, onClose, onAddLink, loading }) => {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
+                                <label className="block text-xs font-semibold text-theme-text-secondary uppercase tracking-wider mb-1.5">
                                     Link Title / Label
                                 </label>
                                 <input
@@ -169,23 +169,23 @@ const AddLinkModal = ({ isOpen, onClose, onAddLink, loading }) => {
                                     value={title}
                                     onChange={(e) => setTitle(e.target.value)}
                                     placeholder="e.g., GitHub Frontend Repo or Live Production Web"
-                                    className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/[0.2] transition-colors"
+                                    className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-3.5 py-2.5 text-sm text-theme-text-primary placeholder-zinc-500 focus:outline-none focus:border-white/[0.2] transition-colors"
                                     required
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
+                                <label className="block text-xs font-semibold text-theme-text-secondary uppercase tracking-wider mb-1.5">
                                     URL Address
                                 </label>
                                 <div className="relative flex items-center">
-                                    <span className="absolute left-3.5 text-zinc-500 text-sm font-mono select-none">https://</span>
+                                    <span className="absolute left-3.5 text-theme-text-disabled text-sm font-mono select-none">https://</span>
                                     <input
                                         type="text"
                                         value={url.replace(/^https?:\/\//i, '')}
                                         onChange={(e) => setUrl(e.target.value)}
                                         placeholder="github.com/vineet/project"
-                                        className="w-full bg-[#000000] border border-white/[0.06] rounded-xl pl-20 pr-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/[0.2] transition-colors font-mono"
+                                        className="w-full bg-[#000000] border border-white/[0.06] rounded-xl pl-20 pr-3.5 py-2.5 text-sm text-theme-text-primary placeholder-zinc-500 focus:outline-none focus:border-white/[0.2] transition-colors font-mono"
                                         required
                                     />
                                 </div>
@@ -196,7 +196,7 @@ const AddLinkModal = ({ isOpen, onClose, onAddLink, loading }) => {
                                     type="button"
                                     onClick={onClose}
                                     disabled={loading}
-                                    className="px-5 py-2.5 bg-[#000000] hover:bg-white/[0.05] border border-white/[0.06] text-zinc-300 rounded-xl text-sm font-semibold transition-colors"
+                                    className="px-5 py-2.5 bg-[#000000] hover:bg-white/[0.05] border border-white/[0.06] text-theme-text-secondary rounded-xl text-sm font-semibold transition-colors"
                                 >
                                     Cancel
                                 </button>

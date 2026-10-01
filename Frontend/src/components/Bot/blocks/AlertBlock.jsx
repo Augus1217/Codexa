@@ -58,7 +58,7 @@ export default function AlertBlock({ type = "info", title, children }) {
                     <h4 className={`text-xs sm:text-[13px] font-bold tracking-wide ${current.textColor}`}>
                         {title || current.defaultTitle}
                     </h4>
-                    <div className="text-xs sm:text-[13.5px] leading-relaxed text-zinc-300">
+                    <div className="text-xs sm:text-[13.5px] leading-relaxed text-theme-text-secondary">
                         {children}
                     </div>
                 </div>

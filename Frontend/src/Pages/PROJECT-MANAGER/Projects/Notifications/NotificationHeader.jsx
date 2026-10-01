@@ -6,7 +6,7 @@ export default function NotificationHeader() {
             <h1 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-zinc-400 tracking-tight">
                 Notifications
             </h1>
-            <p className="text-sm text-zinc-400 mt-1">
+            <p className="text-sm text-theme-text-muted mt-1">
                 Project communication and important engineering activity.
             </p>
         </div>

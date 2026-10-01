@@ -45,7 +45,7 @@ const SchedulerAnalytics = ({ analytics }) => {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div className="bg-[#121212] border border-[#2a2a2a] rounded-2xl p-6">
                     <p className="text-gray-400 text-sm mb-1">Total Scheduled Time</p>
-                    <h3 className="text-3xl font-bold text-white">{totalScheduledHours.toFixed(1)} <span className="text-lg text-gray-500 font-normal">hrs</span></h3>
+                    <h3 className="text-3xl font-bold text-theme-text-primary">{totalScheduledHours.toFixed(1)} <span className="text-lg text-gray-500 font-normal">hrs</span></h3>
                 </div>
                 <div className="bg-[#121212] border border-[#2a2a2a] rounded-2xl p-6 relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-24 h-24 bg-green-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
@@ -54,7 +54,7 @@ const SchedulerAnalytics = ({ analytics }) => {
                 </div>
                 <div className="bg-[#121212] border border-[#2a2a2a] rounded-2xl p-6">
                     <p className="text-gray-400 text-sm mb-1">Total Sessions</p>
-                    <h3 className="text-3xl font-bold text-white">{totalSessions}</h3>
+                    <h3 className="text-3xl font-bold text-theme-text-primary">{totalSessions}</h3>
                 </div>
                 <div className="bg-[#121212] border border-[#2a2a2a] rounded-2xl p-6 relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
@@ -67,7 +67,7 @@ const SchedulerAnalytics = ({ analytics }) => {
                 
                 {/* Bar Chart: Scheduled vs Completed */}
                 <div className="lg:col-span-2 bg-[#121212] border border-[#2a2a2a] rounded-2xl p-6 min-h-[400px]">
-                    <h3 className="text-lg font-bold text-white mb-6">Tracking by Goal</h3>
+                    <h3 className="text-lg font-bold text-theme-text-primary mb-6">Tracking by Goal</h3>
                     <ResponsiveContainer width="100%" height={300}>
                         <BarChart
                             data={barData}
@@ -89,7 +89,7 @@ const SchedulerAnalytics = ({ analytics }) => {
 
                 {/* Pie Chart: Time Distribution */}
                 <div className="bg-[#121212] border border-[#2a2a2a] rounded-2xl p-6 min-h-[400px] flex flex-col">
-                    <h3 className="text-lg font-bold text-white mb-2">Time Distribution</h3>
+                    <h3 className="text-lg font-bold text-theme-text-primary mb-2">Time Distribution</h3>
                     <p className="text-sm text-gray-500 mb-6">Total scheduled hours per goal</p>
                     <div className="flex-1 min-h-0">
                         <ResponsiveContainer width="100%" height="100%">

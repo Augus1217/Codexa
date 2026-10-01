@@ -22,7 +22,7 @@ const AiWorking2 = ({
     addToast
 }) => {
     return (
-        <div className='h-screen w-screen bg-black/70 fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4' onClick={() => {
+        <div className='h-screen w-screen bg-theme-bg-primary/70 fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4' onClick={() => {
             points.forEach((point) => {
                 if (skills[index].skills.length >= 20) {
                     addToast({
@@ -69,7 +69,7 @@ const AiWorking2 = ({
                                                     });
                                                 } if (skill.skill.length > 0 && !points.includes(skill.skill)) { setpoints(prev => [...prev, skill.skill]); }
                                             }}
-                                            className={` ${points.includes(skill.skill) ? 'bg-white text-black border-secondary' : 'bg-base-300 text-white'} border border-accent rounded-xl sm:rounded-2xl
+                                            className={` ${points.includes(skill.skill) ? 'bg-white text-black border-secondary' : 'bg-base-300 text-theme-text-primary'} border border-accent rounded-xl sm:rounded-2xl
 px-2 sm:px-3.5
 py-2 sm:py-2.5
 text-xs sm:text-sm group hover:text-base-100 outline-none  hover:bg-white transition-all duration-200 font-medium flex items-center gap-2 cursor-pointer`}

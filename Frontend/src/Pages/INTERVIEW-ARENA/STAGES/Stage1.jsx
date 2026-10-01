@@ -80,7 +80,7 @@ const Stage1 = ({ strategyData }) => {
                         {strategyData?.data?.data?.mustIncludeKeywords.map((item, idx) => (
                             <span
                                 key={idx}
-                                className="rounded-full bg-black/20 px-3 py-2 text-sm break-words"
+                                className="rounded-full bg-theme-bg-primary/20 px-3 py-2 text-sm break-words"
                             >
                                 {item}
                             </span>
@@ -98,7 +98,7 @@ const Stage1 = ({ strategyData }) => {
                         {strategyData?.data?.data?.niceToIncludeKeywords.map((item, idx) => (
                             <span
                                 key={idx}
-                                className="rounded-full bg-black/20 px-3 py-2 text-sm break-words"
+                                className="rounded-full bg-theme-bg-primary/20 px-3 py-2 text-sm break-words"
                             >
                                 {item}
                             </span>
@@ -118,7 +118,7 @@ const Stage1 = ({ strategyData }) => {
                         {strategyData?.data?.data?.keywordsToAvoid.map((item, idx) => (
                             <span
                                 key={idx}
-                                className="rounded-full bg-black/20 px-3 py-2 text-sm break-words"
+                                className="rounded-full bg-theme-bg-primary/20 px-3 py-2 text-sm break-words"
                             >
                                 {item}
                             </span>
@@ -217,7 +217,7 @@ const Stage1 = ({ strategyData }) => {
                                 {strategyData?.data?.data?.summaryStrategy?.keywordsToFrontload.map((item, idx) => (
                                     <span
                                         key={idx}
-                                        className="rounded-full bg-black/20 px-3 py-2 text-sm font-medium text-black"
+                                        className="rounded-full bg-theme-bg-primary/20 px-3 py-2 text-sm font-medium text-black"
                                     >
                                         {item}
                                     </span>
@@ -470,7 +470,7 @@ const Stage1 = ({ strategyData }) => {
                                 {strategyData?.data?.data?.skillsStrategy?.categoriesToUse.map((item, idx) => (
                                     <span
                                         key={idx}
-                                        className="rounded-full bg-black/20 px-3 py-2 text-sm break-words"
+                                        className="rounded-full bg-theme-bg-primary/20 px-3 py-2 text-sm break-words"
                                     >
                                         {item}
                                     </span>
@@ -489,7 +489,7 @@ const Stage1 = ({ strategyData }) => {
                                 {strategyData?.data?.data?.skillsStrategy?.skillsToKeep.map((item, idx) => (
                                     <span
                                         key={idx}
-                                        className="rounded-full bg-black/20 px-3 py-2 text-sm break-words"
+                                        className="rounded-full bg-theme-bg-primary/20 px-3 py-2 text-sm break-words"
                                     >
                                         {item}
                                     </span>
@@ -511,7 +511,7 @@ const Stage1 = ({ strategyData }) => {
                                 {strategyData?.data?.data?.skillsStrategy?.skillsToRemove.map((item, idx) => (
                                     <span
                                         key={idx}
-                                        className="rounded-full bg-black/20 px-3 py-2 text-sm break-words"
+                                        className="rounded-full bg-theme-bg-primary/20 px-3 py-2 text-sm break-words"
                                     >
                                         {item}
                                     </span>

@@ -408,7 +408,7 @@ function TemplateCard({ item, index, onSelect, isFavorite, onToggleFavorite }) {
 
             {/* Favorite button in top right */}
             <button
-                className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-[#0a0a0a]/90 border border-[#2a2a2a] hover:border-white text-white flex items-center justify-center transition-all transform hover:scale-110 active:scale-90 shadow-lg backdrop-blur-md"
+                className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-[#0a0a0a]/90 border border-[#2a2a2a] hover:border-white text-theme-text-primary flex items-center justify-center transition-all transform hover:scale-110 active:scale-90 shadow-lg backdrop-blur-md"
                 onClick={(e) => {
                     e.stopPropagation();
                     onToggleFavorite(item.id);
@@ -466,7 +466,7 @@ function TemplateCard({ item, index, onSelect, isFavorite, onToggleFavorite }) {
                             e.stopPropagation();
                             onSelect(item);
                         }}
-                        className="w-4/5 py-2.5 px-5 rounded-xl font-bold text-xs text-white bg-[#0a0a0a] border border-[#333333] hover:border-neutral-500 hover:bg-[#141414] transition-all duration-300 transform translate-y-6 group-hover:translate-y-0 text-center"
+                        className="w-4/5 py-2.5 px-5 rounded-xl font-bold text-xs text-theme-text-primary bg-[#0a0a0a] border border-[#333333] hover:border-neutral-500 hover:bg-[#141414] transition-all duration-300 transform translate-y-6 group-hover:translate-y-0 text-center"
                     >
                         Inspect Deep Details →
                     </button>
@@ -478,7 +478,7 @@ function TemplateCard({ item, index, onSelect, isFavorite, onToggleFavorite }) {
                 className="p-5 flex items-center justify-between gap-4 border-t border-[#1f1f1f] bg-[#0a0a0a] group-hover:bg-[#0e0e0e] transition-colors duration-300"
             >
                 <div className="flex flex-col truncate">
-                    <span className="font-extrabold text-base text-white truncate group-hover:text-blue-400 transition-colors">
+                    <span className="font-extrabold text-base text-theme-text-primary truncate group-hover:text-blue-400 transition-colors">
                         {item.name}
                     </span>
                     <span className="text-[11px] text-neutral-400 font-mono mt-1 flex items-center gap-2 truncate">
@@ -521,19 +521,19 @@ function PreviewModal({ item, onClose, onNext, onPrev }) {
 
     return (
         <div
-            className="fixed inset-0 z-50  bg-black/95 backdrop-blur-xl p-3 sm:p-6 md:p-8 lg:p-12 flex justify-center selection:bg-white selection:text-black animate-fadeIn h-[100vh] overflow-y-auto scrollbar-none"
+            className="fixed inset-0 z-50  bg-theme-bg-primary/95 backdrop-blur-xl p-3 sm:p-6 md:p-8 lg:p-12 flex justify-center selection:bg-white selection:text-black animate-fadeIn h-[100vh] overflow-y-auto scrollbar-none"
             onClick={onClose}
         >
             {/* Modal Box */}
             <div
-                className="relative w-full max-w-7xl bg-[#0a0a0a] border border-[#222222] rounded-3xl p-6 sm:p-8 md:p-12 text-white  my-auto transition-all duration-500 overflow-y-auto scrollbar-none"
+                className="relative w-full max-w-7xl bg-[#0a0a0a] border border-[#222222] rounded-3xl p-6 sm:p-8 md:p-12 text-theme-text-primary  my-auto transition-all duration-500 overflow-y-auto scrollbar-none"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* ── HEADER BAR ── */}
                 <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#1f1f1f]">
                     <div className="flex flex-col">
                         <div className="flex items-center gap-3 flex-wrap">
-                            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-theme-text-primary">
                                 {item.name}
                             </h2>
                             <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase bg-[#141414] border border-[#2a2a2a] text-neutral-300">
@@ -554,14 +554,14 @@ function PreviewModal({ item, onClose, onNext, onPrev }) {
                         <button
                             onClick={onPrev}
                             title="Previous Template (←)"
-                            className="w-10 h-10 rounded-xl bg-[#0a0a0a] border border-[#2b2b2b] text-neutral-300 hover:text-white hover:border-white flex items-center justify-center font-mono text-lg transition-all transform active:scale-90 shadow-md"
+                            className="w-10 h-10 rounded-xl bg-[#0a0a0a] border border-[#2b2b2b] text-neutral-300 hover:text-theme-text-primary hover:border-white flex items-center justify-center font-mono text-lg transition-all transform active:scale-90 shadow-md"
                         >
                             ←
                         </button>
                         <button
                             onClick={onNext}
                             title="Next Template (→)"
-                            className="w-10 h-10 rounded-xl bg-[#0a0a0a] border border-[#2b2b2b] text-neutral-300 hover:text-white hover:border-white flex items-center justify-center font-mono text-lg transition-all transform active:scale-90 shadow-md"
+                            className="w-10 h-10 rounded-xl bg-[#0a0a0a] border border-[#2b2b2b] text-neutral-300 hover:text-theme-text-primary hover:border-white flex items-center justify-center font-mono text-lg transition-all transform active:scale-90 shadow-md"
                         >
                             →
                         </button>
@@ -628,7 +628,7 @@ function PreviewModal({ item, onClose, onNext, onPrev }) {
 
                         {/* Overview Section */}
                         <div className="flex flex-col gap-3">
-                            <h3 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
+                            <h3 className="text-xl font-bold text-theme-text-primary tracking-tight flex items-center gap-2">
                                 <span className="w-2 h-2 rounded-full bg-blue-500" />
                                 Architectural Overview
                             </h3>
@@ -654,7 +654,7 @@ function PreviewModal({ item, onClose, onNext, onPrev }) {
 
                         {/* Engineered Highlights Grid */}
                         <div className="flex flex-col gap-4">
-                            <h3 className="text-xl font-bold text-white tracking-tight">
+                            <h3 className="text-xl font-bold text-theme-text-primary tracking-tight">
                                 Engineered Features & Advantages
                             </h3>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -665,8 +665,8 @@ function PreviewModal({ item, onClose, onNext, onPrev }) {
                                     { title: "Universal Exports", desc: "Maintains exact layout ratios across PDF, Word, and Print." }
                                 ]).map((hl, i) => (
                                     <div key={i} className="p-5 rounded-2xl bg-[#0e0e0e] border border-[#202020] hover:border-[#383838] transition-all flex flex-col gap-2 shadow-lg group">
-                                        <div className="flex items-center gap-2 text-white font-bold text-sm">
-                                            <span className="w-6 h-6 rounded-lg bg-[#181818] border border-[#333] flex items-center justify-center text-xs text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                        <div className="flex items-center gap-2 text-theme-text-primary font-bold text-sm">
+                                            <span className="w-6 h-6 rounded-lg bg-[#181818] border border-[#333] flex items-center justify-center text-xs text-blue-400 group-hover:bg-blue-600 group-hover:text-theme-text-primary transition-colors">
                                                 {i + 1}
                                             </span>
                                             <span>{hl.title}</span>
@@ -682,7 +682,7 @@ function PreviewModal({ item, onClose, onNext, onPrev }) {
                         {/* Sections Included breakdown */}
                         <div className="flex flex-col gap-4">
                             <div className="flex items-center justify-between">
-                                <h3 className="text-xl font-bold text-white tracking-tight">
+                                <h3 className="text-xl font-bold text-theme-text-primary tracking-tight">
                                     Included Template Sections
                                 </h3>
                                 <span className="text-xs font-mono text-neutral-400">
@@ -695,7 +695,7 @@ function PreviewModal({ item, onClose, onNext, onPrev }) {
                                     "Education & Honors", "Technical Tooling", "Projects & Initiatives",
                                     "Certifications", "Languages & Interests"
                                 ]).map((sec, idx) => (
-                                    <div key={idx} className="p-3.5 rounded-xl bg-[#0e0e0e] border border-[#1f1f1f] flex items-center justify-between font-mono text-xs text-neutral-300 hover:text-white transition-colors">
+                                    <div key={idx} className="p-3.5 rounded-xl bg-[#0e0e0e] border border-[#1f1f1f] flex items-center justify-between font-mono text-xs text-neutral-300 hover:text-theme-text-primary transition-colors">
                                         <span className="flex items-center gap-2.5 truncate">
                                             <span className="text-emerald-400 font-bold">✔</span>
                                             <span className="truncate">{sec}</span>
@@ -710,7 +710,7 @@ function PreviewModal({ item, onClose, onNext, onPrev }) {
                         <div className="p-6 rounded-2xl bg-[#111111] border-l-4 border-l-white border-t border-r border-b border-[#262626] shadow-2xl relative my-2">
                             <div className="flex items-center gap-2.5 mb-2">
                                 <span className="text-xl">💡</span>
-                                <h4 className="text-sm font-bold uppercase tracking-wider font-mono text-white">
+                                <h4 className="text-sm font-bold uppercase tracking-wider font-mono text-theme-text-primary">
                                     Recruiter Advisory Insight
                                 </h4>
                             </div>
@@ -723,12 +723,12 @@ function PreviewModal({ item, onClose, onNext, onPrev }) {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="p-5 rounded-2xl bg-[#0e0e0e] border border-[#202020] flex flex-col gap-2">
                                 <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest font-bold">TYPOGRAPHY & METRICS</span>
-                                <span className="text-sm font-bold text-white">{item.typography || "Inter & DM Sans · 11pt Body"}</span>
+                                <span className="text-sm font-bold text-theme-text-primary">{item.typography || "Inter & DM Sans · 11pt Body"}</span>
                                 <span className="text-[11px] text-neutral-500">Optically balanced line-heights for rapid executive review.</span>
                             </div>
                             <div className="p-5 rounded-2xl bg-[#0e0e0e] border border-[#202020] flex flex-col gap-2">
                                 <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest font-bold">ARCHITECTURE & FORMAT</span>
-                                <span className="text-sm font-bold text-white">{item.layoutStyle || "Modular Chronological · ATS Safe"}</span>
+                                <span className="text-sm font-bold text-theme-text-primary">{item.layoutStyle || "Modular Chronological · ATS Safe"}</span>
                                 <span className="text-[11px] text-neutral-500">Fully compatible with digital application parsers and PDF converters.</span>
                             </div>
                         </div>
@@ -744,7 +744,7 @@ function PreviewModal({ item, onClose, onNext, onPrev }) {
                                     "{item.userReview.quote}"
                                 </p>
                                 <div className="flex items-center justify-between pt-2 border-t border-[#1a1a1a] text-xs font-mono">
-                                    <span className="font-bold text-white">{item.userReview.author}</span>
+                                    <span className="font-bold text-theme-text-primary">{item.userReview.author}</span>
                                     <span className="text-neutral-400">{item.userReview.role}</span>
                                 </div>
                             </div>
@@ -753,7 +753,7 @@ function PreviewModal({ item, onClose, onNext, onPrev }) {
                         {/* ── BOTTOM ACTION AREA ── */}
                         <div className="p-8 rounded-3xl bg-[#0f0f0f] border border-[#2a2a2a] text-center flex flex-col items-center gap-5 mt-6 shadow-[0_10px_50px_rgba(0,0,0,0.8)]">
                             <div className="flex flex-col gap-1">
-                                <h3 className="text-2xl font-black text-white">
+                                <h3 className="text-2xl font-black text-theme-text-primary">
                                     Ready to make an extraordinary first impression?
                                 </h3>
                                 <p className="text-sm text-neutral-400 max-w-xl mx-auto">
@@ -772,7 +772,7 @@ function PreviewModal({ item, onClose, onNext, onPrev }) {
 
                                 <button
                                     onClick={onNext}
-                                    className="px-6 py-4 rounded-xl bg-[#171717] border border-[#333333] text-neutral-300 hover:text-white hover:border-white font-bold text-sm transition-all flex items-center gap-2"
+                                    className="px-6 py-4 rounded-xl bg-[#171717] border border-[#333333] text-neutral-300 hover:text-theme-text-primary hover:border-white font-bold text-sm transition-all flex items-center gap-2"
                                 >
                                     <span>Explore Next Template</span>
                                     <span className="font-mono">→</span>
@@ -853,7 +853,7 @@ const Templates = () => {
     const goPrev = () => filtered[(previewIndex - 1 + filtered.length) % filtered.length] && setPreviewItem(filtered[(previewIndex - 1 + filtered.length) % filtered.length]);
 
     return (
-        <div className="min-h-screen bg-black text-neutral-100 font-sans selection:bg-white selection:text-black relative pb-24">
+        <div className="min-h-screen bg-theme-bg-primary text-neutral-100 font-sans selection:bg-white selection:text-black relative pb-24">
             <GrainOverlay />
 
             {/* ── HERO HEADER ── */}
@@ -867,7 +867,7 @@ const Templates = () => {
                     </div>
 
                     {/* Heading */}
-                    <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white tracking-tight uppercase">
+                    <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-theme-text-primary tracking-tight uppercase">
                         Choose Your <span className="bg-gradient-to-r from-white via-neutral-300 to-neutral-600 bg-clip-text text-transparent">Template</span>
                     </h1>
 
@@ -890,7 +890,7 @@ const Templates = () => {
 
                         <button
                             onClick={() => Navigate("/app/build-resume")}
-                            className="h-[54px] text-base font-bold transition-all duration-200 bg-[#0a0a0a] hover:bg-zinc-900 border border-[#212121] hover:border-zinc-700 text-zinc-300 hover:text-white rounded-3xl px-8 flex justify-center items-center gap-2 shadow-md w-full sm:flex-1"
+                            className="h-[54px] text-base font-bold transition-all duration-200 bg-[#0a0a0a] hover:bg-theme-bg-elevated border border-[#212121] hover:border-theme-border-subtle text-theme-text-secondary hover:text-theme-text-primary rounded-3xl px-8 flex justify-center items-center gap-2 shadow-md w-full sm:flex-1"
                         >
                             <span>Create Career Profile</span>
                         </button>
@@ -911,7 +911,7 @@ const Templates = () => {
                         placeholder="Search roles, styles, tags..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#282828] focus:border-white bg-[#000000] text-sm text-white placeholder-neutral-500 font-mono outline-none transition-all"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#282828] focus:border-white bg-[#000000] text-sm text-theme-text-primary placeholder-neutral-500 font-mono outline-none transition-all"
                     />
                 </div>
 
@@ -925,7 +925,7 @@ const Templates = () => {
                                 onClick={() => setActiveFilter(tag)}
                                 className={`px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider font-extrabold transition-all duration-200 ${isSel
                                     ? "bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.25)] scale-105"
-                                    : "bg-[#000000] border border-[#222] text-neutral-400 hover:text-white hover:border-[#444]"
+                                    : "bg-[#000000] border border-[#222] text-neutral-400 hover:text-theme-text-primary hover:border-[#444]"
                                     }`}
                             >
                                 {tag}
@@ -940,8 +940,8 @@ const Templates = () => {
                     <button
                         onClick={() => setShowFavoritesOnly((v) => !v)}
                         className={`px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider font-bold transition-all flex items-center gap-2 ${showFavoritesOnly
-                            ? "bg-red-950/70 text-white border border-red-500/60 shadow-[0_0_20px_rgba(239,68,68,0.2)]"
-                            : "bg-[#000000] border border-[#222] text-neutral-300 hover:text-white hover:border-[#444]"
+                            ? "bg-red-950/70 text-theme-text-primary border border-red-500/60 shadow-[0_0_20px_rgba(239,68,68,0.2)]"
+                            : "bg-[#000000] border border-[#222] text-neutral-300 hover:text-theme-text-primary hover:border-[#444]"
                             }`}
                     >
                         <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0" fill={showFavoritesOnly ? "#ff4040" : "none"} stroke="currentColor" strokeWidth="2.2">
@@ -976,7 +976,7 @@ const Templates = () => {
                             <button
                                 key={mode}
                                 onClick={() => setViewMode(mode)}
-                                className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${viewMode === mode ? "bg-[#1f1f1f] text-white shadow" : "text-neutral-500 hover:text-neutral-300"
+                                className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${viewMode === mode ? "bg-[#1f1f1f] text-theme-text-primary shadow" : "text-neutral-500 hover:text-neutral-300"
                                     }`}
                                 title={mode === "grid" ? "Standard Grid" : "Wide Showcase"}
                             >
@@ -1000,7 +1000,7 @@ const Templates = () => {
                                 setShowFavoritesOnly(false);
                                 setActiveFilter("All");
                             }}
-                            className="px-3.5 py-1.5 rounded-lg bg-[#141414] border border-[#333] hover:border-neutral-400 text-neutral-300 hover:text-white text-xs font-mono transition-all flex items-center gap-1.5"
+                            className="px-3.5 py-1.5 rounded-lg bg-[#141414] border border-[#333] hover:border-neutral-400 text-neutral-300 hover:text-theme-text-primary text-xs font-mono transition-all flex items-center gap-1.5"
                         >
                             <span>✕ Reset all filters</span>
                         </button>
@@ -1013,7 +1013,7 @@ const Templates = () => {
                         <div className="w-16 h-16 mx-auto rounded-full bg-[#141414] border border-[#2b2b2b] flex items-center justify-center text-2xl mb-4 text-neutral-500">
                             🔍
                         </div>
-                        <h3 className="text-xl font-bold text-white mb-2">No templates matched your criteria</h3>
+                        <h3 className="text-xl font-bold text-theme-text-primary mb-2">No templates matched your criteria</h3>
                         <p className="text-sm text-neutral-500 font-mono max-w-md mx-auto mb-6">
                             We couldn't find any templates matching "{searchQuery || activeFilter}". Try expanding your filter parameters or exploring all categories.
                         </p>

@@ -82,7 +82,7 @@ const KEYWORD_GROUP_CONFIG = [
 const GlassPanel = memo(function GlassPanel({ className = "", children, as: Component = "div", ...rest }) {
     return (
         <Component
-            className={`rounded-3xl border border-black/10 bg-black/[0.035]  shadow-[0_8px_40px_-16px_rgba(83,74,183,0.35)] ${className}`}
+            className={`rounded-3xl border border-black/10 bg-theme-bg-primary/[0.035]  shadow-[0_8px_40px_-16px_rgba(83,74,183,0.35)] ${className}`}
             {...rest}
         >
             {children}
@@ -93,7 +93,7 @@ const GlassPanel = memo(function GlassPanel({ className = "", children, as: Comp
 const EmptyState = memo(function EmptyState({ icon: Icon = Search, title, subtitle }) {
     return (
         <div className="flex flex-col items-center justify-center text-center gap-3 py-10 px-4">
-            <div className="w-12 h-12 rounded-2xl bg-black/5 border border-black/10 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl bg-theme-bg-primary/5 border border-black/10 flex items-center justify-center">
                 <Icon size={20} className="text-black/40" aria-hidden="true" />
             </div>
             <div>
@@ -311,7 +311,7 @@ const IssueCard = memo(function IssueCard({ issue, index }) {
     return (
         <div
 
-            className={`rounded-2xl border border-black/10 border-l-4 ${config.border} bg-black/[0.03] hover:bg-black/[0.05] transition-colors overflow-hidden`}
+            className={`rounded-2xl border border-black/10 border-l-4 ${config.border} bg-theme-bg-primary/[0.03] hover:bg-theme-bg-primary/[0.05] transition-colors overflow-hidden`}
         >
             <button
                 type="button"
@@ -343,7 +343,7 @@ const IssueCard = memo(function IssueCard({ issue, index }) {
                         <div className="space-y-3">
                             <div>
                                 <p className="text-[11px] font-semibold uppercase tracking-wide text-black/40 mb-1">Issue</p>
-                                <p className="text-sm text-black/80 bg-black/[0.03] border border-black/10 rounded-xl p-3">
+                                <p className="text-sm text-black/80 bg-theme-bg-primary/[0.03] border border-black/10 rounded-xl p-3">
                                     {issue.issue}
                                 </p>
                             </div>
@@ -391,7 +391,7 @@ const KeywordChip = memo(function KeywordChip({ label, danger, index = 0 }) {
 
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${danger
                 ? "bg-red-500/[0.08] border-red-500/25 text-red-300 hover:bg-red-500/[0.14]"
-                : "bg-black/[0.04] border-black/10 text-black/80 hover:bg-black/[0.08]"
+                : "bg-theme-bg-primary/[0.04] border-black/10 text-black/80 hover:bg-theme-bg-primary/[0.08]"
                 }`}
         >
             <Icon size={12} aria-hidden="true" />
@@ -403,7 +403,7 @@ const KeywordChip = memo(function KeywordChip({ label, danger, index = 0 }) {
 const KeywordGroupCard = memo(function KeywordGroupCard({ label, icon: Icon, keywords, danger }) {
     const empty = !keywords || keywords.length === 0;
     return (
-        <div className="rounded-2xl border border-black/10 bg-black/[0.02] p-4">
+        <div className="rounded-2xl border border-black/10 bg-theme-bg-primary/[0.02] p-4">
             <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-black/50 mb-3">
                 <Icon size={14} className={danger ? "text-red-400" : "text-[#A7A0F8]"} aria-hidden="true" />
                 {label}

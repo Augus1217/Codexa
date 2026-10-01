@@ -35,7 +35,7 @@ const AmanGuptaAcademicTemplate = ({ data, ref }) => {
             </header>
 
             {/* Dark Contact Information Bar */}
-            <div className="bg-[#444] text-white px-10 py-3 flex justify-between items-center text-[13px]">
+            <div className="bg-[#444] text-theme-text-primary px-10 py-3 flex justify-between items-center text-[13px]">
                 <div className="flex items-center gap-2">
                     <Mail size={14} className="text-slate-300" /> {email}
                 </div>

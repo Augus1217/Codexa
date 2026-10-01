@@ -7,7 +7,7 @@ const Stage2b = ({ rewrittingData }) => {
                 New Refined Experiences
             </h2>
 
-            <div className="space-y-6 bg-black/5 rounded-3xl p-6">
+            <div className="space-y-6 bg-theme-bg-primary/5 rounded-3xl p-6">
 
                 {/* Experience */}
                 <div className="space-y-5">

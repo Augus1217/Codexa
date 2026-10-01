@@ -43,7 +43,7 @@ export default function ReadingProgressBar() {
         }
       `}</style>
       {/* MANDATORY: Purely decorative visual scroll progress bars MUST set aria-hidden="true" to remove the empty element from the assistive technology reading tree */}
-      <div id="progress" aria-hidden="true" className="fixed top-0 left-0 right-0 z-50 h-[3px] w-full bg-white/5 pointer-events-none">
+      <div id="progress" aria-hidden="true" className="fixed top-0 left-0 right-0 z-50 h-[3px] w-full bg-theme-border-primary/5 pointer-events-none">
         <div 
           className="native-scroll-progress h-full bg-gradient-to-r from-white/30 via-white/70 to-white transition-all duration-150 ease-out shadow-[0_0_8px_rgba(255,255,255,0.4)]"
           style={{ width: `${progress}%` }}

@@ -16,15 +16,15 @@ export const ConfirmModal = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose} closeOnBackdrop={!isDestructive} size="sm">
       <div className="p-5 text-left">
-        <h3 className="text-sm font-semibold text-white tracking-tight">{title}</h3>
-        <p className="text-xs text-zinc-500 mt-2 leading-relaxed">{description}</p>
+        <h3 className="text-sm font-semibold text-theme-text-primary tracking-tight">{title}</h3>
+        <p className="text-xs text-theme-text-disabled mt-2 leading-relaxed">{description}</p>
         
         <div className="flex justify-end gap-2.5 mt-5">
           <button
             type="button"
             disabled={isLoading}
             onClick={onClose}
-            className="px-3 py-1.5 rounded bg-[#121212] hover:bg-[#1a1a1a] text-xs font-medium text-zinc-400 hover:text-white border border-white/5 transition duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-3 py-1.5 rounded bg-[#121212] hover:bg-[#1a1a1a] text-xs font-medium text-theme-text-muted hover:text-theme-text-primary border border-white/5 transition duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {cancelText}
           </button>

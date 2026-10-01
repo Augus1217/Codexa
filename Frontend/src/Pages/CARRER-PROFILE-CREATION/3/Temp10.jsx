@@ -53,15 +53,15 @@ const DynamicResumeTemplate = ({ data, ref }) => {
             {/* Contact Bar */}
             <div className="flex justify-around py-6 border-b border-t border-slate-200 text-sm font-bold bg-white">
                 <div className="flex items-center gap-2">
-                    <div className="bg-black text-white rounded-full p-1"><Phone size={12} /></div>
+                    <div className="bg-theme-bg-primary text-theme-text-primary rounded-full p-1"><Phone size={12} /></div>
                     {phone}
                 </div>
                 <div className="flex items-center gap-2">
-                    <div className="bg-black text-white rounded-full p-1"><Mail size={12} /></div>
+                    <div className="bg-theme-bg-primary text-theme-text-primary rounded-full p-1"><Mail size={12} /></div>
                     {email}
                 </div>
                 <div className="flex items-center gap-2">
-                    <div className="bg-black text-white rounded-full p-1"><MapPin size={12} /></div>
+                    <div className="bg-theme-bg-primary text-theme-text-primary rounded-full p-1"><MapPin size={12} /></div>
                     {location}, India
                 </div>
             </div>

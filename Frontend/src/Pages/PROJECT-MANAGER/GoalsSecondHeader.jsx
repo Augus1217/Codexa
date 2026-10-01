@@ -26,15 +26,15 @@ const GoalsSecondHeader = ({ selectedStatus, setSelectedStatus, selectedPriority
         <div className='hidden lg:flex flex-col gap-3 py-1 w-full font-poppins'>
             {/* Status filters */}
             <div className='flex items-center gap-4 overflow-x-auto custom-scrollbar pb-1 w-full'>
-                <span className='text-zinc-500 text-xs shrink-0 font-bold uppercase tracking-widest min-w-[70px]'>Status:</span>
+                <span className='text-theme-text-disabled text-xs shrink-0 font-bold uppercase tracking-widest min-w-[70px]'>Status:</span>
                 <div className="flex items-center gap-2">
                     {statuses.map(status => (
                         <button
                             key={status}
                             onClick={() => setSelectedStatus(status)}
                             className={`whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-2 ${selectedStatus === status
-                                ? (status === 'All' ? 'bg-white text-black font-bold' : `${statusColors[status]} border border-zinc-700 font-bold bg-[#212121]`)
-                                : 'bg-[#0a0a0a] border border-[#212121] text-zinc-400 hover:bg-[#212121] hover:text-white'
+                                ? (status === 'All' ? 'bg-white text-black font-bold' : `${statusColors[status]} border border-theme-border-subtle font-bold bg-[#212121]`)
+                                : 'bg-[#0a0a0a] border border-[#212121] text-theme-text-muted hover:bg-[#212121] hover:text-theme-text-primary'
                                 }`}
                         >
                             {status !== 'All' && (
@@ -48,7 +48,7 @@ const GoalsSecondHeader = ({ selectedStatus, setSelectedStatus, selectedPriority
 
             {/* Priority filters */}
             <div className='flex items-center gap-4 overflow-x-auto custom-scrollbar pb-1 w-full'>
-                <span className='text-zinc-500 text-xs shrink-0 font-bold uppercase tracking-widest min-w-[70px]'>Priority:</span>
+                <span className='text-theme-text-disabled text-xs shrink-0 font-bold uppercase tracking-widest min-w-[70px]'>Priority:</span>
                 <div className="flex items-center gap-2">
                     {priorities.map(priority => (
                         <button
@@ -56,7 +56,7 @@ const GoalsSecondHeader = ({ selectedStatus, setSelectedStatus, selectedPriority
                             onClick={() => setSelectedPriority(priority)}
                             className={`whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 ${selectedPriority === priority
                                 ? 'bg-white text-black font-bold'
-                                : 'bg-[#0a0a0a] border border-[#212121] text-zinc-400 hover:bg-[#212121] hover:text-white'
+                                : 'bg-[#0a0a0a] border border-[#212121] text-theme-text-muted hover:bg-[#212121] hover:text-theme-text-primary'
                                 }`}
                         >
                             {priority === 'Critical' && <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping mr-1"></span>}

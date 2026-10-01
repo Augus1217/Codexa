@@ -39,7 +39,7 @@ export const Modal = ({
             onClick={() => {
               if (closeOnBackdrop) onClose();
             }}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-theme-bg-primary/80 backdrop-blur-sm"
           />
 
           {/* Modal Content container */}
@@ -48,12 +48,12 @@ export const Modal = ({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className={`relative w-full ${sizeClasses[size] || "max-w-md"} bg-[#0A0A0A] border border-white/10 rounded-lg shadow-2xl overflow-hidden z-[1000]`}
+            className={`relative w-full ${sizeClasses[size] || "max-w-md"} bg-[#0A0A0A] border border-theme-border-primary/10 rounded-lg shadow-2xl overflow-hidden z-[1000]`}
           >
             {closeOnBackdrop && (
               <button
                 onClick={onClose}
-                className="absolute top-3.5 right-3.5 text-zinc-500 hover:text-white transition-colors duration-150"
+                className="absolute top-3.5 right-3.5 text-theme-text-disabled hover:text-theme-text-primary transition-colors duration-150"
                 aria-label="Close modal"
               >
                 <X size={16} />

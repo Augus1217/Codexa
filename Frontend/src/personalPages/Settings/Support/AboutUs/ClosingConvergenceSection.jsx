@@ -23,18 +23,18 @@ const ClosingConvergenceSection = () => {
       </motion.div>
 
       {/* CodeSarthi Wordmark */}
-      <h2 className="text-5xl sm:text-7xl lg:text-9xl font-black text-white tracking-tight leading-none mb-8">
+      <h2 className="text-5xl sm:text-7xl lg:text-9xl font-black text-theme-text-primary tracking-tight leading-none mb-8">
         CodeSarthi
       </h2>
 
-      <p className="text-2xl sm:text-3xl font-light text-zinc-300 max-w-2xl mx-auto leading-relaxed mb-6">
+      <p className="text-2xl sm:text-3xl font-light text-theme-text-secondary max-w-2xl mx-auto leading-relaxed mb-6">
         Where your project meets your code.
       </p>
 
       {/* Manifesto */}
-      <div className="space-y-2 text-sm sm:text-base text-zinc-500 font-mono max-w-lg mx-auto mb-16 leading-relaxed">
+      <div className="space-y-2 text-sm sm:text-base text-theme-text-disabled font-mono max-w-lg mx-auto mb-16 leading-relaxed">
         <p>Because software teams don't just manage tickets.</p>
-        <p className="text-zinc-300 font-bold">They build software.</p>
+        <p className="text-theme-text-secondary font-bold">They build software.</p>
         <p>And CodeSarthi was built to understand both.</p>
       </div>
 
@@ -42,7 +42,7 @@ const ClosingConvergenceSection = () => {
       <div className="flex flex-wrap items-center justify-center gap-10 font-mono text-xs sm:text-sm">
         <button
           onClick={() => navigate('/app/dashboard')}
-          className="text-white hover:text-cyan-300 transition-colors flex items-center gap-2 group cursor-pointer"
+          className="text-theme-text-primary hover:text-cyan-300 transition-colors flex items-center gap-2 group cursor-pointer"
         >
           <span className="underline decoration-white/20 underline-offset-8 group-hover:decoration-cyan-400">
             Explore Dashboard
@@ -54,7 +54,7 @@ const ClosingConvergenceSection = () => {
 
         <button
           onClick={() => navigate('/app/projects')}
-          className="text-zinc-400 hover:text-white transition-colors flex items-center gap-2 group cursor-pointer"
+          className="text-theme-text-muted hover:text-theme-text-primary transition-colors flex items-center gap-2 group cursor-pointer"
         >
           <span className="underline decoration-white/10 underline-offset-8 group-hover:decoration-white">
             Open Projects

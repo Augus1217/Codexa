@@ -104,7 +104,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+                        className="absolute inset-0 bg-theme-bg-primary/60 backdrop-blur-sm"
                         onClick={onClose}
                     />
                     <motion.div
@@ -115,14 +115,14 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                     >
                         <div className="absolute top-0 left-0 right-0 h-px bg-white/20" />
 
-                        <h2 className="text-2xl font-bold text-white mb-2 font-sans tracking-tight">Create Issue</h2>
-                        <p className="text-sm text-zinc-400 mb-6">Log a bug, propose a feature, or track a task.</p>
+                        <h2 className="text-2xl font-bold text-theme-text-primary mb-2 font-sans tracking-tight">Create Issue</h2>
+                        <p className="text-sm text-theme-text-muted mb-6">Log a bug, propose a feature, or track a task.</p>
 
                         <form onSubmit={handleSubmit} className="space-y-4">
 
                             {/* Segmented Control for Type */}
                             <div>
-                                <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Type *</label>
+                                <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Type *</label>
                                 <div className="flex bg-[#000000] border border-white/[0.06] rounded-xl p-1 gap-1">
                                     {['issue', 'feature', 'problem'].map(t => (
                                         <button
@@ -130,8 +130,8 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                                             type="button"
                                             onClick={() => setType(t)}
                                             className={`flex-1 py-2 text-sm rounded-lg transition-all capitalize font-semibold ${type === t
-                                                    ? 'bg-white/[0.12] text-white shadow-sm'
-                                                    : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/[0.03]'
+                                                    ? 'bg-white/[0.12] text-theme-text-primary shadow-sm'
+                                                    : 'text-theme-text-disabled hover:text-theme-text-secondary hover:bg-white/[0.03]'
                                                 }`}
                                         >
                                             {t}
@@ -142,11 +142,11 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
 
                             {!projectId && projects.length > 0 && (
                                 <div>
-                                    <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5 font-semibold">Select Project *</label>
+                                    <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5 font-semibold">Select Project *</label>
                                     <CustomSelect
                                         value={localProjectId}
                                         onChange={(e) => setLocalProjectId(e.target.value)}
-                                        className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/[0.2] transition-all font-semibold"
+                                        className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all font-semibold"
                                     >
                                         {projects.map(p => (
                                             <option key={p._id} value={p._id}>{p.title}</option>
@@ -156,8 +156,8 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                             )}
 
                             {checkingGitHub && (
-                                <div className="text-xs text-zinc-500 animate-pulse flex items-center gap-1.5 py-1">
-                                    <svg className="animate-spin h-3.5 w-3.5 text-zinc-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <div className="text-xs text-theme-text-disabled animate-pulse flex items-center gap-1.5 py-1">
+                                    <svg className="animate-spin h-3.5 w-3.5 text-theme-text-disabled" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                     </svg>
@@ -170,7 +170,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                                     <div className="font-bold flex items-center gap-1">
                                         <span>⚠️ GitHub Link Required</span>
                                     </div>
-                                    <p className="text-zinc-400 leading-normal font-medium">
+                                    <p className="text-theme-text-muted leading-normal font-medium">
                                         {isCreator 
                                             ? "This project is not linked to GitHub. You must connect the project to a GitHub repository before you can create issues, features, or problems."
                                             : "This project is not linked to GitHub. Only the project creator has rights to link the project to a GitHub repository."
@@ -188,7 +188,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                             />
 
                             <div>
-                                <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Description</label>
+                                <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Description</label>
                                 <ProjectMarkdownEditor
                                     value={description}
                                     onChange={setDescription}
@@ -197,11 +197,11 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                             </div>
 
                             <div>
-                                <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Priority</label>
+                                <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Priority</label>
                                 <CustomSelect
                                     value={priority}
                                     onChange={(e) => setPriority(e.target.value)}
-                                    className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/[0.2] transition-all"
+                                    className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all"
                                 >
                                     <option value="low">Low</option>
                                     <option value="medium">Medium</option>
@@ -211,12 +211,12 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                             </div>
 
                             <div>
-                                <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Deadline</label>
+                                <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Deadline</label>
                                 <input
                                     type="date"
                                     value={deadline}
                                     onChange={(e) => setDeadline(e.target.value)}
-                                    className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/[0.2] transition-all"
+                                    className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all"
                                 />
                             </div>
 
@@ -230,7 +230,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                                 <button
                                     type="button"
                                     onClick={onClose}
-                                    className="flex-1 bg-[#000000] hover:bg-white/[0.05] border border-white/[0.06] text-zinc-300 font-semibold py-3 px-4 rounded-xl transition-colors"
+                                    className="flex-1 bg-[#000000] hover:bg-white/[0.05] border border-white/[0.06] text-theme-text-secondary font-semibold py-3 px-4 rounded-xl transition-colors"
                                 >
                                     Cancel
                                 </button>

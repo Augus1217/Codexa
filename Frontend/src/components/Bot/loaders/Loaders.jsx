@@ -234,9 +234,9 @@ export const CodeSarthiAudioLoader = () => {
 export const CodeSarthiSkeleton = () => {
     return (
         <div className="space-y-3 w-full max-w-lg mt-2">
-            <div className="h-4 bg-white/5 rounded-md w-3/4 animate-pulse" />
-            <div className="h-4 bg-white/5 rounded-md w-full animate-pulse" />
-            <div className="h-4 bg-white/5 rounded-md w-5/6 animate-pulse" />
+            <div className="h-4 bg-theme-border-primary/5 rounded-md w-3/4 animate-pulse" />
+            <div className="h-4 bg-theme-border-primary/5 rounded-md w-full animate-pulse" />
+            <div className="h-4 bg-theme-border-primary/5 rounded-md w-5/6 animate-pulse" />
         </div>
     );
 };

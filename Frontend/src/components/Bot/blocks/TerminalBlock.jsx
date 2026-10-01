@@ -26,7 +26,7 @@ export default function TerminalBlock({ rawCode }) {
                         <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/90 inline-block shadow-sm" />
                         <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]/90 inline-block shadow-sm" />
                     </div>
-                    <div className="flex items-center gap-1.5 text-zinc-400 font-sans text-xs font-semibold">
+                    <div className="flex items-center gap-1.5 text-theme-text-muted font-sans text-xs font-semibold">
                         <Terminal className="w-3.5 h-3.5 text-purple-400" />
                         <span>Terminal</span>
                     </div>
@@ -34,7 +34,7 @@ export default function TerminalBlock({ rawCode }) {
 
                 <button
                     onClick={handleCopy}
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/10 text-zinc-300 hover:text-white transition-all text-xs font-medium cursor-pointer"
+                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/10 text-theme-text-secondary hover:text-theme-text-primary transition-all text-xs font-medium cursor-pointer"
                     title="Copy commands"
                 >
                     {copied ? (
@@ -44,7 +44,7 @@ export default function TerminalBlock({ rawCode }) {
                         </>
                     ) : (
                         <>
-                            <Copy className="w-3.5 h-3.5 text-zinc-400" />
+                            <Copy className="w-3.5 h-3.5 text-theme-text-muted" />
                             <span>Copy</span>
                         </>
                     )}
@@ -59,7 +59,7 @@ export default function TerminalBlock({ rawCode }) {
                     return (
                         <div key={idx} className="flex items-start gap-2 py-0.5">
                             {isComment ? (
-                                <span className="text-zinc-500 italic">{line}</span>
+                                <span className="text-theme-text-disabled italic">{line}</span>
                             ) : (
                                 <>
                                     <span className="text-purple-400/80 select-none font-bold">

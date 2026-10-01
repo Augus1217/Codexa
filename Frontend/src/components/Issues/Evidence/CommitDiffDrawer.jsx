@@ -290,7 +290,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
     const externalUrl = commitDetails?.html_url;
 
     return (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/80 backdrop-blur-md p-2 sm:p-4 font-sans animate-fade-in" onClick={onClose}>
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-md p-2 sm:p-4 font-sans animate-fade-in" onClick={onClose}>
             <div 
                 className="w-full max-w-[1450px] h-[94vh] bg-[#09090b] border border-white/[0.08] rounded-2xl shadow-2xl flex flex-col overflow-hidden text-zinc-200"
                 onClick={e => e.stopPropagation()}
@@ -298,15 +298,15 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                 {/* 1. TOP HEADER BAR */}
                 <div className="px-6 py-4 border-b border-white/[0.08] bg-[#0c0c0e] flex items-center justify-between gap-4 shrink-0">
                     <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-theme-border-primary/5 border border-theme-border-primary/10 flex items-center justify-center text-theme-text-primary shrink-0">
                             <GitCommit className="w-4 h-4 text-zinc-200" />
                         </div>
                         <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                                <h2 className="text-base font-bold text-white tracking-tight truncate">Commit Details</h2>
-                                <span className="text-xs text-zinc-500 font-mono hidden sm:inline">({sha.substring(0, 7)})</span>
+                                <h2 className="text-base font-bold text-theme-text-primary tracking-tight truncate">Commit Details</h2>
+                                <span className="text-xs text-theme-text-disabled font-mono hidden sm:inline">({sha.substring(0, 7)})</span>
                             </div>
-                            <p className="text-xs text-zinc-400 truncate">Engineering evidence and unified diff inspection</p>
+                            <p className="text-xs text-theme-text-muted truncate">Engineering evidence and unified diff inspection</p>
                         </div>
                     </div>
 
@@ -316,15 +316,15 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                 href={externalUrl} 
                                 target="_blank" 
                                 rel="noreferrer" 
-                                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+                                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-theme-text-secondary hover:text-theme-text-primary bg-theme-border-primary/5 hover:bg-white/10 border border-theme-border-primary/10 transition-colors"
                             >
                                 <span>Open on GitHub</span>
-                                <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+                                <ExternalLink className="w-3.5 h-3.5 text-theme-text-muted" />
                             </a>
                         )}
                         <button 
                             onClick={onClose} 
-                            className="text-zinc-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors"
+                            className="text-theme-text-muted hover:text-theme-text-primary p-1.5 rounded-lg hover:bg-white/10 transition-colors"
                             title="Close modal (Esc)"
                         >
                             <X className="w-5 h-5" />
@@ -335,11 +335,11 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                 {/* 2. BODY CONTENT */}
                 {loading ? (
                     <div className="flex-1 p-8 overflow-y-auto space-y-6 animate-pulse">
-                        <div className="bg-white/5 border border-white/10 rounded-2xl p-6 h-36"></div>
-                        <div className="bg-white/5 border border-white/10 rounded-xl p-4 h-16"></div>
+                        <div className="bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-2xl p-6 h-36"></div>
+                        <div className="bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl p-4 h-16"></div>
                         <div className="space-y-4">
-                            <div className="h-64 bg-white/5 rounded-2xl border border-white/10"></div>
-                            <div className="h-64 bg-white/5 rounded-2xl border border-white/10"></div>
+                            <div className="h-64 bg-theme-border-primary/5 rounded-2xl border border-theme-border-primary/10"></div>
+                            <div className="h-64 bg-theme-border-primary/5 rounded-2xl border border-theme-border-primary/10"></div>
                         </div>
                     </div>
                 ) : error ? (
@@ -347,8 +347,8 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                         <div className="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 flex items-center justify-center mb-4">
                             <AlertTriangle className="w-7 h-7" />
                         </div>
-                        <h3 className="text-lg font-bold text-white mb-2">Unable to load commit diff</h3>
-                        <p className="text-xs text-zinc-400 mb-6 leading-relaxed">
+                        <h3 className="text-lg font-bold text-theme-text-primary mb-2">Unable to load commit diff</h3>
+                        <p className="text-xs text-theme-text-muted mb-6 leading-relaxed">
                             {error}
                         </p>
                         <button 
@@ -366,17 +366,17 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                         <div className="p-6 border-b border-white/[0.06] bg-[#09090b] shrink-0 overflow-y-auto max-h-[35vh] custom-scrollbar">
                             <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
                                 <div className="space-y-3 flex-1 min-w-0">
-                                    <h1 className="text-xl sm:text-2xl font-bold text-white leading-snug tracking-tight">
+                                    <h1 className="text-xl sm:text-2xl font-bold text-theme-text-primary leading-snug tracking-tight">
                                         {commitTitle}
                                     </h1>
                                     {commitBody && (
-                                        <pre className="text-xs text-zinc-400 font-mono whitespace-pre-wrap bg-white/[0.02] p-3 rounded-xl border border-white/[0.04] leading-relaxed max-h-24 overflow-y-auto custom-scrollbar">
+                                        <pre className="text-xs text-theme-text-muted font-mono whitespace-pre-wrap bg-white/[0.02] p-3 rounded-xl border border-white/[0.04] leading-relaxed max-h-24 overflow-y-auto custom-scrollbar">
                                             {commitBody}
                                         </pre>
                                     )}
                                     
                                     {/* Author and Date Meta */}
-                                    <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400 pt-1">
+                                    <div className="flex flex-wrap items-center gap-3 text-xs text-theme-text-muted pt-1">
                                         <div className="flex items-center gap-2">
                                             {authorAvatar ? (
                                                 <img src={authorAvatar} alt={authorName} className="w-5 h-5 rounded-full ring-1 ring-white/10" />
@@ -386,15 +386,15 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                 </div>
                                             )}
                                             <span className="font-semibold text-zinc-200">{authorName}</span>
-                                            {authorUsername && <span className="text-zinc-500">@{authorUsername}</span>}
+                                            {authorUsername && <span className="text-theme-text-disabled">@{authorUsername}</span>}
                                         </div>
 
                                         <span>•</span>
 
                                         <div className="flex items-center gap-1.5" title={commitDate ? formatExactDate(commitDate) : ''}>
-                                            <Clock className="w-3.5 h-3.5 text-zinc-500" />
-                                            <span className="text-zinc-300">{formatExactDate(commitDate)}</span>
-                                            <span className="text-zinc-500">({formatRelativeTime(commitDate)})</span>
+                                            <Clock className="w-3.5 h-3.5 text-theme-text-disabled" />
+                                            <span className="text-theme-text-secondary">{formatExactDate(commitDate)}</span>
+                                            <span className="text-theme-text-disabled">({formatRelativeTime(commitDate)})</span>
                                         </div>
 
                                         {isVerified !== undefined && (
@@ -403,7 +403,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                 <div className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
                                                     isVerified 
                                                         ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
-                                                        : 'bg-zinc-800 text-zinc-400 border-white/5'
+                                                        : 'bg-theme-bg-overlay text-theme-text-muted border-white/5'
                                                 }`}>
                                                     {isVerified ? (
                                                         <>
@@ -412,7 +412,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                         </>
                                                     ) : (
                                                         <>
-                                                            <ShieldAlert className="w-3.5 h-3.5 text-zinc-400" />
+                                                            <ShieldAlert className="w-3.5 h-3.5 text-theme-text-muted" />
                                                             <span>Unverified ({verification?.reason || 'unsigned'})</span>
                                                         </>
                                                     )}
@@ -425,10 +425,10 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                 {/* SHA & Repository Box */}
                                 <div className="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0 bg-[#000000] border border-white/[0.06] p-3.5 rounded-xl min-w-[280px]">
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">Commit SHA</span>
+                                        <span className="text-[11px] font-semibold text-theme-text-disabled uppercase tracking-wider">Commit SHA</span>
                                         <button 
                                             onClick={() => copyToClipboard(sha, 'sha')}
-                                            className="text-[11px] font-mono text-zinc-300 hover:text-white flex items-center gap-1.5 bg-white/5 hover:bg-white/10 px-2 py-1 rounded transition-colors"
+                                            className="text-[11px] font-mono text-theme-text-secondary hover:text-theme-text-primary flex items-center gap-1.5 bg-theme-border-primary/5 hover:bg-white/10 px-2 py-1 rounded transition-colors"
                                             title="Copy full SHA"
                                         >
                                             <span>{sha.substring(0, 7)}</span>
@@ -437,25 +437,25 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                     <Check className="w-3 h-3" /> Copied
                                                 </span>
                                             ) : (
-                                                <Copy className="w-3 h-3 text-zinc-500" />
+                                                <Copy className="w-3 h-3 text-theme-text-disabled" />
                                             )}
                                         </button>
                                     </div>
-                                    <div className="text-[10px] font-mono text-zinc-500 break-all select-all pt-0.5">
+                                    <div className="text-[10px] font-mono text-theme-text-disabled break-all select-all pt-0.5">
                                         {sha}
                                     </div>
 
                                     {(repoName || branchName) && (
                                         <div className="border-t border-white/[0.04] pt-2 mt-1 flex items-center gap-2 text-xs">
                                             {repoName && (
-                                                <span className="text-zinc-400 font-medium truncate flex items-center gap-1">
-                                                    <FolderGit2 className="w-3.5 h-3.5 text-zinc-500" />
+                                                <span className="text-theme-text-muted font-medium truncate flex items-center gap-1">
+                                                    <FolderGit2 className="w-3.5 h-3.5 text-theme-text-disabled" />
                                                     {repoName}
                                                 </span>
                                             )}
                                             {branchName && (
-                                                <span className="text-zinc-500 font-mono text-[10px] bg-white/5 px-1.5 py-0.5 rounded flex items-center gap-1">
-                                                    <GitBranch className="w-3 h-3 text-zinc-500" />
+                                                <span className="text-theme-text-disabled font-mono text-[10px] bg-theme-border-primary/5 px-1.5 py-0.5 rounded flex items-center gap-1">
+                                                    <GitBranch className="w-3 h-3 text-theme-text-disabled" />
                                                     {branchName}
                                                 </span>
                                             )}
@@ -463,10 +463,10 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                     )}
 
                                     {parents.length > 0 && (
-                                        <div className="text-[10px] text-zinc-500 font-mono flex items-center gap-1 pt-1">
+                                        <div className="text-[10px] text-theme-text-disabled font-mono flex items-center gap-1 pt-1">
                                             <span>Parent:</span>
                                             {parents.map(p => (
-                                                <span key={p.sha} className="text-zinc-400 bg-white/5 px-1 py-0.5 rounded truncate max-w-[120px]" title={p.sha}>
+                                                <span key={p.sha} className="text-theme-text-muted bg-theme-border-primary/5 px-1 py-0.5 rounded truncate max-w-[120px]" title={p.sha}>
                                                     {p.sha.substring(0, 7)}
                                                 </span>
                                             ))}
@@ -478,7 +478,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                             {/* 2.2 SUMMARY STATISTICS BAR */}
                             <div className="mt-5 pt-4 border-t border-white/[0.04] flex flex-wrap items-center justify-between gap-4">
                                 <div className="flex flex-wrap items-center gap-4 text-xs">
-                                    <div className="font-bold text-white flex items-center gap-1.5">
+                                    <div className="font-bold text-theme-text-primary flex items-center gap-1.5">
                                         <span className="bg-white/10 px-2 py-0.5 rounded-md font-mono">{totalFiles}</span>
                                         <span>{totalFiles === 1 ? 'file' : 'files'} changed</span>
                                     </div>
@@ -489,7 +489,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                         <span className="text-rose-400 bg-rose-400/10 px-2 py-0.5 rounded-md border border-rose-400/20">
                                             -{totalDeletions}
                                         </span>
-                                        <span className="text-zinc-500 font-normal">
+                                        <span className="text-theme-text-disabled font-normal">
                                             ({totalChanges} lines changed)
                                         </span>
                                     </div>
@@ -527,13 +527,13 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                             {/* SIDEBAR: CHANGED FILES NAVIGATION */}
                             <div className={`${sidebarOpen ? 'w-72 sm:w-80' : 'w-0'} transition-all duration-200 border-r border-white/[0.06] bg-[#09090b] flex flex-col shrink-0 overflow-hidden`}>
                                 <div className="p-3.5 border-b border-white/[0.06] flex items-center justify-between">
-                                    <span className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
-                                        <Files className="w-3.5 h-3.5 text-zinc-400" />
+                                    <span className="text-xs font-bold uppercase tracking-wider text-theme-text-muted flex items-center gap-2">
+                                        <Files className="w-3.5 h-3.5 text-theme-text-muted" />
                                         Files Changed ({filteredFiles.length})
                                     </span>
                                     <button 
                                         onClick={() => setSidebarOpen(false)}
-                                        className="text-zinc-500 hover:text-white p-1 rounded hover:bg-white/5 text-xs"
+                                        className="text-theme-text-disabled hover:text-theme-text-primary p-1 rounded hover:bg-theme-border-primary/5 text-xs"
                                         title="Hide sidebar"
                                     >
                                         <ChevronLeft className="w-4 h-4" />
@@ -549,8 +549,8 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                 onClick={() => scrollToFile(idx)}
                                                 className={`w-full text-left p-2.5 rounded-xl transition-all flex items-start gap-2.5 border ${
                                                     isSelected 
-                                                        ? 'bg-white/10 border-white/20 text-white' 
-                                                        : 'hover:bg-white/[0.03] border-transparent text-zinc-400 hover:text-zinc-200'
+                                                        ? 'bg-white/10 border-white/20 text-theme-text-primary' 
+                                                        : 'hover:bg-white/[0.03] border-transparent text-theme-text-muted hover:text-zinc-200'
                                                 }`}
                                             >
                                                 <div className="mt-0.5 shrink-0">
@@ -589,25 +589,25 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                         {!sidebarOpen && (
                                             <button 
                                                 onClick={() => setSidebarOpen(true)}
-                                                className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-semibold flex items-center gap-1.5 border border-white/10 transition-colors shrink-0"
+                                                className="px-2.5 py-1.5 rounded-lg bg-theme-border-primary/5 hover:bg-white/10 text-theme-text-secondary text-xs font-semibold flex items-center gap-1.5 border border-theme-border-primary/10 transition-colors shrink-0"
                                             >
                                                 <ChevronRight className="w-3.5 h-3.5" />
                                                 <span>Files ({filteredFiles.length})</span>
                                             </button>
                                         )}
                                         <div className="relative w-full">
-                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-500" />
+                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-theme-text-disabled" />
                                             <input 
                                                 type="text"
                                                 placeholder="Search changes or files..."
                                                 value={search}
                                                 onChange={e => setSearch(e.target.value)}
-                                                className="w-full bg-[#000000] border border-white/[0.08] rounded-xl pl-8 pr-4 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white/[0.2] transition-colors"
+                                                className="w-full bg-[#000000] border border-white/[0.08] rounded-xl pl-8 pr-4 py-1.5 text-xs text-theme-text-primary placeholder-zinc-500 focus:outline-none focus:border-white/[0.2] transition-colors"
                                             />
                                             {search && (
                                                 <button 
                                                     onClick={() => setSearch('')}
-                                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white text-xs"
+                                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-theme-text-disabled hover:text-theme-text-primary text-xs"
                                                 >
                                                     <X className="w-3 h-3" />
                                                 </button>
@@ -621,11 +621,11 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
                                                 allExpanded 
                                                     ? 'bg-white text-black font-bold shadow-sm' 
-                                                    : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                                                    : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5'
                                             }`}
                                             title="Expand all file diffs"
                                         >
-                                            <ChevronDown className={`w-3.5 h-3.5 ${allExpanded ? 'text-black' : 'text-zinc-400'}`} />
+                                            <ChevronDown className={`w-3.5 h-3.5 ${allExpanded ? 'text-black' : 'text-theme-text-muted'}`} />
                                             <span>Expand all</span>
                                         </button>
                                         <button 
@@ -633,11 +633,11 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
                                                 allCollapsed 
                                                     ? 'bg-white text-black font-bold shadow-sm' 
-                                                    : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                                                    : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5'
                                             }`}
                                             title="Collapse all file diffs"
                                         >
-                                            <ChevronRight className={`w-3.5 h-3.5 ${allCollapsed ? 'text-black' : 'text-zinc-400'}`} />
+                                            <ChevronRight className={`w-3.5 h-3.5 ${allCollapsed ? 'text-black' : 'text-theme-text-muted'}`} />
                                             <span>Collapse all</span>
                                         </button>
                                     </div>
@@ -657,15 +657,15 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                     )}
 
                                     {filteredFiles.length === 0 ? (
-                                        <div className="text-center py-16 text-zinc-500">
+                                        <div className="text-center py-16 text-theme-text-disabled">
                                             {search ? (
                                                 <p className="text-sm">No changes match "{search}"</p>
                                             ) : (
                                                 <div className="space-y-2">
-                                                    <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto text-zinc-400">
+                                                    <div className="w-12 h-12 rounded-2xl bg-theme-border-primary/5 border border-theme-border-primary/10 flex items-center justify-center mx-auto text-theme-text-muted">
                                                         <FileDiff className="w-6 h-6" />
                                                     </div>
-                                                    <p className="text-sm font-bold text-zinc-400">No files changed</p>
+                                                    <p className="text-sm font-bold text-theme-text-muted">No files changed</p>
                                                     <p className="text-xs text-zinc-600">This commit does not contain textual file changes.</p>
                                                 </div>
                                             )}
@@ -689,8 +689,8 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                         className="px-4 py-3 bg-[#0d0d10] border-b border-white/[0.06] flex items-center justify-between gap-3 cursor-pointer select-none hover:bg-white/[0.02] transition-colors"
                                                     >
                                                         <div className="flex items-center gap-3 min-w-0">
-                                                            <span className="text-zinc-500 font-mono text-xs">
-                                                                {isExpanded ? <ChevronDown className="w-4 h-4 text-zinc-400" /> : <ChevronRight className="w-4 h-4 text-zinc-400" />}
+                                                            <span className="text-theme-text-disabled font-mono text-xs">
+                                                                {isExpanded ? <ChevronDown className="w-4 h-4 text-theme-text-muted" /> : <ChevronRight className="w-4 h-4 text-theme-text-muted" />}
                                                             </span>
                                                             <div className="shrink-0">
                                                                 <TechIcon filename={file.filename} className="w-4 h-4" />
@@ -698,12 +698,12 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                             <div className="min-w-0 font-mono text-xs text-zinc-200">
                                                                 {isRenamed ? (
                                                                     <div className="flex items-center gap-2 flex-wrap">
-                                                                        <span className="text-zinc-500 line-through">{file.previous_filename}</span>
-                                                                        <span className="text-zinc-400">→</span>
-                                                                        <span className="font-bold text-white">{highlightText(file.filename)}</span>
+                                                                        <span className="text-theme-text-disabled line-through">{file.previous_filename}</span>
+                                                                        <span className="text-theme-text-muted">→</span>
+                                                                        <span className="font-bold text-theme-text-primary">{highlightText(file.filename)}</span>
                                                                     </div>
                                                                 ) : (
-                                                                    <span className="font-bold text-white">{highlightText(file.filename)}</span>
+                                                                    <span className="font-bold text-theme-text-primary">{highlightText(file.filename)}</span>
                                                                 )}
                                                             </div>
 
@@ -729,7 +729,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                             
                                                             <button 
                                                                 onClick={() => copyToClipboard(file.filename, 'path')}
-                                                                className="text-zinc-500 hover:text-white p-1 rounded hover:bg-white/5 transition-colors"
+                                                                className="text-theme-text-disabled hover:text-theme-text-primary p-1 rounded hover:bg-theme-border-primary/5 transition-colors"
                                                                 title="Copy file path"
                                                             >
                                                                 {copiedPath === file.filename ? (
@@ -746,7 +746,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                                     href={file.blob_url}
                                                                     target="_blank"
                                                                     rel="noreferrer"
-                                                                    className="text-zinc-500 hover:text-white p-1 rounded hover:bg-white/5 transition-colors"
+                                                                    className="text-theme-text-disabled hover:text-theme-text-primary p-1 rounded hover:bg-theme-border-primary/5 transition-colors"
                                                                     title="View file at this commit on GitHub"
                                                                 >
                                                                     <ExternalLink className="w-3.5 h-3.5" />
@@ -760,13 +760,13 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                         <div className="overflow-x-auto custom-scrollbar font-mono text-[12px] leading-relaxed">
                                                             {isBinary ? (
                                                                 <div className="p-8 text-center bg-white/[0.01]">
-                                                                    <Binary className="w-8 h-8 text-zinc-500 mx-auto mb-2" />
-                                                                    <p className="text-sm font-semibold text-zinc-300">Binary file changed</p>
-                                                                    <p className="text-xs text-zinc-500 mt-1">No textual diff is available for this file.</p>
+                                                                    <Binary className="w-8 h-8 text-theme-text-disabled mx-auto mb-2" />
+                                                                    <p className="text-sm font-semibold text-theme-text-secondary">Binary file changed</p>
+                                                                    <p className="text-xs text-theme-text-disabled mt-1">No textual diff is available for this file.</p>
                                                                 </div>
                                                             ) : hunks.length === 0 ? (
                                                                 <div className="p-8 text-center bg-white/[0.01]">
-                                                                    <p className="text-xs text-zinc-500 italic">No textual diff is available for this file.</p>
+                                                                    <p className="text-xs text-theme-text-disabled italic">No textual diff is available for this file.</p>
                                                                 </div>
                                                             ) : (
                                                                 <div className="divide-y divide-white/[0.03]">
@@ -775,7 +775,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                                             {/* HUNK HEADER */}
                                                                             <div className="bg-blue-950/20 text-blue-400/80 px-4 py-1.5 text-[11px] font-mono select-none flex items-center gap-2 border-y border-blue-500/10">
                                                                                 <span className="font-bold">{hunk.header}</span>
-                                                                                {hunk.info && <span className="text-zinc-500 font-sans italic">{hunk.info}</span>}
+                                                                                {hunk.info && <span className="text-theme-text-disabled font-sans italic">{hunk.info}</span>}
                                                                             </div>
 
                                                                             {/* HUNK LINES */}
@@ -787,7 +787,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                                                     const isMeta = line.type === 'meta';
 
                                                                                     let rowBg = 'bg-transparent hover:bg-white/[0.02]';
-                                                                                    let textCol = 'text-zinc-300';
+                                                                                    let textCol = 'text-theme-text-secondary';
                                                                                     let marker = ' ';
 
                                                                                     if (isAdd) {
@@ -799,8 +799,8 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                                                         textCol = 'text-rose-300';
                                                                                         marker = '-';
                                                                                     } else if (isMeta) {
-                                                                                        rowBg = 'bg-white/[0.02] text-zinc-500 italic';
-                                                                                        textCol = 'text-zinc-500';
+                                                                                        rowBg = 'bg-white/[0.02] text-theme-text-disabled italic';
+                                                                                        textCol = 'text-theme-text-disabled';
                                                                                     }
 
                                                                                     return (

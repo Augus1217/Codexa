@@ -57,12 +57,12 @@ const InterviewLabLive = () => {
                         <span className="text-xs font-bold text-red-500 uppercase tracking-widest">Live Simulation</span>
                     </div>
                     <div className="w-px h-4 bg-[#2a2a2a]"></div>
-                    <span className="text-xs text-zinc-400 font-medium">System Design • Trade-offs</span>
+                    <span className="text-xs text-theme-text-muted font-medium">System Design • Trade-offs</span>
                 </div>
                 
                 <button 
                     onClick={() => navigate('/app/career/interview-debrief')}
-                    className="flex items-center gap-2 text-xs font-bold text-zinc-400 hover:text-white transition-colors bg-[#121212] border border-[#2a2a2a] px-3 py-1.5 rounded-lg"
+                    className="flex items-center gap-2 text-xs font-bold text-theme-text-muted hover:text-theme-text-primary transition-colors bg-[#121212] border border-[#2a2a2a] px-3 py-1.5 rounded-lg"
                 >
                     <StopCircle size={14} /> End Simulation
                 </button>
@@ -88,9 +88,9 @@ const InterviewLabLive = () => {
                                     <div className="p-2 bg-[#1a1a1a] border border-[#2a2a2a] rounded-full text-blue-400">
                                         <UserCircle size={20} />
                                     </div>
-                                    <span className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Interviewer (Supportive)</span>
+                                    <span className="text-xs font-bold text-theme-text-disabled uppercase tracking-widest">Interviewer (Supportive)</span>
                                 </div>
-                                <p className="text-xl sm:text-2xl font-medium text-white leading-relaxed">
+                                <p className="text-xl sm:text-2xl font-medium text-theme-text-primary leading-relaxed">
                                     "{script[0].text}"
                                 </p>
                             </motion.div>
@@ -102,9 +102,9 @@ const InterviewLabLive = () => {
                                     className="max-w-3xl mx-auto pt-8 border-t border-[#1a1a1a]/50 mt-8"
                                 >
                                     <div className="flex justify-end mb-4">
-                                        <span className="text-xs font-bold text-zinc-500 uppercase tracking-widest">You</span>
+                                        <span className="text-xs font-bold text-theme-text-disabled uppercase tracking-widest">You</span>
                                     </div>
-                                    <div className="bg-[#121212] border border-[#2a2a2a] rounded-2xl p-6 text-zinc-300 ml-auto w-11/12 md:w-5/6">
+                                    <div className="bg-[#121212] border border-[#2a2a2a] rounded-2xl p-6 text-theme-text-secondary ml-auto w-11/12 md:w-5/6">
                                         <p className="text-sm md:text-base leading-relaxed">{script[1].text}</p>
                                     </div>
                                     
@@ -128,7 +128,7 @@ const InterviewLabLive = () => {
                                     <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce"></div>
                                     <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
                                     <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
-                                    <span className="text-xs text-zinc-500 ml-2">Adapting follow-up...</span>
+                                    <span className="text-xs text-theme-text-disabled ml-2">Adapting follow-up...</span>
                                 </motion.div>
                             )}
 
@@ -142,12 +142,12 @@ const InterviewLabLive = () => {
                                         <div className="p-2 bg-[#1a1a1a] border border-[#2a2a2a] rounded-full text-blue-400">
                                             <UserCircle size={20} />
                                         </div>
-                                        <span className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Interviewer</span>
+                                        <span className="text-xs font-bold text-theme-text-disabled uppercase tracking-widest">Interviewer</span>
                                     </div>
                                     <div className="mb-4 inline-flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-400 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-widest">
                                         <Zap size={10} /> Follow-up (Edge Case)
                                     </div>
-                                    <p className="text-xl sm:text-2xl font-medium text-white leading-relaxed">
+                                    <p className="text-xl sm:text-2xl font-medium text-theme-text-primary leading-relaxed">
                                         "{script[2].text}"
                                     </p>
                                 </motion.div>
@@ -163,7 +163,7 @@ const InterviewLabLive = () => {
                                 value={inputText}
                                 onChange={(e) => setInputText(e.target.value)}
                                 placeholder="Respond to the interviewer..."
-                                className="w-full bg-[#121212] border border-[#2a2a2a] text-white placeholder-zinc-500 rounded-2xl p-4 pr-32 min-h-[100px] resize-none focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 transition-all text-sm"
+                                className="w-full bg-[#121212] border border-[#2a2a2a] text-theme-text-primary placeholder-zinc-500 rounded-2xl p-4 pr-32 min-h-[100px] resize-none focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 transition-all text-sm"
                                 disabled={isThinking}
                                 onKeyDown={(e) => {
                                     if (e.key === 'Enter' && !e.shiftKey) {
@@ -174,13 +174,13 @@ const InterviewLabLive = () => {
                             ></textarea>
                             
                             <div className="absolute bottom-4 right-4 flex gap-2">
-                                <button type="button" className="p-3 rounded-xl bg-[#1a1a1a] hover:bg-[#212121] text-zinc-400 hover:text-white transition-colors border border-[#2a2a2a]">
+                                <button type="button" className="p-3 rounded-xl bg-[#1a1a1a] hover:bg-[#212121] text-theme-text-muted hover:text-theme-text-primary transition-colors border border-[#2a2a2a]">
                                     <Mic size={18} />
                                 </button>
                                 <button 
                                     type="submit" 
                                     disabled={!inputText.trim() || isThinking}
-                                    className="p-3 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-[#1a1a1a] disabled:text-zinc-600 text-white transition-colors flex items-center justify-center"
+                                    className="p-3 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-[#1a1a1a] disabled:text-zinc-600 text-theme-text-primary transition-colors flex items-center justify-center"
                                 >
                                     <Send size={18} />
                                 </button>
@@ -191,12 +191,12 @@ const InterviewLabLive = () => {
 
                 {/* Status Sidebar (Desktop) */}
                 <div className="hidden lg:flex w-72 bg-[#0a0a0a] border-l border-[#1a1a1a] flex-col p-6 overflow-y-auto shrink-0 z-20">
-                    <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-6">Simulation Status</h3>
+                    <h3 className="text-xs font-bold text-theme-text-disabled uppercase tracking-widest mb-6">Simulation Status</h3>
                     
                     <div className="space-y-6">
                         <div>
                             <div className="flex justify-between items-center mb-2">
-                                <span className="text-sm font-medium text-white flex items-center gap-2"><Layers size={14} className="text-zinc-400"/> Technical</span>
+                                <span className="text-sm font-medium text-theme-text-primary flex items-center gap-2"><Layers size={14} className="text-theme-text-muted"/> Technical</span>
                                 <span className="text-xs text-blue-400">Deepening</span>
                             </div>
                             <div className="h-1.5 w-full bg-[#1a1a1a] rounded-full overflow-hidden">
@@ -206,8 +206,8 @@ const InterviewLabLive = () => {
                         
                         <div>
                             <div className="flex justify-between items-center mb-2">
-                                <span className="text-sm font-medium text-white flex items-center gap-2"><Briefcase size={14} className="text-zinc-400"/> Project</span>
-                                <span className="text-xs text-zinc-500">Pending</span>
+                                <span className="text-sm font-medium text-theme-text-primary flex items-center gap-2"><Briefcase size={14} className="text-theme-text-muted"/> Project</span>
+                                <span className="text-xs text-theme-text-disabled">Pending</span>
                             </div>
                             <div className="h-1.5 w-full bg-[#1a1a1a] rounded-full overflow-hidden">
                                 <div className="h-full bg-blue-500 w-[10%]"></div>
@@ -216,8 +216,8 @@ const InterviewLabLive = () => {
 
                         <div>
                             <div className="flex justify-between items-center mb-2">
-                                <span className="text-sm font-medium text-white flex items-center gap-2"><Users size={14} className="text-zinc-400"/> Behavioral</span>
-                                <span className="text-xs text-zinc-500">Pending</span>
+                                <span className="text-sm font-medium text-theme-text-primary flex items-center gap-2"><Users size={14} className="text-theme-text-muted"/> Behavioral</span>
+                                <span className="text-xs text-theme-text-disabled">Pending</span>
                             </div>
                             <div className="h-1.5 w-full bg-[#1a1a1a] rounded-full overflow-hidden">
                                 <div className="h-full bg-blue-500 w-[0%]"></div>

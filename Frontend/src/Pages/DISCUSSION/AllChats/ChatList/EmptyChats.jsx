@@ -11,7 +11,7 @@ const EmptyChats = () => {
                     <path fill="none" stroke="#212121" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12v.01M16 12v.01M12 16a4 4 0 0 1-4-4h-3a3 3 0 0 0 3 3v5h4v-5a3 3 0 0 0 3-3h-3a4 4 0 0 1-4 4Z" />
                 </svg>
             </div>
-            <h1 className="text-lg font-semibold text-white">No Connections Yet</h1>
+            <h1 className="text-lg font-semibold text-theme-text-primary">No Connections Yet</h1>
             <p className="text-md text-gray-400 group flex items-center justify-center gap-1 hover:underline underline-offset-2 cursor-pointer" onClick={() => navigate("/app/explore")}>Start Exploring Developers
 
 

@@ -103,7 +103,7 @@ const ChatProfile = ({ selectedChatUser, setSelectedChatUser }) => {
                 {/* About */}
                 {selectedChatUser?.info?._id && (
                     <div className="my-2 bg-base-100 border border-base-300  py-2 px-3 rounded-2xl m-1">
-                        <h3 className="text-lg font-semibold mb-1 text-white">
+                        <h3 className="text-lg font-semibold mb-1 text-theme-text-primary">
                             About
                         </h3>
                         <p className="text-info text-sm leading-relaxed">
@@ -114,7 +114,7 @@ const ChatProfile = ({ selectedChatUser, setSelectedChatUser }) => {
                 {selectedChatUser?.info?._id && (
                     <div>
 
-                        <div className="text-white text-md pl-1 flex justify-between px-3 pl-3 cursor-pointer items-center gap-1 bg-base-300   border border-secondary border-[2px] py-2 rounded-2xl">
+                        <div className="text-theme-text-primary text-md pl-1 flex justify-between px-3 pl-3 cursor-pointer items-center gap-1 bg-base-300   border border-secondary border-[2px] py-2 rounded-2xl">
                             <div className="flex justify-center items-center gap-1 font-extrabold">
                                 <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 32 32">
                                     <path fill="#fff" d="M26 20h-6v-2h6zm4 8h-6v-2h6zm-2-4h-6v-2h6z"></path>
@@ -127,7 +127,7 @@ const ChatProfile = ({ selectedChatUser, setSelectedChatUser }) => {
 
                         </div>
 
-                        <div className="text-white text-md pl-1 flex justify-between px-3 pl-3 items-center gap-1  mt-2 bg-base-300  border border-secondary border-[2px] py-2 rounded-2xl">
+                        <div className="text-theme-text-primary text-md pl-1 flex justify-between px-3 pl-3 items-center gap-1  mt-2 bg-base-300  border border-secondary border-[2px] py-2 rounded-2xl">
                             <div className="flex justify-center items-center gap-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 16 16">
                                     <path fill="#fff" d="M4 3a2 2 0 0 0-2 2v.201l6 3.231l6-3.23V5a2 2 0 0 0-2-2zm10 3.337L8.237 9.44a.5.5 0 0 1-.474 0L2 6.337V11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2z"></path>
@@ -148,7 +148,7 @@ const ChatProfile = ({ selectedChatUser, setSelectedChatUser }) => {
                         </div>
 
 
-                        <div className="text-white text-md  flex justify-between px-3 pl-3 items-center gap-1 bg-base-300  mt-2 border border-secondary  py-2 rounded-2xl cursor-pointer ">
+                        <div className="text-theme-text-primary text-md  flex justify-between px-3 pl-3 items-center gap-1 bg-base-300  mt-2 border border-secondary  py-2 rounded-2xl cursor-pointer ">
                             <div className="flex justify-center items-center gap-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24">
                                     <path fill="#fff" d="M12 2c5.5 0 10 4.5 10 10s-4.5 10-10 10S2 17.5 2 12S6.5 2 12 2m0 2c-1.9 0-3.6.6-4.9 1.7l11.2 11.2c1-1.4 1.7-3.1 1.7-4.9c0-4.4-3.6-8-8-8m4.9 14.3L5.7 7.1C4.6 8.4 4 10.1 4 12c0 4.4 3.6 8 8 8c1.9 0 3.6-.6 4.9-1.7"></path>
@@ -168,7 +168,7 @@ const ChatProfile = ({ selectedChatUser, setSelectedChatUser }) => {
                         </div>
 
 
-                        <div className="text-white text-md pl-1 flex justify-between px-3 pl-3 items-center gap-1 bg-base-300  my-2 border border-secondary border-[2px] py-2 rounded-2xl cursor-pointer ">
+                        <div className="text-theme-text-primary text-md pl-1 flex justify-between px-3 pl-3 items-center gap-1 bg-base-300  my-2 border border-secondary border-[2px] py-2 rounded-2xl cursor-pointer ">
                             <div className="flex justify-center items-center gap-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24">
                                     <g fill="none" fillRule="evenodd">

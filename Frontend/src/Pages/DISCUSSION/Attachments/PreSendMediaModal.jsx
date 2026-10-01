@@ -93,41 +93,41 @@ const PreSendMediaModal = ({ files: initialFiles = [], onClose, onSend }) => {
                 <div className="flex items-center justify-between p-4 px-6 relative z-10 bg-gradient-to-b from-black/80 to-transparent min-h-[72px]">
                     <button 
                         onClick={onClose}
-                        className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors absolute left-6"
+                        className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-theme-text-primary transition-colors absolute left-6"
                     >
                         <X className="w-5 h-5" />
                     </button>
 
                     <div className="flex-1 flex justify-center items-center px-16">
-                        <span className="text-white text-sm font-semibold truncate max-w-md">
+                        <span className="text-theme-text-primary text-sm font-semibold truncate max-w-md">
                             {selectedFile.file.name}
                         </span>
                     </div>
 
                     {isMedia && (
                         <div className="flex items-center gap-4 absolute right-6">
-                            <button className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-colors" title="HD Quality">
+                            <button className="w-10 h-10 rounded-full bg-theme-border-primary/5 hover:bg-white/10 flex items-center justify-center text-theme-text-primary transition-colors" title="HD Quality">
                                 <span className="text-xs font-bold">HD</span>
                             </button>
                             {isImage && (
                                 <button 
                                     onClick={() => setShowCropper(true)}
-                                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-colors" title="Crop">
+                                    className="w-10 h-10 rounded-full bg-theme-border-primary/5 hover:bg-white/10 flex items-center justify-center text-theme-text-primary transition-colors" title="Crop">
                                     <Crop className="w-4 h-4" />
                                 </button>
                             )}
-                            <button className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-colors" title="Stickers">
+                            <button className="w-10 h-10 rounded-full bg-theme-border-primary/5 hover:bg-white/10 flex items-center justify-center text-theme-text-primary transition-colors" title="Stickers">
                                 <Smile className="w-4 h-4" />
                             </button>
                             {isImage && (
                                 <button 
                                     onClick={() => setShowTextEditor(true)}
-                                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-colors" title="Text">
+                                    className="w-10 h-10 rounded-full bg-theme-border-primary/5 hover:bg-white/10 flex items-center justify-center text-theme-text-primary transition-colors" title="Text">
                                     <Type className="w-4 h-4" />
                                 </button>
                             )}
                             {isImage && (
-                                <button className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-colors" title="Draw">
+                                <button className="w-10 h-10 rounded-full bg-theme-border-primary/5 hover:bg-white/10 flex items-center justify-center text-theme-text-primary transition-colors" title="Draw">
                                     <Pen className="w-4 h-4" />
                                 </button>
                             )}
@@ -154,13 +154,13 @@ const PreSendMediaModal = ({ files: initialFiles = [], onClose, onSend }) => {
                             <div className="relative w-full h-full flex flex-col items-center justify-center pt-10">
                                 {/* Video Trimmer Mockup (Top Bar) */}
                                 <div className="absolute top-0 left-0 w-full px-4 pt-2">
-                                    <div className="w-full h-12 bg-zinc-800/80 rounded-md border-2 border-white flex items-center relative overflow-hidden backdrop-blur-md">
+                                    <div className="w-full h-12 bg-theme-bg-overlay/80 rounded-md border-2 border-white flex items-center relative overflow-hidden backdrop-blur-md">
                                         <div className="absolute left-0 top-0 bottom-0 w-2 bg-white flex items-center justify-center rounded-l-sm cursor-col-resize z-10">
-                                            <div className="w-0.5 h-4 bg-black/50 rounded-full" />
+                                            <div className="w-0.5 h-4 bg-theme-bg-primary/50 rounded-full" />
                                         </div>
                                         <div className="w-full h-full flex overflow-hidden opacity-50 bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20" />
                                         <div className="absolute right-0 top-0 bottom-0 w-2 bg-white flex items-center justify-center rounded-r-sm cursor-col-resize z-10">
-                                            <div className="w-0.5 h-4 bg-black/50 rounded-full" />
+                                            <div className="w-0.5 h-4 bg-theme-bg-primary/50 rounded-full" />
                                         </div>
                                     </div>
                                 </div>
@@ -175,11 +175,11 @@ const PreSendMediaModal = ({ files: initialFiles = [], onClose, onSend }) => {
                                                 setIsMuted(!isMuted);
                                             }
                                         }}
-                                        className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/30 transition-colors"
+                                        className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-theme-text-primary hover:bg-white/30 transition-colors"
                                     >
                                         {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                                     </button>
-                                    <div className="px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold flex items-center shadow-sm">
+                                    <div className="px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-theme-text-primary text-xs font-semibold flex items-center shadow-sm">
                                         <span>{Math.floor(duration / 60)}:{(Math.floor(duration % 60)).toString().padStart(2, '0')} • {formatBytes(selectedFile.file.size)}</span>
                                     </div>
                                 </div>
@@ -216,9 +216,9 @@ const PreSendMediaModal = ({ files: initialFiles = [], onClose, onSend }) => {
                         ) : (
                             <div className="flex flex-col items-center justify-center p-8">
                                 <div className="w-32 h-32 bg-white/10 rounded-3xl flex items-center justify-center mb-6 shadow-xl border border-white/5">
-                                    <FileIcon className="w-16 h-16 text-white/80" />
+                                    <FileIcon className="w-16 h-16 text-theme-text-primary/80" />
                                 </div>
-                                <span className="text-white/60 text-sm font-medium">
+                                <span className="text-theme-text-primary/60 text-sm font-medium">
                                     {selectedFile.file.type || 'Document'} - {formatBytes(selectedFile.file.size)}
                                 </span>
                             </div>
@@ -246,7 +246,7 @@ const PreSendMediaModal = ({ files: initialFiles = [], onClose, onSend }) => {
                                     {f.file.type.startsWith('image/') ? (
                                         <img src={f.previewUrl} className="w-full h-full object-cover" alt="thumbnail" />
                                     ) : (
-                                        <div className="w-full h-full bg-zinc-800 flex items-center justify-center text-white">
+                                        <div className="w-full h-full bg-theme-bg-overlay flex items-center justify-center text-theme-text-primary">
                                             <span className="text-[8px] font-black">VIDEO</span>
                                         </div>
                                     )}
@@ -258,12 +258,12 @@ const PreSendMediaModal = ({ files: initialFiles = [], onClose, onSend }) => {
                     <div className="w-full flex items-end justify-center relative px-2 sm:px-6">
                         
                         <div className="absolute left-0 bottom-2">
-                            <div className="px-4 py-1.5 bg-[#212121]/80 backdrop-blur-md rounded-full border border-white/10">
-                                <span className="text-xs text-white font-medium">You</span>
+                            <div className="px-4 py-1.5 bg-[#212121]/80 backdrop-blur-md rounded-full border border-theme-border-primary/10">
+                                <span className="text-xs text-theme-text-primary font-medium">You</span>
                             </div>
                         </div>
 
-                        <div className="w-full max-w-xl flex items-center px-4 py-2 bg-[#212121]/80 backdrop-blur-md rounded-full border border-white/10 shadow-xl mb-1">
+                        <div className="w-full max-w-xl flex items-center px-4 py-2 bg-[#212121]/80 backdrop-blur-md rounded-full border border-theme-border-primary/10 shadow-xl mb-1">
                             <textarea 
                                 value={caption}
                                 onChange={(e) => setCaption(e.target.value)}
@@ -274,13 +274,13 @@ const PreSendMediaModal = ({ files: initialFiles = [], onClose, onSend }) => {
                                     }
                                 }}
                                 placeholder="Add a caption..."
-                                className="flex-1 bg-transparent text-white placeholder:text-zinc-500 py-1.5 outline-none text-sm font-medium resize-none min-h-[20px] max-h-32 overflow-y-auto"
+                                className="flex-1 bg-transparent text-theme-text-primary placeholder:text-theme-text-disabled py-1.5 outline-none text-sm font-medium resize-none min-h-[20px] max-h-32 overflow-y-auto"
                                 rows={1}
                                 autoFocus
                             />
                             <button 
                                 onClick={() => setEmojiTab(!emojiTab)}
-                                className="p-1 ml-2 text-zinc-400 hover:text-white transition-colors"
+                                className="p-1 ml-2 text-theme-text-muted hover:text-theme-text-primary transition-colors"
                             >
                                 <Smile className="w-5 h-5" />
                             </button>

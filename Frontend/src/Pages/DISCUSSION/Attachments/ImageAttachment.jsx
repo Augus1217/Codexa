@@ -5,7 +5,7 @@ const ImageAttachment = ({ attachment, onClick }) => {
     return (
         <div 
             onClick={onClick}
-            className="relative cursor-pointer rounded-xl overflow-hidden border border-white/10 hover:opacity-90 transition-opacity bg-black max-h-[300px] flex items-center justify-center"
+            className="relative cursor-pointer rounded-xl overflow-hidden border border-theme-border-primary/10 hover:opacity-90 transition-opacity bg-theme-bg-primary max-h-[300px] flex items-center justify-center"
         >
             <img 
                 src={attachment.storageUrl} 

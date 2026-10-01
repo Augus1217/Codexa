@@ -45,7 +45,7 @@ const Stage4 = ({ skillGapData }) => {
                     <div className="w-full h-2 rounded-full bg-gray-100 overflow-hidden">
                         <div
 
-                            className="h-full rounded-full bg-black"
+                            className="h-full rounded-full bg-theme-bg-primary"
                         />
                     </div>
                     <p className="text-xs text-gray-400 mt-3">
@@ -239,13 +239,13 @@ const Stage4 = ({ skillGapData }) => {
             {/* 8. NEWLY MATCHED SKILLS */}
             <div className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm hover:shadow-xl transition-all duration-300 mb-10">
                 {/* 6. ATS SCANNER */}
-                <div className="rounded-3xl border border-gray-800 bg-black p-8 shadow-sm hover:shadow-xl transition-all duration-300 mb-10">
+                <div className="rounded-3xl border border-gray-800 bg-theme-bg-primary p-8 shadow-sm hover:shadow-xl transition-all duration-300 mb-10">
                     <div className="flex flex-col items-center text-center mb-8">
                         <div className="flex items-center gap-2 text-gray-400 mb-2">
                             <ScanLine className="w-5 h-5" />
                             <span className="text-sm font-medium">ATS Scanner</span>
                         </div>
-                        <div className="text-6xl font-bold text-white">
+                        <div className="text-6xl font-bold text-theme-text-primary">
                             {skillGapData?.data?.data?.data?.atsScanSimulation?.estimatedATSPassRate ?? 0}%
                         </div>
                         <p className="text-xs text-gray-500 mt-2">Estimated ATS Pass Rate</p>
@@ -254,7 +254,7 @@ const Stage4 = ({ skillGapData }) => {
                         <div className="rounded-2xl border border-gray-800 bg-gray-900 p-5">
                             <div className="flex items-center gap-2 mb-4">
                                 <CheckCircle2 className="w-4 h-4 text-green-400" />
-                                <h3 className="text-sm font-semibold text-white">Keywords Found</h3>
+                                <h3 className="text-sm font-semibold text-theme-text-primary">Keywords Found</h3>
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 {skillGapData?.data?.data?.data?.atsScanSimulation?.keywordsFoundByATS?.map((kw, idx) => (
@@ -270,7 +270,7 @@ const Stage4 = ({ skillGapData }) => {
                         <div className="rounded-2xl border border-gray-800 bg-gray-900 p-5">
                             <div className="flex items-center gap-2 mb-4">
                                 <XCircle className="w-4 h-4 text-red-400" />
-                                <h3 className="text-sm font-semibold text-white">Keywords Missing</h3>
+                                <h3 className="text-sm font-semibold text-theme-text-primary">Keywords Missing</h3>
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 {skillGapData?.data?.data?.data?.atsScanSimulation?.keywordsNotFound?.map((kw, idx) => (
@@ -286,8 +286,8 @@ const Stage4 = ({ skillGapData }) => {
                     </div>
                     <div className="rounded-2xl border border-gray-800 bg-gray-900 p-5">
                         <div className="flex items-center gap-2 mb-2">
-                            <Sparkles className="w-4 h-4 text-white" />
-                            <h3 className="text-sm font-semibold text-white">Recommendation</h3>
+                            <Sparkles className="w-4 h-4 text-theme-text-primary" />
+                            <h3 className="text-sm font-semibold text-theme-text-primary">Recommendation</h3>
                         </div>
                         <p className="text-sm text-gray-300 leading-relaxed">
                             {skillGapData?.data?.data?.data?.atsScanSimulation?.recommendation}
@@ -336,12 +336,12 @@ const Stage4 = ({ skillGapData }) => {
                     className="rounded-3xl border border-gray-800 bg-gradient-to-br from-black via-gray-900 to-black p-10 shadow-sm hover:shadow-xl transition-all duration-300 mt-10"
                 >
                     <div className="flex items-center gap-2 mb-4">
-                        <Sparkles className="w-5 h-5 text-white" />
+                        <Sparkles className="w-5 h-5 text-theme-text-primary" />
                         <span className="text-sm font-medium text-gray-400 tracking-wide uppercase">
                             AI Recommendation
                         </span>
                     </div>
-                    <p className="text-2xl md:text-3xl font-semibold text-white leading-snug tracking-tight">
+                    <p className="text-2xl md:text-3xl font-semibold text-theme-text-primary leading-snug tracking-tight">
                         {skillGapData?.data?.data?.data?.atsScanSimulation?.recommendation}
                     </p>
 
@@ -349,7 +349,7 @@ const Stage4 = ({ skillGapData }) => {
 
                     <div className="flex items-center gap-2 mt-6 mb-6">
                         <Flame className="w-5 h-5 text-red-500" />
-                        <h2 className="text-xl font-semibold text-white">Skill Acquisation</h2>
+                        <h2 className="text-xl font-semibold text-theme-text-primary">Skill Acquisation</h2>
                     </div>
                     <div className="flex flex-col gap-4">
                         {skillGapData?.data?.data?.data?.missingCriticalSkills?.map((item, idx) => (
@@ -360,7 +360,7 @@ const Stage4 = ({ skillGapData }) => {
                             >
                                 <summary className="flex flex-col w-full items-start justify-between cursor-pointer list-none">
                                     <div className="flex items-center gap-3">
-                                        <span className="text-sm font-semibold text-white">
+                                        <span className="text-sm font-semibold text-theme-text-primary">
                                             {item.skill}
                                         </span>
 
@@ -374,19 +374,19 @@ const Stage4 = ({ skillGapData }) => {
 
                                     <div className="mt-4 pt-4 border-t border-gray-100 flex flex-col w-full gap-3">
                                         <div>
-                                            <p className="text-xs font-medium text-white mb-1">
+                                            <p className="text-xs font-medium text-theme-text-primary mb-1">
                                                 Why it matters
                                             </p>
-                                            <p className="text-sm text-white/70">
+                                            <p className="text-sm text-theme-text-primary/70">
                                                 {item.reason}
                                             </p>
                                         </div>
 
                                         <div>
-                                            <p className="text-xs font-medium text-white mb-1">
+                                            <p className="text-xs font-medium text-theme-text-primary mb-1">
                                                 How to acquire
                                             </p>
-                                            <p className="text-sm text-white/70">
+                                            <p className="text-sm text-theme-text-primary/70">
                                                 {item.howToAcquire}
                                             </p>
                                         </div>

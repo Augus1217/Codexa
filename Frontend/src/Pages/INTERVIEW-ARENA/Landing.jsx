@@ -18,16 +18,16 @@ const IntelligenceCard = ({ title, data, icon, displayUnlocked }) => {
     if (!displayUnlocked || data.locked) {
         return (
             <div className="bg-[#0a0a0a] border border-[#212121] rounded-3xl p-6 flex flex-col justify-between opacity-70 relative overflow-hidden group h-full">
-                <div className="absolute inset-0 bg-black/40 z-10 flex flex-col items-center justify-center backdrop-blur-[2px]">
-                    <Lock className="w-8 h-8 text-zinc-500 mb-2" />
-                    <span className="text-sm font-bold text-zinc-400 text-center px-4">{data.lockMessage || "Locked until 90% completeness"}</span>
+                <div className="absolute inset-0 bg-theme-bg-primary/40 z-10 flex flex-col items-center justify-center backdrop-blur-[2px]">
+                    <Lock className="w-8 h-8 text-theme-text-disabled mb-2" />
+                    <span className="text-sm font-bold text-theme-text-muted text-center px-4">{data.lockMessage || "Locked until 90% completeness"}</span>
                 </div>
                 <div>
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-black border border-[#212121] flex items-center justify-center text-white shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-theme-bg-primary border border-[#212121] flex items-center justify-center text-theme-text-primary shrink-0">
                             {icon}
                         </div>
-                        <h4 className="text-lg font-bold text-zinc-300">{title}</h4>
+                        <h4 className="text-lg font-bold text-theme-text-secondary">{title}</h4>
                     </div>
                 </div>
             </div>
@@ -47,19 +47,19 @@ const IntelligenceCard = ({ title, data, icon, displayUnlocked }) => {
     return (
         <div 
             onClick={() => setIsExpanded(!isExpanded)}
-            className="bg-[#0a0a0a] border border-[#212121] hover:border-zinc-700 hover:bg-[#121212] rounded-3xl p-6 transition-all duration-300 flex flex-col cursor-pointer group"
+            className="bg-[#0a0a0a] border border-[#212121] hover:border-theme-border-subtle hover:bg-[#121212] rounded-3xl p-6 transition-all duration-300 flex flex-col cursor-pointer group"
         >
             <div className="flex justify-between items-center">
                 <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-black border border-[#212121] flex items-center justify-center text-white shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-theme-bg-primary border border-[#212121] flex items-center justify-center text-theme-text-primary shrink-0">
                         {icon}
                     </div>
                     <div>
-                        <h4 className="text-lg font-extrabold text-white">{title}</h4>
+                        <h4 className="text-lg font-extrabold text-theme-text-primary">{title}</h4>
                         <span className={`text-sm font-bold ${scoreColor}`}>{score} — {scoreLabel}</span>
                     </div>
                 </div>
-                <ChevronDown className={`w-5 h-5 text-zinc-500 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`} />
+                <ChevronDown className={`w-5 h-5 text-theme-text-disabled transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`} />
             </div>
 
             <motion.div
@@ -70,15 +70,15 @@ const IntelligenceCard = ({ title, data, icon, displayUnlocked }) => {
             >
                 <div className="flex flex-col gap-4 pb-2">
                     <div>
-                        <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider block mb-1">Why this matters</span>
-                        <p className="text-sm text-zinc-300">{explanation?.whyThisMatters || "Evaluates critical aspects of your profile against industry standards."}</p>
+                        <span className="text-xs font-bold text-theme-text-disabled uppercase tracking-wider block mb-1">Why this matters</span>
+                        <p className="text-sm text-theme-text-secondary">{explanation?.whyThisMatters || "Evaluates critical aspects of your profile against industry standards."}</p>
                     </div>
 
                     <div className="flex flex-col gap-2">
                         {explanation?.strengths?.length > 0 && (
                             <div className="bg-green-500/10 border border-green-500/20 rounded-xl p-3">
                                 <span className="text-xs font-bold text-green-500 uppercase tracking-wider block mb-1">Strong</span>
-                                <ul className="text-sm text-zinc-300 list-disc pl-4 space-y-1">
+                                <ul className="text-sm text-theme-text-secondary list-disc pl-4 space-y-1">
                                     {explanation.strengths.slice(0, 2).map((s, i) => <li key={i}>{s}</li>)}
                                 </ul>
                             </div>
@@ -86,7 +86,7 @@ const IntelligenceCard = ({ title, data, icon, displayUnlocked }) => {
                         {explanation?.weaknesses?.length > 0 && (
                             <div className="bg-orange-500/10 border border-orange-500/20 rounded-xl p-3">
                                 <span className="text-xs font-bold text-orange-500 uppercase tracking-wider block mb-1">Needs Attention</span>
-                                <ul className="text-sm text-zinc-300 list-disc pl-4 space-y-1">
+                                <ul className="text-sm text-theme-text-secondary list-disc pl-4 space-y-1">
                                     {explanation.weaknesses.slice(0, 2).map((w, i) => <li key={i}>{w}</li>)}
                                 </ul>
                             </div>
@@ -95,8 +95,8 @@ const IntelligenceCard = ({ title, data, icon, displayUnlocked }) => {
 
                     {explanation?.recommendations?.length > 0 && (
                         <div className="pt-4 border-t border-[#212121]">
-                            <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider block mb-1">Recommended Next Step</span>
-                            <p className="text-sm text-zinc-300 flex items-start gap-2">
+                            <span className="text-xs font-bold text-theme-text-disabled uppercase tracking-wider block mb-1">Recommended Next Step</span>
+                            <p className="text-sm text-theme-text-secondary flex items-start gap-2">
                                 <TrendingUp className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
                                 {explanation.recommendations[0]}
                             </p>
@@ -153,7 +153,7 @@ const CareerIntelligenceModule = () => {
     };
 
     if (loading) {
-        return <div className="text-zinc-500 animate-pulse text-center py-10 mt-16 border-t border-zinc-800">Loading Career Intelligence...</div>;
+        return <div className="text-theme-text-disabled animate-pulse text-center py-10 mt-16 border-t border-theme-border-subtle">Loading Career Intelligence...</div>;
     }
 
     const { generationAllowed, displayUnlocked, completenessScore } = meta || {};
@@ -173,11 +173,11 @@ const CareerIntelligenceModule = () => {
         <div className="mt-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
                 <div>
-                    <span className="text-xs font-bold uppercase tracking-widest text-zinc-500 block">AI Analysis</span>
-                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white flex items-center gap-3">
+                    <span className="text-xs font-bold uppercase tracking-widest text-theme-text-disabled block">AI Analysis</span>
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-theme-text-primary flex items-center gap-3">
                         Career Intelligence <Sparkles className="w-6 h-6 text-yellow-500" />
                     </h3>
-                    <p className="text-zinc-400 mt-2 max-w-2xl">
+                    <p className="text-theme-text-muted mt-2 max-w-2xl">
                         Evidence-backed analysis of your career readiness. We evaluate your actual profile data against industry expectations to provide actionable insights.
                     </p>
                 </div>
@@ -222,28 +222,28 @@ const Card = ({ item, index }) => {
     return (
         <div
             onClick={() => item.path && navigate(item.path)}
-            className="group relative bg-[#0a0a0a] border border-[#212121] hover:border-zinc-700 hover:bg-[#121212] rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-2xl cursor-pointer h-full min-h-[240px]"
+            className="group relative bg-[#0a0a0a] border border-[#212121] hover:border-theme-border-subtle hover:bg-[#121212] rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-2xl cursor-pointer h-full min-h-[240px]"
         >
             <div>
                 <div className="flex items-center justify-between gap-4 mb-6">
-                    <div className="w-13 h-13 rounded-2xl bg-black border border-[#212121] p-3 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-all duration-300 shadow-md">
+                    <div className="w-13 h-13 rounded-2xl bg-theme-bg-primary border border-[#212121] p-3 flex items-center justify-center text-theme-text-primary group-hover:bg-white group-hover:text-black transition-all duration-300 shadow-md">
                         {item.icon}
                     </div>
-                    <span className="text-xs font-black px-3 py-1 rounded-full bg-[#212121] text-zinc-300 group-hover:bg-white group-hover:text-black transition-all duration-300">
+                    <span className="text-xs font-black px-3 py-1 rounded-full bg-[#212121] text-theme-text-secondary group-hover:bg-white group-hover:text-black transition-all duration-300">
                         STEP 0{index + 1}
                     </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-2 tracking-tight group-hover:text-zinc-100 transition-colors">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-theme-text-primary mb-2 tracking-tight group-hover:text-zinc-100 transition-colors">
                     {item.Heading}
                 </h3>
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed">
+                <p className="text-sm text-theme-text-muted font-normal leading-relaxed">
                     {item.subHeading}
                 </p>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-[#212121] flex items-center justify-between text-xs font-bold text-zinc-500 group-hover:text-white transition-colors uppercase tracking-wider">
+            <div className="mt-6 pt-4 border-t border-[#212121] flex items-center justify-between text-xs font-bold text-theme-text-disabled group-hover:text-theme-text-primary transition-colors uppercase tracking-wider">
                 <span>Configure Feature</span>
-                <span className="w-8 h-8 rounded-full bg-black border border-[#212121] flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-all duration-300">
+                <span className="w-8 h-8 rounded-full bg-theme-bg-primary border border-[#212121] flex items-center justify-center text-theme-text-primary group-hover:bg-white group-hover:text-black transition-all duration-300">
                     &rarr;
                 </span>
             </div>
@@ -393,7 +393,7 @@ const Landing = () => {
                             handleAction(() => navigate('/app/interview-arena'));
                         }
                     }}
-                    className='h-[54px] text-base font-bold transition-all duration-200 bg-[#0a0a0a] hover:bg-zinc-900 border border-[#212121] hover:border-zinc-700 text-zinc-300 hover:text-white rounded-3xl px-8 flex justify-center items-center gap-2 shadow-md w-full sm:flex-1'
+                    className='h-[54px] text-base font-bold transition-all duration-200 bg-[#0a0a0a] hover:bg-theme-bg-elevated border border-[#212121] hover:border-theme-border-subtle text-theme-text-secondary hover:text-theme-text-primary rounded-3xl px-8 flex justify-center items-center gap-2 shadow-md w-full sm:flex-1'
                 >
                     <span>{type === 'career' ? "Edit Career Profile" : "Past Analyses & Records"}</span>
                 </button>
@@ -402,7 +402,7 @@ const Landing = () => {
     };
 
     return (
-        <div className="w-full bg-black min-h-screen text-white font-poppins px-4 py-8 md:px-8 lg:px-12 selection:bg-white selection:text-black">
+        <div className="w-full bg-theme-bg-primary min-h-screen text-theme-text-primary font-poppins px-4 py-8 md:px-8 lg:px-12 selection:bg-white selection:text-black">
             {/* Main Arena Content */}
             <div className="max-w-7xl mx-auto flex flex-col gap-16">
 
@@ -412,23 +412,23 @@ const Landing = () => {
 
                     <CareerIntelligenceModule />
 
-                    <div className="mt-8 border-t border-zinc-800 pt-16">
+                    <div className="mt-8 border-t border-theme-border-subtle pt-16">
 
 
                         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                             <div>
-                                <span className="text-xs font-bold uppercase tracking-widest text-zinc-500 block">Interactive Preview</span>
-                                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white">Your Live Career Profile</h3>
+                                <span className="text-xs font-bold uppercase tracking-widest text-theme-text-disabled block">Interactive Preview</span>
+                                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-theme-text-primary">Your Live Career Profile</h3>
                             </div>
 
                             <div className="flex items-center gap-3">
                                 {/* Profile Completeness Dropdown */}
                                 <div className="relative group z-50">
-                                    <button className="bg-[#121212] border border-[#212121] hover:border-zinc-700 text-white text-sm font-bold px-4 py-2.5 rounded-2xl transition-all shadow-md flex items-center gap-2 cursor-default">
+                                    <button className="bg-[#121212] border border-[#212121] hover:border-theme-border-subtle text-theme-text-primary text-sm font-bold px-4 py-2.5 rounded-2xl transition-all shadow-md flex items-center gap-2 cursor-default">
                                         {completenessPercentage === 100 ? (
                                             <CheckCircle2 className="w-4 h-4 text-green-500" />
                                         ) : (
-                                            <div className="w-4 h-4 rounded-full border-[2px] border-zinc-700 flex items-center justify-center relative overflow-hidden">
+                                            <div className="w-4 h-4 rounded-full border-[2px] border-theme-border-subtle flex items-center justify-center relative overflow-hidden">
                                                 <div className="absolute top-0 left-0 bottom-0 bg-green-500" style={{ width: `${completenessPercentage}%` }}></div>
                                             </div>
                                         )}
@@ -438,7 +438,7 @@ const Landing = () => {
                                     {/* Dropdown Menu */}
                                     <div className="absolute right-0 top-full mt-2 w-64 bg-[#121212] border border-[#212121] rounded-2xl shadow-2xl p-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                                         <div className="flex justify-between items-center border-b border-[#212121] pb-3 mb-3">
-                                            <span className="text-sm font-bold text-white">Completeness</span>
+                                            <span className="text-sm font-bold text-theme-text-primary">Completeness</span>
                                             <span className="text-sm font-black text-green-500">{completenessPercentage}%</span>
                                         </div>
                                         <div className="flex flex-col gap-3">
@@ -449,7 +449,7 @@ const Landing = () => {
                                                     ) : (
                                                         <Circle className="w-4 h-4 text-zinc-600 shrink-0" />
                                                     )}
-                                                    <span className={`text-sm font-medium ${item.completed ? 'text-zinc-200' : 'text-zinc-500'}`}>
+                                                    <span className={`text-sm font-medium ${item.completed ? 'text-zinc-200' : 'text-theme-text-disabled'}`}>
                                                         {item.name}
                                                     </span>
                                                 </div>
@@ -460,7 +460,7 @@ const Landing = () => {
 
                                 <button
                                     onClick={() => navigate('/app/build-resume/preview-content')}
-                                    className="bg-[#0a0a0a] hover:bg-zinc-900 border border-[#212121] hover:border-zinc-700 text-white text-sm font-bold px-5 py-2.5 rounded-2xl transition-all shadow-md flex items-center gap-2"
+                                    className="bg-[#0a0a0a] hover:bg-theme-bg-elevated border border-[#212121] hover:border-theme-border-subtle text-theme-text-primary text-sm font-bold px-5 py-2.5 rounded-2xl transition-all shadow-md flex items-center gap-2"
                                 >
                                     <span>Fullscreen Mode</span>
                                     <ArrowRight className="w-4 h-4" />
@@ -487,7 +487,7 @@ const Landing = () => {
 
             <AnimatePresence>
                 {showIncompleteModal && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-theme-bg-primary/60 backdrop-blur-sm p-4">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
@@ -496,7 +496,7 @@ const Landing = () => {
                         >
                             <button
                                 onClick={() => setShowIncompleteModal(false)}
-                                className="absolute top-4 right-4 text-zinc-400 hover:text-white bg-[#212121] hover:bg-zinc-700 p-1.5 rounded-full transition-colors"
+                                className="absolute top-4 right-4 text-theme-text-muted hover:text-theme-text-primary bg-[#212121] hover:bg-zinc-700 p-1.5 rounded-full transition-colors"
                             >
                                 <X className="w-5 h-5" />
                             </button>
@@ -505,15 +505,15 @@ const Landing = () => {
                                 <Sparkles className="w-6 h-6 text-red-500" />
                             </div>
 
-                            <h3 className="text-2xl font-bold text-white mb-3">Profile Incomplete</h3>
-                            <p className="text-zinc-400 text-sm mb-8 leading-relaxed">
+                            <h3 className="text-2xl font-bold text-theme-text-primary mb-3">Profile Incomplete</h3>
+                            <p className="text-theme-text-muted text-sm mb-8 leading-relaxed">
                                 Your career profile points are low. To access advanced features like mock interviews and resume analysis, please complete your profile first.
                             </p>
 
                             <div className="flex gap-3">
                                 <button
                                     onClick={() => setShowIncompleteModal(false)}
-                                    className="flex-1 py-3 px-4 rounded-xl font-bold text-sm bg-[#0a0a0a] border border-[#212121] text-zinc-300 hover:text-white hover:bg-zinc-900 transition-colors"
+                                    className="flex-1 py-3 px-4 rounded-xl font-bold text-sm bg-[#0a0a0a] border border-[#212121] text-theme-text-secondary hover:text-theme-text-primary hover:bg-theme-bg-elevated transition-colors"
                                 >
                                     Cancel
                                 </button>

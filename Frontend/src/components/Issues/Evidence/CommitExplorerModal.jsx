@@ -95,20 +95,20 @@ const CommitExplorerModal = ({ isOpen, onClose, issueId, projectId, contractVers
     }
 
     return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 font-sans">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-theme-bg-primary/60 backdrop-blur-sm p-4 font-sans">
             <div className="bg-[#0a0a0a] border border-white/[0.08] w-full max-w-4xl rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
                 {/* Header */}
                 <div className="flex items-center justify-between p-5 border-b border-white/[0.06]">
                     <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-theme-border-primary/5 border border-theme-border-primary/10 flex items-center justify-center text-theme-text-primary shrink-0">
                             <GitCommit className="w-4 h-4 text-zinc-200" />
                         </div>
                         <div>
-                            <h2 className="text-lg font-bold text-white">Submit Engineering Evidence</h2>
-                            <p className="text-xs text-zinc-400">Choose commits from the connected repository to verify.</p>
+                            <h2 className="text-lg font-bold text-theme-text-primary">Submit Engineering Evidence</h2>
+                            <p className="text-xs text-theme-text-muted">Choose commits from the connected repository to verify.</p>
                         </div>
                     </div>
-                    <button onClick={onClose} className="text-zinc-500 hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition-colors">
+                    <button onClick={onClose} className="text-theme-text-disabled hover:text-theme-text-primary p-1.5 rounded-lg hover:bg-theme-border-primary/5 transition-colors">
                         <X className="w-5 h-5" />
                     </button>
                 </div>
@@ -116,19 +116,19 @@ const CommitExplorerModal = ({ isOpen, onClose, issueId, projectId, contractVers
                 {/* Filters */}
                 <div className="p-4 bg-[#000000] border-b border-white/[0.04] flex flex-wrap gap-3 items-center">
                     <div className="flex-1 min-w-[200px] relative">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-theme-text-disabled" />
                         <input 
                             type="text" 
                             placeholder="Search commits by message or SHA..." 
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full bg-[#0a0a0a] border border-white/[0.06] rounded-xl pl-9 pr-4 py-2 text-sm text-white focus:outline-none focus:border-white/[0.2] transition-colors"
+                            className="w-full bg-[#0a0a0a] border border-white/[0.06] rounded-xl pl-9 pr-4 py-2 text-sm text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-colors"
                         />
                     </div>
                     <CustomSelect 
                         value={author}
                         onChange={(e) => setAuthor(e.target.value)}
-                        className="bg-[#0a0a0a] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-zinc-300 focus:outline-none focus:border-white/[0.2]"
+                        className="bg-[#0a0a0a] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-theme-text-secondary focus:outline-none focus:border-white/[0.2]"
                     >
                         <option value="All">All Authors</option>
                         <option value="Me">Me</option>
@@ -145,7 +145,7 @@ const CommitExplorerModal = ({ isOpen, onClose, issueId, projectId, contractVers
                         </div>
                     ) : commits.length === 0 ? (
                         <div className="text-center py-12">
-                            <p className="text-sm text-zinc-500">No commits match your filters.</p>
+                            <p className="text-sm text-theme-text-disabled">No commits match your filters.</p>
                         </div>
                     ) : (
                         <div className="space-y-1">
@@ -165,11 +165,11 @@ const CommitExplorerModal = ({ isOpen, onClose, issueId, projectId, contractVers
                                             </div>
                                             <div className="min-w-0 flex-1">
                                                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                                                    <span className="text-sm font-bold text-white truncate max-w-md">{commit.message}</span>
-                                                    <span className="font-mono text-[10px] text-zinc-500 bg-white/5 px-1.5 py-0.5 rounded">{commit.sha.substring(0, 7)}</span>
+                                                    <span className="text-sm font-bold text-theme-text-primary truncate max-w-md">{commit.message}</span>
+                                                    <span className="font-mono text-[10px] text-theme-text-disabled bg-theme-border-primary/5 px-1.5 py-0.5 rounded">{commit.sha.substring(0, 7)}</span>
                                                 </div>
-                                                <div className="flex items-center gap-3 text-xs text-zinc-500">
-                                                    <span className="font-semibold text-zinc-400">{commit.author?.name || commit.author?.username}</span>
+                                                <div className="flex items-center gap-3 text-xs text-theme-text-disabled">
+                                                    <span className="font-semibold text-theme-text-muted">{commit.author?.name || commit.author?.username}</span>
                                                     <span>•</span>
                                                     <span>{new Date(commit.timestamp).toLocaleString()}</span>
                                                 </div>
@@ -178,7 +178,7 @@ const CommitExplorerModal = ({ isOpen, onClose, issueId, projectId, contractVers
                                         <div className="mt-3 md:mt-0 ml-8 md:ml-0 flex items-center gap-3 shrink-0">
                                             <button 
                                                 onClick={(e) => { e.stopPropagation(); setDiffCommitSha(commit.sha); }}
-                                                className="text-[11px] font-bold text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"
+                                                className="text-[11px] font-bold text-theme-text-muted hover:text-theme-text-primary bg-theme-border-primary/5 hover:bg-white/10 border border-theme-border-primary/10 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"
                                             >
                                                 <FileDiff className="w-3.5 h-3.5" />
                                                 <span>View Diff</span>
@@ -193,7 +193,7 @@ const CommitExplorerModal = ({ isOpen, onClose, issueId, projectId, contractVers
                                     <button 
                                         onClick={() => fetchCommits(page + 1)}
                                         disabled={loading}
-                                        className="text-xs font-bold text-zinc-400 hover:text-white px-4 py-2 rounded-xl border border-white/[0.06] hover:bg-white/5 transition-colors disabled:opacity-50"
+                                        className="text-xs font-bold text-theme-text-muted hover:text-theme-text-primary px-4 py-2 rounded-xl border border-white/[0.06] hover:bg-theme-border-primary/5 transition-colors disabled:opacity-50"
                                     >
                                         {loading ? 'Loading...' : 'Load More Commits'}
                                     </button>
@@ -207,12 +207,12 @@ const CommitExplorerModal = ({ isOpen, onClose, issueId, projectId, contractVers
                 {selectedCommits.length > 0 && (
                     <div className="bg-[#0a0a0a] border-t border-white/[0.08] p-4 flex items-center justify-between shadow-[0_-10px_30px_rgba(0,0,0,0.5)] z-10">
                         <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center font-bold text-sm">
+                            <div className="w-8 h-8 rounded-full bg-white/10 text-theme-text-primary flex items-center justify-center font-bold text-sm">
                                 {selectedCommits.length}
                             </div>
                             <div>
-                                <div className="text-sm font-bold text-white">commits selected</div>
-                                <div className="text-[10px] text-zinc-400 font-mono">Latest: {selectedCommits[0].sha.substring(0, 7)}</div>
+                                <div className="text-sm font-bold text-theme-text-primary">commits selected</div>
+                                <div className="text-[10px] text-theme-text-muted font-mono">Latest: {selectedCommits[0].sha.substring(0, 7)}</div>
                             </div>
                         </div>
                         <button 

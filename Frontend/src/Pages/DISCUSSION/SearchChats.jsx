@@ -85,7 +85,7 @@ const SearchChats = ({ loading, setLoading, setSelectedChatUser }) => {
                     ref={inputRef}
                     type="text"
                     placeholder="Search"
-                    className="flex-1 bg-transparent outline-none text-lg placeholder-[#abaaaaff] text-white"
+                    className="flex-1 bg-transparent outline-none text-lg placeholder-[#abaaaaff] text-theme-text-primary"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                 />

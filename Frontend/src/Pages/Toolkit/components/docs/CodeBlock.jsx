@@ -101,12 +101,12 @@ export default function CodeBlock({ code, language = "javascript" }) {
     <div className="group relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#0D0D0F]">
       {/* Top bar */}
       <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2">
-        <span className="text-[15px] font-medium uppercase tracking-wide text-white/50">
+        <span className="text-[15px] font-medium uppercase tracking-wide text-theme-text-primary/50">
           {language}
         </span>
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-white/40 transition-colors hover:bg-white/[0.06] hover:text-white/80"
+          className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-theme-text-primary/40 transition-colors hover:bg-white/[0.06] hover:text-theme-text-primary/80"
         >
           {copied ? (
             <>
@@ -133,7 +133,7 @@ export default function CodeBlock({ code, language = "javascript" }) {
           onMount={handleMount}
           loading={
             <pre className="overflow-x-auto px-4 py-3.5 text-[13px] leading-relaxed">
-              <code className="font-mono text-white/70">{code}</code>
+              <code className="font-mono text-theme-text-primary/70">{code}</code>
             </pre>
           }
           options={{

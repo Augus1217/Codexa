@@ -13,7 +13,7 @@ const getPracticeIcon = (type) => {
         case 'Design': return <PenTool size={24} className="text-purple-500" />;
         case 'Explain': return <MessageSquare size={24} className="text-green-500" />;
         case 'Build': return <Briefcase size={24} className="text-orange-500" />;
-        default: return <Terminal size={24} className="text-zinc-500" />;
+        default: return <Terminal size={24} className="text-theme-text-disabled" />;
     }
 };
 
@@ -53,7 +53,7 @@ const SkillPracticeModal = ({ isOpen, onClose, activity, skill }) => {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-theme-bg-primary/80 backdrop-blur-sm">
             <motion.div 
                 initial={{ opacity: 0, scale: 0.95, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -67,14 +67,14 @@ const SkillPracticeModal = ({ isOpen, onClose, activity, skill }) => {
                             {getPracticeIcon(activity.type)}
                         </div>
                         <div>
-                            <h2 className="text-xl font-bold text-white">{activity.type} Practice</h2>
-                            <p className="text-sm text-zinc-400">{skill.name} • {activity.difficulty}</p>
+                            <h2 className="text-xl font-bold text-theme-text-primary">{activity.type} Practice</h2>
+                            <p className="text-sm text-theme-text-muted">{skill.name} • {activity.difficulty}</p>
                         </div>
                     </div>
                     {(!isPracticing || isComplete) && (
                         <button 
                             onClick={handleReset}
-                            className="p-2 hover:bg-[#1a1a1a] rounded-xl text-zinc-400 transition-colors"
+                            className="p-2 hover:bg-[#1a1a1a] rounded-xl text-theme-text-muted transition-colors"
                         >
                             <X size={20} />
                         </button>
@@ -85,12 +85,12 @@ const SkillPracticeModal = ({ isOpen, onClose, activity, skill }) => {
                     {!isPracticing ? (
                         // Pre-practice state
                         <div className="text-center space-y-6">
-                            <h3 className="text-2xl font-bold text-white">{activity.title}</h3>
-                            <div className="flex justify-center gap-4 text-sm text-zinc-400">
-                                <span>Estimated time: <strong className="text-white">{activity.duration}</strong></span>
-                                <span>Format: <strong className="text-white">Interactive {activity.type}</strong></span>
+                            <h3 className="text-2xl font-bold text-theme-text-primary">{activity.title}</h3>
+                            <div className="flex justify-center gap-4 text-sm text-theme-text-muted">
+                                <span>Estimated time: <strong className="text-theme-text-primary">{activity.duration}</strong></span>
+                                <span>Format: <strong className="text-theme-text-primary">Interactive {activity.type}</strong></span>
                             </div>
-                            <p className="text-zinc-500 text-sm max-w-sm mx-auto">
+                            <p className="text-theme-text-disabled text-sm max-w-sm mx-auto">
                                 This session will help build evidence for your {skill.name} capability profile.
                             </p>
                             <button 
@@ -112,8 +112,8 @@ const SkillPracticeModal = ({ isOpen, onClose, activity, skill }) => {
                                 <Loader size={24} className="text-orange-500 absolute animate-spin" />
                             </div>
                             <div>
-                                <h3 className="text-xl font-bold text-white mb-2">Session in progress...</h3>
-                                <p className="text-zinc-400 text-sm">Evaluating {activity.type.toLowerCase()} response</p>
+                                <h3 className="text-xl font-bold text-theme-text-primary mb-2">Session in progress...</h3>
+                                <p className="text-theme-text-muted text-sm">Evaluating {activity.type.toLowerCase()} response</p>
                             </div>
                         </div>
                     ) : (
@@ -123,12 +123,12 @@ const SkillPracticeModal = ({ isOpen, onClose, activity, skill }) => {
                                 <CheckCircle2 size={40} />
                             </div>
                             <div>
-                                <h3 className="text-2xl font-bold text-white mb-2">Practice Complete!</h3>
-                                <p className="text-zinc-400">You successfully completed: <strong className="text-white">{activity.title}</strong></p>
+                                <h3 className="text-2xl font-bold text-theme-text-primary mb-2">Practice Complete!</h3>
+                                <p className="text-theme-text-muted">You successfully completed: <strong className="text-theme-text-primary">{activity.title}</strong></p>
                             </div>
                             
                             <div className="bg-[#121212] border border-[#2a2a2a] p-4 rounded-2xl text-left max-w-sm mx-auto">
-                                <div className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2">Evidence Generated</div>
+                                <div className="text-xs font-bold text-theme-text-disabled uppercase tracking-wider mb-2">Evidence Generated</div>
                                 <div className="flex items-start gap-2 text-sm text-green-400">
                                     <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
                                     <span>Moderate evidence added for <strong>{skill.name}</strong> ({activity.type})</span>
@@ -138,13 +138,13 @@ const SkillPracticeModal = ({ isOpen, onClose, activity, skill }) => {
                             <div className="pt-4 flex gap-3 justify-center">
                                 <button 
                                     onClick={handleReset}
-                                    className="px-6 py-2.5 rounded-xl font-medium text-zinc-300 bg-[#121212] border border-[#2a2a2a] hover:bg-[#1a1a1a] transition-all"
+                                    className="px-6 py-2.5 rounded-xl font-medium text-theme-text-secondary bg-[#121212] border border-[#2a2a2a] hover:bg-[#1a1a1a] transition-all"
                                 >
                                     Close
                                 </button>
                                 <button 
                                     onClick={handleConnectProject}
-                                    className="px-6 py-2.5 rounded-xl font-bold bg-orange-500 text-white hover:bg-orange-600 transition-all flex items-center gap-2"
+                                    className="px-6 py-2.5 rounded-xl font-bold bg-orange-500 text-theme-text-primary hover:bg-orange-600 transition-all flex items-center gap-2"
                                 >
                                     <Briefcase size={16} />
                                     Apply to Project

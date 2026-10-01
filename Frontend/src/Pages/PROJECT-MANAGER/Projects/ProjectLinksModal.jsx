@@ -116,7 +116,7 @@ const ProjectLinksModal = ({ isOpen, onClose, project, myRole, onAddLink, onRemo
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={loading ? null : handleClose}
-                        className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+                        className="fixed inset-0 bg-theme-bg-primary/80 backdrop-blur-sm"
                     />
 
                     {/* Modal Content */}
@@ -130,13 +130,13 @@ const ProjectLinksModal = ({ isOpen, onClose, project, myRole, onAddLink, onRemo
                         {/* Header */}
                         <div className="flex justify-between items-center pb-4 border-b border-[#1f1f1f] mb-5 shrink-0">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-[#000000] border-none flex items-center justify-center text-white">
+                                <div className="w-10 h-10 rounded-xl bg-[#000000] border-none flex items-center justify-center text-theme-text-primary">
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                                     </svg>
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                                    <h3 className="text-lg font-bold text-theme-text-primary flex items-center gap-2">
                                         Project Links
                                         <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#000000] text-neutral-300">
                                             {links.length}
@@ -167,7 +167,7 @@ const ProjectLinksModal = ({ isOpen, onClose, project, myRole, onAddLink, onRemo
                                 <button
                                     onClick={handleClose}
                                     disabled={loading}
-                                    className="text-neutral-500 hover:text-white transition-colors p-1"
+                                    className="text-neutral-500 hover:text-theme-text-primary transition-colors p-1"
                                 >
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -180,12 +180,12 @@ const ProjectLinksModal = ({ isOpen, onClose, project, myRole, onAddLink, onRemo
                         <div className="overflow-y-auto flex-1 pr-1 space-y-4">
                             {isAdding ? (
                                 <form onSubmit={handleSubmit} className="space-y-4 pt-1">
-                                    <div className="text-sm font-bold text-white mb-2">
+                                    <div className="text-sm font-bold text-theme-text-primary mb-2">
                                         {editingIndex !== null ? 'Edit Resource Link' : 'Create a New Resource Link'}
                                     </div>
                                     
                                     {error && (
-                                        <div className="bg-[#000000] rounded-xl p-3 text-xs text-white font-medium flex items-center gap-2 border border-red-500/50">
+                                        <div className="bg-[#000000] rounded-xl p-3 text-xs text-theme-text-primary font-medium flex items-center gap-2 border border-red-500/50">
                                             <svg className="w-4 h-4 shrink-0 fill-current text-red-500" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"/></svg>
                                             {error}
                                         </div>
@@ -210,7 +210,7 @@ const ProjectLinksModal = ({ isOpen, onClose, project, myRole, onAddLink, onRemo
                                                             {cat.icon}
                                                         </div>
                                                         <div className="flex-1 min-w-0">
-                                                            <div className={`text-sm font-bold ${isSelected ? 'text-black' : 'text-white'}`}>{cat.name}</div>
+                                                            <div className={`text-sm font-bold ${isSelected ? 'text-black' : 'text-theme-text-primary'}`}>{cat.name}</div>
                                                             <div className={`text-xs truncate ${isSelected ? 'text-neutral-700' : 'text-neutral-500'}`}>{cat.description}</div>
                                                         </div>
                                                         {isSelected && (
@@ -233,7 +233,7 @@ const ProjectLinksModal = ({ isOpen, onClose, project, myRole, onAddLink, onRemo
                                             value={title}
                                             onChange={(e) => setTitle(e.target.value)}
                                             placeholder="e.g., Pull Request #42, Figma UI Design"
-                                            className="w-full bg-[#000000] border-none rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-white transition-colors"
+                                            className="w-full bg-[#000000] border-none rounded-xl px-4 py-3 text-sm text-theme-text-primary placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-white transition-colors"
                                             required
                                         />
                                     </div>
@@ -249,7 +249,7 @@ const ProjectLinksModal = ({ isOpen, onClose, project, myRole, onAddLink, onRemo
                                                 value={url.replace(/^https?:\/\//i, '')}
                                                 onChange={(e) => setUrl(e.target.value)}
                                                 placeholder="github.com/org/repo/pull/42"
-                                                className="w-full bg-[#000000] border-none rounded-xl pl-20 pr-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-white transition-colors font-mono"
+                                                className="w-full bg-[#000000] border-none rounded-xl pl-20 pr-4 py-3 text-sm text-theme-text-primary placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-white transition-colors font-mono"
                                                 required
                                             />
                                         </div>
@@ -281,7 +281,7 @@ const ProjectLinksModal = ({ isOpen, onClose, project, myRole, onAddLink, onRemo
                                             <div className="w-12 h-12 rounded-full bg-[#0a0a0a] border-none flex items-center justify-center text-neutral-500 mb-3">
                                                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
                                             </div>
-                                            <div className="text-sm font-bold text-white mb-1">No links added yet</div>
+                                            <div className="text-sm font-bold text-theme-text-primary mb-1">No links added yet</div>
                                             <p className="text-xs text-neutral-500 max-w-sm mb-5">
                                                 Attach relevant Pull Requests, design files, screenshot links, or documentation directly here.
                                             </p>
@@ -313,21 +313,21 @@ const ProjectLinksModal = ({ isOpen, onClose, project, myRole, onAddLink, onRemo
                                                                         <button
                                                                             onClick={() => handleEditClick(idx, link)}
                                                                             title="Edit link"
-                                                                            className="text-neutral-500 hover:text-white transition-colors p-1.5 rounded hover:bg-[#222]"
+                                                                            className="text-neutral-500 hover:text-theme-text-primary transition-colors p-1.5 rounded hover:bg-[#222]"
                                                                         >
                                                                             <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83l3.75 3.75z" /></svg>
                                                                         </button>
                                                                         <button
                                                                             onClick={() => onRemoveLink(idx)}
                                                                             title="Remove link"
-                                                                            className="text-neutral-500 hover:text-white transition-colors p-1.5 rounded hover:bg-[#222]"
+                                                                            className="text-neutral-500 hover:text-theme-text-primary transition-colors p-1.5 rounded hover:bg-[#222]"
                                                                         >
                                                                             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                                                                         </button>
                                                                     </div>
                                                                 )}
                                                             </div>
-                                                            <div className="text-base font-bold text-white group-hover:text-white transition-colors flex items-center gap-1.5 mb-1">
+                                                            <div className="text-base font-bold text-theme-text-primary group-hover:text-theme-text-primary transition-colors flex items-center gap-1.5 mb-1">
                                                                 <span className="truncate">{link.title}</span>
                                                             </div>
                                                         </div>
@@ -336,7 +336,7 @@ const ProjectLinksModal = ({ isOpen, onClose, project, myRole, onAddLink, onRemo
                                                             href={link.url}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="mt-3 pt-2.5 border-t border-[#1f1f1f] flex items-center justify-between text-xs font-mono text-neutral-400 hover:text-white transition-colors"
+                                                            className="mt-3 pt-2.5 border-t border-[#1f1f1f] flex items-center justify-between text-xs font-mono text-neutral-400 hover:text-theme-text-primary transition-colors"
                                                         >
                                                             <span className="truncate max-w-[200px]">{link.url.replace(/^https?:\/\//i, '')}</span>
                                                             <svg className="w-3.5 h-3.5 shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>

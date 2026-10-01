@@ -57,12 +57,12 @@ const CustomSelect = ({ value, onChange, children, className, required, id, disa
                 type="button"
                 onClick={() => !disabled && setIsOpen(!isOpen)}
                 disabled={disabled}
-                className={`flex items-center justify-between text-left ${className || 'w-full bg-black border border-white/[0.1] rounded-xl px-4 py-2.5 text-sm text-white'} ${disabled ? 'opacity-50 cursor-not-allowed' : ''} focus:outline-none`}
+                className={`flex items-center justify-between text-left ${className || 'w-full bg-theme-bg-primary border border-white/[0.1] rounded-xl px-4 py-2.5 text-sm text-theme-text-primary'} ${disabled ? 'opacity-50 cursor-not-allowed' : ''} focus:outline-none`}
             >
-                <span className={selectedOption?.disabled ? "text-zinc-500 truncate" : "truncate"}>
+                <span className={selectedOption?.disabled ? "text-theme-text-disabled truncate" : "truncate"}>
                     {selectedOption?.label || '-- Select --'}
                 </span>
-                <ChevronDown className={`w-4 h-4 shrink-0 text-zinc-400 transition-transform duration-200 ml-2 ${isOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-4 h-4 shrink-0 text-theme-text-muted transition-transform duration-200 ml-2 ${isOpen ? 'rotate-180' : ''}`} />
             </button>
 
             <AnimatePresence>
@@ -84,13 +84,13 @@ const CustomSelect = ({ value, onChange, children, className, required, id, disa
                                     disabled={option.disabled}
                                     onClick={() => handleSelect(option)}
                                     className={`w-full text-left px-4 py-2.5 text-sm flex items-center justify-between transition-colors
-                                        ${option.disabled ? 'text-zinc-600 cursor-not-allowed bg-[#050505]' : 'text-zinc-300 hover:text-white hover:bg-white/[0.05] cursor-pointer'}
-                                        ${String(option.value) === String(value) ? 'font-bold text-white bg-white/[0.02]' : ''}
+                                        ${option.disabled ? 'text-zinc-600 cursor-not-allowed bg-[#050505]' : 'text-theme-text-secondary hover:text-theme-text-primary hover:bg-white/[0.05] cursor-pointer'}
+                                        ${String(option.value) === String(value) ? 'font-bold text-theme-text-primary bg-white/[0.02]' : ''}
                                     `}
                                 >
                                     <span className="truncate">{option.label}</span>
                                     {String(option.value) === String(value) && !option.disabled && (
-                                        <Check className="w-4 h-4 shrink-0 text-white" />
+                                        <Check className="w-4 h-4 shrink-0 text-theme-text-primary" />
                                     )}
                                 </button>
                             ))}

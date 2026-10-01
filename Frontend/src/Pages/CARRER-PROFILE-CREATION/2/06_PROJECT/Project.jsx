@@ -22,7 +22,7 @@ const InputField = ({ label, id, value, type = "text", placeholder, onChange }) 
     <div className="flex flex-col gap-1 w-full group">
         <label
             htmlFor={id}
-            className="text-[10px] font-semibold uppercase tracking-widest text-info group-focus-within:text-white transition-colors ml-0.5"
+            className="text-[10px] font-semibold uppercase tracking-widest text-info group-focus-within:text-theme-text-primary transition-colors ml-0.5"
         >
             {label}
         </label>
@@ -38,7 +38,7 @@ const InputField = ({ label, id, value, type = "text", placeholder, onChange }) 
           border border-accent
           rounded-xl
           px-4 py-3
-          text-white
+          text-theme-text-primary
           text-sm sm:text-base
           font-medium
           outline-none
@@ -353,7 +353,7 @@ const Project = ({ data }) => {
 
     return (
         <div className="h-full box-border w-full flex flex-col p-0 pt-3 bg-base-100 overflow-hidden">
-            {globalProfileLoading && <div className='fixed bg-black/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
+            {globalProfileLoading && <div className='fixed bg-theme-bg-primary/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
                 <motion.svg
                     animate={{
                         scale: [2, 1, 1, 1, 2, 2, 1, 1, 1, 2],
@@ -452,7 +452,7 @@ const Project = ({ data }) => {
                         {projects.map((form, index) => (
                             <div key={index} className="bg-base-300 rounded-3xl shadow-inner p-4 md:p-7 mb-6">
                                 <div className="flex items-center justify-between mb-4">
-                                    <h3 className="text-lg font-bold text-white">Project #{index + 1}</h3>
+                                    <h3 className="text-lg font-bold text-theme-text-primary">Project #{index + 1}</h3>
                                     <button
                                         onClick={() => {
                                             const updated = [...projects];
@@ -526,7 +526,7 @@ const Project = ({ data }) => {
           border border-accent
           rounded-xl
           px-4 py-3
-          text-white
+          text-theme-text-primary
           text-sm sm:text-base
           font-medium
           outline-none
@@ -580,7 +580,7 @@ const Project = ({ data }) => {
                         <div className="flex justify-end mt-10">
                             <button
                                 onClick={addProject}
-                                className="px-6 py-2 rounded-full bg-base-300 text-white flex items-center gap-2"
+                                className="px-6 py-2 rounded-full bg-base-300 text-theme-text-primary flex items-center gap-2"
                             ><svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24">
                                     <g fill="none">
                                         <path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"></path>

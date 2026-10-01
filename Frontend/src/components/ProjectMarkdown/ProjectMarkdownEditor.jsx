@@ -6,7 +6,7 @@ const ToolbarButton = ({ icon, label, onClick }) => (
         type="button"
         onClick={onClick}
         title={label}
-        className="p-1.5 text-zinc-400 hover:text-white hover:bg-white/[0.1] rounded transition-colors"
+        className="p-1.5 text-theme-text-muted hover:text-theme-text-primary hover:bg-white/[0.1] rounded transition-colors"
     >
         {icon}
     </button>
@@ -83,21 +83,21 @@ const ProjectMarkdownEditor = ({ value, onChange, placeholder = "Describe the is
                             <button
                                 type="button"
                                 onClick={() => setMode('write')}
-                                className={`px-4 py-2 text-sm font-semibold rounded-t-lg transition-colors ${mode === 'write' ? 'bg-[#0a0a0a] text-white border-t border-x border-white/[0.08] -mb-[1px]' : 'text-zinc-500 hover:text-zinc-300'}`}
+                                className={`px-4 py-2 text-sm font-semibold rounded-t-lg transition-colors ${mode === 'write' ? 'bg-[#0a0a0a] text-theme-text-primary border-t border-x border-white/[0.08] -mb-[1px]' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                             >
                                 Write
                             </button>
                             <button
                                 type="button"
                                 onClick={() => setMode('preview')}
-                                className={`px-4 py-2 text-sm font-semibold rounded-t-lg transition-colors ${mode === 'preview' ? 'bg-[#0a0a0a] text-white border-t border-x border-white/[0.08] -mb-[1px]' : 'text-zinc-500 hover:text-zinc-300'}`}
+                                className={`px-4 py-2 text-sm font-semibold rounded-t-lg transition-colors ${mode === 'preview' ? 'bg-[#0a0a0a] text-theme-text-primary border-t border-x border-white/[0.08] -mb-[1px]' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                             >
                                 Preview
                             </button>
                         </>
                     )}
                     {isDesktop && (
-                        <div className="px-4 py-2 text-sm font-semibold text-white bg-[#0a0a0a] border-t border-x border-white/[0.08] rounded-t-lg -mb-[1px]">
+                        <div className="px-4 py-2 text-sm font-semibold text-theme-text-primary bg-[#0a0a0a] border-t border-x border-white/[0.08] rounded-t-lg -mb-[1px]">
                             Markdown Editor
                         </div>
                     )}
@@ -134,7 +134,7 @@ const ProjectMarkdownEditor = ({ value, onChange, placeholder = "Describe the is
                             value={value}
                             onChange={(e) => onChange(e.target.value)}
                             placeholder={placeholder}
-                            className="w-full flex-1 min-h-[250px] p-4 bg-transparent text-white text-sm font-mono leading-relaxed focus:outline-none resize-y"
+                            className="w-full flex-1 min-h-[250px] p-4 bg-transparent text-theme-text-primary text-sm font-mono leading-relaxed focus:outline-none resize-y"
                             spellCheck="false"
                         />
                     </div>
@@ -147,13 +147,13 @@ const ProjectMarkdownEditor = ({ value, onChange, placeholder = "Describe the is
             </div>
 
             {/* Footer / Metadata */}
-            <div className="bg-[#000000] border-t border-white/[0.08] px-4 py-2 flex justify-between items-center text-xs text-zinc-500 font-medium">
+            <div className="bg-[#000000] border-t border-white/[0.08] px-4 py-2 flex justify-between items-center text-xs text-theme-text-disabled font-medium">
                 <div className="flex gap-4">
                     <span>{charCount} characters</span>
                     <span>{wordCount} words</span>
                 </div>
                 <div>
-                    Styling with <a href="https://guides.github.com/features/mastering-markdown/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Markdown</a> is supported
+                    Styling with <a href="https://guides.github.com/features/mastering-markdown/" target="_blank" rel="noopener noreferrer" className="hover:text-theme-text-primary transition-colors">Markdown</a> is supported
                 </div>
             </div>
         </div>

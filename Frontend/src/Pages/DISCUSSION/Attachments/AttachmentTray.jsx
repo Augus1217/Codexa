@@ -8,7 +8,7 @@ const getFileIcon = (file) => {
     if (file.type.startsWith('audio/')) return <Music size={20} className="text-yellow-400" />;
     if (file.type.includes('pdf') || file.type.includes('document') || file.type.includes('text')) 
         return <FileText size={20} className="text-emerald-400" />;
-    return <File size={20} className="text-zinc-400" />;
+    return <File size={20} className="text-theme-text-muted" />;
 };
 
 const formatSize = (bytes) => {
@@ -31,18 +31,18 @@ const AttachmentTray = ({ pendingFiles, onRemoveFile }) => {
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.8 }}
                         key={fileObj.id || idx}
-                        className="relative flex-shrink-0 w-48 h-16 bg-[#2a2a2a] rounded-xl flex items-center p-2 gap-3 border border-white/10 group"
+                        className="relative flex-shrink-0 w-48 h-16 bg-[#2a2a2a] rounded-xl flex items-center p-2 gap-3 border border-theme-border-primary/10 group"
                     >
                         {/* Remove Button */}
                         <button
                             onClick={() => onRemoveFile(fileObj.id)}
-                            className="absolute -top-2 -right-2 bg-red-500 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:scale-110"
+                            className="absolute -top-2 -right-2 bg-red-500 text-theme-text-primary p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:scale-110"
                         >
                             <X size={12} strokeWidth={3} />
                         </button>
 
                         {/* Icon */}
-                        <div className="w-10 h-10 rounded-lg bg-black/40 flex items-center justify-center flex-shrink-0">
+                        <div className="w-10 h-10 rounded-lg bg-theme-bg-primary/40 flex items-center justify-center flex-shrink-0">
                             {fileObj.previewUrl && fileObj.file.type.startsWith('image/') ? (
                                 <img src={fileObj.previewUrl} alt="preview" className="w-full h-full object-cover rounded-lg" />
                             ) : (
@@ -52,17 +52,17 @@ const AttachmentTray = ({ pendingFiles, onRemoveFile }) => {
 
                         {/* Details */}
                         <div className="flex flex-col flex-1 overflow-hidden">
-                            <span className="text-xs text-white font-medium truncate">
+                            <span className="text-xs text-theme-text-primary font-medium truncate">
                                 {fileObj.file.name}
                             </span>
-                            <span className="text-[10px] text-zinc-400 font-mono">
+                            <span className="text-[10px] text-theme-text-muted font-mono">
                                 {formatSize(fileObj.file.size)}
                             </span>
                         </div>
 
                         {/* Progress Overlay */}
                         {fileObj.status === 'UPLOADING' && (
-                            <div className="absolute inset-0 bg-black/60 rounded-xl flex items-center justify-center backdrop-blur-[1px]">
+                            <div className="absolute inset-0 bg-theme-bg-primary/60 rounded-xl flex items-center justify-center backdrop-blur-[1px]">
                                 <Loader2 size={24} className="text-blue-500 animate-spin" />
                             </div>
                         )}

@@ -72,7 +72,7 @@ export default function CodeBlock({ rawCode, language = "code", filename = null 
     return (
         <div className="my-3.5 rounded-2xl overflow-hidden bg-[#111116]/90 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.4)] font-mono text-xs sm:text-[13px] group/code transition-all duration-200">
             {/* Code Block Header */}
-            <div className="flex items-center justify-between px-3.5 py-2 bg-[#17171e]/80 text-zinc-400 select-none">
+            <div className="flex items-center justify-between px-3.5 py-2 bg-[#17171e]/80 text-theme-text-muted select-none">
                 <div className="flex items-center gap-2 min-w-0">
                     {detectedFilename ? (
                         <div className="flex items-center gap-1.5 text-zinc-200 font-sans text-xs font-medium truncate">
@@ -85,7 +85,7 @@ export default function CodeBlock({ rawCode, language = "code", filename = null 
                             <span>{cleanLang || "CODE"}</span>
                         </div>
                     )}
-                    <span className="text-[10px] text-zinc-500 hidden sm:inline px-1.5 py-0.5 rounded bg-white/[0.04]">
+                    <span className="text-[10px] text-theme-text-disabled hidden sm:inline px-1.5 py-0.5 rounded bg-white/[0.04]">
                         {lineCount} {lineCount === 1 ? "line" : "lines"}
                     </span>
                 </div>
@@ -93,7 +93,7 @@ export default function CodeBlock({ rawCode, language = "code", filename = null 
                 <div className="flex items-center gap-1.5">
                     <button
                         onClick={handleCopy}
-                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/10 text-zinc-300 hover:text-white transition-all text-xs font-medium cursor-pointer"
+                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/10 text-theme-text-secondary hover:text-theme-text-primary transition-all text-xs font-medium cursor-pointer"
                         title="Copy code"
                     >
                         {copied ? (
@@ -103,7 +103,7 @@ export default function CodeBlock({ rawCode, language = "code", filename = null 
                             </>
                         ) : (
                             <>
-                                <Copy className="w-3.5 h-3.5 text-zinc-400" />
+                                <Copy className="w-3.5 h-3.5 text-theme-text-muted" />
                                 <span>Copy</span>
                             </>
                         )}
@@ -147,7 +147,7 @@ export default function CodeBlock({ rawCode, language = "code", filename = null 
                     <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-[#111116] via-[#111116]/90 to-transparent flex items-end justify-center pb-2">
                         <button
                             onClick={() => setIsExpanded(true)}
-                            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 hover:text-white text-xs font-semibold shadow-lg backdrop-blur-md transition-all cursor-pointer"
+                            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 hover:text-theme-text-primary text-xs font-semibold shadow-lg backdrop-blur-md transition-all cursor-pointer"
                         >
                             <ChevronDown className="w-3.5 h-3.5" />
                             <span>Expand {lineCount - 25} more lines</span>
@@ -161,7 +161,7 @@ export default function CodeBlock({ rawCode, language = "code", filename = null 
                 <div className="flex justify-center py-1.5 bg-[#14141a]">
                     <button
                         onClick={() => setIsExpanded(false)}
-                        className="flex items-center gap-1 text-[11px] text-zinc-400 hover:text-purple-300 transition-colors font-medium cursor-pointer"
+                        className="flex items-center gap-1 text-[11px] text-theme-text-muted hover:text-purple-300 transition-colors font-medium cursor-pointer"
                     >
                         <ChevronUp className="w-3.5 h-3.5" />
                         <span>Collapse code</span>

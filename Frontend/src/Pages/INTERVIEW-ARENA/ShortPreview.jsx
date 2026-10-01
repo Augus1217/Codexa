@@ -21,7 +21,7 @@ const ShortPreview = () => {
                         border-[#212121]
                         rounded-3xl
                         p-4 md:p-6
-                        shadow-2xl text-white
+                        shadow-2xl text-theme-text-primary
   ">
 
                 <div className="flex justify-between items-center mb-5">

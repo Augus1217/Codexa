@@ -32,13 +32,13 @@ const AssignmentSplitChart = ({ teamId }) => {
     };
 
     return (
-        <div className="bg-[#121215] border border-white/10 rounded-2xl p-4 md:p-6 flex flex-col h-[380px] transition-all hover:border-white/20">
+        <div className="bg-[#121215] border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 flex flex-col h-[380px] transition-all hover:border-white/20">
             <div className="mb-6">
-                <h3 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                <h3 className="text-lg font-bold text-theme-text-primary tracking-tight flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#534AB7]"></span>
                     Initiative vs. Delegation Split
                 </h3>
-                <p className="text-xs text-zinc-400 mt-0.5">Comparison of self-claimed tasks versus leader-assigned tasks</p>
+                <p className="text-xs text-theme-text-muted mt-0.5">Comparison of self-claimed tasks versus leader-assigned tasks</p>
             </div>
 
             <div className="flex-1 w-full min-h-0">
@@ -52,11 +52,11 @@ const AssignmentSplitChart = ({ teamId }) => {
                     </div>
                 ) : data.length === 0 ? (
                     <div className="w-full h-full flex flex-col items-center justify-center text-center p-4">
-                        <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-500 mb-2">
+                        <div className="w-10 h-10 rounded-full bg-theme-border-primary/5 border border-theme-border-primary/10 flex items-center justify-center text-theme-text-disabled mb-2">
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
                         </div>
-                        <p className="text-sm font-semibold text-zinc-300">No assignment breakdown available</p>
-                        <p className="text-xs text-zinc-500 mt-1">Claim or assign issues to observe member initiative distributions.</p>
+                        <p className="text-sm font-semibold text-theme-text-secondary">No assignment breakdown available</p>
+                        <p className="text-xs text-theme-text-disabled mt-1">Claim or assign issues to observe member initiative distributions.</p>
                     </div>
                 ) : (
                     <ResponsiveContainer width="100%" height="100%">

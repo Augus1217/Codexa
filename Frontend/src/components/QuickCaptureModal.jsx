@@ -168,19 +168,19 @@ const QuickCaptureModal = ({ open, onClose }) => {
 
   return (
     <div 
-      className="fixed inset-0 z-[999] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-[999] flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-sm p-4"
       onKeyDown={handleKeyDown}
     >
-      <div className="w-full max-w-lg bg-[#0A0A0A] border border-zinc-900 rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+      <div className="w-full max-w-lg bg-[#0A0A0A] border border-theme-border-subtle rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="px-4 py-3 border-b border-zinc-900/60 bg-black flex items-center justify-between">
-          <div className="flex items-center gap-2 text-white">
+        <div className="px-4 py-3 border-b border-theme-border-subtle/60 bg-theme-bg-primary flex items-center justify-between">
+          <div className="flex items-center gap-2 text-theme-text-primary">
             <Sparkles size={14} className="text-yellow-500 animate-pulse" />
             <span className="text-sm font-semibold tracking-tight">Quick Capture Note</span>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-zinc-500 hover:text-white hover:bg-zinc-900 transition"
+            className="p-1 rounded-lg text-theme-text-disabled hover:text-theme-text-primary hover:bg-theme-bg-elevated transition"
           >
             <X size={15} />
           </button>
@@ -202,13 +202,13 @@ const QuickCaptureModal = ({ open, onClose }) => {
               {/* Template & Project Metadata */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1 text-left">
-                  <label className="text-[9px] uppercase tracking-wider text-zinc-500 font-semibold">
+                  <label className="text-[9px] uppercase tracking-wider text-theme-text-disabled font-semibold">
                     Template Type
                   </label>
                   <CustomSelect
                     value={selectedTemplate}
                     onChange={(e) => setSelectedTemplate(e.target.value)}
-                    className="w-full bg-[#121212] border border-zinc-900 rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-zinc-800"
+                    className="w-full bg-[#121212] border border-theme-border-subtle rounded-lg px-2.5 py-1.5 text-xs text-theme-text-secondary focus:outline-none focus:border-theme-border-subtle"
                   >
                     <option value="blank">Blank Note</option>
                     <option value="diary">Developer Diary</option>
@@ -220,13 +220,13 @@ const QuickCaptureModal = ({ open, onClose }) => {
                 </div>
 
                 <div className="space-y-1 text-left">
-                  <label className="text-[9px] uppercase tracking-wider text-zinc-500 font-semibold">
+                  <label className="text-[9px] uppercase tracking-wider text-theme-text-disabled font-semibold">
                     Scope Project
                   </label>
                   <CustomSelect
                     value={selectedProjectId}
                     onChange={(e) => setSelectedProjectId(e.target.value)}
-                    className="w-full bg-[#121212] border border-zinc-900 rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-zinc-800"
+                    className="w-full bg-[#121212] border border-theme-border-subtle rounded-lg px-2.5 py-1.5 text-xs text-theme-text-secondary focus:outline-none focus:border-theme-border-subtle"
                   >
                     <option value="">Personal (Unsorted)</option>
                     {projects.map((proj) => (
@@ -240,7 +240,7 @@ const QuickCaptureModal = ({ open, onClose }) => {
 
               {/* Title Field */}
               <div className="space-y-1 text-left">
-                <label className="text-[9px] uppercase tracking-wider text-zinc-500 font-semibold">
+                <label className="text-[9px] uppercase tracking-wider text-theme-text-disabled font-semibold">
                   Note Title
                 </label>
                 <input
@@ -248,31 +248,31 @@ const QuickCaptureModal = ({ open, onClose }) => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. WebSocket Authentication Fix"
-                  className="w-full bg-[#121212] border border-zinc-900 rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-700 focus:outline-none focus:border-zinc-800"
+                  className="w-full bg-[#121212] border border-theme-border-subtle rounded-lg px-3 py-2 text-xs text-theme-text-primary placeholder-zinc-700 focus:outline-none focus:border-theme-border-subtle"
                   autoFocus
                 />
               </div>
 
               {/* Description/Content Field */}
               <div className="space-y-1 text-left">
-                <label className="text-[9px] uppercase tracking-wider text-zinc-500 font-semibold">
+                <label className="text-[9px] uppercase tracking-wider text-theme-text-disabled font-semibold">
                   Quick Thoughts / Code
                 </label>
                 <textarea
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                   placeholder="Write details or copy-paste logs here..."
-                  className="w-full h-28 bg-[#121212] border border-zinc-900 rounded-lg p-3 text-xs text-white placeholder-zinc-700 focus:outline-none focus:border-zinc-800 resize-none font-mono"
+                  className="w-full h-28 bg-[#121212] border border-theme-border-subtle rounded-lg p-3 text-xs text-theme-text-primary placeholder-zinc-700 focus:outline-none focus:border-theme-border-subtle resize-none font-mono"
                 />
               </div>
 
               {/* Footer Buttons */}
-              <div className="flex items-center justify-between text-[10px] text-zinc-600 border-t border-zinc-900/60 pt-3 mt-1">
-                <span>Press <kbd className="bg-zinc-900 px-1 py-0.5 rounded text-zinc-500 font-mono">⌘ ↵</kbd> to save</span>
+              <div className="flex items-center justify-between text-[10px] text-zinc-600 border-t border-theme-border-subtle/60 pt-3 mt-1">
+                <span>Press <kbd className="bg-theme-bg-elevated px-1 py-0.5 rounded text-theme-text-disabled font-mono">⌘ ↵</kbd> to save</span>
                 <div className="flex gap-2">
                   <button
                     onClick={onClose}
-                    className="px-3 py-1.5 bg-transparent border border-zinc-900 text-zinc-400 hover:text-white rounded-md transition"
+                    className="px-3 py-1.5 bg-transparent border border-theme-border-subtle text-theme-text-muted hover:text-theme-text-primary rounded-md transition"
                   >
                     Cancel
                   </button>

@@ -80,38 +80,38 @@ const EnvironmentCard = ({ environment, onClick }) => {
                     </div>
                 </div>
                 
-                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-400 transition-all duration-300">
+                <h3 className="text-xl font-bold text-theme-text-primary mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-400 transition-all duration-300">
                     {environment.name}
                 </h3>
                 
-                <p className="text-sm text-zinc-500 line-clamp-2 h-10 mb-6">
+                <p className="text-sm text-theme-text-disabled line-clamp-2 h-10 mb-6">
                     {environment.description || 'No description provided.'}
                 </p>
                 
                 <div className="grid grid-cols-2 gap-4 mb-6">
-                    <div className="bg-white/5 rounded-xl p-3 flex flex-col gap-1">
-                        <div className="flex items-center gap-1.5 text-zinc-400">
+                    <div className="bg-theme-border-primary/5 rounded-xl p-3 flex flex-col gap-1">
+                        <div className="flex items-center gap-1.5 text-theme-text-muted">
                             <Key className="w-3.5 h-3.5" />
                             <span className="text-xs font-semibold">Variables</span>
                         </div>
-                        <span className="text-lg font-bold text-white">{environment.secretCount || 0}</span>
+                        <span className="text-lg font-bold text-theme-text-primary">{environment.secretCount || 0}</span>
                     </div>
-                    <div className="bg-white/5 rounded-xl p-3 flex flex-col gap-1">
-                        <div className="flex items-center gap-1.5 text-zinc-400">
+                    <div className="bg-theme-border-primary/5 rounded-xl p-3 flex flex-col gap-1">
+                        <div className="flex items-center gap-1.5 text-theme-text-muted">
                             <Users className="w-3.5 h-3.5" />
                             <span className="text-xs font-semibold">Members</span>
                         </div>
-                        <span className="text-lg font-bold text-white">{environment.memberCount || 0}</span>
+                        <span className="text-lg font-bold text-theme-text-primary">{environment.memberCount || 0}</span>
                     </div>
                 </div>
                 
                 <div className="flex items-center justify-between pt-4 border-t border-white/5">
-                    <span className="text-xs text-zinc-500">
+                    <span className="text-xs text-theme-text-disabled">
                         Updated {formatDistanceToNow(new Date(environment.updatedAt))}
                     </span>
                     
                     {hasReadAccess ? (
-                        <div className="flex items-center gap-1 text-sm font-bold text-zinc-400 group-hover:text-white transition-colors">
+                        <div className="flex items-center gap-1 text-sm font-bold text-theme-text-muted group-hover:text-theme-text-primary transition-colors">
                             Open <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                         </div>
                     ) : (

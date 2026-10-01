@@ -38,7 +38,7 @@ const ClipTab = ({ replyHandeler }) => {
             {buttons.map((item, idx) => (
                 <button
                     key={idx}
-                    className="flex items-center gap-2 w-full rounded-3xl px-3 py-2 text-white hover:bg-white/20 transition-all duration-200"
+                    className="flex items-center gap-2 w-full rounded-3xl px-3 py-2 text-theme-text-primary hover:bg-white/20 transition-all duration-200"
                 >
                     <span className="text-sm">{item.icon}</span>
                     <span className="text-sm font-medium">{item.title}</span>

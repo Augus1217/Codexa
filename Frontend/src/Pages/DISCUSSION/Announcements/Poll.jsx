@@ -43,7 +43,7 @@ const Poll = ({ announcementId, teamId, poll, pollData, onVoted }) => {
   return (
     <div className="w-full bg-[#121212] rounded-xl border border-white/5 p-4">
       <div className="flex items-center justify-between mb-4">
-        <h4 className="text-sm font-bold text-white leading-tight pr-4">
+        <h4 className="text-sm font-bold text-theme-text-primary leading-tight pr-4">
           {poll.question}
         </h4>
         {isClosed && (
@@ -66,8 +66,8 @@ const Poll = ({ announcementId, teamId, poll, pollData, onVoted }) => {
               onClick={() => handleToggleOption(opt._id)}
               className={`relative overflow-hidden rounded-xl border transition-all ${
                 hasVoted || isClosed 
-                  ? 'cursor-default border-white/5 bg-white/5' 
-                  : `cursor-pointer hover:border-white/20 ${isSelected ? 'border-white/30 bg-white/10' : 'border-white/5 bg-black/20'}`
+                  ? 'cursor-default border-white/5 bg-theme-border-primary/5' 
+                  : `cursor-pointer hover:border-white/20 ${isSelected ? 'border-white/30 bg-white/10' : 'border-white/5 bg-theme-bg-primary/20'}`
               }`}
             >
               {/* Progress bar background for results */}
@@ -90,11 +90,11 @@ const Poll = ({ announcementId, teamId, poll, pollData, onVoted }) => {
                       isSelected ? 'border-white bg-white' : 'border-zinc-600'
                     }`}>
                       {isSelected && (
-                        <div className={`w-2 h-2 bg-black ${poll.multipleChoice ? 'rounded-sm' : 'rounded-full'}`} />
+                        <div className={`w-2 h-2 bg-theme-bg-primary ${poll.multipleChoice ? 'rounded-sm' : 'rounded-full'}`} />
                       )}
                     </div>
                   )}
-                  <span className={`text-sm font-medium ${isUserVote ? 'text-white' : 'text-zinc-300'}`}>
+                  <span className={`text-sm font-medium ${isUserVote ? 'text-theme-text-primary' : 'text-theme-text-secondary'}`}>
                     {opt.text}
                   </span>
                 </div>
@@ -102,10 +102,10 @@ const Poll = ({ announcementId, teamId, poll, pollData, onVoted }) => {
                 {/* Result percentages */}
                 {(hasVoted || isClosed) && (
                   <div className="flex flex-col items-end pl-2">
-                    <span className={`text-sm font-bold ${isUserVote ? 'text-info' : 'text-zinc-400'}`}>
+                    <span className={`text-sm font-bold ${isUserVote ? 'text-info' : 'text-theme-text-muted'}`}>
                       {percentage}%
                     </span>
-                    <span className="text-[10px] text-zinc-500 font-medium">
+                    <span className="text-[10px] text-theme-text-disabled font-medium">
                       {voteCount} votes
                     </span>
                   </div>
@@ -117,7 +117,7 @@ const Poll = ({ announcementId, teamId, poll, pollData, onVoted }) => {
       </div>
 
       <div className="mt-4 flex items-center justify-between">
-        <span className="text-xs text-zinc-500 font-medium">
+        <span className="text-xs text-theme-text-disabled font-medium">
           {totalVotes} {totalVotes === 1 ? 'vote' : 'votes'}
           {poll.multipleChoice && !(hasVoted || isClosed) && ' • Select multiple'}
         </span>

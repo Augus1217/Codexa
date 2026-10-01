@@ -34,7 +34,7 @@ const GeneratingContractView = ({ status, stalled, handleForceRegenerate }) => {
                 <div className="absolute inset-0 border-t-2 border-r-2 border-emerald-500/30 rounded-full animate-[spin_3s_linear_infinite]" />
                 <div className="absolute inset-2 border-b-2 border-l-2 border-cyan-500/30 rounded-full animate-[spin_2s_linear_infinite_reverse]" />
                 <div className="absolute inset-4 border-t-2 border-l-2 border-teal-500/30 rounded-full animate-[spin_4s_linear_infinite]" />
-                <div className="w-10 h-10 bg-zinc-900 rounded-full flex items-center justify-center shadow-lg border border-white/5 relative z-10">
+                <div className="w-10 h-10 bg-theme-bg-elevated rounded-full flex items-center justify-center shadow-lg border border-white/5 relative z-10">
                     <Activity className="w-5 h-5 text-emerald-400 animate-pulse" />
                 </div>
             </div>
@@ -56,7 +56,7 @@ const GeneratingContractView = ({ status, stalled, handleForceRegenerate }) => {
                             className="flex flex-col items-center justify-center gap-3"
                         >
                             <CurrentIcon className="w-6 h-6 text-emerald-500/70" />
-                            <p className="text-base font-medium text-zinc-300 w-[500px] max-w-full">
+                            <p className="text-base font-medium text-theme-text-secondary w-[500px] max-w-full">
                                 {GENERATING_MESSAGES[msgIndex].text}
                             </p>
                         </motion.div>
@@ -75,7 +75,7 @@ const GeneratingContractView = ({ status, stalled, handleForceRegenerate }) => {
                 ))}
             </div>
 
-            <p className="text-xs text-zinc-500 mt-2">This is handled securely in the background. You may close this page.</p>
+            <p className="text-xs text-theme-text-disabled mt-2">This is handled securely in the background. You may close this page.</p>
 
             {stalled && (
                 <button 
@@ -340,8 +340,8 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
 
   if (loading && !contract) {
     return (
-      <div className="flex flex-col items-center justify-center py-12 text-zinc-400">
-        <Loader2 className="w-6 h-6 animate-spin mb-4 text-zinc-500" />
+      <div className="flex flex-col items-center justify-center py-12 text-theme-text-muted">
+        <Loader2 className="w-6 h-6 animate-spin mb-4 text-theme-text-disabled" />
         <p className="text-sm">Retrieving Verification Contract...</p>
       </div>
     );
@@ -349,9 +349,9 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
 
   if (notIssued || (!contract && myRole !== 'admin' && myRole !== 'leader')) {
     return (
-      <div className="bg-zinc-900/50 rounded-xl p-8 border border-zinc-800/50 flex flex-col items-center text-center">
+      <div className="bg-theme-bg-elevated/50 rounded-xl p-8 border border-theme-border-subtle/50 flex flex-col items-center text-center">
         <h3 className="text-lg font-medium text-zinc-200 mb-2">Verification Contract Not Issued</h3>
-        <p className="text-sm text-zinc-400 max-w-md">
+        <p className="text-sm text-theme-text-muted max-w-md">
           The verification contract for this issue has not been issued or approved yet.
         </p>
       </div>
@@ -360,23 +360,23 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
 
   if (!contract) {
     return (
-      <div className="bg-zinc-900/50 rounded-xl p-8 border border-zinc-800/50 flex flex-col items-center text-center">
+      <div className="bg-theme-bg-elevated/50 rounded-xl p-8 border border-theme-border-subtle/50 flex flex-col items-center text-center">
         <h3 className="text-lg font-medium text-zinc-200 mb-2">No Verification Contract</h3>
-        <p className="text-sm text-zinc-400 max-w-md mb-6">
+        <p className="text-sm text-theme-text-muted max-w-md mb-6">
           A verification contract defines exactly what must be true for this issue to be considered complete.
         </p>
         <div className="flex gap-4">
           <button
             onClick={handleGenerate}
             disabled={loading || generationState !== null}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${loading || generationState !== null ? 'bg-[#0a0a0a] text-zinc-500 cursor-not-allowed' : 'bg-white text-black hover:bg-zinc-200'}`}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${loading || generationState !== null ? 'bg-[#0a0a0a] text-theme-text-disabled cursor-not-allowed' : 'bg-white text-black hover:bg-zinc-200'}`}
           >
             {loading || generationState !== null ? "Generating..." : "Generate with AI"}
           </button>
           <button
             onClick={handleCreateManual}
             disabled={loading}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${loading ? 'bg-[#0a0a0a] text-zinc-500 cursor-not-allowed border-none' : 'bg-[#0a0a0a] text-white hover:bg-zinc-800 border-none'}`}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${loading ? 'bg-[#0a0a0a] text-theme-text-disabled cursor-not-allowed border-none' : 'bg-[#0a0a0a] text-theme-text-primary hover:bg-theme-bg-overlay border-none'}`}
           >
             Create Blank Contract
           </button>
@@ -420,33 +420,33 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
   } = contract;
 
   return (
-    <div className="bg-[#0D0D0E] rounded-xl overflow-hidden border border-zinc-800 relative">
+    <div className="bg-[#0D0D0E] rounded-xl overflow-hidden border border-theme-border-subtle relative">
       {loading && contract && (
         <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#0D0D0E]/60 backdrop-blur-md rounded-xl">
           <Loader2 className="w-8 h-8 animate-spin text-emerald-500 mb-3" />
-          <p className="text-sm font-medium text-white">Generating new Verification Contract...</p>
+          <p className="text-sm font-medium text-theme-text-primary">Generating new Verification Contract...</p>
         </div>
       )}
       
       <div className={`transition-all duration-500 ${loading ? 'blur-sm opacity-50 pointer-events-none grayscale-[50%]' : ''}`}>
       {/* Header */}
-      <div className="p-4 md:p-6 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-start justify-between gap-4 bg-zinc-900/20">
+      <div className="p-4 md:p-6 border-b border-theme-border-subtle flex flex-col sm:flex-row sm:items-start justify-between gap-4 bg-theme-bg-elevated/20">
         <div className="flex-1 min-w-0 pr-0 sm:pr-4">
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <h2 className="text-lg font-medium text-zinc-100 truncate">Verification Contract</h2>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-zinc-800 text-zinc-300">
+              <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-theme-bg-overlay text-theme-text-secondary">
                 v{version}
               </span>
               <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
                 status === 'ACTIVE' || status === 'APPROVED' ? 'bg-emerald-500/10 text-emerald-400' :
-                status === 'DRAFT' ? 'bg-amber-500/10 text-amber-400' : 'bg-zinc-800 text-zinc-400'
+                status === 'DRAFT' ? 'bg-amber-500/10 text-amber-400' : 'bg-theme-bg-overlay text-theme-text-muted'
               }`}>
                 {status.replace('_', ' ')}
               </span>
             </div>
           </div>
-          <p className="text-sm text-zinc-500 line-clamp-2">
+          <p className="text-sm text-theme-text-disabled line-clamp-2">
             {summary || "Defines the exact requirements and evidence needed to verify this issue."}
           </p>
         </div>
@@ -454,11 +454,11 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
         <div className="flex gap-6 items-end shrink-0 pt-2 sm:pt-0">
           <div className="flex flex-col items-end">
             <div className="text-3xl font-light text-zinc-100 mb-1">{confidence || 0}%</div>
-            <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Confidence</div>
+            <div className="text-[10px] text-theme-text-disabled uppercase tracking-wider">Confidence</div>
           </div>
           <div className="flex flex-col items-end">
             <div className="text-3xl font-light text-zinc-100 mb-1">{readinessScore || 0}%</div>
-            <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Readiness</div>
+            <div className="text-[10px] text-theme-text-disabled uppercase tracking-wider">Readiness</div>
           </div>
         </div>
       </div>
@@ -473,7 +473,7 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
             </div>
             <ul className="space-y-2">
               {ambiguities.map((amb, idx) => (
-                <li key={idx} className="text-sm text-zinc-300 flex items-start gap-2">
+                <li key={idx} className="text-sm text-theme-text-secondary flex items-start gap-2">
                   <span className="text-amber-500/50 mt-1">•</span>
                   <span>{amb}</span>
                 </li>
@@ -485,10 +485,10 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
         {/* Preconditions */}
         {preconditions && preconditions.length > 0 && (
           <section>
-            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-4">Preconditions</h3>
+            <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider mb-4">Preconditions</h3>
             <ul className="list-disc list-inside space-y-1">
               {preconditions.map((pc, idx) => (
-                <li key={idx} className="text-sm text-zinc-300">{pc}</li>
+                <li key={idx} className="text-sm text-theme-text-secondary">{pc}</li>
               ))}
             </ul>
           </section>
@@ -514,7 +514,7 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
                   AI Recommended Plan
                 </h3>
               </div>
-              <div className="text-xs px-3 py-1 bg-[#18181b] rounded-full border border-zinc-800 text-zinc-400 font-medium shadow-inner">
+              <div className="text-xs px-3 py-1 bg-[#18181b] rounded-full border border-theme-border-subtle text-theme-text-muted font-medium shadow-inner">
                 {subtasks.length} Subtask{subtasks.length !== 1 && 's'}
               </div>
             </div>
@@ -523,17 +523,17 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
               <div className="mb-8 flex flex-col gap-4">
                   <div className="flex justify-between items-end mb-2">
                       <div>
-                          <p className="text-xs text-zinc-500 uppercase tracking-widest font-bold mb-1 flex items-center gap-1.5">
+                          <p className="text-xs text-theme-text-disabled uppercase tracking-widest font-bold mb-1 flex items-center gap-1.5">
                             <Clock className="w-3.5 h-3.5" /> Estimated Total Effort
                           </p>
-                          <p className="text-4xl font-light text-white tracking-tight">
+                          <p className="text-4xl font-light text-theme-text-primary tracking-tight">
                             {totalEstimatedMinutes ? (totalEstimatedMinutes / 60).toFixed(1) : 0}<span className="text-emerald-500 text-3xl font-normal ml-1">h</span>
                           </p>
                       </div>
                   </div>
                   
                   {/* Visual Timeline Bar */}
-                  <div className="h-2 w-full bg-zinc-900 rounded-full overflow-hidden flex gap-[2px] p-[1px]">
+                  <div className="h-2 w-full bg-theme-bg-elevated rounded-full overflow-hidden flex gap-[2px] p-[1px]">
                      {subtasks.map((task, i) => {
                          const pct = totalEstimatedMinutes ? ((task.estimatedMinutes || 0) / totalEstimatedMinutes) * 100 : 0;
                          if (pct === 0) return null;
@@ -559,7 +559,7 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3, delay: 0.1 * idx }}
                     key={idx} 
-                    className="group flex flex-col h-full bg-[#121214] border border-zinc-800/80 rounded-xl p-5 hover:border-emerald-500/30 hover:shadow-[0_0_30px_rgba(16,185,129,0.05)] hover:-translate-y-0.5 transition-all duration-300"
+                    className="group flex flex-col h-full bg-[#121214] border border-theme-border-subtle/80 rounded-xl p-5 hover:border-emerald-500/30 hover:shadow-[0_0_30px_rgba(16,185,129,0.05)] hover:-translate-y-0.5 transition-all duration-300"
                   >
                     <div className="flex gap-4 h-full">
                       <div className="font-mono text-sm text-zinc-600 font-medium mt-0.5 group-hover:text-emerald-500/50 transition-colors">
@@ -582,13 +582,13 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
                           </div>
                         </div>
                         {task.description && (
-                          <p className="text-sm text-zinc-400 leading-relaxed mb-5">{task.description}</p>
+                          <p className="text-sm text-theme-text-muted leading-relaxed mb-5">{task.description}</p>
                         )}
                         
-                        <div className="flex flex-wrap gap-6 text-xs bg-[#09090b] p-3 rounded-lg border border-zinc-800/50 mt-auto">
+                        <div className="flex flex-wrap gap-6 text-xs bg-[#09090b] p-3 rounded-lg border border-theme-border-subtle/50 mt-auto">
                           <div className="flex items-center gap-2">
-                              <div className="p-1.5 bg-zinc-800 rounded">
-                                <Clock className="w-3.5 h-3.5 text-zinc-400" />
+                              <div className="p-1.5 bg-theme-bg-overlay rounded">
+                                <Clock className="w-3.5 h-3.5 text-theme-text-muted" />
                               </div>
                               <div className="flex flex-col">
                                 <span className="text-zinc-600 text-[10px] uppercase font-bold tracking-wider">Effort</span>
@@ -604,12 +604,12 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
                           </div>
                           {task.affectedAreas && task.affectedAreas.length > 0 && (
                             <div className="flex items-center gap-2">
-                                <div className="p-1.5 bg-zinc-800 rounded">
-                                  <Network className="w-3.5 h-3.5 text-zinc-400" />
+                                <div className="p-1.5 bg-theme-bg-overlay rounded">
+                                  <Network className="w-3.5 h-3.5 text-theme-text-muted" />
                                 </div>
                                 <div className="flex flex-col">
                                   <span className="text-zinc-600 text-[10px] uppercase font-bold tracking-wider">Affected Areas</span>
-                                  <span className="text-zinc-400 font-mono text-[11px] truncate mt-0.5 max-w-[200px]">{task.affectedAreas.join(', ')}</span>
+                                  <span className="text-theme-text-muted font-mono text-[11px] truncate mt-0.5 max-w-[200px]">{task.affectedAreas.join(', ')}</span>
                                 </div>
                             </div>
                           )}
@@ -638,8 +638,8 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
                     </div>
                     {directive.category && (
                       <div className="mt-2 text-xs">
-                        <span className="text-zinc-500 block mb-1">Category</span>
-                        <span className="text-zinc-300 capitalize">{directive.category}</span>
+                        <span className="text-theme-text-disabled block mb-1">Category</span>
+                        <span className="text-theme-text-secondary capitalize">{directive.category}</span>
                       </div>
                     )}
                   </div>
@@ -651,10 +651,10 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
           {/* Checkpoints (What Must Be True) */}
           {checkpoints && checkpoints.length > 0 && (
             <section>
-              <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-4">What Must Be True</h3>
+              <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider mb-4">What Must Be True</h3>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {checkpoints.map((chk, idx) => (
-                  <div key={idx} className="bg-zinc-900/50 rounded-lg p-4 border border-zinc-800/50 transition-all hover:bg-zinc-900">
+                  <div key={idx} className="bg-theme-bg-elevated/50 rounded-lg p-4 border border-theme-border-subtle/50 transition-all hover:bg-theme-bg-elevated">
                     <div 
                       className="flex items-start justify-between cursor-pointer"
                       onClick={() => toggleExpand(`chk-${idx}`)}
@@ -663,7 +663,7 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
                         <span className="text-zinc-600 font-mono text-sm">{String(idx + 1).padStart(2, '0')}</span>
                         <span className="text-zinc-200 text-sm font-medium">{chk.description}</span>
                       </div>
-                      <div className="text-zinc-500">
+                      <div className="text-theme-text-disabled">
                         {expandedSection[`chk-${idx}`] ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </div>
                     </div>
@@ -676,20 +676,20 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
                           exit={{ height: 0, opacity: 0 }}
                           className="overflow-hidden"
                         >
-                          <div className="pt-4 mt-4 border-t border-zinc-800/50 grid grid-cols-2 gap-4">
+                          <div className="pt-4 mt-4 border-t border-theme-border-subtle/50 grid grid-cols-2 gap-4">
                             <div>
-                              <p className="text-xs text-zinc-500 mb-1">Expected Outcome</p>
-                              <p className="text-sm text-zinc-300">{chk.expectedOutcome || "N/A"}</p>
+                              <p className="text-xs text-theme-text-disabled mb-1">Expected Outcome</p>
+                              <p className="text-sm text-theme-text-secondary">{chk.expectedOutcome || "N/A"}</p>
                             </div>
                             <div>
-                              <p className="text-xs text-zinc-500 mb-1">Verification Method</p>
-                              <p className="text-sm text-zinc-300">{chk.verificationMethod || "N/A"}</p>
+                              <p className="text-xs text-theme-text-disabled mb-1">Verification Method</p>
+                              <p className="text-sm text-theme-text-secondary">{chk.verificationMethod || "N/A"}</p>
                             </div>
                             <div className="col-span-2">
-                              <p className="text-xs text-zinc-500 mb-1">Evidence Required</p>
+                              <p className="text-xs text-theme-text-disabled mb-1">Evidence Required</p>
                               <div className="flex gap-2 mt-2">
                                 {chk.evidenceRequirements?.map((ev, i) => (
-                                  <span key={i} className="px-2 py-1 rounded bg-zinc-800/80 text-zinc-300 text-xs">{ev}</span>
+                                  <span key={i} className="px-2 py-1 rounded bg-theme-bg-overlay/80 text-theme-text-secondary text-xs">{ev}</span>
                                 ))}
                               </div>
                             </div>
@@ -706,27 +706,27 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
         {/* Requirements */}
         {requirements && requirements.length > 0 && (
           <section>
-            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-4">Requirements</h3>
+            <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider mb-4">Requirements</h3>
             <div className="space-y-3">
               {requirements.map((req, idx) => (
-                <div key={idx} className="bg-zinc-900/30 rounded-lg p-4 border border-zinc-800/30">
+                <div key={idx} className="bg-theme-bg-elevated/30 rounded-lg p-4 border border-theme-border-subtle/30">
                   <div className="flex justify-between items-start mb-2">
                     <span className="text-sm font-medium text-zinc-200">{req.description}</span>
-                    <span className={`text-xs px-2 py-0.5 rounded-full ${req.priority === 'Required' ? 'bg-red-500/10 text-red-400' : 'bg-zinc-800 text-zinc-400'}`}>
+                    <span className={`text-xs px-2 py-0.5 rounded-full ${req.priority === 'Required' ? 'bg-red-500/10 text-red-400' : 'bg-theme-bg-overlay text-theme-text-muted'}`}>
                       {req.priority || 'Suggested'}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 gap-4 mt-3 text-xs">
                     {req.expectedOutcome && (
                       <div>
-                        <span className="text-zinc-500 block mb-1">Expected Outcome</span>
-                        <span className="text-zinc-300">{req.expectedOutcome}</span>
+                        <span className="text-theme-text-disabled block mb-1">Expected Outcome</span>
+                        <span className="text-theme-text-secondary">{req.expectedOutcome}</span>
                       </div>
                     )}
                     {req.verificationMethod && (
                       <div>
-                        <span className="text-zinc-500 block mb-1">Verification Method</span>
-                        <span className="text-zinc-300">{req.verificationMethod}</span>
+                        <span className="text-theme-text-disabled block mb-1">Verification Method</span>
+                        <span className="text-theme-text-secondary">{req.verificationMethod}</span>
                       </div>
                     )}
                   </div>
@@ -739,18 +739,18 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
         {/* Expected Behaviors */}
         {expectedBehaviors && expectedBehaviors.length > 0 && (
           <section>
-            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-4">Expected Behaviors</h3>
+            <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider mb-4">Expected Behaviors</h3>
             <div className="grid gap-3">
               {expectedBehaviors.map((eb, idx) => (
-                <div key={idx} className="flex gap-4 p-3 bg-zinc-900/40 rounded-lg border border-zinc-800/50 text-sm">
+                <div key={idx} className="flex gap-4 p-3 bg-theme-bg-elevated/40 rounded-lg border border-theme-border-subtle/50 text-sm">
                   <div className="flex-1">
-                    <span className="text-zinc-500 block text-xs mb-1">Condition</span>
-                    <span className="text-zinc-300">{eb.condition}</span>
+                    <span className="text-theme-text-disabled block text-xs mb-1">Condition</span>
+                    <span className="text-theme-text-secondary">{eb.condition}</span>
                   </div>
-                  <div className="w-px bg-zinc-800"></div>
+                  <div className="w-px bg-theme-bg-overlay"></div>
                   <div className="flex-1">
-                    <span className="text-zinc-500 block text-xs mb-1">Expected Behavior</span>
-                    <span className="text-zinc-300">{eb.expectedBehavior}</span>
+                    <span className="text-theme-text-disabled block text-xs mb-1">Expected Behavior</span>
+                    <span className="text-theme-text-secondary">{eb.expectedBehavior}</span>
                   </div>
                 </div>
               ))}
@@ -763,12 +763,12 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
         <div className="grid grid-cols-2 gap-8">
           {/* Edge Cases */}
           <section>
-            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-4">Edge Cases</h3>
+            <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider mb-4">Edge Cases</h3>
             <div className="space-y-2">
               {edgeCases?.map((ec, idx) => (
-                <div key={idx} className="flex justify-between items-center py-2 border-b border-zinc-800/50 last:border-0">
-                  <span className="text-sm text-zinc-300">{ec.description}</span>
-                  <span className={`text-xs ${ec.required ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                <div key={idx} className="flex justify-between items-center py-2 border-b border-theme-border-subtle/50 last:border-0">
+                  <span className="text-sm text-theme-text-secondary">{ec.description}</span>
+                  <span className={`text-xs ${ec.required ? 'text-theme-text-muted' : 'text-zinc-600'}`}>
                     {ec.required ? 'Required' : 'Suggested'}
                   </span>
                 </div>
@@ -778,10 +778,10 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
 
           {/* Evidence */}
           <section>
-            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-4">Evidence</h3>
+            <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider mb-4">Evidence</h3>
             <div className="space-y-2">
               {evidenceRequirements?.map((ev, idx) => (
-                <div key={idx} className="flex items-center gap-2 py-2 text-sm text-zinc-300">
+                <div key={idx} className="flex items-center gap-2 py-2 text-sm text-theme-text-secondary">
                   <CheckCircle2 className="w-4 h-4 text-zinc-600" />
                   <span>{ev.description}</span>
                 </div>
@@ -792,15 +792,15 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
 
         {/* Test Expectations */}
         <section>
-          <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-4">Test Expectations</h3>
+          <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider mb-4">Test Expectations</h3>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {testExpectations?.map((te, idx) => (
-              <div key={idx} className="bg-zinc-900/30 rounded-lg p-5 border border-zinc-800/30 text-sm text-zinc-300 flex flex-col justify-center">
+              <div key={idx} className="bg-theme-bg-elevated/30 rounded-lg p-5 border border-theme-border-subtle/30 text-sm text-theme-text-secondary flex flex-col justify-center">
                 <span className="block font-medium text-zinc-200 mb-2">{te.description}</span>
                 {te.expectedEvidence && te.expectedEvidence.length > 0 && (
                   <div className="flex gap-2 flex-wrap">
                     {te.expectedEvidence.map((ev, i) => (
-                      <span key={i} className="text-xs text-zinc-500 bg-zinc-800/50 px-2 py-1 rounded uppercase tracking-wider">
+                      <span key={i} className="text-xs text-theme-text-disabled bg-theme-bg-overlay/50 px-2 py-1 rounded uppercase tracking-wider">
                         {ev}
                       </span>
                     ))}
@@ -814,12 +814,12 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
         {/* Verification Rules */}
         {verificationRules && verificationRules.length > 0 && (
           <section>
-            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-4">Verification Rules</h3>
+            <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider mb-4">Verification Rules</h3>
             <div className="space-y-2">
               {verificationRules.map((vr, idx) => (
-                <div key={idx} className="flex justify-between items-center py-2 px-4 bg-zinc-900/30 rounded-lg border border-zinc-800/30 text-sm">
-                  <span className="text-zinc-300 font-mono text-xs">{vr.type}</span>
-                  <span className={`text-xs ${vr.mandatory ? 'text-red-400' : 'text-zinc-500'}`}>
+                <div key={idx} className="flex justify-between items-center py-2 px-4 bg-theme-bg-elevated/30 rounded-lg border border-theme-border-subtle/30 text-sm">
+                  <span className="text-theme-text-secondary font-mono text-xs">{vr.type}</span>
+                  <span className={`text-xs ${vr.mandatory ? 'text-red-400' : 'text-theme-text-disabled'}`}>
                     {vr.mandatory ? 'Mandatory' : 'Optional'}
                   </span>
                 </div>
@@ -831,12 +831,12 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
         {/* Custom Fields */}
         {customFields && customFields.length > 0 && (
           <section>
-            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-4">Custom Fields</h3>
+            <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider mb-4">Custom Fields</h3>
             <div className="grid grid-cols-2 gap-4">
               {customFields.map((cf, idx) => (
-                <div key={idx} className="bg-zinc-900/30 rounded-lg p-4 border border-zinc-800/30">
-                  <span className="block text-xs text-zinc-500 mb-1">{cf.key}</span>
-                  <span className="block text-sm text-zinc-300">{cf.value}</span>
+                <div key={idx} className="bg-theme-bg-elevated/30 rounded-lg p-4 border border-theme-border-subtle/30">
+                  <span className="block text-xs text-theme-text-disabled mb-1">{cf.key}</span>
+                  <span className="block text-sm text-theme-text-secondary">{cf.value}</span>
                 </div>
               ))}
             </div>
@@ -846,8 +846,8 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
       </div>
 
       {/* Footer Actions */}
-      <div className="p-4 border-t border-zinc-800 bg-zinc-900/20 flex items-center justify-between">
-        <div className="flex items-center gap-4 text-zinc-500 text-xs">
+      <div className="p-4 border-t border-theme-border-subtle bg-theme-bg-elevated/20 flex items-center justify-between">
+        <div className="flex items-center gap-4 text-theme-text-disabled text-xs">
           {contract.source === 'ai' && <span>By Shastra Ai</span>}
           {contract.source === 'hybrid' && <span>Modified by human</span>}
         </div>
@@ -861,7 +861,7 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
         <div className="flex items-center gap-3">
           <button 
             onClick={() => setIsEditing(true)}
-            className="p-2 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 rounded transition-colors"
+            className="p-2 text-theme-text-muted hover:text-zinc-200 hover:bg-theme-bg-overlay rounded transition-colors"
             title="Edit Contract"
           >
             <PenLine className="w-4 h-4" />
@@ -870,7 +870,7 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
           {(myRole === 'admin' || myRole === 'leader') && (status === 'DRAFT' || status === 'REVIEW_REQUIRED') && (
             <button 
               onClick={handleDelete}
-              className="p-2 text-zinc-400 hover:text-red-400 hover:bg-red-500/10 rounded transition-colors"
+              className="p-2 text-theme-text-muted hover:text-red-400 hover:bg-red-500/10 rounded transition-colors"
               title="Delete Contract"
             >
               <Trash2 className="w-4 h-4" />
@@ -881,7 +881,7 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
             <button 
               onClick={() => setShowRegenerateConfirm(true)}
               disabled={loading || generationState !== null}
-              className={`p-2 rounded transition-colors ${generationState !== null ? 'text-zinc-600 cursor-not-allowed' : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'}`}
+              className={`p-2 rounded transition-colors ${generationState !== null ? 'text-zinc-600 cursor-not-allowed' : 'text-theme-text-muted hover:text-zinc-200 hover:bg-theme-bg-overlay'}`}
               title={generationState !== null ? "Generating..." : "Regenerate"}
             >
               <History className={`w-4 h-4 ${generationState !== null ? 'animate-spin' : ''}`} />
@@ -892,7 +892,7 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
             <button
               onClick={handleApprove}
               disabled={isApproving}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${isApproving ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-zinc-100 text-zinc-900 hover:bg-white'}`}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${isApproving ? 'bg-theme-bg-overlay text-theme-text-disabled cursor-not-allowed' : 'bg-zinc-100 text-zinc-900 hover:bg-white'}`}
             >
               {isApproving ? (
                 <>

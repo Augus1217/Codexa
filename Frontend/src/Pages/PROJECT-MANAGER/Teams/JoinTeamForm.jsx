@@ -33,12 +33,12 @@ const JoinTeamForm = ({ onSuccess }) => {
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                     placeholder="Enter invite code"
-                    className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl pl-5 pr-24 py-3.5 text-white placeholder-zinc-600 focus:outline-none focus:ring-1 focus:ring-white transition-all shadow-2xl"
+                    className="w-full bg-[#0a0a0a] border border-theme-border-primary/10 rounded-xl pl-5 pr-24 py-3.5 text-theme-text-primary placeholder-zinc-600 focus:outline-none focus:ring-1 focus:ring-white transition-all shadow-2xl"
                 />
                 <button
                     type="submit"
                     disabled={loading || !code.trim()}
-                    className="absolute right-1.5 bg-[#0a0a0a] border border-white/10 hover:border-white/20 text-[#FFFFFF] text-sm font-bold py-2 px-5 rounded-lg transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="absolute right-1.5 bg-[#0a0a0a] border border-theme-border-primary/10 hover:border-white/20 text-[#FFFFFF] text-sm font-bold py-2 px-5 rounded-lg transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     {loading ? 'Joining...' : 'Join'}
                 </button>

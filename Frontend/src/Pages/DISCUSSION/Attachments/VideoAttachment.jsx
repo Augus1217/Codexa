@@ -3,7 +3,7 @@ import UploadProgressOverlay from './UploadProgressOverlay';
 
 const VideoAttachment = ({ attachment }) => {
     return (
-        <div className="relative rounded-xl overflow-hidden border border-white/10 bg-black max-h-[300px]">
+        <div className="relative rounded-xl overflow-hidden border border-theme-border-primary/10 bg-theme-bg-primary max-h-[300px]">
             <video 
                 src={attachment.storageUrl} 
                 controls={attachment.uploadStatus !== 'UPLOADING'}

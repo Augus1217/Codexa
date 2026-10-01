@@ -112,25 +112,25 @@ const TeamDetail = ({ teamId, onBack }) => {
     }
 
     return (
-        <div className="w-full min-h-screen mx-auto p-5 md:p-10 font-sans animate-in fade-in zoom-in-95 duration-300 bg-black">
+        <div className="w-full min-h-screen mx-auto p-5 md:p-10 font-sans animate-in fade-in zoom-in-95 duration-300 bg-theme-bg-primary">
             {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
                 <div>
-                    <button onClick={onBack} className="text-zinc-500 hover:text-white flex items-center gap-2 text-sm mb-4 transition-colors">
+                    <button onClick={onBack} className="text-theme-text-disabled hover:text-theme-text-primary flex items-center gap-2 text-sm mb-4 transition-colors">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m15 18l-6-6l6-6" /></svg>
                         Back to Teams
                     </button>
                     <div className="flex items-center gap-3">
-                        <h1 className="text-3xl font-bold text-white tracking-tight">{team.name}</h1>
-                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${team.status === 'active' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20'}`}>
+                        <h1 className="text-3xl font-bold text-theme-text-primary tracking-tight">{team.name}</h1>
+                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${team.status === 'active' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-zinc-500/10 text-theme-text-muted border-zinc-500/20'}`}>
                             {team.status.toUpperCase()}
                         </span>
                     </div>
-                    {team.description && <p className="text-zinc-400 mt-2 max-w-2xl">{team.description}</p>}
+                    {team.description && <p className="text-theme-text-muted mt-2 max-w-2xl">{team.description}</p>}
                 </div>
 
                 <div className="flex gap-2 items-center">
-                    <button onClick={() => navigate('/app/discussions', { state: { openTeamId: teamId } })} className="text-zinc-400 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-xl" title="Team Discussion">
+                    <button onClick={() => navigate('/app/discussions', { state: { openTeamId: teamId } })} className="text-theme-text-muted hover:text-theme-text-primary transition-colors p-2 hover:bg-white/10 rounded-xl" title="Team Discussion">
                         <MessageCircle size={20} />
                     </button>
                     {membership.role !== 'leader' && (
@@ -142,31 +142,31 @@ const TeamDetail = ({ teamId, onBack }) => {
             </div>
 
             {/* Tabs */}
-            <div className="flex gap-6 border-b border-white/10 mb-8">
+            <div className="flex gap-6 border-b border-theme-border-primary/10 mb-8">
                 <button
                     onClick={() => setActiveTab('projects')}
-                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'projects' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'projects' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                 >
                     Projects
                     {activeTab === 'projects' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
                 </button>
                 <button
                     onClick={() => setActiveTab('members')}
-                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'members' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'members' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                 >
                     Members
                     {activeTab === 'members' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
                 </button>
                 <button
                     onClick={() => setActiveTab('analytics')}
-                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'analytics' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'analytics' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                 >
                     Analytics
                     {activeTab === 'analytics' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
                 </button>
                 <button
                     onClick={() => setActiveTab('settings')}
-                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'settings' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'settings' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                 >
                     Settings
                     {activeTab === 'settings' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}

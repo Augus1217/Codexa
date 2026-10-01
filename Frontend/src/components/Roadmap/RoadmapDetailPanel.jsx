@@ -149,7 +149,7 @@ export default function RoadmapDetailPanel({ isOpen, nodeData, onClose }) {
             
             {/* Actions Footer */}
             <div className="p-4 border-t border-gray-100 bg-gray-50">
-                <button className="w-full py-2.5 bg-gray-900 hover:bg-gray-800 text-white rounded-lg text-sm font-semibold transition-colors shadow-sm">
+                <button className="w-full py-2.5 bg-gray-900 hover:bg-gray-800 text-theme-text-primary rounded-lg text-sm font-semibold transition-colors shadow-sm">
                     {data.status === 'completed' ? 'Review Material' : 'Start Learning'}
                 </button>
             </div>

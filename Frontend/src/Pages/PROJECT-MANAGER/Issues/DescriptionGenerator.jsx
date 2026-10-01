@@ -156,16 +156,16 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                     type="button"
                     onClick={() => handleGenerateClick(false)}
                     disabled={isGenerating}
-                    className="flex items-center gap-2 bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 font-semibold py-2 px-4 rounded-xl transition-all text-sm border border-white/[0.05] hover:border-white/[0.15]"
+                    className="flex items-center gap-2 bg-white/[0.05] hover:bg-white/[0.1] text-theme-text-secondary font-semibold py-2 px-4 rounded-xl transition-all text-sm border border-white/[0.05] hover:border-white/[0.15]"
                 >
                     {draftStatus ? "Regenerate Draft" : "Generate AI Description"}
-                    <svg className="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-theme-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
                 </button>
 
                 {draftStatus === 'draft' && (
-                    <span className="text-xs text-zinc-500 font-medium tracking-wide">by Shastra Ai</span>
+                    <span className="text-xs text-theme-text-disabled font-medium tracking-wide">by Shastra Ai</span>
                 )}
                 {draftStatus === 'edited' && (
                     <span className="text-xs text-amber-500/80 font-medium tracking-wide">User edited draft</span>
@@ -182,9 +182,9 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                         className="overflow-hidden mt-3 "
                     >
                         <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-xl p-4 flex justify-between items-center">
-                            <div className="space-y-2 text-sm text-zinc-400">
-                                <div className="flex items-center gap-2 text-white">
-                                    <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <div className="space-y-2 text-sm text-theme-text-muted">
+                                <div className="flex items-center gap-2 text-theme-text-primary">
+                                    <svg className="animate-spin h-4 w-4 text-theme-text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                     </svg>
@@ -199,7 +199,7 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                             <button
                                 type="button"
                                 onClick={cancelGeneration}
-                                className="text-xs text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg bg-white/[0.05]"
+                                className="text-xs text-theme-text-muted hover:text-theme-text-primary px-3 py-1.5 rounded-lg bg-white/[0.05]"
                             >
                                 Cancel
                             </button>
@@ -220,12 +220,12 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
             {meta && !isGenerating && (
                 <div className="mt-3 flex gap-3 text-sm">
                     <div className="bg-white/[0.03] border border-white/[0.05] rounded-lg px-3 py-2 flex-1">
-                        <span className="text-zinc-500 block text-xs uppercase tracking-wider mb-0.5">Verification Readiness</span>
-                        <span className="text-white font-semibold">{meta.verificationReadiness || 0} / 100</span>
+                        <span className="text-theme-text-disabled block text-xs uppercase tracking-wider mb-0.5">Verification Readiness</span>
+                        <span className="text-theme-text-primary font-semibold">{meta.verificationReadiness || 0} / 100</span>
                     </div>
                     {meta.ambiguities?.length > 0 && (
                         <div className="bg-white/[0.03] border border-white/[0.05] rounded-lg px-3 py-2 flex-1">
-                            <span className="text-zinc-500 block text-xs uppercase tracking-wider mb-0.5">Ambiguities</span>
+                            <span className="text-theme-text-disabled block text-xs uppercase tracking-wider mb-0.5">Ambiguities</span>
                             <span className="text-amber-400/90 font-medium">{meta.ambiguities.length} items need clarification</span>
                         </div>
                     )}
@@ -236,10 +236,10 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
             <AnimatePresence>
                 {showMissingTitleModal && (
                     <div className="fixed inset-0 z-[300] flex items-center justify-center p-4">
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowMissingTitleModal(false)} />
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-theme-bg-primary/60 backdrop-blur-sm" onClick={() => setShowMissingTitleModal(false)} />
                         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-sm bg-[#0f0f0f] border border-white/[0.08] rounded-2xl p-4 md:p-6 shadow-2xl">
-                            <h3 className="text-xl font-bold text-white mb-2">Create an issue</h3>
-                            <p className="text-zinc-400 text-sm mb-6">A title is required before CodeSarthi can generate the engineering description.</p>
+                            <h3 className="text-xl font-bold text-theme-text-primary mb-2">Create an issue</h3>
+                            <p className="text-theme-text-muted text-sm mb-6">A title is required before CodeSarthi can generate the engineering description.</p>
                             <div className="flex justify-end">
                                 <button type="button" onClick={() => setShowMissingTitleModal(false)} className="bg-white text-black font-bold py-2.5 px-5 rounded-xl hover:bg-zinc-200 transition-all">Got it</button>
                             </div>
@@ -252,12 +252,12 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
             <AnimatePresence>
                 {showBroadTitleModal && (
                     <div className="fixed inset-0 z-[300] flex items-center justify-center p-4">
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowBroadTitleModal(false)} />
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-theme-bg-primary/60 backdrop-blur-sm" onClick={() => setShowBroadTitleModal(false)} />
                         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-sm bg-[#0f0f0f] border border-white/[0.08] rounded-2xl p-4 md:p-6 shadow-2xl">
-                            <h3 className="text-xl font-bold text-white mb-2">Title too broad</h3>
-                            <p className="text-zinc-400 text-sm mb-6">This title is too broad to generate a reliable engineering description. Try something more specific, for example: <em>"Fix expired JWT acceptance in authentication middleware"</em></p>
+                            <h3 className="text-xl font-bold text-theme-text-primary mb-2">Title too broad</h3>
+                            <p className="text-theme-text-muted text-sm mb-6">This title is too broad to generate a reliable engineering description. Try something more specific, for example: <em>"Fix expired JWT acceptance in authentication middleware"</em></p>
                             <div className="flex justify-end gap-3">
-                                <button type="button" onClick={() => setShowBroadTitleModal(false)} className="bg-[#000] border border-white/[0.1] text-white py-2.5 px-4 rounded-xl hover:bg-white/[0.05] transition-all text-sm font-semibold">Edit Title</button>
+                                <button type="button" onClick={() => setShowBroadTitleModal(false)} className="bg-[#000] border border-white/[0.1] text-theme-text-primary py-2.5 px-4 rounded-xl hover:bg-white/[0.05] transition-all text-sm font-semibold">Edit Title</button>
                                 <button type="button" onClick={() => triggerGeneration(true)} className="bg-white text-black font-bold py-2.5 px-4 rounded-xl hover:bg-zinc-200 transition-all text-sm">Generate Anyway</button>
                             </div>
                         </motion.div>
@@ -269,12 +269,12 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
             <AnimatePresence>
                 {showConfirmModal && (
                     <div className="fixed inset-0 z-[300] flex items-center justify-center p-4">
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowConfirmModal(false)} />
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-theme-bg-primary/60 backdrop-blur-sm" onClick={() => setShowConfirmModal(false)} />
                         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-sm bg-[#0f0f0f] border border-white/[0.08] rounded-2xl p-4 md:p-6 shadow-2xl">
-                            <h3 className="text-xl font-bold text-white mb-2">Regenerate description?</h3>
-                            <p className="text-zinc-400 text-sm mb-6">Your current description contains manual edits. Regenerating may replace those changes.</p>
+                            <h3 className="text-xl font-bold text-theme-text-primary mb-2">Regenerate description?</h3>
+                            <p className="text-theme-text-muted text-sm mb-6">Your current description contains manual edits. Regenerating may replace those changes.</p>
                             <div className="flex justify-end gap-3">
-                                <button type="button" onClick={() => setShowConfirmModal(false)} className="bg-[#000] border border-white/[0.1] text-white py-2.5 px-4 rounded-xl hover:bg-white/[0.05] transition-all text-sm font-semibold">Keep Current</button>
+                                <button type="button" onClick={() => setShowConfirmModal(false)} className="bg-[#000] border border-white/[0.1] text-theme-text-primary py-2.5 px-4 rounded-xl hover:bg-white/[0.05] transition-all text-sm font-semibold">Keep Current</button>
                                 <button type="button" onClick={() => triggerGeneration(true)} className="bg-white text-black font-bold py-2.5 px-4 rounded-xl hover:bg-zinc-200 transition-all text-sm">Regenerate</button>
                             </div>
                         </motion.div>

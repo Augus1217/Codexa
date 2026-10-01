@@ -135,7 +135,7 @@ export default function DiagnosticianView({ diag, result }) {
                                 {validation?.result === 'PASSED' ? 'Validation Passed' : 'Pending Validation'}
                             </span>
                         </div>
-                        <button className="px-4 py-1.5 bg-gray-900 hover:bg-gray-800 text-white text-sm font-bold rounded-lg transition-colors" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                        <button className="px-4 py-1.5 bg-gray-900 hover:bg-gray-800 text-theme-text-primary text-sm font-bold rounded-lg transition-colors" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                             Back to Top
                         </button>
                     </motion.div>

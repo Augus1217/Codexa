@@ -337,7 +337,7 @@ const ProfileSummary = ({ data }) => {
 
     return (
         <div className="h-full box-border w-full flex flex-col p-0 pt-3 bg-base-100 overflow-hidden">
-            {globalProfileLoading && <div className='fixed bg-black/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
+            {globalProfileLoading && <div className='fixed bg-theme-bg-primary/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
                 <motion.svg
                     animate={{
                         scale: [2, 1, 1, 1, 2, 2, 1, 1, 1, 2],
@@ -409,7 +409,7 @@ const ProfileSummary = ({ data }) => {
 
                         <div className="bg-base-300 rounded-3xl shadow-inner p-3 min-[650px]:p-6 mb-6 w-full">
                             <div className="flex items-center justify-between mb-4">
-                                <h3 className="text-lg font-bold text-white">Professional Summary </h3>
+                                <h3 className="text-lg font-bold text-theme-text-primary">Professional Summary </h3>
                             </div>
 
                             <div className="flex items-start flex-col gap-5 mb-6 ">
@@ -429,7 +429,7 @@ const ProfileSummary = ({ data }) => {
           border border-accent
           rounded-xl
           px-4 py-3
-          text-white
+          text-theme-text-primary
           text-sm sm:text-base
           font-medium
           outline-none
@@ -470,7 +470,7 @@ const ProfileSummary = ({ data }) => {
                                 <div className='bg-white w-[100%] mt-10 mx-auto rounded-xl border-2 p-2' onClick={(e) => { e.stopPropagation() }}>
                                     <div className="overflow-y-auto h-fit">
 
-                                        <div className='  bg-black/20 z-30 rounded-xl  ' onClick={() => {
+                                        <div className='  bg-theme-bg-primary/20 z-30 rounded-xl  ' onClick={() => {
                                             setAiModalOpen(false);
                                             setGeneratedSummaries([]);
                                         }}>

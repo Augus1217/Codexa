@@ -5,6 +5,50 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    /* Base Backgrounds */
+    --bg-primary: 0 0% 0%;       /* black */
+    --bg-secondary: 0 0% 4%;     /* #0a0a0a */
+    --bg-tertiary: 0 0% 7%;      /* #121212 */
+    --bg-elevated: 240 4% 9%;    /* zinc-900 */
+    --bg-overlay: 240 5% 26%;    /* white/5 roughly or zinc-800 */
+    
+    /* Text Colors */
+    --text-primary: 0 0% 100%;   /* white */
+    --text-secondary: 240 5% 84%;/* zinc-300 */
+    --text-muted: 240 5% 65%;    /* zinc-400 */
+    --text-disabled: 240 5% 45%; /* zinc-500 */
+    
+    /* Borders */
+    --border-primary: 0 0% 100%; /* Used with opacity like /10 */
+    --border-subtle: 240 4% 16%; /* zinc-800 */
+    
+    /* Accents */
+    --accent-blue: 217 91% 60%;  /* blue-500 */
+    --accent-red: 0 84% 60%;     /* rose-500 / red-500 */
+  }
+
+  [data-theme='light'] {
+    /* Base Backgrounds */
+    --bg-primary: 240 6% 97%;      /* Very soft light zinc (app background) */
+    --bg-secondary: 0 0% 100%;     /* Pure white (panels, sidebars) */
+    --bg-tertiary: 240 5% 94%;     /* Zinc-100 (hover states, secondary panels) */
+    --bg-elevated: 0 0% 100%;      /* White (cards, modals) */
+    --bg-overlay: 240 5% 88%;      /* Zinc-200 (pressed states, deeper backgrounds) */
+    
+    /* Text Colors */
+    --text-primary: 240 10% 4%;    /* Near black */
+    --text-secondary: 240 5% 26%;  /* Zinc-700/800 */
+    --text-muted: 240 5% 45%;      /* Zinc-500 */
+    --text-disabled: 240 5% 65%;   /* Zinc-400 */
+    
+    /* Borders */
+    --border-primary: 0 0% 0%;     /* Used with opacity like /10 or /5 */
+    --border-subtle: 240 6% 90%;   /* Zinc-200 */
+  }
+}
+
 /* * {
     cursor: none !important;
 } */

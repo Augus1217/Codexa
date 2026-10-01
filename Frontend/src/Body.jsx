@@ -82,7 +82,7 @@ const Body = () => {
 
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        className="relative w-12 h-12 sm:w-16 sm:h-16 text-white"
+                        className="relative w-12 h-12 sm:w-16 sm:h-16 text-theme-text-primary"
                         viewBox="0 0 24 24"
                         fill="currentColor"
                     >
@@ -147,7 +147,7 @@ const Body = () => {
                    font-bold tracking-tight text-2xl sm:text-3xl md:text-4xl">
                         Setting up things for you
                     </h2>
-                    <p className="text-zinc-500 text-sm sm:text-base font-medium animate-pulse">
+                    <p className="text-theme-text-disabled text-sm sm:text-base font-medium animate-pulse">
                         This will only take a moment...
                     </p>
                 </div>

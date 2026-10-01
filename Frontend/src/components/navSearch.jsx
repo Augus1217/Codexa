@@ -187,7 +187,7 @@ const Search = ({ height, displayType }) => {
                     animate={isExpanded ? "expand" : "collapse"}
                     transition={TRANSITION}
 
-                    className='h-[35px] w-[35px] flex items-center justify-center ml-2 text-white/40' >
+                    className='h-[35px] w-[35px] flex items-center justify-center ml-2 text-theme-text-primary/40' >
 
                     <span className='h-full flex items-center justify-center ml-2 bg-[#242424] p-2 rounded-full '>
                         <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24">
@@ -201,9 +201,9 @@ const Search = ({ height, displayType }) => {
                     animate={isExpanded ? "expand" : "collapse"}
                     transition={TRANSITION}
                     className='h-[35px] flex items-center justify-center outline-none border-none focus:ring-0 focus:border-0 '>
-                    <button onClick={() => { setIsExpanded(true); inputRef.current.focus() }} className='h-[35px] w-full cursor-pointer items-center justify-center flex gap-2 rounded-full bg-[#242424] text-white font-medium '>
+                    <button onClick={() => { setIsExpanded(true); inputRef.current.focus() }} className='h-[35px] w-full cursor-pointer items-center justify-center flex gap-2 rounded-full bg-[#242424] text-theme-text-primary font-medium '>
                         {!isExpanded && (
-                            <span className='pl-2 text-white/40 h-full w-[30px] flex items-center justify-center ml-2 '>
+                            <span className='pl-2 text-theme-text-primary/40 h-full w-[30px] flex items-center justify-center ml-2 '>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24">
                                     <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5A6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5S14 7.01 14 9.5S11.99 14 9.5 14"></path>
                                 </svg>
@@ -226,7 +226,7 @@ const Search = ({ height, displayType }) => {
                                 setUserName(val.trimStart());
                             }}
                             onBlur={() => { if (!username) { setIsExpanded(false) } }}
-                            className='h-full w-full bg-transparent text-sm placeholder-info outline-none text-white '
+                            className='h-full w-full bg-transparent text-sm placeholder-info outline-none text-theme-text-primary '
                             style={isExpanded ? { marginLeft: "20px" } : {}}
                         />
 
@@ -339,7 +339,7 @@ const Search = ({ height, displayType }) => {
                                     data.skills.map((skill, idx) => (
                                         <span
                                             key={idx}
-                                            className=" px-3 py-1.5 text-xs font-medium rounded-xl bg-accent border border-white/10 text-gray-300  border border-secondary-content border-[2px] transition-all duration-300 group relative overflow-hidden "
+                                            className=" px-3 py-1.5 text-xs font-medium rounded-xl bg-accent border border-theme-border-primary/10 text-gray-300  border border-secondary-content border-[2px] transition-all duration-300 group relative overflow-hidden "
                                         >
                                             <div className="absolute inset-0 bg-accent/10 "></div>
                                             <span className="relative text-accent-content">{skill}</span>
@@ -358,7 +358,7 @@ const Search = ({ height, displayType }) => {
 
                                 {data?._id && !connectionsARR.some(item => item.userId === data._id) && (
                                     <button disabled={actionId === data?._id}
-                                        className={`${actionId === data?._id ? "opacity-70 cursor-not-allowed" : ""} relative hover:bg-base-200 group flex-1 min-w-[140px] bg-base-300 border  text-white px-4 py-2.5  rounded-xl font-medium  transition-all duration-300 active:scale-95 overflow-hidden`} onClick={() => sendRequest(data?.username, data?._id)}>
+                                        className={`${actionId === data?._id ? "opacity-70 cursor-not-allowed" : ""} relative hover:bg-base-200 group flex-1 min-w-[140px] bg-base-300 border  text-theme-text-primary px-4 py-2.5  rounded-xl font-medium  transition-all duration-300 active:scale-95 overflow-hidden`} onClick={() => sendRequest(data?.username, data?._id)}>
                                         <span className="relative z-10 flex items-center justify-center gap-2 text-xl">
 
                                             {actionId === data?._id && (<svg xmlns="http://www.w3.org/2000/svg" width={45} height={45} viewBox="0 0 24 24">

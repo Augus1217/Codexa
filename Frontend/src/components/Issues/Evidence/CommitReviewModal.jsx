@@ -37,19 +37,19 @@ const CommitReviewModal = ({ isOpen, onClose, selectedCommits, issueId, projectI
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 font-sans">
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-theme-bg-primary/60 backdrop-blur-sm p-4 font-sans">
             <div className="bg-[#0a0a0a] border border-white/[0.08] w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col max-h-[90vh]">
                 <div className="flex items-center justify-between p-5 border-b border-white/[0.06]">
                     <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-theme-border-primary/5 border border-theme-border-primary/10 flex items-center justify-center text-theme-text-primary shrink-0">
                             <GitCommit className="w-4 h-4 text-zinc-200" />
                         </div>
                         <div>
-                            <h2 className="text-lg font-bold text-white">Review Engineering Evidence</h2>
-                            <p className="text-xs text-zinc-400">Final check before queuing verification</p>
+                            <h2 className="text-lg font-bold text-theme-text-primary">Review Engineering Evidence</h2>
+                            <p className="text-xs text-theme-text-muted">Final check before queuing verification</p>
                         </div>
                     </div>
-                    <button onClick={onClose} className="text-zinc-500 hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition-colors">
+                    <button onClick={onClose} className="text-theme-text-disabled hover:text-theme-text-primary p-1.5 rounded-lg hover:bg-theme-border-primary/5 transition-colors">
                         <X className="w-5 h-5" />
                     </button>
                 </div>
@@ -62,8 +62,8 @@ const CommitReviewModal = ({ isOpen, onClose, selectedCommits, issueId, projectI
                         </div>
                         <div>
                             <h4 className="text-sm font-bold text-blue-400 mb-1">Contract Version Snapshot</h4>
-                            <p className="text-xs text-zinc-300">
-                                This evidence will be historically linked to <span className="font-bold text-white">Contract v{contractVersion}</span>. 
+                            <p className="text-xs text-theme-text-secondary">
+                                This evidence will be historically linked to <span className="font-bold text-theme-text-primary">Contract v{contractVersion}</span>. 
                                 CodeSarthi will verify the changes exactly as requested in this version.
                             </p>
                         </div>
@@ -71,24 +71,24 @@ const CommitReviewModal = ({ isOpen, onClose, selectedCommits, issueId, projectI
 
                     {/* Selected Commits */}
                     <div>
-                        <h4 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-3">Selected Commits ({selectedCommits.length})</h4>
+                        <h4 className="text-xs font-semibold text-theme-text-muted uppercase tracking-wider mb-3">Selected Commits ({selectedCommits.length})</h4>
                         <div className="space-y-2">
                             {selectedCommits.map(commit => (
                                 <div 
                                     key={commit.sha} 
                                     onClick={() => projectId && setDiffCommitSha(commit.sha)}
-                                    className="bg-[#000000] border border-white/[0.05] hover:border-white/10 rounded-xl p-3 flex items-center justify-between gap-3 cursor-pointer group transition-colors"
+                                    className="bg-[#000000] border border-white/[0.05] hover:border-theme-border-primary/10 rounded-xl p-3 flex items-center justify-between gap-3 cursor-pointer group transition-colors"
                                 >
                                     <div className="flex items-center gap-3 min-w-0">
                                         <div className="w-5 h-5 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
                                             <Check className="w-3 h-3" />
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <div className="text-sm font-bold text-white truncate">{commit.message}</div>
-                                            <div className="text-[10px] text-zinc-500 font-mono mt-0.5">{commit.sha}</div>
+                                            <div className="text-sm font-bold text-theme-text-primary truncate">{commit.message}</div>
+                                            <div className="text-[10px] text-theme-text-disabled font-mono mt-0.5">{commit.sha}</div>
                                         </div>
                                     </div>
-                                    <div className="text-xs text-zinc-400 group-hover:text-white font-medium flex items-center gap-1 shrink-0">
+                                    <div className="text-xs text-theme-text-muted group-hover:text-theme-text-primary font-medium flex items-center gap-1 shrink-0">
                                         <span>Diff</span>
                                         <ExternalLink className="w-3 h-3" />
                                     </div>
@@ -99,13 +99,13 @@ const CommitReviewModal = ({ isOpen, onClose, selectedCommits, issueId, projectI
 
                     {/* Optional Note */}
                     <div>
-                        <h4 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Human Context (Optional)</h4>
+                        <h4 className="text-xs font-semibold text-theme-text-muted uppercase tracking-wider mb-2">Human Context (Optional)</h4>
                         <textarea 
                             value={note}
                             onChange={(e) => setNote(e.target.value)}
                             placeholder="Why are you submitting these commits? (e.g. 'These implement the JWT expiration logic')"
                             rows={3}
-                            className="w-full bg-[#000000] border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/[0.2] transition-colors resize-none"
+                            className="w-full bg-[#000000] border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-colors resize-none"
                         />
                     </div>
 
@@ -120,7 +120,7 @@ const CommitReviewModal = ({ isOpen, onClose, selectedCommits, issueId, projectI
                     <button 
                         onClick={onClose}
                         disabled={submitting}
-                        className="px-5 py-2.5 rounded-xl text-sm font-semibold text-zinc-300 hover:text-white hover:bg-white/5 transition-colors disabled:opacity-50"
+                        className="px-5 py-2.5 rounded-xl text-sm font-semibold text-theme-text-secondary hover:text-theme-text-primary hover:bg-theme-border-primary/5 transition-colors disabled:opacity-50"
                     >
                         Cancel
                     </button>

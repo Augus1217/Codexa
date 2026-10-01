@@ -562,7 +562,7 @@ const ResumeAiWorking = ({ addToast, SpecificRole, Company, JobDescription, Broa
         <div className=" w-full flex flex-col justify-start  gap-5  items-center ">
 
 
-            <h1 className="text-4xl sm:text-5xl md:text-7xl text-white font-extrabold tracking-tight">Creating Carrer Profile </h1>
+            <h1 className="text-4xl sm:text-5xl md:text-7xl text-theme-text-primary font-extrabold tracking-tight">Creating Carrer Profile </h1>
             {/* make a responsive grid of 4 in md and 2 in sm */}
 
             {resumePipelineStages.map((items, idx) => {
@@ -588,7 +588,7 @@ const ResumeAiWorking = ({ addToast, SpecificRole, Company, JobDescription, Broa
 
                         <div className="flex  w-full justify-between px-5 items-center">
                             <div className="flex justify-center items-center gap-2 h-[60px]">
-                                <span className=" border-zinc-700">
+                                <span className=" border-theme-border-subtle">
                                     {items?.status === "HOLD" && (
 
                                         <svg
@@ -647,12 +647,12 @@ const ResumeAiWorking = ({ addToast, SpecificRole, Company, JobDescription, Broa
                                     )}
                                 </span>
 
-                                <span className="ml-6 text-zinc-400"> - </span>
-                                <span className="ml-3 border text-zinc-300 py-1 px-3 rounded-full bg-white/10 border-zinc-700 h-[40px]  flex items-center justify-center">STAGE : {items?.stageNumber}</span>
-                                <span className="ml-3 text-zinc-400"> ➤ </span>
+                                <span className="ml-6 text-theme-text-muted"> - </span>
+                                <span className="ml-3 border text-theme-text-secondary py-1 px-3 rounded-full bg-white/10 border-theme-border-subtle h-[40px]  flex items-center justify-center">STAGE : {items?.stageNumber}</span>
+                                <span className="ml-3 text-theme-text-muted"> ➤ </span>
                                 {/* Name and the title about the stage */}
-                                <span className="ml-6 text-white">{items?.icon}</span>
-                                <span className="ml-3 text-white font-semibold ">{items?.name}</span>
+                                <span className="ml-6 text-theme-text-primary">{items?.icon}</span>
+                                <span className="ml-3 text-theme-text-primary font-semibold ">{items?.name}</span>
                             </div>
 
                             <span>
@@ -674,7 +674,7 @@ const ResumeAiWorking = ({ addToast, SpecificRole, Company, JobDescription, Broa
                                     transition={{ duration: 0.35 }}
                                     className="overflow-hidden w-full"
                                 >
-                                    <div className="bg-black text-gray-200 px-4 py-3  rounded-lg">
+                                    <div className="bg-theme-bg-primary text-gray-200 px-4 py-3  rounded-lg">
 
                                         <div className="bg-white/20 border border-white/30 px-3 py-3 rounded-3xl">
                                             {items?.description}

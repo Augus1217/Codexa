@@ -33,7 +33,7 @@ const StoryTimelineNav = ({ activeSection, onSelectSection }) => {
                 className={`text-xs font-mono transition-all duration-300 ${
                   isActive
                     ? 'text-cyan-400 font-bold scale-125 translate-x-[-2px]'
-                    : 'text-zinc-600 group-hover:text-zinc-400'
+                    : 'text-zinc-600 group-hover:text-theme-text-muted'
                 }`}
               >
                 {sec.number}
@@ -43,12 +43,12 @@ const StoryTimelineNav = ({ activeSection, onSelectSection }) => {
                   className={`h-[1px] transition-all duration-300 ${
                     isActive
                       ? 'w-6 bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]'
-                      : 'w-2 bg-zinc-800 group-hover:w-4 group-hover:bg-zinc-600'
+                      : 'w-2 bg-theme-bg-overlay group-hover:w-4 group-hover:bg-zinc-600'
                   }`}
                 />
                 <span
                   className={`text-[10px] font-mono tracking-widest uppercase transition-all duration-300 opacity-0 group-hover:opacity-100 ${
-                    isActive ? 'opacity-100 text-zinc-300 font-medium' : 'text-zinc-500'
+                    isActive ? 'opacity-100 text-theme-text-secondary font-medium' : 'text-theme-text-disabled'
                   }`}
                 >
                   {sec.label}
@@ -60,7 +60,7 @@ const StoryTimelineNav = ({ activeSection, onSelectSection }) => {
       </nav>
 
       {/* Mobile Minimal Chapter Indicator */}
-      <div className="xl:hidden sticky top-0 z-40 bg-black/90 backdrop-blur-lg py-2.5 px-4 flex items-center gap-4 overflow-x-auto custom-scrollbar border-b border-white/[0.04]">
+      <div className="xl:hidden sticky top-0 z-40 bg-theme-bg-primary/90 backdrop-blur-lg py-2.5 px-4 flex items-center gap-4 overflow-x-auto custom-scrollbar border-b border-white/[0.04]">
         {SECTIONS.map((sec) => {
           const isActive = activeSection === sec.id;
           return (
@@ -68,7 +68,7 @@ const StoryTimelineNav = ({ activeSection, onSelectSection }) => {
               key={sec.id}
               onClick={() => onSelectSection(sec.id)}
               className={`shrink-0 text-[11px] font-mono tracking-wider uppercase transition-colors ${
-                isActive ? 'text-cyan-300 font-bold' : 'text-zinc-600 hover:text-zinc-400'
+                isActive ? 'text-cyan-300 font-bold' : 'text-zinc-600 hover:text-theme-text-muted'
               }`}
             >
               {sec.number} {sec.label}

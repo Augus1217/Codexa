@@ -337,19 +337,19 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
     };
 
     return (
-        <div className="w-full text-white font-sans overflow-y-auto scrollbar-none">
+        <div className="w-full text-theme-text-primary font-sans overflow-y-auto scrollbar-none">
             {/* Header & Date Range Toolbar */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-4 border-b border-white/[0.06]">
                 <div>
-                    <h2 className="text-xl font-bold text-white tracking-tight">
+                    <h2 className="text-xl font-bold text-theme-text-primary tracking-tight">
                         Goals Deep-Analysis Dashboard
                     </h2>
-                    <p className="text-xs text-zinc-400 mt-1">
+                    <p className="text-xs text-theme-text-muted mt-1">
                         Comprehensive stage-by-stage breakdowns, duration analysis, and lifetime completion momentum.
                     </p>
                 </div>
 
-                <div className="flex items-center gap-1 bg-[#121215] p-1 rounded-xl border border-white/10 shrink-0">
+                <div className="flex items-center gap-1 bg-[#121215] p-1 rounded-xl border border-theme-border-primary/10 shrink-0">
                     {[
                         { key: '7', label: '7 Days' },
                         { key: '30', label: '30 Days' },
@@ -362,7 +362,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                             className={`px-3.5 py-1 rounded-lg text-xs font-bold transition-colors ${
                                 dateRange === btn.key 
                                     ? 'bg-white text-black shadow-sm' 
-                                    : 'text-zinc-400 hover:text-white hover:bg-white/[0.04]'
+                                    : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-white/[0.04]'
                             }`}
                         >
                             {btn.label}
@@ -376,7 +376,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                     <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
                 </div>
             ) : error ? (
-                <div className="bg-zinc-900 border border-white/10 p-6 rounded-2xl text-center text-zinc-300 my-10 font-mono text-xs">
+                <div className="bg-theme-bg-elevated border border-theme-border-primary/10 p-6 rounded-2xl text-center text-theme-text-secondary my-10 font-mono text-xs">
                     <p>{error}</p>
                 </div>
             ) : (
@@ -389,35 +389,35 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                     {/* 2. Summary Stat Cards Row */}
                     <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                         <div className="bg-[#000000] border border-white/[0.06] p-4 rounded-xl flex flex-col justify-between">
-                            <p className="text-[11px] uppercase font-mono text-zinc-400">Total Goals</p>
-                            <h3 className="text-2xl font-bold text-white mt-2">{analyticsData.totalCount}</h3>
-                            <span className="text-[10px] text-zinc-500 mt-1">In selected timeframe</span>
+                            <p className="text-[11px] uppercase font-mono text-theme-text-muted">Total Goals</p>
+                            <h3 className="text-2xl font-bold text-theme-text-primary mt-2">{analyticsData.totalCount}</h3>
+                            <span className="text-[10px] text-theme-text-disabled mt-1">In selected timeframe</span>
                         </div>
 
                         <div className="bg-[#000000] border border-white/[0.06] p-4 rounded-xl flex flex-col justify-between">
-                            <p className="text-[11px] uppercase font-mono text-zinc-400">Completed Period</p>
-                            <h3 className="text-2xl font-bold text-white mt-2">{analyticsData.completedThisPeriod}</h3>
-                            <span className="text-[10px] text-zinc-400 mt-1">Successfully finished</span>
+                            <p className="text-[11px] uppercase font-mono text-theme-text-muted">Completed Period</p>
+                            <h3 className="text-2xl font-bold text-theme-text-primary mt-2">{analyticsData.completedThisPeriod}</h3>
+                            <span className="text-[10px] text-theme-text-muted mt-1">Successfully finished</span>
                         </div>
 
                         <div className="bg-[#000000] border border-white/[0.06] p-4 rounded-xl flex flex-col justify-between">
-                            <p className="text-[11px] uppercase font-mono text-zinc-400">In Progress</p>
-                            <h3 className="text-2xl font-bold text-zinc-300 mt-2">{analyticsData.currentInProgress}</h3>
-                            <span className="text-[10px] text-zinc-500 mt-1">Active execution</span>
+                            <p className="text-[11px] uppercase font-mono text-theme-text-muted">In Progress</p>
+                            <h3 className="text-2xl font-bold text-theme-text-secondary mt-2">{analyticsData.currentInProgress}</h3>
+                            <span className="text-[10px] text-theme-text-disabled mt-1">Active execution</span>
                         </div>
 
                         <div className="bg-[#000000] border border-white/[0.06] p-4 rounded-xl flex flex-col justify-between">
-                            <p className="text-[11px] uppercase font-mono text-zinc-400">Overdue Goals</p>
-                            <h3 className={`text-2xl font-bold mt-2 ${analyticsData.overdueCount > 0 ? 'text-zinc-100 underline decoration-zinc-500 underline-offset-4' : 'text-zinc-400'}`}>
+                            <p className="text-[11px] uppercase font-mono text-theme-text-muted">Overdue Goals</p>
+                            <h3 className={`text-2xl font-bold mt-2 ${analyticsData.overdueCount > 0 ? 'text-zinc-100 underline decoration-zinc-500 underline-offset-4' : 'text-theme-text-muted'}`}>
                                 {analyticsData.overdueCount}
                             </h3>
-                            <span className="text-[10px] text-zinc-400 mt-1">Past target date</span>
+                            <span className="text-[10px] text-theme-text-muted mt-1">Past target date</span>
                         </div>
 
                         <div className="bg-[#000000] border border-white/[0.06] p-4 rounded-xl flex flex-col justify-between">
-                            <p className="text-[11px] uppercase font-mono text-zinc-400">Completion Rate</p>
-                            <h3 className="text-2xl font-bold text-white mt-2">{analyticsData.completionRate}%</h3>
-                            <div className="w-full bg-zinc-800 h-1 rounded-full mt-2 overflow-hidden">
+                            <p className="text-[11px] uppercase font-mono text-theme-text-muted">Completion Rate</p>
+                            <h3 className="text-2xl font-bold text-theme-text-primary mt-2">{analyticsData.completionRate}%</h3>
+                            <div className="w-full bg-theme-bg-overlay h-1 rounded-full mt-2 overflow-hidden">
                                 <div 
                                     className="bg-white h-full rounded-full transition-all duration-500" 
                                     style={{ width: `${analyticsData.completionRate}%` }}
@@ -433,15 +433,15 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                                 initial={{ opacity: 0, height: 0 }}
                                 animate={{ opacity: 1, height: 'auto' }}
                                 exit={{ opacity: 0, height: 0 }}
-                                className="bg-zinc-900 border border-white/10 rounded-xl p-3 flex items-center justify-between px-4 text-xs text-zinc-200"
+                                className="bg-theme-bg-elevated border border-theme-border-primary/10 rounded-xl p-3 flex items-center justify-between px-4 text-xs text-zinc-200"
                             >
                                 <div className="flex items-center gap-2">
                                     <span className="w-2 h-2 rounded-full bg-white"></span>
-                                    <span>Filtering timing & overdue metrics by priority: <strong className="text-white underline">{selectedPriority}</strong></span>
+                                    <span>Filtering timing & overdue metrics by priority: <strong className="text-theme-text-primary underline">{selectedPriority}</strong></span>
                                 </div>
                                 <button 
                                     onClick={() => setSelectedPriority(null)}
-                                    className="text-[11px] bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg transition-colors font-bold"
+                                    className="text-[11px] bg-white/10 hover:bg-white/20 text-theme-text-primary px-2.5 py-1 rounded-lg transition-colors font-bold"
                                 >
                                     Reset Filter
                                 </button>
@@ -452,33 +452,33 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                     {/* SECTION A — Stage & Status Analysis */}
                     <motion.div variants={itemVariants} className="space-y-4">
                         <div className="flex items-center gap-2 border-b border-white/[0.06] pb-2">
-                            <span className="text-xs font-bold text-white uppercase font-mono tracking-wider">Section A</span>
+                            <span className="text-xs font-bold text-theme-text-primary uppercase font-mono tracking-wider">Section A</span>
                             <span className="text-zinc-600">•</span>
-                            <h3 className="text-sm font-bold text-zinc-300">Stage & Status Analysis</h3>
+                            <h3 className="text-sm font-bold text-theme-text-secondary">Stage & Status Analysis</h3>
                         </div>
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                             {/* A1. Goal Stage Funnel */}
                             <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col justify-between">
                                 <div>
-                                    <h4 className="text-sm font-bold text-white">Goal Stage Funnel</h4>
-                                    <p className="text-[11px] text-zinc-400 mt-0.5 mb-5">Distribution across the 5-stage lifecycle.</p>
+                                    <h4 className="text-sm font-bold text-theme-text-primary">Goal Stage Funnel</h4>
+                                    <p className="text-[11px] text-theme-text-muted mt-0.5 mb-5">Distribution across the 5-stage lifecycle.</p>
                                 </div>
 
                                 {goals.length === 0 ? (
-                                    <div className="h-44 flex items-center justify-center text-xs text-zinc-500 italic">No goals in workspace</div>
+                                    <div className="h-44 flex items-center justify-center text-xs text-theme-text-disabled italic">No goals in workspace</div>
                                 ) : (
                                     <div className="space-y-3 my-auto">
                                         {analyticsData.stageFunnelData.map((item, idx) => (
                                             <div key={idx} className="space-y-1">
                                                 <div className="flex items-center justify-between text-xs font-medium">
-                                                    <span className="text-zinc-300 flex items-center gap-2">
+                                                    <span className="text-theme-text-secondary flex items-center gap-2">
                                                         <span className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }}></span>
                                                         {item.name}
                                                     </span>
-                                                    <span className="text-white font-bold font-mono">{item.count} ({item.pct}%)</span>
+                                                    <span className="text-theme-text-primary font-bold font-mono">{item.count} ({item.pct}%)</span>
                                                 </div>
-                                                <div className="w-full bg-zinc-900 h-1.5 rounded-full overflow-hidden">
+                                                <div className="w-full bg-theme-bg-elevated h-1.5 rounded-full overflow-hidden">
                                                     <div 
                                                         className="h-full transition-all duration-500 rounded-full"
                                                         style={{ width: `${item.pct}%`, backgroundColor: item.color }}
@@ -493,12 +493,12 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                             {/* A2. Started vs Completed */}
                             <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col">
                                 <div className="mb-3">
-                                    <h4 className="text-sm font-bold text-white">Started vs. Completed Over Time</h4>
-                                    <p className="text-[11px] text-zinc-400 mt-0.5">Activation trajectory compared against finished delivery.</p>
+                                    <h4 className="text-sm font-bold text-theme-text-primary">Started vs. Completed Over Time</h4>
+                                    <p className="text-[11px] text-theme-text-muted mt-0.5">Activation trajectory compared against finished delivery.</p>
                                 </div>
 
                                 {analyticsData.startedVsCompletedData.length === 0 ? (
-                                    <div className="flex-1 h-52 flex items-center justify-center text-xs text-zinc-500 italic">No time-series activity logged in this period</div>
+                                    <div className="flex-1 h-52 flex items-center justify-center text-xs text-theme-text-disabled italic">No time-series activity logged in this period</div>
                                 ) : (
                                     <div className="h-56 w-full pt-2">
                                         <ResponsiveContainer width="100%" height="100%">
@@ -519,13 +519,13 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                             {/* A3. Priority Distribution (Interactive) */}
                             <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col justify-between">
                                 <div>
-                                    <span className="text-[10px] font-mono text-zinc-500 uppercase block">Interactive Donut</span>
-                                    <h4 className="text-sm font-bold text-white mt-0.5">Active Priority Distribution</h4>
-                                    <p className="text-[11px] text-zinc-400 mt-0.5">Click any slice below to filter down timing metrics.</p>
+                                    <span className="text-[10px] font-mono text-theme-text-disabled uppercase block">Interactive Donut</span>
+                                    <h4 className="text-sm font-bold text-theme-text-primary mt-0.5">Active Priority Distribution</h4>
+                                    <p className="text-[11px] text-theme-text-muted mt-0.5">Click any slice below to filter down timing metrics.</p>
                                 </div>
 
                                 {analyticsData.priorityDonutData.length === 0 ? (
-                                    <div className="h-52 flex items-center justify-center text-xs text-zinc-500 italic">No active goals found</div>
+                                    <div className="h-52 flex items-center justify-center text-xs text-theme-text-disabled italic">No active goals found</div>
                                 ) : (
                                     <div className="h-56 w-full flex flex-col items-center justify-center pt-2">
                                         <ResponsiveContainer width="100%" height="80%">
@@ -574,12 +574,12 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                             {/* A4. Completion Rate by Priority */}
                             <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col justify-between">
                                 <div>
-                                    <h4 className="text-sm font-bold text-white">Completion Rate by Priority</h4>
-                                    <p className="text-[11px] text-zinc-400 mt-0.5">Percentage of completed goals per level.</p>
+                                    <h4 className="text-sm font-bold text-theme-text-primary">Completion Rate by Priority</h4>
+                                    <p className="text-[11px] text-theme-text-muted mt-0.5">Percentage of completed goals per level.</p>
                                 </div>
 
                                 {analyticsData.completionByPrioData.length === 0 ? (
-                                    <div className="h-52 flex items-center justify-center text-xs text-zinc-500 italic">No completion data available</div>
+                                    <div className="h-52 flex items-center justify-center text-xs text-theme-text-disabled italic">No completion data available</div>
                                 ) : (
                                     <div className="h-56 w-full pt-4">
                                         <ResponsiveContainer width="100%" height="100%">
@@ -604,21 +604,21 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                     {/* SECTION B — Timing & Duration Analysis */}
                     <motion.div variants={itemVariants} className="space-y-4">
                         <div className="flex items-center gap-2 border-b border-white/[0.06] pb-2">
-                            <span className="text-xs font-bold text-white uppercase font-mono tracking-wider">Section B</span>
+                            <span className="text-xs font-bold text-theme-text-primary uppercase font-mono tracking-wider">Section B</span>
                             <span className="text-zinc-600">•</span>
-                            <h3 className="text-sm font-bold text-zinc-300">Timing & Duration Analysis</h3>
+                            <h3 className="text-sm font-bold text-theme-text-secondary">Timing & Duration Analysis</h3>
                         </div>
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                             {/* B1. Average Time-to-Completion */}
                             <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col">
                                 <div className="mb-3">
-                                    <h4 className="text-sm font-bold text-white">Average Time-to-Completion</h4>
-                                    <p className="text-[11px] text-zinc-400 mt-0.5">Average days from activation to final completion.</p>
+                                    <h4 className="text-sm font-bold text-theme-text-primary">Average Time-to-Completion</h4>
+                                    <p className="text-[11px] text-theme-text-muted mt-0.5">Average days from activation to final completion.</p>
                                 </div>
 
                                 {analyticsData.avgTimeByPrioData.every(d => d.count === 0) ? (
-                                    <div className="h-52 flex items-center justify-center text-xs text-zinc-500 italic">No completed goals in this range</div>
+                                    <div className="h-52 flex items-center justify-center text-xs text-theme-text-disabled italic">No completed goals in this range</div>
                                 ) : (
                                     <div className="h-56 w-full">
                                         <ResponsiveContainer width="100%" height="100%">
@@ -641,12 +641,12 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                             {/* B2. Time-In-Stage Breakdown */}
                             <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col justify-between">
                                 <div>
-                                    <h4 className="text-sm font-bold text-white">Time-in-Stage Breakdown</h4>
-                                    <p className="text-[11px] text-zinc-400 mt-0.5">Average proportion of time spent across lifecycle stages.</p>
+                                    <h4 className="text-sm font-bold text-theme-text-primary">Time-in-Stage Breakdown</h4>
+                                    <p className="text-[11px] text-theme-text-muted mt-0.5">Average proportion of time spent across lifecycle stages.</p>
                                 </div>
 
                                 {analyticsData.completedThisPeriod === 0 ? (
-                                    <div className="h-52 flex items-center justify-center text-xs text-zinc-500 italic">No completed goals to evaluate stage throughput</div>
+                                    <div className="h-52 flex items-center justify-center text-xs text-theme-text-disabled italic">No completed goals to evaluate stage throughput</div>
                                 ) : (
                                     <div className="h-56 w-full flex flex-col justify-center">
                                         <ResponsiveContainer width="100%" height={110}>
@@ -661,7 +661,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                                                 <Bar dataKey="on_hold" name="On Hold" stackId="a" fill="#71717A" radius={[0, 4, 4, 0]} barSize={24} />
                                             </BarChart>
                                         </ResponsiveContainer>
-                                        <p className="text-center text-[10px] text-zinc-500 mt-2 font-mono">
+                                        <p className="text-center text-[10px] text-theme-text-disabled mt-2 font-mono">
                                             * Missing legacy timestamps cleanly excluded from average divisor counts.
                                         </p>
                                     </div>
@@ -673,21 +673,21 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                         <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5">
                             <div className="flex items-center justify-between mb-4">
                                 <div>
-                                    <span className="text-[10px] font-bold uppercase font-mono tracking-widest text-zinc-400 block">Action Required</span>
-                                    <h4 className="text-sm font-bold text-white mt-0.5">Overdue Goals Flagged List</h4>
+                                    <span className="text-[10px] font-bold uppercase font-mono tracking-widest text-theme-text-muted block">Action Required</span>
+                                    <h4 className="text-sm font-bold text-theme-text-primary mt-0.5">Overdue Goals Flagged List</h4>
                                 </div>
-                                <span className="text-xs font-mono text-zinc-400">{analyticsData.overdueList.length} overdue</span>
+                                <span className="text-xs font-mono text-theme-text-muted">{analyticsData.overdueList.length} overdue</span>
                             </div>
 
                             {analyticsData.overdueList.length === 0 ? (
-                                <div className="py-10 text-center text-xs text-zinc-500 italic">
+                                <div className="py-10 text-center text-xs text-theme-text-disabled italic">
                                     All active goals are on schedule. Zero overdue items recorded.
                                 </div>
                             ) : (
                                 <div className="overflow-x-auto scrollbar-none">
                                     <table className="w-full text-left border-collapse text-xs">
                                         <thead>
-                                            <tr className="border-b border-white/[0.06] text-zinc-500 font-mono text-[10px] uppercase tracking-wider">
+                                            <tr className="border-b border-white/[0.06] text-theme-text-disabled font-mono text-[10px] uppercase tracking-wider">
                                                 <th className="py-2.5 px-3 font-medium">Goal Title</th>
                                                 <th className="py-2.5 px-3 font-medium">Priority</th>
                                                 <th className="py-2.5 px-3 font-medium">Target Date</th>
@@ -707,17 +707,17 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                                                     className="hover:bg-white/[0.04] transition-colors cursor-pointer group"
                                                     title="Click to view directly in Calendar Stage"
                                                 >
-                                                    <td className="py-3 px-3 font-bold text-white max-w-xs truncate">{g.name || g.title}</td>
+                                                    <td className="py-3 px-3 font-bold text-theme-text-primary max-w-xs truncate">{g.name || g.title}</td>
                                                     <td className="py-3 px-3">
-                                                        <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase font-mono border border-white/10 bg-white/[0.03] text-zinc-300">
+                                                        <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase font-mono border border-theme-border-primary/10 bg-white/[0.03] text-theme-text-secondary">
                                                             {g.priorityLabel}
                                                         </span>
                                                     </td>
-                                                    <td className="py-3 px-3 font-mono text-zinc-400">{new Date(g.targetDate).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</td>
-                                                    <td className="py-3 px-3 text-right font-bold font-mono text-zinc-300">
+                                                    <td className="py-3 px-3 font-mono text-theme-text-muted">{new Date(g.targetDate).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</td>
+                                                    <td className="py-3 px-3 text-right font-bold font-mono text-theme-text-secondary">
                                                         +{g.daysOverdue} d
                                                     </td>
-                                                    <td className="py-3 px-3 text-right text-[10px] font-mono text-zinc-500 group-hover:text-white transition-colors">
+                                                    <td className="py-3 px-3 text-right text-[10px] font-mono text-theme-text-disabled group-hover:text-theme-text-primary transition-colors">
                                                         View in Calendar →
                                                     </td>
                                                 </tr>
@@ -732,21 +732,21 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                     {/* SECTION C — Completion Trends & Composition */}
                     <motion.div variants={itemVariants} className="space-y-4">
                         <div className="flex items-center gap-2 border-b border-white/[0.06] pb-2">
-                            <span className="text-xs font-bold text-white uppercase font-mono tracking-wider">Section C</span>
+                            <span className="text-xs font-bold text-theme-text-primary uppercase font-mono tracking-wider">Section C</span>
                             <span className="text-zinc-600">•</span>
-                            <h3 className="text-sm font-bold text-zinc-300">Completion Trends & Composition</h3>
+                            <h3 className="text-sm font-bold text-theme-text-secondary">Completion Trends & Composition</h3>
                         </div>
 
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                             {/* C1. Cumulative completed over time */}
                             <div className="lg:col-span-2 bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col">
                                 <div className="mb-3">
-                                    <h4 className="text-sm font-bold text-white">Cumulative Goals Completed Over Time</h4>
-                                    <p className="text-[11px] text-zinc-400 mt-0.5">Running lifetime trajectory of completed objectives.</p>
+                                    <h4 className="text-sm font-bold text-theme-text-primary">Cumulative Goals Completed Over Time</h4>
+                                    <p className="text-[11px] text-theme-text-muted mt-0.5">Running lifetime trajectory of completed objectives.</p>
                                 </div>
 
                                 {analyticsData.cumulativeData.length === 0 ? (
-                                    <div className="h-56 flex items-center justify-center text-xs text-zinc-500 italic">No completed goals recorded yet</div>
+                                    <div className="h-56 flex items-center justify-center text-xs text-theme-text-disabled italic">No completed goals recorded yet</div>
                                 ) : (
                                     <div className="h-60 w-full pt-2">
                                         <ResponsiveContainer width="100%" height="100%">
@@ -774,10 +774,10 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                                 <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col justify-between flex-1">
                                     <div className="flex items-start justify-between">
                                         <div>
-                                            <h4 className="text-sm font-bold text-white">Abandonment Rate</h4>
-                                            <p className="text-[10px] text-zinc-400">Explicitly abandoned vs total.</p>
+                                            <h4 className="text-sm font-bold text-theme-text-primary">Abandonment Rate</h4>
+                                            <p className="text-[10px] text-theme-text-muted">Explicitly abandoned vs total.</p>
                                         </div>
-                                        <span className="text-xl font-mono font-bold text-zinc-300">{analyticsData.abandonmentRate}%</span>
+                                        <span className="text-xl font-mono font-bold text-theme-text-secondary">{analyticsData.abandonmentRate}%</span>
                                     </div>
 
                                     <div className="h-24 w-full flex items-center justify-center my-1">
@@ -800,7 +800,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                                             </PieChart>
                                         </ResponsiveContainer>
                                     </div>
-                                    <p className="text-[9px] text-zinc-500 font-mono text-center">
+                                    <p className="text-[9px] text-theme-text-disabled font-mono text-center">
                                         Neutral diagnostic tracking without judgment.
                                     </p>
                                 </div>
@@ -809,7 +809,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                                 {analyticsData.hasTeamField && (
                                     <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col justify-between flex-1">
                                         <div>
-                                            <h4 className="text-sm font-bold text-white">Personal vs. TeamOS</h4>
+                                            <h4 className="text-sm font-bold text-theme-text-primary">Personal vs. TeamOS</h4>
                                         </div>
                                         <div className="h-28 w-full mt-2">
                                             <ResponsiveContainer width="100%" height="100%">
@@ -835,7 +835,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                                         </div>
                                         <div className="flex justify-center gap-3 mt-1 text-[10px] font-mono">
                                             {analyticsData.compositionData.map((item, idx) => (
-                                                <span key={idx} className="flex items-center gap-1 text-zinc-400">
+                                                <span key={idx} className="flex items-center gap-1 text-theme-text-muted">
                                                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }}></span>
                                                     {item.name}: {item.value}
                                                 </span>

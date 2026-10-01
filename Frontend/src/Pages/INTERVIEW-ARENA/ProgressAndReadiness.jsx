@@ -27,23 +27,23 @@ const StepHeader = ({ stepNumber, title, subtitle, isActive, isCompleted, onTogg
                         ? 'bg-green-500/20 border border-green-500/30 text-green-400'
                         : isActive
                             ? 'bg-white text-black border border-white'
-                            : 'bg-[#1a1a1a] border border-[#2a2a2a] text-zinc-500'
+                            : 'bg-[#1a1a1a] border border-[#2a2a2a] text-theme-text-disabled'
                         }`}>
                         {isCompleted ? <Check className="w-5 h-5" /> : stepNumber}
                     </div>
                     <div className="text-left">
-                        <h3 className={`text-lg font-bold ${isActive || isCompleted ? 'text-white' : 'text-zinc-600'}`}>
+                        <h3 className={`text-lg font-bold ${isActive || isCompleted ? 'text-theme-text-primary' : 'text-zinc-600'}`}>
                             {title}
                         </h3>
                         {subtitle && (
-                            <p className={`text-sm mt-0.5 ${isActive || isCompleted ? 'text-zinc-400' : 'text-zinc-700'}`}>
+                            <p className={`text-sm mt-0.5 ${isActive || isCompleted ? 'text-theme-text-muted' : 'text-zinc-700'}`}>
                                 {subtitle}
                             </p>
                         )}
                     </div>
                 </div>
                 {(isActive || isCompleted) && (
-                    <ChevronDown className={`w-5 h-5 text-zinc-500 transition-transform duration-300 ${isActive ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-5 h-5 text-theme-text-disabled transition-transform duration-300 ${isActive ? 'rotate-180' : ''}`} />
                 )}
             </button>
 
@@ -318,17 +318,17 @@ ${jd.compensationSignals?.note ?? ""}
     };
 
     return (
-        <div className="min-h-screen bg-black text-neutral-100 font-sans py-8">
+        <div className="min-h-screen bg-theme-bg-primary text-neutral-100 font-sans py-8">
             <ToastContainer toasts={toasts} removeToast={removeToast} />
             <div className="max-w-5xl mx-auto px-4 sm:px-6">
 
                 {/* Page Header */}
                 <div className="mb-10">
-                    <span className="text-xs font-bold uppercase tracking-widest text-zinc-500 block">Career Analysis</span>
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mt-2 flex items-center gap-3">
+                    <span className="text-xs font-bold uppercase tracking-widest text-theme-text-disabled block">Career Analysis</span>
+                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-theme-text-primary mt-2 flex items-center gap-3">
                         Progress & Readiness <Sparkles className="w-7 h-7 text-yellow-500" />
                     </h1>
-                    <p className="text-zinc-400 mt-3 max-w-2xl text-base">
+                    <p className="text-theme-text-muted mt-3 max-w-2xl text-base">
                         Analyze your career profile to get growth recommendations, identify areas where you're lagging behind, and discover what you can do to improve.
                     </p>
                 </div>
@@ -351,10 +351,10 @@ ${jd.compensationSignals?.note ?? ""}
                                     key={index1}
                                     className="flex flex-col gap-4 p-5 rounded-2xl hover:bg-[#141414] transition-colors duration-200"
                                 >
-                                    <h2 className="text-white font-bold text-lg sm:text-xl flex items-center gap-2">
-                                        <Briefcase className="w-5 h-5 text-zinc-500" />
-                                        <span className='text-zinc-400 font-medium'>Resume Category:</span>
-                                        <span className='text-white'>{item.label}</span>
+                                    <h2 className="text-theme-text-primary font-bold text-lg sm:text-xl flex items-center gap-2">
+                                        <Briefcase className="w-5 h-5 text-theme-text-disabled" />
+                                        <span className='text-theme-text-muted font-medium'>Resume Category:</span>
+                                        <span className='text-theme-text-primary'>{item.label}</span>
                                     </h2>
 
                                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
@@ -371,7 +371,7 @@ ${jd.compensationSignals?.note ?? ""}
                                                     font-medium
                                                     ${jd.BroadRole === subRole
                                                         ? "bg-white text-black border-white"
-                                                        : "bg-[#1a1a1a] text-zinc-300 border-[#2a2a2a] hover:bg-white hover:text-black hover:border-white"
+                                                        : "bg-[#1a1a1a] text-theme-text-secondary border-[#2a2a2a] hover:bg-white hover:text-black hover:border-white"
                                                     }
                                                 `}
                                             >
@@ -396,13 +396,13 @@ ${jd.compensationSignals?.note ?? ""}
                         >
                             <div className="max-w-4xl mx-auto space-y-6">
 
-                                <p className="text-zinc-400 text-sm">
+                                <p className="text-theme-text-muted text-sm">
                                     Complete your Career Profile first, then provide the job-specific details below to generate a highly personalized, ATS-optimized resume tailored to your target role.
                                 </p>
 
                                 {/* Job Role */}
                                 <div>
-                                    <label className="block text-sm font-semibold text-zinc-300 mb-2">
+                                    <label className="block text-sm font-semibold text-theme-text-secondary mb-2">
                                         Job Role
                                     </label>
                                     <input
@@ -415,13 +415,13 @@ ${jd.compensationSignals?.note ?? ""}
                                             }))
                                         }
                                         placeholder="Software Engineer"
-                                        className="w-full rounded-xl border border-[#2a2a2a] bg-[#0a0a0a] px-4 py-3 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500/30 text-white placeholder-zinc-600"
+                                        className="w-full rounded-xl border border-[#2a2a2a] bg-[#0a0a0a] px-4 py-3 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500/30 text-theme-text-primary placeholder-zinc-600"
                                     />
                                 </div>
 
                                 {/* Company Name */}
                                 <div>
-                                    <label className="block text-sm font-semibold text-zinc-300 mb-2">
+                                    <label className="block text-sm font-semibold text-theme-text-secondary mb-2">
                                         Company Name
                                     </label>
                                     <input
@@ -434,14 +434,14 @@ ${jd.compensationSignals?.note ?? ""}
                                             }))
                                         }
                                         placeholder="Google"
-                                        className="w-full rounded-xl border border-[#2a2a2a] bg-[#0a0a0a] px-4 py-3 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500/30 text-white placeholder-zinc-600"
+                                        className="w-full rounded-xl border border-[#2a2a2a] bg-[#0a0a0a] px-4 py-3 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500/30 text-theme-text-primary placeholder-zinc-600"
                                     />
                                 </div>
 
                                 {/* Job Description */}
                                 <div>
                                     <div className="mb-1 flex items-center justify-between">
-                                        <label className="block text-sm font-semibold text-zinc-300 mb-2">
+                                        <label className="block text-sm font-semibold text-theme-text-secondary mb-2">
                                             Job Description
                                         </label>
                                         <div
@@ -485,7 +485,7 @@ ${jd.compensationSignals?.note ?? ""}
                                             }))
                                         }
                                         placeholder="Paste the complete job description here..."
-                                        className="w-full rounded-xl border border-[#2a2a2a] bg-[#0a0a0a] px-4 py-3 resize-none outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500/30 text-white placeholder-zinc-600"
+                                        className="w-full rounded-xl border border-[#2a2a2a] bg-[#0a0a0a] px-4 py-3 resize-none outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500/30 text-theme-text-primary placeholder-zinc-600"
                                     />
                                 </div>
 
@@ -493,18 +493,18 @@ ${jd.compensationSignals?.note ?? ""}
                                 <div className="rounded-xl bg-[#141414] p-4 border border-[#2a2a2a]">
                                     <div className="flex flex-col gap-2">
                                         <div>
-                                            <span className="font-semibold text-zinc-300">
+                                            <span className="font-semibold text-theme-text-secondary">
                                                 Resume Category:
                                             </span>{" "}
-                                            <span className='text-white'>
+                                            <span className='text-theme-text-primary'>
                                                 {jd.ResumeType}
                                             </span>
                                         </div>
                                         <div>
-                                            <span className="font-semibold text-zinc-300">
+                                            <span className="font-semibold text-theme-text-secondary">
                                                 Selected Role:
                                             </span>{" "}
-                                            <span className='text-white'>
+                                            <span className='text-theme-text-primary'>
                                                 {jd.BroadRole}
                                             </span>
                                         </div>
@@ -523,7 +523,7 @@ ${jd.compensationSignals?.note ?? ""}
                                                 BroadRole: ""
                                             }));
                                         }}
-                                        className="px-6 py-3 rounded-xl border border-[#2a2a2a] font-semibold text-zinc-300 hover:text-white hover:border-zinc-500 transition-all"
+                                        className="px-6 py-3 rounded-xl border border-[#2a2a2a] font-semibold text-theme-text-secondary hover:text-theme-text-primary hover:border-zinc-500 transition-all"
                                     >
                                         Back
                                     </button>

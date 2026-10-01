@@ -4,7 +4,7 @@ import CustomSelect from '@/components/ui/CustomSelect';
 
 
 const getDeadlineSlang = (deadline, status) => {
-    if (!deadline) return { text: "No rush... for now 👀", color: "text-zinc-500 bg-zinc-500/10 border-zinc-500/20" };
+    if (!deadline) return { text: "No rush... for now 👀", color: "text-theme-text-disabled bg-zinc-500/10 border-zinc-500/20" };
     if (status === 'done') return { text: "Done & dusted! ✅", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20" };
 
     const now = new Date();
@@ -37,7 +37,7 @@ const getDeadlineSlang = (deadline, status) => {
         return { text: `${diffDays} days left! Hurry! 🏃‍♂️`, color: "text-yellow-400 bg-yellow-400/10 border-yellow-400/20 font-medium" };
     }
 
-    return { text: `${diffDays} days left. Cool 😎`, color: "text-zinc-400 bg-zinc-400/10 border-zinc-400/20" };
+    return { text: `${diffDays} days left. Cool 😎`, color: "text-theme-text-muted bg-zinc-400/10 border-zinc-400/20" };
 };
 
 const PublicIssueListView = ({ allIssues = [] }) => {
@@ -71,10 +71,10 @@ const PublicIssueListView = ({ allIssues = [] }) => {
 
     const getStatusColor = (status) => {
         switch (status) {
-            case 'open': return 'bg-[#000000] text-zinc-300 border-white/[0.08]';
+            case 'open': return 'bg-[#000000] text-theme-text-secondary border-white/[0.08]';
             case 'in_progress': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
-            case 'done': return 'bg-white/[0.08] text-white border-white/[0.12]';
-            default: return 'bg-[#000000] text-zinc-400 border-white/[0.06]';
+            case 'done': return 'bg-white/[0.08] text-theme-text-primary border-white/[0.12]';
+            default: return 'bg-[#000000] text-theme-text-muted border-white/[0.06]';
         }
     };
 
@@ -82,9 +82,9 @@ const PublicIssueListView = ({ allIssues = [] }) => {
         switch (priority) {
             case 'urgent': return 'bg-red-500/10 text-red-400 border-red-500/20';
             case 'high': return 'bg-orange-500/10 text-orange-400 border-orange-500/20';
-            case 'medium': return 'bg-white/[0.06] text-zinc-300 border-white/[0.08]';
-            case 'low': return 'bg-[#000000] text-zinc-400 border-white/[0.06]';
-            default: return 'bg-[#000000] text-zinc-400 border-white/[0.06]';
+            case 'medium': return 'bg-white/[0.06] text-theme-text-secondary border-white/[0.08]';
+            case 'low': return 'bg-[#000000] text-theme-text-muted border-white/[0.06]';
+            default: return 'bg-[#000000] text-theme-text-muted border-white/[0.06]';
         }
     };
 
@@ -105,7 +105,7 @@ const PublicIssueListView = ({ allIssues = [] }) => {
                     <CustomSelect
                         value={typeFilter}
                         onChange={(e) => setTypeFilter(e.target.value)}
-                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-zinc-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
+                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
                     >
                         <option value="">All Types</option>
                         <option value="issue">Issue</option>
@@ -115,7 +115,7 @@ const PublicIssueListView = ({ allIssues = [] }) => {
                     <CustomSelect
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
-                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-zinc-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
+                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
                     >
                         <option value="">All Statuses</option>
                         <option value="open">Open</option>
@@ -125,7 +125,7 @@ const PublicIssueListView = ({ allIssues = [] }) => {
                     <CustomSelect
                         value={priorityFilter}
                         onChange={(e) => setPriorityFilter(e.target.value)}
-                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-zinc-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
+                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
                     >
                         <option value="">All Priorities</option>
                         <option value="urgent">Urgent</option>
@@ -138,7 +138,7 @@ const PublicIssueListView = ({ allIssues = [] }) => {
 
             {issues.length === 0 ? (
                 <div className="text-center py-12 bg-[#0a0a0a] border border-white/[0.05] rounded-2xl">
-                    <p className="text-zinc-400 font-medium">No issues found.</p>
+                    <p className="text-theme-text-muted font-medium">No issues found.</p>
                 </div>
             ) : (
                 <div className="space-y-3">
@@ -151,23 +151,23 @@ const PublicIssueListView = ({ allIssues = [] }) => {
                             <div className="flex items-start gap-4 flex-1 min-w-0 w-full">
                                 <div className="mt-1 shrink-0" title={issue.type}>{getTypeIcon(issue.type)}</div>
                                 <div className="min-w-0 flex-1 w-full">
-                                    <h4 className="text-white font-bold truncate group-hover:text-zinc-200 transition-colors block w-full">{issue.title}</h4>
-                                    <div className="flex flex-wrap items-center gap-3 mt-1 text-xs text-zinc-500">
+                                    <h4 className="text-theme-text-primary font-bold truncate group-hover:text-zinc-200 transition-colors block w-full">{issue.title}</h4>
+                                    <div className="flex flex-wrap items-center gap-3 mt-1 text-xs text-theme-text-disabled">
                                         {issue.assignedTo ? (
                                             <div className="flex flex-wrap items-center gap-2">
-                                                <div className="w-5 h-5 rounded-full bg-zinc-800 flex items-center justify-center overflow-hidden">
+                                                <div className="w-5 h-5 rounded-full bg-theme-bg-overlay flex items-center justify-center overflow-hidden">
                                                     {issue.assignedTo.photoUrl?.url && issue.assignedTo.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
                                                         <img src={issue.assignedTo.photoUrl.url} alt={issue.assignedTo.firstName} className="w-full h-full object-cover" />
                                                     ) : (
-                                                        <span className="text-[9px] font-bold text-white">{issue.assignedTo.firstName?.charAt(0).toUpperCase()}{issue.assignedTo.lastName?.charAt(0).toUpperCase()}</span>
+                                                        <span className="text-[9px] font-bold text-theme-text-primary">{issue.assignedTo.firstName?.charAt(0).toUpperCase()}{issue.assignedTo.lastName?.charAt(0).toUpperCase()}</span>
                                                     )}
                                                 </div>
-                                                <span className="text-zinc-300">{issue.assignedTo.firstName} {issue.assignedTo.lastName}</span>
+                                                <span className="text-theme-text-secondary">{issue.assignedTo.firstName} {issue.assignedTo.lastName}</span>
                                             </div>
                                         ) : (
                                             <div className="flex flex-wrap items-center gap-2">
                                                 <div className="w-5 h-5 rounded-full border border-dashed border-zinc-600 flex items-center justify-center shrink-0">
-                                                    <span className="text-[9px] text-zinc-500">?</span>
+                                                    <span className="text-[9px] text-theme-text-disabled">?</span>
                                                 </div>
                                                 <span>Unassigned</span>
                                             </div>

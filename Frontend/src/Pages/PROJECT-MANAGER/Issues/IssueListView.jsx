@@ -33,7 +33,7 @@ const getColorTheme = (str) => {
 };
 
 const getDeadlineSlang = (deadline, status) => {
-    if (!deadline) return { text: "No rush... for now 👀", color: "text-zinc-500 bg-zinc-500/10 border-zinc-500/20" };
+    if (!deadline) return { text: "No rush... for now 👀", color: "text-theme-text-disabled bg-zinc-500/10 border-zinc-500/20" };
     if (status === 'done') return { text: "Done & dusted! ✅", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20" };
 
     const now = new Date();
@@ -82,7 +82,7 @@ const getDeadlineSlang = (deadline, status) => {
         return { text: `${diffDays} days left! Hurry! 🏃‍♂️`, color: "text-yellow-400 bg-yellow-400/10 border-yellow-400/20 font-medium" };
     }
 
-    return { text: `${diffDays} days left. Cool 😎`, color: "text-zinc-400 bg-zinc-400/10 border-zinc-400/20" };
+    return { text: `${diffDays} days left. Cool 😎`, color: "text-theme-text-muted bg-zinc-400/10 border-zinc-400/20" };
 };
 
 const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle, teamName }) => {
@@ -241,7 +241,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                     <CustomSelect
                         value={typeFilter}
                         onChange={(e) => setTypeFilter(e.target.value)}
-                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-zinc-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
+                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
                     >
                         <option value="">All Types</option>
                         <option value="issue">Issue</option>
@@ -251,7 +251,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                     <CustomSelect
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
-                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-zinc-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
+                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
                     >
                         <option value="">All Statuses</option>
                         <option value="open">Open</option>
@@ -261,7 +261,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                     <CustomSelect
                         value={priorityFilter}
                         onChange={(e) => setPriorityFilter(e.target.value)}
-                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-zinc-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
+                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
                     >
                         <option value="">All Priorities</option>
                         <option value="urgent">Urgent</option>
@@ -286,7 +286,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                 </div>
             ) : issues.length === 0 ? (
                 <div className="text-center py-12 bg-[#0a0a0a] border border-white/[0.05] rounded-2xl">
-                    <p className="text-zinc-400 font-medium">No issues found. Create one to get started.</p>
+                    <p className="text-theme-text-muted font-medium">No issues found. Create one to get started.</p>
                 </div>
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -331,11 +331,11 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                                 className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-500 shadow-sm shrink-0 relative group z-10"
                                             >
                                                 <AlertTriangle className="w-5 h-5" />
-                                                <div className="absolute right-0 top-12 w-52 bg-black text-white text-xs rounded-xl p-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-[60] shadow-2xl border border-white/10 pointer-events-none">
+                                                <div className="absolute right-0 top-12 w-52 bg-theme-bg-primary text-theme-text-primary text-xs rounded-xl p-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-[60] shadow-2xl border border-theme-border-primary/10 pointer-events-none">
                                                     <div className="font-bold mb-2 text-red-400 uppercase tracking-wider text-[10px]">Action Required</div>
                                                     <ul className="list-disc pl-4 space-y-1">
                                                         {alertReasons.map((reason, idx) => (
-                                                            <li key={idx} className="text-zinc-300 leading-snug">{reason}</li>
+                                                            <li key={idx} className="text-theme-text-secondary leading-snug">{reason}</li>
                                                         ))}
                                                     </ul>
                                                 </div>
@@ -352,7 +352,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                         <div className="flex-1 min-w-0 pt-1">
                                             <p className={`${theme.text} text-[15px] font-semibold mb-2 capitalize`}>{issue.type}</p>
                                             <h3 className={`${theme.text} text-[26px] font-bold leading-[1.2] line-clamp-3 pr-2`}>{issue.title}</h3>
-        {isIdleIssue && <span className="inline-block mt-2 bg-black text-white border border-black text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wider" title={`Idle for ${diffDays} days`}>Idle ${diffDays}d</span>}
+        {isIdleIssue && <span className="inline-block mt-2 bg-theme-bg-primary text-theme-text-primary border border-black text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wider" title={`Idle for ${diffDays} days`}>Idle ${diffDays}d</span>}
                                         </div>
                                         <div className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-white shadow-sm border border-black/5 mt-1 relative">
                                             {issue.assignedTo ? (
@@ -364,7 +364,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                             ) : (
                                                 <span className="text-lg text-black/40 font-bold">?</span>
                                             )}
-                                            {issue.assignedTo && <div className="absolute inset-0 bg-black opacity-10"></div> /* Overlay to match Amazon logo darkness slightly if it was an image */}
+                                            {issue.assignedTo && <div className="absolute inset-0 bg-theme-bg-primary opacity-10"></div> /* Overlay to match Amazon logo darkness slightly if it was an image */}
                                         </div>
                                     </div>
 
@@ -428,7 +428,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                         </div>
                                     </div>
                                     
-                                    <button className="bg-[#1a1a1a] text-white font-bold px-7 py-3 rounded-full text-[15px] hover:bg-black transition-colors shrink-0">
+                                    <button className="bg-[#1a1a1a] text-theme-text-primary font-bold px-7 py-3 rounded-full text-[15px] hover:bg-theme-bg-primary transition-colors shrink-0">
                                         Details
                                     </button>
                                 </div>

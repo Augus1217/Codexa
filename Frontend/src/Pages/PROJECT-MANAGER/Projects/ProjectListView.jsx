@@ -81,7 +81,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                     <CustomSelect
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
-                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-zinc-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
+                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
                     >
                         <option value="">All Statuses</option>
                         <option value="planning">Planning</option>
@@ -92,7 +92,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                     <CustomSelect
                         value={priorityFilter}
                         onChange={(e) => setPriorityFilter(e.target.value)}
-                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-zinc-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
+                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
                     >
                         <option value="">All Priorities</option>
                         <option value="urgent">Urgent</option>
@@ -117,7 +117,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                 </div>
             ) : projects.length === 0 ? (
                 <div className="text-center py-12 bg-[#0a0a0a] border border-white/[0.05] rounded-2xl">
-                    <p className="text-zinc-400 font-medium">No projects found. Create one to get started.</p>
+                    <p className="text-theme-text-muted font-medium">No projects found. Create one to get started.</p>
                 </div>
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -139,7 +139,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                                     {/* Status & Github */}
                                     <div className="flex justify-between items-start mb-8">
                                         <div className="bg-white text-black text-[14px] font-bold px-4 py-2 rounded-full shadow-sm flex items-center gap-2">
-                                            <span className="w-2 h-2 rounded-full bg-black/80" />
+                                            <span className="w-2 h-2 rounded-full bg-theme-bg-primary/80" />
                                             {project.status ? project.status.replace('_', ' ') : 'PLANNING'}
                                         </div>
                                         {project.githubRepo ? (
@@ -172,7 +172,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                                             ) : (
                                                 <span className="text-lg font-bold text-black">{creatorInitials}</span>
                                             )}
-                                            <div className="absolute inset-0 bg-black opacity-10"></div>
+                                            <div className="absolute inset-0 bg-theme-bg-primary opacity-10"></div>
                                         </div>
                                     </div>
 
@@ -205,7 +205,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                                         </div>
                                     </div>
                                     
-                                    <button className="bg-[#1a1a1a] text-white font-bold px-7 py-3 rounded-full text-[15px] hover:bg-black transition-colors shrink-0">
+                                    <button className="bg-[#1a1a1a] text-theme-text-primary font-bold px-7 py-3 rounded-full text-[15px] hover:bg-theme-bg-primary transition-colors shrink-0">
                                         Details
                                     </button>
                                 </div>

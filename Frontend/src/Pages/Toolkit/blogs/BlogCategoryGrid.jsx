@@ -38,19 +38,19 @@ export default function BlogCategoryGrid({
   };
 
   return (
-    <div className="w-full bg-[#000000] text-white py-8 px-4 sm:px-6 mx-auto space-y-12 selection:bg-white/20 font-sans">
+    <div className="w-full bg-[#000000] text-theme-text-primary py-8 px-4 sm:px-6 mx-auto space-y-12 selection:bg-white/20 font-sans">
 
       {/* ── Hero Banner ────────────────────────────────────────── */}
       <div className="rounded-3xl bg-[#08080B] p-6 sm:p-12 shadow-2xl relative overflow-hidden flex flex-col items-center text-center group">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/[0.02] rounded-full blur-3xl pointer-events-none transition-all duration-700" />
 
-        <div className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-widest text-white/90 mb-5 shadow-inner relative z-10">
+        <div className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-widest text-theme-text-primary/90 mb-5 shadow-inner relative z-10">
           <Sparkles size={13} className="text-amber-300" />
           <span>Toolkit Content Hub & Strategy Studio</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-tight max-w-4xl relative z-10">
-          Deep-Dive Guides & <span className="text-white/70">Hackathon Strategy</span>
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-theme-text-primary leading-tight max-w-4xl relative z-10">
+          Deep-Dive Guides & <span className="text-theme-text-primary/70">Hackathon Strategy</span>
         </h1>
       </div>
 
@@ -58,16 +58,16 @@ export default function BlogCategoryGrid({
       {showSavedOnly ? (
         <section className="space-y-6">
           <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-            <h2 className="text-sm font-mono font-extrabold uppercase tracking-widest text-white/80 pl-2 border-l-2 border-white/40 flex items-center gap-2">
+            <h2 className="text-sm font-mono font-extrabold uppercase tracking-widest text-theme-text-primary/80 pl-2 border-l-2 border-white/40 flex items-center gap-2">
               <span>Saved Strategy Blogs</span>
             </h2>
           </div>
 
           {filteredPosts.length === 0 ? (
             <div className="py-20 text-center rounded-3xl bg-[#08080B] space-y-3">
-              <BookOpen size={40} className="text-white/30 mx-auto stroke-[1.5]" />
-              <div className="text-base font-bold text-white/80">No saved blogs yet</div>
-              <p className="text-xs text-white/50 max-w-sm mx-auto">
+              <BookOpen size={40} className="text-theme-text-primary/30 mx-auto stroke-[1.5]" />
+              <div className="text-base font-bold text-theme-text-primary/80">No saved blogs yet</div>
+              <p className="text-xs text-theme-text-primary/50 max-w-sm mx-auto">
                 You haven't saved any blog posts to your bookmarks yet. Click the bookmark icon on any article to save it here!
               </p>
             </div>
@@ -87,13 +87,13 @@ export default function BlogCategoryGrid({
 
                     <div className="space-y-4 relative z-10">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-white/80 bg-white/[0.06] px-2.5 py-1 rounded-md uppercase">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-theme-text-primary/80 bg-white/[0.06] px-2.5 py-1 rounded-md uppercase">
                           {post.category?.name || "Article"}
                         </span>
 
                         <div className="flex items-center gap-2">
-                          <span className="inline-flex items-center gap-1 text-xs font-bold text-white/60 bg-white/[0.04] px-2.5 py-1 rounded-full">
-                            <Clock size={12} className="text-white/80" />
+                          <span className="inline-flex items-center gap-1 text-xs font-bold text-theme-text-primary/60 bg-white/[0.04] px-2.5 py-1 rounded-full">
+                            <Clock size={12} className="text-theme-text-primary/80" />
                             <span>{mins} min</span>
                           </span>
 
@@ -104,32 +104,32 @@ export default function BlogCategoryGrid({
                               onToggleBookmark(post.id);
                             }}
                             className={`p-2 rounded-xl transition-all cursor-pointer ${isSaved
-                              ? "bg-white/20 text-white shadow-md"
-                              : "bg-white/[0.04] text-white/50 hover:bg-white/10 hover:text-white"
+                              ? "bg-white/20 text-theme-text-primary shadow-md"
+                              : "bg-white/[0.04] text-theme-text-primary/50 hover:bg-white/10 hover:text-theme-text-primary"
                               }`}
                           >
-                            <Bookmark size={14} className={isSaved ? "fill-white text-white" : ""} />
+                            <Bookmark size={14} className={isSaved ? "fill-white text-theme-text-primary" : ""} />
                           </button>
                         </div>
                       </div>
 
                       <div className="space-y-2 pt-1">
-                        <h3 className="text-xl font-black text-white group-hover:text-white/90 transition-colors leading-tight">
+                        <h3 className="text-xl font-black text-theme-text-primary group-hover:text-theme-text-primary/90 transition-colors leading-tight">
                           {post.title}
                         </h3>
-                        <p className="text-xs sm:text-sm text-white/70 leading-relaxed line-clamp-2">
+                        <p className="text-xs sm:text-sm text-theme-text-primary/70 leading-relaxed line-clamp-2">
                           {post.excerpt}
                         </p>
                       </div>
                     </div>
 
                     <div className="pt-5 mt-5 border-t border-white/[0.04] flex items-center justify-between relative z-10">
-                      <span className="text-xs font-bold text-white/60 flex items-center gap-1.5">
-                        <User size={13} className="text-white/80" />
+                      <span className="text-xs font-bold text-theme-text-primary/60 flex items-center gap-1.5">
+                        <User size={13} className="text-theme-text-primary/80" />
                         <span>{post.author?.name || "Team"}</span>
                       </span>
 
-                      <span className="text-xs font-extrabold text-white flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      <span className="text-xs font-extrabold text-theme-text-primary flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                         <span>Read article →</span>
                       </span>
                     </div>
@@ -144,17 +144,17 @@ export default function BlogCategoryGrid({
         <section className="space-y-6">
           <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
             <div className="flex items-center gap-3">
-              <span className="p-2.5 rounded-xl bg-white/[0.06] text-white shadow-sm">
+              <span className="p-2.5 rounded-xl bg-white/[0.06] text-theme-text-primary shadow-sm">
                 <Layers size={18} />
               </span>
               <div>
-                <h2 className="text-base sm:text-lg font-extrabold text-white">
+                <h2 className="text-base sm:text-lg font-extrabold text-theme-text-primary">
                   Content Pillars & Categories
                 </h2>
-                <p className="text-xs text-white/60">Select a category to explore specialized guides, templates, and frameworks</p>
+                <p className="text-xs text-theme-text-primary/60">Select a category to explore specialized guides, templates, and frameworks</p>
               </div>
             </div>
-            <span className="text-xs font-mono uppercase font-bold text-white/50 hidden sm:inline">
+            <span className="text-xs font-mono uppercase font-bold text-theme-text-primary/50 hidden sm:inline">
               {categories.length} {categories.length === 1 ? "Category Active" : "Categories Available"}
             </span>
           </div>
@@ -185,28 +185,28 @@ export default function BlogCategoryGrid({
                     )}
 
                     <div className="flex items-center justify-between">
-                      <div className="w-12 h-12 rounded-2xl bg-white/[0.06] text-white flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+                      <div className="w-12 h-12 rounded-2xl bg-white/[0.06] text-theme-text-primary flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
                         <IconComp size={24} />
                       </div>
-                      <span className="text-xs font-mono font-black uppercase px-3 py-1 rounded-full bg-white/[0.04] text-white/70">
+                      <span className="text-xs font-mono font-black uppercase px-3 py-1 rounded-full bg-white/[0.04] text-theme-text-primary/70">
                         {postCount} {postCount === 1 ? "Guide" : "Guides"}
                       </span>
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="text-[11px] font-mono font-black uppercase tracking-widest text-white/50">
+                      <div className="text-[11px] font-mono font-black uppercase tracking-widest text-theme-text-primary/50">
                         {cat.fullName || cat.name}
                       </div>
-                      <h3 className="text-2xl font-black text-white group-hover:text-white/90 transition-colors">
+                      <h3 className="text-2xl font-black text-theme-text-primary group-hover:text-theme-text-primary/90 transition-colors">
                         {cat.name}
                       </h3>
-                      <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-normal pt-1">
+                      <p className="text-xs sm:text-sm text-theme-text-primary/60 leading-relaxed font-normal pt-1">
                         {cat.description}
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-6 mt-6 border-t border-white/[0.04] flex items-center justify-between text-xs font-extrabold text-white relative z-10 group-hover:underline">
+                  <div className="pt-6 mt-6 border-t border-white/[0.04] flex items-center justify-between text-xs font-extrabold text-theme-text-primary relative z-10 group-hover:underline">
                     <span>Explore {cat.name} Guides</span>
                     <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
                   </div>

@@ -4,7 +4,7 @@ import Landing from './Landing'
 
 const InterViewArena = () => {
     return (
-        <div className="w-full bg-black min-h-screen text-white">
+        <div className="w-full bg-theme-bg-primary min-h-screen text-theme-text-primary">
             <Landing />
         </div>
 

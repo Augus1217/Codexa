@@ -19,7 +19,7 @@ import ProjectMarkdownEditor from '../../../components/ProjectMarkdown/ProjectMa
 import CustomSelect from '@/components/ui/CustomSelect';
 
 const getDeadlineSlang = (deadline, status) => {
-    if (!deadline) return { text: "No rush... for now 👀", color: "text-zinc-500 bg-zinc-500/10 border-zinc-500/20" };
+    if (!deadline) return { text: "No rush... for now 👀", color: "text-theme-text-disabled bg-zinc-500/10 border-zinc-500/20" };
     if (status === 'done') return { text: "Done & dusted! ✅", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20" };
 
     const now = new Date();
@@ -68,7 +68,7 @@ const getDeadlineSlang = (deadline, status) => {
         return { text: `${diffDays} days left! Hurry! 🏃‍♂️`, color: "text-yellow-400 bg-yellow-400/10 border-yellow-400/20 font-medium" };
     }
 
-    return { text: `${diffDays} days left. Cool 😎`, color: "text-zinc-400 bg-zinc-400/10 border-zinc-400/20" };
+    return { text: `${diffDays} days left. Cool 😎`, color: "text-theme-text-muted bg-zinc-400/10 border-zinc-400/20" };
 };
 
 const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
@@ -235,7 +235,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
         }
     };
 
-    if (loading) return <div className="text-zinc-500 animate-pulse">Loading issue details...</div>;
+    if (loading) return <div className="text-theme-text-disabled animate-pulse">Loading issue details...</div>;
     if (error) return <div className="text-red-400">{error}</div>;
 
     const getTypeIcon = (type) => {
@@ -248,10 +248,10 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
 
     const getStatusColor = (status) => {
         switch (status) {
-            case 'open': return 'bg-[#000000] text-zinc-300 border-white/[0.08]';
+            case 'open': return 'bg-[#000000] text-theme-text-secondary border-white/[0.08]';
             case 'in_progress': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
-            case 'done': return 'bg-white/[0.08] text-white border-white/[0.12]';
-            default: return 'bg-[#000000] text-zinc-400 border-white/[0.06]';
+            case 'done': return 'bg-white/[0.08] text-theme-text-primary border-white/[0.12]';
+            default: return 'bg-[#000000] text-theme-text-muted border-white/[0.06]';
         }
     };
 
@@ -261,7 +261,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
             case 'PARTIALLY_VERIFIED': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
             case 'NOT_ADDRESSED': return 'bg-rose-500/10 text-rose-400 border-rose-500/20';
             case 'NEEDS_HUMAN_REVIEW': return 'bg-purple-500/10 text-purple-300 border-purple-500/20';
-            default: return 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20';
+            default: return 'bg-zinc-500/10 text-theme-text-muted border-zinc-500/20';
         }
     };
 
@@ -269,9 +269,9 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
         switch (priority) {
             case 'urgent': return 'bg-red-500/10 text-red-400 border-red-500/20';
             case 'high': return 'bg-orange-500/10 text-orange-400 border-orange-500/20';
-            case 'medium': return 'bg-white/[0.06] text-zinc-300 border-white/[0.08]';
-            case 'low': return 'bg-[#000000] text-zinc-400 border-white/[0.06]';
-            default: return 'bg-[#000000] text-zinc-400 border-white/[0.06]';
+            case 'medium': return 'bg-white/[0.06] text-theme-text-secondary border-white/[0.08]';
+            case 'low': return 'bg-[#000000] text-theme-text-muted border-white/[0.06]';
+            default: return 'bg-[#000000] text-theme-text-muted border-white/[0.06]';
         }
     };
 
@@ -280,7 +280,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
 
     return (
         <div className="relative animate-in fade-in slide-in-from-bottom-4 duration-300 w-full h-full">
-            <button onClick={onBack} className="text-zinc-500 hover:text-white flex items-center gap-2 text-sm mb-6 transition-colors font-semibold">
+            <button onClick={onBack} className="text-theme-text-disabled hover:text-theme-text-primary flex items-center gap-2 text-sm mb-6 transition-colors font-semibold">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m15 18l-6-6l6-6" /></svg>
                 Back to Issues
             </button>
@@ -289,7 +289,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                 <button
                     onClick={() => navigate('/app/discussions', { state: { openTeamId: teamId, openConversationId: issueId } })}
                     title="Open Discussion"
-                    className="p-2.5 text-zinc-400 hover:text-white bg-[#000000] hover:bg-white/[0.05] rounded-xl transition-colors border border-white/[0.06] flex items-center justify-center shadow-sm"
+                    className="p-2.5 text-theme-text-muted hover:text-theme-text-primary bg-[#000000] hover:bg-white/[0.05] rounded-xl transition-colors border border-white/[0.06] flex items-center justify-center shadow-sm"
                 >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -300,7 +300,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                     <button
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                         title="Issue Options"
-                        className="p-2.5 text-zinc-400 hover:text-white bg-[#000000] hover:bg-white/[0.05] rounded-xl transition-colors border border-white/[0.06] flex items-center justify-center shadow-sm"
+                        className="p-2.5 text-theme-text-muted hover:text-theme-text-primary bg-[#000000] hover:bg-white/[0.05] rounded-xl transition-colors border border-white/[0.06] flex items-center justify-center shadow-sm"
                     >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
@@ -311,13 +311,13 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                         <div className="absolute right-0 mt-2 w-52 bg-[#0a0a0a] border border-white/[0.08] rounded-xl shadow-2xl py-2 overflow-hidden animate-in fade-in zoom-in-95 duration-150 z-30">
                             <button
                                 onClick={() => { setIsMenuOpen(false); setIsLinkModalOpen(true); }}
-                                className="w-full text-left px-4 py-2.5 text-xs font-bold text-white hover:bg-white/[0.05] flex items-center justify-between transition-colors"
+                                className="w-full text-left px-4 py-2.5 text-xs font-bold text-theme-text-primary hover:bg-white/[0.05] flex items-center justify-between transition-colors"
                             >
                                 <span className="flex items-center gap-2.5">
-                                    <svg className="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+                                    <svg className="w-4 h-4 text-theme-text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
                                     Issue Links
                                 </span>
-                                <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded-full font-semibold text-zinc-300">
+                                <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded-full font-semibold text-theme-text-secondary">
                                     {issue?.links?.length || 0}
                                 </span>
                             </button>
@@ -352,7 +352,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                     <TitleImprover
                         title={editData.title}
                         setTitle={val => setEditData({ ...editData, title: val })}
-                        inputClassName="w-full bg-[#000000] border border-white/[0.08] rounded-xl px-4 py-2.5 text-white font-bold text-xl focus:outline-none focus:border-white/[0.2] transition-colors"
+                        inputClassName="w-full bg-[#000000] border border-white/[0.08] rounded-xl px-4 py-2.5 text-theme-text-primary font-bold text-xl focus:outline-none focus:border-white/[0.2] transition-colors"
                     />
 
                     <DescriptionGenerator
@@ -362,7 +362,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                     />
 
                     <div>
-                        <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Description</label>
+                        <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Description</label>
                         <ProjectMarkdownEditor
                             value={editData.description}
                             onChange={(val) => setEditData({ ...editData, description: val })}
@@ -371,11 +371,11 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                     </div>
                     <div className="flex flex-wrap gap-3 items-end">
                         <div className="flex flex-col gap-1">
-                            <label className="text-[10px] text-zinc-500 uppercase font-semibold">Status</label>
+                            <label className="text-[10px] text-theme-text-disabled uppercase font-semibold">Status</label>
                             <CustomSelect
                                 value={editData.status}
                                 onChange={e => setEditData({ ...editData, status: e.target.value })}
-                                className="bg-[#000000] border border-white/[0.08] rounded-xl px-3.5 py-2 text-white text-sm font-semibold focus:outline-none focus:border-white/[0.2] transition-colors"
+                                className="bg-[#000000] border border-white/[0.08] rounded-xl px-3.5 py-2 text-theme-text-primary text-sm font-semibold focus:outline-none focus:border-white/[0.2] transition-colors"
                             >
                                 <option value="open">Open</option>
                                 <option value="in_progress">In Progress</option>
@@ -383,11 +383,11 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                             </CustomSelect>
                         </div>
                         <div className="flex flex-col gap-1">
-                            <label className="text-[10px] text-zinc-500 uppercase font-semibold">Priority</label>
+                            <label className="text-[10px] text-theme-text-disabled uppercase font-semibold">Priority</label>
                             <CustomSelect
                                 value={editData.priority}
                                 onChange={e => setEditData({ ...editData, priority: e.target.value })}
-                                className="bg-[#000000] border border-white/[0.08] rounded-xl px-3.5 py-2 text-white text-sm font-semibold focus:outline-none focus:border-white/[0.2] transition-colors"
+                                className="bg-[#000000] border border-white/[0.08] rounded-xl px-3.5 py-2 text-theme-text-primary text-sm font-semibold focus:outline-none focus:border-white/[0.2] transition-colors"
                             >
                                 <option value="low">Low</option>
                                 <option value="medium">Medium</option>
@@ -396,12 +396,12 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                             </CustomSelect>
                         </div>
                         <div className="flex flex-col gap-1 min-w-[150px]">
-                            <label className="text-[10px] text-zinc-500 uppercase font-semibold">Deadline</label>
+                            <label className="text-[10px] text-theme-text-disabled uppercase font-semibold">Deadline</label>
                             <input
                                 type="date"
                                 value={editData.deadline || ''}
                                 onChange={e => setEditData({ ...editData, deadline: e.target.value })}
-                                className="bg-[#000000] border border-white/[0.08] rounded-xl px-3.5 py-2 text-white text-sm font-semibold focus:outline-none focus:border-white/[0.2] transition-colors"
+                                className="bg-[#000000] border border-white/[0.08] rounded-xl px-3.5 py-2 text-theme-text-primary text-sm font-semibold focus:outline-none focus:border-white/[0.2] transition-colors"
                             />
                         </div>
                     </div>
@@ -409,7 +409,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                         <button onClick={handleSave} disabled={saving} className="bg-white hover:bg-zinc-200 text-black font-bold px-5 py-2 rounded-xl text-sm transition-all shadow-[0_0_15px_rgba(255,255,255,0.15)] active:scale-95">
                             {saving ? 'Saving...' : 'Save Changes'}
                         </button>
-                        <button onClick={() => setIsEditing(false)} className="bg-[#000000] hover:bg-white/[0.05] border border-white/[0.06] text-zinc-300 font-semibold px-4 py-2 rounded-xl text-sm transition-colors">
+                        <button onClick={() => setIsEditing(false)} className="bg-[#000000] hover:bg-white/[0.05] border border-white/[0.06] text-theme-text-secondary font-semibold px-4 py-2 rounded-xl text-sm transition-colors">
                             Cancel
                         </button>
                     </div>
@@ -420,15 +420,15 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                         {getTypeIcon(issue.type)}
                     </div>
                     <div className="flex items-center gap-3 mb-3">
-                        <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{issue.title}</h2>
-                        <button onClick={() => setIsEditing(true)} className="text-zinc-500 hover:text-white transition-colors p-1 rounded hover:bg-white/[0.05]" title="Edit Issue">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-theme-text-primary tracking-tight">{issue.title}</h2>
+                        <button onClick={() => setIsEditing(true)} className="text-theme-text-disabled hover:text-theme-text-primary transition-colors p-1 rounded hover:bg-white/[0.05]" title="Edit Issue">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83l3.75 3.75z" /></svg>
                         </button>
                     </div>
 
                     <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8 bg-[#000000] border border-white/[0.06] rounded-xl p-4">
                         <div className="flex-1 space-y-1.5">
-                            <span className="text-[10px] uppercase tracking-wider font-bold text-zinc-500">Human Claim</span>
+                            <span className="text-[10px] uppercase tracking-wider font-bold text-theme-text-disabled">Human Claim</span>
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className={`text-[11px] uppercase tracking-wider font-extrabold px-3 py-1.5 rounded-lg border ${getStatusColor(issue.status)}`}>
                                     {issue.status.replace('_', ' ')}
@@ -443,7 +443,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                         </div>
                         <div className="hidden sm:block w-px h-12 bg-white/[0.06]"></div>
                         <div className="flex-1 space-y-1.5">
-                            <span className="text-[10px] uppercase tracking-wider font-bold text-zinc-500">Engineering Verification</span>
+                            <span className="text-[10px] uppercase tracking-wider font-bold text-theme-text-disabled">Engineering Verification</span>
                             <div className="flex items-center gap-2">
                                 <span className={`text-[11px] uppercase tracking-wider font-extrabold px-3 py-1.5 rounded-lg border ${getVerificationStatusColor(issue.verificationStatus)}`}>
                                     {issue.verificationStatus ? issue.verificationStatus.replace(/_/g, ' ') : 'UNVERIFIED'}
@@ -452,19 +452,19 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                         </div>
                     </div>
 
-                    <div className="pt-6 mt-6 border-t border-zinc-800/50 mb-8 grid grid-cols-1 xl:grid-cols-2 gap-8 items-stretch">
+                    <div className="pt-6 mt-6 border-t border-theme-border-subtle/50 mb-8 grid grid-cols-1 xl:grid-cols-2 gap-8 items-stretch">
                         <div className="flex flex-col h-full relative group">
-                            <h3 className="text-[11px] font-bold text-zinc-500 uppercase tracking-widest mb-3 flex items-center gap-2">
+                            <h3 className="text-[11px] font-bold text-theme-text-disabled uppercase tracking-widest mb-3 flex items-center gap-2">
                                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h7" /></svg>
                                 Issue Description
                             </h3>
-                            <div className="flex-1 bg-[#09090b]/80 backdrop-blur-xl border border-zinc-800/80 rounded-2xl p-6 shadow-[0_0_40px_rgba(0,0,0,0.5)] overflow-x-auto overflow-y-auto max-h-[85vh] xl:max-h-none xl:h-full custom-scrollbar transition-all duration-300 group-hover:border-zinc-700/80">
+                            <div className="flex-1 bg-[#09090b]/80 backdrop-blur-xl border border-theme-border-subtle/80 rounded-2xl p-6 shadow-[0_0_40px_rgba(0,0,0,0.5)] overflow-x-auto overflow-y-auto max-h-[85vh] xl:max-h-none xl:h-full custom-scrollbar transition-all duration-300 group-hover:border-theme-border-subtle/80">
                                 <ProjectMarkdownRenderer content={issue.description} />
                             </div>
                         </div>
                         
                         <div className="flex flex-col h-full relative group">
-                            <h3 className="text-[11px] font-bold text-zinc-500 uppercase tracking-widest mb-3 flex items-center gap-2">
+                            <h3 className="text-[11px] font-bold text-theme-text-disabled uppercase tracking-widest mb-3 flex items-center gap-2">
                                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                 Verification Contract
                             </h3>
@@ -481,20 +481,20 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 mb-8">
                         <div>
-                            <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2.5">Assignment</h3>
+                            <h3 className="text-xs font-semibold text-theme-text-muted uppercase tracking-wider mb-2.5">Assignment</h3>
 
                             {issue.assignedTo ? (
                                 <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-3 md:p-5 shadow-sm">
                                     <div className="flex items-center gap-3 mb-4">
-                                        <div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center overflow-hidden shrink-0 border border-white/10">
+                                        <div className="w-10 h-10 rounded-full bg-theme-bg-overlay flex items-center justify-center overflow-hidden shrink-0 border border-theme-border-primary/10">
                                             {issue.assignedTo.photoUrl?.url && issue.assignedTo.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
                                                 <img src={issue.assignedTo.photoUrl.url} alt={issue.assignedTo.firstName} className="w-full h-full object-cover" />
                                             ) : (
-                                                <span className="text-xs font-bold text-white">{issue.assignedTo.firstName?.charAt(0).toUpperCase()}{issue.assignedTo.lastName?.charAt(0).toUpperCase()}</span>
+                                                <span className="text-xs font-bold text-theme-text-primary">{issue.assignedTo.firstName?.charAt(0).toUpperCase()}{issue.assignedTo.lastName?.charAt(0).toUpperCase()}</span>
                                             )}
                                         </div>
                                         <div className="min-w-0">
-                                            <div className="text-sm font-bold text-white truncate">{issue.assignedTo.firstName} {issue.assignedTo.lastName}</div>
+                                            <div className="text-sm font-bold text-theme-text-primary truncate">{issue.assignedTo.firstName} {issue.assignedTo.lastName}</div>
                                             <div className="mt-1"><AssignmentBadge source={issue.assignmentSource} /></div>
                                         </div>
                                     </div>
@@ -503,7 +503,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                         {String(issue.assignedTo._id) === String(user._id) && (
                                             <button
                                                 onClick={handleUnclaim}
-                                                className="text-xs font-semibold text-zinc-400 hover:text-red-400 transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.05] w-full text-center border border-transparent hover:border-red-400/20"
+                                                className="text-xs font-semibold text-theme-text-muted hover:text-red-400 transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.05] w-full text-center border border-transparent hover:border-red-400/20"
                                             >
                                                 Unclaim Issue
                                             </button>
@@ -525,18 +525,18 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                             ) : (
                                 <div className="bg-[#000000] border border-dashed border-white/[0.08] rounded-xl p-4 md:p-6 text-center h-full flex flex-col justify-center">
                                     <div className="w-10 h-10 mx-auto rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center mb-2.5">
-                                        <span className="text-zinc-400 text-sm font-bold">?</span>
+                                        <span className="text-theme-text-muted text-sm font-bold">?</span>
                                     </div>
-                                    <div className="text-sm font-bold text-zinc-300 mb-1">Unassigned</div>
-                                    <p className="text-xs text-zinc-500 mb-4">No team member is currently taking ownership of this task.</p>
+                                    <div className="text-sm font-bold text-theme-text-secondary mb-1">Unassigned</div>
+                                    <p className="text-xs text-theme-text-disabled mb-4">No team member is currently taking ownership of this task.</p>
 
                                     <div className="flex flex-col gap-2.5">
                                         <button
                                             onClick={handleClaim}
                                             disabled={!hasActiveContract}
                                             className={`w-full text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all ${hasActiveContract
-                                                ? "text-white hover:text-black bg-white/10 hover:bg-white border border-white/20 active:scale-95"
-                                                : "text-zinc-600 bg-white/5 border border-white/10 cursor-not-allowed"
+                                                ? "text-theme-text-primary hover:text-black bg-white/10 hover:bg-white border border-white/20 active:scale-95"
+                                                : "text-zinc-600 bg-theme-border-primary/5 border border-theme-border-primary/10 cursor-not-allowed"
                                                 }`}
                                         >
                                             {hasActiveContract ? "Claim this Issue" : "Awaiting Verification Contract"}

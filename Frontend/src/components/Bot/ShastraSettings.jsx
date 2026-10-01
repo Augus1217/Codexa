@@ -54,7 +54,7 @@ const ShastraSettings = ({ isOpen, onClose }) => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
+                        className="fixed inset-0 z-50 bg-theme-bg-primary/60 backdrop-blur-sm"
                         onClick={onClose}
                     />
 
@@ -64,17 +64,17 @@ const ShastraSettings = ({ isOpen, onClose }) => {
                         animate={{ x: 0, opacity: 1 }}
                         exit={{ x: '100%', opacity: 0.5 }}
                         transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                        className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-[#0d0d0f]/95 border-l border-white/10 shadow-2xl flex flex-col"
+                        className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-[#0d0d0f]/95 border-l border-theme-border-primary/10 shadow-2xl flex flex-col"
                     >
                         {/* Header */}
-                        <div className="flex items-center justify-between p-5 border-b border-white/10">
+                        <div className="flex items-center justify-between p-5 border-b border-theme-border-primary/10">
                             <div className="flex items-center gap-2">
                                 <Settings className="w-5 h-5 text-purple-400" />
                                 <h2 className="text-lg font-semibold text-zinc-100 font-poppins tracking-wide">Settings</h2>
                             </div>
                             <button
                                 onClick={onClose}
-                                className="p-2 rounded-xl hover:bg-white/10 text-zinc-400 hover:text-zinc-200 transition-colors"
+                                className="p-2 rounded-xl hover:bg-white/10 text-theme-text-muted hover:text-zinc-200 transition-colors"
                             >
                                 <X className="w-5 h-5" />
                             </button>
@@ -85,7 +85,7 @@ const ShastraSettings = ({ isOpen, onClose }) => {
 
                             {/* Language Section */}
                             <section className="space-y-4">
-                                <div className="flex items-center gap-2 text-sm font-medium text-zinc-400">
+                                <div className="flex items-center gap-2 text-sm font-medium text-theme-text-muted">
                                     <Globe className="w-4 h-4" />
                                     <span>Language & Voice</span>
                                 </div>
@@ -108,7 +108,7 @@ const ShastraSettings = ({ isOpen, onClose }) => {
                                                     <div className="w-2 h-2 rounded-full bg-purple-400" />
                                                 )}
                                             </div>
-                                            <span className="text-[11px] text-zinc-500 mt-1">{lang.desc}</span>
+                                            <span className="text-[11px] text-theme-text-disabled mt-1">{lang.desc}</span>
                                         </button>
                                     ))}
                                 </div>
@@ -116,7 +116,7 @@ const ShastraSettings = ({ isOpen, onClose }) => {
                                 <button
                                     onClick={handlePreview}
                                     disabled={previewing}
-                                    className="flex items-center justify-center w-full gap-2 py-2.5 mt-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-sm font-medium transition-colors"
+                                    className="flex items-center justify-center w-full gap-2 py-2.5 mt-2 rounded-xl bg-theme-border-primary/5 hover:bg-white/10 border border-theme-border-primary/10 text-theme-text-secondary text-sm font-medium transition-colors"
                                 >
                                     {previewing ? (
                                         <div className="flex gap-1 items-center">
@@ -135,7 +135,7 @@ const ShastraSettings = ({ isOpen, onClose }) => {
 
                             {/* Playback Settings */}
                             <section className="space-y-4">
-                                <div className="flex items-center gap-2 text-sm font-medium text-zinc-400">
+                                <div className="flex items-center gap-2 text-sm font-medium text-theme-text-muted">
                                     <FastForward className="w-4 h-4" />
                                     <span>Voice Speed</span>
                                 </div>
@@ -147,7 +147,7 @@ const ShastraSettings = ({ isOpen, onClose }) => {
                                             onClick={() => updatePreference('voiceSpeed', speed)}
                                             className={`flex-1 py-1.5 text-xs font-medium rounded-lg transition-colors ${preferences.voiceSpeed === speed
                                                     ? 'bg-[#2a2a30] text-zinc-100 shadow-sm'
-                                                    : 'text-zinc-500 hover:text-zinc-300'
+                                                    : 'text-theme-text-disabled hover:text-theme-text-secondary'
                                                 }`}
                                         >
                                             {speed}x
@@ -157,7 +157,7 @@ const ShastraSettings = ({ isOpen, onClose }) => {
                             </section>
 
                             <section className="space-y-4">
-                                <div className="flex items-center gap-2 text-sm font-medium text-zinc-400">
+                                <div className="flex items-center gap-2 text-sm font-medium text-theme-text-muted">
                                     <Volume2 className="w-4 h-4" />
                                     <span>Playback</span>
                                 </div>
@@ -165,7 +165,7 @@ const ShastraSettings = ({ isOpen, onClose }) => {
                                 <label className="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/5 cursor-pointer hover:bg-white/[0.04] transition-colors">
                                     <div className="flex flex-col">
                                         <span className="text-sm font-medium text-zinc-200">Auto-play Shastra responses</span>
-                                        <span className="text-xs text-zinc-500">Play audio automatically for new messages</span>
+                                        <span className="text-xs text-theme-text-disabled">Play audio automatically for new messages</span>
                                     </div>
                                     <div className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 ease-in-out ${preferences.autoPlay ? 'bg-purple-500' : 'bg-zinc-700'}`}>
                                         <input

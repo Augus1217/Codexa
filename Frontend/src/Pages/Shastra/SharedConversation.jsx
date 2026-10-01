@@ -86,7 +86,7 @@ export default function SharedConversation() {
                             <span className="text-sm font-semibold text-zinc-200">
                                 {conversation?.title || "Shared Chat"}
                             </span>
-                            <span className="text-xs text-zinc-500 flex items-center gap-1">
+                            <span className="text-xs text-theme-text-disabled flex items-center gap-1">
                                 <LinkIcon className="h-3 w-3" /> Read Only
                             </span>
                         </div>
@@ -94,7 +94,7 @@ export default function SharedConversation() {
                     
                     <button
                         onClick={() => navigate("/app/shastraAI")}
-                        className="flex items-center gap-2 rounded-xl bg-purple-600 hover:bg-purple-700 px-4 py-2 text-xs sm:text-sm text-white font-medium transition-colors shadow-lg shadow-purple-600/20"
+                        className="flex items-center gap-2 rounded-xl bg-purple-600 hover:bg-purple-700 px-4 py-2 text-xs sm:text-sm text-theme-text-primary font-medium transition-colors shadow-lg shadow-purple-600/20"
                     >
                         <Sparkles className="h-4 w-4" />
                         <span className="hidden sm:inline">Try Shastra AI</span>
@@ -106,7 +106,7 @@ export default function SharedConversation() {
                     {isLoading ? (
                         <div className="flex flex-col items-center justify-center h-full">
                             <div className="w-8 h-8 border-2 border-purple-500/30 border-t-purple-500 rounded-full animate-spin"></div>
-                            <span className="mt-4 text-zinc-500 text-sm">Loading shared conversation...</span>
+                            <span className="mt-4 text-theme-text-disabled text-sm">Loading shared conversation...</span>
                         </div>
                     ) : error ? (
                         <div className="flex flex-col items-center justify-center h-full px-6">
@@ -115,7 +115,7 @@ export default function SharedConversation() {
                                 <p className="text-sm">{error}</p>
                                 <button
                                     onClick={() => navigate("/app/shastraAI")}
-                                    className="mt-6 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg text-sm transition-colors"
+                                    className="mt-6 px-4 py-2 bg-white/10 hover:bg-white/20 text-theme-text-primary rounded-lg text-sm transition-colors"
                                 >
                                     Go to Shastra AI
                                 </button>

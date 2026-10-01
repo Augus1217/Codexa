@@ -237,10 +237,10 @@ const AfterCompletion = ({
                     onClick={downloadPDF}
                     disabled={downloading}
                     aria-busy={downloading}
-                    className="w-full md:w-1/2 rounded-full bg-black text-white py-5 px-6 transition-all duration-300 hover:scale-[1.02] hover:bg-neutral-900 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
+                    className="w-full md:w-1/2 rounded-full bg-theme-bg-primary text-theme-text-primary py-5 px-6 transition-all duration-300 hover:scale-[1.02] hover:bg-neutral-900 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
                     {downloading ? (
-                        <div className="w-full mx-auto flex flex-col items-center gap-1 text-white">
+                        <div className="w-full mx-auto flex flex-col items-center gap-1 text-theme-text-primary">
 
                             <p className="text-xs sm:text-sm font-medium text-neutral-300 text-center">
                                 {progress.total > 0
@@ -260,7 +260,7 @@ const AfterCompletion = ({
                 </button>
 
                 {/* Create Resume */}
-                <button className="w-full md:w-1/2 rounded-full bg-black text-white py-5 px-6 transition-all duration-300 hover:scale-[1.02] hover:bg-neutral-900 active:scale-95">
+                <button className="w-full md:w-1/2 rounded-full bg-theme-bg-primary text-theme-text-primary py-5 px-6 transition-all duration-300 hover:scale-[1.02] hover:bg-neutral-900 active:scale-95">
                     <p className="text-sm sm:text-base lg:text-lg font-semibold leading-relaxed text-center">
                         Create Resume from
                         <br />

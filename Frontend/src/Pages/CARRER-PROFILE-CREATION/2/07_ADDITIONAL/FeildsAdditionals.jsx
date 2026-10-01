@@ -479,7 +479,7 @@ const FieldsAdditionals = ({ data }) => {
     const [globalProfileLoading, setGlobalProfileLoading] = useState(false);
     return (
         <div className="h-full box-border w-full flex flex-col p-0 pt-3 bg-base-100 overflow-hidden">
-            {globalProfileLoading && <div className='fixed bg-black/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
+            {globalProfileLoading && <div className='fixed bg-theme-bg-primary/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
                 <motion.svg
                     animate={{
                         scale: [2, 1, 1, 1, 2, 2, 1, 1, 1, 2],
@@ -605,7 +605,7 @@ rounded-xl sm:rounded-2xl
 "
                                         >
                                             <div className="flex items-center justify-between mb-4">
-                                                <h3 className="text-lg font-bold text-white">Language #{index + 1}</h3>
+                                                <h3 className="text-lg font-bold text-theme-text-primary">Language #{index + 1}</h3>
                                                 <button
                                                     onClick={() => {
                                                         const newLang = [...languages];
@@ -623,7 +623,7 @@ rounded-xl sm:rounded-2xl
                                             <div className="flex justify-between items-start gap-2 flex-col ">
                                                 <label
                                                     htmlFor="languages-category"
-                                                    className="text-[13px] font-semibold uppercase tracking-widest text-info group-focus-within:text-white transition-colors ml-0.5"
+                                                    className="text-[13px] font-semibold uppercase tracking-widest text-info group-focus-within:text-theme-text-primary transition-colors ml-0.5"
                                                 >
                                                     languages Category
                                                 </label>
@@ -639,7 +639,7 @@ rounded-xl sm:rounded-2xl
                                                     }
                                                     className="w-full  bg-base-100 border border-accent rounded-xl px-3 sm:px-4
 py-2.5 sm:py-3
-text-sm sm:text-base text-white outline-none
+text-sm sm:text-base text-theme-text-primary outline-none
                  focus:border-info  focus:ring-info focus:bg-secondary
                  transition-all duration-200 font-medium placeholder:text-accent focus:placeholder:text-gray-400"
 
@@ -651,7 +651,7 @@ text-sm sm:text-base text-white outline-none
                                             <div className="flex flex-col gap-2 mt-4 mb-3">
                                                 <label
                                                     htmlFor="languages-category"
-                                                    className="text-[13px] font-semibold uppercase tracking-widest text-info group-focus-within:text-white transition-colors ml-0.5"
+                                                    className="text-[13px] font-semibold uppercase tracking-widest text-info group-focus-within:text-theme-text-primary transition-colors ml-0.5"
                                                 >
                                                     Add Status
                                                 </label>
@@ -681,7 +681,7 @@ text-sm sm:text-base text-white outline-none
                                                     }
                                                     className="w-full bg-base-100 border border-accent rounded-xl px-3 sm:px-4
 py-2.5 sm:py-3
-text-sm sm:text-base text-white outline-none
+text-sm sm:text-base text-theme-text-primary outline-none
   focus:border-info focus:ring-info focus:bg-secondary"
                                                 >
                                                     <option value="">Select Status</option>
@@ -778,7 +778,7 @@ rounded-xl sm:rounded-2xl
 "
                                         >
                                             <div className="flex items-center justify-between mb-4">
-                                                <h3 className="text-lg font-bold text-white">Achievements #{index + 1}</h3>
+                                                <h3 className="text-lg font-bold text-theme-text-primary">Achievements #{index + 1}</h3>
                                                 <button
                                                     onClick={() => {
                                                         const newAchievements = [...achievements];
@@ -796,7 +796,7 @@ rounded-xl sm:rounded-2xl
                                             <div className="flex justify-between items-start gap-2 flex-col ">
                                                 <label
                                                     htmlFor="languages-category"
-                                                    className="text-[13px] font-semibold uppercase tracking-widest text-info group-focus-within:text-white transition-colors ml-0.5"
+                                                    className="text-[13px] font-semibold uppercase tracking-widest text-info group-focus-within:text-theme-text-primary transition-colors ml-0.5"
                                                 >
                                                     Achievement
                                                 </label>
@@ -812,7 +812,7 @@ rounded-xl sm:rounded-2xl
                                                     }
                                                     className="w-full  bg-base-100 border border-accent rounded-xl px-3 sm:px-4
 py-2.5 sm:py-3
-text-sm sm:text-base text-white outline-none
+text-sm sm:text-base text-theme-text-primary outline-none
                  focus:border-info  focus:ring-info focus:bg-secondary
                  transition-all duration-200 font-medium placeholder:text-accent focus:placeholder:text-gray-400"
 
@@ -944,7 +944,7 @@ rounded-xl sm:rounded-2xl
 "
                                         >
                                             <div className="flex items-center justify-between mb-4">
-                                                <h3 className="text-lg font-bold text-white">Certificate #{index + 1}</h3>
+                                                <h3 className="text-lg font-bold text-theme-text-primary">Certificate #{index + 1}</h3>
                                                 <button
                                                     onClick={() => {
                                                         const newCertificate = [...certifications];
@@ -962,7 +962,7 @@ rounded-xl sm:rounded-2xl
                                             <div className="flex justify-between items-start gap-2 flex-col ">
                                                 <label
                                                     htmlFor="languages-category"
-                                                    className="text-[13px] font-semibold uppercase tracking-widest text-info group-focus-within:text-white transition-colors ml-0.5"
+                                                    className="text-[13px] font-semibold uppercase tracking-widest text-info group-focus-within:text-theme-text-primary transition-colors ml-0.5"
                                                 >
                                                     Certificate Title
                                                 </label>
@@ -978,7 +978,7 @@ rounded-xl sm:rounded-2xl
                                                     }
                                                     className="w-full  bg-base-100 border border-accent rounded-xl px-3 sm:px-4
 py-2.5 sm:py-3
-text-sm sm:text-base text-white outline-none
+text-sm sm:text-base text-theme-text-primary outline-none
                  focus:border-info  focus:ring-info focus:bg-secondary 
                  transition-all duration-200 font-medium placeholder:text-accent focus:placeholder:text-gray-400"
 
@@ -990,7 +990,7 @@ text-sm sm:text-base text-white outline-none
                                             <div className="flex flex-col gap-2 mt-4 mb-3">
                                                 <label
                                                     htmlFor="languages-category"
-                                                    className="text-[13px] font-semibold uppercase tracking-widest text-info group-focus-within:text-white transition-colors ml-0.5"
+                                                    className="text-[13px] font-semibold uppercase tracking-widest text-info group-focus-within:text-theme-text-primary transition-colors ml-0.5"
                                                 >
                                                     Add Link
                                                 </label>
@@ -1021,7 +1021,7 @@ text-sm sm:text-base text-white outline-none
                                                     placeholder='Add Url'
                                                     className="w-full bg-base-100 border border-accent rounded-xl px-3 sm:px-4
 py-2.5 sm:py-3
-text-sm sm:text-base text-white outline-none
+text-sm sm:text-base text-theme-text-primary outline-none
   focus:border-info focus:ring-info focus:bg-secondary"
                                                 >
 
@@ -1083,7 +1083,7 @@ text-sm sm:text-base text-white outline-none
                         });
                     }} className={` flex items-center justify-between cursor-pointer text-black  font-bold `}>
 
-                        <span className="text-white">
+                        <span className="text-theme-text-primary">
                             <svg height="40" viewBox="0 0 15 40" width="15" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlnsXlink="http://www.w3.org/1999/xlink" transform="matrix(-1,0,0,1,0,0)">
                                 <path d="M0 .5h11A3.5 3.5 0 0 1 14.5 4v20.523a5.5 5.5 0 0 1-1.416 3.684l-8.547 9.477A5.5 5.5 0 0 1 .453 39.5H0" data-stroke="true"
                                     fill="#fff"
@@ -1091,7 +1091,7 @@ text-sm sm:text-base text-white outline-none
                             </svg>
                         </span>
                         <button className="bg-white flex px-4 py-[7.5px] "><p className='font-extrabold'>Next:</p>  Finalise Your Details </button>
-                        <span className="text-white">
+                        <span className="text-theme-text-primary">
                             <svg height="40" viewBox="0 0 15 40" width="15" xmlns="http://www.w3.org/2000/svg">
                                 <path
                                     d="M0 .5h11A3.5 3.5 0 0 1 14.5 4v20.523a5.5 5.5 0 0 1-1.416 3.684l-8.547 9.477A5.5 5.5 0 0 1 .453 39.5H0"

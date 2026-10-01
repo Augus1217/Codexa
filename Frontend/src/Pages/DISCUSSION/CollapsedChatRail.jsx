@@ -19,7 +19,7 @@ const CollapsedChatRail = ({ onBackToDMs }) => {
             exitTeamMode();
             if (onBackToDMs) onBackToDMs();
         }}
-        className="w-10 h-10 rounded-xl bg-zinc-950 border border-white/10 hover:border-white/20 transition-all flex items-center justify-center text-zinc-500 hover:text-white shrink-0"
+        className="w-10 h-10 rounded-xl bg-zinc-950 border border-theme-border-primary/10 hover:border-white/20 transition-all flex items-center justify-center text-theme-text-disabled hover:text-theme-text-primary shrink-0"
         title="Direct Messages"
       >
         <MessageSquare className="w-5 h-5" />
@@ -42,8 +42,8 @@ const CollapsedChatRail = ({ onBackToDMs }) => {
               onClick={() => setActiveTeam(team._id)}
               className={`relative w-10 h-10 rounded-xl bg-zinc-950 border transition-all flex items-center justify-center text-sm font-black shrink-0
                 ${isActive 
-                  ? 'border-white text-white opacity-100' 
-                  : 'border-white/5 text-zinc-500 opacity-60 hover:opacity-100 hover:border-white/20 hover:text-white'}
+                  ? 'border-white text-theme-text-primary opacity-100' 
+                  : 'border-white/5 text-theme-text-disabled opacity-60 hover:opacity-100 hover:border-white/20 hover:text-theme-text-primary'}
               `}
               title={team.name}
             >

@@ -26,11 +26,11 @@ const UploadProgressOverlay = ({ attachment, type = 'overlay' }) => {
     if (type === 'inline') {
         return (
             <div className="flex flex-col gap-1 w-full mt-2">
-                <div className="flex justify-between items-center text-[11px] text-zinc-400 font-mono">
+                <div className="flex justify-between items-center text-[11px] text-theme-text-muted font-mono">
                     <span>{formatSize(loaded)} / {formatSize(total)}</span>
-                    <span className="text-white font-semibold">{percentage}%</span>
+                    <span className="text-theme-text-primary font-semibold">{percentage}%</span>
                 </div>
-                <div className="w-full bg-black/40 rounded-full h-1.5 overflow-hidden border border-white/5">
+                <div className="w-full bg-theme-bg-primary/40 rounded-full h-1.5 overflow-hidden border border-white/5">
                     <div 
                         className="bg-blue-500 h-full rounded-full transition-all duration-300 ease-out shadow-[0_0_8px_rgba(59,130,246,0.5)]" 
                         style={{ width: `${percentage}%` }}
@@ -42,10 +42,10 @@ const UploadProgressOverlay = ({ attachment, type = 'overlay' }) => {
 
     // Default overlay (for images/videos)
     return (
-        <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center z-20 backdrop-blur-[2px] rounded-xl">
+        <div className="absolute inset-0 bg-theme-bg-primary/60 flex flex-col items-center justify-center z-20 backdrop-blur-[2px] rounded-xl">
             <div className="relative w-14 h-14 flex items-center justify-center">
                 <svg className="w-full h-full transform -rotate-90 drop-shadow-lg">
-                    <circle cx="28" cy="28" r="24" stroke="currentColor" strokeWidth="4" fill="transparent" className="text-white/20" />
+                    <circle cx="28" cy="28" r="24" stroke="currentColor" strokeWidth="4" fill="transparent" className="text-theme-text-primary/20" />
                     <circle 
                         cx="28" cy="28" r="24" 
                         stroke="currentColor" 
@@ -53,13 +53,13 @@ const UploadProgressOverlay = ({ attachment, type = 'overlay' }) => {
                         fill="transparent" 
                         strokeDasharray={24 * 2 * Math.PI} 
                         strokeDashoffset={24 * 2 * Math.PI - (percentage / 100) * 24 * 2 * Math.PI}
-                        className="text-white transition-all duration-300 ease-out" 
+                        className="text-theme-text-primary transition-all duration-300 ease-out" 
                         strokeLinecap="round"
                     />
                 </svg>
-                <span className="absolute text-[11px] font-bold text-white">{percentage}%</span>
+                <span className="absolute text-[11px] font-bold text-theme-text-primary">{percentage}%</span>
             </div>
-            <div className="mt-3 bg-black/40 px-3 py-1 rounded-full text-[11px] text-white font-mono font-medium border border-white/10 shadow-lg">
+            <div className="mt-3 bg-theme-bg-primary/40 px-3 py-1 rounded-full text-[11px] text-theme-text-primary font-mono font-medium border border-theme-border-primary/10 shadow-lg">
                 {formatSize(loaded)} / {formatSize(total)}
             </div>
         </div>

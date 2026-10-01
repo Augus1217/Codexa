@@ -50,7 +50,7 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
     };
 
     return (
-        <div className="p-6 md:p-10 space-y-8 mx-auto min-h-screen font-sans text-white bg-transparent">
+        <div className="p-6 md:p-10 space-y-8 mx-auto min-h-screen font-sans text-theme-text-primary bg-transparent">
             {/* Header with Switcher */}
             <div className="flex items-center gap-4 border-b border-white/[0.05] pb-6 relative">
                 <h1 className="text-2xl font-semibold tracking-tight text-[#f1f1f1]">Environment</h1>
@@ -59,10 +59,10 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
                     <div className="relative">
                         <button
                             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                            className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium bg-white/5 border border-white/10 rounded hover:bg-white/10 transition-colors"
+                            className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium bg-theme-border-primary/5 border border-theme-border-primary/10 rounded hover:bg-white/10 transition-colors"
                         >
                             {environment.name}
-                            <ChevronDown className="w-4 h-4 text-zinc-400" />
+                            <ChevronDown className="w-4 h-4 text-theme-text-muted" />
                         </button>
 
                         <AnimatePresence>
@@ -71,7 +71,7 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
                                     initial={{ opacity: 0, y: -5 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: -5 }}
-                                    className="absolute top-full left-0 mt-2 w-48 bg-[#111111] border border-white/10 rounded-lg shadow-xl overflow-hidden z-50"
+                                    className="absolute top-full left-0 mt-2 w-48 bg-[#111111] border border-theme-border-primary/10 rounded-lg shadow-xl overflow-hidden z-50"
                                 >
                                     {environments.map(env => (
                                         <button
@@ -80,7 +80,7 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
                                                 setSelectedEnvironment(env);
                                                 setIsDropdownOpen(false);
                                             }}
-                                            className={`w-full text-left px-4 py-2 text-sm hover:bg-white/5 transition-colors ${env._id === environment._id ? 'text-white font-semibold bg-white/5' : 'text-zinc-400'}`}
+                                            className={`w-full text-left px-4 py-2 text-sm hover:bg-theme-border-primary/5 transition-colors ${env._id === environment._id ? 'text-theme-text-primary font-semibold bg-theme-border-primary/5' : 'text-theme-text-muted'}`}
                                         >
                                             {env.name}
                                         </button>
@@ -99,7 +99,7 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
                                 setIsDeleteModalOpen(true);
                             }}
                             title="Delete Environment"
-                            className="p-2 text-white/70 hover:text-red-500 bg-black  rounded-xl transition-colors flex items-center justify-center hover:bg-black"
+                            className="p-2 text-theme-text-primary/70 hover:text-red-500 bg-theme-bg-primary  rounded-xl transition-colors flex items-center justify-center hover:bg-theme-bg-primary"
                         >
                             <Trash2 className="w-5 h-5" />
                         </button>
@@ -137,7 +137,7 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
             {/* Delete Confirmation Modal */}
             <AnimatePresence>
                 {isDeleteModalOpen && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/60 backdrop-blur-sm">
+                    <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-theme-bg-primary/60 backdrop-blur-sm">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
@@ -148,25 +148,25 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
                                 <AlertTriangle className="w-6 h-6" />
                                 <h2 className="text-xl font-bold">Delete Environment</h2>
                             </div>
-                            <p className="text-zinc-300 mb-4">
-                                This action cannot be undone. This will permanently delete the <span className="font-semibold text-white">{environment.name}</span> environment and all associated variables and secrets.
+                            <p className="text-theme-text-secondary mb-4">
+                                This action cannot be undone. This will permanently delete the <span className="font-semibold text-theme-text-primary">{environment.name}</span> environment and all associated variables and secrets.
                             </p>
                             <div className="mb-6">
-                                <label className="block text-sm font-medium text-zinc-400 mb-2">
+                                <label className="block text-sm font-medium text-theme-text-muted mb-2">
                                     Please type <span className="font-bold text-red-400">{environment.name}</span> to confirm.
                                 </label>
                                 <input
                                     type="text"
                                     value={deleteConfirmation}
                                     onChange={(e) => setDeleteConfirmation(e.target.value)}
-                                    className="w-full bg-[#0a0a0a] border border-white/10 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-red-500 transition-colors"
+                                    className="w-full bg-[#0a0a0a] border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-red-500 transition-colors"
                                     placeholder={environment.name}
                                 />
                             </div>
                             <div className="flex gap-3">
                                 <button
                                     onClick={() => setIsDeleteModalOpen(false)}
-                                    className="flex-1 px-4 py-2.5 rounded-lg font-medium border border-white/10 text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
+                                    className="flex-1 px-4 py-2.5 rounded-lg font-medium border border-theme-border-primary/10 text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5 transition-colors"
                                     disabled={isDeleting}
                                 >
                                     Cancel
@@ -174,7 +174,7 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
                                 <button
                                     onClick={handleDeleteEnvironment}
                                     disabled={isDeleting || deleteConfirmation !== environment.name}
-                                    className="flex-1 px-4 py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-lg font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="flex-1 px-4 py-2.5 bg-red-500 hover:bg-red-600 text-theme-text-primary rounded-lg font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     {isDeleting ? (
                                         <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

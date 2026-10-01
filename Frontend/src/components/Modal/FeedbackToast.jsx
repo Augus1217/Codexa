@@ -25,9 +25,9 @@ export const FeedbackToast = ({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.15, ease: "easeOut" }}
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] flex items-center gap-2.5 px-4 py-2.5 bg-black border border-white/10 rounded-md shadow-2xl text-xs text-white"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] flex items-center gap-2.5 px-4 py-2.5 bg-theme-bg-primary border border-theme-border-primary/10 rounded-md shadow-2xl text-xs text-theme-text-primary"
         >
-          <div className="flex items-center justify-center w-4 h-4 rounded-full bg-zinc-800 text-zinc-300">
+          <div className="flex items-center justify-center w-4 h-4 rounded-full bg-theme-bg-overlay text-theme-text-secondary">
             <Check size={10} className="stroke-[3]" />
           </div>
           <span className="font-medium tracking-tight">{message}</span>

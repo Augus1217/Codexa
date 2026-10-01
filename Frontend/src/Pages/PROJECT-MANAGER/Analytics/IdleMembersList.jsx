@@ -33,17 +33,17 @@ const IdleMembersList = ({ teamId }) => {
     };
 
     return (
-        <div className="bg-[#121215] border border-white/10 rounded-2xl p-4 md:p-6 flex flex-col h-[380px] transition-all hover:border-white/20">
+        <div className="bg-[#121215] border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 flex flex-col h-[380px] transition-all hover:border-white/20">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
                 <div>
-                    <h3 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                    <h3 className="text-lg font-bold text-theme-text-primary tracking-tight flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
                         Idle Member Detection
                     </h3>
-                    <p className="text-xs text-zinc-400 mt-0.5">Active team members with zero recorded contributions recently</p>
+                    <p className="text-xs text-theme-text-muted mt-0.5">Active team members with zero recorded contributions recently</p>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs text-zinc-300 bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 shrink-0">
+                <div className="flex items-center gap-2 text-xs text-theme-text-secondary bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl px-3 py-1.5 shrink-0">
                     <span>Threshold:</span>
                     <input
                         type="number"
@@ -72,7 +72,7 @@ const IdleMembersList = ({ teamId }) => {
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" /></svg>
                         </div>
                         <p className="text-sm font-semibold text-emerald-300">No idle members detected</p>
-                        <p className="text-xs text-zinc-500 mt-1">All active team members have logged contribution time in the last {days} days!</p>
+                        <p className="text-xs text-theme-text-disabled mt-1">All active team members have logged contribution time in the last {days} days!</p>
                     </div>
                 ) : (
                     idleMembers.map((member) => (
@@ -85,13 +85,13 @@ const IdleMembersList = ({ teamId }) => {
                                     {member.name ? member.name.charAt(0).toUpperCase() : '?'}
                                 </div>
                                 <div className="min-w-0">
-                                    <div className="text-sm font-bold text-white truncate flex items-center gap-2">
+                                    <div className="text-sm font-bold text-theme-text-primary truncate flex items-center gap-2">
                                         {member.name || 'Anonymous Member'}
-                                        <span className="text-[10px] uppercase tracking-wider font-semibold px-1.5 py-0.5 rounded bg-white/5 text-zinc-400">
+                                        <span className="text-[10px] uppercase tracking-wider font-semibold px-1.5 py-0.5 rounded bg-theme-border-primary/5 text-theme-text-muted">
                                             {member.role}
                                         </span>
                                     </div>
-                                    <div className="text-xs text-zinc-400 truncate">{member.email || "No email available"}</div>
+                                    <div className="text-xs text-theme-text-muted truncate">{member.email || "No email available"}</div>
                                 </div>
                             </div>
 
@@ -99,7 +99,7 @@ const IdleMembersList = ({ teamId }) => {
                                 <div className="text-[10px] uppercase font-bold tracking-wider text-amber-400/90">
                                     Last Active
                                 </div>
-                                <div className="text-xs font-medium text-zinc-300 mt-0.5">
+                                <div className="text-xs font-medium text-theme-text-secondary mt-0.5">
                                     {formatDate(member.lastActive)}
                                 </div>
                             </div>

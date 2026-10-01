@@ -98,20 +98,20 @@ const AnnouncementComposer = ({ isOpen, onClose, teamWorkspace, onSuccess }) => 
   };
 
   return (
-    <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
-      <div className="relative w-full max-w-2xl bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 sm:p-6 bg-theme-bg-primary/80 backdrop-blur-sm">
+      <div className="relative w-full max-w-2xl bg-[#0a0a0a] border border-theme-border-primary/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         
         {/* Header */}
         <div className="flex items-center justify-between p-4 sm:p-6 border-b border-white/5">
           <div>
-            <h2 className="text-xl font-bold text-white leading-tight">Create Announcement</h2>
-            <p className="text-[10px] uppercase tracking-widest font-semibold text-zinc-500 mt-1">
+            <h2 className="text-xl font-bold text-theme-text-primary leading-tight">Create Announcement</h2>
+            <p className="text-[10px] uppercase tracking-widest font-semibold text-theme-text-disabled mt-1">
               Broadcast to your team or a specific project
             </p>
           </div>
           <button 
             onClick={onClose}
-            className="p-2 hover:bg-white/10 rounded-xl transition-colors text-zinc-400 hover:text-white"
+            className="p-2 hover:bg-white/10 rounded-xl transition-colors text-theme-text-muted hover:text-theme-text-primary"
           >
             <X className="w-5 h-5" />
           </button>
@@ -132,19 +132,19 @@ const AnnouncementComposer = ({ isOpen, onClose, teamWorkspace, onSuccess }) => 
             {/* Scope Selection */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-2">Scope</label>
+                <label className="block text-[10px] font-bold text-theme-text-disabled uppercase tracking-widest mb-2">Scope</label>
                 <div className="flex bg-[#121212] p-1 rounded-xl border border-white/5">
                   <button 
                     type="button"
                     onClick={() => setScope('TEAM')}
-                    className={`flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-all ${scope === 'TEAM' ? 'bg-white text-black shadow-sm' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+                    className={`flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-all ${scope === 'TEAM' ? 'bg-white text-black shadow-sm' : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5'}`}
                   >
                     Team Wide
                   </button>
                   <button 
                     type="button"
                     onClick={() => setScope('PROJECT')}
-                    className={`flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-all ${scope === 'PROJECT' ? 'bg-white text-black shadow-sm' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+                    className={`flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-all ${scope === 'PROJECT' ? 'bg-white text-black shadow-sm' : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5'}`}
                   >
                     Project Specific
                   </button>
@@ -153,11 +153,11 @@ const AnnouncementComposer = ({ isOpen, onClose, teamWorkspace, onSuccess }) => 
 
               {scope === 'PROJECT' && (
                 <div>
-                  <label className="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-2">Select Project</label>
+                  <label className="block text-[10px] font-bold text-theme-text-disabled uppercase tracking-widest mb-2">Select Project</label>
                   <CustomSelect 
                     value={projectId} 
                     onChange={(e) => setProjectId(e.target.value)}
-                    className="w-full bg-[#121212] border border-white/5 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 transition-colors"
+                    className="w-full bg-[#121212] border border-white/5 rounded-xl px-4 py-2.5 text-sm text-theme-text-primary focus:outline-none focus:border-white/20 transition-colors"
                   >
                     <option value="" disabled>Choose a project...</option>
                     {teamWorkspace?.projects?.map(p => (
@@ -170,15 +170,15 @@ const AnnouncementComposer = ({ isOpen, onClose, teamWorkspace, onSuccess }) => 
 
             {/* Type Selection */}
             <div>
-              <label className="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-2">Announcement Type</label>
+              <label className="block text-[10px] font-bold text-theme-text-disabled uppercase tracking-widest mb-2">Announcement Type</label>
               <div className="flex gap-3">
                 <button 
                   type="button"
                   onClick={() => setType('ANNOUNCEMENT')}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border ${
                     type === 'ANNOUNCEMENT' 
-                      ? 'bg-white/10 border-white/20 text-white' 
-                      : 'bg-[#121212] border-white/5 text-zinc-400 hover:text-white hover:border-white/10'
+                      ? 'bg-white/10 border-white/20 text-theme-text-primary' 
+                      : 'bg-[#121212] border-white/5 text-theme-text-muted hover:text-theme-text-primary hover:border-theme-border-primary/10'
                   }`}
                 >
                   <CheckCircle className="w-4 h-4" />
@@ -189,8 +189,8 @@ const AnnouncementComposer = ({ isOpen, onClose, teamWorkspace, onSuccess }) => 
                   onClick={() => setType('POLL')}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border ${
                     type === 'POLL' 
-                      ? 'bg-white/10 border-white/20 text-white' 
-                      : 'bg-[#121212] border-white/5 text-zinc-400 hover:text-white hover:border-white/10'
+                      ? 'bg-white/10 border-white/20 text-theme-text-primary' 
+                      : 'bg-[#121212] border-white/5 text-theme-text-muted hover:text-theme-text-primary hover:border-theme-border-primary/10'
                   }`}
                 >
                   <BarChart2 className="w-4 h-4" />
@@ -201,24 +201,24 @@ const AnnouncementComposer = ({ isOpen, onClose, teamWorkspace, onSuccess }) => 
 
             {/* Common Fields */}
             <div>
-              <label className="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-2">Title</label>
+              <label className="block text-[10px] font-bold text-theme-text-disabled uppercase tracking-widest mb-2">Title</label>
               <input 
                 type="text" 
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Give your announcement a clear title"
-                className="w-full bg-[#121212] border border-white/5 rounded-xl px-4 py-3 text-sm text-white font-medium focus:outline-none focus:border-white/20 transition-colors placeholder:text-zinc-600"
+                className="w-full bg-[#121212] border border-white/5 rounded-xl px-4 py-3 text-sm text-theme-text-primary font-medium focus:outline-none focus:border-white/20 transition-colors placeholder:text-zinc-600"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-2">Message</label>
+              <label className="block text-[10px] font-bold text-theme-text-disabled uppercase tracking-widest mb-2">Message</label>
               <textarea 
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="What do you want to say?"
                 rows={4}
-                className="w-full bg-[#121212] border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/20 transition-colors placeholder:text-zinc-600 resize-none"
+                className="w-full bg-[#121212] border border-white/5 rounded-xl px-4 py-3 text-sm text-theme-text-primary focus:outline-none focus:border-white/20 transition-colors placeholder:text-zinc-600 resize-none"
               />
             </div>
 
@@ -226,19 +226,19 @@ const AnnouncementComposer = ({ isOpen, onClose, teamWorkspace, onSuccess }) => 
             {type === 'POLL' && (
               <div className="bg-[#121212] border border-white/5 rounded-xl p-4 sm:p-5 space-y-4">
                 <div>
-                  <label className="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-2">Poll Question</label>
+                  <label className="block text-[10px] font-bold text-theme-text-disabled uppercase tracking-widest mb-2">Poll Question</label>
                   <input 
                     type="text" 
                     value={pollQuestion}
                     onChange={(e) => setPollQuestion(e.target.value)}
                     placeholder="e.g. What time works best for the all-hands?"
-                    className="w-full bg-black/50 border border-white/5 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-colors placeholder:text-zinc-600"
+                    className="w-full bg-theme-bg-primary/50 border border-white/5 rounded-lg px-3 py-2 text-sm text-theme-text-primary focus:outline-none focus:border-white/20 transition-colors placeholder:text-zinc-600"
                   />
                 </div>
                 
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <label className="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Options</label>
+                    <label className="block text-[10px] font-bold text-theme-text-disabled uppercase tracking-widest">Options</label>
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input 
                         type="checkbox" 
@@ -246,7 +246,7 @@ const AnnouncementComposer = ({ isOpen, onClose, teamWorkspace, onSuccess }) => 
                         onChange={(e) => setMultipleChoice(e.target.checked)}
                         className="w-3.5 h-3.5 accent-white cursor-pointer rounded-sm"
                       />
-                      <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Multiple Choice</span>
+                      <span className="text-[10px] font-bold text-theme-text-muted uppercase tracking-widest">Multiple Choice</span>
                     </label>
                   </div>
                   
@@ -258,13 +258,13 @@ const AnnouncementComposer = ({ isOpen, onClose, teamWorkspace, onSuccess }) => 
                           value={opt.text}
                           onChange={(e) => handleOptionChange(idx, e.target.value)}
                           placeholder={`Option ${idx + 1}`}
-                          className="flex-1 bg-black/50 border border-white/5 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-colors placeholder:text-zinc-600"
+                          className="flex-1 bg-theme-bg-primary/50 border border-white/5 rounded-lg px-3 py-2 text-sm text-theme-text-primary focus:outline-none focus:border-white/20 transition-colors placeholder:text-zinc-600"
                         />
                         {pollOptions.length > 2 && (
                           <button 
                             type="button"
                             onClick={() => handleRemoveOption(idx)}
-                            className="p-2 text-zinc-500 hover:text-red-400 hover:bg-white/5 rounded-lg transition-colors"
+                            className="p-2 text-theme-text-disabled hover:text-red-400 hover:bg-theme-border-primary/5 rounded-lg transition-colors"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -277,7 +277,7 @@ const AnnouncementComposer = ({ isOpen, onClose, teamWorkspace, onSuccess }) => 
                     <button 
                       type="button"
                       onClick={handleAddOption}
-                      className="mt-3 flex items-center gap-1 text-xs font-bold text-info hover:text-white transition-colors"
+                      className="mt-3 flex items-center gap-1 text-xs font-bold text-info hover:text-theme-text-primary transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" /> Add Option
                     </button>
@@ -293,7 +293,7 @@ const AnnouncementComposer = ({ isOpen, onClose, teamWorkspace, onSuccess }) => 
         <div className="p-4 sm:p-6 border-t border-white/5 bg-[#0a0a0a] flex items-center justify-between shrink-0">
           <button 
             type="button"
-            className="flex items-center gap-2 text-xs font-bold text-zinc-400 hover:text-white transition-colors px-3 py-2 rounded-lg hover:bg-white/5 opacity-50 cursor-not-allowed"
+            className="flex items-center gap-2 text-xs font-bold text-theme-text-muted hover:text-theme-text-primary transition-colors px-3 py-2 rounded-lg hover:bg-theme-border-primary/5 opacity-50 cursor-not-allowed"
             title="Image uploads are disabled for this demo"
           >
             <ImageIcon className="w-4 h-4" />

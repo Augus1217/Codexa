@@ -27,7 +27,7 @@ const AiWorking = ({
 
 
     return (
-        <div className=' fixed inset-0 z-40 bg-black/90 overflow-y-auto flex flex-col items-center px-2 sm:px-4 ' onClick={() => { setAiModalOpen(false); setBullets([]), setpoints([]), setRole(""), setSelectedEntity(""), setSelectedFeildType(""), setFeildIndex(null) }}>
+        <div className=' fixed inset-0 z-40 bg-theme-bg-primary/90 overflow-y-auto flex flex-col items-center px-2 sm:px-4 ' onClick={() => { setAiModalOpen(false); setBullets([]), setpoints([]), setRole(""), setSelectedEntity(""), setSelectedFeildType(""), setFeildIndex(null) }}>
             <div className='
 self-end
 w-12 h-12
@@ -120,7 +120,7 @@ transition" width="2em" height="2em" viewBox="0 0 24 24">
                         </div>
 
 
-                        {(!points || points?.length === 0) ? (<div className=' flex items-center justify-center items-center my-10 bg-black/20 px-10 py-5 rounded-3xl w-full sm:w-[80%] mx-auto gap-2 px-4 '>
+                        {(!points || points?.length === 0) ? (<div className=' flex items-center justify-center items-center my-10 bg-theme-bg-primary/20 px-10 py-5 rounded-3xl w-full sm:w-[80%] mx-auto gap-2 px-4 '>
 
                             <span>
                                 <svg xmlns="http://www.w3.org/2000/svg" className="group" width="3em" height="3em" viewBox="0 0 24 24">
@@ -153,7 +153,7 @@ transition" width="2em" height="2em" viewBox="0 0 24 24">
 
                         }
 
-                        {(points.length !== 0) && (<button className=' bg-secondary w-full mt-5 rounded-xl text-white py-3 sm:py-4 px-5 font-bold text-sm sm:text-base ' onClick={() => {
+                        {(points.length !== 0) && (<button className=' bg-secondary w-full mt-5 rounded-xl text-theme-text-primary py-3 sm:py-4 px-5 font-bold text-sm sm:text-base ' onClick={() => {
                             setMainFeild(prev =>
                                 prev.map((exp, i) =>
                                     i === feildIndex

@@ -204,7 +204,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
 
     return (
         <div>
-            <div data-theme="caramellatte" className=" relative z-40   bg-base-100 border border-secondary flex items-center justify-between rounded-b-xl px-1 sm:px-2 lg:px-4 py-1.5 h-full ">
+            <div className="relative z-40 bg-theme-bg-secondary border border-theme-border-primary/10 flex items-center justify-between rounded-b-xl px-1 sm:px-2 lg:px-4 py-1.5 h-full">
 
                 {/* Left side - Menu button */}
                 <div className="NavStart flex justify-center items-center gap-2.5">
@@ -223,13 +223,13 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                 {/* Sidebar */}
                                 <div
                                     ref={sidebarRef}
-                                    className="absolute left-0 top-0 h-full w-[85%] sm:w-72 lg:w-80 bg-base-100 z-50 rounded-r-3xl border border-secondary flex flex-col overflow-hidden"
+                                    className="absolute left-0 top-0 h-full w-[85%] sm:w-72 lg:w-80 bg-theme-bg-secondary z-50 rounded-r-3xl border border-theme-border-primary/10 flex flex-col overflow-hidden"
                                     role="dialog"
                                     aria-modal="true"
                                     aria-label="Navigation menu"
                                 >
                                     {/* Sidebar header */}
-                                    <div className="flex justify-between items-center p-3 border-b mb-2 pb-4 relative top-1 border-secondary shrink-0" >
+                                    <div className="flex justify-between items-center p-3 border-b mb-2 pb-4 relative top-1 border-theme-border-primary/10 shrink-0" >
                                         <div className="top flex gap-3">
                                             <div className="flex items-center gap-2">
 
@@ -239,26 +239,26 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
 
                                             </div>
                                             <div className='flex flex-col items-start gap-2'>
-                                                <span className="text-md sm:text-lg lg:text-xl font-bold text-info">CodeSarthi</span>
-                                                <p className=" text-xs sm:text-sm text-gray-500 mt-[-10px]">Empowering Dev Workflows</p>
+                                                <span className="text-md sm:text-lg lg:text-xl font-bold text-secondary">CodeSarthi</span>
+                                                <p className=" text-xs sm:text-sm text-theme-text-muted mt-[-10px]">Empowering Dev Workflows</p>
                                             </div>
                                         </div>
 
                                         <button
-                                            className=" flex items-center justify-center transition-colors duration-200"
+                                            className=" flex  items-center justify-center transition-colors duration-200"
                                             onClick={closeSidebar}
                                             aria-label="Close navigation menu"
                                         >
-                                            <svg xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-300 hover:rotate-90" width="3em" height="3em" viewBox="0 0 24 24">
+                                            <svg xmlns="http://www.w3.org/2000/svg" className="text-theme-text-primary transition-transform duration-300 hover:rotate-90" width="3em" height="3em" viewBox="0 0 24 24">
                                                 <defs>
                                                     <mask id="SVGi3NDrbmQ">
                                                         <g fill="none" strokeWidth={1.2}>
 
-                                                            <path stroke="#fff" strokeLinecap="round" strokeLinejoin="round" d="m16 8l-8 8m0-8l8 8"></path>
+                                                            <path stroke="#ffffff" strokeLinecap="round" strokeLinejoin="round" d="m16 8l-8 8m0-8l8 8"></path>
                                                         </g>
                                                     </mask>
                                                 </defs>
-                                                <path fill="#ffffff" d="M0 0h24v24H0z" mask="url(#SVGi3NDrbmQ)"></path>
+                                                <path fill="currentColor" d="M0 0h24v24H0z" mask="url(#SVGi3NDrbmQ)"></path>
                                             </svg>
 
                                         </button>
@@ -266,12 +266,12 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
 
                                     {/* Scrollable Navigation links */}
                                     <div className="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar p-2 pb-6">
-                                        <nav className="p-1 space-y-1 border-b mb-5 pb-5 border-secondary">
+                                        <nav className="p-1 space-y-1 border-b mb-5 pb-5 border-primary">
                                             {Pages.map((item, index) => (
                                                 item.name === "Meeting" ? (
                                                     <div
                                                         key={item.id}
-                                                        className="group relative flex items-center justify-between py-2.5 px-4 w-full text-left text-gray-500 cursor-not-allowed"
+                                                        className="group relative flex items-center justify-between py-2.5 px-4 w-full text-left text-theme-text-muted cursor-not-allowed"
                                                     >
                                                         <div className="flex items-center gap-3">
                                                             <span className="w-1 h-6 rounded-md transition-all duration-200 bg-transparent"></span>
@@ -285,33 +285,33 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                         <div className="flex items-center">
                                                             <span className="flex items-center gap-1.5 text-[10px] font-semibold text-orange-500 bg-orange-500/10 px-2 py-0.5 rounded-full whitespace-nowrap">
                                                                 Coming soon
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-80"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-80"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
                                                             </span>
                                                         </div>
                                                     </div>
                                                 ) : (
-                                                <button
-                                                    key={item.id}
-                                                    onClick={() => {
-                                                        setActivePage(item.name); closeSidebar(); navigate(`/app${item.path}`)
-                                                    }}
-                                                    className={`group relative flex items-center gap-3 py-2.5 px-4 w-full text-left ${activePage === item.name
-                                                        ? "bg-gradient-to-r from-gray-600/20 to-gray-500/10 rounded-l-xl text-white "
-                                                        : "text-white hover:text-white hover:bg-white/5 rounded-l-xl"
-                                                        }
+                                                    <button
+                                                        key={item.id}
+                                                        onClick={() => {
+                                                            setActivePage(item.name); closeSidebar(); navigate(`/app${item.path}`)
+                                                        }}
+                                                        className={`group relative flex items-center gap-3 py-2.5 px-4 w-full text-left ${activePage === item.name
+                                                            ? "bg-gradient-to-r from-gray-600/20 to-gray-500/10 rounded-l-xl text-theme-text-primary "
+                                                            : "text-theme-text-primary hover:text-theme-text-primary hover:bg-theme-border-primary/5 rounded-l-xl"
+                                                            }
 `}
 
-                                                >
+                                                    >
 
-                                                    <span className={`w-1 h-6 rounded-md transition-all duration-200 ${activePage === item.name ? "bg-blue-700" : "bg-transparent "} `}></span>
+                                                        <span className={`w-1 h-6 rounded-md transition-all duration-200 ${activePage === item.name ? "bg-blue-700" : "bg-transparent "} `}></span>
 
-                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
-                                                        {item.icon}
-                                                    </span>
-                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
-                                                        {item.name}
-                                                    </span>
-                                                </button>
+                                                        <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
+                                                            {item.icon}
+                                                        </span>
+                                                        <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
+                                                            {item.name}
+                                                        </span>
+                                                    </button>
                                                 )
                                             ))}
 
@@ -319,14 +319,14 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                             <div>
                                                 <button
                                                     onClick={() => setIsCareerArenaOpen(!isCareerArenaOpen)}
-                                                    className={`group relative flex items-center justify-between py-2.5 px-4 w-full text-left text-white hover:text-white hover:bg-white/5 rounded-l-xl`}
+                                                    className={`group relative flex items-center justify-between py-2.5 px-4 w-full text-left text-theme-text-primary hover:text-theme-text-primary hover:bg-theme-border-primary/5 rounded-l-xl`}
                                                 >
                                                     <div className="flex items-center gap-3">
                                                         <span className="w-1 h-6 rounded-md transition-all duration-200 bg-transparent"></span>
                                                         <span className="font-medium font-normal">
                                                             {/* Career Arena Icon */}
                                                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 15 15">
-                                                                <path fill="#fff" d="M7 1v4.01c-2.83.094-4.998.957-5 1.99v4.5c0 1.105 2.462 2 5.5 2s5.5-.895 5.5-2V7c-.002-1.033-2.17-1.896-5-1.99v-.947l3-1.313zM3 8.147c.515.267 1.201.484 2 .632v2.967c-1.205-.269-2-.726-2-1.246zm9 .001V10.5c0 .52-.795.977-2 1.246V8.781c.799-.148 1.485-.366 2-.633m-6 .774a14.7 14.7 0 0 0 3 .002v2.984c-.471.056-.971.092-1.5.092s-1.029-.036-1.5-.092z"></path>
+                                                                <path fill="currentColor" d="M7 1v4.01c-2.83.094-4.998.957-5 1.99v4.5c0 1.105 2.462 2 5.5 2s5.5-.895 5.5-2V7c-.002-1.033-2.17-1.896-5-1.99v-.947l3-1.313zM3 8.147c.515.267 1.201.484 2 .632v2.967c-1.205-.269-2-.726-2-1.246zm9 .001V10.5c0 .52-.795.977-2 1.246V8.781c.799-.148 1.485-.366 2-.633m-6 .774a14.7 14.7 0 0 0 3 .002v2.984c-.471.056-.971.092-1.5.092s-1.029-.036-1.5-.092z"></path>
                                                             </svg>
                                                         </span>
                                                         <span className="font-medium font-normal">Career Arena</span>
@@ -341,7 +341,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                                                     </svg>
                                                 </button>
-                                                
+
                                                 {/* Dropdown Items */}
                                                 <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isCareerArenaOpen ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
                                                     <div className="pl-4 mt-1 space-y-1">
@@ -353,8 +353,8 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                                         setActivePage(item.name); closeSidebar(); navigate(`/app${item.path}`)
                                                                     }}
                                                                     className={`group relative flex items-center gap-3 py-2 px-4 w-full text-left text-sm ${activePage === item.name
-                                                                        ? "bg-gradient-to-r from-gray-600/20 to-gray-500/10 rounded-l-xl text-white "
-                                                                        : "text-gray-300 hover:text-white hover:bg-white/5 rounded-l-xl"
+                                                                        ? "bg-gradient-to-r from-gray-600/20 to-gray-500/10 rounded-l-xl text-theme-text-primary "
+                                                                        : "text-theme-text-secondary hover:text-theme-text-primary hover:bg-theme-border-primary/5 rounded-l-xl"
                                                                         }`}
                                                                 >
                                                                     <span className={`w-1 h-4 rounded-md transition-all duration-200 ${activePage === item.name ? "bg-blue-400" : "bg-transparent "}`}></span>
@@ -368,7 +368,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                             ) : (
                                                                 <div
                                                                     key={item.id}
-                                                                    className={`group relative flex items-center justify-between py-2 px-4 w-full text-left text-sm text-gray-500 cursor-not-allowed`}
+                                                                    className={`group relative flex items-center justify-between py-2 px-4 w-full text-left text-sm text-theme-text-muted cursor-not-allowed`}
                                                                 >
                                                                     <div className="flex items-center gap-3">
                                                                         <span className={`w-1 h-4 rounded-md transition-all duration-200 bg-transparent `}></span>
@@ -382,7 +382,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                                     <div className="flex items-center">
                                                                         <span className="flex items-center gap-1.5 text-[10px] font-semibold text-orange-500 bg-orange-500/10 px-2 py-0.5 rounded-full whitespace-nowrap">
                                                                             Coming soon
-                                                                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-80"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                                                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-80"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
                                                                         </span>
                                                                     </div>
                                                                 </div>
@@ -393,12 +393,12 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                             </div>
 
                                         </nav>
-                                        <nav className="p-1 space-y-1 border-b mb-5 pb-5 border-secondary">
+                                        <nav className="p-1 space-y-1 border-b mb-5 pb-5 border-primary">
                                             {/* Teams & Projects Dropdown */}
                                             <div>
                                                 <button
                                                     onClick={() => setIsTeamsProjectsOpen(!isTeamsProjectsOpen)}
-                                                    className={`group relative flex items-center justify-between py-2.5 px-4 w-full text-left text-white hover:text-white hover:bg-white/5 rounded-l-xl`}
+                                                    className={`group relative flex items-center justify-between py-2.5 px-4 w-full text-left text-theme-text-primary hover:text-theme-text-primary hover:bg-theme-border-primary/5 rounded-l-xl`}
                                                 >
                                                     <div className="flex items-center gap-3">
                                                         <span className="w-1 h-6 rounded-md transition-all duration-200 bg-transparent"></span>
@@ -420,7 +420,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                                                     </svg>
                                                 </button>
-                                                
+
                                                 {/* Dropdown Items */}
                                                 <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isTeamsProjectsOpen ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
                                                     <div className="pl-4 mt-1 space-y-1">
@@ -431,8 +431,8 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                                     setActivePage(item.name); closeSidebar(); navigate(`/app${item.path}`)
                                                                 }}
                                                                 className={`group relative flex items-center gap-3 py-2 px-4 w-full text-left text-sm ${activePage === item.name
-                                                                    ? "bg-gradient-to-r from-gray-600/20 to-gray-500/10 rounded-l-xl text-white "
-                                                                    : "text-gray-300 hover:text-white hover:bg-white/5 rounded-l-xl"
+                                                                    ? "bg-gradient-to-r from-gray-600/20 to-gray-500/10 rounded-l-xl text-theme-text-primary "
+                                                                    : "text-theme-text-secondary hover:text-theme-text-primary hover:bg-theme-border-primary/5 rounded-l-xl"
                                                                     }`}
                                                             >
                                                                 <span className={`w-1 h-4 rounded-md transition-all duration-200 ${activePage === item.name ? "bg-pink-400" : "bg-transparent "}`}></span>
@@ -461,7 +461,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                     <div className="logo flex  sm:h-auto h-[42px] justify-center items-center  border px-3 py-1 rounded-xl border-base-300  bg-white group cursor-pointer" onClick={openSidebar} >
 
                         <button
-                            className="Nav_svg border border-secondary p-[5px] h-6 w-6 rounded cursor-pointer  bg-black transition-colors duration-200 flex justify-center items-center"
+                            className="Nav_svg border border-secondary p-[5px] h-6 w-6 rounded cursor-pointer  bg-theme-bg-primary transition-colors duration-200 flex justify-center items-center"
                             onClick={openSidebar}
                             aria-label="Open navigation menu"
 
@@ -479,7 +479,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                         </button>
                         <svg className="h-6 sm:h-10 w-6  sm:w-10 mr-1 sm:mr-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 24"><defs><path id="SVG1pzpbdYY" fill="#000" d="m7.588 12.43l-1.061 1.06L.748 7.713a.996.996 0 0 1 0-1.413L6.527.52l1.06 1.06l-5.424 5.425z"></path></defs><use fillRule="evenodd" href="#SVG1pzpbdYY" transform="rotate(-180 5.02 9.505)"></use></svg>
                         <div className="name font-semibold text-md sm:text-xl ml-[-8px] text-black relative w-fit after:absolute after:left-0 after:bottom-0 
-after:h-[2px] after:w-0 after:bg-black after:transition-all decoration-[3px]
+after:h-[2px] after:w-0 after:bg-theme-bg-primary after:transition-all decoration-[3px]
 group-hover:after:w-full font-bold font-poppins">
                             {activePage}
                         </div>
@@ -488,41 +488,38 @@ group-hover:after:w-full font-bold font-poppins">
 
                 {isToolkit && (
                     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 md:absolute md:top-1/2 md:-translate-y-1/2 md:bottom-auto flex items-center justify-center pointer-events-auto">
-                        <div className="inline-flex items-center gap-1 rounded-full md:rounded-2xl bg-[#0d0d12]/95 border border-white/10 p-1.5 shadow-[0_8px_30px_rgb(0,0,0,0.6)] md:shadow-inner backdrop-blur-xl transition-all duration-300 hover:border-white/20">
+                        <div className="inline-flex items-center gap-1 rounded-full md:rounded-2xl bg-[#0d0d12]/95 border border-theme-border-primary/10 p-1.5 shadow-[0_8px_30px_rgb(0,0,0,0.6)] md:shadow-inner backdrop-blur-xl transition-all duration-300 hover:border-white/20">
                             <button
                                 type="button"
                                 onClick={() => handleToolkitTabClick("docs")}
-                                className={`flex items-center gap-2 px-4 py-2 md:py-1.5 rounded-full md:rounded-xl text-sm font-bold transition-all duration-200 cursor-pointer ${
-                                    activeTab === "docs"
+                                className={`flex items-center gap-2 px-4 py-2 md:py-1.5 rounded-full md:rounded-xl text-sm font-bold transition-all duration-200 cursor-pointer ${activeTab === "docs"
                                     ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.25)] scale-[1.02]"
-                                    : "text-zinc-400 hover:text-white hover:bg-white/5"
-                                }`}
+                                    : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"
+                                    }`}
                             >
-                                <FileText size={14} className={activeTab === "docs" ? "text-black" : "text-zinc-400"} />
+                                <FileText size={14} className={activeTab === "docs" ? "text-black" : "text-theme-text-muted"} />
                                 <span>Docs</span>
                             </button>
                             <button
                                 type="button"
                                 onClick={() => handleToolkitTabClick("flashcards")}
-                                className={`flex items-center gap-2 px-4 py-2 md:py-1.5 rounded-full md:rounded-xl text-sm font-bold transition-all duration-200 cursor-pointer ${
-                                    activeTab === "flashcards"
+                                className={`flex items-center gap-2 px-4 py-2 md:py-1.5 rounded-full md:rounded-xl text-sm font-bold transition-all duration-200 cursor-pointer ${activeTab === "flashcards"
                                     ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.25)] scale-[1.02]"
-                                    : "text-zinc-400 hover:text-white hover:bg-white/5"
-                                }`}
+                                    : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"
+                                    }`}
                             >
-                                <Layers size={14} className={activeTab === "flashcards" ? "text-black" : "text-zinc-400"} />
+                                <Layers size={14} className={activeTab === "flashcards" ? "text-black" : "text-theme-text-muted"} />
                                 <span>Flashcards</span>
                             </button>
                             <button
                                 type="button"
                                 onClick={() => handleToolkitTabClick("blogs")}
-                                className={`flex items-center gap-2 px-4 py-2 md:py-1.5 rounded-full md:rounded-xl text-sm font-bold transition-all duration-200 cursor-pointer ${
-                                    activeTab === "blogs"
+                                className={`flex items-center gap-2 px-4 py-2 md:py-1.5 rounded-full md:rounded-xl text-sm font-bold transition-all duration-200 cursor-pointer ${activeTab === "blogs"
                                     ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.25)] scale-[1.02]"
-                                    : "text-zinc-400 hover:text-white hover:bg-white/5"
-                                }`}
+                                    : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"
+                                    }`}
                             >
-                                <BookOpen size={14} className={activeTab === "blogs" ? "text-black" : "text-zinc-400"} />
+                                <BookOpen size={14} className={activeTab === "blogs" ? "text-black" : "text-theme-text-muted"} />
                                 <span>Blogs</span>
                             </button>
                         </div>
@@ -537,7 +534,7 @@ group-hover:after:w-full font-bold font-poppins">
                         <Search height={35} displayType={"nav"} />
                     </div>
 
-                    {activePage === "Discussions" && selectedChatUser?.info && < div onClick={() => setSelectedChatUser({ info: null })} className="relative md:hidden flex  items-center bg-[#212121] p-2 rounded-full justify-center text-white/50 hover:text-[#fff] transition-all duration-300">
+                    {activePage === "Discussions" && selectedChatUser?.info && < div onClick={() => setSelectedChatUser({ info: null })} className="relative md:hidden flex  items-center bg-[#212121] p-2 rounded-full justify-center text-theme-text-primary/50 hover:text-[#fff] transition-all duration-300">
                         <svg className="rotate-[270deg]" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 80 80">
                             <g fill="none">
                                 <path fill="currentColor" d="M36.964 17.7a3 3 0 1 1 6 .004zm3 .078l3 .002zm0 .889l-3-.003zm0 .888l3 .002zm-.001.89l3 .001zm-.001.888l-3-.002zm0 .889h-3v-.002zm3 20.074a3 3 0 0 1-6 0zm-6 .037a3 3 0 0 1 6 0zm6 21.667a3 3 0 0 1-6 0zm.002-46.296v.075l-6-.003V17.7zm0 .075v.89l-6-.005v-.888zm0 .89v.888l-6-.004v-.889zm0 .888l-.001.89l-6-.005v-.889zm-.001.89l-.001.888l-6-.004v-.889zm-.001.888v.889l-6-.004v-.889zm0 .887v20.074h-6V22.222zm0 20.111V64h-6V42.333z"></path>
@@ -548,13 +545,12 @@ group-hover:after:w-full font-bold font-poppins">
                     {(activePage !== "Discussions" || !selectedChatUser?.info) && (
                         <button
                             onClick={openProfile}
-                            className={`h-10 w-10 rounded-full overflow-hidden bg-black cursor-pointer transition-all duration-300 relative group flex items-center justify-center ${
-                                user?.tier === "Saarthi Pro"
-                                    ? "border-2 border-[#d4af37] shadow-[0_0_10px_rgba(212,175,55,0.4)]"
-                                    : user?.tier === "Saarthi Team"
+                            className={`h-10 w-10 rounded-full overflow-hidden bg-theme-bg-primary cursor-pointer transition-all duration-300 relative group flex items-center justify-center ${user?.tier === "Saarthi Pro"
+                                ? "border-2 border-[#d4af37] shadow-[0_0_10px_rgba(212,175,55,0.4)]"
+                                : user?.tier === "Saarthi Team"
                                     ? "border-2 border-[#3b82f6] shadow-[0_0_10px_rgba(59,130,246,0.4)]"
                                     : ""
-                            }`}
+                                }`}
                             aria-label="Open profile menu"
                         >
                             <div className="h-full w-full rounded-full overflow-hidden  ">
@@ -575,7 +571,7 @@ group-hover:after:w-full font-bold font-poppins">
                         <div className="bg-white/10 h-full flex gap-1 rounded-full p-1">
                             <button
                                 onClick={() => setSelectedChatUser({ ...selectedChatUser, isOpenTab: true })}
-                                className={`h-10 rounded-full overflow-hidden bg-black cursor-pointer transition-all duration-300 border-2  ${selectedChatUser?.info?.type === 'saved_messages' ? "border-zinc-500" : selectedChatUser?.info?.isOnline ? "border-green-500" : "border-red-500"} relative group`}
+                                className={`h-10 rounded-full overflow-hidden bg-theme-bg-primary cursor-pointer transition-all duration-300 border-2  ${selectedChatUser?.info?.type === 'saved_messages' ? "border-zinc-500" : selectedChatUser?.info?.isOnline ? "border-green-500" : "border-red-500"} relative group`}
                                 aria-label="Open profile menu"
                             >
                                 <div className="h-full w-full rounded-full overflow-hidden  ">
@@ -590,25 +586,24 @@ group-hover:after:w-full font-bold font-poppins">
 
                             <span className="h-10 flex items-center animate-pulse ">
                                 <svg className="rotate-[270deg] w-4 h-4 sm:w-5 sm:h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                    <path fill="#fff" d="M16.21 16H7.79a1.76 1.76 0 0 1-1.59-1a2.1 2.1 0 0 1 .26-2.21l4.21-5.1a1.76 1.76 0 0 1 2.66 0l4.21 5.1A2.1 2.1 0 0 1 17.8 15a1.76 1.76 0 0 1-1.59 1"></path>
+                                    <path fill="currentColor" d="M16.21 16H7.79a1.76 1.76 0 0 1-1.59-1a2.1 2.1 0 0 1 .26-2.21l4.21-5.1a1.76 1.76 0 0 1 2.66 0l4.21 5.1A2.1 2.1 0 0 1 17.8 15a1.76 1.76 0 0 1-1.59 1"></path>
                                 </svg>
                                 <svg className="rotate-[270deg] w-4 h-4 sm:w-5 sm:h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                    <path fill="#fff" d="M16.21 16H7.79a1.76 1.76 0 0 1-1.59-1a2.1 2.1 0 0 1 .26-2.21l4.21-5.1a1.76 1.76 0 0 1 2.66 0l4.21 5.1A2.1 2.1 0 0 1 17.8 15a1.76 1.76 0 0 1-1.59 1"></path>
+                                    <path fill="currentColor" d="M16.21 16H7.79a1.76 1.76 0 0 1-1.59-1a2.1 2.1 0 0 1 .26-2.21l4.21-5.1a1.76 1.76 0 0 1 2.66 0l4.21 5.1A2.1 2.1 0 0 1 17.8 15a1.76 1.76 0 0 1-1.59 1"></path>
                                 </svg>
                                 <svg className="rotate-[270deg] w-4 h-4 sm:w-5 sm:h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                    <path fill="#fff" d="M16.21 16H7.79a1.76 1.76 0 0 1-1.59-1a2.1 2.1 0 0 1 .26-2.21l4.21-5.1a1.76 1.76 0 0 1 2.66 0l4.21 5.1A2.1 2.1 0 0 1 17.8 15a1.76 1.76 0 0 1-1.59 1"></path>
+                                    <path fill="currentColor" d="M16.21 16H7.79a1.76 1.76 0 0 1-1.59-1a2.1 2.1 0 0 1 .26-2.21l4.21-5.1a1.76 1.76 0 0 1 2.66 0l4.21 5.1A2.1 2.1 0 0 1 17.8 15a1.76 1.76 0 0 1-1.59 1"></path>
                                 </svg>
                             </span>
 
                             <button
                                 onClick={openProfile}
-                                className={`h-10 w-10 rounded-full overflow-hidden bg-black cursor-pointer transition-all duration-300 relative group flex items-center justify-center ${
-                                    user?.tier === "Saarthi Pro"
-                                        ? "border-2 border-[#d4af37] shadow-[0_0_10px_rgba(212,175,55,0.4)]"
-                                        : user?.tier === "Saarthi Team"
+                                className={`h-10 w-10 rounded-full overflow-hidden bg-theme-bg-primary cursor-pointer transition-all duration-300 relative group flex items-center justify-center ${user?.tier === "Saarthi Pro"
+                                    ? "border-2 border-[#d4af37] shadow-[0_0_10px_rgba(212,175,55,0.4)]"
+                                    : user?.tier === "Saarthi Team"
                                         ? "border-2 border-[#3b82f6] shadow-[0_0_10px_rgba(59,130,246,0.4)]"
                                         : "border-2 border-green-500"
-                                }`}
+                                    }`}
                                 aria-label="Open profile menu"
                             >
                                 <div className="h-full w-full rounded-full overflow-hidden  ">
@@ -637,21 +632,20 @@ group-hover:after:w-full font-bold font-poppins">
                                 {/* Profile sidebar */}
                                 <div
                                     ref={profileRef}
-                                    className="absolute right-0 top-0 h-full w-[85%] sm:w-72 lg:w-80 bg-base-100 rounded-l-3xl border border-secondary z-50 flex flex-col overflow-hidden"
+                                    className="absolute right-0 top-0 h-full w-[85%] sm:w-72 lg:w-80 bg-theme-bg-secondary rounded-l-3xl border border-theme-border-primary/10 z-50 flex flex-col overflow-hidden"
                                     role="dialog"
                                     aria-modal="true"
                                     aria-label="Profile menu"
                                 >
                                     {/* Profile header */}
-                                    <div className="flex items-center justify-between p-6 border-b border-secondary shrink-0">
+                                    <div className="flex items-center justify-between p-6 border-b border-theme-border-primary/10 shrink-0">
                                         <div className="flex items-center gap-3">
-                                            <div className={`h-[55px] w-[55px] rounded-full overflow-hidden flex items-center justify-center ${
-                                                user?.tier === "Saarthi Pro"
-                                                    ? "border-2 border-[#d4af37] shadow-[0_0_12px_rgba(212,175,55,0.5)]"
-                                                    : user?.tier === "Saarthi Team"
+                                            <div className={`h-[55px] w-[55px] rounded-full overflow-hidden flex items-center justify-center ${user?.tier === "Saarthi Pro"
+                                                ? "border-2 border-[#d4af37] shadow-[0_0_12px_rgba(212,175,55,0.5)]"
+                                                : user?.tier === "Saarthi Team"
                                                     ? "border-2 border-[#3b82f6] shadow-[0_0_12px_rgba(59,130,246,0.5)]"
                                                     : "border-secondary border-[2px]"
-                                            }`}>
+                                                }`}>
                                                 <img
                                                     src={user?.photoUrl?.url}
                                                     alt="Profile"
@@ -659,7 +653,7 @@ group-hover:after:w-full font-bold font-poppins">
                                                 />
                                             </div>
                                             <div>
-                                                <h3 className="text-lg font-semibold text-white">{user.firstName} {user.lastName}</h3>
+                                                <h3 className="text-lg font-semibold text-theme-text-primary">{user.firstName} {user.lastName}</h3>
                                                 <p className="text-xs sm:text-sm text-info">{user.gmail}</p>
                                             </div>
                                         </div>
@@ -668,16 +662,16 @@ group-hover:after:w-full font-bold font-poppins">
                                             onClick={closeProfile}
                                             aria-label="Close profile menu"
                                         >
-                                            <svg xmlns="http://www.w3.org/2000/svg" className="h-[100%] w-[100%] transition-transform duration-300 hover:rotate-90" viewBox="0 0 24 24">
+                                            <svg xmlns="http://www.w3.org/2000/svg" className="text-theme-text-primary h-[100%] w-[100%] transition-transform duration-300 hover:rotate-90" viewBox="0 0 24 24">
                                                 <defs>
                                                     <mask id="SVGi3NDrbmQ">
-                                                        <g fill="#fff" strokeWidth={1.2}>
+                                                        <g fill="currentColor" strokeWidth={1.2}>
 
-                                                            <path stroke="#fff" strokeLinecap="round" strokeLinejoin="round" d="m16 8l-8 8m0-8l8 8"></path>
+                                                            <path stroke="#ffffff" strokeLinecap="round" strokeLinejoin="round" d="m16 8l-8 8m0-8l8 8"></path>
                                                         </g>
                                                     </mask>
                                                 </defs>
-                                                <path fill="#fff" d="M0 0h24v24H0z" mask="url(#SVGi3NDrbmQ)"></path>
+                                                <path fill="currentColor" d="M0 0h24v24H0z" mask="url(#SVGi3NDrbmQ)"></path>
                                             </svg>
                                         </button>
                                     </div>
@@ -689,15 +683,15 @@ group-hover:after:w-full font-bold font-poppins">
                                                 <button
                                                     key={item.id}
                                                     onClick={() => { setActivePage(item.name); closeProfile(); navigate(`/app/${item.path}`) }}
-                                                    className={`flex items-center gap-3 py-2 px-3 sm:px-4 w-full text-left rounded-lg transition-all duration-200 ${activePage === item.name ? "bg-white/20 text-white" : "text-white hover:bg-white/20 hover:text-white"}`}
+                                                    className={`flex items-center gap-3 py-2 px-3 sm:px-4 w-full text-left rounded-lg transition-all duration-200 ${activePage === item.name ? "bg-white/20 text-theme-text-primary" : "text-theme-text-primary hover:bg-white/20 hover:text-theme-text-primary"}`}
                                                     style={{ animationDelay: `${index * 0.05}s` }}
                                                 >
 
 
-                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-white" : "font-normal"}`}>
+                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-theme-text-primary" : "font-normal"}`}>
                                                         {item.icon}
                                                     </span>
-                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-white" : "font-normal"}`}>
+                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-theme-text-primary" : "font-normal"}`}>
                                                         {item.name}
                                                     </span>
                                                 </button>
@@ -709,16 +703,16 @@ group-hover:after:w-full font-bold font-poppins">
                                                 <button
                                                     key={item.id}
                                                     onClick={() => { setActivePage(item.name); closeProfile(); navigate(`/app/${item.path}`) }}
-                                                    className={`flex items-center gap-3 py-2 px-3 sm:px-4 w-full text-left rounded-lg transition-all duration-200 ${activePage === item.name ? "font-semibold bg-white/20 text-white" : "text-white hover:bg-white/20 hover:text-white"}`}
+                                                    className={`flex items-center gap-3 py-2 px-3 sm:px-4 w-full text-left rounded-lg transition-all duration-200 ${activePage === item.name ? "font-semibold bg-white/20 text-theme-text-primary" : "text-theme-text-primary hover:bg-white/20 hover:text-theme-text-primary"}`}
                                                     style={{ animationDelay: `${index * 0.05}s` }}
                                                 >
 
 
 
-                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-white" : "font-normal"}`}>
+                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-theme-text-primary" : "font-normal"}`}>
                                                         {item.icon}
                                                     </span>
-                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-white" : "font-normal"}`}>
+                                                    <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold  text-theme-text-primary" : "font-normal"}`}>
                                                         {item.name}
                                                     </span>
                                                 </button>
@@ -730,7 +724,7 @@ group-hover:after:w-full font-bold font-poppins">
                                                 <button
                                                     key={item.id}
                                                     onClick={() => { setActivePage(item.name); closeProfile(); handelLogout(); navigate(`/login`) }}
-                                                    className={`flex items-center gap-3 py-2 px-3 sm:px-4 w-full text-left rounded-lg transition-all duration-200 ${activePage === item.name ? "bg-white/20 text-white" : "text-white hover:bg-red-800/20 hover:text-white"}`}
+                                                    className={`flex items-center gap-3 py-2 px-3 sm:px-4 w-full text-left rounded-lg transition-all duration-200 ${activePage === item.name ? "bg-white/20 text-theme-text-primary" : "text-theme-text-primary hover:bg-red-800/20 hover:text-theme-text-primary"}`}
                                                     style={{ animationDelay: `${index * 0.05}s` }}
 
                                                 >

@@ -28,7 +28,7 @@ function FlashcardFeedItem({ card }) {
       {/* Images Carousel */}
       {card.images && card.images.length > 0 && (
         <div
-          className="relative overflow-hidden bg-black group"
+          className="relative overflow-hidden bg-theme-bg-primary group"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
@@ -52,7 +52,7 @@ function FlashcardFeedItem({ card }) {
           {isHovered && activeIndex > 0 && (
             <button
               onClick={prevImage}
-              className="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-black/80 text-white rounded-full transition-all duration-200 backdrop-blur-sm z-10"
+              className="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-theme-bg-primary/50 hover:bg-theme-bg-primary/80 text-theme-text-primary rounded-full transition-all duration-200 backdrop-blur-sm z-10"
               aria-label="Previous image"
             >
               <ChevronLeft size={24} />
@@ -63,7 +63,7 @@ function FlashcardFeedItem({ card }) {
           {isHovered && activeIndex < card.images.length - 1 && (
             <button
               onClick={nextImage}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-black/80 text-white rounded-full transition-all duration-200 backdrop-blur-sm z-10"
+              className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-theme-bg-primary/50 hover:bg-theme-bg-primary/80 text-theme-text-primary rounded-full transition-all duration-200 backdrop-blur-sm z-10"
               aria-label="Next image"
             >
               <ChevronRight size={24} />
@@ -89,9 +89,9 @@ function FlashcardFeedItem({ card }) {
             ))}
           </div>
         )}
-        {card.title && <h2 className="text-base font-bold text-white">{card.title}</h2>}
+        {card.title && <h2 className="text-base font-bold text-theme-text-primary">{card.title}</h2>}
         {card.description && (
-          <p className="text-sm text-white/80 whitespace-pre-wrap leading-relaxed">{card.description}</p>
+          <p className="text-sm text-theme-text-primary/80 whitespace-pre-wrap leading-relaxed">{card.description}</p>
         )}
       </div>
     </div>
@@ -116,7 +116,7 @@ export default function FlashcardsPage() {
 
   if (!tech) {
     return (
-      <div className="flex h-screen items-center justify-center bg-black text-white">
+      <div className="flex h-screen items-center justify-center bg-theme-bg-primary text-theme-text-primary">
         <p>Technology not found.</p>
         <button onClick={() => navigate(`/app/toolkit`)} className="ml-4 text-blue-500 underline">Go Back</button>
       </div>
@@ -136,7 +136,7 @@ export default function FlashcardsPage() {
         className={`flex items-center gap-3 p-3 rounded-xl transition-all ${
           techId === t.id 
             ? "bg-blue-500/10 text-blue-500 border border-blue-500/20" 
-            : "text-white/60 hover:bg-white/5 hover:text-white border border-transparent"
+            : "text-theme-text-primary/60 hover:bg-theme-border-primary/5 hover:text-theme-text-primary border border-transparent"
         }`}
       >
         <span className="text-sm font-medium">{t.name}</span>
@@ -168,19 +168,19 @@ export default function FlashcardsPage() {
       );
     }
     return (
-      <div className="flex h-full w-full items-center justify-center rounded-full bg-white/10 text-xs font-bold text-white/50">
+      <div className="flex h-full w-full items-center justify-center rounded-full bg-white/10 text-xs font-bold text-theme-text-primary/50">
         {tech.name.charAt(0)}
       </div>
     );
   };
 
   return (
-    <div className="flex h-screen overflow-hidden scrollbar-none bg-black">
+    <div className="flex h-screen overflow-hidden scrollbar-none bg-theme-bg-primary">
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex flex-col w-64 bg-[#0a0a0a] shrink-0 overflow-y-auto scrollbar-none">
         <div className="p-5 flex items-center gap-2">
           <Zap size={14} className="text-amber-400 fill-amber-400" />
-          <h2 className="text-xs font-bold text-white/70 uppercase tracking-widest">Available Flash</h2>
+          <h2 className="text-xs font-bold text-theme-text-primary/70 uppercase tracking-widest">Available Flash</h2>
         </div>
         <nav className="flex-1 p-4 flex flex-col gap-1">
           {renderNavLinks()}
@@ -195,7 +195,7 @@ export default function FlashcardsPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSidebarOpen(false)}
-            className="fixed inset-0 z-[110] bg-black/80 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-[110] bg-theme-bg-primary/80 backdrop-blur-sm md:hidden"
           />
         )}
       </AnimatePresence>
@@ -213,9 +213,9 @@ export default function FlashcardsPage() {
             <div className="p-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Zap size={14} className="text-amber-400 fill-amber-400" />
-                <h2 className="text-xs font-bold text-white/70 uppercase tracking-widest">Available Flash</h2>
+                <h2 className="text-xs font-bold text-theme-text-primary/70 uppercase tracking-widest">Available Flash</h2>
               </div>
-              <button onClick={() => setSidebarOpen(false)} className="text-white/60 hover:text-white p-2 bg-white/5 rounded-full">
+              <button onClick={() => setSidebarOpen(false)} className="text-theme-text-primary/60 hover:text-theme-text-primary p-2 bg-theme-border-primary/5 rounded-full">
                 <X size={18} />
               </button>
             </div>
@@ -227,31 +227,31 @@ export default function FlashcardsPage() {
       </AnimatePresence>
 
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto scrollbar-none relative flex flex-col scroll-smooth bg-black">
+      <main className="flex-1 overflow-y-auto scrollbar-none relative flex flex-col scroll-smooth bg-theme-bg-primary">
         {/* Mobile Top Bar */}
         <header className="flex md:hidden items-center justify-between p-4 shrink-0 sticky top-0 bg-[#0a0a0a]/90 backdrop-blur-md z-40">
           <div className="flex items-center gap-3">
-            <button onClick={() => setSidebarOpen(true)} className="text-white/80 hover:text-white p-1">
+            <button onClick={() => setSidebarOpen(true)} className="text-theme-text-primary/80 hover:text-theme-text-primary p-1">
               <Menu size={24} />
             </button>
-            <span className="font-semibold text-white">{tech.name} Flashcards</span>
+            <span className="font-semibold text-theme-text-primary">{tech.name} Flashcards</span>
           </div>
-          <button onClick={() => navigate(`/app/toolkit/docs/${techId}`)} className="text-white/80 hover:text-white p-1">
+          <button onClick={() => navigate(`/app/toolkit/docs/${techId}`)} className="text-theme-text-primary/80 hover:text-theme-text-primary p-1">
             <X size={24} />
           </button>
         </header>
 
         {/* Header Title Section */}
         <div className="w-full max-w-2xl mx-auto px-4 pt-12 pb-10 text-center flex flex-col items-center">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">{tech.name} Flashcards</h1>
-          <p className="text-white/60 text-sm sm:text-base leading-relaxed max-w-lg">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-theme-text-primary tracking-tight mb-4">{tech.name} Flashcards</h1>
+          <p className="text-theme-text-primary/60 text-sm sm:text-base leading-relaxed max-w-lg">
             Swipe through these visual tips and code snippets to level up your {tech.name} skills. Discover best practices and cheat sheets in a fast, feed-like format.
           </p>
         </div>
 
         {/* Feed Container */}
         {(!flashcards || flashcards.length === 0) ? (
-          <div className="flex-1 flex items-center justify-center text-white/40 pb-32">
+          <div className="flex-1 flex items-center justify-center text-theme-text-primary/40 pb-32">
             No flashcards have been added for {tech.name} yet.
           </div>
         ) : (

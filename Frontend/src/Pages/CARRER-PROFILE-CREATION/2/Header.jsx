@@ -102,7 +102,7 @@ const Header = ({ index }) => {
 
     return (
         <div className="mb-7">
-            <h1 className="text-3xl md:text-4xl font-light  tracking-tight text-white mb-2 leading-tight flex items-center gap-1">
+            <h1 className="text-3xl md:text-4xl font-light  tracking-tight text-theme-text-primary mb-2 leading-tight flex items-center gap-1">
 
 
 

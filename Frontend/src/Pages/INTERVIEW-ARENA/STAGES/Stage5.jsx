@@ -45,7 +45,7 @@ const Badge = memo(function Badge({ children, tone = "neutral", icon: Icon }) {
   if (children === undefined || children === null || children === "") return null;
 
   const tones = {
-    neutral: "bg-white/[0.06] text-white/70 border-white/10",
+    neutral: "bg-white/[0.06] text-theme-text-primary/70 border-theme-border-primary/10",
     high: "bg-rose-500/10 text-rose-300 border-rose-400/20",
     medium: "bg-amber-500/10 text-amber-300 border-amber-400/20",
     low: "bg-emerald-500/10 text-emerald-300 border-emerald-400/20",
@@ -76,18 +76,18 @@ const SectionTitle = memo(function SectionTitle({ icon: Icon, title, subtitle, e
   return (
     <div className="mb-8 flex items-start gap-4">
       {Icon && (
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] ">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-theme-border-primary/10 bg-white/[0.03] ">
           <Icon className="h-5 w-5 text-cyan-300" strokeWidth={1.75} />
         </div>
       )}
       <div>
         {eyebrow && (
-          <p className="mb-1 text-xs font-medium uppercase tracking-[0.18em] text-white/40">
+          <p className="mb-1 text-xs font-medium uppercase tracking-[0.18em] text-theme-text-primary/40">
             {eyebrow}
           </p>
         )}
-        <h2 className="text-xl font-semibold text-white sm:text-2xl">{title}</h2>
-        {subtitle && <p className="mt-1.5 text-sm text-white/50">{subtitle}</p>}
+        <h2 className="text-xl font-semibold text-theme-text-primary sm:text-2xl">{title}</h2>
+        {subtitle && <p className="mt-1.5 text-sm text-theme-text-primary/50">{subtitle}</p>}
       </div>
     </div>
   );
@@ -95,11 +95,11 @@ const SectionTitle = memo(function SectionTitle({ icon: Icon, title, subtitle, e
 
 const EmptyState = memo(function EmptyState({ icon: Icon = Compass, message = "Nothing to display yet" }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-white/10 bg-white/[0.015] px-8 py-16 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03]">
-        <Icon className="h-5 w-5 text-white/30" strokeWidth={1.5} />
+    <div className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-theme-border-primary/10 bg-white/[0.015] px-8 py-16 text-center">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-theme-border-primary/10 bg-white/[0.03]">
+        <Icon className="h-5 w-5 text-theme-text-primary/30" strokeWidth={1.5} />
       </div>
-      <p className="text-sm text-white/35">{message}</p>
+      <p className="text-sm text-theme-text-primary/35">{message}</p>
     </div>
   );
 });
@@ -160,7 +160,7 @@ const ScoreRing = memo(function ScoreRing({ score = 0, size = 208 }) {
         <span className="bg-gradient-to-br from-white to-white/60 bg-clip-text text-5xl font-semibold tabular-nums text-transparent">
           {Math.round(clamped)}
         </span>
-        <span className="mt-1 text-xs font-medium text-white/40">/ 100</span>
+        <span className="mt-1 text-xs font-medium text-theme-text-primary/40">/ 100</span>
       </div>
     </div>
   );
@@ -171,8 +171,8 @@ const ProgressMetric = memo(function ProgressMetric({ label, value }) {
   return (
     <div>
       <div className="mb-2 flex items-center justify-between text-sm">
-        <span className="text-white/60">{label}</span>
-        <span className="font-medium tabular-nums text-white/90">{Math.round(clamped)}%</span>
+        <span className="text-theme-text-primary/60">{label}</span>
+        <span className="font-medium tabular-nums text-theme-text-primary/90">{Math.round(clamped)}%</span>
       </div>
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
         <div
@@ -209,7 +209,7 @@ function ReadinessHero({ overall }) {
     <Section>
       <div
 
-        className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8  hover:border-cyan-400/30 hover:bg-white/[0.05] sm:p-12"
+        className="relative overflow-hidden rounded-3xl border border-theme-border-primary/10 bg-white/[0.03] p-8  hover:border-cyan-400/30 hover:bg-white/[0.05] sm:p-12"
       >
 
 
@@ -219,7 +219,7 @@ function ReadinessHero({ overall }) {
               Overall Readiness
             </Badge>
             <ScoreRing score={score} />
-            {status && <p className="text-lg font-medium text-white/80">{status}</p>}
+            {status && <p className="text-lg font-medium text-theme-text-primary/80">{status}</p>}
           </div>
 
           {metrics.length > 0 && (
@@ -232,9 +232,9 @@ function ReadinessHero({ overall }) {
         </div>
 
         {summary && (
-          <div className="relative mt-10 rounded-2xl border border-white/10 bg-gradient-to-br from-cyan-500/[0.06] to-indigo-500/[0.06] p-6">
+          <div className="relative mt-10 rounded-2xl border border-theme-border-primary/10 bg-gradient-to-br from-cyan-500/[0.06] to-indigo-500/[0.06] p-6">
             <Sparkles className="mb-2 h-4 w-4 text-cyan-300" strokeWidth={2} />
-            <p className="text-sm italic leading-relaxed text-white/70 sm:text-base">
+            <p className="text-sm italic leading-relaxed text-theme-text-primary/70 sm:text-base">
               &ldquo;{summary}&rdquo;
             </p>
           </div>
@@ -252,11 +252,11 @@ function QuickWinCard({ win, index }) {
   return (
     <div
 
-      className="flex min-w-[260px] flex-1 flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5  hover:border-cyan-400/30 hover:bg-white/[0.05]"
+      className="flex min-w-[260px] flex-1 flex-col gap-4 rounded-2xl border border-theme-border-primary/10 bg-white/[0.03] p-5  hover:border-cyan-400/30 hover:bg-white/[0.05]"
     >
       <div className="flex items-start gap-3">
         <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" strokeWidth={2} />
-        <p className="text-sm font-medium leading-snug text-white/90">{win?.action}</p>
+        <p className="text-sm font-medium leading-snug text-theme-text-primary/90">{win?.action}</p>
       </div>
       <div className="flex flex-wrap gap-2">
         {win?.impact && <Badge tone={impactTone(win.impact)}>{win.impact} Impact</Badge>}
@@ -294,16 +294,16 @@ function ResourceCard({ resource }) {
       href={resource?.url || "#"}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 hover:border-cyan-400/30 hover:bg-white/[0.05]"
+      className="group flex items-center justify-between gap-3 rounded-xl border border-theme-border-primary/10 bg-white/[0.02] px-4 py-3 hover:border-cyan-400/30 hover:bg-white/[0.05]"
     >
       <div className="flex items-center gap-3">
-        <BookOpen className="h-4 w-4 shrink-0 text-white/40" strokeWidth={1.75} />
+        <BookOpen className="h-4 w-4 shrink-0 text-theme-text-primary/40" strokeWidth={1.75} />
         <div>
-          <p className="text-sm font-medium text-white/85">{resource?.name}</p>
-          {resource?.type && <p className="text-xs text-white/40">{resource.type}</p>}
+          <p className="text-sm font-medium text-theme-text-primary/85">{resource?.name}</p>
+          {resource?.type && <p className="text-xs text-theme-text-primary/40">{resource.type}</p>}
         </div>
       </div>
-      <ExternalLink className="h-4 w-4 shrink-0 text-white/30" />
+      <ExternalLink className="h-4 w-4 shrink-0 text-theme-text-primary/30" />
     </a>
   );
 }
@@ -313,18 +313,18 @@ function ExpandableSteps({ steps }) {
   if (!steps?.length) return null;
 
   return (
-    <div className="border-t border-white/10 pt-4">
+    <div className="border-t border-theme-border-primary/10 pt-4">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center justify-between text-left"
       >
-        <span className="flex items-center gap-2 text-sm font-medium text-white/70">
+        <span className="flex items-center gap-2 text-sm font-medium text-theme-text-primary/70">
           <ListChecks className="h-4 w-4 text-cyan-300" strokeWidth={1.75} />
           How to achieve
         </span>
         <span className={open ? "rotate-180" : ""}>
-          <ChevronDown className="h-4 w-4 text-white/40" />
+          <ChevronDown className="h-4 w-4 text-theme-text-primary/40" />
         </span>
       </button>
 
@@ -335,7 +335,7 @@ function ExpandableSteps({ steps }) {
         >
           <ol className="mt-4 space-y-3">
             {steps.map((step, i) => (
-              <li key={i} className="flex items-start gap-3 text-sm text-white/65">
+              <li key={i} className="flex items-start gap-3 text-sm text-theme-text-primary/65">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-400/10 text-xs font-semibold text-cyan-300">
                   {i + 1}
                 </span>
@@ -354,7 +354,7 @@ function RoadmapCard({ item, index }) {
   return (
     <div
 
-      className="flex flex-col gap-5 rounded-3xl border border-white/10 bg-white/[0.03] p-6  hover:border-cyan-400/30 hover:bg-white/[0.05]"
+      className="flex flex-col gap-5 rounded-3xl border border-theme-border-primary/10 bg-white/[0.03] p-6  hover:border-cyan-400/30 hover:bg-white/[0.05]"
     >
       <div className="flex flex-wrap gap-2">
         {item?.priority && <Badge tone={impactTone(item.priority)}>{item.priority} Priority</Badge>}
@@ -362,35 +362,35 @@ function RoadmapCard({ item, index }) {
       </div>
 
       <div>
-        <h3 className="text-base font-semibold text-white">{item?.title}</h3>
+        <h3 className="text-base font-semibold text-theme-text-primary">{item?.title}</h3>
         {item?.whyItMatters && (
-          <p className="mt-2 text-sm leading-relaxed text-white/55">{item.whyItMatters}</p>
+          <p className="mt-2 text-sm leading-relaxed text-theme-text-primary/55">{item.whyItMatters}</p>
         )}
       </div>
 
       <div className="grid grid-cols-1 gap-3 rounded-2xl border border-white/5 bg-white/[0.015] p-4 text-sm sm:grid-cols-3">
         {item?.estimatedImpact && (
           <div>
-            <p className="mb-1 flex items-center gap-1.5 text-xs uppercase tracking-wide text-white/35">
+            <p className="mb-1 flex items-center gap-1.5 text-xs uppercase tracking-wide text-theme-text-primary/35">
               <TrendingUp className="h-3.5 w-3.5" /> Impact
             </p>
-            <p className="text-white/75">{item.estimatedImpact}</p>
+            <p className="text-theme-text-primary/75">{item.estimatedImpact}</p>
           </div>
         )}
         {item?.timeToAchieve && (
           <div>
-            <p className="mb-1 flex items-center gap-1.5 text-xs uppercase tracking-wide text-white/35">
+            <p className="mb-1 flex items-center gap-1.5 text-xs uppercase tracking-wide text-theme-text-primary/35">
               <Clock className="h-3.5 w-3.5" /> Time
             </p>
-            <p className="text-white/75">{item.timeToAchieve}</p>
+            <p className="text-theme-text-primary/75">{item.timeToAchieve}</p>
           </div>
         )}
         {item?.successMetric && (
           <div>
-            <p className="mb-1 flex items-center gap-1.5 text-xs uppercase tracking-wide text-white/35">
+            <p className="mb-1 flex items-center gap-1.5 text-xs uppercase tracking-wide text-theme-text-primary/35">
               <Target className="h-3.5 w-3.5" /> Success Metric
             </p>
-            <p className="text-white/75">{item.successMetric}</p>
+            <p className="text-theme-text-primary/75">{item.successMetric}</p>
           </div>
         )}
       </div>
@@ -405,9 +405,9 @@ function RoadmapCard({ item, index }) {
 function RoadmapColumn({ title, items }) {
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-3">
+      <div className="flex items-center gap-2 rounded-2xl border border-theme-border-primary/10 bg-white/[0.02] px-4 py-3">
         <Rocket className="h-4 w-4 text-cyan-300" strokeWidth={1.75} />
-        <h3 className="text-sm font-semibold tracking-wide text-white/85">{title}</h3>
+        <h3 className="text-sm font-semibold tracking-wide text-theme-text-primary/85">{title}</h3>
       </div>
       {items?.length ? (
         <div className="flex flex-col gap-5">
@@ -443,7 +443,7 @@ function RoadmapSection({ thirtyDay, sixtyDay, ninetyDay, quickWins, portfolioGa
       />
       
       {/* Container for the roadmap canvas */}
-      <div className="w-full h-[800px] mt-8 rounded-3xl overflow-hidden border border-white/10 bg-[#FAFAFA] relative shadow-2xl ring-1 ring-white/5">
+      <div className="w-full h-[800px] mt-8 rounded-3xl overflow-hidden border border-theme-border-primary/10 bg-[#FAFAFA] relative shadow-2xl ring-1 ring-white/5">
         <div className="absolute inset-0 text-gray-900">
           <RoadmapShell jsonData={roadmapData} />
         </div>
@@ -460,10 +460,10 @@ function InterviewCard({ area, index }) {
   return (
     <div
 
-      className="flex flex-col gap-5 rounded-3xl border border-white/10 bg-white/[0.03] p-6  hover:border-cyan-400/30 hover:bg-white/[0.05]"
+      className="flex flex-col gap-5 rounded-3xl border border-theme-border-primary/10 bg-white/[0.03] p-6  hover:border-cyan-400/30 hover:bg-white/[0.05]"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 text-base font-semibold text-white">
+        <h3 className="flex items-center gap-2 text-base font-semibold text-theme-text-primary">
           <Brain className="h-4 w-4 text-cyan-300" strokeWidth={1.75} />
           {area?.area}
         </h3>
@@ -475,7 +475,7 @@ function InterviewCard({ area, index }) {
           {area.topics.map((topic, i) => (
             <span
               key={i}
-              className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-white/65"
+              className="rounded-full border border-theme-border-primary/10 bg-white/[0.04] px-3 py-1 text-xs text-theme-text-primary/65"
             >
               {topic}
             </span>
@@ -485,8 +485,8 @@ function InterviewCard({ area, index }) {
 
       {area?.practiceStrategy && (
         <div className="rounded-2xl border border-white/5 bg-white/[0.015] p-4">
-          <p className="mb-1 text-xs uppercase tracking-wide text-white/35">Practice Strategy</p>
-          <p className="text-sm leading-relaxed text-white/70">{area.practiceStrategy}</p>
+          <p className="mb-1 text-xs uppercase tracking-wide text-theme-text-primary/35">Practice Strategy</p>
+          <p className="text-sm leading-relaxed text-theme-text-primary/70">{area.practiceStrategy}</p>
         </div>
       )}
 
@@ -539,16 +539,16 @@ function GapCard({ gap, index }) {
           <p className="flex items-center gap-1.5 text-xs uppercase tracking-wide text-amber-300/70">
             <AlertTriangle className="h-3.5 w-3.5" /> Missing Gap
           </p>
-          <h3 className="mt-1 text-base font-semibold text-white">{gap?.missingGap}</h3>
+          <h3 className="mt-1 text-base font-semibold text-theme-text-primary">{gap?.missingGap}</h3>
         </div>
       </div>
       {gap?.whyItMatters && (
-        <p className="text-sm leading-relaxed text-white/60">{gap.whyItMatters}</p>
+        <p className="text-sm leading-relaxed text-theme-text-primary/60">{gap.whyItMatters}</p>
       )}
       {gap?.suggestedProject && (
         <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-4">
-          <p className="mb-1 text-xs uppercase tracking-wide text-white/35">Suggested Project</p>
-          <p className="text-sm leading-relaxed text-white/75">{gap.suggestedProject}</p>
+          <p className="mb-1 text-xs uppercase tracking-wide text-theme-text-primary/35">Suggested Project</p>
+          <p className="text-sm leading-relaxed text-theme-text-primary/75">{gap.suggestedProject}</p>
         </div>
       )}
     </div>
@@ -585,7 +585,7 @@ function CertCard({ cert, index, isLast }) {
   return (
     <div
 
-      className="relative flex gap-6 pb-10 text-white"
+      className="relative flex gap-6 pb-10 text-theme-text-primary"
     >
       <div className="flex flex-col items-center">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-400/10">
@@ -596,21 +596,21 @@ function CertCard({ cert, index, isLast }) {
 
       <div
 
-        className="mb-2 flex-1 rounded-3xl border border-white/10 bg-white/[0.03] p-6  hover:border-cyan-400/30 hover:bg-white/[0.05]"
+        className="mb-2 flex-1 rounded-3xl border border-theme-border-primary/10 bg-white/[0.03] p-6  hover:border-cyan-400/30 hover:bg-white/[0.05]"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 className="flex items-center gap-2 text-base font-semibold text-white">
+            <h3 className="flex items-center gap-2 text-base font-semibold text-theme-text-primary">
               <BadgeCheck className="h-4 w-4 text-cyan-300" />
               {cert?.certification}
             </h3>
             {cert?.organization && (
-              <p className="mt-1 flex items-center gap-1.5 text-sm text-white/45">
+              <p className="mt-1 flex items-center gap-1.5 text-sm text-theme-text-primary/45">
                 <Building2 className="h-3.5 w-3.5" /> {cert.organization}
               </p>
             )}
           </div>
-          <GraduationCap className="h-5 w-5 shrink-0 text-white/25" strokeWidth={1.5} />
+          <GraduationCap className="h-5 w-5 shrink-0 text-theme-text-primary/25" strokeWidth={1.5} />
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -621,7 +621,7 @@ function CertCard({ cert, index, isLast }) {
         </div>
 
         {cert?.studyPath && (
-          <p className="mt-4 text-sm leading-relaxed text-white/60">{cert.studyPath}</p>
+          <p className="mt-4 text-sm leading-relaxed text-theme-text-primary/60">{cert.studyPath}</p>
         )}
       </div>
     </div>
@@ -658,23 +658,23 @@ function NetworkCard({ action, index }) {
   return (
     <div
 
-      className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5  hover:border-cyan-400/30 hover:bg-white/[0.05]"
+      className="flex items-center gap-4 rounded-2xl border border-theme-border-primary/10 bg-white/[0.03] p-5  hover:border-cyan-400/30 hover:bg-white/[0.05]"
     >
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-theme-border-primary/10 bg-white/[0.04]">
         <Users className="h-4 w-4 text-cyan-300" strokeWidth={1.75} />
       </div>
       <div className="min-w-0 flex-1">
         {action?.platform && (
-          <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-white/40">
+          <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-theme-text-primary/40">
             <LinkIcon className="h-3 w-3" /> {action.platform}
           </p>
         )}
-        <p className="mt-0.5 truncate text-sm font-medium text-white/85">{action?.action}</p>
+        <p className="mt-0.5 truncate text-sm font-medium text-theme-text-primary/85">{action?.action}</p>
       </div>
       {action?.timeRequired && (
         <Badge icon={Clock}>{action.timeRequired}</Badge>
       )}
-      <ArrowUpRight className="h-4 w-4 shrink-0 text-white/25" />
+      <ArrowUpRight className="h-4 w-4 shrink-0 text-theme-text-primary/25" />
     </div>
   );
 }
@@ -727,10 +727,10 @@ export default function GrowthDashboard({ growthData }) {
           <Sparkles className="h-3.5 w-3.5" />
           Growth Plan
         </div>
-        <h1 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-semibold text-theme-text-primary sm:text-4xl">
           Your path to being interview-ready
         </h1>
-        <p className="mt-2 max-w-xl text-sm text-white/45 sm:text-base">
+        <p className="mt-2 max-w-xl text-sm text-theme-text-primary/45 sm:text-base">
           A personalized breakdown of where you stand and what moves the needle next.
         </p>
       </header>
@@ -753,7 +753,7 @@ export default function GrowthDashboard({ growthData }) {
       </main>
 
       <footer className="relative mx-auto flex w-full  items-center justify-center px-6 py-14 sm:px-8">
-        <p className="text-xs text-white/25">Generated from your resume analysis</p>
+        <p className="text-xs text-theme-text-primary/25">Generated from your resume analysis</p>
       </footer>
     </div>
   );

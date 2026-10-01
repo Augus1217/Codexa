@@ -46,7 +46,7 @@ const AddSecretModal = ({ isOpen, onClose, environmentId, teamId, projectId, onS
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="absolute inset-0 bg-black/60 backdrop-blur-sm" 
+                className="absolute inset-0 bg-theme-bg-primary/60 backdrop-blur-sm" 
                 onClick={onClose} 
             />
             
@@ -54,13 +54,13 @@ const AddSecretModal = ({ isOpen, onClose, environmentId, teamId, projectId, onS
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                className="relative w-full max-w-lg bg-[#0a0a0a] border border-white/10 rounded-3xl p-8 shadow-2xl"
+                className="relative w-full max-w-lg bg-[#0a0a0a] border border-theme-border-primary/10 rounded-3xl p-8 shadow-2xl"
             >
                 <div className="flex items-center gap-3 mb-6">
                     <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
                         <Key className="w-5 h-5" />
                     </div>
-                    <h3 className="text-xl font-bold text-white">Add Variable</h3>
+                    <h3 className="text-xl font-bold text-theme-text-primary">Add Variable</h3>
                 </div>
                 
                 {error && (
@@ -71,37 +71,37 @@ const AddSecretModal = ({ isOpen, onClose, environmentId, teamId, projectId, onS
                 
                 <form onSubmit={handleSubmit} className="space-y-5">
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Key</label>
+                        <label className="text-xs font-bold text-theme-text-muted uppercase tracking-wider">Key</label>
                         <input 
                             type="text" 
                             required
                             placeholder="e.g., DATABASE_URL"
                             value={formData.key}
                             onChange={(e) => setFormData({...formData, key: e.target.value.toUpperCase()})}
-                            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white font-mono placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all"
+                            className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary font-mono placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all"
                         />
                     </div>
                     
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Value</label>
+                        <label className="text-xs font-bold text-theme-text-muted uppercase tracking-wider">Value</label>
                         <textarea 
                             required
                             rows={3}
                             placeholder="Secret value..."
                             value={formData.value}
                             onChange={(e) => setFormData({...formData, value: e.target.value})}
-                            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white font-mono placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all resize-none"
+                            className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary font-mono placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all resize-none"
                         />
                     </div>
                     
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Description (Optional)</label>
+                        <label className="text-xs font-bold text-theme-text-muted uppercase tracking-wider">Description (Optional)</label>
                         <input 
                             type="text" 
                             placeholder="What is this used for?"
                             value={formData.description}
                             onChange={(e) => setFormData({...formData, description: e.target.value})}
-                            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all"
+                            className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all"
                         />
                     </div>
                     
@@ -109,14 +109,14 @@ const AddSecretModal = ({ isOpen, onClose, environmentId, teamId, projectId, onS
                         <button 
                             type="button"
                             onClick={onClose}
-                            className="flex-1 px-4 py-3 bg-white/5 hover:bg-white/10 text-white rounded-xl font-bold transition-all"
+                            className="flex-1 px-4 py-3 bg-theme-border-primary/5 hover:bg-white/10 text-theme-text-primary rounded-xl font-bold transition-all"
                         >
                             Cancel
                         </button>
                         <button 
                             type="submit"
                             disabled={loading}
-                            className="flex-1 px-4 py-3 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl font-bold transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)] disabled:opacity-50"
+                            className="flex-1 px-4 py-3 bg-emerald-500 hover:bg-emerald-400 text-theme-text-primary rounded-xl font-bold transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)] disabled:opacity-50"
                         >
                             {loading ? 'Encrypting...' : 'Save Variable'}
                         </button>

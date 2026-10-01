@@ -36,7 +36,7 @@ function MetricBar({ label, value, color, delay }) {
   return (
     <div className="sih-metric" style={{ animationDelay: delay }}>
       <div className="flex justify-between items-center mb-1">
-        <span className="font-mono text-[11px] font-black uppercase tracking-widest text-white/50">{label}</span>
+        <span className="font-mono text-[11px] font-black uppercase tracking-widest text-theme-text-primary/50">{label}</span>
         <span className="font-mono text-[12px] font-extrabold" style={{ color }}>{value}/5</span>
       </div>
       <div className="h-[5px] rounded-full bg-white/[0.07] overflow-hidden">
@@ -109,11 +109,11 @@ function TooltipCard({ row, tooltips, pos }) {
                 >
                   Rank #{rank}
                 </span>
-                <span className="font-mono text-[11px] font-black uppercase tracking-widest text-white/60">
+                <span className="font-mono text-[11px] font-black uppercase tracking-widest text-theme-text-primary/60">
                   {cat}
                 </span>
               </div>
-              <p className="text-white font-extrabold text-base sm:text-[17px] leading-snug">
+              <p className="text-theme-text-primary font-extrabold text-base sm:text-[17px] leading-snug">
                 {title}
               </p>
             </div>
@@ -139,7 +139,7 @@ function TooltipCard({ row, tooltips, pos }) {
                   {total}
                 </text>
               </svg>
-              <span className="font-mono text-[10px] text-white/50 tracking-widest">/ 30</span>
+              <span className="font-mono text-[10px] text-theme-text-primary/50 tracking-widest">/ 30</span>
             </div>
           </div>
 
@@ -153,7 +153,7 @@ function TooltipCard({ row, tooltips, pos }) {
           {/* Description - Full Problem Statement Body */}
           {desc && (
             <div className="sih-desc pt-4 mt-1 border-t border-white/[0.06]">
-              <p className="text-white/90 text-[14.5px] font-normal leading-relaxed">
+              <p className="text-theme-text-primary/90 text-[14.5px] font-normal leading-relaxed">
                 {desc}
               </p>
             </div>
@@ -270,8 +270,8 @@ function HoverTable({ block, descriptions = {} }) {
       {/* Table */}
       <div className="my-8 overflow-hidden rounded-3xl bg-[#08080A] shadow-2xl">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-white/80">
-            <thead className="bg-white/[0.02] text-xs font-bold uppercase tracking-widest text-white/70 font-mono">
+          <table className="w-full text-left text-sm text-theme-text-primary/80">
+            <thead className="bg-white/[0.02] text-xs font-bold uppercase tracking-widest text-theme-text-primary/70 font-mono">
               <tr>
                 {headers.map((h, hIdx) => (
                   <th
@@ -308,25 +308,25 @@ function HoverTable({ block, descriptions = {} }) {
                         key={cIdx}
                         className={`px-4 py-3.5 leading-relaxed first:pl-6 last:pr-6 align-middle ${headers.length === 2
                           ? cIdx === 0
-                            ? "font-extrabold text-white sm:w-3/4"
-                            : "font-mono text-white/70 font-black sm:w-1/4 text-right sm:text-left text-lg"
+                            ? "font-extrabold text-theme-text-primary sm:w-3/4"
+                            : "font-mono text-theme-text-primary/70 font-black sm:w-1/4 text-right sm:text-left text-lg"
                           : cIdx === 0
-                            ? "font-mono font-bold text-white/40 w-10 text-center tabular-nums text-sm"
+                            ? "font-mono font-bold text-theme-text-primary/40 w-10 text-center tabular-nums text-sm"
                             : cIdx === 1
-                              ? `text-[15px] font-semibold min-w-[220px] max-w-[300px] transition-colors duration-100 ${isHov ? "text-white" : "text-white/80 group-hover:text-white"}`
+                              ? `text-[15px] font-semibold min-w-[220px] max-w-[300px] transition-colors duration-100 ${isHov ? "text-theme-text-primary" : "text-theme-text-primary/80 group-hover:text-theme-text-primary"}`
                               : cIdx === 2
-                                ? "font-mono text-[11px] font-extrabold uppercase tracking-wide text-white/60 whitespace-nowrap"
+                                ? "font-mono text-[11px] font-extrabold uppercase tracking-wide text-theme-text-primary/60 whitespace-nowrap"
                                 : cIdx === headers.length - 1
                                   ? `font-mono font-black text-base text-center tabular-nums ${colors.label}`
-                                  : "font-mono text-center tabular-nums text-white/60 w-12 font-semibold text-[13px]"
+                                  : "font-mono text-center tabular-nums text-theme-text-primary/60 w-12 font-semibold text-[13px]"
                           }`}
                       >
                         {typeof cell === "object" && cell !== null && cell.title ? (
                           <div className="space-y-2 py-0.5">
-                            <div className="font-extrabold text-white text-base sm:text-[16px] tracking-tight">{cell.title}</div>
+                            <div className="font-extrabold text-theme-text-primary text-base sm:text-[16px] tracking-tight">{cell.title}</div>
                             <ul className="list-none space-y-1.5 pl-0">
                               {(cell.subBullets || []).map((b, bIdx) => (
-                                <li key={bIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-white/60">
+                                <li key={bIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-theme-text-primary/60">
                                   <span className="w-1.5 h-1.5 rounded-full bg-white/50 mt-1.5 shrink-0" />
                                   <span>{b}</span>
                                 </li>
@@ -359,7 +359,7 @@ export default function BlockRenderer({ blocks = [] }) {
             const TagName = `h${block.level || 2}`;
             const styles = block.level === 3
               ? "text-xl sm:text-2xl font-bold text-indigo-300 mt-2 tracking-tight"
-              : "text-2xl sm:text-3xl font-black text-white mt-6 pt-6 border-t border-white/[0.08] tracking-tight scroll-mt-28 first:mt-0 first:pt-0 first:border-none";
+              : "text-2xl sm:text-3xl font-black text-theme-text-primary mt-6 pt-6 border-t border-white/[0.08] tracking-tight scroll-mt-28 first:mt-0 first:pt-0 first:border-none";
             return (
               <TagName key={index} id={id} className={styles}>
                 {block.text}
@@ -369,7 +369,7 @@ export default function BlockRenderer({ blocks = [] }) {
 
           case "paragraph": {
             return (
-              <p key={index} className="text-white/80 text-base sm:text-[17px] leading-relaxed font-normal">
+              <p key={index} className="text-theme-text-primary/80 text-base sm:text-[17px] leading-relaxed font-normal">
                 {block.text}
               </p>
             );
@@ -384,7 +384,7 @@ export default function BlockRenderer({ blocks = [] }) {
                   className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.01]"
                 />
                 {block.caption && (
-                  <div className="px-6 py-3 bg-[#0B0B10] border-t border-white/[0.06] text-center text-xs sm:text-sm font-mono text-white/60">
+                  <div className="px-6 py-3 bg-[#0B0B10] border-t border-white/[0.06] text-center text-xs sm:text-sm font-mono text-theme-text-primary/60">
                     {block.caption}
                   </div>
                 )}
@@ -434,11 +434,11 @@ export default function BlockRenderer({ blocks = [] }) {
 
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
                         <div className="flex items-start sm:items-center gap-3.5 flex-1 min-w-0">
-                          <div className="p-2.5 rounded-xl bg-white/[0.05] border border-white/10 shrink-0 mt-0.5 sm:mt-0">
-                            <IconComponent size={20} className="text-white/90" />
+                          <div className="p-2.5 rounded-xl bg-white/[0.05] border border-theme-border-primary/10 shrink-0 mt-0.5 sm:mt-0">
+                            <IconComponent size={20} className="text-theme-text-primary/90" />
                           </div>
                           <div className="space-y-1 min-w-0 flex-1">
-                            <h4 className="font-extrabold text-white text-base sm:text-lg tracking-tight truncate sm:whitespace-normal">
+                            <h4 className="font-extrabold text-theme-text-primary text-base sm:text-lg tracking-tight truncate sm:whitespace-normal">
                               {item.title}
                             </h4>
                             {item.badge && (
@@ -465,7 +465,7 @@ export default function BlockRenderer({ blocks = [] }) {
                       </div>
 
                       {item.description && (
-                        <p className="text-sm sm:text-[15px] text-white/70 leading-relaxed font-normal pt-2 border-t border-white/[0.06] relative z-10">
+                        <p className="text-sm sm:text-[15px] text-theme-text-primary/70 leading-relaxed font-normal pt-2 border-t border-white/[0.06] relative z-10">
                           {item.description}
                         </p>
                       )}
@@ -480,7 +480,7 @@ export default function BlockRenderer({ blocks = [] }) {
             return (
               <ul key={index} className="space-y-3 pl-4">
                 {(block.items || []).map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-white/80 text-sm sm:text-base leading-relaxed">
+                  <li key={i} className="flex items-start gap-3 text-theme-text-primary/80 text-sm sm:text-base leading-relaxed">
                     <span className="w-1.5 h-1.5 rounded-full bg-white/50 mt-2.5 shrink-0" />
                     <span>{typeof item === "string" ? item : item.text || item.title}</span>
                   </li>
@@ -500,16 +500,16 @@ export default function BlockRenderer({ blocks = [] }) {
                       key={idx}
                       className="flex items-start gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-[#0B0B0E] hover:bg-[#111116] transition-all duration-200 shadow-sm"
                     >
-                      <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.06] text-white font-mono font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.06] text-theme-text-primary font-mono font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5">
                         {item.rank !== undefined ? item.rank : idx + 1}
                       </span>
                       <div className="space-y-1 flex-1 min-w-0">
                         {title && (
-                          <h4 className="font-extrabold text-white text-base sm:text-[17px] tracking-tight">
+                          <h4 className="font-extrabold text-theme-text-primary text-base sm:text-[17px] tracking-tight">
                             {title}
                           </h4>
                         )}
-                        <p className="text-sm sm:text-[15px] text-white/70 leading-relaxed">
+                        <p className="text-sm sm:text-[15px] text-theme-text-primary/70 leading-relaxed">
                           {body}
                         </p>
                       </div>
@@ -523,18 +523,18 @@ export default function BlockRenderer({ blocks = [] }) {
           case "calloutBox": {
             const variant = block.variant || "info";
             let IconComp = Info;
-            let bgStyle = "bg-[#0A0A0F] text-white/90";
-            let iconStyle = "text-white bg-white/10";
+            let bgStyle = "bg-[#0A0A0F] text-theme-text-primary/90";
+            let iconStyle = "text-theme-text-primary bg-white/10";
             let label = "Information";
 
             if (variant === "warning") {
               IconComp = AlertTriangle;
-              bgStyle = "bg-[#110B0B] text-white/90";
+              bgStyle = "bg-[#110B0B] text-theme-text-primary/90";
               iconStyle = "text-amber-400 bg-amber-500/15";
               label = "Critical Caution";
             } else if (variant === "tip") {
               IconComp = Sparkles;
-              bgStyle = "bg-[#0C0A12] text-white/90";
+              bgStyle = "bg-[#0C0A12] text-theme-text-primary/90";
               iconStyle = "text-indigo-300 bg-indigo-500/15";
               label = "Pro Tip";
             }
@@ -548,10 +548,10 @@ export default function BlockRenderer({ blocks = [] }) {
                   <IconComp size={20} />
                 </div>
                 <div className="space-y-1 flex-1">
-                  <span className="text-[11px] font-mono font-black uppercase tracking-widest text-white/60 block">
+                  <span className="text-[11px] font-mono font-black uppercase tracking-widest text-theme-text-primary/60 block">
                     {label}
                   </span>
-                  <p className="text-sm sm:text-base leading-relaxed font-medium text-white/85">
+                  <p className="text-sm sm:text-base leading-relaxed font-medium text-theme-text-primary/85">
                     {block.text}
                   </p>
                 </div>
@@ -578,7 +578,7 @@ export default function BlockRenderer({ blocks = [] }) {
             return (
               <blockquote
                 key={index}
-                className="pl-6 py-4 text-base sm:text-lg italic text-white/80 bg-[#0B0B0E] rounded-2xl shadow-sm border-l-2 border-white/20"
+                className="pl-6 py-4 text-base sm:text-lg italic text-theme-text-primary/80 bg-[#0B0B0E] rounded-2xl shadow-sm border-l-2 border-white/20"
               >
                 "{block.text}"
               </blockquote>

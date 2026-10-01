@@ -66,7 +66,7 @@ const CreateGoalBlock = ({ urlParams }) => {
                 </div>
             </div>
             
-            <p className="text-[13px] text-zinc-400 leading-relaxed mb-4 line-clamp-2">
+            <p className="text-[13px] text-theme-text-muted leading-relaxed mb-4 line-clamp-2">
                 {description}
             </p>
 
@@ -78,7 +78,7 @@ const CreateGoalBlock = ({ urlParams }) => {
                         ? 'bg-green-500/10 text-green-400 border border-green-500/20 shadow-[0_0_15px_rgba(34,197,94,0.15)]'
                         : status === 'error'
                         ? 'bg-red-500/10 text-red-400 border border-red-500/20'
-                        : 'bg-purple-600 hover:bg-purple-500 text-white shadow-md hover:shadow-lg'
+                        : 'bg-purple-600 hover:bg-purple-500 text-theme-text-primary shadow-md hover:shadow-lg'
                 }`}
             >
                 {status === 'idle' && (

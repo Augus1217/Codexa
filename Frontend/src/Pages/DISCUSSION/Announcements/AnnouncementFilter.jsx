@@ -23,11 +23,11 @@ const AnnouncementFilter = ({
           }}
           className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all text-left
             ${activeScope === 'ALL' 
-              ? 'bg-white/10 text-white font-semibold' 
-              : 'text-zinc-400 hover:text-white hover:bg-white/5'}
+              ? 'bg-white/10 text-theme-text-primary font-semibold' 
+              : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5'}
           `}
         >
-          <Layers className="w-4 h-4 text-zinc-500 shrink-0" />
+          <Layers className="w-4 h-4 text-theme-text-disabled shrink-0" />
           <span className="truncate">All Announcements</span>
         </button>
 
@@ -38,11 +38,11 @@ const AnnouncementFilter = ({
           }}
           className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all text-left
             ${activeScope === 'TEAM' 
-              ? 'bg-white/10 text-white font-semibold' 
-              : 'text-zinc-400 hover:text-white hover:bg-white/5'}
+              ? 'bg-white/10 text-theme-text-primary font-semibold' 
+              : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5'}
           `}
         >
-          <Users className="w-4 h-4 text-zinc-500 shrink-0" />
+          <Users className="w-4 h-4 text-theme-text-disabled shrink-0" />
           <span className="truncate">Team Wide</span>
         </button>
       </div>
@@ -59,11 +59,11 @@ const AnnouncementFilter = ({
               }}
               className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all text-left
                 ${activeScope === 'PROJECT' && selectedProjectId === project._id
-                  ? 'bg-white/10 text-white font-semibold' 
-                  : 'text-zinc-400 hover:text-white hover:bg-white/5'}
+                  ? 'bg-white/10 text-theme-text-primary font-semibold' 
+                  : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5'}
               `}
             >
-              <FolderDot className={`w-4 h-4 shrink-0 ${activeScope === 'PROJECT' && selectedProjectId === project._id ? 'text-white' : 'text-zinc-500'}`} />
+              <FolderDot className={`w-4 h-4 shrink-0 ${activeScope === 'PROJECT' && selectedProjectId === project._id ? 'text-theme-text-primary' : 'text-theme-text-disabled'}`} />
               <span className="truncate">{project.title}</span>
             </button>
           ))}

@@ -35,7 +35,7 @@ const AmanGuptaTimelineResume = ({ data, ref }) => {
                     <div className="flex justify-center mb-10">
 
                         {user.photoUrl.url ? <img className="w-48 h-48 rounded-full border-[6px] border-white overflow-hidden " src={user.photoUrl.url} alt="" /> :
-                            <div className="w-48 h-48 rounded-full border-[6px] border-white overflow-hidden bg-slate-400 flex items-center justify-center text-white text-6xl font-bold">
+                            <div className="w-48 h-48 rounded-full border-[6px] border-white overflow-hidden bg-slate-400 flex items-center justify-center text-theme-text-primary text-6xl font-bold">
                                 {fname[0]}{lname[0]}
                             </div>}
                     </div>
@@ -106,7 +106,7 @@ const AmanGuptaTimelineResume = ({ data, ref }) => {
                 {/* Right Column (White Background) */}
                 <main className="flex-1 bg-white">
                     {/* Black Header Banner */}
-                    <div className="bg-[#1a1a1a] text-white p-12 pr-16 mt-16 relative">
+                    <div className="bg-[#1a1a1a] text-theme-text-primary p-12 pr-16 mt-16 relative">
                         <h1 className="text-5xl font-bold tracking-widest uppercase mb-2">{fname} {lname}</h1>
                         <p className="text-xl tracking-[0.2em] font-light uppercase text-slate-300">{summaryTitle}</p>
                     </div>
@@ -114,19 +114,19 @@ const AmanGuptaTimelineResume = ({ data, ref }) => {
                     {/* Contact Info Bar */}
                     <div className="grid grid-cols-2 gap-4 px-12 py-8 border-b border-slate-100">
                         <div className="flex items-center gap-3 text-[13px]">
-                            <div className="bg-[#1a1a1a] p-1.5 rounded text-white"><Phone size={14} /></div>
+                            <div className="bg-[#1a1a1a] p-1.5 rounded text-theme-text-primary"><Phone size={14} /></div>
                             {phone}
                         </div>
                         <div className="flex items-center gap-3 text-[13px]">
-                            <div className="bg-[#1a1a1a] p-1.5 rounded text-white"><Globe size={14} /></div>
+                            <div className="bg-[#1a1a1a] p-1.5 rounded text-theme-text-primary"><Globe size={14} /></div>
                             {portfolio.replace('https://', '')}
                         </div>
                         <div className="flex items-center gap-3 text-[13px]">
-                            <div className="bg-[#1a1a1a] p-1.5 rounded text-white"><Mail size={14} /></div>
+                            <div className="bg-[#1a1a1a] p-1.5 rounded text-theme-text-primary"><Mail size={14} /></div>
                             {email}
                         </div>
                         <div className="flex items-center gap-3 text-[13px]">
-                            <div className="bg-[#1a1a1a] p-1.5 rounded text-white"><MapPin size={14} /></div>
+                            <div className="bg-[#1a1a1a] p-1.5 rounded text-theme-text-primary"><MapPin size={14} /></div>
                             {education[0]?.location || 'India'}
                         </div>
                     </div>

@@ -491,7 +491,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                         <AlertTriangle className="w-12 h-12 text-red-400 mb-3" />
                         <h3 className="text-base font-bold text-gray-900 mb-1">Failed to load report</h3>
                         <p className="text-sm text-gray-600 mb-6">{error}</p>
-                        <button onClick={fetchSubmissionDetails} className="bg-gray-900 hover:bg-gray-800 text-white font-bold px-5 py-2 rounded-xl text-sm">Retry</button>
+                        <button onClick={fetchSubmissionDetails} className="bg-gray-900 hover:bg-gray-800 text-theme-text-primary font-bold px-5 py-2 rounded-xl text-sm">Retry</button>
                     </div>
                 ) : (
                     <div className="flex-1 flex flex-col min-h-0 overflow-y-auto scrollbar-hidden">
@@ -972,7 +972,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                     )}
                                 <button
                                     onClick={onClose}
-                                    className="bg-gray-900 hover:bg-gray-800 text-white font-bold px-5 py-2 rounded-xl text-sm transition-colors"
+                                    className="bg-gray-900 hover:bg-gray-800 text-theme-text-primary font-bold px-5 py-2 rounded-xl text-sm transition-colors"
                                 >
                                     Done
                                 </button>

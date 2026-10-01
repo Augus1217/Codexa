@@ -69,16 +69,16 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
         handleInputRef.current?.focus();
     };
 
-    const defaultInputClassName = "w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-all";
+    const defaultInputClassName = "w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-theme-text-primary placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-all";
 
     return (
         <div className="relative w-full">
             <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider">Title *</label>
+                <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider">Title *</label>
                 <button
                     type="button"
                     onClick={handleImproveClick}
-                    className="flex items-center gap-1.5 text-zinc-400 hover:text-white text-xs font-semibold transition-all bg-white/[0.05] hover:bg-white/[0.1] py-1 px-2.5 rounded-lg border border-white/[0.05]"
+                    className="flex items-center gap-1.5 text-theme-text-muted hover:text-theme-text-primary text-xs font-semibold transition-all bg-white/[0.05] hover:bg-white/[0.1] py-1 px-2.5 rounded-lg border border-white/[0.05]"
                 >
                     <svg className="w-3 h-3 text-amber-500/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -104,18 +104,18 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
             <AnimatePresence>
                 {showModal && (
                     <div className="fixed inset-0 z-[300] flex items-center justify-center p-4">
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => !isImproving && setShowModal(false)} />
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-theme-bg-primary/60 backdrop-blur-sm" onClick={() => !isImproving && setShowModal(false)} />
                         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-lg bg-[#0f0f0f] border border-white/[0.08] rounded-2xl p-4 md:p-6 shadow-2xl overflow-hidden">
                             
-                            <h3 className="text-xl font-bold text-white mb-6">Improve issue title</h3>
+                            <h3 className="text-xl font-bold text-theme-text-primary mb-6">Improve issue title</h3>
                             
                             {isImproving ? (
                                 <div className="py-4 md:py-8 flex flex-col items-center justify-center space-y-4">
-                                    <svg className="animate-spin h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <svg className="animate-spin h-6 w-6 text-theme-text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                     </svg>
-                                    <p className="text-sm text-zinc-400 font-medium">Refining scope and clarity...</p>
+                                    <p className="text-sm text-theme-text-muted font-medium">Refining scope and clarity...</p>
                                 </div>
                             ) : error ? (
                                 <div className="py-4">
@@ -129,25 +129,25 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
                             ) : improvementData ? (
                                 <div className="space-y-6">
                                     <div>
-                                        <label className="block text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">Current</label>
-                                        <div className="text-zinc-300 text-sm">{title}</div>
+                                        <label className="block text-xs font-medium text-theme-text-disabled uppercase tracking-wider mb-2">Current</label>
+                                        <div className="text-theme-text-secondary text-sm">{title}</div>
                                     </div>
 
                                     <div>
-                                        <label className="block text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">Suggested</label>
+                                        <label className="block text-xs font-medium text-theme-text-disabled uppercase tracking-wider mb-2">Suggested</label>
                                         <button 
                                             type="button"
                                             onClick={() => applySuggestion(improvementData.suggestedTitle)}
                                             className="w-full text-left bg-white/[0.05] border border-white/[0.1] hover:border-white/[0.3] p-4 rounded-xl transition-all group"
                                         >
-                                            <div className="text-white font-semibold text-base group-hover:text-white">{improvementData.suggestedTitle}</div>
+                                            <div className="text-theme-text-primary font-semibold text-base group-hover:text-theme-text-primary">{improvementData.suggestedTitle}</div>
                                         </button>
                                     </div>
 
                                     {improvementData.issues?.length > 0 && (
                                         <div>
-                                            <label className="block text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">Why</label>
-                                            <ul className="text-zinc-400 text-sm space-y-1">
+                                            <label className="block text-xs font-medium text-theme-text-disabled uppercase tracking-wider mb-2">Why</label>
+                                            <ul className="text-theme-text-muted text-sm space-y-1">
                                                 {improvementData.issues.map((iss, idx) => (
                                                     <li key={idx}>• {iss}</li>
                                                 ))}
@@ -157,7 +157,7 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
 
                                     {improvementData.alternatives?.length > 0 && (
                                         <div>
-                                            <label className="block text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">Alternatives</label>
+                                            <label className="block text-xs font-medium text-theme-text-disabled uppercase tracking-wider mb-2">Alternatives</label>
                                             <div className="space-y-2">
                                                 {improvementData.alternatives.map((alt, idx) => (
                                                     <button 
@@ -166,7 +166,7 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
                                                         onClick={() => applySuggestion(alt)}
                                                         className="w-full text-left bg-[#000000] border border-white/[0.05] hover:border-white/[0.2] p-3 rounded-lg transition-all"
                                                     >
-                                                        <div className="text-zinc-300 text-sm font-medium">{alt}</div>
+                                                        <div className="text-theme-text-secondary text-sm font-medium">{alt}</div>
                                                     </button>
                                                 ))}
                                             </div>
@@ -174,7 +174,7 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
                                     )}
 
                                     <div className="flex justify-end gap-3 pt-2">
-                                        <button type="button" onClick={() => setShowModal(false)} className="bg-[#000] border border-white/[0.1] text-white py-2.5 px-5 rounded-xl hover:bg-white/[0.05] transition-all text-sm font-semibold">Keep Current</button>
+                                        <button type="button" onClick={() => setShowModal(false)} className="bg-[#000] border border-white/[0.1] text-theme-text-primary py-2.5 px-5 rounded-xl hover:bg-white/[0.05] transition-all text-sm font-semibold">Keep Current</button>
                                         <button type="button" onClick={() => applySuggestion(improvementData.suggestedTitle)} className="bg-white text-black font-bold py-2.5 px-5 rounded-xl hover:bg-zinc-200 transition-all text-sm">Use Suggestion</button>
                                     </div>
                                 </div>
@@ -188,10 +188,10 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
             <AnimatePresence>
                 {showMissingTitleModal && (
                     <div className="fixed inset-0 z-[300] flex items-center justify-center p-4">
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={closeMissingModal} />
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-theme-bg-primary/60 backdrop-blur-sm" onClick={closeMissingModal} />
                         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-sm bg-[#0f0f0f] border border-white/[0.08] rounded-2xl p-4 md:p-6 shadow-2xl">
-                            <h3 className="text-xl font-bold text-white mb-2">Title required</h3>
-                            <p className="text-zinc-400 text-sm mb-6">Add a short description of the work first. CodeSarthi can then help make it more specific.</p>
+                            <h3 className="text-xl font-bold text-theme-text-primary mb-2">Title required</h3>
+                            <p className="text-theme-text-muted text-sm mb-6">Add a short description of the work first. CodeSarthi can then help make it more specific.</p>
                             <div className="flex justify-end">
                                 <button type="button" onClick={closeMissingModal} className="bg-white text-black font-bold py-2.5 px-5 rounded-xl hover:bg-zinc-200 transition-all">Got it</button>
                             </div>
@@ -204,10 +204,10 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
             <AnimatePresence>
                 {showLengthModal && (
                     <div className="fixed inset-0 z-[300] flex items-center justify-center p-4">
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowLengthModal(false)} />
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-theme-bg-primary/60 backdrop-blur-sm" onClick={() => setShowLengthModal(false)} />
                         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-sm bg-[#0f0f0f] border border-white/[0.08] rounded-2xl p-4 md:p-6 shadow-2xl">
-                            <h3 className="text-xl font-bold text-white mb-2">Title is too long</h3>
-                            <p className="text-zinc-400 text-sm mb-6">Keep the title concise and place additional details in the issue description.</p>
+                            <h3 className="text-xl font-bold text-theme-text-primary mb-2">Title is too long</h3>
+                            <p className="text-theme-text-muted text-sm mb-6">Keep the title concise and place additional details in the issue description.</p>
                             <div className="flex justify-end">
                                 <button type="button" onClick={() => setShowLengthModal(false)} className="bg-white text-black font-bold py-2.5 px-5 rounded-xl hover:bg-zinc-200 transition-all">Edit title</button>
                             </div>

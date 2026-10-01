@@ -9,18 +9,18 @@ const IntelligenceCard = ({ title, data, icon, displayUnlocked }) => {
     if (!displayUnlocked || data.locked) {
         return (
             <div className="bg-[#0a0a0a] border border-[#212121] rounded-3xl p-6 flex flex-col justify-between opacity-70 relative overflow-hidden group">
-                <div className="absolute inset-0 bg-black/40 z-10 flex flex-col items-center justify-center backdrop-blur-[2px]">
-                    <Lock className="w-8 h-8 text-zinc-500 mb-2" />
-                    <span className="text-sm font-bold text-zinc-400">Locked until 90% completeness</span>
+                <div className="absolute inset-0 bg-theme-bg-primary/40 z-10 flex flex-col items-center justify-center backdrop-blur-[2px]">
+                    <Lock className="w-8 h-8 text-theme-text-disabled mb-2" />
+                    <span className="text-sm font-bold text-theme-text-muted">Locked until 90% completeness</span>
                 </div>
                 <div>
                     <div className="flex items-center gap-3 mb-4">
-                        <div className="w-10 h-10 rounded-xl bg-black border border-[#212121] flex items-center justify-center text-white">
+                        <div className="w-10 h-10 rounded-xl bg-theme-bg-primary border border-[#212121] flex items-center justify-center text-theme-text-primary">
                             {icon}
                         </div>
-                        <h4 className="text-xl font-bold text-zinc-300">{title}</h4>
+                        <h4 className="text-xl font-bold text-theme-text-secondary">{title}</h4>
                     </div>
-                    <div className="h-24 bg-[#121212] rounded-xl border border-zinc-800 animate-pulse"></div>
+                    <div className="h-24 bg-[#121212] rounded-xl border border-theme-border-subtle animate-pulse"></div>
                 </div>
             </div>
         );
@@ -37,29 +37,29 @@ const IntelligenceCard = ({ title, data, icon, displayUnlocked }) => {
     if (score >= 90) { scoreColor = "text-emerald-400"; scoreLabel = "Excellent"; }
 
     return (
-        <div className="bg-[#0a0a0a] border border-[#212121] hover:border-zinc-700 hover:bg-[#121212] rounded-3xl p-6 transition-all duration-300 flex flex-col gap-4">
+        <div className="bg-[#0a0a0a] border border-[#212121] hover:border-theme-border-subtle hover:bg-[#121212] rounded-3xl p-6 transition-all duration-300 flex flex-col gap-4">
             <div className="flex justify-between items-start">
                 <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-black border border-[#212121] flex items-center justify-center text-white">
+                    <div className="w-10 h-10 rounded-xl bg-theme-bg-primary border border-[#212121] flex items-center justify-center text-theme-text-primary">
                         {icon}
                     </div>
                     <div>
-                        <h4 className="text-xl font-extrabold text-white">{title}</h4>
+                        <h4 className="text-xl font-extrabold text-theme-text-primary">{title}</h4>
                         <span className={`text-sm font-bold ${scoreColor}`}>{score} — {scoreLabel}</span>
                     </div>
                 </div>
             </div>
             
             <div className="mt-2">
-                <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider block mb-1">Why this matters</span>
-                <p className="text-sm text-zinc-300">{explanation?.whyThisMatters}</p>
+                <span className="text-xs font-bold text-theme-text-disabled uppercase tracking-wider block mb-1">Why this matters</span>
+                <p className="text-sm text-theme-text-secondary">{explanation?.whyThisMatters}</p>
             </div>
 
             <div className="flex flex-col gap-2 mt-2">
                 {explanation?.strengths?.length > 0 && (
                     <div className="bg-green-500/10 border border-green-500/20 rounded-xl p-3">
                         <span className="text-xs font-bold text-green-500 uppercase tracking-wider block mb-1">Strong</span>
-                        <ul className="text-sm text-zinc-300 list-disc pl-4 space-y-1">
+                        <ul className="text-sm text-theme-text-secondary list-disc pl-4 space-y-1">
                             {explanation.strengths.slice(0, 2).map((s, i) => <li key={i}>{s}</li>)}
                         </ul>
                     </div>
@@ -67,7 +67,7 @@ const IntelligenceCard = ({ title, data, icon, displayUnlocked }) => {
                 {explanation?.weaknesses?.length > 0 && (
                     <div className="bg-orange-500/10 border border-orange-500/20 rounded-xl p-3">
                         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider block mb-1">Needs Attention</span>
-                        <ul className="text-sm text-zinc-300 list-disc pl-4 space-y-1">
+                        <ul className="text-sm text-theme-text-secondary list-disc pl-4 space-y-1">
                             {explanation.weaknesses.slice(0, 2).map((w, i) => <li key={i}>{w}</li>)}
                         </ul>
                     </div>
@@ -76,8 +76,8 @@ const IntelligenceCard = ({ title, data, icon, displayUnlocked }) => {
 
             {explanation?.recommendations?.length > 0 && (
                 <div className="mt-2 pt-4 border-t border-[#212121]">
-                    <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider block mb-1">Recommended Next Step</span>
-                    <p className="text-sm text-zinc-300 flex items-start gap-2">
+                    <span className="text-xs font-bold text-theme-text-disabled uppercase tracking-wider block mb-1">Recommended Next Step</span>
+                    <p className="text-sm text-theme-text-secondary flex items-start gap-2">
                         <TrendingUp className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
                         {explanation.recommendations[0]}
                     </p>
@@ -128,7 +128,7 @@ const CareerIntelligenceModule = () => {
     };
 
     if (loading) {
-        return <div className="text-zinc-500 animate-pulse text-center py-10 mt-16 border-t border-zinc-800">Loading Career Intelligence...</div>;
+        return <div className="text-theme-text-disabled animate-pulse text-center py-10 mt-16 border-t border-theme-border-subtle">Loading Career Intelligence...</div>;
     }
 
     const { generationAllowed, displayUnlocked, completenessScore } = meta || {};
@@ -136,14 +136,14 @@ const CareerIntelligenceModule = () => {
     const hasGeneratedData = intelligence && Object.keys(intelligence).some(k => k !== 'profileCompleteness');
 
     return (
-        <div className="mt-16 border-t border-zinc-800 pt-16">
+        <div className="mt-16 border-t border-theme-border-subtle pt-16">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
                 <div>
-                    <span className="text-xs font-bold uppercase tracking-widest text-zinc-500 block">AI Analysis</span>
-                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white flex items-center gap-3">
+                    <span className="text-xs font-bold uppercase tracking-widest text-theme-text-disabled block">AI Analysis</span>
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-theme-text-primary flex items-center gap-3">
                         Career Intelligence <Sparkles className="w-6 h-6 text-yellow-500" />
                     </h3>
-                    <p className="text-zinc-400 mt-2 max-w-2xl">
+                    <p className="text-theme-text-muted mt-2 max-w-2xl">
                         Evidence-backed analysis of your career readiness. We evaluate your actual profile data against industry expectations to provide actionable insights.
                     </p>
                 </div>
@@ -169,8 +169,8 @@ const CareerIntelligenceModule = () => {
             {!generationAllowed && !hasGeneratedData && (
                 <div className="bg-[#121212] border border-[#212121] rounded-3xl p-8 text-center flex flex-col items-center justify-center py-16">
                     <Lock className="w-12 h-12 text-zinc-600 mb-4" />
-                    <h4 className="text-2xl font-bold text-white mb-2">Analysis Locked</h4>
-                    <p className="text-zinc-400 max-w-md mx-auto mb-6">
+                    <h4 className="text-2xl font-bold text-theme-text-primary mb-2">Analysis Locked</h4>
+                    <p className="text-theme-text-muted max-w-md mx-auto mb-6">
                         Complete at least 80% of your profile to generate Career Intelligence. You are currently at {completenessScore}%.
                     </p>
                 </div>
@@ -182,8 +182,8 @@ const CareerIntelligenceModule = () => {
                         <Lock className="w-6 h-6 text-blue-500" />
                      </div>
                      <div>
-                         <h4 className="text-lg font-bold text-white">Your Analysis is Ready</h4>
-                         <p className="text-zinc-400">
+                         <h4 className="text-lg font-bold text-theme-text-primary">Your Analysis is Ready</h4>
+                         <p className="text-theme-text-muted">
                              Reach 90% profile completeness to unlock the detailed insights and scores below. You are currently at {completenessScore}%.
                          </p>
                      </div>

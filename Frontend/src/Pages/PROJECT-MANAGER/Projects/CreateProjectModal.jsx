@@ -113,7 +113,7 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+                        className="absolute inset-0 bg-theme-bg-primary/60 backdrop-blur-sm"
                         onClick={handleClose}
                     />
                     <motion.div
@@ -131,19 +131,19 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                         ✓
                                     </div>
                                     <div>
-                                        <h2 className="text-xl font-bold text-white tracking-tight">Project Created</h2>
-                                        <p className="text-xs text-zinc-400 mt-1">Connect your project with GitHub to enable tracking.</p>
+                                        <h2 className="text-xl font-bold text-theme-text-primary tracking-tight">Project Created</h2>
+                                        <p className="text-xs text-theme-text-muted mt-1">Connect your project with GitHub to enable tracking.</p>
                                     </div>
                                 </div>
 
                                 <div className="space-y-4">
                                     <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-4 space-y-1.5">
-                                        <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">Project ID (Temporary)</span>
+                                        <span className="text-[10px] font-bold text-theme-text-muted uppercase tracking-wider block">Project ID (Temporary)</span>
                                         <div className="flex items-center justify-between gap-2">
-                                            <code className="text-sm font-mono text-zinc-300 select-all break-all">{createdProject._id}</code>
+                                            <code className="text-sm font-mono text-theme-text-secondary select-all break-all">{createdProject._id}</code>
                                             <button 
                                                 onClick={() => navigator.clipboard.writeText(createdProject._id)}
-                                                className="text-xs text-zinc-500 hover:text-white transition-colors flex-shrink-0"
+                                                className="text-xs text-theme-text-disabled hover:text-theme-text-primary transition-colors flex-shrink-0"
                                                 type="button"
                                             >
                                                 Copy
@@ -157,8 +157,8 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                                 <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
                                             </svg>
                                             <div>
-                                                <h5 className="text-sm font-bold text-white">One-click GitHub Connection</h5>
-                                                <p className="text-[11px] text-zinc-400 max-w-xs mt-1 leading-normal">Instantly connect this project to GitHub to unlock issue creation and synchronization.</p>
+                                                <h5 className="text-sm font-bold text-theme-text-primary">One-click GitHub Connection</h5>
+                                                <p className="text-[11px] text-theme-text-muted max-w-xs mt-1 leading-normal">Instantly connect this project to GitHub to unlock issue creation and synchronization.</p>
                                             </div>
                                         </div>
 
@@ -179,7 +179,7 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                                 type="button"
                                                 onClick={handleClose}
                                                 disabled={githubLoading}
-                                                className="flex-1 bg-[#000000] hover:bg-white/[0.05] text-zinc-300 font-semibold py-3 px-4 rounded-xl transition-colors border border-white/[0.06] text-sm"
+                                                className="flex-1 bg-[#000000] hover:bg-white/[0.05] text-theme-text-secondary font-semibold py-3 px-4 rounded-xl transition-colors border border-white/[0.06] text-sm"
                                             >
                                                 Skip / Close
                                             </button>
@@ -197,16 +197,16 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                             </div>
                         ) : (
                             <>
-                                <h2 className="text-2xl font-bold text-white mb-2 font-sans tracking-tight">Create a Project</h2>
-                                <p className="text-sm text-zinc-400 mb-6">Define a new initiative for your team.</p>
+                                <h2 className="text-2xl font-bold text-theme-text-primary mb-2 font-sans tracking-tight">Create a Project</h2>
+                                <p className="text-sm text-theme-text-muted mb-6">Define a new initiative for your team.</p>
                                 <form onSubmit={handleSubmit} className="space-y-4">
                                     {!teamId && (
                                         <div>
-                                            <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Target Team *</label>
+                                            <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Target Team *</label>
                                             <CustomSelect
                                                 value={selectedTeamId}
                                                 onChange={(e) => setSelectedTeamId(e.target.value)}
-                                                className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/[0.2] transition-all"
+                                                className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all"
                                                 required
                                             >
                                                 <option value="personal">Personal Project (No Team)</option>
@@ -220,7 +220,7 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                     )}
 
                                     <div>
-                                        <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Project Title *</label>
+                                        <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Project Title *</label>
                                         <input
                                             type="text"
                                             required
@@ -228,29 +228,29 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                             onChange={(e) => setTitle(e.target.value)}
                                             maxLength={100}
                                             placeholder="e.g. Website Redesign"
-                                            className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-all"
+                                            className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-theme-text-primary placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-all"
                                         />
                                     </div>
 
                                     <div>
-                                        <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Description</label>
+                                        <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Description</label>
                                         <textarea
                                             value={description}
                                             onChange={(e) => setDescription(e.target.value)}
                                             maxLength={1000}
                                             placeholder="What are the goals of this project?"
                                             rows={3}
-                                            className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-all resize-none"
+                                            className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-theme-text-primary placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-all resize-none"
                                         />
                                     </div>
 
                                     <div className="flex gap-4">
                                         <div className="flex-1">
-                                            <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Status</label>
+                                            <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Status</label>
                                             <CustomSelect
                                                 value={status}
                                                 onChange={(e) => setStatus(e.target.value)}
-                                                className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/[0.2] transition-all"
+                                                className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all"
                                             >
                                                 <option value="planning">Planning</option>
                                                 <option value="active">Active</option>
@@ -259,11 +259,11 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                             </CustomSelect>
                                         </div>
                                         <div className="flex-1">
-                                            <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Priority</label>
+                                            <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Priority</label>
                                             <CustomSelect
                                                 value={priority}
                                                 onChange={(e) => setPriority(e.target.value)}
-                                                className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/[0.2] transition-all"
+                                                className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all"
                                             >
                                                 <option value="low">Low</option>
                                                 <option value="medium">Medium</option>
@@ -283,7 +283,7 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                         <button
                                             type="button"
                                             onClick={handleClose}
-                                            className="flex-1 bg-[#000000] hover:bg-white/[0.05] text-zinc-300 font-semibold py-3 px-4 rounded-xl transition-colors border border-white/[0.06]"
+                                            className="flex-1 bg-[#000000] hover:bg-white/[0.05] text-theme-text-secondary font-semibold py-3 px-4 rounded-xl transition-colors border border-white/[0.06]"
                                         >
                                             Cancel
                                         </button>

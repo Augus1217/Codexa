@@ -5,7 +5,7 @@ const ChatDrawer = ({ setShowCreateTab, showCreateTab, selectedChatUser2 }) => {
     return (
         <AnimatePresence>
             {showCreateTab && (
-                <div className='absolute inset-0 w-full bg-black/30 h-[calc(100vh-65px)]' onClick={() => setShowCreateTab(false)}>
+                <div className='absolute inset-0 w-full bg-theme-bg-primary/30 h-[calc(100vh-65px)]' onClick={() => setShowCreateTab(false)}>
                     <motion.div
                         initial={{ x: 300 }}
                         animate={{ x: 0 }}

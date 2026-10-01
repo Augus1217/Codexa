@@ -411,7 +411,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
     return (
         <div className="my-4 rounded-2xl overflow-hidden bg-[#0d0d12]/90 backdrop-blur-md shadow-[0_10px_35px_rgba(0,0,0,0.5)] font-sans text-xs transition-all duration-300">
             {/* Standard Header / Toolbar */}
-            <div className="flex items-center justify-between px-4 py-2.5 bg-[#14141d]/80 text-zinc-400 select-none">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-[#14141d]/80 text-theme-text-muted select-none">
                 <div className="flex items-center gap-2">
                     <div className="p-1 rounded-lg bg-purple-500/20 text-purple-300">
                         <Network className="w-3.5 h-3.5" />
@@ -423,11 +423,11 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
 
                 <div className="flex items-center gap-1 sm:gap-2">
                     {/* Preview / Source Tab Switcher */}
-                    <div className="flex items-center bg-black/40 p-0.5 rounded-lg">
+                    <div className="flex items-center bg-theme-bg-primary/40 p-0.5 rounded-lg">
                         <button
                             onClick={() => setViewMode("preview")}
                             className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium transition-all ${
-                                viewMode === "preview" ? "bg-purple-600 text-white shadow-sm" : "text-zinc-400 hover:text-zinc-200"
+                                viewMode === "preview" ? "bg-purple-600 text-theme-text-primary shadow-sm" : "text-theme-text-muted hover:text-zinc-200"
                             }`}
                         >
                             <Eye className="w-3 h-3" />
@@ -436,7 +436,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                         <button
                             onClick={() => setViewMode("source")}
                             className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium transition-all ${
-                                viewMode === "source" ? "bg-purple-600 text-white shadow-sm" : "text-zinc-400 hover:text-zinc-200"
+                                viewMode === "source" ? "bg-purple-600 text-theme-text-primary shadow-sm" : "text-theme-text-muted hover:text-zinc-200"
                             }`}
                         >
                             <Code className="w-3 h-3" />
@@ -446,7 +446,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
 
                     <button
                         onClick={handleCopy}
-                        className="flex items-center gap-1 px-2 py-1 rounded-lg bg-white/[0.05] hover:bg-white/10 text-zinc-300 hover:text-white transition-all text-xs cursor-pointer"
+                        className="flex items-center gap-1 px-2 py-1 rounded-lg bg-white/[0.05] hover:bg-white/10 text-theme-text-secondary hover:text-theme-text-primary transition-all text-xs cursor-pointer"
                         title="Copy Mermaid source"
                     >
                         {copied ? (
@@ -456,7 +456,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                             </>
                         ) : (
                             <>
-                                <Copy className="w-3 h-3 text-zinc-400" />
+                                <Copy className="w-3 h-3 text-theme-text-muted" />
                                 <span className="hidden sm:inline">Copy</span>
                             </>
                         )}
@@ -469,7 +469,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                                 setIsFullscreen(true);
                                 hasInitializedFit.current = false; // Reset to force fit on open
                             }}
-                            className="p-1 rounded-lg bg-white/[0.05] hover:bg-white/10 text-zinc-400 hover:text-white transition-all cursor-pointer"
+                            className="p-1 rounded-lg bg-white/[0.05] hover:bg-white/10 text-theme-text-muted hover:text-theme-text-primary transition-all cursor-pointer"
                             title="Expand Fullscreen"
                         >
                             <Maximize2 className="w-3.5 h-3.5" />
@@ -481,11 +481,11 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
             {/* Standard Content Display */}
             <div className="p-4 overflow-x-auto min-h-[140px] flex items-center justify-center relative bg-gradient-to-b from-[#0e0e14] to-[#0a0a0e]">
                 {viewMode === "source" ? (
-                    <pre className="w-full text-zinc-300 font-mono text-xs leading-relaxed p-3 bg-black/40 rounded-xl overflow-x-auto selection:bg-purple-500/30">
+                    <pre className="w-full text-theme-text-secondary font-mono text-xs leading-relaxed p-3 bg-theme-bg-primary/40 rounded-xl overflow-x-auto selection:bg-purple-500/30">
                         <code>{cleanCode}</code>
                     </pre>
                 ) : renderError ? (
-                    <div className="flex flex-col items-center justify-center p-6 text-center text-zinc-400 space-y-2 max-w-md">
+                    <div className="flex flex-col items-center justify-center p-6 text-center text-theme-text-muted space-y-2 max-w-md">
                         <AlertCircle className="w-7 h-7 text-red-400 opacity-80" />
                         <span className="font-semibold text-red-300 text-sm">
                             Diagram Rendering Error
@@ -509,7 +509,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                         dangerouslySetInnerHTML={{ __html: svgContent }}
                     />
                 ) : !isFullscreen ? (
-                    <div className="flex items-center gap-2 text-zinc-500 text-xs py-8">
+                    <div className="flex items-center gap-2 text-theme-text-disabled text-xs py-8">
                         <div className="w-4 h-4 border-2 border-purple-400/40 border-t-purple-400 rounded-full animate-spin" />
                         <span>Rendering diagram...</span>
                     </div>
@@ -546,7 +546,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                         >
                             {viewMode === "source" ? (
                                 <div className="absolute inset-0 flex items-center justify-center p-8 sm:p-24 bg-[#0a0a0f] cursor-default" onPointerDown={e => e.stopPropagation()}>
-                                    <pre className="w-full h-full max-w-5xl text-zinc-300 font-mono text-sm leading-relaxed p-6 bg-black/60 rounded-2xl overflow-auto selection:bg-purple-500/30">
+                                    <pre className="w-full h-full max-w-5xl text-theme-text-secondary font-mono text-sm leading-relaxed p-6 bg-theme-bg-primary/60 rounded-2xl overflow-auto selection:bg-purple-500/30">
                                         <code>{cleanCode}</code>
                                     </pre>
                                 </div>
@@ -564,7 +564,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                                     dangerouslySetInnerHTML={{ __html: `<div style="pointer-events: auto;">${svgContent}</div>` }}
                                 />
                             ) : renderError ? (
-                                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-zinc-400 space-y-4 cursor-default">
+                                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-theme-text-muted space-y-4 cursor-default">
                                     <AlertCircle className="w-12 h-12 text-red-400 opacity-80" />
                                     <span className="font-semibold text-red-300 text-lg">Diagram Rendering Error</span>
                                     <p className="text-sm text-red-400/80 p-4 bg-red-500/10 rounded-xl border border-red-500/20 max-w-2xl">{renderError.toString()}</p>
@@ -576,16 +576,16 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-3 py-2 bg-[#12121a]/85 backdrop-blur-xl rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
                             {/* Zoom Controls */}
                             {viewMode === "preview" && (
-                                <div className="flex items-center gap-1 border-r border-white/10 pr-2">
-                                    <button onClick={handleZoomOut} className="p-2 rounded-xl hover:bg-white/10 text-zinc-300 transition-colors" title="Zoom Out (-)" aria-label="Zoom out"><ZoomOut className="w-4 h-4" /></button>
-                                    <span className="w-12 text-center text-[11px] font-mono text-zinc-300 font-medium">{Math.round(camera.scale * 100)}%</span>
-                                    <button onClick={handleZoomIn} className="p-2 rounded-xl hover:bg-white/10 text-zinc-300 transition-colors" title="Zoom In (+)" aria-label="Zoom in"><ZoomIn className="w-4 h-4" /></button>
+                                <div className="flex items-center gap-1 border-r border-theme-border-primary/10 pr-2">
+                                    <button onClick={handleZoomOut} className="p-2 rounded-xl hover:bg-white/10 text-theme-text-secondary transition-colors" title="Zoom Out (-)" aria-label="Zoom out"><ZoomOut className="w-4 h-4" /></button>
+                                    <span className="w-12 text-center text-[11px] font-mono text-theme-text-secondary font-medium">{Math.round(camera.scale * 100)}%</span>
+                                    <button onClick={handleZoomIn} className="p-2 rounded-xl hover:bg-white/10 text-theme-text-secondary transition-colors" title="Zoom In (+)" aria-label="Zoom in"><ZoomIn className="w-4 h-4" /></button>
                                 </div>
                             )}
 
                             {viewMode === "preview" && (
-                                <div className="flex items-center gap-1 border-r border-white/10 pr-2 pl-1">
-                                    <button onClick={fitToScreen} className="p-2 rounded-xl hover:bg-white/10 text-zinc-300 transition-colors" title="Fit to Screen (0)" aria-label="Fit to screen"><Target className="w-4 h-4" /></button>
+                                <div className="flex items-center gap-1 border-r border-theme-border-primary/10 pr-2 pl-1">
+                                    <button onClick={fitToScreen} className="p-2 rounded-xl hover:bg-white/10 text-theme-text-secondary transition-colors" title="Fit to Screen (0)" aria-label="Fit to screen"><Target className="w-4 h-4" /></button>
                                 </div>
                             )}
 
@@ -593,7 +593,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                             <div className="flex items-center gap-1 pl-1">
                                 <button
                                     onClick={() => setViewMode(viewMode === "preview" ? "source" : "preview")}
-                                    className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-white/10 text-zinc-300 transition-colors"
+                                    className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-white/10 text-theme-text-secondary transition-colors"
                                     aria-label={viewMode === "preview" ? "View source code" : "View diagram"}
                                 >
                                     {viewMode === "preview" ? <Code className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -602,7 +602,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                                 
                                 <button
                                     onClick={handleCopy}
-                                    className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-white/10 text-zinc-300 transition-colors"
+                                    className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-white/10 text-theme-text-secondary transition-colors"
                                     aria-label="Copy Mermaid code"
                                 >
                                     {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -611,7 +611,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                             </div>
 
                             {/* Close */}
-                            <div className="pl-2 border-l border-white/10">
+                            <div className="pl-2 border-l border-theme-border-primary/10">
                                 <button onClick={handleCloseFullscreen} className="p-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 transition-colors" title="Exit Fullscreen (Esc)" aria-label="Close fullscreen">
                                     <X className="w-4 h-4" />
                                 </button>

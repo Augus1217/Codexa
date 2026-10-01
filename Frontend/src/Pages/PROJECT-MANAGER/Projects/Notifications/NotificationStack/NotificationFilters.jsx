@@ -12,7 +12,7 @@ export default function NotificationFilters({ currentFilter, setFilter }) {
                     className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                         currentFilter === filter
                             ? 'bg-white text-black'
-                            : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
+                            : 'bg-theme-border-primary/5 text-theme-text-muted hover:text-theme-text-primary hover:bg-white/10'
                     }`}
                 >
                     {filter}

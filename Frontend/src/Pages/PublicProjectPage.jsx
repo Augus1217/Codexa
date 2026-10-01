@@ -48,10 +48,10 @@ const PublicProjectPage = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-black flex items-center justify-center">
+            <div className="min-h-screen bg-theme-bg-primary flex items-center justify-center">
                 <div className="flex flex-col items-center gap-4">
                     <Loader2 className="w-12 h-12 text-emerald-500 animate-spin" />
-                    <span className="text-zinc-400 font-medium animate-pulse">Loading project details...</span>
+                    <span className="text-theme-text-muted font-medium animate-pulse">Loading project details...</span>
                 </div>
             </div>
         );
@@ -59,9 +59,9 @@ const PublicProjectPage = () => {
 
     if (error || !projectData) {
         return (
-            <div className="min-h-screen bg-black flex flex-col items-center justify-center text-center px-4">
-                <h1 className="text-4xl font-black text-white mb-4">404</h1>
-                <p className="text-zinc-400 max-w-md">{error}</p>
+            <div className="min-h-screen bg-theme-bg-primary flex flex-col items-center justify-center text-center px-4">
+                <h1 className="text-4xl font-black text-theme-text-primary mb-4">404</h1>
+                <p className="text-theme-text-muted max-w-md">{error}</p>
                 <Link to="/" className="mt-8 px-6 py-2.5 bg-white text-black font-bold rounded-xl hover:bg-zinc-200 transition-colors">
                     Return Home
                 </Link>
@@ -76,7 +76,7 @@ const PublicProjectPage = () => {
             case 'completed': return 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20';
             case 'active': return 'bg-blue-500/10 text-blue-500 border-blue-500/20';
             case 'on_hold': return 'bg-amber-500/10 text-amber-500 border-amber-500/20';
-            default: return 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20';
+            default: return 'bg-zinc-500/10 text-theme-text-muted border-zinc-500/20';
         }
     };
 
@@ -85,7 +85,7 @@ const PublicProjectPage = () => {
             case 'urgent': return 'bg-rose-500/10 text-rose-500 border-rose-500/20';
             case 'high': return 'bg-orange-500/10 text-orange-500 border-orange-500/20';
             case 'medium': return 'bg-blue-500/10 text-blue-500 border-blue-500/20';
-            default: return 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20';
+            default: return 'bg-zinc-500/10 text-theme-text-muted border-zinc-500/20';
         }
     };
 
@@ -96,7 +96,7 @@ const PublicProjectPage = () => {
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 font-bold text-sm whitespace-nowrap ${
                     activeTab === 'dashboard' 
                     ? 'bg-white text-black shadow-lg shadow-white/10' 
-                    : 'text-zinc-400 hover:bg-white/[0.05] hover:text-white'
+                    : 'text-theme-text-muted hover:bg-white/[0.05] hover:text-theme-text-primary'
                 }`}
             >
                 <LayoutDashboard className="w-4 h-4" />
@@ -107,7 +107,7 @@ const PublicProjectPage = () => {
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 font-bold text-sm whitespace-nowrap ${
                     activeTab === 'issues' 
                     ? 'bg-white text-black shadow-lg shadow-white/10' 
-                    : 'text-zinc-400 hover:bg-white/[0.05] hover:text-white'
+                    : 'text-theme-text-muted hover:bg-white/[0.05] hover:text-theme-text-primary'
                 }`}
             >
                 <FileText className="w-4 h-4" />
@@ -117,7 +117,7 @@ const PublicProjectPage = () => {
     );
 
     return (
-        <div className="min-h-screen bg-black text-white selection:bg-emerald-500/30">
+        <div className="min-h-screen bg-theme-bg-primary text-theme-text-primary selection:bg-emerald-500/30">
             <Helmet>
                 <title>{project.title} | CodeSarthi Public Project</title>
                 <meta name="description" content={project.description || 'A public project on CodeSarthi'} />
@@ -125,16 +125,16 @@ const PublicProjectPage = () => {
             </Helmet>
 
             {/* Navigation Bar */}
-            <nav className="border-b border-white/5 bg-black/50 backdrop-blur-md sticky top-0 z-50">
+            <nav className="border-b border-white/5 bg-theme-bg-primary/50 backdrop-blur-md sticky top-0 z-50">
                 <div className="w-full mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
                     <div className="flex items-center gap-4 md:gap-6">
-                        <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-sm text-zinc-400 hover:text-white transition-colors bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg border border-white/5 hover:border-white/20 shadow-sm">
+                        <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-sm text-theme-text-muted hover:text-theme-text-primary transition-colors bg-theme-border-primary/5 hover:bg-white/10 px-3 py-1.5 rounded-lg border border-white/5 hover:border-white/20 shadow-sm">
                             <ChevronLeft className="w-4 h-4" />
                             <span className="font-semibold hidden sm:inline">Back</span>
                         </button>
                         <a href="https://codesarthi.in" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 relative z-30 text-2xl font-extrabold cursor-pointer group">
-                            <img className="h-9 w-9 md:h-10 md:w-10 object-contain text-white" src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1779801993/Untitled_design_3_-Photoroom_hkidic.webp" alt="CodeSarthi Logo" />
-                            <span className="text-xl font-black tracking-tighter text-white hidden sm:block">CodeSarthi</span>
+                            <img className="h-9 w-9 md:h-10 md:w-10 object-contain text-theme-text-primary" src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1779801993/Untitled_design_3_-Photoroom_hkidic.webp" alt="CodeSarthi Logo" />
+                            <span className="text-xl font-black tracking-tighter text-theme-text-primary hidden sm:block">CodeSarthi</span>
                         </a>
                     </div>
                     <div className="flex items-center gap-4">
@@ -149,7 +149,7 @@ const PublicProjectPage = () => {
                 
                 {/* Header Section */}
                 <header className="space-y-6">
-                    <div className="w-full max-w-[1280px] mx-auto aspect-[2/1] md:max-h-[640px] rounded-3xl overflow-hidden border border-white/10 relative group">
+                    <div className="w-full max-w-[1280px] mx-auto aspect-[2/1] md:max-h-[640px] rounded-3xl overflow-hidden border border-theme-border-primary/10 relative group">
                         {project.banner?.url ? (
                             <img 
                                 src={project.banner.url} 
@@ -167,7 +167,7 @@ const PublicProjectPage = () => {
                     <div className="space-y-4">
                         <h1 className="text-4xl md:text-5xl font-black tracking-tight">{project.title}</h1>
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs uppercase tracking-wider font-extrabold px-3 py-1.5 rounded-xl border bg-white/[0.03] text-zinc-300 border-white/[0.08]">
+                            <span className="text-xs uppercase tracking-wider font-extrabold px-3 py-1.5 rounded-xl border bg-white/[0.03] text-theme-text-secondary border-white/[0.08]">
                                 {project.teamName || 'Independent'}
                             </span>
                             <span className={`text-xs uppercase tracking-wider font-extrabold px-3 py-1.5 rounded-xl border ${getStatusColor(project.status)}`}>
@@ -177,7 +177,7 @@ const PublicProjectPage = () => {
                                 {project.priority}
                             </span>
                         </div>
-                        <p className="text-lg text-zinc-400 max-w-3xl leading-relaxed whitespace-pre-wrap">
+                        <p className="text-lg text-theme-text-muted max-w-3xl leading-relaxed whitespace-pre-wrap">
                             {project.description || "No description provided for this project."}
                         </p>
                     </div>

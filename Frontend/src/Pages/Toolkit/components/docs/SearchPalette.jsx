@@ -181,7 +181,7 @@ export default function SearchPalette({ open, onClose }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 backdrop-blur-md pt-[12vh] px-4"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-theme-bg-primary/70 backdrop-blur-md pt-[12vh] px-4"
           onClick={onClose}
         >
           <motion.div
@@ -194,18 +194,18 @@ export default function SearchPalette({ open, onClose }) {
           >
             {/* Search Input Bar */}
             <div className="flex items-center gap-3 border-b border-white/[0.08] px-4 py-3.5 bg-white/[0.02]">
-              <Search size={18} className="text-white/40 shrink-0" />
+              <Search size={18} className="text-theme-text-primary/40 shrink-0" />
               <input
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search docs, blogs, sub-topics, or syntax snippets… (e.g. HTML, SIH, useState)"
-                className="w-full bg-transparent text-sm text-white placeholder:text-white/35 focus:outline-none font-medium"
+                className="w-full bg-transparent text-sm text-theme-text-primary placeholder:text-theme-text-primary/35 focus:outline-none font-medium"
               />
               {query && (
                 <button
                   onClick={() => setQuery("")}
-                  className="rounded px-1.5 py-0.5 text-xs text-white/40 hover:text-white/80 shrink-0 cursor-pointer"
+                  className="rounded px-1.5 py-0.5 text-xs text-theme-text-primary/40 hover:text-theme-text-primary/80 shrink-0 cursor-pointer"
                 >
                   Clear
                 </button>
@@ -215,7 +215,7 @@ export default function SearchPalette({ open, onClose }) {
             {/* Results Container */}
             <div className="max-h-[60vh] overflow-y-auto scrollbar-none py-3 px-2 flex flex-col gap-4">
               {!hasResults ? (
-                <div className="py-12 text-center text-sm text-white/35">
+                <div className="py-12 text-center text-sm text-theme-text-primary/35">
                   No docs, blogs, or topics matching "{query}"
                 </div>
               ) : (
@@ -238,16 +238,16 @@ export default function SearchPalette({ open, onClose }) {
                             >
                               <div className="flex items-center gap-3 min-w-0 pr-2">
                                 <span
-                                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] shrink-0"
+                                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-theme-border-primary/10 bg-white/[0.04] shrink-0"
                                   style={{ color: item.color }}
                                 >
                                   <IconComp size={16} />
                                 </span>
                                 <div className="min-w-0">
-                                  <div className="text-sm font-semibold text-white group-hover:text-accent transition-colors truncate">
+                                  <div className="text-sm font-semibold text-theme-text-primary group-hover:text-accent transition-colors truncate">
                                     {item.title}
                                   </div>
-                                  <div className="text-xs text-white/45 truncate">
+                                  <div className="text-xs text-theme-text-primary/45 truncate">
                                     {item.subtitle}
                                   </div>
                                 </div>
@@ -280,16 +280,16 @@ export default function SearchPalette({ open, onClose }) {
                             >
                               <div className="flex items-center gap-3 min-w-0 pr-2">
                                 <span
-                                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] shrink-0"
+                                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-theme-border-primary/10 bg-white/[0.04] shrink-0"
                                   style={{ color: item.color }}
                                 >
                                   <IconComp size={16} />
                                 </span>
                                 <div className="min-w-0">
-                                  <div className="text-sm font-semibold text-white group-hover:text-amber-300 transition-colors truncate">
+                                  <div className="text-sm font-semibold text-theme-text-primary group-hover:text-amber-300 transition-colors truncate">
                                     {item.title}
                                   </div>
-                                  <div className="text-xs text-white/45 truncate">
+                                  <div className="text-xs text-theme-text-primary/45 truncate">
                                     {item.subtitle}
                                   </div>
                                 </div>
@@ -307,7 +307,7 @@ export default function SearchPalette({ open, onClose }) {
                   {/* 3. Sub Table of Contents (Topics) Section */}
                   {groupedResults.topics.length > 0 && (
                     <div>
-                      <div className="px-3 mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/40">
+                      <div className="px-3 mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-theme-text-primary/40">
                         <Layers size={12} />
                         <span>Sub Table of Contents / Topics</span>
                       </div>
@@ -322,15 +322,15 @@ export default function SearchPalette({ open, onClose }) {
                               <div className="flex items-center gap-2.5 min-w-0 pr-2">
                                 <span className="h-1.5 w-1.5 rounded-full bg-accent/70 shrink-0" />
                                 <div className="min-w-0">
-                                  <div className="text-sm font-medium text-white/90 group-hover:text-white truncate">
+                                  <div className="text-sm font-medium text-theme-text-primary/90 group-hover:text-theme-text-primary truncate">
                                     {item.title}
                                   </div>
-                                  <div className="text-xs text-white/40 truncate">
+                                  <div className="text-xs text-theme-text-primary/40 truncate">
                                     {item.subtitle}
                                   </div>
                                 </div>
                               </div>
-                              <span className="flex items-center gap-1 text-xs text-white/30 group-hover:text-white/60 shrink-0">
+                              <span className="flex items-center gap-1 text-xs text-theme-text-primary/30 group-hover:text-theme-text-primary/60 shrink-0">
                                 Jump to topic <CornerDownLeft size={12} />
                               </span>
                             </button>
@@ -343,7 +343,7 @@ export default function SearchPalette({ open, onClose }) {
                   {/* 4. Sections & Code Snippets */}
                   {groupedResults.sections.length > 0 && (
                     <div>
-                      <div className="px-3 mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/40">
+                      <div className="px-3 mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-theme-text-primary/40">
                         <Code2 size={12} />
                         <span>Matching Sections & Code</span>
                       </div>
@@ -355,15 +355,15 @@ export default function SearchPalette({ open, onClose }) {
                             className="group flex flex-col gap-1 rounded-xl px-3.5 py-2.5 text-left transition-all hover:bg-white/[0.05] border border-white/[0.04] cursor-pointer"
                           >
                             <div className="flex items-center justify-between w-full">
-                              <span className="text-xs font-semibold text-white/90 truncate pr-2">
+                              <span className="text-xs font-semibold text-theme-text-primary/90 truncate pr-2">
                                 {item.title}
                               </span>
-                              <span className="text-[11px] text-white/40 font-mono shrink-0">
+                              <span className="text-[11px] text-theme-text-primary/40 font-mono shrink-0">
                                 {item.subtitle}
                               </span>
                             </div>
                             {item.codeSnippet && (
-                              <div className="mt-1 font-mono text-[11px] text-white/50 bg-black/40 rounded px-2.5 py-1 truncate w-full">
+                              <div className="mt-1 font-mono text-[11px] text-theme-text-primary/50 bg-theme-bg-primary/40 rounded px-2.5 py-1 truncate w-full">
                                 {item.codeSnippet}
                               </div>
                             )}
@@ -377,8 +377,8 @@ export default function SearchPalette({ open, onClose }) {
             </div>
 
             {/* Footer hints */}
-            <div className="flex items-center justify-between border-t border-white/[0.06] bg-white/[0.02] px-4 py-2 text-[11px] text-white/30">
-              <span>Press <kbd className="rounded border border-white/10 bg-white/5 px-1 font-mono">ESC</kbd> to exit</span>
+            <div className="flex items-center justify-between border-t border-white/[0.06] bg-white/[0.02] px-4 py-2 text-[11px] text-theme-text-primary/30">
+              <span>Press <kbd className="rounded border border-theme-border-primary/10 bg-theme-border-primary/5 px-1 font-mono">ESC</kbd> to exit</span>
               <span>Search across docs, syntax, and strategy blogs</span>
             </div>
           </motion.div>

@@ -103,18 +103,18 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
     return (
         <div className="space-y-8">
             <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-3xl p-6 shadow-2xl">
-                <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-                    <Shield className="w-5 h-5 text-zinc-300" /> Grant New Access
+                <h3 className="text-lg font-bold text-theme-text-primary mb-6 flex items-center gap-2">
+                    <Shield className="w-5 h-5 text-theme-text-secondary" /> Grant New Access
                 </h3>
                 
                 <form onSubmit={handleGrantAccess} className="space-y-6">
                     <div className="space-y-3">
-                        <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Select Team Member</label>
+                        <label className="text-xs font-bold text-theme-text-muted uppercase tracking-wider">Select Team Member</label>
                         <CustomSelect
                             value={newGrantUserId}
                             onChange={(e) => setNewGrantUserId(e.target.value)}
                             required
-                            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 appearance-none"
+                            className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 appearance-none"
                         >
                             <option value="" disabled className="bg-[#0a0a0a]">-- Select Member --</option>
                             {availableMembers.map(m => (
@@ -126,15 +126,15 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
                     </div>
 
                     <div className="space-y-3">
-                        <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Permissions</label>
+                        <label className="text-xs font-bold text-theme-text-muted uppercase tracking-wider">Permissions</label>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             {ALL_PERMISSIONS.map(perm => (
                                 <label 
                                     key={perm.id} 
                                     className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                                         newGrantPermissions.includes(perm.id) 
-                                            ? 'bg-white/10 border-white/30 text-white' 
-                                            : 'bg-white/5 border-white/5 hover:bg-white/10 text-zinc-400'
+                                            ? 'bg-white/10 border-white/30 text-theme-text-primary' 
+                                            : 'bg-theme-border-primary/5 border-white/5 hover:bg-white/10 text-theme-text-muted'
                                     }`}
                                 >
                                     <input 
@@ -168,38 +168,38 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
                 <table className="w-full text-left border-collapse">
                     <thead>
                         <tr className="border-b border-white/[0.05] bg-white/[0.02]">
-                            <th className="px-6 py-4 text-xs font-extrabold text-zinc-400 uppercase tracking-wider">User</th>
-                            <th className="px-6 py-4 text-xs font-extrabold text-zinc-400 uppercase tracking-wider">Permissions</th>
-                            <th className="px-6 py-4 text-xs font-extrabold text-zinc-400 uppercase tracking-wider text-right">Actions</th>
+                            <th className="px-6 py-4 text-xs font-extrabold text-theme-text-muted uppercase tracking-wider">User</th>
+                            <th className="px-6 py-4 text-xs font-extrabold text-theme-text-muted uppercase tracking-wider">Permissions</th>
+                            <th className="px-6 py-4 text-xs font-extrabold text-theme-text-muted uppercase tracking-wider text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-white/[0.05]">
                         {loading ? (
-                            <tr><td colSpan="3" className="px-6 py-8 text-center text-zinc-500">Loading...</td></tr>
+                            <tr><td colSpan="3" className="px-6 py-8 text-center text-theme-text-disabled">Loading...</td></tr>
                         ) : accessList.length === 0 ? (
-                            <tr><td colSpan="3" className="px-6 py-8 text-center text-zinc-500">No explicit access grants yet. Team leaders have full access automatically.</td></tr>
+                            <tr><td colSpan="3" className="px-6 py-8 text-center text-theme-text-disabled">No explicit access grants yet. Team leaders have full access automatically.</td></tr>
                         ) : (
                             accessList.map(grant => (
                                 <tr key={grant._id} className="hover:bg-white/[0.02] transition-colors">
                                     <td className="px-6 py-4">
                                         <div className="flex items-center gap-3">
                                             {grant.userId?.photoUrl?.url ? (
-                                                <img src={grant.userId.photoUrl.url} alt="" className="w-10 h-10 rounded-full border border-white/10" />
+                                                <img src={grant.userId.photoUrl.url} alt="" className="w-10 h-10 rounded-full border border-theme-border-primary/10" />
                                             ) : (
                                                 <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
-                                                    <UserIcon className="w-5 h-5 text-zinc-400" />
+                                                    <UserIcon className="w-5 h-5 text-theme-text-muted" />
                                                 </div>
                                             )}
                                             <div>
-                                                <p className="text-sm font-bold text-white">{grant.userId?.firstName} {grant.userId?.lastName}</p>
-                                                <p className="text-xs text-zinc-500">{grant.userId?.gmail}</p>
+                                                <p className="text-sm font-bold text-theme-text-primary">{grant.userId?.firstName} {grant.userId?.lastName}</p>
+                                                <p className="text-xs text-theme-text-disabled">{grant.userId?.gmail}</p>
                                             </div>
                                         </div>
                                     </td>
                                     <td className="px-6 py-4">
                                         <div className="flex flex-wrap gap-1.5">
                                             {grant.permissions.map(p => (
-                                                <span key={p} className="px-2 py-0.5 rounded bg-white/10 text-zinc-300 text-[10px] font-mono">
+                                                <span key={p} className="px-2 py-0.5 rounded bg-white/10 text-theme-text-secondary text-[10px] font-mono">
                                                     {p.replace('ENV_', '')}
                                                 </span>
                                             ))}
@@ -214,7 +214,7 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
                                                 Revoke
                                             </button>
                                         ) : (
-                                            <span className="text-xs font-bold text-zinc-500 bg-zinc-500/10 px-3 py-1.5 rounded-lg">Implicit Access</span>
+                                            <span className="text-xs font-bold text-theme-text-disabled bg-zinc-500/10 px-3 py-1.5 rounded-lg">Implicit Access</span>
                                         )}
                                     </td>
                                 </tr>

@@ -44,9 +44,9 @@ const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
         return (
             <div className="bg-[#111111] border border-white/[0.1] rounded-xl p-3 shadow-2xl">
-                <p className="text-xs text-zinc-400 font-semibold mb-1">{label}</p>
+                <p className="text-xs text-theme-text-muted font-semibold mb-1">{label}</p>
                 {payload.map((entry, index) => (
-                    <p key={index} className="text-sm font-bold text-white flex items-center gap-2">
+                    <p key={index} className="text-sm font-bold text-theme-text-primary flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full" style={{ backgroundColor: entry.color }} />
                         {entry.name}: {entry.value}
                     </p>
@@ -222,35 +222,35 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
         <div className="w-full flex flex-col space-y-8 font-sans mt-8">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
-                    <div className="flex items-center gap-2 text-zinc-400 mb-2">
+                    <div className="flex items-center gap-2 text-theme-text-muted mb-2">
                         <GitCommit className="w-4 h-4" />
                         <span className="text-xs font-bold uppercase tracking-wider">Total Commits</span>
                     </div>
-                    <span className="text-3xl font-black text-white">{commits?.length || 0}</span>
+                    <span className="text-3xl font-black text-theme-text-primary">{commits?.length || 0}</span>
                 </div>
                 <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
-                    <div className="flex items-center gap-2 text-zinc-400 mb-2">
+                    <div className="flex items-center gap-2 text-theme-text-muted mb-2">
                         <Activity className="w-4 h-4" />
                         <span className="text-xs font-bold uppercase tracking-wider">Recent Activity</span>
                     </div>
-                    <span className="text-3xl font-black text-white">{commitAnalytics?.totalCommitsInPeriod || 0} <span className="text-sm font-semibold text-zinc-500">commits</span></span>
+                    <span className="text-3xl font-black text-theme-text-primary">{commitAnalytics?.totalCommitsInPeriod || 0} <span className="text-sm font-semibold text-theme-text-disabled">commits</span></span>
                 </div>
                 <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
-                    <div className="flex items-center gap-2 text-zinc-400 mb-2">
+                    <div className="flex items-center gap-2 text-theme-text-muted mb-2">
                         <Users className="w-4 h-4" />
                         <span className="text-xs font-bold uppercase tracking-wider">Contributors</span>
                     </div>
-                    <span className="text-3xl font-black text-white">{contributorAnalytics?.length || 0}</span>
+                    <span className="text-3xl font-black text-theme-text-primary">{contributorAnalytics?.length || 0}</span>
                 </div>
                 <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-3 md:p-5 flex flex-col gap-1 shadow-sm">
                     <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2 text-zinc-400">
+                        <div className="flex items-center gap-2 text-theme-text-muted">
                             <CircleDashed className="w-4 h-4" />
                             <span className="text-xs font-bold uppercase tracking-wider">Active Issues</span>
                         </div>
                     </div>
                     <div className="flex items-baseline gap-2">
-                        <span className="text-3xl font-black text-white">{activeIssues?.length || 0}</span>
+                        <span className="text-3xl font-black text-theme-text-primary">{activeIssues?.length || 0}</span>
                     </div>
                 </div>
             </div>
@@ -261,47 +261,47 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                 <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
                     <div className="mb-6 flex items-center justify-between">
                         <div>
-                            <h4 className="text-lg font-bold text-white tracking-tight">1. Commit Analytics</h4>
-                            <p className="text-xs text-zinc-500 mt-1">Detailed breakdown of commit activity for the loaded period.</p>
+                            <h4 className="text-lg font-bold text-theme-text-primary tracking-tight">1. Commit Analytics</h4>
+                            <p className="text-xs text-theme-text-disabled mt-1">Detailed breakdown of commit activity for the loaded period.</p>
                         </div>
                     </div>
                     
                     {!commitAnalytics ? (
-                        <div className="min-h-[200px] flex items-center justify-center text-xs text-zinc-500">
+                        <div className="min-h-[200px] flex items-center justify-center text-xs text-theme-text-disabled">
                             No commit activity in this period.
                         </div>
                     ) : (
                         <div className="flex flex-col gap-6">
                             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Total (Period)</span>
-                                    <div className="text-xl font-bold text-white mt-1">{commitAnalytics.totalCommitsInPeriod}</div>
+                                    <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Total (Period)</span>
+                                    <div className="text-xl font-bold text-theme-text-primary mt-1">{commitAnalytics.totalCommitsInPeriod}</div>
                                 </div>
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Avg / Day</span>
-                                    <div className="text-xl font-bold text-white mt-1">{commitAnalytics.avgCommitsPerDay}</div>
+                                    <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Avg / Day</span>
+                                    <div className="text-xl font-bold text-theme-text-primary mt-1">{commitAnalytics.avgCommitsPerDay}</div>
                                 </div>
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Most Active Day</span>
-                                    <div className="text-xl font-bold text-emerald-400 mt-1">{commitAnalytics.mostActiveDay.date} <span className="text-xs text-zinc-500 font-normal">({commitAnalytics.mostActiveDay.commits})</span></div>
+                                    <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Most Active Day</span>
+                                    <div className="text-xl font-bold text-emerald-400 mt-1">{commitAnalytics.mostActiveDay.date} <span className="text-xs text-theme-text-disabled font-normal">({commitAnalytics.mostActiveDay.commits})</span></div>
                                 </div>
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">First Commit</span>
-                                    <div className="text-xl font-bold text-white mt-1">{commitAnalytics.firstCommitDate}</div>
+                                    <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">First Commit</span>
+                                    <div className="text-xl font-bold text-theme-text-primary mt-1">{commitAnalytics.firstCommitDate}</div>
                                 </div>
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Latest Commit</span>
-                                    <div className="text-xl font-bold text-white mt-1">{commitAnalytics.latestCommitDate}</div>
+                                    <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Latest Commit</span>
+                                    <div className="text-xl font-bold text-theme-text-primary mt-1">{commitAnalytics.latestCommitDate}</div>
                                 </div>
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Frequency</span>
-                                    <div className="text-xl font-bold text-white mt-1">{commitAnalytics.commitFrequency}</div>
+                                    <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Frequency</span>
+                                    <div className="text-xl font-bold text-theme-text-primary mt-1">{commitAnalytics.commitFrequency}</div>
                                 </div>
                             </div>
                             
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                 <div className="h-[250px] w-full">
-                                    <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5" /> Commit Activity Trend (Line)</h5>
+                                    <h5 className="text-xs font-semibold text-theme-text-muted mb-4 flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5" /> Commit Activity Trend (Line)</h5>
                                     <ResponsiveContainer width="100%" height="100%">
                                         <LineChart data={commitAnalytics.timelineData} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
                                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
@@ -313,7 +313,7 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                                     </ResponsiveContainer>
                                 </div>
                                 <div className="h-[250px] w-full">
-                                    <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><Calendar className="w-3.5 h-3.5" /> Commits per Day (Bar)</h5>
+                                    <h5 className="text-xs font-semibold text-theme-text-muted mb-4 flex items-center gap-2"><Calendar className="w-3.5 h-3.5" /> Commits per Day (Bar)</h5>
                                     <ResponsiveContainer width="100%" height="100%">
                                         <BarChart data={commitAnalytics.timelineData} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
                                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
@@ -333,8 +333,8 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                 <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
                     <div className="mb-6 flex items-center justify-between">
                         <div>
-                            <h4 className="text-lg font-bold text-white tracking-tight">2. Contributor Analytics</h4>
-                            <p className="text-xs text-zinc-500 mt-1">Deep dive into contributor stats (includes mocked PRs/Issues for UI demonstration).</p>
+                            <h4 className="text-lg font-bold text-theme-text-primary tracking-tight">2. Contributor Analytics</h4>
+                            <p className="text-xs text-theme-text-disabled mt-1">Deep dive into contributor stats (includes mocked PRs/Issues for UI demonstration).</p>
                         </div>
                     </div>
 
@@ -343,7 +343,7 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                             <div className="overflow-x-auto -mx-4 md:mx-0">
                                 <table className="w-full text-left border-collapse min-w-[800px]">
                                     <thead>
-                                        <tr className="border-b border-white/[0.06] text-xs font-bold text-zinc-400 uppercase tracking-wider">
+                                        <tr className="border-b border-white/[0.06] text-xs font-bold text-theme-text-muted uppercase tracking-wider">
                                             <th className="py-3 px-4 font-bold">Contributor</th>
                                             <th className="py-3 px-4 font-bold">Commits</th>
                                             <th className="py-3 px-4 font-bold">% of Total</th>
@@ -358,13 +358,13 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                                     </thead>
                                     <tbody className="divide-y divide-white/[0.04]">
                                         {contributorAnalytics.map((c, idx) => (
-                                            <tr key={c.author} className="hover:bg-white/[0.02] transition-colors text-sm text-zinc-300">
-                                                <td className="py-3 px-4 font-semibold text-white flex items-center gap-2">
+                                            <tr key={c.author} className="hover:bg-white/[0.02] transition-colors text-sm text-theme-text-secondary">
+                                                <td className="py-3 px-4 font-semibold text-theme-text-primary flex items-center gap-2">
                                                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: colors[idx % colors.length] }} />
                                                     {c.author}
                                                 </td>
                                                 <td className="py-3 px-4 font-bold">{c.pushes}</td>
-                                                <td className="py-3 px-4 text-zinc-400">{c.percentage}%</td>
+                                                <td className="py-3 px-4 text-theme-text-muted">{c.percentage}%</td>
                                                 <td className="py-3 px-4 text-emerald-400 font-mono text-xs">+{c.additions}</td>
                                                 <td className="py-3 px-4 text-red-400 font-mono text-xs">-{c.deletions}</td>
                                                 <td className={`py-3 px-4 font-mono text-xs font-bold ${c.netChanges >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
@@ -373,7 +373,7 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                                                 <td className="py-3 px-4 font-mono text-xs"><span className="text-purple-400">{c.prsMerged}</span> / {c.prsCreated}</td>
                                                 <td className="py-3 px-4 font-mono text-xs"><span className="text-blue-400">{c.issuesClosed}</span> / {c.issuesCreated}</td>
                                                 <td className="py-3 px-4 font-mono text-xs">{c.reviews}</td>
-                                                <td className="py-3 px-4 text-xs text-zinc-500 whitespace-nowrap">{getRelativeTime(c.lastContribution)}</td>
+                                                <td className="py-3 px-4 text-xs text-theme-text-disabled whitespace-nowrap">{getRelativeTime(c.lastContribution)}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -382,7 +382,7 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
 
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                 <div className="h-[280px] w-full">
-                                    <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><GitBranch className="w-3.5 h-3.5" /> Contribution Distribution</h5>
+                                    <h5 className="text-xs font-semibold text-theme-text-muted mb-4 flex items-center gap-2"><GitBranch className="w-3.5 h-3.5" /> Contribution Distribution</h5>
                                     <ResponsiveContainer width="100%" height="100%">
                                         <BarChart data={contributorAnalytics} layout="vertical" margin={{ top: 0, right: 30, left: -10, bottom: 0 }}>
                                             <XAxis type="number" hide />
@@ -397,7 +397,7 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                                     </ResponsiveContainer>
                                 </div>
                                 <div className="h-[280px] w-full">
-                                    <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><Code2 className="w-3.5 h-3.5" /> Code Changes (Additions / Deletions)</h5>
+                                    <h5 className="text-xs font-semibold text-theme-text-muted mb-4 flex items-center gap-2"><Code2 className="w-3.5 h-3.5" /> Code Changes (Additions / Deletions)</h5>
                                     <ResponsiveContainer width="100%" height="100%">
                                         <BarChart data={contributorAnalytics} margin={{ top: 0, right: 0, left: -15, bottom: 0 }}>
                                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
@@ -412,7 +412,7 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                             </div>
                         </div>
                     ) : (
-                        <div className="min-h-[200px] flex items-center justify-center text-xs text-zinc-500">
+                        <div className="min-h-[200px] flex items-center justify-center text-xs text-theme-text-disabled">
                             No contributors found.
                         </div>
                     )}
@@ -423,8 +423,8 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                 <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
                     <div className="mb-6 flex items-center justify-between">
                         <div>
-                            <h4 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">4. Pull Request Analytics</h4>
-                            <p className="text-xs text-zinc-500 mt-1">Insights into code review and integration processes (Mocked for demonstration).</p>
+                            <h4 className="text-lg font-bold text-theme-text-primary tracking-tight flex items-center gap-2">4. Pull Request Analytics</h4>
+                            <p className="text-xs text-theme-text-disabled mt-1">Insights into code review and integration processes (Mocked for demonstration).</p>
                         </div>
                     </div>
                     
@@ -432,8 +432,8 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                         <div className="flex flex-col gap-6">
                             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Total PRs</span>
-                                    <div className="text-xl font-bold text-white mt-1">{prAnalytics.totalPRs}</div>
+                                    <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Total PRs</span>
+                                    <div className="text-xl font-bold text-theme-text-primary mt-1">{prAnalytics.totalPRs}</div>
                                 </div>
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
                                     <span className="text-[10px] uppercase font-bold text-purple-400 tracking-wider">Merged PRs</span>
@@ -444,25 +444,25 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                                     <div className="text-xl font-bold text-emerald-400 mt-1">{prAnalytics.openPRs}</div>
                                 </div>
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Avg Time to Merge</span>
-                                    <div className="text-xl font-bold text-white mt-1">{prAnalytics.avgTimeToMerge}</div>
+                                    <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Avg Time to Merge</span>
+                                    <div className="text-xl font-bold text-theme-text-primary mt-1">{prAnalytics.avgTimeToMerge}</div>
                                 </div>
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Avg PR Size (+/-)</span>
-                                    <div className="text-lg font-bold text-white mt-1 flex gap-2">
+                                    <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Avg PR Size (+/-)</span>
+                                    <div className="text-lg font-bold text-theme-text-primary mt-1 flex gap-2">
                                         <span className="text-emerald-400">+{prAnalytics.avgAdditionsPerPR}</span>
                                         <span className="text-red-400">-{prAnalytics.avgDeletionsPerPR}</span>
                                     </div>
                                 </div>
                                 <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
-                                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Total Reviews</span>
-                                    <div className="text-xl font-bold text-white mt-1">{prAnalytics.totalReviews}</div>
+                                    <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Total Reviews</span>
+                                    <div className="text-xl font-bold text-theme-text-primary mt-1">{prAnalytics.totalReviews}</div>
                                 </div>
                             </div>
                             
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <div className="h-[250px] w-full">
-                                    <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><GitPullRequest className="w-3.5 h-3.5" /> PR Status Distribution</h5>
+                                    <h5 className="text-xs font-semibold text-theme-text-muted mb-4 flex items-center gap-2"><GitPullRequest className="w-3.5 h-3.5" /> PR Status Distribution</h5>
                                     <ResponsiveContainer width="100%" height="100%">
                                         <PieChart>
                                             <Pie
@@ -483,7 +483,7 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                                     </ResponsiveContainer>
                                 </div>
                                 <div className="h-[250px] w-full">
-                                    <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5" /> PR Trend (Line)</h5>
+                                    <h5 className="text-xs font-semibold text-theme-text-muted mb-4 flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5" /> PR Trend (Line)</h5>
                                     <ResponsiveContainer width="100%" height="100%">
                                         <LineChart data={prAnalytics.prTrend} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
                                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
@@ -495,7 +495,7 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                                     </ResponsiveContainer>
                                 </div>
                                 <div className="h-[250px] w-full">
-                                    <h5 className="text-xs font-semibold text-zinc-400 mb-4 flex items-center gap-2"><Users className="w-3.5 h-3.5" /> Contributor PR Ranking</h5>
+                                    <h5 className="text-xs font-semibold text-theme-text-muted mb-4 flex items-center gap-2"><Users className="w-3.5 h-3.5" /> Contributor PR Ranking</h5>
                                     <ResponsiveContainer width="100%" height="100%">
                                         <BarChart data={prAnalytics.prContributors} layout="vertical" margin={{ top: 0, right: 10, left: -10, bottom: 0 }}>
                                             <XAxis type="number" hide />
@@ -518,20 +518,20 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                 <div className="bg-[#000000] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
                     <div className="mb-6 flex items-center justify-between">
                         <div>
-                            <h4 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">8. Language / Technology Analytics</h4>
-                            <p className="text-xs text-zinc-500 mt-1">Repository language composition and recognized technologies.</p>
+                            <h4 className="text-lg font-bold text-theme-text-primary tracking-tight flex items-center gap-2">8. Language / Technology Analytics</h4>
+                            <p className="text-xs text-theme-text-disabled mt-1">Repository language composition and recognized technologies.</p>
                         </div>
                     </div>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div>
-                            <h5 className="text-sm font-semibold text-zinc-300 mb-4 flex items-center gap-2"><FileCode className="w-4 h-4 text-zinc-400" /> Language Distribution</h5>
+                            <h5 className="text-sm font-semibold text-theme-text-secondary mb-4 flex items-center gap-2"><FileCode className="w-4 h-4 text-theme-text-muted" /> Language Distribution</h5>
                             <div className="space-y-4">
                                 {languageAnalytics.languages.map(lang => (
                                     <div key={lang.name} className="flex flex-col gap-1.5">
                                         <div className="flex items-center justify-between text-xs">
                                             <span className="font-semibold text-zinc-200">{lang.name}</span>
-                                            <span className="text-zinc-500">{lang.percentage}% • {(lang.bytes / 1024).toFixed(1)} KB</span>
+                                            <span className="text-theme-text-disabled">{lang.percentage}% • {(lang.bytes / 1024).toFixed(1)} KB</span>
                                         </div>
                                         <div className="w-full bg-white/[0.04] rounded-full h-1.5">
                                             <div className="h-1.5 rounded-full" style={{ width: `${lang.percentage}%`, backgroundColor: lang.color }}></div>
@@ -542,10 +542,10 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                         </div>
                         
                         <div>
-                            <h5 className="text-sm font-semibold text-zinc-300 mb-4 flex items-center gap-2"><Code className="w-4 h-4 text-zinc-400" /> Recognized Technologies</h5>
+                            <h5 className="text-sm font-semibold text-theme-text-secondary mb-4 flex items-center gap-2"><Code className="w-4 h-4 text-theme-text-muted" /> Recognized Technologies</h5>
                             <div className="flex flex-wrap gap-2">
                                 {languageAnalytics.frameworks.map(fw => (
-                                    <span key={fw} className="px-3 py-1.5 bg-white/[0.03] border border-white/[0.08] rounded-lg text-sm font-medium text-zinc-300 flex items-center gap-1.5 shadow-sm">
+                                    <span key={fw} className="px-3 py-1.5 bg-white/[0.03] border border-white/[0.08] rounded-lg text-sm font-medium text-theme-text-secondary flex items-center gap-1.5 shadow-sm">
                                         <CheckCircle className="w-3.5 h-3.5 text-blue-400" />
                                         {fw}
                                     </span>
@@ -562,7 +562,7 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                             <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-500">
                                 <GitCommit className="w-4 h-4" />
                             </div>
-                            <h3 className="font-bold text-white tracking-tight">Recent Activity</h3>
+                            <h3 className="font-bold text-theme-text-primary tracking-tight">Recent Activity</h3>
                         </div>
                     </div>
                     <div className="flex-1 overflow-y-auto p-2">
@@ -572,14 +572,14 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                                     <div key={commit.sha} className="p-3 hover:bg-white/[0.02] rounded-xl transition-colors border border-transparent group">
                                         <div className="flex items-start justify-between gap-4">
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-sm font-semibold text-zinc-200 truncate group-hover:text-white transition-colors">{commit.message}</p>
-                                                <div className="flex items-center gap-3 mt-1.5 text-xs text-zinc-500 font-medium">
-                                                    <span className="text-zinc-400">{commit.author?.name}</span>
+                                                <p className="text-sm font-semibold text-zinc-200 truncate group-hover:text-theme-text-primary transition-colors">{commit.message}</p>
+                                                <div className="flex items-center gap-3 mt-1.5 text-xs text-theme-text-disabled font-medium">
+                                                    <span className="text-theme-text-muted">{commit.author?.name}</span>
                                                     <span>•</span>
                                                     <span>{new Date(commit.timestamp).toLocaleDateString()}</span>
                                                 </div>
                                             </div>
-                                            <div className="font-mono text-xs text-zinc-500 bg-white/[0.03] px-2 py-1 rounded-md shrink-0">
+                                            <div className="font-mono text-xs text-theme-text-disabled bg-white/[0.03] px-2 py-1 rounded-md shrink-0">
                                                 {commit.sha.substring(0, 7)}
                                             </div>
                                         </div>
@@ -587,7 +587,7 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                                 ))}
                             </div>
                         ) : (
-                            <div className="h-full flex items-center justify-center text-sm text-zinc-500 italic">
+                            <div className="h-full flex items-center justify-center text-sm text-theme-text-disabled italic">
                                 No recent activity.
                             </div>
                         )}

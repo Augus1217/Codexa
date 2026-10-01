@@ -5,7 +5,7 @@ const ShastraIntelligenceSection = () => {
   return (
     <section id="shastra" className="py-36 px-4 w-full text-center relative select-none">
       {/* Background Section Index Number */}
-      <div className="absolute top-10 right-8 text-[120px] font-black text-white/[0.02] font-mono select-none pointer-events-none">
+      <div className="absolute top-10 right-8 text-[120px] font-black text-theme-text-primary/[0.02] font-mono select-none pointer-events-none">
         06
       </div>
 
@@ -21,12 +21,12 @@ const ShastraIntelligenceSection = () => {
         SHASTRA
       </h2>
 
-      <p className="text-xl sm:text-3xl font-light text-zinc-300 max-w-3xl mx-auto leading-relaxed mb-16">
-        It doesn't just count commits. <span className="text-white font-medium">It understands what changed.</span>
+      <p className="text-xl sm:text-3xl font-light text-theme-text-secondary max-w-3xl mx-auto leading-relaxed mb-16">
+        It doesn't just count commits. <span className="text-theme-text-primary font-medium">It understands what changed.</span>
       </p>
 
       {/* Convergence Architecture Flow */}
-      <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 font-mono text-xs text-zinc-500 my-12">
+      <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 font-mono text-xs text-theme-text-disabled my-12">
         <span>COMMITS</span>
         <span>•</span>
         <span>DIFFS</span>
@@ -40,10 +40,10 @@ const ShastraIntelligenceSection = () => {
 
       {/* Meaning > Count Typographic Moment */}
       <div className="my-20 max-w-3xl mx-auto">
-        <h3 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight mb-6">
+        <h3 className="text-4xl sm:text-6xl lg:text-7xl font-black text-theme-text-primary tracking-tight mb-6">
           Meaning <span className="text-cyan-400">&gt;</span> Count
         </h3>
-        <p className="text-base sm:text-lg text-zinc-400 font-light leading-relaxed max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg text-theme-text-muted font-light leading-relaxed max-w-2xl mx-auto">
           A developer can make ten commits without solving the problem. Another developer can solve it in one meaningful change. CodeSarthi measures the difference.
         </p>
       </div>

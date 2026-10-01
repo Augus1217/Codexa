@@ -52,7 +52,7 @@ const Stage1 = ({ auditData }) => {
                                 // style={{
                                 //     height: `${auditData?.data?.data?.overallHealthScore?.score || 0}%`
                                 // }}
-                                className="bg-black  flex items-center justify-center " ><span className="rotate-[270deg]  text-white font-extrabold">    SCORE</span>
+                                className="bg-theme-bg-primary  flex items-center justify-center " ><span className="rotate-[270deg]  text-theme-text-primary font-extrabold">    SCORE</span>
                             </motion.div>
 
                         </div>
@@ -64,7 +64,7 @@ const Stage1 = ({ auditData }) => {
                             className=" flex flex-col justify-end">
 
                             <span className="text-center ">100</span>
-                            <div className="bg-black  h-full font-extrabold flex items-center justify-center text-white px-3"><span className="rotate-[270deg]">IDEAL</span> </div>
+                            <div className="bg-theme-bg-primary  h-full font-extrabold flex items-center justify-center text-theme-text-primary px-3"><span className="rotate-[270deg]">IDEAL</span> </div>
 
                         </motion.div>
 
@@ -100,7 +100,7 @@ const Stage1 = ({ auditData }) => {
                         const severity = {
                             critical: {
                                 bg: "bg-red-50",
-                                badge: "bg-red-600 text-white",
+                                badge: "bg-red-600 text-theme-text-primary",
                                 border: "border-red-300",
                             },
                             warning: {
@@ -110,12 +110,12 @@ const Stage1 = ({ auditData }) => {
                             },
                             HIGH: {
                                 bg: "bg-orange-50",
-                                badge: "bg-orange-500 text-white",
+                                badge: "bg-orange-500 text-theme-text-primary",
                                 border: "border-orange-300",
                             },
                             low: {
                                 bg: "bg-green-50",
-                                badge: "bg-green-500 text-white",
+                                badge: "bg-green-500 text-theme-text-primary",
                                 border: "border-green-300",
                             },
                         };
@@ -206,7 +206,7 @@ const Stage1 = ({ auditData }) => {
 
                                 <div className="w-full bg-gray-300 rounded-full h-4">
                                     <div
-                                        className="bg-black h-4 rounded-full"
+                                        className="bg-theme-bg-primary h-4 rounded-full"
                                         style={{
                                             width: `${auditData?.data?.data?.skillGapAnalysis.skillCoveragePercent}%`,
                                         }}
@@ -228,7 +228,7 @@ const Stage1 = ({ auditData }) => {
                                     {auditData?.data?.data?.skillGapAnalysis?.roleRequiresSkills.map((skill, idx) => (
                                         <span
                                             key={idx}
-                                            className="px-3 py-1 bg-black/10 border border-black/40  rounded-full"
+                                            className="px-3 py-1 bg-theme-bg-primary/10 border border-black/40  rounded-full"
                                         >
                                             {skill}
                                         </span>
@@ -246,7 +246,7 @@ const Stage1 = ({ auditData }) => {
                                     {auditData?.data?.data?.skillGapAnalysis?.candidateHasSkills.map((skill, idx) => (
                                         <span
                                             key={idx}
-                                            className="px-3 py-1 bg-black/10 border border-black/40  rounded-full"
+                                            className="px-3 py-1 bg-theme-bg-primary/10 border border-black/40  rounded-full"
                                         >
                                             {skill}
                                         </span>
@@ -266,7 +266,7 @@ const Stage1 = ({ auditData }) => {
                                     {auditData?.data?.data?.skillGapAnalysis?.matchedSkills.map((skill, idx) => (
                                         <span
                                             key={idx}
-                                            className="px-3 py-1 bg-black/10 border border-black/40  rounded-full"
+                                            className="px-3 py-1 bg-theme-bg-primary/10 border border-black/40  rounded-full"
                                         >
                                             {skill}
                                         </span>
@@ -360,7 +360,7 @@ const Stage1 = ({ auditData }) => {
 
                                 >
                                     {/* Header */}
-                                    <div className="flex flex-wrap gap-4 mb-3 px-3 py-2 bg-black/20 text-black rounded-2xl border border-gray-100">
+                                    <div className="flex flex-wrap gap-4 mb-3 px-3 py-2 bg-theme-bg-primary/20 text-black rounded-2xl border border-gray-100">
                                         <div className="flex gap-1">
                                             <span className="font-semibold">Priorty:</span>
                                             <span>{bullet?.priority}</span>
@@ -451,7 +451,7 @@ const Stage1 = ({ auditData }) => {
 
                             >
                                 {/* Header */}
-                                <div className="flex flex-wrap gap-4 mb-3 px-3 py-2 bg-black/20 text-black rounded-2xl border border-gray-100">
+                                <div className="flex flex-wrap gap-4 mb-3 px-3 py-2 bg-theme-bg-primary/20 text-black rounded-2xl border border-gray-100">
                                     <div className="flex gap-1">
                                         <span className="font-semibold">Section:</span>
                                         <span>{bullet?.section}</span>
@@ -505,7 +505,7 @@ const Stage1 = ({ auditData }) => {
 
                             >
                                 {/* Header */}
-                                <div className="flex flex-wrap gap-4 mb-3 px-3 py-2 bg-black/20 text-black rounded-2xl border border-gray-100">
+                                <div className="flex flex-wrap gap-4 mb-3 px-3 py-2 bg-theme-bg-primary/20 text-black rounded-2xl border border-gray-100">
                                     <div className="flex gap-1">
                                         <span className="font-semibold">Section:</span>
                                         <span>{bullet?.section}</span>

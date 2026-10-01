@@ -119,7 +119,7 @@ const Scheduler = ({ embedded = false, goals: externalGoals = null, onGoalCreate
 
     if (embedded) {
         return (
-            <div className="w-full h-full flex flex-col font-sans text-white">
+            <div className="w-full h-full flex flex-col font-sans text-theme-text-primary">
                 {loading ? (
                     <div className="flex justify-center items-center flex-1 py-10">
                         <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
@@ -143,24 +143,24 @@ const Scheduler = ({ embedded = false, goals: externalGoals = null, onGoalCreate
     }
 
     return (
-        <div className="bg-[#000] min-h-screen p-4 sm:p-6 lg:p-8 flex flex-col w-full text-white font-sans overflow-y-auto scrollbar-none relative pb-20">
+        <div className="bg-[#000] min-h-screen p-4 sm:p-6 lg:p-8 flex flex-col w-full text-theme-text-primary font-sans overflow-y-auto scrollbar-none relative pb-20">
             {/* Header / Stage Control Toolbar */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 w-full bg-[#000000] border border-white/[0.06] rounded-2xl p-5 shrink-0 shadow-sm">
                 <div>
-                    <h1 className="text-2xl font-bold font-sans text-white tracking-tight">Goal Scheduler & Analytics</h1>
-                    <p className="text-xs text-zinc-400 font-medium mt-1">Schedule dedicated focus blocks, manage goal lifecycles, and monitor performance.</p>
+                    <h1 className="text-2xl font-bold font-sans text-theme-text-primary tracking-tight">Goal Scheduler & Analytics</h1>
+                    <p className="text-xs text-theme-text-muted font-medium mt-1">Schedule dedicated focus blocks, manage goal lifecycles, and monitor performance.</p>
                 </div>
 
-                <div className="flex items-center gap-1.5 bg-[#121215] border border-white/10 rounded-xl p-1 shrink-0">
+                <div className="flex items-center gap-1.5 bg-[#121215] border border-theme-border-primary/10 rounded-xl p-1 shrink-0">
                     <button
                         onClick={() => setActiveTab('Calendar')}
-                        className={`px-5 py-1.5 rounded-lg text-xs font-bold transition-colors ${activeTab === 'Calendar' ? 'bg-white text-black shadow-sm' : 'text-zinc-400 hover:text-white hover:bg-white/[0.04]'}`}
+                        className={`px-5 py-1.5 rounded-lg text-xs font-bold transition-colors ${activeTab === 'Calendar' ? 'bg-white text-black shadow-sm' : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-white/[0.04]'}`}
                     >
                         Calendar View
                     </button>
                     <button
                         onClick={() => setActiveTab('Analytics')}
-                        className={`px-5 py-1.5 rounded-lg text-xs font-bold transition-colors ${activeTab === 'Analytics' ? 'bg-white text-black shadow-sm' : 'text-zinc-400 hover:text-white hover:bg-white/[0.04]'}`}
+                        className={`px-5 py-1.5 rounded-lg text-xs font-bold transition-colors ${activeTab === 'Analytics' ? 'bg-white text-black shadow-sm' : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-white/[0.04]'}`}
                     >
                         Deep Analysis
                     </button>

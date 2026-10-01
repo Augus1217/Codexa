@@ -54,7 +54,7 @@ const AddedPoints = ({ feild, index, activeInputIndex, setActiveInputIndex, edit
 
                         <button
                             type="button"
-                            className="bg-secondary border border-secondary hover:text-white text-info hover:text-secondary 
+                            className="bg-secondary border border-secondary hover:text-theme-text-primary text-info hover:text-secondary 
                    px-5 py-2.5 rounded-xl flex justify-center items-center gap-2 
                    hover:scale-105 transition-all duration-300 ease-in-out group"
                             onClick={() => {

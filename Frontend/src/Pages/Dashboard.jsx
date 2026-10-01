@@ -97,9 +97,9 @@ const Dashboard = () => {
 
 
     return (
-        <div data-theme="caramellatte" className="h-auto bg-black  p-1  ">
+        <div data-theme="caramellatte" className="h-auto bg-theme-bg-primary  p-1  ">
 
-            <div className="w-full h-full mx-auto flex xl:flex-row flex-col gap-2 bg-black">
+            <div className="w-full h-full mx-auto flex xl:flex-row flex-col gap-2 bg-theme-bg-primary">
 
                 {/* LEFT PROFILE CARD */}
                 <div
@@ -241,7 +241,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
                             <div className="mt-4 flex justify-center items-center gap-1">
 
                                 {/* Play */}
-                                <button className="flex h-9 w-9 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-black transition-all duration-300 hover:scale-105 hover:bg-black/5 active:scale-95">
+                                <button className="flex h-9 w-9 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-black transition-all duration-300 hover:scale-105 hover:bg-theme-bg-primary/5 active:scale-95">
 
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -257,7 +257,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
                                 </button>
 
                                 {/* Pause */}
-                                <button className="flex h-9 w-9 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-black bg-base-100 transition-all duration-300 hover:scale-105 hover:bg-black active:scale-95">
+                                <button className="flex h-9 w-9 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-black bg-base-100 transition-all duration-300 hover:scale-105 hover:bg-theme-bg-primary active:scale-95">
 
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -344,7 +344,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
                                             </span>
                                         </span>
 
-                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-black/20">
+                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-theme-bg-primary/20">
                                             <img className='w-12 h-12 rounded-full' src="https://bluemoji.io/cdn-proxy/646218c67da47160c64a84d5/66b3e58387f7cb984dde9eb7_92.png" alt="" />
 
                                             <div className="flex p-2 justify-between items-center w-full">
@@ -362,7 +362,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
                                             </div>
 
                                         </div>
-                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-black/20">
+                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-theme-bg-primary/20">
                                             <img className='w-12 h-12 rounded-full' src="https://bluemoji.io/cdn-proxy/646218c67da47160c64a84d5/66b3e58387f7cb984dde9eb7_92.png" alt="" />
 
                                             <div className="flex p-2 justify-between items-center w-full">
@@ -380,7 +380,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
                                             </div>
 
                                         </div>
-                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-black/20">
+                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-theme-bg-primary/20">
                                             <img className='w-12 h-12 rounded-full' src="https://bluemoji.io/cdn-proxy/646218c67da47160c64a84d5/66b3e58387f7cb984dde9eb7_92.png" alt="" />
 
                                             <div className="flex p-2 justify-between items-center w-full">
@@ -398,7 +398,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
                                             </div>
 
                                         </div>
-                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-black/20">
+                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-theme-bg-primary/20">
                                             <img className='w-12 h-12 rounded-full' src="https://bluemoji.io/cdn-proxy/646218c67da47160c64a84d5/66b3e58387f7cb984dde9eb7_92.png" alt="" />
 
                                             <div className="flex p-2 justify-between items-center w-full">
@@ -416,7 +416,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
                                             </div>
 
                                         </div>
-                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-black/20">
+                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-theme-bg-primary/20">
                                             <img className='w-12 h-12 rounded-full' src="https://bluemoji.io/cdn-proxy/646218c67da47160c64a84d5/66b3e58387f7cb984dde9eb7_92.png" alt="" />
 
                                             <div className="flex p-2 justify-between items-center w-full">
@@ -451,7 +451,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
                                             </span>
                                         </span>
 
-                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-black/20">
+                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-theme-bg-primary/20">
                                             <img className='w-12 h-12 rounded-full' src="https://bluemoji.io/cdn-proxy/646218c67da47160c64a84d5/66b3e58387f7cb984dde9eb7_92.png" alt="" />
 
                                             <div className="flex p-2 justify-between items-center w-full">
@@ -465,7 +465,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
 
                                         </div>
 
-                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-black/20">
+                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-theme-bg-primary/20">
                                             <img className='w-12 h-12 rounded-full' src="https://bluemoji.io/cdn-proxy/646218c67da47160c64a84d5/66b3e58387f7cb984dde9eb7_92.png" alt="" />
 
                                             <div className="flex p-2 justify-between items-center w-full">
@@ -479,7 +479,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
 
                                         </div>
 
-                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-black/20">
+                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-theme-bg-primary/20">
                                             <img className='w-12 h-12 rounded-full' src="https://bluemoji.io/cdn-proxy/646218c67da47160c64a84d5/66b3e58387f7cb984dde9eb7_92.png" alt="" />
 
                                             <div className="flex p-2 justify-between items-center w-full">
@@ -493,7 +493,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
 
                                         </div>
 
-                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-black/20">
+                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-theme-bg-primary/20">
                                             <img className='w-12 h-12 rounded-full' src="https://bluemoji.io/cdn-proxy/646218c67da47160c64a84d5/66b3e58387f7cb984dde9eb7_92.png" alt="" />
 
                                             <div className="flex p-2 justify-between items-center w-full">
@@ -507,7 +507,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
 
                                         </div>
 
-                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-black/20">
+                                        <div className="w-full mt-2 rounded-xl flex justify-start items-center text-black  bg-theme-bg-primary/20">
                                             <img className='w-12 h-12 rounded-full' src="https://bluemoji.io/cdn-proxy/646218c67da47160c64a84d5/66b3e58387f7cb984dde9eb7_92.png" alt="" />
 
                                             <div className="flex p-2 justify-between items-center w-full">

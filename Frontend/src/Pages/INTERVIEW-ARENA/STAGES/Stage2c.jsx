@@ -31,7 +31,7 @@ const Stage2c = ({ rewrittingData }) => {
                                         href={project.github}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="px-4 py-2 rounded-lg bg-black text-white hover:bg-gray-800 transition"
+                                        className="px-4 py-2 rounded-lg bg-theme-bg-primary text-theme-text-primary hover:bg-gray-800 transition"
                                     >
                                         GitHub
                                     </a>
@@ -42,7 +42,7 @@ const Stage2c = ({ rewrittingData }) => {
                                         href={project.live}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition"
+                                        className="px-4 py-2 rounded-lg bg-blue-600 text-theme-text-primary hover:bg-blue-700 transition"
                                     >
                                         Live Demo
                                     </a>

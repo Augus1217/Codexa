@@ -18,11 +18,11 @@ export default function NotificationEmptyState({ filter }) {
 
     return (
         <div className="py-16 text-center flex flex-col items-center border-t border-white/[0.05]">
-            <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-4">
-                <Inbox size={24} className="text-zinc-500" />
+            <div className="w-12 h-12 rounded-xl bg-theme-border-primary/5 border border-theme-border-primary/10 flex items-center justify-center mb-4">
+                <Inbox size={24} className="text-theme-text-disabled" />
             </div>
-            <h3 className="text-lg font-medium text-white mb-2">{title}</h3>
-            <p className="text-sm text-zinc-500 max-w-sm">
+            <h3 className="text-lg font-medium text-theme-text-primary mb-2">{title}</h3>
+            <p className="text-sm text-theme-text-disabled max-w-sm">
                 {message}
             </p>
         </div>

@@ -7,23 +7,23 @@ const GoalsThirdHeader = ({ count, viewMode = 'grid', setViewMode }) => {
             <div className='flex items-center justify-between sm:justify-start gap-3'>
                 <div className='flex items-center gap-2.5'>
                     <span className='w-2.5 h-2.5 rounded-full bg-white animate-pulse'></span>
-                    <span className='text-base sm:text-lg font-poppins font-bold text-white tracking-wide flex items-center gap-2'>
+                    <span className='text-base sm:text-lg font-poppins font-bold text-theme-text-primary tracking-wide flex items-center gap-2'>
                         Active Goals
                     </span>
                 </div>
-                <span className='bg-[#212121] text-white border border-zinc-700/60 font-mono text-xs font-bold px-3 py-1 rounded-full'>
+                <span className='bg-[#212121] text-theme-text-primary border border-theme-border-subtle/60 font-mono text-xs font-bold px-3 py-1 rounded-full'>
                     {count} Total
                 </span>
             </div>
 
             {/* View Mode Toggle Switcher */}
-            <div className='flex items-center gap-1 bg-black border border-[#212121] p-1 rounded-xl w-full sm:w-auto'>
+            <div className='flex items-center gap-1 bg-theme-bg-primary border border-[#212121] p-1 rounded-xl w-full sm:w-auto'>
                 <button
                     onClick={() => setViewMode && setViewMode('grid')}
                     className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3 sm:px-4 py-1.5 rounded-lg text-xs font-poppins font-medium transition-all duration-200 ${
                         viewMode === 'grid'
                             ? 'bg-white text-black font-bold shadow-sm'
-                            : 'text-zinc-400 hover:text-white hover:bg-[#212121]'
+                            : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-[#212121]'
                     }`}
                 >
                     <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
@@ -34,7 +34,7 @@ const GoalsThirdHeader = ({ count, viewMode = 'grid', setViewMode }) => {
                     className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3 sm:px-4 py-1.5 rounded-lg text-xs font-poppins font-medium transition-all duration-200 ${
                         viewMode === 'list'
                             ? 'bg-white text-black font-bold shadow-sm'
-                            : 'text-zinc-400 hover:text-white hover:bg-[#212121]'
+                            : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-[#212121]'
                     }`}
                 >
                     <List className="w-3.5 h-3.5 shrink-0" />

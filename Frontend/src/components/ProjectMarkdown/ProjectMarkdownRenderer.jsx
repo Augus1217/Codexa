@@ -31,12 +31,12 @@ const CodeBlock = ({ inline, className, children, ...props }) => {
         <div className="custom-code-block-container">
             {/* Header */}
             <div className="custom-code-block-header">
-                <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-theme-text-muted uppercase tracking-wider">
                     {language || 'Code'}
                 </span>
                 <button
                     onClick={handleCopy}
-                    className="flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-white transition-colors px-2 py-1 rounded hover:bg-white/[0.05]"
+                    className="flex items-center gap-1.5 text-xs font-medium text-theme-text-muted hover:text-theme-text-primary transition-colors px-2 py-1 rounded hover:bg-white/[0.05]"
                 >
                     {copied ? (
                         <>

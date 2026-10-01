@@ -184,7 +184,7 @@ const ForwardTab = ({ setForwardTabOpen }) => {
 
         <div
             onClick={() => setForwardTabOpen(false)}
-            className="absolute inset-0 z-30 bg-black/40 flex items-center justify-center"
+            className="absolute inset-0 z-30 bg-theme-bg-primary/40 flex items-center justify-center"
         >
             <div
                 onClick={(e) => e.stopPropagation()}
@@ -219,11 +219,11 @@ const ForwardTab = ({ setForwardTabOpen }) => {
                                     }}
                                     key={index}
 
-                                    className={`hover:bg-white/20 transistion-all duration-300 group text-white h-auto w-full  cursor-pointer  rounded-2xl my-2 flex items-center gap-2 p-1.5`}>
+                                    className={`hover:bg-white/20 transistion-all duration-300 group text-theme-text-primary h-auto w-full  cursor-pointer  rounded-2xl my-2 flex items-center gap-2 p-1.5`}>
 
 
                                     <div className='w-full flex items-center gap-1 h-full bg-transparent rounded-2xl'>
-                                        <div className="w-[60px] h-[60px] rounded-xl bg-black flex items-center  justify-center overflow-hidden shrink-0">
+                                        <div className="w-[60px] h-[60px] rounded-xl bg-theme-bg-primary flex items-center  justify-center overflow-hidden shrink-0">
 
 
                                             <>

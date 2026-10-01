@@ -237,7 +237,7 @@ ${jd.compensationSignals?.note ?? ""}
     return (
         <>
             <ToastContainer toasts={toasts} removeToast={removeToast} />
-            <div className="fixed inset-0 bg-black/60 z-[40] flex items-center justify-center">
+            <div className="fixed inset-0 bg-theme-bg-primary/60 z-[40] flex items-center justify-center">
                 <div
                     className="
     relative
@@ -331,8 +331,8 @@ transition-all
 border
 
 ${jd.BroadRole === subRole
-                                                        ? "bg-[#fff] text-white border-[#fff]"
-                                                        : "bg-black text-white border-black hover:bg-[#fff] hover:text-black"
+                                                        ? "bg-[#fff] text-theme-text-primary border-[#fff]"
+                                                        : "bg-theme-bg-primary text-theme-text-primary border-black hover:bg-[#fff] hover:text-black"
                                                     }
 `}
                                             >
@@ -501,7 +501,7 @@ transition
 
                                     {/* Selected Details */}
 
-                                    <div className="rounded-xl bg-black/10 p-4 border border-[#fff]/20">
+                                    <div className="rounded-xl bg-theme-bg-primary/10 p-4 border border-[#fff]/20">
                                         <div className="flex flex-col gap-2">
 
                                             <div>
@@ -555,7 +555,7 @@ transition
           py-3
           rounded-xl
           bg-[#000]
-          text-white
+          text-theme-text-primary
           font-semibold
           disabled:opacity-50
         "

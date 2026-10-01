@@ -19,7 +19,7 @@ const AboutHero = () => {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="text-[11px] font-mono tracking-[0.3em] text-zinc-500 uppercase mb-8"
+        className="text-[11px] font-mono tracking-[0.3em] text-theme-text-disabled uppercase mb-8"
       >
         THE STORY OF CODESARTHI
       </motion.div>
@@ -29,7 +29,7 @@ const AboutHero = () => {
         initial={{ opacity: 0, y: 25 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.15 }}
-        className="text-5xl sm:text-7xl lg:text-8xl font-black text-white tracking-tight leading-[1.02] max-w-5xl mb-8"
+        className="text-5xl sm:text-7xl lg:text-8xl font-black text-theme-text-primary tracking-tight leading-[1.02] max-w-5xl mb-8"
       >
         The CodeSarthi <br />
         <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-zinc-500">
@@ -42,7 +42,7 @@ const AboutHero = () => {
         initial={{ opacity: 0, y: 25 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.3 }}
-        className="text-xl sm:text-2xl lg:text-3xl font-medium text-zinc-300 max-w-3xl leading-relaxed mb-6"
+        className="text-xl sm:text-2xl lg:text-3xl font-medium text-theme-text-secondary max-w-3xl leading-relaxed mb-6"
       >
         What if your project management could actually <span className="text-cyan-300 font-semibold">understand your code</span>?
       </motion.p>
@@ -52,7 +52,7 @@ const AboutHero = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.45 }}
-        className="text-sm sm:text-base text-zinc-500 max-w-2xl leading-relaxed mb-16"
+        className="text-sm sm:text-base text-theme-text-disabled max-w-2xl leading-relaxed mb-16"
       >
         CodeSarthi started with a simple question: how do you know what a development team is actually building—not just what their project board says they are building?
       </motion.p>
@@ -65,13 +65,13 @@ const AboutHero = () => {
         className="w-full max-w-2xl flex flex-col items-center select-none"
       >
         {/* Constellation Nodes */}
-        <div className="flex items-center justify-between w-full max-w-md px-4 font-mono text-[11px] text-zinc-500 tracking-wider">
-          <span className="text-zinc-300 font-bold">PROJECT</span>
-          <span className="text-zinc-500">───●───</span>
-          <span className="text-zinc-300 font-bold">ISSUE</span>
-          <span className="text-zinc-500">───●───</span>
+        <div className="flex items-center justify-between w-full max-w-md px-4 font-mono text-[11px] text-theme-text-disabled tracking-wider">
+          <span className="text-theme-text-secondary font-bold">PROJECT</span>
+          <span className="text-theme-text-disabled">───●───</span>
+          <span className="text-theme-text-secondary font-bold">ISSUE</span>
+          <span className="text-theme-text-disabled">───●───</span>
           <span className="text-cyan-400 font-bold">GIT COMMIT</span>
-          <span className="text-zinc-500">───●───</span>
+          <span className="text-theme-text-disabled">───●───</span>
           <span className="text-emerald-400 font-bold">GROUND TRUTH</span>
         </div>
 

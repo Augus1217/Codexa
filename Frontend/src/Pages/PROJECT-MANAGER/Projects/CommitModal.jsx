@@ -59,7 +59,7 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="absolute inset-0 bg-black/80 backdrop-blur-md"
+                className="absolute inset-0 bg-theme-bg-primary/80 backdrop-blur-md"
                 onClick={onClose}
             />
 
@@ -74,11 +74,11 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                 {/* Header */}
                 <div className="flex items-center justify-between px-4 md:px-6 py-5 border-b border-white/[0.06] bg-[#050505]">
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-zinc-400">
+                        <div className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-theme-text-muted">
                             <GitCommit className="w-5 h-5" />
                         </div>
                         <div>
-                            <h2 className="text-sm font-bold text-white tracking-tight leading-tight flex items-center gap-2">
+                            <h2 className="text-sm font-bold text-theme-text-primary tracking-tight leading-tight flex items-center gap-2">
                                 Commit Details
                                 {details?.commit?.verification?.verified && (
                                     <span className="flex items-center gap-1 text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 rounded-full">
@@ -87,14 +87,14 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                                     </span>
                                 )}
                             </h2>
-                            <p className="text-xs text-zinc-500 font-mono mt-0.5">
+                            <p className="text-xs text-theme-text-disabled font-mono mt-0.5">
                                 {commit.sha}
                             </p>
                         </div>
                     </div>
                     <button 
                         onClick={onClose}
-                        className="p-2 rounded-xl text-zinc-500 hover:text-white hover:bg-white/[0.05] transition-colors"
+                        className="p-2 rounded-xl text-theme-text-disabled hover:text-theme-text-primary hover:bg-white/[0.05] transition-colors"
                     >
                         <X className="w-5 h-5" />
                     </button>
@@ -119,8 +119,8 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                     ) : error ? (
                         <div className="flex flex-col items-center justify-center py-12 text-center">
                             <AlertCircle className="w-10 h-10 text-zinc-600 mb-4" />
-                            <h4 className="text-base font-semibold text-zinc-300 mb-2">Error loading details</h4>
-                            <p className="text-sm text-zinc-500 max-w-sm">{error}</p>
+                            <h4 className="text-base font-semibold text-theme-text-secondary mb-2">Error loading details</h4>
+                            <p className="text-sm text-theme-text-disabled max-w-sm">{error}</p>
                         </div>
                     ) : details ? (
                         <>
@@ -142,17 +142,17 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                                         />
                                     ) : (
                                         <div className="w-10 h-10 rounded-full bg-white/[0.05] border border-white/[0.1] flex items-center justify-center">
-                                            <span className="text-sm font-bold text-zinc-400">
+                                            <span className="text-sm font-bold text-theme-text-muted">
                                                 {(details.author?.login || details.commit.author.name || 'D')[0].toUpperCase()}
                                             </span>
                                         </div>
                                     )}
                                     <div>
-                                        <div className="text-sm font-bold text-white flex items-center gap-2">
+                                        <div className="text-sm font-bold text-theme-text-primary flex items-center gap-2">
                                             {details.commit.author.name}
-                                            <span className="text-zinc-500 font-normal">@{details.author?.login || 'developer'}</span>
+                                            <span className="text-theme-text-disabled font-normal">@{details.author?.login || 'developer'}</span>
                                         </div>
-                                        <div className="text-xs text-zinc-500">
+                                        <div className="text-xs text-theme-text-disabled">
                                             Committed on {formatTime(details.commit.author.date)}
                                         </div>
                                     </div>
@@ -161,20 +161,20 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                                     href={`https://github.com/${repository.owner}/${repository.name}/commit/${details.sha}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center justify-center gap-2 px-4 py-2 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-zinc-300 hover:text-white font-semibold rounded-xl text-xs transition-colors shrink-0"
+                                    className="flex items-center justify-center gap-2 px-4 py-2 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-theme-text-secondary hover:text-theme-text-primary font-semibold rounded-xl text-xs transition-colors shrink-0"
                                 >
                                     <Github className="w-4 h-4" />
                                     View on GitHub
-                                    <ExternalLink className="w-3 h-3 ml-1 text-zinc-500" />
+                                    <ExternalLink className="w-3 h-3 ml-1 text-theme-text-disabled" />
                                 </a>
                             </div>
 
                             {/* Stats */}
                             <div className="space-y-4">
                                 <div className="flex items-center justify-between">
-                                    <h4 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
+                                    <h4 className="text-sm font-bold text-theme-text-primary tracking-tight flex items-center gap-2">
                                         Changed Files
-                                        <span className="text-[10px] font-mono bg-white/[0.08] px-2 py-0.5 rounded-full text-zinc-300">
+                                        <span className="text-[10px] font-mono bg-white/[0.08] px-2 py-0.5 rounded-full text-theme-text-secondary">
                                             {details.files?.length || 0}
                                         </span>
                                     </h4>
@@ -205,8 +205,8 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                                         {details.files.map((file, idx) => (
                                             <div key={idx} className="flex items-center justify-between gap-4 p-3 hover:bg-white/[0.02] transition-colors">
                                                 <div className="flex items-center gap-3 min-w-0">
-                                                    <File className="w-4 h-4 text-zinc-500 shrink-0" />
-                                                    <span className="text-sm text-zinc-300 truncate font-mono">
+                                                    <File className="w-4 h-4 text-theme-text-disabled shrink-0" />
+                                                    <span className="text-sm text-theme-text-secondary truncate font-mono">
                                                         {file.filename}
                                                     </span>
                                                 </div>
@@ -220,7 +220,7 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                                         ))}
                                     </div>
                                 ) : details.hasFullDiff && (
-                                    <div className="text-center py-4 md:py-8 text-zinc-500 text-sm">
+                                    <div className="text-center py-4 md:py-8 text-theme-text-disabled text-sm">
                                         No file change details available.
                                     </div>
                                 )}

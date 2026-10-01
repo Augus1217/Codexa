@@ -13,6 +13,31 @@ module.exports = {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        
+        // Semantic Theme Colors
+        theme: {
+          bg: {
+            primary: "hsl(var(--bg-primary))",
+            secondary: "hsl(var(--bg-secondary))",
+            tertiary: "hsl(var(--bg-tertiary))",
+            elevated: "hsl(var(--bg-elevated))",
+            overlay: "hsl(var(--bg-overlay))",
+          },
+          text: {
+            primary: "hsl(var(--text-primary))",
+            secondary: "hsl(var(--text-secondary))",
+            muted: "hsl(var(--text-muted))",
+            disabled: "hsl(var(--text-disabled))",
+          },
+          border: {
+            primary: "hsl(var(--border-primary))",
+            subtle: "hsl(var(--border-subtle))",
+          },
+          accent: {
+            blue: "hsl(var(--accent-blue))",
+            red: "hsl(var(--accent-red))",
+          }
+        },
 
         blue: {
           50: "#DFDFF0",

@@ -174,7 +174,7 @@ const EmojiTab = ({ setText, replyHandeler }) => {
             </div>
 
             <div className="overflow-y-auto scrollbar-none ">
-                <span className="text-md text-white/80 font-poppins ml-2"> {emojiFeild.name}</span>
+                <span className="text-md text-theme-text-primary/80 font-poppins ml-2"> {emojiFeild.name}</span>
                 <div className="grid grid-cols-8 h-[300px] flex items-center justify-center gap-3 pt-3 relative z-30">
 
                     {emojiFeild.set.map((emoji, index) => (

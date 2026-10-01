@@ -150,14 +150,14 @@ const Toast = ({ id: propId, type = "error", title = "Error", message, onClose }
                 rotateY: isActive && !prefersReducedMotion ? springRotateY : 0,
                 transformPerspective: 1000
             }}
-            className="flex items-start gap-3 w-[calc(100vw-48px)] min-w-[300px] max-w-[400px] p-4 bg-[#0a0a0a] border border-white/10 rounded-xl shadow-[0_20px_40px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl text-left"
+            className="flex items-start gap-3 w-[calc(100vw-48px)] min-w-[300px] max-w-[400px] p-4 bg-[#0a0a0a] border border-theme-border-primary/10 rounded-xl shadow-[0_20px_40px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl text-left"
         >
             <div className={`mt-0.5 flex-shrink-0 ${theme.iconColor}`}>
                 <Icon size={18} strokeWidth={2.5} />
             </div>
 
             <div className="flex-1 flex flex-col gap-1 pr-4 pt-0.5">
-                <h3 className="font-medium text-[14px] text-white leading-tight tracking-tight">
+                <h3 className="font-medium text-[14px] text-theme-text-primary leading-tight tracking-tight">
                     {title}
                 </h3>
                 {message && (
@@ -172,7 +172,7 @@ const Toast = ({ id: propId, type = "error", title = "Error", message, onClose }
                     e.stopPropagation();
                     onClose();
                 }}
-                className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors"
+                className="absolute top-4 right-4 text-gray-500 hover:text-theme-text-primary transition-colors"
                 aria-label="Close notification"
             >
                 <X size={16} strokeWidth={2.5} />

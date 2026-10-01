@@ -132,7 +132,7 @@ const EvidenceSubmissionSection = ({
                 );
             default:
                 return (
-                    <span className="text-zinc-400 bg-white/5 border border-white/10 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider">
+                    <span className="text-theme-text-muted bg-theme-border-primary/5 border border-theme-border-primary/10 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider">
                         {status || 'Unknown'}
                     </span>
                 );
@@ -141,19 +141,19 @@ const EvidenceSubmissionSection = ({
 
     return (
         <div className="mt-12">
-            <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-4 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-zinc-400" />
+            <h3 className="text-xs font-semibold text-theme-text-muted uppercase tracking-wider mb-4 flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-theme-text-muted" />
                 <span>Engineering Evidence</span>
             </h3>
             
             <div className="bg-[#000000] border border-white/[0.05] rounded-xl p-6">
                 {submissions.length === 0 ? (
                     <div className="text-center py-6">
-                        <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-3 text-zinc-400">
+                        <div className="w-12 h-12 rounded-full bg-theme-border-primary/5 border border-theme-border-primary/10 flex items-center justify-center mx-auto mb-3 text-theme-text-muted">
                             <FolderGit2 className="w-6 h-6" />
                         </div>
-                        <h4 className="text-white font-bold mb-1">Claim your implementation</h4>
-                        <p className="text-sm text-zinc-400 max-w-md mx-auto mb-5">
+                        <h4 className="text-theme-text-primary font-bold mb-1">Claim your implementation</h4>
+                        <p className="text-sm text-theme-text-muted max-w-md mx-auto mb-5">
                             Select the Git changes that represent your solution. 
                             CodeSarthi will verify them against the active contract.
                         </p>
@@ -163,8 +163,8 @@ const EvidenceSubmissionSection = ({
                                 isReadyToSubmit
                                     ? "bg-white hover:bg-zinc-200 text-black active:scale-95 cursor-pointer"
                                     : !hasActiveContract 
-                                        ? "bg-white/10 hover:bg-white/20 text-white cursor-pointer"
-                                        : "bg-white/10 text-zinc-500 cursor-not-allowed shadow-none"
+                                        ? "bg-white/10 hover:bg-white/20 text-theme-text-primary cursor-pointer"
+                                        : "bg-white/10 text-theme-text-disabled cursor-not-allowed shadow-none"
                             }`}
                         >
                             {!hasActiveContract 
@@ -178,14 +178,14 @@ const EvidenceSubmissionSection = ({
                     <div>
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-white/[0.06] pb-4">
                             <div>
-                                <h4 className="text-sm font-bold text-white">Truth Ledger & Verification History</h4>
-                                <p className="text-xs text-zinc-400 mt-0.5">
+                                <h4 className="text-sm font-bold text-theme-text-primary">Truth Ledger & Verification History</h4>
+                                <p className="text-xs text-theme-text-muted mt-0.5">
                                     Immutable historical claims evaluated against contract specifications
                                 </p>
                             </div>
                             <button 
                                 onClick={handleOpenSubmit}
-                                className="bg-white/10 hover:bg-white text-white hover:text-black font-bold px-4 py-2 rounded-xl text-xs transition-all border border-white/20 active:scale-95 cursor-pointer shrink-0 w-full sm:w-auto"
+                                className="bg-white/10 hover:bg-white text-theme-text-primary hover:text-black font-bold px-4 py-2 rounded-xl text-xs transition-all border border-white/20 active:scale-95 cursor-pointer shrink-0 w-full sm:w-auto"
                             >
                                 Submit Additional Evidence
                             </button>
@@ -203,11 +203,11 @@ const EvidenceSubmissionSection = ({
                                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                             <div className="flex items-center gap-3 flex-wrap">
                                                 {getStatusDisplay(sub.status)}
-                                                <span className="text-xs text-zinc-400 font-mono font-bold bg-white/5 px-2 py-0.5 rounded">
+                                                <span className="text-xs text-theme-text-muted font-mono font-bold bg-theme-border-primary/5 px-2 py-0.5 rounded">
                                                     Contract v{sub.contractVersion}
                                                 </span>
                                                 {summary.totalCheckpoints > 0 && (
-                                                    <span className="text-xs font-mono font-bold text-white bg-white/5 border border-white/10 px-2 py-0.5 rounded">
+                                                    <span className="text-xs font-mono font-bold text-theme-text-primary bg-theme-border-primary/5 border border-theme-border-primary/10 px-2 py-0.5 rounded">
                                                         {summary.verifiedCount} / {summary.totalCheckpoints} Checkpoints Verified
                                                     </span>
                                                 )}
@@ -226,11 +226,11 @@ const EvidenceSubmissionSection = ({
 
                                         {/* Summary Narrative or Note */}
                                         {summary.summary ? (
-                                            <p className="text-xs text-zinc-300 leading-relaxed bg-white/[0.02] p-2.5 rounded-lg border border-white/[0.04]">
+                                            <p className="text-xs text-theme-text-secondary leading-relaxed bg-white/[0.02] p-2.5 rounded-lg border border-white/[0.04]">
                                                 {summary.summary}
                                             </p>
                                         ) : sub.notes ? (
-                                            <p className="text-xs text-zinc-400 italic">
+                                            <p className="text-xs text-theme-text-muted italic">
                                                 "{sub.notes}"
                                             </p>
                                         ) : null}
@@ -238,22 +238,22 @@ const EvidenceSubmissionSection = ({
                                         {/* Artifact Commits list */}
                                         <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-white/[0.03]">
                                             <div className="flex flex-wrap items-center gap-2">
-                                                <span className="text-[11px] text-zinc-500 font-semibold">Commits:</span>
+                                                <span className="text-[11px] text-theme-text-disabled font-semibold">Commits:</span>
                                                 {(sub.artifacts || []).map((art, aIdx) => (
                                                     <button
                                                         key={aIdx}
                                                         onClick={() => setDiffCommitSha(art.sha)}
-                                                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white transition-colors"
+                                                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-theme-border-primary/5 hover:bg-white/10 border border-theme-border-primary/10 text-theme-text-secondary hover:text-theme-text-primary transition-colors"
                                                         title="Inspect full commit diff"
                                                     >
-                                                        <GitCommit className="w-3.5 h-3.5 text-zinc-400" />
+                                                        <GitCommit className="w-3.5 h-3.5 text-theme-text-muted" />
                                                         <span>{art.sha.substring(0, 7)}</span>
-                                                        <ExternalLink className="w-2.5 h-2.5 text-zinc-500" />
+                                                        <ExternalLink className="w-2.5 h-2.5 text-theme-text-disabled" />
                                                     </button>
                                                 ))}
                                             </div>
 
-                                            <div className="text-right text-[11px] text-zinc-500 flex items-center gap-2">
+                                            <div className="text-right text-[11px] text-theme-text-disabled flex items-center gap-2">
                                                 <span>{sub.submittedBy?.firstName} {sub.submittedBy?.lastName}</span>
                                                 <span>•</span>
                                                 <span>{new Date(sub.createdAt).toLocaleString()}</span>
@@ -266,7 +266,7 @@ const EvidenceSubmissionSection = ({
                             {submissions.length > 3 && (
                                 <button 
                                     onClick={() => setIsLedgerModalOpen(true)}
-                                    className="w-full mt-4 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-bold text-zinc-300 hover:text-white transition-all flex items-center justify-center gap-2"
+                                    className="w-full mt-4 py-3 bg-theme-border-primary/5 hover:bg-white/10 border border-theme-border-primary/10 rounded-xl text-xs font-bold text-theme-text-secondary hover:text-theme-text-primary transition-all flex items-center justify-center gap-2"
                                 >
                                     <Layers className="w-4 h-4" />
                                     <span>Read More History ({submissions.length - 3} older records)</span>
@@ -317,21 +317,21 @@ const EvidenceSubmissionSection = ({
 
             {/* Missing Verification Contract Modal */}
             {showMissingContractModal && (
-                <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 font-sans" onClick={() => setShowMissingContractModal(false)}>
+                <div className="fixed inset-0 z-[120] flex items-center justify-center bg-theme-bg-primary/70 backdrop-blur-sm p-4 font-sans" onClick={() => setShowMissingContractModal(false)}>
                     <div className="bg-[#09090b] border border-white/[0.1] w-full max-w-md rounded-2xl shadow-2xl p-6 space-y-4" onClick={e => e.stopPropagation()}>
                         <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
                             <AlertTriangle className="w-6 h-6" />
                         </div>
                         <div>
-                            <h3 className="text-base font-bold text-white mb-1">Verification Contract Required</h3>
-                            <p className="text-xs text-zinc-400 leading-relaxed">
+                            <h3 className="text-base font-bold text-theme-text-primary mb-1">Verification Contract Required</h3>
+                            <p className="text-xs text-theme-text-muted leading-relaxed">
                                 This issue does not have an active contract. CodeSarthi needs a formal definition of what "done" means before it can verify your submitted code.
                             </p>
                         </div>
                         <div className="flex items-center justify-end gap-2.5 pt-2">
                             <button
                                 onClick={() => setShowMissingContractModal(false)}
-                                className="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
+                                className="px-4 py-2 rounded-xl text-xs font-semibold text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5 transition-colors"
                             >
                                 Cancel
                             </button>
@@ -360,16 +360,16 @@ const EvidenceSubmissionSection = ({
 
             {/* Truth Ledger History Modal */}
             {isLedgerModalOpen && (
-                <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 font-sans" onClick={() => setIsLedgerModalOpen(false)}>
+                <div className="fixed inset-0 z-[110] flex items-center justify-center bg-theme-bg-primary/70 backdrop-blur-sm p-4 font-sans" onClick={() => setIsLedgerModalOpen(false)}>
                     <div className="bg-[#09090b] border border-white/[0.1] w-full max-w-3xl rounded-2xl shadow-2xl p-6 flex flex-col max-h-[85vh]" onClick={e => e.stopPropagation()}>
                         <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/5 shrink-0">
                             <div>
-                                <h3 className="text-lg font-bold text-white tracking-tight">Full Truth Ledger History</h3>
-                                <p className="text-xs text-zinc-400 mt-1">Immutable historical claims for this issue</p>
+                                <h3 className="text-lg font-bold text-theme-text-primary tracking-tight">Full Truth Ledger History</h3>
+                                <p className="text-xs text-theme-text-muted mt-1">Immutable historical claims for this issue</p>
                             </div>
                             <button 
                                 onClick={() => setIsLedgerModalOpen(false)}
-                                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+                                className="w-8 h-8 rounded-full bg-theme-border-primary/5 hover:bg-white/10 flex items-center justify-center text-theme-text-muted hover:text-theme-text-primary transition-colors"
                             >
                                 <X className="w-4 h-4" />
                             </button>
@@ -386,11 +386,11 @@ const EvidenceSubmissionSection = ({
                                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                             <div className="flex items-center gap-3 flex-wrap">
                                                 {getStatusDisplay(sub.status)}
-                                                <span className="text-xs text-zinc-400 font-mono font-bold bg-white/5 px-2 py-0.5 rounded">
+                                                <span className="text-xs text-theme-text-muted font-mono font-bold bg-theme-border-primary/5 px-2 py-0.5 rounded">
                                                     Contract v{sub.contractVersion}
                                                 </span>
                                                 {summary.totalCheckpoints > 0 && (
-                                                    <span className="text-xs font-mono font-bold text-white bg-white/5 border border-white/10 px-2 py-0.5 rounded">
+                                                    <span className="text-xs font-mono font-bold text-theme-text-primary bg-theme-border-primary/5 border border-theme-border-primary/10 px-2 py-0.5 rounded">
                                                         {summary.verifiedCount} / {summary.totalCheckpoints} Checkpoints Verified
                                                     </span>
                                                 )}
@@ -408,18 +408,18 @@ const EvidenceSubmissionSection = ({
                                         </div>
 
                                         {summary.summary ? (
-                                            <p className="text-xs text-zinc-300 leading-relaxed bg-white/[0.02] p-2.5 rounded-lg border border-white/[0.04]">
+                                            <p className="text-xs text-theme-text-secondary leading-relaxed bg-white/[0.02] p-2.5 rounded-lg border border-white/[0.04]">
                                                 {summary.summary}
                                             </p>
                                         ) : sub.notes ? (
-                                            <p className="text-xs text-zinc-400 italic">
+                                            <p className="text-xs text-theme-text-muted italic">
                                                 "{sub.notes}"
                                             </p>
                                         ) : null}
 
                                         <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-white/[0.03]">
                                             <div className="flex flex-wrap items-center gap-2">
-                                                <span className="text-[11px] text-zinc-500 font-semibold">Commits:</span>
+                                                <span className="text-[11px] text-theme-text-disabled font-semibold">Commits:</span>
                                                 {(sub.artifacts || []).map((art, aIdx) => (
                                                     <button
                                                         key={aIdx}
@@ -427,16 +427,16 @@ const EvidenceSubmissionSection = ({
                                                             setIsLedgerModalOpen(false);
                                                             setDiffCommitSha(art.sha);
                                                         }}
-                                                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white transition-colors"
+                                                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-theme-border-primary/5 hover:bg-white/10 border border-theme-border-primary/10 text-theme-text-secondary hover:text-theme-text-primary transition-colors"
                                                     >
-                                                        <GitCommit className="w-3.5 h-3.5 text-zinc-400" />
+                                                        <GitCommit className="w-3.5 h-3.5 text-theme-text-muted" />
                                                         <span>{art.sha.substring(0, 7)}</span>
-                                                        <ExternalLink className="w-2.5 h-2.5 text-zinc-500" />
+                                                        <ExternalLink className="w-2.5 h-2.5 text-theme-text-disabled" />
                                                     </button>
                                                 ))}
                                             </div>
 
-                                            <div className="text-right text-[11px] text-zinc-500 flex items-center gap-2">
+                                            <div className="text-right text-[11px] text-theme-text-disabled flex items-center gap-2">
                                                 <span>{sub.submittedBy?.firstName} {sub.submittedBy?.lastName}</span>
                                                 <span>•</span>
                                                 <span>{new Date(sub.createdAt).toLocaleString()}</span>

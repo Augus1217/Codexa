@@ -49,7 +49,7 @@ const CustomDropdown = ({ options, value, onChange, placeholder = "Select...", m
                                     onChange(opt.value);
                                     setIsOpen(false);
                                 }}
-                                className={`px-4 py-2.5 cursor-pointer text-sm font-semibold transition-colors ${String(value) === String(opt.value) ? 'bg-white/[0.08] text-white' : 'text-zinc-400 hover:bg-white/[0.04] hover:text-white'}`}
+                                className={`px-4 py-2.5 cursor-pointer text-sm font-semibold transition-colors ${String(value) === String(opt.value) ? 'bg-white/[0.08] text-theme-text-primary' : 'text-theme-text-muted hover:bg-white/[0.04] hover:text-theme-text-primary'}`}
                             >
                                 {opt.label}
                             </div>
@@ -90,16 +90,16 @@ const CustomTimeTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
         return (
             <div className="bg-[#0a0a0a] rounded-xl p-3.5 shadow-2xl text-xs font-mono">
-                <p className="text-white mb-2 pb-1 font-sans font-bold">{label}</p>
+                <p className="text-theme-text-primary mb-2 pb-1 font-sans font-bold">{label}</p>
                 {payload.map((entry, idx) => {
                     const formatted = entry.payload?.formattedTime || formatTimeFromSeconds((entry.value || 0) * 3600);
                     return (
                         <div key={idx} className="flex items-center justify-between gap-4 py-0.5">
-                            <span className="flex items-center gap-1.5 text-white font-sans">
+                            <span className="flex items-center gap-1.5 text-theme-text-primary font-sans">
                                 <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: entry.color || entry.fill }} />
                                 {entry.name}:
                             </span>
-                            <span className="font-extrabold text-white">{formatted}</span>
+                            <span className="font-extrabold text-theme-text-primary">{formatted}</span>
                         </div>
                     );
                 })}
@@ -113,14 +113,14 @@ const CustomCountTooltip = ({ active, payload, label, valueSuffix = '' }) => {
     if (active && payload && payload.length) {
         return (
             <div className="bg-[#0a0a0a] rounded-xl p-3.5 shadow-2xl text-xs font-mono">
-                {label && <p className="text-white mb-2 pb-1 font-sans font-bold">{label}</p>}
+                {label && <p className="text-theme-text-primary mb-2 pb-1 font-sans font-bold">{label}</p>}
                 {payload.map((entry, idx) => (
                     <div key={idx} className="flex items-center justify-between gap-4 py-0.5">
-                        <span className="flex items-center gap-1.5 text-white font-sans">
+                        <span className="flex items-center gap-1.5 text-theme-text-primary font-sans">
                             <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: entry.color || entry.fill || entry.payload.fill }} />
                             {entry.name || entry.payload.name}:
                         </span>
-                        <span className="font-extrabold text-white">
+                        <span className="font-extrabold text-theme-text-primary">
                             {entry.value}{valueSuffix}
                             {entry.payload.completed !== undefined && ` (${entry.payload.completed}/${entry.payload.totalAssigned})`}
                         </span>
@@ -134,11 +134,11 @@ const CustomCountTooltip = ({ active, payload, label, valueSuffix = '' }) => {
 
 // Reusable empty state wrapper
 const ChartEmptyState = ({ message = "No analytics data available for this period" }) => (
-    <div className="w-full h-full flex flex-col items-center justify-center min-h-[220px] bg-[#0a0a0a] border border-white/10 rounded-xl p-4 md:p-6 text-center">
+    <div className="w-full h-full flex flex-col items-center justify-center min-h-[220px] bg-[#0a0a0a] border border-theme-border-primary/10 rounded-xl p-4 md:p-6 text-center">
         <svg className="w-8 h-8 text-zinc-600 mb-2 stroke-current" fill="none" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
-        <span className="text-xs text-zinc-400 font-medium">{message}</span>
+        <span className="text-xs text-theme-text-muted font-medium">{message}</span>
     </div>
 );
 
@@ -148,19 +148,19 @@ const ChartCard = ({ title, category, snapshot = false, children, extraHeader, i
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, delay: index * 0.05 }}
-        className="bg-[#0a0a0a] border border-white/10 hover:border-white/20 rounded-2xl p-4 md:p-6 shadow-2xl flex flex-col h-full relative overflow-hidden transition-colors"
+        className="bg-[#0a0a0a] border border-theme-border-primary/10 hover:border-white/20 rounded-2xl p-4 md:p-6 shadow-2xl flex flex-col h-full relative overflow-hidden transition-colors"
     >
         <div className="flex items-start justify-between gap-2 mb-5 pb-2">
             <div>
                 <div className="flex items-center gap-2">
-                    <span className="text-[10px] uppercase tracking-widest font-extrabold text-zinc-400 font-mono">{category}</span>
+                    <span className="text-[10px] uppercase tracking-widest font-extrabold text-theme-text-muted font-mono">{category}</span>
                     {snapshot && (
-                        <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-black text-zinc-300 font-sans uppercase tracking-wider shadow-inner" title="Based on current workspace state; ignores historical date filters">
+                        <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-theme-bg-primary text-theme-text-secondary font-sans uppercase tracking-wider shadow-inner" title="Based on current workspace state; ignores historical date filters">
                             Current Snapshot
                         </span>
                     )}
                 </div>
-                <h3 className="text-base font-bold text-white mt-1 tracking-tight">{title}</h3>
+                <h3 className="text-base font-bold text-theme-text-primary mt-1 tracking-tight">{title}</h3>
             </div>
             {extraHeader && <div>{extraHeader}</div>}
         </div>
@@ -388,7 +388,7 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
                 value: totalIssues,
                 subText: `${projectId ? "Project scoped" : "Across team projects"}`,
                 icon: <svg className="w-5 h-5 text-[#534AB7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>,
-                color: "from-white/5 to-transparent border-white/10"
+                color: "from-white/5 to-transparent border-theme-border-primary/10"
             },
             {
                 label: "Issues Completed",
@@ -403,16 +403,16 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
     // --- INITIAL LOADING SKELETON ---
     if (loading) {
         return (
-            <div className="w-full min-h-[600px] p-4 md:p-6 bg-black text-white space-y-6 animate-pulse">
-                <div className="h-16 bg-[#0a0a0a] border border-white/10 rounded-2xl w-full flex items-center justify-between px-4 md:px-6">
+            <div className="w-full min-h-[600px] p-4 md:p-6 bg-theme-bg-primary text-theme-text-primary space-y-6 animate-pulse">
+                <div className="h-16 bg-[#0a0a0a] border border-theme-border-primary/10 rounded-2xl w-full flex items-center justify-between px-4 md:px-6">
                     <div className="w-48 h-6 bg-white/10 rounded-lg" />
                     <div className="w-64 h-8 bg-white/10 rounded-xl" />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {[1, 2, 3, 4].map(i => <div key={i} className="h-28 bg-[#0a0a0a] border border-white/10 rounded-2xl" />)}
+                    {[1, 2, 3, 4].map(i => <div key={i} className="h-28 bg-[#0a0a0a] border border-theme-border-primary/10 rounded-2xl" />)}
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    {[1, 2, 3, 4].map(i => <div key={i} className="h-80 bg-[#0a0a0a] border border-white/10 rounded-2xl" />)}
+                    {[1, 2, 3, 4].map(i => <div key={i} className="h-80 bg-[#0a0a0a] border border-theme-border-primary/10 rounded-2xl" />)}
                 </div>
             </div>
         );
@@ -420,38 +420,38 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
 
     if (!activeTeamId) {
         return (
-            <div className="w-full min-h-[600px] flex flex-col items-center justify-center p-4 md:p-6 bg-black text-white">
-                <div className="bg-[#0a0a0a] border border-white/10 p-4 md:p-8 rounded-2xl max-w-md text-center shadow-2xl">
-                    <svg className="w-12 h-12 text-white mx-auto mb-4 stroke-current" fill="none" viewBox="0 0 24 24">
+            <div className="w-full min-h-[600px] flex flex-col items-center justify-center p-4 md:p-6 bg-theme-bg-primary text-theme-text-primary">
+                <div className="bg-[#0a0a0a] border border-theme-border-primary/10 p-4 md:p-8 rounded-2xl max-w-md text-center shadow-2xl">
+                    <svg className="w-12 h-12 text-theme-text-primary mx-auto mb-4 stroke-current" fill="none" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
                     <h2 className="text-xl font-black mb-2">No Active Teams</h2>
-                    <p className="text-sm text-zinc-400">Join or create a workspace team in CodeSarthi to start monitoring contribution tracking and issue execution analytics.</p>
+                    <p className="text-sm text-theme-text-muted">Join or create a workspace team in CodeSarthi to start monitoring contribution tracking and issue execution analytics.</p>
                 </div>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen w-full bg-black text-white space-y-8 py-5 md:py-10 px-2 sm:px-4 md:px-6 selection:bg-white/20 relative">
+        <div className="min-h-screen w-full bg-theme-bg-primary text-theme-text-primary space-y-8 py-5 md:py-10 px-2 sm:px-4 md:px-6 selection:bg-white/20 relative">
             {/* SUBTLE OVERLAY WHEN REFETCHING ON FILTER CHANGE */}
             {refreshing && (
-                <div className="fixed top-6 right-6 z-50 bg-[#0a0a0a] text-white text-xs px-5 py-2.5 rounded-full shadow-2xl flex items-center gap-2.5 font-mono animate-bounce">
+                <div className="fixed top-6 right-6 z-50 bg-[#0a0a0a] text-theme-text-primary text-xs px-5 py-2.5 rounded-full shadow-2xl flex items-center gap-2.5 font-mono animate-bounce">
                     <span className="w-2 h-2 rounded-full bg-white animate-ping" />
                     Synthesizing Analytics...
                 </div>
             )}
 
             {/* 1. HEADER BAR */}
-            <header className="bg-[#0a0a0a] border-b border-white/10 rounded-2xl p-3 md:p-5 sm:p-4 md:p-6 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <header className="bg-[#0a0a0a] border-b border-theme-border-primary/10 rounded-2xl p-3 md:p-5 sm:p-4 md:p-6 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <div className="flex items-center gap-2.5">
                         <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                        <span className="text-[10px] font-mono font-black tracking-[0.25em] text-zinc-400 uppercase">
+                        <span className="text-[10px] font-mono font-black tracking-[0.25em] text-theme-text-muted uppercase">
                             Deep-Analysis Dashboard
                         </span>
                     </div>
-                    <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white mt-1 flex flex-wrap items-center gap-3">
+                    <h1 className="text-xl sm:text-2xl font-black tracking-tight text-theme-text-primary mt-1 flex flex-wrap items-center gap-3">
                         <span>{teamInfo?.name || "Workspace Team"}</span>
 
                         {teamProjects.length > 0 && (
@@ -472,7 +472,7 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                    <div className="bg-[#000000] border border-white/10 rounded-xl p-1.5 flex items-center shadow-inner gap-1">
+                    <div className="bg-[#000000] border border-theme-border-primary/10 rounded-xl p-1.5 flex items-center shadow-inner gap-1">
                         {[
                             { label: 'Last 7 Days', value: '7' },
                             { label: 'Last 30 Days', value: '30' },
@@ -483,7 +483,7 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
                                 onClick={() => setTimeRange(tab.value)}
                                 className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${timeRange === tab.value
                                     ? 'bg-white text-black font-black shadow-md'
-                                    : 'text-zinc-400 hover:text-white hover:bg-white/10'
+                                    : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-white/10'
                                     }`}
                             >
                                 {tab.label}
@@ -495,7 +495,7 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
                         onClick={() => fetchAllData(true)}
                         disabled={refreshing}
                         title="Refresh Intelligence Data"
-                        className="bg-[#0a0a0a] border border-white/10 hover:border-white/20 hover:text-[#FFFFFF] text-zinc-300 p-3 rounded-xl transition-all hover:scale-105 active:scale-95 flex items-center justify-center shrink-0 disabled:opacity-50 shadow-sm"
+                        className="bg-[#0a0a0a] border border-theme-border-primary/10 hover:border-white/20 hover:text-[#FFFFFF] text-theme-text-secondary p-3 rounded-xl transition-all hover:scale-105 active:scale-95 flex items-center justify-center shrink-0 disabled:opacity-50 shadow-sm"
                     >
                         <svg className={`w-4 h-4 stroke-current ${refreshing ? 'animate-spin' : ''}`} fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                     </button>
@@ -516,22 +516,22 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3, delay: idx * 0.05 }}
-                        className="bg-[#0a0a0a] border border-white/10 hover:border-white/20 rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden transition-all"
+                        className="bg-[#0a0a0a] border border-theme-border-primary/10 hover:border-white/20 rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden transition-all"
                     >
                         <div className="flex items-center justify-between mb-4">
-                            <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">{stat.label}</span>
+                            <span className="text-xs font-bold text-theme-text-muted uppercase tracking-wider">{stat.label}</span>
                             <div className="p-2.5 rounded-xl bg-[#000000] border border-white/5 shadow-inner transition-transform">
                                 {stat.icon}
                             </div>
                         </div>
-                        <div className="text-2xl sm:text-3xl font-black text-white font-mono tracking-tight">{stat.value}</div>
-                        <div className="text-[11px] text-zinc-500 mt-1 font-sans font-medium">{stat.subText}</div>
+                        <div className="text-2xl sm:text-3xl font-black text-theme-text-primary font-mono tracking-tight">{stat.value}</div>
+                        <div className="text-[11px] text-theme-text-disabled mt-1 font-sans font-medium">{stat.subText}</div>
                     </motion.div>
                 ))}
             </section>
 
             {selectedProjectId !== 'all' ? (
-                <div className="w-screen relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw] bg-black border-t border-white/[0.05] mt-6 pt-8 pb-12">
+                <div className="w-screen relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw] bg-theme-bg-primary border-t border-white/[0.05] mt-6 pt-8 pb-12">
                     <div className="w-full mx-auto px-4 sm:px-4 md:px-6 lg:px-4 md:px-8 space-y-6">
                         <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-[#A7A0F8] font-mono pl-1 border-l-2 border-[#534AB7]">
                             Project Kanban Tracking
@@ -548,14 +548,14 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3, delay: 0.1 }}
-                        className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden"
+                        className="bg-[#0a0a0a] border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden"
                     >
                         <div className="flex items-center justify-between mb-5 pb-2">
                             <div>
                                 <span className="text-[10px] uppercase tracking-widest font-extrabold text-[#D9A441] font-mono">Risk & Engagement</span>
-                                <h3 className="text-base font-bold text-white mt-1">Idle Member Watchlist</h3>
+                                <h3 className="text-base font-bold text-theme-text-primary mt-1">Idle Member Watchlist</h3>
                             </div>
-                            <span className="px-3 py-1.5 rounded-lg bg-black text-[#D9A441] text-xs font-mono font-bold shadow-inner">
+                            <span className="px-3 py-1.5 rounded-lg bg-theme-bg-primary text-[#D9A441] text-xs font-mono font-bold shadow-inner">
                                 Threshold: {timeRange === 'all' ? '30+ Days Inactive' : `${timeRange} Days Inactive`}
                             </span>
                         </div>
@@ -568,11 +568,11 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
                                     return (
                                         <div
                                             key={member.userId || idx}
-                                            className="bg-[#000000] hover:bg-[#0a0a0a] border border-white/5 hover:border-white/10 p-3 md:p-5 rounded-xl flex items-center justify-between gap-3 transition-colors shadow-sm"
+                                            className="bg-[#000000] hover:bg-[#0a0a0a] border border-white/5 hover:border-theme-border-primary/10 p-3 md:p-5 rounded-xl flex items-center justify-between gap-3 transition-colors shadow-sm"
                                         >
                                             <div className="min-w-0">
-                                                <div className="text-sm font-bold text-white truncate">{member.name || 'Member'}</div>
-                                                <div className="text-xs text-zinc-500 capitalize font-medium mt-0.5">{member.role || 'Contributor'} • {member.email}</div>
+                                                <div className="text-sm font-bold text-theme-text-primary truncate">{member.name || 'Member'}</div>
+                                                <div className="text-xs text-theme-text-disabled capitalize font-medium mt-0.5">{member.role || 'Contributor'} • {member.email}</div>
                                             </div>
                                             <div className="text-right shrink-0">
                                                 <div className="text-xs font-black font-mono text-[#D9A441]">
@@ -587,7 +587,7 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
                                 })}
                             </div>
                         ) : (
-                            <div className="w-full py-4 md:py-8 text-center bg-black rounded-xl text-emerald-400 font-medium text-xs shadow-inner">
+                            <div className="w-full py-4 md:py-8 text-center bg-theme-bg-primary rounded-xl text-emerald-400 font-medium text-xs shadow-inner">
                                 ✓ All active team members have recorded contributions within this operational window. Zero idle anomalies detected.
                             </div>
                         )}

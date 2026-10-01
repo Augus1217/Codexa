@@ -82,7 +82,7 @@ const Preview = ({ resumeData, username, viewedUser }) => {
         <div className={`w-full min-h-screen ${username ? 'bg-transparent p-0 mt-0' : 'bg-white p-2 mt-2'} relative`}>
 
             {isOwner && (
-                <div className="flex flex-col min-[480px]:flex-row items-center justify-around min-[480px]:justify-center gap-5 min-[480px]:gap-3 bg-black px-2 py-3.5 border-b border-slate-700 sm:px-5 rounded-t-3xl ">
+                <div className="flex flex-col min-[480px]:flex-row items-center justify-around min-[480px]:justify-center gap-5 min-[480px]:gap-3 bg-theme-bg-primary px-2 py-3.5 border-b border-slate-700 sm:px-5 rounded-t-3xl ">
                     {/* Step Counter */}
                     <span className="w-full flex justify-center min-[480px]:justify-start min-[480px]:w-1/5">
                         <Step index={7} />
@@ -96,7 +96,7 @@ const Preview = ({ resumeData, username, viewedUser }) => {
                         Navigate("/app/build-resume/intelligence", { state: { resumeData: data } });
                     }} className={` flex items-center justify-center cursor-pointer text-black font-bold `}>
 
-                        <span className="text-white flex-shrink-0">
+                        <span className="text-theme-text-primary flex-shrink-0">
                             <svg height="40" viewBox="0 0 15 40" width="15" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlnsXlink="http://www.w3.org/1999/xlink" transform="matrix(-1,0,0,1,0,0)">
                                 <path d="M0 .5h11A3.5 3.5 0 0 1 14.5 4v20.523a5.5 5.5 0 0 1-1.416 3.684l-8.547 9.477A5.5 5.5 0 0 1 .453 39.5H0" data-stroke="true"
                                     fill="#fff"
@@ -104,7 +104,7 @@ const Preview = ({ resumeData, username, viewedUser }) => {
                             </svg>
                         </span>
                         <button className="bg-white flex items-center justify-center h-[40px] px-2 sm:px-4 gap-1 whitespace-nowrap text-sm sm:text-base"><span className='font-extrabold'>Next :</span> <span className="font-bold">Analyse Your Profile</span></button>
-                        <span className="text-white flex-shrink-0">
+                        <span className="text-theme-text-primary flex-shrink-0">
                             <svg height="40" viewBox="0 0 15 40" width="15" xmlns="http://www.w3.org/2000/svg">
                                 <path
                                     d="M0 .5h11A3.5 3.5 0 0 1 14.5 4v20.523a5.5 5.5 0 0 1-1.416 3.684l-8.547 9.477A5.5 5.5 0 0 1 .453 39.5H0"
@@ -118,7 +118,7 @@ const Preview = ({ resumeData, username, viewedUser }) => {
             )}
 
 
-            {globalProfileLoading && <div className='fixed bg-black/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
+            {globalProfileLoading && <div className='fixed bg-theme-bg-primary/80 h-screen w-screen z-50 inset-0 flex items-center justify-center'>
                 <motion.svg
                     animate={{
                         scale: [2, 1, 1, 1, 2, 2, 1, 1, 1, 2],
@@ -143,7 +143,7 @@ const Preview = ({ resumeData, username, viewedUser }) => {
 
 
             <div
-                className={`w-full min-h-screen bg-black rounded-b-xl flex flex-col sm:flex-row gap-3 sm:justify-between sm:items-start gap-2 ${isBlurred ? "blur-md select-none pointer-events-none" : ""}`}>
+                className={`w-full min-h-screen bg-theme-bg-primary rounded-b-xl flex flex-col sm:flex-row gap-3 sm:justify-between sm:items-start gap-2 ${isBlurred ? "blur-md select-none pointer-events-none" : ""}`}>
 
 
 
@@ -220,9 +220,9 @@ md:text-lg  mb-2 font-bold text-accent ">
                                 </div>
 
                             </div>
-                            <div className="h-full min-h-[345px] z-20 pl-5 pr-5 w-full  lg:h-1/2  rounded-xl bg-black/20 backdrop-blur-sm  border border-white/10" >
+                            <div className="h-full min-h-[345px] z-20 pl-5 pr-5 w-full  lg:h-1/2  rounded-xl bg-theme-bg-primary/20 backdrop-blur-sm  border border-theme-border-primary/10" >
                                 <div className="relative z-10 mt-9 mb-9">
-                                    <h2 className="text-base sm:text-lg md:text-xl flex gap-3 items-start sm:items-center font-medium tracking-tight text-white break-all">
+                                    <h2 className="text-base sm:text-lg md:text-xl flex gap-3 items-start sm:items-center font-medium tracking-tight text-theme-text-primary break-all">
                                         <svg className="shrink-0 mt-1 sm:mt-0" xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24">
                                             <path fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="m2.357 7.714l6.98 4.654c.963.641 1.444.962 1.964 1.087c.46.11.939.11 1.398 0c.52-.125 1.001-.446 1.964-1.087l6.98-4.654M7.157 19.5h9.686c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.31-1.311c.328-.642.328-1.482.328-3.162V9.3c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311c-.642-.327-1.482-.327-3.162-.327H7.157c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.31 1.311c-.328.642-.328 1.482-.328 3.162v5.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311c.642.327 1.482.327 3.162.327"></path>
                                         </svg> {data.email ? data.email : displayUser?.gmail}
@@ -235,7 +235,7 @@ md:text-lg  mb-2 font-bold text-accent ">
 
                                     <div className="mt-3 mb-2 w-[90%] text-sm
 sm:text-base
-md:text-lg leading-[1.6] font-normal text-zinc-400">
+md:text-lg leading-[1.6] font-normal text-theme-text-muted">
                                         {data.summaryBody ? (
 
                                             <span > Results - driven Full Stack Developer with expertise in Java, Spring Boot, and Python, delivering high-quality solutions with a strong foundation in computer science </span>
@@ -259,7 +259,7 @@ w-10
 sm:h-11
 sm:w-11 rounded-full text-sm
 sm:text-base
-md:text-lg border bg-gray-400/40 mx-auto cursor-pointer group border-white/10 font-extrabold font-poppins">
+md:text-lg border bg-gray-400/40 mx-auto cursor-pointer group border-theme-border-primary/10 font-extrabold font-poppins">
 
                                                 <motion.svg
                                                     variants={iconVariants}
@@ -287,7 +287,7 @@ w-10
 sm:h-11
 sm:w-11 rounded-full text-sm
 sm:text-base
-md:text-lg border bg-gray-400/40 mx-auto cursor-pointer group border-white/10 font-extrabold font-poppins">
+md:text-lg border bg-gray-400/40 mx-auto cursor-pointer group border-theme-border-primary/10 font-extrabold font-poppins">
 
                                                 <motion.svg
                                                     variants={iconVariants}
@@ -315,7 +315,7 @@ w-10
 sm:h-11
 sm:w-11 rounded-full text-sm
 sm:text-base
-md:text-lg border bg-gray-400/40 mx-auto cursor-pointer group border-white/10 font-extrabold font-poppins">
+md:text-lg border bg-gray-400/40 mx-auto cursor-pointer group border-theme-border-primary/10 font-extrabold font-poppins">
 
 
 
@@ -366,10 +366,10 @@ md:text-lg border bg-gray-400/40 mx-auto cursor-pointer group border-white/10 fo
 border-cyan-700/40 rounded-xl group  "
 
                             >
-                                <div className="relative h-full overflow-hidden rounded-xl border border-zinc-800 bg-gradient-to-b from-zinc-900/80 to-black p-4 sm:p-6">
+                                <div className="relative h-full overflow-hidden rounded-xl border border-theme-border-subtle bg-gradient-to-b from-zinc-900/80 to-black p-4 sm:p-6">
 
                                     <div className="relative h-full  flex flex-col justify-center items-start">
-                                        <h2 onClick={() => { Navigate("/app/build-resume/skill-content", { state: { resumeData: data } }) }} className="text-xl cursor-pointer sm:text-2xl font-extrabold font-poppins gap-1 text-white mb-2 sm:mb-4 items-center  flex">
+                                        <h2 onClick={() => { Navigate("/app/build-resume/skill-content", { state: { resumeData: data } }) }} className="text-xl cursor-pointer sm:text-2xl font-extrabold font-poppins gap-1 text-theme-text-primary mb-2 sm:mb-4 items-center  flex">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 256 256">
                                                 <path fill="#fff" d="M214 152.09V216a6 6 0 0 1-6 6H48a6 6 0 0 1-6-6v-63.91a6 6 0 0 1 12 0V210h148v-57.91a6 6 0 0 1 12 0m-126 30h80a6 6 0 1 0 0-12H88a6 6 0 1 0 0 12m5.4-52.93l77.27 20.67a6 6 0 1 0 3.11-11.57L96.5 117.54a6 6 0 1 0-3.1 11.58Zm18.93-49.74l69.28 40a6.05 6.05 0 0 0 3 .8a6 6 0 0 0 3-11.18L118.33 69a6 6 0 1 0-6 10.38Zm87.75 13.35a6 6 0 0 0 8.48-8.48L152 27.76a6 6 0 1 0-8.48 8.47Z"></path>
                                             </svg>
@@ -385,7 +385,7 @@ border-cyan-700/40 rounded-xl group  "
                                         {data.skills && data.skills.length > 0 ? (data?.skills?.map((item, idx) => (
                                             <p
                                                 key={idx}
-                                                className="flex items-start text-base sm:text-lg font-extrabold text-white"
+                                                className="flex items-start text-base sm:text-lg font-extrabold text-theme-text-primary"
                                             >
                                                 <svg
                                                     xmlns="http://www.w3.org/2000/svg"
@@ -405,7 +405,7 @@ border-cyan-700/40 rounded-xl group  "
                                                 </span>
                                             </p>
                                         ))) :
-                                            <div className="py-6 mt-2 text-center w-full text-gray-400/80 font-semibold border-2 border-dashed border-zinc-800 rounded-lg">
+                                            <div className="py-6 mt-2 text-center w-full text-gray-400/80 font-semibold border-2 border-dashed border-theme-border-subtle rounded-lg">
                                                 No Tech Stack Added
                                             </div>
                                         }
@@ -422,10 +422,10 @@ border-cyan-700/40 rounded-xl group  "
 border-amber-700/40 rounded-xl group  "
 
                             >
-                                <div className="relative h-full overflow-hidden rounded-xl border border-zinc-800 bg-gradient-to-b from-zinc-900/80 to-black p-4 sm:p-6">
+                                <div className="relative h-full overflow-hidden rounded-xl border border-theme-border-subtle bg-gradient-to-b from-zinc-900/80 to-black p-4 sm:p-6">
 
                                     <div className="relative h-full  flex flex-col justify-center items-start">
-                                        <h2 onClick={() => { Navigate("/app/build-resume/additional-details", { state: { resumeData: data } }) }} className="  cursor-pointer  text-xl sm:text-2xl font-extrabold font-poppins gap-1 text-white mb-2 sm:mb-4 items-center  flex">
+                                        <h2 onClick={() => { Navigate("/app/build-resume/additional-details", { state: { resumeData: data } }) }} className="  cursor-pointer  text-xl sm:text-2xl font-extrabold font-poppins gap-1 text-theme-text-primary mb-2 sm:mb-4 items-center  flex">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24">
                                                 <path fill="#fff" d="m13 21l2-1l2 1v-7h-4m4-5V7l-2 1l-2-1v2l-2 1l2 1v2l2-1l2 1v-2l2-1m1-7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7v-2H4V5h16v10h-1v2h1a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5H5V6h6m-2 5H5V9h4m2 5H5v-2h6Z"></path>
                                             </svg>
@@ -440,7 +440,7 @@ border-amber-700/40 rounded-xl group  "
                                         </h2>
                                         {data.certifications && data.certifications.length > 0 ? (
                                             data?.certifications.map((item, idx) => (
-                                                < p key={idx} className="flex flex-col items-start text-base sm:text-lg font-extrabold text-white">
+                                                < p key={idx} className="flex flex-col items-start text-base sm:text-lg font-extrabold text-theme-text-primary">
 
                                                     <span className="flex items-center gap-1">
                                                         <svg xmlns="http://www.w3.org/2000/svg" width="1.3em" height="1.3em" viewBox="0 0 16 16">
@@ -456,7 +456,7 @@ text-blue-400
 hover:underline"> {item.link}</span></p>
                                             ))
 
-                                        ) : (<div className="py-6 mt-4 w-full text-center text-gray-400/80 font-semibold border-2 border-dashed border-zinc-800 rounded-lg">
+                                        ) : (<div className="py-6 mt-4 w-full text-center text-gray-400/80 font-semibold border-2 border-dashed border-theme-border-subtle rounded-lg">
                                             No Certifications Added
                                         </div>)}
                                     </div>
@@ -468,12 +468,12 @@ hover:underline"> {item.link}</span></p>
 border-rose-700/40 rounded-xl group "
 
                             >
-                                <div className="relative h-full overflow-hidden rounded-xl border border-zinc-800 bg-gradient-to-b from-zinc-900/80 to-black p-4 sm:p-6">
+                                <div className="relative h-full overflow-hidden rounded-xl border border-theme-border-subtle bg-gradient-to-b from-zinc-900/80 to-black p-4 sm:p-6">
 
                                     <div className="relative h-full  flex flex-col justify-center items-start">
 
 
-                                        <h2 onClick={() => { Navigate("/app/build-resume/additional-details", { state: { resumeData: data } }) }} className=" cursor-pointer text-xl sm:text-2xl font-extrabold font-poppins gap-1 text-white mb-2 sm:mb-4 items-center  flex">
+                                        <h2 onClick={() => { Navigate("/app/build-resume/additional-details", { state: { resumeData: data } }) }} className=" cursor-pointer text-xl sm:text-2xl font-extrabold font-poppins gap-1 text-theme-text-primary mb-2 sm:mb-4 items-center  flex">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24">
                                                 <path fill="#fff" d="M18 2c-.9 0-2 1-2 2H8c0-1-1.1-2-2-2H2v9c0 1 1 2 2 2h2.2c.4 2 1.7 3.7 4.8 4v2.08C8 19.54 8 22 8 22h8s0-2.46-3-2.92V17c3.1-.3 4.4-2 4.8-4H20c1 0 2-1 2-2V2zM6 11H4V4h2zm14 0h-2V4h2z"></path>
                                             </svg>
@@ -491,7 +491,7 @@ border-rose-700/40 rounded-xl group "
                                             data.achievements.map((item, idx) => (
                                                 <div
                                                     key={idx}
-                                                    className="flex flex-col items-start text-sm sm:text-md font-light text-white mb-4"
+                                                    className="flex flex-col items-start text-sm sm:text-md font-light text-theme-text-primary mb-4"
                                                 >
                                                     <span className="flex items-center gap-1">
                                                         <svg
@@ -512,7 +512,7 @@ border-rose-700/40 rounded-xl group "
                                                 </div>
                                             ))
                                         ) : (
-                                            <div className="py-6 mt-2 w-full text-center text-gray-400/80 font-semibold border-2 border-dashed border-zinc-800 rounded-lg">
+                                            <div className="py-6 mt-2 w-full text-center text-gray-400/80 font-semibold border-2 border-dashed border-theme-border-subtle rounded-lg">
                                                 No Achievements Added
                                             </div>
                                         )}
@@ -525,13 +525,13 @@ border-rose-700/40 rounded-xl group "
 border-emerald-700/40 rounded-xl group "
 
                             >
-                                <div className="relative h-full overflow-hidden rounded-xl border border-zinc-800 bg-gradient-to-b from-zinc-900/80 to-black p-4 sm:p-6">
+                                <div className="relative h-full overflow-hidden rounded-xl border border-theme-border-subtle bg-gradient-to-b from-zinc-900/80 to-black p-4 sm:p-6">
 
                                     <div className="relative h-full  flex flex-col justify-center items-start">
 
 
 
-                                        <h2 onClick={() => { Navigate("/app/build-resume/additional-details", { state: { resumeData: data } }) }} className=" cursor-pointer text-xl sm:text-2xl font-extrabold font-poppins gap-1 text-white mb-2 sm:mb-4 items-center  flex">
+                                        <h2 onClick={() => { Navigate("/app/build-resume/additional-details", { state: { resumeData: data } }) }} className=" cursor-pointer text-xl sm:text-2xl font-extrabold font-poppins gap-1 text-theme-text-primary mb-2 sm:mb-4 items-center  flex">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 512 512">
                                                 <path fill="#fff" d="m478.33 433.6l-90-218a22 22 0 0 0-40.67 0l-90 218a22 22 0 1 0 40.67 16.79L316.66 406h102.67l18.33 44.39A22 22 0 0 0 458 464a22 22 0 0 0 20.32-30.4ZM334.83 362L368 281.65L401.17 362Zm-66.99-19.08a22 22 0 0 0-4.89-30.7c-.2-.15-15-11.13-36.49-34.73c39.65-53.68 62.11-114.75 71.27-143.49H330a22 22 0 0 0 0-44H214V70a22 22 0 0 0-44 0v20H54a22 22 0 0 0 0 44h197.25c-9.52 26.95-27.05 69.5-53.79 108.36c-31.41-41.68-43.08-68.65-43.17-68.87a22 22 0 0 0-40.58 17c.58 1.38 14.55 34.23 52.86 83.93c.92 1.19 1.83 2.35 2.74 3.51c-39.24 44.35-77.74 71.86-93.85 80.74a22 22 0 1 0 21.07 38.63c2.16-1.18 48.6-26.89 101.63-85.59c22.52 24.08 38 35.44 38.93 36.1a22 22 0 0 0 30.75-4.9Z"></path>
                                             </svg>
@@ -549,7 +549,7 @@ border-emerald-700/40 rounded-xl group "
                                             data.languages.map((item, idx) => (
                                                 <div
                                                     key={idx}
-                                                    className="flex flex-col items-start text-base sm:text-lg font-extrabold text-white mb-4"
+                                                    className="flex flex-col items-start text-base sm:text-lg font-extrabold text-theme-text-primary mb-4"
                                                 >
                                                     <span className="flex items-center gap-1">
                                                         <svg
@@ -573,7 +573,7 @@ border-emerald-700/40 rounded-xl group "
                                                 </div>
                                             ))
                                         ) : (
-                                            <div className="py-6 mt-2 w-full text-center text-gray-400/80 font-semibold border-2 border-dashed border-zinc-800 rounded-lg">
+                                            <div className="py-6 mt-2 w-full text-center text-gray-400/80 font-semibold border-2 border-dashed border-theme-border-subtle rounded-lg">
                                                 No Languages Added
                                             </div>
                                         )}
@@ -592,14 +592,14 @@ border-emerald-700/40 rounded-xl group "
 
                         >
 
-                            <div className="h-fit h-auto bg-[#080808] border border-zinc-800 w-full rounded-xl   overflow-hidden">
+                            <div className="h-fit h-auto bg-[#080808] border border-theme-border-subtle w-full rounded-xl   overflow-hidden">
                                 <div className="relative z-10  p-3
 sm:p-4
 md:p-5
 lg:p-6">
                                     <h2 onClick={() => { Navigate("/app/build-resume/experience-content", { state: { resumeData: data } }) }} className="text-xl cursor-pointer
 sm:text-2xl
-md:text-3xl flex flex-row items-center justify-start mb-4 font-extrabold tracking-tight text-white gap-1">
+md:text-3xl flex flex-row items-center justify-start mb-4 font-extrabold tracking-tight text-theme-text-primary gap-1">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24">
                                             <path fill="#fff" d="M19 6H5a3 3 0 0 0-3 3v2.72L8.837 14h6.326L22 11.72V9a3 3 0 0 0-3-3" opacity={0.5}></path>
                                             <path fill="#fff" d="M10 6V5h4v1h2V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v1zm-1.163 8L2 11.72V18a3.003 3.003 0 0 0 3 3h14a3.003 3.003 0 0 0 3-3v-6.28L15.163 14z"></path>
@@ -638,7 +638,7 @@ sm:items-start">
                                                         <div className="w-full xl:w-[70%]">
                                                             <h2 className="text-lg
 sm:text-xl
-md:text-2xl mt-3 font-extrabold text-white ">
+md:text-2xl mt-3 font-extrabold text-theme-text-primary ">
                                                                 {item?.role}
                                                             </h2>
                                                             <p className="text-md break-words flex items-center gap-1 font-medium text-accent ">
@@ -652,22 +652,22 @@ md:text-2xl mt-3 font-extrabold text-white ">
                                                         </div>
 
                                                         <div>
-                                                            <div className=" text-white flex items-center justify-center  px-3
+                                                            <div className=" text-theme-text-primary flex items-center justify-center  px-3
 sm:px-4
 lg:px-5 py-1 rounded-full text-sm
 sm:text-base
-md:text-lg border bg-zinc-800 mx-auto   border-white/10 font-extrabold font-poppins">{item?.employmentType}</div>
-                                                            <div className="text-white text-center text-xs mt-1">{item?.startDate} - {item?.currentlyWorking ? "Present" : item?.endDate}</div>
+md:text-lg border bg-theme-bg-overlay mx-auto   border-theme-border-primary/10 font-extrabold font-poppins">{item?.employmentType}</div>
+                                                            <div className="text-theme-text-primary text-center text-xs mt-1">{item?.startDate} - {item?.currentlyWorking ? "Present" : item?.endDate}</div>
                                                         </div>
                                                     </div>
                                                     <div className=" mt-2 pl-4 bg-zinc-700/20 rounded-2xl w-full py-2">
-                                                        <h2 className="text-xl  font-bold text-white mb-2 ">
+                                                        <h2 className="text-xl  font-bold text-theme-text-primary mb-2 ">
                                                             Job Description
                                                         </h2>
 
                                                         {item?.bullets?.length > 0 ? (
                                                             item?.bullets.map((bullet, index) => (
-                                                                <p className="text-white flex
+                                                                <p className="text-theme-text-primary flex
 items-start
 gap-2
 leading-7 " key={index}>
@@ -677,7 +677,7 @@ leading-7 " key={index}>
                                                                     </svg> {bullet}
                                                                 </p>
                                                             ))) : (
-                                                            <div className="text-white text-lg
+                                                            <div className="text-theme-text-primary text-lg
 sm:text-xl
 md:text-2xl justify-center mb-5 text-center items-center flex font-extrabold">No bullets point added</div>
                                                         )
@@ -706,14 +706,14 @@ md:text-2xl justify-center mb-5 text-center items-center flex font-extrabold">No
 
                         >
 
-                            <div className="h-fit h-auto bg-[#080808] border border-zinc-800 w-full rounded-xl   overflow-hidden">
+                            <div className="h-fit h-auto bg-[#080808] border border-theme-border-subtle w-full rounded-xl   overflow-hidden">
                                 <div className="relative z-10  p-3
 sm:p-4
 md:p-5
 lg:p-6">
                                     <h2 onClick={() => { Navigate("/app/build-resume/project-content", { state: { resumeData: data } }) }} className="text-xl cursor-pointer
 sm:text-2xl
-md:text-3xl flex flex-row items-center justify-start mb-4 font-extrabold tracking-tight text-white gap-1">
+md:text-3xl flex flex-row items-center justify-start mb-4 font-extrabold tracking-tight text-theme-text-primary gap-1">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24">
                                             <path fill="#fff" d="M8.75 7a.75.75 0 0 0 0 1.5h7.5a.75.75 0 0 0 0-1.5zM7 11.75a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1-.75-.75M9.75 15a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5z"></path>
                                             <path fill="#fff" d="M2 3.75C2 2.784 2.784 2 3.75 2h16.5c.966 0 1.75.784 1.75 1.75v16.5A1.75 1.75 0 0 1 20.25 22H3.75A1.75 1.75 0 0 1 2 20.25Zm1.75-.25a.25.25 0 0 0-.25.25v16.5c0 .138.112.25.25.25h16.5a.25.25 0 0 0 .25-.25V3.75a.25.25 0 0 0-.25-.25Z"></path>
@@ -749,7 +749,7 @@ sm:items-start">
                                                         <div className="w-full xl:w-[70%] ">
                                                             <h2 className="text-lg
 sm:text-xl
-md:text-2xl mt-3 font-extrabold text-white ">
+md:text-2xl mt-3 font-extrabold text-theme-text-primary ">
                                                                 {item?.name}
                                                             </h2>
                                                             <p className="text-md  flex items-center gap-1 font-extrabold text-accent ">
@@ -758,7 +758,7 @@ md:text-2xl mt-3 font-extrabold text-white ">
                                                                     {item?.stack}
                                                                 </span>
                                                             </p>
-                                                            <p className="text-sm mt-2 pl-3 gap-1 text-white w-full">
+                                                            <p className="text-sm mt-2 pl-3 gap-1 text-theme-text-primary w-full">
                                                                 {item?.description}
                                                             </p>
                                                         </div>
@@ -769,24 +769,24 @@ md:text-2xl mt-3 font-extrabold text-white ">
                                                                 initial="initial"
                                                                 whileHover="hover"
 
-                                                                className="cursor-pointer text-white flex
+                                                                className="cursor-pointer text-theme-text-primary flex
 flex-row
 gap-3
 sm:justify-between
 sm:items-start  px-1  gap-2 py-1 rounded-full text-sm
 sm:text-base
-md:text-lg border bg-zinc-800  w-fit  border-white/10 font-extrabold font-poppins">
+md:text-lg border bg-theme-bg-overlay  w-fit  border-theme-border-primary/10 font-extrabold font-poppins">
 
                                                                 <div className="flex 
 flex-row
-gap-2  items-center gap-2 border-r-2 pr-2 border-zinc-700 text-sm"
+gap-2  items-center gap-2 border-r-2 pr-2 border-theme-border-subtle text-sm"
                                                                     onClick={
                                                                         () => {
                                                                             window.open(item?.github, "_blank");
                                                                         }
                                                                     }
                                                                 >
-                                                                    <div className="flex items-center justify-center  h-8 w-8 rounded-full text-sm border bg-zinc-700 mx-auto cursor-pointer group border-white/10 font-extrabold font-poppins">
+                                                                    <div className="flex items-center justify-center  h-8 w-8 rounded-full text-sm border bg-zinc-700 mx-auto cursor-pointer group border-theme-border-primary/10 font-extrabold font-poppins">
 
                                                                         <motion.svg
                                                                             variants={iconVariants}
@@ -813,7 +813,7 @@ gap-2  items-center gap-2 text-sm"
                                                                     Live Run
                                                                     <div className="flex items-center justify-center  h-8 w-8 rounded-full text-sm
 sm:text-base
-md:text-lg border bg-zinc-700 cursor-pointer group border-white/10 font-extrabold font-poppins">
+md:text-lg border bg-zinc-700 cursor-pointer group border-theme-border-primary/10 font-extrabold font-poppins">
                                                                         <motion.svg
                                                                             variants={iconVariants}
                                                                             transition={{
@@ -835,12 +835,12 @@ md:text-lg border bg-zinc-700 cursor-pointer group border-white/10 font-extrabol
                                                         </div>
                                                     </div>
                                                     <div className=" mt-2 pl-4 bg-zinc-700/20 rounded-2xl w-full py-2">
-                                                        <h2 className="text-xl  font-bold text-white mb-2 ">
+                                                        <h2 className="text-xl  font-bold text-theme-text-primary mb-2 ">
                                                             Project Description
                                                         </h2>
                                                         {item?.bullets?.length > 0 ? (
                                                             item?.bullets.map((bullet, index) => (
-                                                                <p className="text-white flex
+                                                                <p className="text-theme-text-primary flex
 items-start
 gap-2
 leading-7 " key={index}>
@@ -850,7 +850,7 @@ leading-7 " key={index}>
                                                                     </svg> {bullet}
                                                                 </p>
                                                             ))) : (
-                                                            <div className="text-white text-lg
+                                                            <div className="text-theme-text-primary text-lg
 sm:text-xl
 md:text-2xl justify-center mb-5 text-center items-center flex font-extrabold">No bullets point added</div>
                                                         )
@@ -880,13 +880,13 @@ md:text-2xl justify-center mb-5 text-center items-center flex font-extrabold">No
                         <div className="flex flex-col md:flex-row items-stretch gap-2 w-full group"
 
                         >
-                            <div className="h-fit h-auto w-full bg-[#080808] border border-zinc-800 rounded-xl overflow-hidden">
+                            <div className="h-fit h-auto w-full bg-[#080808] border border-theme-border-subtle rounded-xl overflow-hidden">
                                 <div className="relative h-full overflow-hidden rounded-xl p-2 sm:p-3">
 
                                     <div className="relative z-10  p-3">
                                         <h2 onClick={() => { Navigate("/app/build-resume/education-content", { state: { resumeData: data } }) }} className="text-xl cursor-pointer
 sm:text-2xl
-md:text-3xl flex flex-row items-center justify-start mb-4 font-extrabold tracking-tight text-white gap-1.5">
+md:text-3xl flex flex-row items-center justify-start mb-4 font-extrabold tracking-tight text-theme-text-primary gap-1.5">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24">
                                                 <path fill="#fff" d="M23.835 8.5L12 .807L.165 8.5L12 16.192l8-5.2V16h2V9.693z"></path>
                                                 <path fill="#fff" d="M5 17.5v-3.665l7 4.55l7-4.55V17.5c0 1.47-1.014 2.615-2.253 3.338C15.483 21.576 13.802 22 12 22s-3.482-.424-4.747-1.162C6.014 20.115 5 18.97 5 17.5"></path>
@@ -913,7 +913,7 @@ md:text-3xl flex flex-row items-center justify-start mb-4 font-extrabold trackin
                                                             </svg></span>
                                                             <span className="w-full bg-white h-[1px] rounded-full flex items-center"></span>
                                                         </span>}
-                                                        <div className="bg-black/10 p-3 rounded-2xl">
+                                                        <div className="bg-theme-bg-primary/10 p-3 rounded-2xl">
                                                             <div className="flex
 flex-col
 xl:flex-row
@@ -923,7 +923,7 @@ sm:items-start">
                                                                 <div className="w-full xl:w-[70%]">
                                                                     <h2 className="text-lg
 sm:text-xl
-md:text-2xl mt-3 font-extrabold text-white ">
+md:text-2xl mt-3 font-extrabold text-theme-text-primary ">
                                                                         {item?.degree}
                                                                     </h2>
                                                                     <p className="text-md  flex items-center gap-1 font-medium text-info mt-1 mb-1">
@@ -941,16 +941,16 @@ md:text-2xl mt-3 font-extrabold text-white ">
                                                                 </div>
 
                                                                 <div>
-                                                                    <div className=" text-white flex items-center justify-center  px-3
+                                                                    <div className=" text-theme-text-primary flex items-center justify-center  px-3
 sm:px-4
 lg:px-5 py-1 rounded-full text-sm
 sm:text-base
-md:text-lg border bg-gray-400/40 mx-auto   border-white/10 font-extrabold font-poppins">{item.cgpa} </div>
-                                                                    <div className="text-white text-center text-xs mt-1">{item.startDate} - {item.endDate}</div>
+md:text-lg border bg-gray-400/40 mx-auto   border-theme-border-primary/10 font-extrabold font-poppins">{item.cgpa} </div>
+                                                                    <div className="text-theme-text-primary text-center text-xs mt-1">{item.startDate} - {item.endDate}</div>
                                                                 </div>
                                                             </div>
-                                                            <div className=" mt-2 pl-4 bg-black/20 rounded-2xl w-full py-2">
-                                                                <h2 className="text-xl  font-bold text-white mb-2 ">
+                                                            <div className=" mt-2 pl-4 bg-theme-bg-primary/20 rounded-2xl w-full py-2">
+                                                                <h2 className="text-xl  font-bold text-theme-text-primary mb-2 ">
                                                                     Achievements
                                                                 </h2>
                                                                 {item?.bullets?.length > 0 ? (
@@ -980,7 +980,7 @@ md:text-2xl justify-center mb-5 text-center items-center flex font-extrabold">No
 
                                                 ))
                                             ) : (
-                                                <div className="py-12 mt-4 w-full flex justify-center items-center text-white/50 font-semibold border-2 border-dashed border-white/20 rounded-lg">
+                                                <div className="py-12 mt-4 w-full flex justify-center items-center text-theme-text-primary/50 font-semibold border-2 border-dashed border-white/20 rounded-lg">
                                                     No Education Added
                                                 </div>
                                             )}
@@ -1001,7 +1001,7 @@ md:text-2xl justify-center mb-5 text-center items-center flex font-extrabold">No
                 </div>
 
             {isBlurred && (
-                <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-black/60 backdrop-blur-sm p-4 text-center">
+                <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-theme-bg-primary/60 backdrop-blur-sm p-4 text-center">
                     <div className="max-w-sm w-full bg-white border border-gray-200 rounded-3xl p-8 shadow-2xl flex flex-col items-center">
                         <div className="h-16 w-16 bg-gray-100 rounded-full flex items-center justify-center mb-6">
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1014,7 +1014,7 @@ md:text-2xl justify-center mb-5 text-center items-center flex font-extrabold">No
                         </p>
                         <button 
                             onClick={() => Navigate("/login")}
-                            className="w-full py-3 bg-black text-white font-bold rounded-full hover:bg-zinc-800 transition-colors shadow-lg"
+                            className="w-full py-3 bg-theme-bg-primary text-theme-text-primary font-bold rounded-full hover:bg-theme-bg-overlay transition-colors shadow-lg"
                         >
                             Login to Continue
                         </button>

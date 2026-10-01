@@ -143,20 +143,20 @@ const MessageBubble = React.memo(function MessageBubble({
                             placeholder="Edit your prompt..."
                             autoFocus
                         />
-                        <div className="flex items-center justify-end gap-2 pt-1 border-t border-white/10">
-                            <span className="text-[11px] text-zinc-500 mr-auto hidden sm:inline">
+                        <div className="flex items-center justify-end gap-2 pt-1 border-t border-theme-border-primary/10">
+                            <span className="text-[11px] text-theme-text-disabled mr-auto hidden sm:inline">
                                 Press Esc to cancel, Ctrl+Enter to save & regenerate
                             </span>
                             <button
                                 onClick={() => setIsEditing(false)}
-                                className="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 text-xs font-semibold text-zinc-300 transition-colors"
+                                className="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 text-xs font-semibold text-theme-text-secondary transition-colors"
                             >
                                 Cancel
                             </button>
                             <button
                                 onClick={handleEditSubmit}
                                 disabled={!editText.trim() || editText.trim() === message.text || isStreaming}
-                                className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold transition-all shadow-md"
+                                className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 disabled:opacity-50 disabled:cursor-not-allowed text-theme-text-primary text-xs font-bold transition-all shadow-md"
                             >
                                 Save & Submit
                             </button>
@@ -199,7 +199,7 @@ const MessageBubble = React.memo(function MessageBubble({
                                 <div 
                                     key={block.id} 
                                     onClick={() => setInspectedBlock(block)}
-                                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 hover:bg-white/[0.06] hover:shadow-[0_0_15px_rgba(255,255,255,0.05)] shadow-sm max-w-sm transition-all cursor-pointer"
+                                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.04] border border-theme-border-primary/10 hover:border-white/20 hover:bg-white/[0.06] hover:shadow-[0_0_15px_rgba(255,255,255,0.05)] shadow-sm max-w-sm transition-all cursor-pointer"
                                 >
                                     <div className="w-8 h-8 rounded-lg bg-white/[0.05] flex items-center justify-center shrink-0">
                                         {block.type === 'code' ? (
@@ -210,7 +210,7 @@ const MessageBubble = React.memo(function MessageBubble({
                                     </div>
                                     <div className="flex flex-col min-w-0">
                                         <span className="text-xs font-semibold text-zinc-200 truncate pr-2">{block.title || block.language}</span>
-                                        <span className="text-[10px] text-zinc-500">{block.language || 'text'} • {block.content?.split('\n').length || 0} lines</span>
+                                        <span className="text-[10px] text-theme-text-disabled">{block.language || 'text'} • {block.content?.split('\n').length || 0} lines</span>
                                     </div>
                                 </div>
                             ))}
@@ -221,7 +221,7 @@ const MessageBubble = React.memo(function MessageBubble({
                     {!isStreaming && !isReadOnly && (
                         <button
                             onClick={() => setIsEditing(true)}
-                            className="absolute -left-9 top-1/2 -translate-y-1/2 p-2 rounded-xl bg-[#1e1e24] text-zinc-400 hover:text-white shadow-md opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all duration-200 hover:scale-105"
+                            className="absolute -left-9 top-1/2 -translate-y-1/2 p-2 rounded-xl bg-[#1e1e24] text-theme-text-muted hover:text-theme-text-primary shadow-md opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all duration-200 hover:scale-105"
                             title="Edit message & regenerate"
                         >
                             <Edit3 className="w-4 h-4" />
@@ -289,7 +289,7 @@ const MessageBubble = React.memo(function MessageBubble({
                 if (textContent.startsWith("[!CAUTION]")) return <AlertBlock type="error" title="Common Pitfall / Anti-Pattern">{children}</AlertBlock>;
                 if (textContent.startsWith("[!NOTE]")) return <AlertBlock type="info" title="Engineering Note">{children}</AlertBlock>;
 
-                return <blockquote className="border-l-2 border-purple-500/50 pl-4 py-1.5 my-3 bg-purple-500/5 text-zinc-300 italic rounded-r-lg">{children}</blockquote>;
+                return <blockquote className="border-l-2 border-purple-500/50 pl-4 py-1.5 my-3 bg-purple-500/5 text-theme-text-secondary italic rounded-r-lg">{children}</blockquote>;
             },
             a: ({ href, children }) => {
                 const isExternal = href && href.startsWith("http");
@@ -362,7 +362,7 @@ const MessageBubble = React.memo(function MessageBubble({
                 }
 
                 // Fallback for non-standard pre blocks
-                return <pre className="bg-[#121216]/80 backdrop-blur-md p-3 rounded-lg overflow-x-auto my-3 text-zinc-300 font-mono text-sm shadow-sm">{node.children}</pre>;
+                return <pre className="bg-[#121216]/80 backdrop-blur-md p-3 rounded-lg overflow-x-auto my-3 text-theme-text-secondary font-mono text-sm shadow-sm">{node.children}</pre>;
             },
             code: ({ className, children, ...props }) => {
                 // Since block code is intercepted by `pre`, anything reaching `code` is strictly inline code.
@@ -379,12 +379,12 @@ const MessageBubble = React.memo(function MessageBubble({
                     </table>
                 </div>
             ),
-            thead: ({ children }) => <thead className="bg-[#1e1e24] text-zinc-300 border-b border-white/10 uppercase text-xs">{children}</thead>,
+            thead: ({ children }) => <thead className="bg-[#1e1e24] text-theme-text-secondary border-b border-theme-border-primary/10 uppercase text-xs">{children}</thead>,
             tbody: ({ children }) => <tbody className="divide-y divide-white/5">{children}</tbody>,
             tr: ({ children }) => <tr className="hover:bg-white/[0.02] transition-colors">{children}</tr>,
             th: ({ children }) => <th className="px-4 py-3 font-semibold">{children}</th>,
-            td: ({ children }) => <td className="px-4 py-3 text-zinc-400">{children}</td>,
-            hr: () => <hr className="border-t border-white/10 my-6" />
+            td: ({ children }) => <td className="px-4 py-3 text-theme-text-muted">{children}</td>,
+            hr: () => <hr className="border-t border-theme-border-primary/10 my-6" />
         };
     }, [navigate, isStreaming]);
 
@@ -397,7 +397,7 @@ const MessageBubble = React.memo(function MessageBubble({
         >
             {/* Header / Avatar Row */}
             <div className="flex items-center gap-2.5 mb-3">
-                <div className="flex items-center justify-center w-8 h-8 rounded-[10px] overflow-hidden shadow-[0_4px_15px_rgba(168,85,247,0.25)] bg-black/60 flex-shrink-0 text-white p-1.5">
+                <div className="flex items-center justify-center w-8 h-8 rounded-[10px] overflow-hidden shadow-[0_4px_15px_rgba(168,85,247,0.25)] bg-theme-bg-primary/60 flex-shrink-0 text-theme-text-primary p-1.5">
                     <svg className="-rotate-45" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
                         <path fill="currentColor" d="m77.85 11.848l9.535 70.648l-69.418-11.174l41.508 56.07l-11.127 322.715c-11.712 13.235-20.716 28.85-25.823 47.914c74.198-55.834 152.88-71.602 223.606-101.383l-35.913-35.914c-53.122 25.232-105.774 42.49-142.547 71.347l9.674-280.54l8.06 10.888l2.2 4.47h71.304L358.723 394.03c15.618-13.627 29.605-28.41 42.66-44.645l-229.877-193.78V84.226l-11.86-9.165l273.594-10.66c-29.99 36.36-46.84 89.07-71.39 142.416l36.558 36.56c29.22-70.24 45.014-148.09 100.262-221.507c-18.54 4.97-33.69 13.015-46.604 23.603l-.02-.506l-315.437 12.29zm24.613 42.638l50.355 38.916v54.795H99.236l-.607-.146l-38.357-50.988l49 7.89l-6.81-50.466zm248.103 167.48a369 369 0 0 1-26.586 37.727l30.727 25.903c11.16-8.75 22.568-17.176 34.06-25.432l-38.2-38.2zm100.006 89.74C414.826 368.52 375.184 412.43 315.88 447.67c59.143 20.683 118.488 37.302 178.8 43.98c-8.706-60.66-23.977-120.562-44.108-179.94zm-184.08 5.774c-13.42 10.98-27.58 21.186-42.414 30.674l37.47 37.47c8.748-14.57 18.62-27.954 29.327-40.43z"></path>
                     </svg>
@@ -414,7 +414,7 @@ const MessageBubble = React.memo(function MessageBubble({
                 {isThinking ? (
                     <ShastraThinking />
                 ) : isRoadmap ? (
-                    <div className="w-full h-[600px] mt-2 mb-4 rounded-xl overflow-hidden border border-white/10 relative shadow-lg">
+                    <div className="w-full h-[600px] mt-2 mb-4 rounded-xl overflow-hidden border border-theme-border-primary/10 relative shadow-lg">
                         <div className="absolute inset-0 text-gray-900">
                             <RoadmapShell markdownData={message.text || ""} />
                         </div>
@@ -438,7 +438,7 @@ const MessageBubble = React.memo(function MessageBubble({
 
             {/* Action Toolbar */}
             {!isThinking && !isStreaming && !isReadOnly && (
-                <div className="flex flex-wrap items-center gap-1.5 mt-4 pl-1 sm:pl-11 text-zinc-400">
+                <div className="flex flex-wrap items-center gap-1.5 mt-4 pl-1 sm:pl-11 text-theme-text-muted">
                     <TTSButton messageId={message._id || message.id} text={message.text} />
 
                     <div className="w-px h-3.5 bg-white/10 mx-1" />
@@ -469,7 +469,7 @@ const MessageBubble = React.memo(function MessageBubble({
                         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl hover:bg-white/10 text-xs font-medium transition-colors duration-200 hover:text-zinc-200 cursor-pointer"
                         title="Regenerate response"
                     >
-                        <RotateCcw className="w-3.5 h-3.5 text-zinc-400" />
+                        <RotateCcw className="w-3.5 h-3.5 text-theme-text-muted" />
                         <span>Regenerate</span>
                     </button>
 
@@ -536,11 +536,11 @@ const MessageBubble = React.memo(function MessageBubble({
                                     value={feedbackNoteText}
                                     onChange={(e) => setFeedbackNoteText(e.target.value)}
                                     placeholder="E.g., Inaccurate code, too repetitive..."
-                                    className="flex-1 bg-[#151519] text-xs text-zinc-200 placeholder:text-zinc-600 rounded-xl px-3 py-2 border border-white/10 focus:outline-none focus:border-rose-500/50"
+                                    className="flex-1 bg-[#151519] text-xs text-zinc-200 placeholder:text-zinc-600 rounded-xl px-3 py-2 border border-theme-border-primary/10 focus:outline-none focus:border-rose-500/50"
                                 />
                                 <button
                                     type="submit"
-                                    className="px-3 py-2 bg-rose-600/80 hover:bg-rose-600 text-white rounded-xl font-bold text-xs transition-colors cursor-pointer"
+                                    className="px-3 py-2 bg-rose-600/80 hover:bg-rose-600 text-theme-text-primary rounded-xl font-bold text-xs transition-colors cursor-pointer"
                                 >
                                     Submit
                                 </button>
