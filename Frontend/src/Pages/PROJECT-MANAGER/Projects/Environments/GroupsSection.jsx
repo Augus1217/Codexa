@@ -4,7 +4,7 @@ import { Plus } from 'lucide-react';
 const GroupsSection = ({ environment, teamId, projectId, hasWriteAccess }) => {
     // For now, this is a placeholder UI since the requirement is to replicate the UI structure.
     return (
-        <div className="border border-theme-border-primary/10 rounded-lg overflow-hidden bg-[#111111]">
+        <div className="border border-theme-border-primary/10 rounded-lg overflow-hidden bg-theme-bg-primary">
             <div className="p-6">
                 <h2 className="text-lg font-semibold text-theme-text-primary mb-1">Linked Environment Groups</h2>
                 <p className="text-sm text-theme-text-muted max-w-3xl mb-8">

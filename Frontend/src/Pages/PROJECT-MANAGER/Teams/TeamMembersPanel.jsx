@@ -86,7 +86,7 @@ const TeamMembersPanel = ({ teamId }) => {
     }
 
     return (
-        <div className="bg-[#111111] rounded-2xl p-6 shadow-xl border border-white/5 min-h-[500px]">
+        <div className="bg-theme-bg-primary rounded-2xl p-6 shadow-xl border border-theme-border-primary/10 min-h-[500px]">
             <div className="mb-8">
                 <TeamCapacityHeatmap teamId={teamId} />
             </div>
@@ -103,7 +103,7 @@ const TeamMembersPanel = ({ teamId }) => {
                         placeholder="Search members..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-9 pr-4 py-2 bg-theme-bg-primary border border-theme-border-primary/10 rounded-xl text-sm text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-white/20 transition-colors w-full md:w-64"
+                        className="pl-9 pr-4 py-2 bg-theme-bg-primary border border-theme-border-primary/10 rounded-xl text-sm text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-theme-border-primary/20 transition-colors w-full md:w-64"
                     />
                 </div>
             </div>
@@ -123,7 +123,7 @@ const TeamMembersPanel = ({ teamId }) => {
                     const isIdle = diffDays >= 3;
 
                     return (
-                        <div key={user._id} className="bg-[#0a0a0a] border border-white/[0.08] rounded-xl p-5 hover:border-white/[0.15] transition-colors relative">
+                        <div key={user._id} className="bg-theme-bg-primary border border-white/[0.08] rounded-xl p-5 hover:border-white/[0.15] transition-colors relative">
                             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                                 
                                 {/* Identity Block */}
@@ -147,12 +147,12 @@ const TeamMembersPanel = ({ teamId }) => {
                                         <div className="flex items-center gap-2 mb-0.5">
                                             <span className="text-base font-bold text-theme-text-primary">{user.firstName} {user.lastName}</span>
                                             {isLeader && (
-                                                <span className="flex items-center gap-1 text-[9px] uppercase tracking-wider font-bold text-[#A7A0F8] bg-theme-bg-primary px-2 py-0.5 rounded shadow-inner border border-white/5">
+                                                <span className="flex items-center gap-1 text-[9px] uppercase tracking-wider font-bold text-[#A7A0F8] bg-theme-bg-primary px-2 py-0.5 rounded shadow-inner border border-theme-border-primary/10">
                                                     <Shield className="w-3 h-3" /> Leader
                                                 </span>
                                             )}
                                             {isAdmin && (
-                                                <span className="flex items-center gap-1 text-[9px] uppercase tracking-wider font-bold text-emerald-400 bg-theme-bg-primary px-2 py-0.5 rounded shadow-inner border border-white/5">
+                                                <span className="flex items-center gap-1 text-[9px] uppercase tracking-wider font-bold text-emerald-400 bg-theme-bg-primary px-2 py-0.5 rounded shadow-inner border border-theme-border-primary/10">
                                                     <User className="w-3 h-3" /> Admin
                                                 </span>
                                             )}
@@ -168,19 +168,19 @@ const TeamMembersPanel = ({ teamId }) => {
                                 <div className="flex-1 grid grid-cols-2 lg:grid-cols-4 gap-3 lg:pr-12">
                                     
                                     {/* Workload */}
-                                    <div className="bg-[#111111] p-3.5 rounded-xl border border-white/5 flex flex-col justify-between">
+                                    <div className="bg-theme-bg-primary p-3.5 rounded-xl border border-theme-border-primary/10 flex flex-col justify-between">
                                         <div className="text-[10px] text-theme-text-disabled uppercase tracking-wider mb-2 flex items-center gap-1.5"><Clock className="w-3 h-3" /> Load</div>
                                         <div className="flex items-baseline gap-1">
                                             <span className="text-xl font-bold text-theme-text-primary">{capacity.committedHours.toFixed(1)}</span>
                                             <span className="text-[10px] text-theme-text-disabled">/ {capacity.capacityCeiling}h</span>
                                         </div>
-                                        <div className="w-full bg-theme-bg-primary rounded-full h-1 mt-2 border border-white/5 overflow-hidden">
+                                        <div className="w-full bg-theme-bg-primary rounded-full h-1 mt-2 border border-theme-border-primary/10 overflow-hidden">
                                             <div className={`h-full rounded-full ${capacity.committedHours > capacity.capacityCeiling ? 'bg-amber-500' : 'bg-white/40'}`} style={{ width: `${Math.min(100, (capacity.committedHours / capacity.capacityCeiling) * 100)}%` }} />
                                         </div>
                                     </div>
 
                                     {/* Output Velocity */}
-                                    <div className="bg-[#111111] p-3.5 rounded-xl border border-white/5 flex flex-col justify-between">
+                                    <div className="bg-theme-bg-primary p-3.5 rounded-xl border border-theme-border-primary/10 flex flex-col justify-between">
                                         <div className="text-[10px] text-theme-text-disabled uppercase tracking-wider mb-2 flex items-center gap-1.5"><CheckCircle className="w-3 h-3" /> Verified Time</div>
                                         <div>
                                             <span className="text-xl font-bold text-emerald-400">{capacity.verifiedHoursTotal.toFixed(1)}</span>
@@ -190,7 +190,7 @@ const TeamMembersPanel = ({ teamId }) => {
                                     </div>
 
                                     {/* Volume */}
-                                    <div className="bg-[#111111] p-3.5 rounded-xl border border-white/5 flex flex-col justify-between">
+                                    <div className="bg-theme-bg-primary p-3.5 rounded-xl border border-theme-border-primary/10 flex flex-col justify-between">
                                         <div className="text-[10px] text-theme-text-disabled uppercase tracking-wider mb-2">Total Issues</div>
                                         <div className="text-xl font-bold text-theme-text-primary">{stats.totalAssigned}</div>
                                         <div className="text-[10px] text-theme-text-disabled mt-2">
@@ -199,7 +199,7 @@ const TeamMembersPanel = ({ teamId }) => {
                                     </div>
 
                                     {/* Quality Proxy */}
-                                    <div className="bg-[#111111] p-3.5 rounded-xl border border-white/5 flex flex-col justify-between">
+                                    <div className="bg-theme-bg-primary p-3.5 rounded-xl border border-theme-border-primary/10 flex flex-col justify-between">
                                         <div className="text-[10px] text-theme-text-disabled uppercase tracking-wider mb-2">Code Quality</div>
                                         <div className="flex gap-2.5 items-end">
                                             <div className="flex flex-col items-center">
@@ -234,7 +234,7 @@ const TeamMembersPanel = ({ teamId }) => {
 
                                         {activeDropdown === user._id && (
                                             <div 
-                                                className="absolute right-0 top-full mt-1 w-40 bg-[#1a1a1a] border border-[#333] rounded-xl shadow-2xl py-1 z-20"
+                                                className="absolute right-0 top-full mt-1 w-40 bg-theme-bg-primary border border-[#333] rounded-xl shadow-2xl py-1 z-20"
                                                 onClick={(e) => e.stopPropagation()}
                                             >
                                                 {isAdmin ? (

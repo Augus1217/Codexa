@@ -122,7 +122,7 @@ const Scheduler = ({ embedded = false, goals: externalGoals = null, onGoalCreate
             <div className="w-full h-full flex flex-col font-sans text-theme-text-primary">
                 {loading ? (
                     <div className="flex justify-center items-center flex-1 py-10">
-                        <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+                        <div className="w-5 h-5 border-2 border-theme-border-primary/20 border-t-white rounded-full animate-spin"></div>
                     </div>
                 ) : (
                     <SchedulerCalendar
@@ -143,24 +143,24 @@ const Scheduler = ({ embedded = false, goals: externalGoals = null, onGoalCreate
     }
 
     return (
-        <div className="bg-[#000] min-h-screen p-4 sm:p-6 lg:p-8 flex flex-col w-full text-theme-text-primary font-sans overflow-y-auto scrollbar-none relative pb-20">
+        <div className="bg-theme-bg-primary min-h-screen p-4 sm:p-6 lg:p-8 flex flex-col w-full text-theme-text-primary font-sans overflow-y-auto scrollbar-none relative pb-20">
             {/* Header / Stage Control Toolbar */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 w-full bg-[#000000] border border-white/[0.06] rounded-2xl p-5 shrink-0 shadow-sm">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-5 shrink-0 shadow-sm">
                 <div>
                     <h1 className="text-2xl font-bold font-sans text-theme-text-primary tracking-tight">Goal Scheduler & Analytics</h1>
                     <p className="text-xs text-theme-text-muted font-medium mt-1">Schedule dedicated focus blocks, manage goal lifecycles, and monitor performance.</p>
                 </div>
 
-                <div className="flex items-center gap-1.5 bg-[#121215] border border-theme-border-primary/10 rounded-xl p-1 shrink-0">
+                <div className="flex items-center gap-1.5 bg-theme-bg-primary border border-theme-border-primary/10 rounded-xl p-1 shrink-0">
                     <button
                         onClick={() => setActiveTab('Calendar')}
-                        className={`px-5 py-1.5 rounded-lg text-xs font-bold transition-colors ${activeTab === 'Calendar' ? 'bg-white text-black shadow-sm' : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-white/[0.04]'}`}
+                        className={`px-5 py-1.5 rounded-lg text-xs font-bold transition-colors ${activeTab === 'Calendar' ? 'bg-theme-text-primary text-theme-bg-primary shadow-sm' : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-bg-tertiary'}`}
                     >
                         Calendar View
                     </button>
                     <button
                         onClick={() => setActiveTab('Analytics')}
-                        className={`px-5 py-1.5 rounded-lg text-xs font-bold transition-colors ${activeTab === 'Analytics' ? 'bg-white text-black shadow-sm' : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-white/[0.04]'}`}
+                        className={`px-5 py-1.5 rounded-lg text-xs font-bold transition-colors ${activeTab === 'Analytics' ? 'bg-theme-text-primary text-theme-bg-primary shadow-sm' : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-bg-tertiary'}`}
                     >
                         Deep Analysis
                     </button>
@@ -169,7 +169,7 @@ const Scheduler = ({ embedded = false, goals: externalGoals = null, onGoalCreate
 
             {loading ? (
                 <div className="flex justify-center items-center flex-1 min-h-[400px]">
-                    <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+                    <div className="w-8 h-8 border-2 border-theme-border-primary/20 border-t-white rounded-full animate-spin"></div>
                 </div>
             ) : (
                 <div className="w-full flex-1 flex flex-col min-h-0">

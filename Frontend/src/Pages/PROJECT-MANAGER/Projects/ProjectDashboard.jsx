@@ -65,7 +65,7 @@ const formatDate = (dateString) => {
 const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
         return (
-            <div className="bg-zinc-950 border border-white/[0.1] rounded-xl p-3 shadow-2xl">
+            <div className="bg-theme-bg-secondary border border-white/[0.1] rounded-xl p-3 shadow-2xl">
                 <p className="text-xs text-theme-text-muted font-semibold mb-1">{label}</p>
                 {payload.map((entry, index) => (
                     <p key={index} className="text-sm font-bold text-theme-text-primary flex items-center gap-2">
@@ -388,7 +388,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
     if (!repository) {
         return (
             <div className="flex flex-col items-center justify-center w-full min-h-[400px] text-center px-4 animate-in fade-in duration-500">
-                <div className="w-16 h-16 rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center mb-6 shadow-inner">
+                <div className="w-16 h-16 rounded-full bg-theme-bg-tertiary border border-white/[0.08] flex items-center justify-center mb-6 shadow-inner">
                     <Github className="w-8 h-8 text-theme-text-muted" />
                 </div>
                 <h3 className="text-xl font-semibold text-theme-text-primary tracking-tight mb-2">Connect a repository to unlock your project dashboard</h3>
@@ -397,7 +397,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                 </p>
                 <button
                     onClick={() => setActiveTab('settings')}
-                    className="flex items-center gap-2 px-4 md:px-6 py-2.5 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors shadow-lg active:scale-95"
+                    className="flex items-center gap-2 px-4 md:px-6 py-2.5 bg-theme-text-primary text-theme-bg-primary font-semibold rounded-xl hover:opacity-90 transition-colors shadow-lg active:scale-95"
                 >
                     <Link2 className="w-4 h-4" />
                     Link Repository
@@ -413,7 +413,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             <div className="flex flex-col gap-6">
 
                 {/* 1. Commit Analytics */}
-                <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
+                <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
                     <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                             <h4 className="text-lg font-bold text-theme-text-primary tracking-tight">1. Commit Analytics</h4>
@@ -429,27 +429,27 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                         <div className="flex flex-col gap-6">
                             {/* Summary Metrics – independent of range filter */}
                             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                                <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                                <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                     <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Total Commits</span>
                                     <div className="text-xl font-bold text-theme-text-primary mt-1">{commitAnalytics.totalCommits}</div>
                                 </div>
-                                <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                                <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                     <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Average Commits</span>
                                     <div className="text-xl font-bold text-theme-text-primary mt-1">{commitAnalytics.avgCommitsPerDay}<span className="text-xs text-theme-text-disabled font-normal">/day</span></div>
                                 </div>
-                                <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                                <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                     <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Most Active Day</span>
                                     <div className="text-xl font-bold text-emerald-400 mt-1">{commitAnalytics.mostActiveDay.date} <span className="text-xs text-theme-text-disabled font-normal">({commitAnalytics.mostActiveDay.commits})</span></div>
                                 </div>
-                                <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                                <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                     <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">First Commit</span>
                                     <div className="text-xl font-bold text-theme-text-primary mt-1">{commitAnalytics.firstCommitDate}</div>
                                 </div>
-                                <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                                <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                     <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Latest Commit</span>
                                     <div className="text-xl font-bold text-theme-text-primary mt-1">{commitAnalytics.latestCommitDate}</div>
                                 </div>
-                                <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                                <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                     <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Contributors</span>
                                     <div className="text-xl font-bold text-theme-text-primary mt-1">{contributorAnalytics?.length || 0}</div>
                                 </div>
@@ -498,7 +498,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                 </div>
 
                 {/* 2. Contributor Analytics */}
-                <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
+                <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
                     <div className="mb-6 flex items-center justify-between">
                         <div>
                             <h4 className="text-lg font-bold text-theme-text-primary tracking-tight">2. Contributor Analytics</h4>
@@ -515,7 +515,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                             <div className="overflow-x-auto -mx-4 md:mx-0">
                                 <table className="w-full text-left border-collapse min-w-[800px]">
                                     <thead>
-                                        <tr className="border-b border-white/[0.06] text-xs font-bold text-theme-text-muted uppercase tracking-wider">
+                                        <tr className="border-b border-theme-border-primary/10 text-xs font-bold text-theme-text-muted uppercase tracking-wider">
                                             <th className="py-3 px-4 font-bold">Contributor</th>
                                             <th className="py-3 px-4 font-bold">Commits</th>
                                             <th className="py-3 px-4 font-bold">% of Total</th>
@@ -530,7 +530,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                     </thead>
                                     <tbody className="divide-y divide-white/[0.04]">
                                         {contributorAnalytics.map((c, idx) => (
-                                            <tr key={c.author} className="hover:bg-white/[0.02] transition-colors text-sm text-theme-text-secondary">
+                                            <tr key={c.author} className="hover:bg-theme-bg-tertiary transition-colors text-sm text-theme-text-secondary">
                                                 <td className="py-3 px-4 font-semibold text-theme-text-primary flex items-center gap-2">
                                                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: colors[idx % colors.length] }} />
                                                     {c.author}
@@ -593,7 +593,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
 
 
             {/* 4. Pull Request Analytics */}
-            <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
+            <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
                 <div className="mb-6 flex items-center justify-between">
                     <div>
                         <h4 className="text-lg font-bold text-theme-text-primary tracking-tight flex items-center gap-2">4. Pull Request Analytics</h4>
@@ -604,30 +604,30 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                 {prAnalytics && (
                     <div className="flex flex-col gap-6">
                         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                            <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                            <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                 <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Total PRs</span>
                                 <div className="text-xl font-bold text-theme-text-primary mt-1">{prAnalytics.totalPRs}</div>
                             </div>
-                            <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                            <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                 <span className="text-[10px] uppercase font-bold text-purple-400 tracking-wider">Merged PRs</span>
                                 <div className="text-xl font-bold text-purple-400 mt-1">{prAnalytics.mergedPRs}</div>
                             </div>
-                            <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                            <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                 <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">Open PRs</span>
                                 <div className="text-xl font-bold text-emerald-400 mt-1">{prAnalytics.openPRs}</div>
                             </div>
-                            <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                            <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                 <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Avg Time to Merge</span>
                                 <div className="text-xl font-bold text-theme-text-primary mt-1">{prAnalytics.avgTimeToMerge}</div>
                             </div>
-                            <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                            <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                 <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Avg PR Size (+/-)</span>
                                 <div className="text-lg font-bold text-theme-text-primary mt-1 flex gap-2">
                                     <span className="text-emerald-400">+{prAnalytics.avgAdditionsPerPR}</span>
                                     <span className="text-red-400">-{prAnalytics.avgDeletionsPerPR}</span>
                                 </div>
                             </div>
-                            <div className="bg-white/[0.02] border border-white/[0.04] p-3 rounded-xl">
+                            <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                 <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Total Reviews</span>
                                 <div className="text-xl font-bold text-theme-text-primary mt-1">{prAnalytics.totalReviews}</div>
                             </div>
@@ -688,7 +688,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             </div>
 
             {/* 8. Language / Technology Analytics */}
-            <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
+            <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 shadow-sm flex flex-col w-full">
                 <div className="mb-6 flex items-center justify-between">
                     <div>
                         <h4 className="text-lg font-bold text-theme-text-primary tracking-tight flex items-center gap-2">8. Language / Technology Analytics</h4>
@@ -703,10 +703,10 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                             {languageAnalytics.languages.map(lang => (
                                 <div key={lang.name} className="flex flex-col gap-1.5">
                                     <div className="flex items-center justify-between text-xs">
-                                        <span className="font-semibold text-zinc-200">{lang.name}</span>
+                                        <span className="font-semibold text-theme-text-secondary">{lang.name}</span>
                                         <span className="text-theme-text-disabled">{lang.percentage}% • {(lang.bytes / 1024).toFixed(1)} KB</span>
                                     </div>
-                                    <div className="w-full bg-white/[0.04] rounded-full h-1.5">
+                                    <div className="w-full bg-theme-bg-tertiary rounded-full h-1.5">
                                         <div className="h-1.5 rounded-full" style={{ width: `${lang.percentage}%`, backgroundColor: lang.color }}></div>
                                     </div>
                                 </div>
@@ -718,7 +718,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                         <h5 className="text-sm font-semibold text-theme-text-secondary mb-4 flex items-center gap-2"><Code className="w-4 h-4 text-theme-text-muted" /> Recognized Technologies</h5>
                         <div className="flex flex-wrap gap-2">
                             {languageAnalytics.frameworks.map(fw => (
-                                <span key={fw} className="px-3 py-1.5 bg-white/[0.03] border border-white/[0.08] rounded-lg text-sm font-medium text-theme-text-secondary flex items-center gap-1.5 shadow-sm">
+                                <span key={fw} className="px-3 py-1.5 bg-theme-bg-tertiary border border-white/[0.08] rounded-lg text-sm font-medium text-theme-text-secondary flex items-center gap-1.5 shadow-sm">
                                     <CheckCircle className="w-3.5 h-3.5 text-blue-400" />
                                     {fw}
                                 </span>
@@ -729,7 +729,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             </div>
 
             {/* Active Issues Queue */}
-            <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-sm">
+            <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 shadow-sm">
                 <div className="flex items-center justify-between mb-6">
                     <div>
                         <h4 className="text-sm font-bold text-theme-text-primary tracking-tight flex items-center gap-2">
@@ -752,7 +752,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                     {issuesLoading ? (
                         <div className="space-y-3">
                             {[1, 2, 3].map(i => (
-                                <div key={i} className="h-16 bg-white/[0.02] border border-white/[0.04] rounded-xl animate-pulse" />
+                                <div key={i} className="h-16 bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-xl animate-pulse" />
                             ))}
                         </div>
                     ) : activeIssues.length > 0 ? (
@@ -768,12 +768,12 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                         onClick={() => {
                                             navigate(getVanityIssueUrl({ _id: projectId, title: projectTitle, teamName: teamName }, issue));
                                         }}
-                                        className="group bg-white/[0.01] hover:bg-white/[0.03] border border-white/[0.05] hover:border-white/[0.1] rounded-xl p-4 flex items-center justify-between cursor-pointer transition-colors"
+                                        className="group bg-white/[0.01] hover:bg-theme-bg-tertiary border border-theme-border-primary/10 hover:border-white/[0.1] rounded-xl p-4 flex items-center justify-between cursor-pointer transition-colors"
                                     >
                                         <div className="flex flex-col gap-1 min-w-0">
                                             <div className="flex items-center gap-2">
                                                 <span className="text-[10px] font-mono text-theme-text-disabled">#{issue._id.substring(issue._id.length - 4)}</span>
-                                                <h5 className="text-sm font-bold text-zinc-200 group-hover:text-theme-text-primary truncate transition-colors">
+                                                <h5 className="text-sm font-bold text-theme-text-secondary group-hover:text-theme-text-primary truncate transition-colors">
                                                     {issue.title}
                                                 </h5>
                                             </div>
@@ -781,7 +781,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                                 <span className={`px-1.5 py-0.5 rounded uppercase font-bold text-[9px] tracking-wider
                                                     ${issue.status === 'open' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20' :
                                                         issue.status === 'in_progress' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' :
-                                                            'bg-white/[0.05] text-theme-text-muted border border-white/[0.1]'}`}
+                                                            'bg-theme-bg-tertiary text-theme-text-muted border border-white/[0.1]'}`}
                                                 >
                                                     {issue.status.replace('_', ' ')}
                                                 </span>
@@ -806,7 +806,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             </div>
 
             {/* Commit List Feed */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-4 border-t border-white/[0.06]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-4 border-t border-theme-border-primary/10">
                 <div>
                     <h3 className="text-lg font-bold text-theme-text-primary tracking-tight flex items-center gap-2">
                         <Github className="w-5 h-5 text-theme-text-muted" />
@@ -830,7 +830,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                         placeholder="Search commits..."
                         value={searchQuery}
                         onChange={handleSearch}
-                        className="block w-full pl-10 pr-10 py-2 border border-white/[0.08] rounded-xl leading-5 bg-zinc-950 text-theme-text-secondary placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/[0.2] focus:border-white/[0.2] sm:text-sm transition-colors"
+                        className="block w-full pl-10 pr-10 py-2 border border-white/[0.08] rounded-xl leading-5 bg-theme-bg-secondary text-theme-text-secondary placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/[0.2] focus:border-white/[0.2] sm:text-sm transition-colors"
                     />
                     {loading && (
                         <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
@@ -841,13 +841,13 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             </div>
 
             {error ? (
-                <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl p-4 md:p-8 flex flex-col items-center justify-center text-center">
+                <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-4 md:p-8 flex flex-col items-center justify-center text-center">
                     <AlertCircle className="w-8 h-8 text-theme-text-disabled mb-4" />
-                    <h4 className="text-sm font-semibold text-zinc-200 mb-2">Unable to load commit activity</h4>
+                    <h4 className="text-sm font-semibold text-theme-text-secondary mb-2">Unable to load commit activity</h4>
                     <p className="text-xs text-theme-text-muted mb-6">{error}</p>
                     <button
                         onClick={() => { setPage(1); setSearchQuery(''); setIsSearching(true); }}
-                        className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] rounded-lg text-sm font-medium text-theme-text-secondary transition-colors"
+                        className="px-4 py-2 bg-theme-bg-tertiary hover:bg-white/[0.1] border border-white/[0.1] rounded-lg text-sm font-medium text-theme-text-secondary transition-colors"
                     >
                         Retry
                     </button>
@@ -855,19 +855,19 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             ) : loading && !isSearching && (commits.length === 0 || currentApiPage !== loadedApiPage) ? (
                 <div className="space-y-3">
                     {[1, 2, 3, 4, 5].map((i) => (
-                        <div key={i} className="flex items-center gap-4 p-4 rounded-xl border border-white/[0.04] bg-white/[0.01] animate-pulse">
-                            <div className="w-8 h-8 rounded-full bg-white/[0.05]" />
+                        <div key={i} className="flex items-center gap-4 p-4 rounded-xl border border-theme-border-primary/10 bg-white/[0.01] animate-pulse">
+                            <div className="w-8 h-8 rounded-full bg-theme-bg-tertiary" />
                             <div className="flex-1 space-y-2">
-                                <div className="h-4 bg-white/[0.05] rounded w-1/3" />
-                                <div className="h-3 bg-white/[0.05] rounded w-1/4" />
+                                <div className="h-4 bg-theme-bg-tertiary rounded w-1/3" />
+                                <div className="h-3 bg-theme-bg-tertiary rounded w-1/4" />
                             </div>
                         </div>
                     ))}
                 </div>
             ) : commits.length === 0 ? (
-                <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl p-6 md:p-12 flex flex-col items-center justify-center text-center">
+                <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-6 md:p-12 flex flex-col items-center justify-center text-center">
                     <GitCommit className="w-8 h-8 text-zinc-600 mb-4" />
-                    <h4 className="text-sm font-semibold text-zinc-200 mb-2">No commit activity yet</h4>
+                    <h4 className="text-sm font-semibold text-theme-text-secondary mb-2">No commit activity yet</h4>
                     <p className="text-xs text-theme-text-disabled max-w-sm">
                         {searchQuery
                             ? "No commits match your search query."
@@ -876,7 +876,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                 </div>
             ) : (
                 <div className="flex flex-col space-y-4">
-                    <div className="bg-zinc-950 border border-white/[0.06] rounded-2xl overflow-hidden shadow-sm">
+                    <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl overflow-hidden shadow-sm">
                         <div className="divide-y divide-white/[0.04]">
                             {commits.slice(startIndex, startIndex + 10).map((commit, idx) => (
                                 <motion.div
@@ -885,20 +885,20 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                     transition={{ duration: 0.2, delay: idx * 0.03 }}
                                     key={commit.sha}
                                     onClick={() => setSelectedCommit(commit)}
-                                    className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 hover:bg-white/[0.02] cursor-pointer transition-colors"
+                                    className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 hover:bg-theme-bg-tertiary cursor-pointer transition-colors"
                                 >
                                     <div className="flex items-start gap-4 min-w-0">
-                                        <div className="mt-1 shrink-0 p-1.5 rounded-lg bg-white/[0.03] border border-white/[0.05] text-theme-text-disabled group-hover:text-theme-text-secondary group-hover:bg-white/[0.05] transition-all">
+                                        <div className="mt-1 shrink-0 p-1.5 rounded-lg bg-theme-bg-tertiary border border-theme-border-primary/10 text-theme-text-disabled group-hover:text-theme-text-secondary group-hover:bg-theme-bg-tertiary transition-all">
                                             <GitCommit className="w-4 h-4" />
                                         </div>
                                         <div className="min-w-0 flex-1">
-                                            <h4 className="text-[14px] font-semibold text-zinc-200 group-hover:text-theme-text-primary truncate pr-4 transition-colors">
+                                            <h4 className="text-[14px] font-semibold text-theme-text-secondary group-hover:text-theme-text-primary truncate pr-4 transition-colors">
                                                 {commit.message.split('\n')[0]}
                                             </h4>
                                             <div className="flex items-center gap-2 mt-1.5 text-xs text-theme-text-disabled">
                                                 <span className="font-medium text-theme-text-muted">{commit.author?.name || 'Developer'}</span>
                                                 <span className="w-1 h-1 rounded-full bg-white/[0.15]"></span>
-                                                <span className="font-mono text-[10px] text-theme-text-disabled bg-white/[0.05] px-1.5 py-0.5 rounded uppercase tracking-wider">
+                                                <span className="font-mono text-[10px] text-theme-text-disabled bg-theme-bg-tertiary px-1.5 py-0.5 rounded uppercase tracking-wider">
                                                     {commit.sha.substring(0, 7)}
                                                 </span>
                                             </div>
@@ -923,7 +923,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                             <button
                                 onClick={() => setPage(p => Math.max(1, p - 1))}
                                 disabled={page === 1 || loading}
-                                className="p-1.5 rounded-lg text-theme-text-muted hover:text-theme-text-primary hover:bg-white/[0.05] disabled:opacity-30 disabled:hover:bg-transparent transition-colors flex items-center gap-1 text-xs font-semibold"
+                                className="p-1.5 rounded-lg text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-bg-tertiary disabled:opacity-30 disabled:hover:bg-transparent transition-colors flex items-center gap-1 text-xs font-semibold"
                             >
                                 <ChevronLeft className="w-4 h-4" />
                                 Previous
@@ -931,7 +931,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                             <button
                                 onClick={() => setPage(p => p + 1)}
                                 disabled={(page * 10 >= pagination.total) || loading}
-                                className="p-1.5 rounded-lg text-theme-text-muted hover:text-theme-text-primary hover:bg-white/[0.05] disabled:opacity-30 disabled:hover:bg-transparent transition-colors flex items-center gap-1 text-xs font-semibold"
+                                className="p-1.5 rounded-lg text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-bg-tertiary disabled:opacity-30 disabled:hover:bg-transparent transition-colors flex items-center gap-1 text-xs font-semibold"
                             >
                                 Next
                                 <ChevronRight className="w-4 h-4" />

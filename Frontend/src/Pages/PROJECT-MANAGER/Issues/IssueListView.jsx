@@ -241,7 +241,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                     <CustomSelect
                         value={typeFilter}
                         onChange={(e) => setTypeFilter(e.target.value)}
-                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
+                        className="bg-theme-bg-primary border border-theme-border-primary/10 text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
                     >
                         <option value="">All Types</option>
                         <option value="issue">Issue</option>
@@ -251,7 +251,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                     <CustomSelect
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
-                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
+                        className="bg-theme-bg-primary border border-theme-border-primary/10 text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
                     >
                         <option value="">All Statuses</option>
                         <option value="open">Open</option>
@@ -261,7 +261,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                     <CustomSelect
                         value={priorityFilter}
                         onChange={(e) => setPriorityFilter(e.target.value)}
-                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
+                        className="bg-theme-bg-primary border border-theme-border-primary/10 text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
                     >
                         <option value="">All Priorities</option>
                         <option value="urgent">Urgent</option>
@@ -273,7 +273,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
 
                 <button
                     onClick={() => setCreateModalOpen(true)}
-                    className="bg-white hover:bg-zinc-200 text-black font-bold py-2 px-4 rounded-xl transition-all duration-200 shadow-[0_0_15px_rgba(255,255,255,0.1)] text-sm whitespace-nowrap active:scale-95 flex items-center gap-1.5"
+                    className="bg-theme-text-primary hover:opacity-90 text-theme-bg-primary font-bold py-2 px-4 rounded-xl transition-all duration-200 shadow-[0_0_15px_rgba(255,255,255,0.1)] text-sm whitespace-nowrap active:scale-95 flex items-center gap-1.5"
                 >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4" /></svg>
                     New Issue
@@ -282,10 +282,10 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
 
             {loading ? (
                 <div className="space-y-3">
-                    {[1, 2, 3].map(i => <div key={i} className="h-16 bg-[#0a0a0a] border border-white/[0.05] rounded-xl animate-pulse"></div>)}
+                    {[1, 2, 3].map(i => <div key={i} className="h-16 bg-theme-bg-primary border border-theme-border-primary/10 rounded-xl animate-pulse"></div>)}
                 </div>
             ) : issues.length === 0 ? (
-                <div className="text-center py-12 bg-[#0a0a0a] border border-white/[0.05] rounded-2xl">
+                <div className="text-center py-12 bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl">
                     <p className="text-theme-text-muted font-medium">No issues found. Create one to get started.</p>
                 </div>
             ) : (
@@ -323,7 +323,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                 <div className={`${theme.topBg} p-6 flex-1 flex flex-col rounded-[24px]`}>
                                     {/* Date & Bookmark / Alert */}
                                     <div className="flex justify-between items-start mb-8 relative">
-                                        <div className="bg-white text-black text-[14px] font-bold px-4 py-2 rounded-full shadow-sm z-10">
+                                        <div className="bg-theme-text-primary text-theme-bg-primary text-[14px] font-bold px-4 py-2 rounded-full shadow-sm z-10">
                                             {issue.deadline ? new Date(issue.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'No deadline'}
                                         </div>
                                         {alertReasons.length > 0 ? (
@@ -388,7 +388,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                         <span className="text-[#1a1a1a] font-bold text-[22px] mb-1">
                                             {issue.estimatedTimeMinutes > 0 ? `${(issue.estimatedTimeMinutes / 60).toFixed(1)}h` : 'No est.'}
                                         </span>
-                                        <div className="flex flex-wrap items-center gap-1.5 text-gray-400 text-[14px] font-medium">
+                                        <div className="flex flex-wrap items-center gap-1.5 text-theme-text-muted text-[14px] font-medium">
                                             {issue.assignedTo ? (
                                                 <span className="truncate">{issue.assignedTo.firstName} {issue.assignedTo.lastName}</span>
                                             ) : (
@@ -428,7 +428,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                         </div>
                                     </div>
                                     
-                                    <button className="bg-[#1a1a1a] text-theme-text-primary font-bold px-7 py-3 rounded-full text-[15px] hover:bg-theme-bg-primary transition-colors shrink-0">
+                                    <button className="bg-theme-bg-primary text-theme-text-primary font-bold px-7 py-3 rounded-full text-[15px] hover:bg-theme-bg-primary transition-colors shrink-0">
                                         Details
                                     </button>
                                 </div>

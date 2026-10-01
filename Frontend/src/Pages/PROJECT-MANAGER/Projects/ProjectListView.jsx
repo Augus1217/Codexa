@@ -81,7 +81,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                     <CustomSelect
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
-                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
+                        className="bg-theme-bg-primary border border-theme-border-primary/10 text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
                     >
                         <option value="">All Statuses</option>
                         <option value="planning">Planning</option>
@@ -92,7 +92,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                     <CustomSelect
                         value={priorityFilter}
                         onChange={(e) => setPriorityFilter(e.target.value)}
-                        className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
+                        className="bg-theme-bg-primary border border-theme-border-primary/10 text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
                     >
                         <option value="">All Priorities</option>
                         <option value="urgent">Urgent</option>
@@ -104,7 +104,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
 
                 <button
                     onClick={() => setCreateModalOpen(true)}
-                    className="bg-white hover:bg-zinc-200 text-black font-bold py-2 px-4 rounded-xl transition-all duration-200 shadow-[0_0_15px_rgba(255,255,255,0.1)] text-sm active:scale-95 flex items-center gap-1.5"
+                    className="bg-theme-text-primary hover:opacity-90 text-theme-bg-primary font-bold py-2 px-4 rounded-xl transition-all duration-200 shadow-[0_0_15px_rgba(255,255,255,0.1)] text-sm active:scale-95 flex items-center gap-1.5"
                 >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4" /></svg>
                     New Project
@@ -113,10 +113,10 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
 
             {loading ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {[1, 2, 3].map(i => <div key={i} className="h-40 bg-[#0a0a0a] border border-white/[0.05] rounded-2xl animate-pulse"></div>)}
+                    {[1, 2, 3].map(i => <div key={i} className="h-40 bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl animate-pulse"></div>)}
                 </div>
             ) : projects.length === 0 ? (
-                <div className="text-center py-12 bg-[#0a0a0a] border border-white/[0.05] rounded-2xl">
+                <div className="text-center py-12 bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl">
                     <p className="text-theme-text-muted font-medium">No projects found. Create one to get started.</p>
                 </div>
             ) : (
@@ -138,7 +138,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                                 <div className={`${theme.topBg} p-6 flex-1 flex flex-col rounded-[24px]`}>
                                     {/* Status & Github */}
                                     <div className="flex justify-between items-start mb-8">
-                                        <div className="bg-white text-black text-[14px] font-bold px-4 py-2 rounded-full shadow-sm flex items-center gap-2">
+                                        <div className="bg-theme-text-primary text-theme-bg-primary text-[14px] font-bold px-4 py-2 rounded-full shadow-sm flex items-center gap-2">
                                             <span className="w-2 h-2 rounded-full bg-theme-bg-primary/80" />
                                             {project.status ? project.status.replace('_', ' ') : 'PLANNING'}
                                         </div>
@@ -199,13 +199,13 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                                         <span className="text-[#1a1a1a] font-bold text-[20px] mb-1 truncate max-w-[150px]">
                                             {creatorName}
                                         </span>
-                                        <div className="flex flex-wrap items-center gap-1.5 text-gray-400 text-[14px] font-medium">
+                                        <div className="flex flex-wrap items-center gap-1.5 text-theme-text-muted text-[14px] font-medium">
                                             <span>Created</span>
                                             <span>{project.createdAt ? new Date(project.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recently'}</span>
                                         </div>
                                     </div>
                                     
-                                    <button className="bg-[#1a1a1a] text-theme-text-primary font-bold px-7 py-3 rounded-full text-[15px] hover:bg-theme-bg-primary transition-colors shrink-0">
+                                    <button className="bg-theme-bg-primary text-theme-text-primary font-bold px-7 py-3 rounded-full text-[15px] hover:bg-theme-bg-primary transition-colors shrink-0">
                                         Details
                                     </button>
                                 </div>

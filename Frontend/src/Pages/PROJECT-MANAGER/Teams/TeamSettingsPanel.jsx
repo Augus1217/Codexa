@@ -80,7 +80,7 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
 
     return (
         <div className="space-y-6">
-            <div className="bg-[#0a0a0a] rounded-2xl p-7 shadow-2xl">
+            <div className="bg-theme-bg-primary rounded-2xl p-7 shadow-2xl">
                 <h3 className="text-lg font-bold text-theme-text-primary mb-6">General Settings</h3>
 
                 {/* Logo picker */}
@@ -99,7 +99,7 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
                     </div>
                     {isLeader && (
                         <div>
-                            <label className="cursor-pointer bg-[#121212] hover:bg-white hover:text-black text-theme-text-primary text-xs font-bold py-2 px-4 rounded-xl border border-theme-border-primary/10 transition-all select-none">
+                            <label className="cursor-pointer bg-theme-bg-secondary hover:bg-white hover:text-black text-theme-text-primary text-xs font-bold py-2 px-4 rounded-xl border border-theme-border-primary/10 transition-all select-none">
                                 {uploadingLogo ? 'Uploading...' : 'Change Logo'}
                                 <input
                                     type="file"
@@ -140,7 +140,7 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="bg-white hover:bg-zinc-200 text-black font-extrabold py-3 px-4 md:px-6 rounded-xl transition-all shadow-lg disabled:opacity-50"
+                                className="bg-theme-text-primary hover:opacity-90 text-theme-bg-primary font-extrabold py-3 px-4 md:px-6 rounded-xl transition-all shadow-lg disabled:opacity-50"
                             >
                                 {loading ? 'Saving...' : 'Save Changes'}
                             </button>
@@ -150,7 +150,7 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
             </div>
 
             {isLeader && (
-                <div className="bg-[#0a0a0a] rounded-2xl p-7 shadow-2xl">
+                <div className="bg-theme-bg-primary rounded-2xl p-7 shadow-2xl">
                     <h3 className="text-lg font-bold text-theme-text-primary mb-2">Invite Link</h3>
                     <p className="text-sm text-theme-text-muted mb-6">Share this link with others so they can join your team.</p>
 
@@ -164,7 +164,7 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
                         <button
                             onClick={() => setIsRegenerateModalOpen(true)}
                             disabled={generatingCode}
-                            className="bg-[#121212] hover:bg-white hover:text-black text-theme-text-primary font-bold py-3.5 px-5 rounded-xl transition-all disabled:opacity-50 whitespace-nowrap shadow-sm"
+                            className="bg-theme-bg-secondary hover:bg-white hover:text-black text-theme-text-primary font-bold py-3.5 px-5 rounded-xl transition-all disabled:opacity-50 whitespace-nowrap shadow-sm"
                         >
                             Revoke Link
                         </button>

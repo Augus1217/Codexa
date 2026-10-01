@@ -3,6 +3,8 @@ import axios from 'axios';
 import BASE_URL from './auth/baseURL';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useRef } from 'react';
 import { 
     Search, Users, FolderRoot, Globe, Activity, TrendingUp, 
     ChevronRight, Star, Code, Loader2, UserPlus, 
@@ -31,7 +33,7 @@ const getColorTheme = (str) => {
 
 // Components
 const MetricCard = ({ title, value, icon: Icon, colorClass }) => (
-    <div className="bg-[#0A0A0A] border border-white/5 rounded-2xl p-5 hover:border-theme-border-primary/10 transition-colors">
+    <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-5 hover:border-theme-border-primary/10 transition-colors">
         <div className="flex justify-between items-start mb-2">
             <p className="text-theme-text-muted text-sm font-medium">{title}</p>
             <div className={`p-2 rounded-lg bg-theme-border-primary/5 ${colorClass}`}>
@@ -52,7 +54,7 @@ const ProjectCard = ({ project, navigate }) => {
     return (
         <div
             onClick={() => navigate(`/p/${project.publicSlug || project._id}`)}
-            className="flex flex-col bg-white rounded-[32px] cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl border border-gray-200 p-2 group"
+            className="flex flex-col bg-theme-text-primary rounded-[32px] cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl border border-gray-200 p-2 group"
         >
             {/* Inner Colored Top Section */}
             <div className={`${theme.topBg} p-6 flex-1 flex flex-col rounded-[24px] relative overflow-hidden`}>
@@ -66,7 +68,7 @@ const ProjectCard = ({ project, navigate }) => {
                 <div className="relative z-10 flex flex-col h-full">
                     {/* Team Name & Github */}
                     <div className="flex justify-between items-start mb-8">
-                        <div className="bg-white text-black text-[14px] font-bold px-4 py-2 rounded-full shadow-sm flex items-center gap-2">
+                        <div className="bg-theme-text-primary text-theme-bg-primary text-[14px] font-bold px-4 py-2 rounded-full shadow-sm flex items-center gap-2">
                             <Globe size={14} className="text-blue-500" />
                             PUBLIC
                         </div>
@@ -76,13 +78,13 @@ const ProjectCard = ({ project, navigate }) => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
-                                className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-black hover:bg-gray-50 transition-colors shadow-sm shrink-0"
+                                className="w-10 h-10 rounded-full bg-theme-text-primary flex items-center justify-center text-theme-bg-primary hover:bg-gray-50 transition-colors shadow-sm shrink-0"
                                 title="View on GitHub"
                             >
                                 <Github size={18} />
                             </a>
                         ) : (
-                            <button className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-black hover:bg-gray-50 transition-colors shadow-sm shrink-0">
+                            <button className="w-10 h-10 rounded-full bg-theme-text-primary flex items-center justify-center text-theme-bg-primary hover:bg-gray-50 transition-colors shadow-sm shrink-0">
                                 <svg className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" /></svg>
                             </button>
                         )}
@@ -94,11 +96,11 @@ const ProjectCard = ({ project, navigate }) => {
                             <p className={`${theme.text} text-[15px] font-semibold mb-2 uppercase tracking-wide`}>Community Project</p>
                             <h3 className={`${theme.text} text-[26px] font-bold leading-[1.2] line-clamp-3 pr-2`}>{project.title}</h3>
                         </div>
-                        <div className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-white shadow-sm border border-black/5 mt-1 relative">
+                        <div className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-theme-text-primary shadow-sm border border-black/5 mt-1 relative">
                             {hasPhoto ? (
                                 <img src={creatorPhoto} alt={creatorName} className="w-full h-full object-cover" />
                             ) : (
-                                <span className="text-lg font-bold text-black">{creatorInitials}</span>
+                                <span className="text-lg font-bold text-theme-bg-primary">{creatorInitials}</span>
                             )}
                             <div className="absolute inset-0 bg-theme-bg-primary opacity-10"></div>
                         </div>
@@ -106,10 +108,10 @@ const ProjectCard = ({ project, navigate }) => {
 
                     {/* Tags */}
                     <div className="flex flex-wrap gap-2 mt-auto">
-                        <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide bg-white/50 uppercase`}>
+                        <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide bg-theme-text-primary/50 uppercase`}>
                             {project.status ? project.status.replace('_', ' ') : 'PLANNING'}
                         </span>
-                        <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide bg-white/50 uppercase`}>
+                        <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide bg-theme-text-primary/50 uppercase`}>
                             {project.priority || 'MEDIUM'}
                         </span>
                     </div>
@@ -117,18 +119,18 @@ const ProjectCard = ({ project, navigate }) => {
             </div>
 
             {/* Bottom Section */}
-            <div className="bg-white px-5 py-4 pt-5 pb-5 flex justify-between items-center rounded-b-[24px]">
+            <div className="bg-theme-text-primary px-5 py-4 pt-5 pb-5 flex justify-between items-center rounded-b-[24px]">
                 <div className="flex flex-col min-w-0">
                     <span className="text-[#1a1a1a] font-bold text-[20px] mb-1 truncate max-w-[150px]">
                         @{project.createdBy?.username || "unknown"}
                     </span>
-                    <div className="flex flex-wrap items-center gap-1.5 text-gray-400 text-[14px] font-medium">
+                    <div className="flex flex-wrap items-center gap-1.5 text-theme-text-muted text-[14px] font-medium">
                         <span>Created</span>
                         <span>{project.createdAt ? new Date(project.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recently'}</span>
                     </div>
                 </div>
                 
-                <button className="bg-[#1a1a1a] text-theme-text-primary font-bold px-7 py-3 rounded-full text-[15px] hover:bg-theme-bg-primary transition-colors shrink-0">
+                <button className="bg-theme-bg-primary text-theme-text-primary font-bold px-7 py-3 rounded-full text-[15px] hover:bg-theme-bg-primary transition-colors shrink-0">
                     Explore
                 </button>
             </div>
@@ -137,7 +139,7 @@ const ProjectCard = ({ project, navigate }) => {
 };
 
 const DeveloperCard = ({ dev, onConnect, pendingAction, isSent, isRemoving }) => (
-    <div className={`bg-[#0A0A0A] border border-white/5 rounded-2xl p-6 hover:border-theme-border-primary/10 transition-all duration-500 flex flex-col items-center text-center relative overflow-hidden group ${
+    <div className={`bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-6 hover:border-theme-border-primary/10 transition-all duration-500 flex flex-col items-center text-center relative overflow-hidden group ${
         isRemoving ? 'opacity-0 scale-90 translate-y-4 pointer-events-none' : ''
     }`}>
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -147,7 +149,7 @@ const DeveloperCard = ({ dev, onConnect, pendingAction, isSent, isRemoving }) =>
             <div className="w-20 h-20 rounded-2xl overflow-hidden border border-theme-border-primary/10 bg-theme-bg-elevated mx-auto group-hover:scale-105 transition-transform">
                 <img src={dev.photoUrl?.url || "https://geographyandyou.com/images/user-profile.png"} className="w-full h-full object-cover" alt="dev avatar" />
             </div>
-            <div className="absolute -bottom-2 -right-2 bg-[#000000] border border-theme-border-primary/10 text-theme-text-primary text-[10px] font-black px-2 py-0.5 rounded-lg flex items-center gap-1 shadow-lg" title="Builder Score">
+            <div className="absolute -bottom-2 -right-2 bg-theme-bg-secondary border border-theme-border-primary/10 text-theme-text-primary text-[10px] font-black px-2 py-0.5 rounded-lg flex items-center gap-1 shadow-lg" title="Builder Score">
                 <Activity size={10} className="text-blue-400"/> {dev.builderScore}
             </div>
         </div>
@@ -158,12 +160,12 @@ const DeveloperCard = ({ dev, onConnect, pendingAction, isSent, isRemoving }) =>
         <p className="text-theme-text-muted text-sm mb-4 line-clamp-2 min-h-[40px]">{dev.profession || dev.about || "Developer at CodeSarthi"}</p>
 
         {/* Project Counts */}
-        <div className="flex items-center gap-4 mb-6 w-full justify-center bg-white/[0.02] py-2 rounded-xl border border-white/5">
+        <div className="flex items-center gap-4 mb-6 w-full justify-center bg-theme-bg-tertiary py-2 rounded-xl border border-theme-border-primary/10">
             <div className="text-center">
                 <div className="text-theme-text-primary font-black text-lg">{dev.totalProjectsCount || 0}</div>
                 <div className="text-[9px] text-theme-text-disabled uppercase font-bold tracking-widest">Projects</div>
             </div>
-            <div className="w-px h-6 bg-white/10" />
+            <div className="w-px h-6 bg-theme-text-primary/10" />
             <div className="text-center">
                 <div className="text-theme-text-primary font-black text-lg">{dev.publicProjectsCount || 0}</div>
                 <div className="text-[9px] text-theme-text-disabled uppercase font-bold tracking-widest">Public</div>
@@ -175,10 +177,10 @@ const DeveloperCard = ({ dev, onConnect, pendingAction, isSent, isRemoving }) =>
             disabled={pendingAction === dev._id || isSent}
             className={`w-full mt-auto font-semibold py-2.5 rounded-xl transition-all duration-300 text-sm flex items-center justify-center gap-2 border disabled:opacity-100 ${
                 isSent
-                ? 'bg-white text-black border-white'
+                ? 'bg-theme-text-primary text-theme-bg-primary border-white'
                 : pendingAction === dev._id
                 ? 'bg-theme-border-primary/5 text-theme-text-primary border-theme-border-primary/10 opacity-50 cursor-not-allowed'
-                : 'bg-theme-border-primary/5 hover:bg-white text-theme-text-primary hover:text-black border-theme-border-primary/10 hover:border-white'
+                : 'bg-theme-border-primary/5 hover:bg-theme-text-primary text-theme-text-primary hover:text-theme-bg-primary border-theme-border-primary/10 hover:border-white'
             }`}
         >
             {pendingAction === dev._id ? (
@@ -197,7 +199,7 @@ const DeveloperCard = ({ dev, onConnect, pendingAction, isSent, isRemoving }) =>
 );
 
 const LeaderboardRow = ({ dev, index }) => (
-    <div className="flex items-center gap-4 p-4 hover:bg-white/[0.02] border-b border-white/5 transition-colors group">
+    <div className="flex items-center gap-4 p-4 hover:bg-theme-bg-tertiary border-b border-theme-border-primary/10 transition-colors group">
         <div className="w-8 text-center">
             {index === 0 ? <Medal size={24} className="text-yellow-500 mx-auto" /> : 
              index === 1 ? <Medal size={24} className="text-theme-text-secondary mx-auto" /> : 
@@ -235,6 +237,21 @@ export default function Explore() {
     const [leaderboard, setLeaderboard] = useState([]);
     
     const [searchQuery, setSearchQuery] = useState("");
+    const [isExpanded, setIsExpanded] = useState(false);
+    const searchInputRef = useRef(null);
+
+    const buttonVariants = {
+        collapse: { width: "300px" },
+        expand: { width: "100%", paddingLeft: "70px" }
+    };
+
+    const iconBubbleVariant = {
+        collapse: { scale: 0, opacity: 0, x: 20 },
+        expand: { scale: 1, opacity: 1, x: 0 }
+    };
+
+    const TRANSITION = { duration: 0.4, type: "spring", bounce: 0.25 };
+
     const [searchResults, setSearchResults] = useState(null);
     const [isSearching, setIsSearching] = useState(false);
     
@@ -357,7 +374,7 @@ export default function Explore() {
 
     if (loading) {
         return (
-            <div className="w-full min-h-screen bg-[#000000] flex items-center justify-center flex-col gap-4">
+            <div className="w-full min-h-screen bg-theme-bg-secondary flex items-center justify-center flex-col gap-4">
                 <Loader2 className="w-10 h-10 text-theme-text-primary animate-spin" />
                 <p className="text-theme-text-disabled font-medium">Loading Community Data...</p>
             </div>
@@ -365,34 +382,72 @@ export default function Explore() {
     }
 
     return (
-        <div className="w-full min-h-screen bg-[#000000] text-theme-text-primary p-4 md:p-10 font-sans selection:bg-white/20 pb-32">
+        <div className="w-full min-h-screen bg-theme-bg-secondary text-theme-text-primary p-4 md:p-10 font-sans selection:bg-theme-text-primary/20 pb-32">
             <div className="max-w-[1600px] mx-auto space-y-16">
                 
                 {/* EXPLORE HEADER & SEARCH */}
                 <div className="text-center max-w-4xl mx-auto pt-8">
-                    <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-4 bg-gradient-to-r from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent">
+                    <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-4 bg-gradient-to-r from-theme-text-primary via-theme-text-primary to-theme-text-muted bg-clip-text text-transparent">
                         Explore CodeSarthi
                     </h1>
                     <p className="text-lg md:text-xl text-theme-text-muted mb-10">
                         Discover developers, projects, and ideas shaping the CodeSarthi community.
                     </p>
                     
-                    <div className="relative w-full max-w-2xl mx-auto">
-                        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <Search className="h-5 w-5 text-theme-text-disabled" />
-                        </div>
-                        <input
-                            type="text"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="Search developers, projects, skills..."
-                            className="w-full pl-12 pr-4 py-4 bg-[#0A0A0A] border border-theme-border-primary/10 rounded-2xl text-theme-text-primary placeholder-zinc-500 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all shadow-xl shadow-black/50 text-lg"
-                        />
-                        {isSearching && (
-                            <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
-                                <Loader2 className="h-5 w-5 text-theme-text-disabled animate-spin" />
-                            </div>
-                        )}
+                    <div className='relative flex items-center justify-center w-full h-[60px] mx-auto' style={{ maxWidth: '672px' }}>
+                        <motion.div
+                            variants={iconBubbleVariant}
+                            initial="collapse"
+                            animate={isExpanded ? "expand" : "collapse"}
+                            transition={TRANSITION}
+                            className='absolute left-0 flex items-center justify-center h-[60px] w-[60px] z-10' 
+                        >
+                            <span className='h-[50px] w-[50px] flex items-center justify-center bg-theme-bg-tertiary border border-theme-border-primary/20 rounded-full shadow-lg'>
+                                <Search className="w-5 h-5 text-theme-text-primary" />
+                            </span>
+                        </motion.div>
+                        
+                        <motion.div
+                            variants={buttonVariants}
+                            initial="collapse"
+                            animate={isExpanded ? "expand" : "collapse"}
+                            transition={TRANSITION}
+                            className='relative flex items-center justify-center outline-none border-none h-[60px] z-20 origin-center'
+                        >
+                            <button 
+                                onClick={() => { setIsExpanded(true); setTimeout(() => searchInputRef.current?.focus(), 100); }} 
+                                className='h-[55px] w-full cursor-pointer flex items-center rounded-full bg-theme-bg-secondary border border-theme-border-primary/20 text-theme-text-primary font-medium shadow-xl px-4 overflow-hidden transition-colors hover:border-theme-border-primary/40'
+                            >
+                                <AnimatePresence>
+                                    {!isExpanded && (
+                                        <motion.span 
+                                            initial={{ opacity: 0, scale: 0 }}
+                                            animate={{ opacity: 1, scale: 1 }}
+                                            exit={{ opacity: 0, scale: 0, width: 0, marginRight: 0 }}
+                                            transition={{ duration: 0.2 }}
+                                            className='flex items-center justify-center mr-3 text-theme-text-disabled shrink-0'
+                                        >
+                                            <Search className="w-5 h-5" />
+                                        </motion.span>
+                                    )}
+                                </AnimatePresence>
+                                <motion.input
+                                    layout
+                                    ref={searchInputRef}
+                                    value={searchQuery}
+                                    type="text"
+                                    placeholder={isExpanded ? "Search developers, projects, skills..." : "Search..."}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    onBlur={() => { if (!searchQuery) { setIsExpanded(false) } }}
+                                    className='h-full w-full bg-transparent text-lg placeholder-zinc-500 outline-none text-theme-text-primary'
+                                />
+                                {isSearching && (
+                                    <span className="pl-3 flex items-center shrink-0">
+                                        <Loader2 className="h-5 w-5 text-theme-text-disabled animate-spin" />
+                                    </span>
+                                )}
+                            </button>
+                        </motion.div>
                     </div>
                 </div>
 
@@ -432,7 +487,7 @@ export default function Explore() {
                         )}
 
                         {searchResults.projects.length === 0 && searchResults.developers.length === 0 && !isSearching && (
-                            <div className="text-center py-20 bg-[#0A0A0A] border border-white/5 rounded-3xl">
+                            <div className="text-center py-20 bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl">
                                 <Search className="w-12 h-12 text-zinc-600 mx-auto mb-4" />
                                 <h3 className="text-xl font-bold text-theme-text-primary mb-2">No results found</h3>
                                 <p className="text-theme-text-disabled">Try adjusting your search terms.</p>
@@ -473,11 +528,11 @@ export default function Explore() {
                                             ))}
                                         </div>
                                     ) : (
-                                        <div className="bg-[#0A0A0A] border border-white/5 rounded-3xl p-12 text-center">
+                                        <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl p-12 text-center">
                                             <FolderRoot className="w-12 h-12 text-zinc-600 mx-auto mb-4" />
                                             <h3 className="text-xl font-bold text-theme-text-primary mb-2">No public projects yet.</h3>
                                             <p className="text-theme-text-disabled mb-6">Be the first developer to showcase a project.</p>
-                                            <button onClick={() => navigate('/app/projects')} className="bg-white text-black font-bold px-6 py-2.5 rounded-xl hover:bg-zinc-200 transition-colors">Go to Projects</button>
+                                            <button onClick={() => navigate('/app/projects')} className="bg-theme-text-primary text-theme-bg-primary font-bold px-6 py-2.5 rounded-xl hover:opacity-90 transition-colors">Go to Projects</button>
                                         </div>
                                     )}
                                 </section>
@@ -506,7 +561,7 @@ export default function Explore() {
                                             <button 
                                                 onClick={loadMoreDevelopers}
                                                 disabled={loadingMoreDevs}
-                                                className="bg-[#0A0A0A] hover:bg-theme-border-primary/5 border border-theme-border-primary/10 text-theme-text-primary font-semibold py-3 px-8 rounded-xl transition-all duration-300 flex items-center gap-2 disabled:opacity-50"
+                                                className="bg-theme-bg-primary hover:bg-theme-border-primary/5 border border-theme-border-primary/10 text-theme-text-primary font-semibold py-3 px-8 rounded-xl transition-all duration-300 flex items-center gap-2 disabled:opacity-50"
                                             >
                                                 {loadingMoreDevs ? <Loader2 size={18} className="animate-spin" /> : null}
                                                 {loadingMoreDevs ? "Loading..." : "Load More Profiles"}
@@ -518,15 +573,15 @@ export default function Explore() {
 
                             {/* RIGHT COLUMN: LEADERBOARD */}
                             <div className="xl:col-span-1">
-                                <div className="bg-[#0A0A0A] border border-white/5 rounded-3xl overflow-hidden sticky top-24">
-                                    <div className="p-6 border-b border-white/5 relative">
+                                <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl overflow-hidden sticky top-24">
+                                    <div className="p-6 border-b border-theme-border-primary/10 relative">
                                         <div className="flex items-center justify-between">
                                             <h2 className="text-2xl font-bold text-theme-text-primary flex items-center gap-2">
                                                 <Star className="text-yellow-500 fill-yellow-500/20" /> CodeSarthi Builders
                                             </h2>
                                             <button 
                                                 onClick={() => setShowRules(!showRules)}
-                                                className={`p-1.5 rounded-lg border transition-colors ${showRules ? 'bg-white/10 border-white/20 text-theme-text-primary' : 'bg-transparent border-transparent text-theme-text-disabled hover:text-theme-text-primary hover:bg-theme-border-primary/5'}`}
+                                                className={`p-1.5 rounded-lg border transition-colors ${showRules ? 'bg-theme-text-primary/10 border-theme-border-primary/20 text-theme-text-primary' : 'bg-transparent border-transparent text-theme-text-disabled hover:text-theme-text-primary hover:bg-theme-border-primary/5'}`}
                                             >
                                                 <Info size={18} />
                                             </button>
@@ -535,8 +590,8 @@ export default function Explore() {
                                         
                                         {/* Rules Dropdown */}
                                         {showRules && (
-                                            <div className="absolute top-6 right-6 w-full max-w-[calc(100%-3rem)] sm:w-[350px] z-50 bg-[#111111] border border-theme-border-subtle rounded-xl p-4 shadow-2xl shadow-black animate-in fade-in zoom-in-95 origin-top-right">
-                                                <div className="flex items-center justify-between mb-3 border-b border-white/5 pb-2">
+                                            <div className="absolute top-6 right-6 w-full max-w-[calc(100%-3rem)] sm:w-[350px] z-50 bg-theme-bg-primary border border-theme-border-primary/10 rounded-xl p-4 shadow-2xl shadow-black animate-in fade-in zoom-in-95 origin-top-right">
+                                                <div className="flex items-center justify-between mb-3 border-b border-theme-border-primary/10 pb-2">
                                                     <h4 className="font-bold text-theme-text-primary text-sm">Builder Score Rules</h4>
                                                     <button onClick={() => setShowRules(false)} className="text-theme-text-disabled hover:text-theme-text-primary"><X size={14}/></button>
                                                 </div>
@@ -574,7 +629,7 @@ export default function Explore() {
                                             />
                                         ))}
                                     </div>
-                                    <div className="p-4 bg-white/[0.02] border-t border-white/5 text-center text-xs text-theme-text-disabled">
+                                    <div className="p-4 bg-theme-bg-tertiary border-t border-theme-border-primary/10 text-center text-xs text-theme-text-disabled">
                                         Score calculated from project creation, public visibility, and community activity.
                                     </div>
                                 </div>

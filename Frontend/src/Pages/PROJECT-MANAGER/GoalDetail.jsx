@@ -341,7 +341,7 @@ const GoalDetail = () => {
 
     if (loading) {
         return (
-            <div className="bg-[#0a0a0a] min-h-screen p-4 md:p-8 flex justify-center items-center">
+            <div className="bg-theme-bg-primary min-h-screen p-4 md:p-8 flex justify-center items-center">
                 <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-500"></div>
             </div>
         );
@@ -365,7 +365,7 @@ const GoalDetail = () => {
         "In Progress": "bg-blue-500/20 text-blue-400",
         "On Track": "bg-teal-500/20 text-teal-400",
         "At Risk": "bg-red-500/20 text-red-400",
-        "Not Started": "bg-gray-500/20 text-gray-300",
+        "Not Started": "bg-gray-500/20 text-theme-text-secondary",
         "On Hold": "bg-yellow-500/20 text-yellow-400"
     };
 
@@ -393,7 +393,7 @@ const GoalDetail = () => {
             <div
                 onMouseEnter={() => setSidebarOpen(true)}
                 onClick={() => { setSidebarOpen(true); setSidebarPinned(true); }}
-                className="fixed left-0 top-1/2 -translate-y-1/2 z-30 hidden md:flex items-center justify-center bg-white text-black font-bold py-4 md:py-8 px-2 rounded-r-2xl cursor-pointer hover:pl-3 transition-all duration-300 group shadow-xl shadow-black/50"
+                className="fixed left-0 top-1/2 -translate-y-1/2 z-30 hidden md:flex items-center justify-center bg-theme-text-primary text-theme-bg-primary font-bold py-4 md:py-8 px-2 rounded-r-2xl cursor-pointer hover:pl-3 transition-all duration-300 group shadow-xl shadow-black/50"
             >
                 <div style={{ writingMode: 'vertical-rl' }} className="text-xs uppercase tracking-widest flex items-center gap-2.5 rotate-180">
                     <span className="w-2 h-2 rounded-full bg-theme-bg-primary animate-pulse"></span>
@@ -406,7 +406,7 @@ const GoalDetail = () => {
                 onMouseLeave={() => {
                     if (!sidebarPinned) setSidebarOpen(false);
                 }}
-                className={`fixed top-0 left-0 h-screen z-50 w-[380px] xl:w-[420px] bg-[#0a0a0a]/98 backdrop-blur-2xl border-r border-[#212121] transition-transform duration-500 flex flex-col hidden md:flex ${sidebarOpen ? 'translate-x-0' : '-translate-x-full pointer-events-none'
+                className={`fixed top-0 left-0 h-screen z-50 w-[380px] xl:w-[420px] bg-theme-bg-primary/98 backdrop-blur-2xl border-r border-[#212121] transition-transform duration-500 flex flex-col hidden md:flex ${sidebarOpen ? 'translate-x-0' : '-translate-x-full pointer-events-none'
                     }`}
             >
                 {/* Sidebar Header */}
@@ -420,13 +420,13 @@ const GoalDetail = () => {
                     </div>
                     <div className="flex items-center gap-2">
                         {sidebarPinned && (
-                            <span className="text-[10px] font-bold uppercase bg-[#212121] text-theme-text-primary px-2 py-0.5 rounded border border-theme-border-subtle">
+                            <span className="text-[10px] font-bold uppercase bg-theme-bg-primary text-theme-text-primary px-2 py-0.5 rounded border border-theme-border-primary/10">
                                 Pinned
                             </span>
                         )}
                         <button
                             onClick={() => { setSidebarOpen(false); setSidebarPinned(false); }}
-                            className="w-8 h-8 rounded-xl bg-[#212121] hover:bg-theme-bg-overlay text-theme-text-muted hover:text-theme-text-primary flex items-center justify-center transition-colors"
+                            className="w-8 h-8 rounded-xl bg-theme-bg-primary hover:bg-theme-bg-overlay text-theme-text-muted hover:text-theme-text-primary flex items-center justify-center transition-colors"
                             title="Close panel"
                         >
                             <X className="w-4 h-4" />
@@ -442,7 +442,7 @@ const GoalDetail = () => {
                             setShowCreateModal(true);
                             if (!sidebarPinned) setSidebarOpen(false);
                         }}
-                        className="w-full bg-white hover:bg-zinc-200 text-black font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all transform active:scale-[0.98]"
+                        className="w-full bg-theme-text-primary hover:opacity-90 text-theme-bg-primary font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all transform active:scale-[0.98]"
                     >
                         <Plus className="w-5 h-5" />
                         <span>Create New Goal</span>
@@ -463,8 +463,8 @@ const GoalDetail = () => {
                                         if (!sidebarPinned) setSidebarOpen(false);
                                     }}
                                     className={`p-4 rounded-2xl transition-all duration-200 cursor-pointer flex flex-col gap-2.5 ${isCurrent
-                                        ? 'bg-[#212121] border border-theme-border-subtle shadow-md'
-                                        : 'bg-theme-bg-primary hover:bg-[#121212] border border-[#212121]'
+                                        ? 'bg-theme-bg-primary border border-theme-border-primary/10 shadow-md'
+                                        : 'bg-theme-bg-primary hover:bg-theme-bg-secondary border border-[#212121]'
                                         }`}
                                 >
                                     <div className="flex items-center justify-between gap-2">
@@ -518,28 +518,28 @@ const GoalDetail = () => {
                 </button>
 
                 {/* Header Card */}
-                <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-8 mb-8 relative overflow-hidden">
+                <div className="bg-theme-bg-primary border border-[#212121] rounded-2xl p-4 md:p-8 mb-8 relative overflow-hidden">
                     {/* Background glow */}
-                    <div className="absolute top-[-50%] left-[-10%] w-96 h-96 bg-white/[0.02] rounded-full blur-[100px] pointer-events-none"></div>
+                    <div className="absolute top-[-50%] left-[-10%] w-96 h-96 bg-theme-bg-tertiary rounded-full blur-[100px] pointer-events-none"></div>
 
                     <div className="absolute top-6 right-6 flex gap-3 z-20">
                         <button
                             onClick={openEditModal}
-                            className="px-4 py-2 bg-[#212121] hover:bg-white hover:text-black border border-theme-border-subtle rounded-xl text-sm font-bold transition-all duration-300 text-theme-text-secondary flex items-center gap-2"
+                            className="px-4 py-2 bg-theme-bg-primary hover:bg-white hover:text-black border border-theme-border-primary/10 rounded-xl text-sm font-bold transition-all duration-300 text-theme-text-secondary flex items-center gap-2"
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
                             Edit
                         </button>
                         <button
                             onClick={handleArchiveGoal}
-                            className="px-4 py-2 bg-[#212121] hover:bg-theme-bg-overlay border border-theme-border-subtle rounded-xl text-sm font-bold transition-all duration-300 text-theme-text-secondary flex items-center gap-2"
+                            className="px-4 py-2 bg-theme-bg-primary hover:bg-theme-bg-overlay border border-theme-border-primary/10 rounded-xl text-sm font-bold transition-all duration-300 text-theme-text-secondary flex items-center gap-2"
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
                             {goal.isArchived ? "Unarchive" : "Archive"}
                         </button>
                         <button
                             onClick={initiateDeleteGoal}
-                            className="px-4 py-2 bg-[#212121] hover:bg-red-950 border border-red-500/30 rounded-xl text-sm font-bold transition-all duration-300 text-red-400 flex items-center gap-2"
+                            className="px-4 py-2 bg-theme-bg-primary hover:bg-red-950 border border-red-500/30 rounded-xl text-sm font-bold transition-all duration-300 text-red-400 flex items-center gap-2"
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                             Delete
@@ -552,7 +552,7 @@ const GoalDetail = () => {
                                 <span className={`px-3 py-1 rounded-full text-xs font-bold ${statusColors[goal.status] || statusColors["Not Started"]}`}>
                                     {goal.status}
                                 </span>
-                                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#212121] border border-theme-border-subtle text-theme-text-secondary">
+                                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-theme-bg-primary border border-theme-border-primary/10 text-theme-text-secondary">
                                     Priority: {goal.priority}
                                 </span>
                                 {goal.sourceIssueId && (
@@ -562,7 +562,7 @@ const GoalDetail = () => {
                                             navigate('/app/projects', { state: { teamId: goal.sourceTeamId, issueId: goal.sourceIssueId } });
                                         }}
                                         title="Linked to TeamOS Issue — Click to view in TeamOS"
-                                        className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-theme-bg-primary border border-[#212121] text-xs text-theme-text-secondary font-semibold whitespace-nowrap hover:border-zinc-600 hover:bg-[#212121] transition-all cursor-pointer shadow-sm"
+                                        className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-theme-bg-primary border border-[#212121] text-xs text-theme-text-secondary font-semibold whitespace-nowrap hover:border-zinc-600 hover:bg-theme-bg-primary transition-all cursor-pointer shadow-sm"
                                     >
                                         <svg className="w-3.5 h-3.5 text-theme-text-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
@@ -585,7 +585,7 @@ const GoalDetail = () => {
                     {/* Left Column: Details & Progress */}
                     <div className="lg:col-span-2 space-y-8">
                         {/* Progress Card */}
-                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-6">
+                        <div className="bg-theme-bg-primary border border-[#212121] rounded-2xl p-4 md:p-6">
                             <h2 className="text-xl font-semibold mb-4">Goal Progress</h2>
                             <div className="flex justify-between text-sm mb-2">
                                 <span className="text-theme-text-muted">Milestones Progress</span>
@@ -600,18 +600,18 @@ const GoalDetail = () => {
                         </div>
 
                         {/* Related Photos & Attachments Section */}
-                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-6">
+                        <div className="bg-theme-bg-primary border border-[#212121] rounded-2xl p-4 md:p-6">
                             <div className="flex items-center justify-between mb-6">
                                 <h2 className="text-xl font-semibold flex items-center gap-2 text-theme-text-primary">
                                     <Camera className="w-5 h-5 text-theme-text-muted" />
                                     Related Photos & Attachments
-                                    <span className="text-xs font-bold bg-[#212121] border border-theme-border-subtle px-2.5 py-0.5 rounded-full text-theme-text-secondary ml-2">
+                                    <span className="text-xs font-bold bg-theme-bg-primary border border-theme-border-primary/10 px-2.5 py-0.5 rounded-full text-theme-text-secondary ml-2">
                                         {goal.photos?.length || 0}/5
                                     </span>
                                 </h2>
                                 <button
                                     onClick={openEditModal}
-                                    className="text-xs font-bold bg-[#212121] hover:bg-white hover:text-black text-theme-text-secondary border border-theme-border-subtle px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
+                                    className="text-xs font-bold bg-theme-bg-primary hover:bg-white hover:text-black text-theme-text-secondary border border-theme-border-primary/10 px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
                                 >
                                     <Plus className="w-3.5 h-3.5" />
                                     <span>Manage Photos</span>
@@ -645,7 +645,7 @@ const GoalDetail = () => {
                         </div>
 
                         {/* Comments Section */}
-                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-6">
+                        <div className="bg-theme-bg-primary border border-[#212121] rounded-2xl p-4 md:p-6">
                             <h2 className="text-xl font-semibold mb-6 flex items-center">
                                 <svg className="w-5 h-5 mr-2 text-theme-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
                                 Discussion
@@ -676,11 +676,11 @@ const GoalDetail = () => {
 
                                         return (
                                             <div key={comment._id || index} className="flex gap-4">
-                                                <div className="w-10 h-10 rounded-full bg-[#212121] flex items-center justify-center font-bold flex-shrink-0 overflow-hidden ring-1 ring-zinc-700">
+                                                <div className="w-10 h-10 rounded-full bg-theme-bg-primary flex items-center justify-center font-bold flex-shrink-0 overflow-hidden ring-1 ring-zinc-700">
                                                     {displayUser?.photoUrl?.url && displayUser.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
                                                         <img src={displayUser.photoUrl.url} alt="Profile" className="w-full h-full object-cover" />
                                                     ) : (
-                                                        <div className="w-full h-full bg-theme-bg-primary border border-theme-border-subtle flex items-center justify-center text-theme-text-primary font-bold">
+                                                        <div className="w-full h-full bg-theme-bg-primary border border-theme-border-primary/10 flex items-center justify-center text-theme-text-primary font-bold">
                                                             {displayUser?.firstName ? displayUser.firstName.charAt(0).toUpperCase() : "U"}
                                                         </div>
                                                     )}
@@ -711,15 +711,15 @@ const GoalDetail = () => {
                                                             <textarea
                                                                 value={editCommentText}
                                                                 onChange={(e) => setEditCommentText(e.target.value)}
-                                                                className="w-full bg-[#0a0a0a] border border-[#212121] rounded-lg px-3 py-2 text-theme-text-primary focus:outline-none focus:border-white text-sm resize-none mb-2"
+                                                                className="w-full bg-theme-bg-primary border border-[#212121] rounded-lg px-3 py-2 text-theme-text-primary focus:outline-none focus:border-white text-sm resize-none mb-2"
                                                                 rows="2"
                                                             ></textarea>
                                                             <div className="flex gap-2">
-                                                                <button onClick={() => handleEditCommentSubmit(comment._id)} className="bg-white hover:bg-zinc-200 text-black px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Save</button>
+                                                                <button onClick={() => handleEditCommentSubmit(comment._id)} className="bg-theme-text-primary hover:opacity-90 text-theme-bg-primary px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Save</button>
                                                                 <button onClick={() => {
                                                                     setEditingCommentId(null);
                                                                     setEditCommentText('');
-                                                                }} className="bg-[#212121] hover:bg-theme-bg-overlay text-theme-text-secondary px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Cancel</button>
+                                                                }} className="bg-theme-bg-primary hover:bg-theme-bg-overlay text-theme-text-secondary px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Cancel</button>
                                                             </div>
                                                         </div>
                                                     ) : (
@@ -735,7 +735,7 @@ const GoalDetail = () => {
                                                                         <button
                                                                             key={emoji}
                                                                             onClick={() => handleReactionToggle(comment._id, emoji)}
-                                                                            className={`px-2 py-1 rounded-full flex items-center gap-1 text-xs transition-colors ${hasReacted ? 'bg-white text-black font-bold shadow-sm' : 'bg-[#212121] hover:bg-theme-bg-overlay border border-transparent text-theme-text-muted'}`}
+                                                                            className={`px-2 py-1 rounded-full flex items-center gap-1 text-xs transition-colors ${hasReacted ? 'bg-theme-text-primary text-theme-bg-primary font-bold shadow-sm' : 'bg-theme-bg-primary hover:bg-theme-bg-overlay border border-transparent text-theme-text-muted'}`}
                                                                         >
                                                                             <span>{emoji}</span>
                                                                             {count > 0 && <span>{count}</span>}
@@ -763,7 +763,7 @@ const GoalDetail = () => {
                                 />
                                 <button
                                     type="submit"
-                                    className="bg-white hover:bg-zinc-200 text-black font-bold px-4 md:px-6 py-3 rounded-xl transition-all shadow-sm"
+                                    className="bg-theme-text-primary hover:opacity-90 text-theme-bg-primary font-bold px-4 md:px-6 py-3 rounded-xl transition-all shadow-sm"
                                 >
                                     Post
                                 </button>
@@ -773,13 +773,13 @@ const GoalDetail = () => {
 
                     {/* Right Column: Metadata */}
                     <div className="space-y-6">
-                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-6">
+                        <div className="bg-theme-bg-primary border border-[#212121] rounded-2xl p-4 md:p-6">
                             <h3 className="text-lg font-semibold mb-4 border-b border-[#212121] pb-3">Info</h3>
                             <ul className="space-y-4">
                                 <li>
                                     <span className="block text-theme-text-disabled text-xs uppercase tracking-wider mb-1">Owner</span>
                                     <div className="flex items-center gap-2">
-                                        <div className="w-6 h-6 rounded-full bg-[#212121] flex items-center justify-center text-xs overflow-hidden ring-1 ring-zinc-700">
+                                        <div className="w-6 h-6 rounded-full bg-theme-bg-primary flex items-center justify-center text-xs overflow-hidden ring-1 ring-zinc-700">
                                             {currentUser?.photoUrl?.url && currentUser.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
                                                 <img src={currentUser.photoUrl.url} alt="Profile" className="w-full h-full object-cover" />
                                             ) : (
@@ -808,7 +808,7 @@ const GoalDetail = () => {
                             </ul>
                         </div>
 
-                        <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl p-4 md:p-6">
+                        <div className="bg-theme-bg-primary border border-[#212121] rounded-2xl p-4 md:p-6">
                             <h3 className="text-lg font-semibold mb-4 border-b border-[#212121] pb-3">Tags</h3>
                             <div className="flex flex-wrap gap-2">
                                 {goal.tags && goal.tags.length > 0 ? goal.tags.map((tag, idx) => (
@@ -827,7 +827,7 @@ const GoalDetail = () => {
             {/* Edit Goal Modal */}
             {showEditModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-sm p-4">
-                    <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+                    <div className="bg-theme-bg-primary border border-[#212121] rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
                         <div className="p-4 md:p-6 border-b border-[#212121] flex justify-between items-center bg-theme-bg-primary">
                             <h3 className="text-xl font-bold text-theme-text-primary flex gap-1.5 items-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 24 24">
@@ -835,7 +835,7 @@ const GoalDetail = () => {
                                 </svg>
                                 Edit Goal
                             </h3>
-                            <button onClick={() => setShowEditModal(false)} className="w-8 h-8 rounded-xl bg-[#212121] hover:bg-theme-bg-overlay text-theme-text-muted hover:text-theme-text-primary flex items-center justify-center transition-colors">
+                            <button onClick={() => setShowEditModal(false)} className="w-8 h-8 rounded-xl bg-theme-bg-primary hover:bg-theme-bg-overlay text-theme-text-muted hover:text-theme-text-primary flex items-center justify-center transition-colors">
                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                             </button>
                         </div>
@@ -867,10 +867,10 @@ const GoalDetail = () => {
                                 <div className="flex flex-col sm:flex-row gap-3">
                                     <input required type="date" value={editFormData.targetDate} onChange={e => setEditFormData({ ...editFormData, targetDate: e.target.value })} className="bg-theme-bg-primary border border-[#212121] rounded-lg px-4 py-2 text-theme-text-primary focus:outline-none focus:border-white transition-colors [&::-webkit-calendar-picker-indicator]:filter [&::-webkit-calendar-picker-indicator]:invert w-full sm:w-auto" />
                                     <div className="flex gap-2 overflow-x-auto custom-scrollbar pb-1">
-                                        <button type="button" onClick={() => setQuickEditDate(0)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-all font-bold">Today</button>
-                                        <button type="button" onClick={() => setQuickEditDate(1)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-all font-bold">Tomorrow</button>
-                                        <button type="button" onClick={() => setQuickEditDate(7)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-all font-bold">Next Week</button>
-                                        <button type="button" onClick={() => setQuickEditDate(30)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-all font-bold">Next Month</button>
+                                        <button type="button" onClick={() => setQuickEditDate(0)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-theme-bg-primary text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-all font-bold">Today</button>
+                                        <button type="button" onClick={() => setQuickEditDate(1)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-theme-bg-primary text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-all font-bold">Tomorrow</button>
+                                        <button type="button" onClick={() => setQuickEditDate(7)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-theme-bg-primary text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-all font-bold">Next Week</button>
+                                        <button type="button" onClick={() => setQuickEditDate(30)} className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs bg-theme-bg-primary text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-all font-bold">Next Month</button>
                                     </div>
                                 </div>
                             </div>
@@ -885,8 +885,8 @@ const GoalDetail = () => {
                                             type="button"
                                             onClick={() => setEditFormData({ ...editFormData, priority: p })}
                                             className={`px-4 py-2 rounded-xl text-sm transition-all duration-200 ${editFormData.priority === p
-                                                ? 'bg-white text-black font-bold shadow-sm'
-                                                : 'bg-[#212121] text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary font-medium'
+                                                ? 'bg-theme-text-primary text-theme-bg-primary font-bold shadow-sm'
+                                                : 'bg-theme-bg-primary text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary font-medium'
                                                 }`}
                                         >
                                             {p}
@@ -908,7 +908,7 @@ const GoalDetail = () => {
                                                 onClick={() => setEditFormData({ ...editFormData, status: s })}
                                                 className={`group px-3.5 py-2.5 rounded-xl text-sm transition-all duration-200 flex items-center gap-2.5 ${isSelected
                                                     ? statusButtonStyles[s]
-                                                    : 'bg-[#212121] text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary border border-transparent font-medium'
+                                                    : 'bg-theme-bg-primary text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary border border-transparent font-medium'
                                                     }`}
                                             >
                                                 <span className={`w-2.5 h-2.5 rounded-full shrink-0 transition-all ${isSelected
@@ -931,7 +931,7 @@ const GoalDetail = () => {
                                     max="100"
                                     value={editFormData.progress}
                                     onChange={e => setEditFormData({ ...editFormData, progress: parseInt(e.target.value) })}
-                                    className="w-full h-2 bg-[#212121] rounded-lg appearance-none cursor-pointer accent-white"
+                                    className="w-full h-2 bg-theme-bg-primary rounded-lg appearance-none cursor-pointer accent-white"
                                 />
                             </div>
 
@@ -948,8 +948,8 @@ const GoalDetail = () => {
                                                 type="button"
                                                 onClick={() => toggleEditTag(t)}
                                                 className={`px-3.5 py-1.5 rounded-xl text-xs transition-all duration-200 ${isSelected
-                                                    ? 'bg-white text-black font-bold'
-                                                    : 'bg-[#212121] text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary font-medium'
+                                                    ? 'bg-theme-text-primary text-theme-bg-primary font-bold'
+                                                    : 'bg-theme-bg-primary text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary font-medium'
                                                     }`}
                                             >
                                                 {isSelected ? '✓ ' : '+ '}{t}
@@ -1006,8 +1006,8 @@ const GoalDetail = () => {
                                         </div>
                                     ))}
                                     {(editFormData.photos?.length || 0) + uploadingBlocks.length < 5 && (
-                                        <label className="border border-dashed border-[#212121] hover:border-zinc-500 rounded-xl bg-theme-bg-primary hover:bg-[#121212] cursor-pointer aspect-video flex flex-col items-center justify-center gap-2 transition-all group">
-                                            <div className="w-8 h-8 rounded-full bg-[#212121] group-hover:bg-theme-bg-overlay flex items-center justify-center text-theme-text-muted group-hover:text-theme-text-primary transition-colors">
+                                        <label className="border border-dashed border-[#212121] hover:border-zinc-500 rounded-xl bg-theme-bg-primary hover:bg-theme-bg-secondary cursor-pointer aspect-video flex flex-col items-center justify-center gap-2 transition-all group">
+                                            <div className="w-8 h-8 rounded-full bg-theme-bg-primary group-hover:bg-theme-bg-overlay flex items-center justify-center text-theme-text-muted group-hover:text-theme-text-primary transition-colors">
                                                 <Plus className="w-4 h-4" />
                                             </div>
                                             <span className="text-xs font-medium text-theme-text-muted group-hover:text-theme-text-primary transition-colors">
@@ -1040,10 +1040,10 @@ const GoalDetail = () => {
                             </div>
 
                             <div className="pt-4 border-t border-[#212121] flex justify-end gap-3">
-                                <button type="button" onClick={() => setShowEditModal(false)} className="px-5 py-2.5 rounded-xl font-bold text-theme-text-muted hover:text-theme-text-primary bg-[#212121] hover:bg-theme-bg-overlay transition-colors">
+                                <button type="button" onClick={() => setShowEditModal(false)} className="px-5 py-2.5 rounded-xl font-bold text-theme-text-muted hover:text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-overlay transition-colors">
                                     Cancel
                                 </button>
-                                <button type="submit" className="bg-white hover:bg-zinc-200 text-black px-4 md:px-6 py-2.5 rounded-xl font-bold transition-all shadow-sm">
+                                <button type="submit" className="bg-theme-text-primary hover:opacity-90 text-theme-bg-primary px-4 md:px-6 py-2.5 rounded-xl font-bold transition-all shadow-sm">
                                     Save Changes
                                 </button>
                             </div>
@@ -1055,13 +1055,13 @@ const GoalDetail = () => {
             {/* Create Goal Modal triggered from Sidebar */}
             {showCreateModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-md p-4">
-                    <div className="bg-[#0a0a0a] border border-[#212121] rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
+                    <div className="bg-theme-bg-primary border border-[#212121] rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
                         <div className="p-4 md:p-6 border-b border-[#212121] flex justify-between items-center bg-theme-bg-primary">
                             <h3 className="text-xl font-bold text-theme-text-primary flex gap-2 items-center">
                                 <Sparkles className="w-5 h-5 text-theme-text-primary" />
                                 Create New Goal
                             </h3>
-                            <button onClick={() => setShowCreateModal(false)} className="text-theme-text-muted hover:text-theme-text-primary bg-[#212121] hover:bg-theme-bg-overlay p-2 rounded-xl transition-colors">
+                            <button onClick={() => setShowCreateModal(false)} className="text-theme-text-muted hover:text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-overlay p-2 rounded-xl transition-colors">
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
@@ -1084,7 +1084,7 @@ const GoalDetail = () => {
                                 <textarea required rows="5" value={createFormData.description} onChange={e => setCreateFormData({ ...createFormData, description: e.target.value })} className="w-full bg-theme-bg-primary border border-[#212121] rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:ring-0 transition-all resize-none scrollbar-none" placeholder="What does achieving this goal look like?"></textarea>
                             </div>
 
-                            <div className="h-[1px] bg-[#212121] my-2"></div>
+                            <div className="h-[1px] bg-theme-bg-primary my-2"></div>
 
                             {/* Interactive Date Chooser */}
                             <div>
@@ -1092,10 +1092,10 @@ const GoalDetail = () => {
                                 <div className="flex flex-col sm:flex-row gap-3">
                                     <input required type="date" value={createFormData.targetDate} onChange={e => setCreateFormData({ ...createFormData, targetDate: e.target.value })} className="bg-theme-bg-primary rounded-lg px-4 py-2 text-theme-text-primary focus:outline-none focus:border-white transition-all [&::-webkit-calendar-picker-indicator]:filter [&::-webkit-calendar-picker-indicator]:invert w-full sm:w-auto border border-[#212121]" />
                                     <div className="flex gap-2 overflow-x-auto custom-scrollbar pb-1">
-                                        <button type="button" onClick={() => setQuickCreateDate(0)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-colors font-bold">Today</button>
-                                        <button type="button" onClick={() => setQuickCreateDate(1)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-colors font-bold">Tomorrow</button>
-                                        <button type="button" onClick={() => setQuickCreateDate(7)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-colors font-bold">Next Week</button>
-                                        <button type="button" onClick={() => setQuickCreateDate(30)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-[#212121] text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-colors font-bold">Next Month</button>
+                                        <button type="button" onClick={() => setQuickCreateDate(0)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-theme-bg-primary text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-colors font-bold">Today</button>
+                                        <button type="button" onClick={() => setQuickCreateDate(1)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-theme-bg-primary text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-colors font-bold">Tomorrow</button>
+                                        <button type="button" onClick={() => setQuickCreateDate(7)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-theme-bg-primary text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-colors font-bold">Next Week</button>
+                                        <button type="button" onClick={() => setQuickCreateDate(30)} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm bg-theme-bg-primary text-theme-text-secondary hover:bg-theme-bg-overlay hover:text-theme-text-primary transition-colors font-bold">Next Month</button>
                                     </div>
                                 </div>
                             </div>
@@ -1110,8 +1110,8 @@ const GoalDetail = () => {
                                             type="button"
                                             onClick={() => setCreateFormData({ ...createFormData, priority: p })}
                                             className={`px-4 py-2 rounded-lg text-sm transition-all duration-200 ${createFormData.priority === p
-                                                ? 'bg-white text-black font-bold shadow-sm'
-                                                : 'bg-[#212121] text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary font-medium'
+                                                ? 'bg-theme-text-primary text-theme-bg-primary font-bold shadow-sm'
+                                                : 'bg-theme-bg-primary text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary font-medium'
                                                 }`}
                                         >
                                             {p}
@@ -1133,7 +1133,7 @@ const GoalDetail = () => {
                                                 onClick={() => setCreateFormData({ ...createFormData, status: s })}
                                                 className={`group px-3.5 py-2.5 rounded-xl text-sm transition-all duration-200 flex items-center gap-2.5 ${isSelected
                                                     ? statusButtonStyles[s]
-                                                    : 'bg-[#212121] text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary border border-transparent font-medium'
+                                                    : 'bg-theme-bg-primary text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary border border-transparent font-medium'
                                                     }`}
                                             >
                                                 <span className={`w-2.5 h-2.5 rounded-full shrink-0 transition-all ${isSelected
@@ -1160,8 +1160,8 @@ const GoalDetail = () => {
                                                 type="button"
                                                 onClick={() => toggleCreateTag(t)}
                                                 className={`px-3 py-1.5 rounded-full text-xs transition-all duration-200 ${isSelected
-                                                    ? 'bg-white text-black font-bold'
-                                                    : 'bg-[#212121] text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary font-semibold'
+                                                    ? 'bg-theme-text-primary text-theme-bg-primary font-bold'
+                                                    : 'bg-theme-bg-primary text-theme-text-muted hover:bg-theme-bg-overlay hover:text-theme-text-primary font-semibold'
                                                     }`}
                                             >
                                                 {isSelected ? '✓ ' : '+ '}{t}
@@ -1218,8 +1218,8 @@ const GoalDetail = () => {
                                         </div>
                                     ))}
                                     {(createFormData.photos?.length || 0) + uploadingBlocks.length < 5 && (
-                                        <label className="border border-dashed border-[#212121] hover:border-zinc-500 rounded-xl bg-theme-bg-primary hover:bg-[#121212] cursor-pointer aspect-video flex flex-col items-center justify-center gap-2 transition-all group">
-                                            <div className="w-8 h-8 rounded-full bg-[#212121] group-hover:bg-theme-bg-overlay flex items-center justify-center text-theme-text-muted group-hover:text-theme-text-primary transition-colors">
+                                        <label className="border border-dashed border-[#212121] hover:border-zinc-500 rounded-xl bg-theme-bg-primary hover:bg-theme-bg-secondary cursor-pointer aspect-video flex flex-col items-center justify-center gap-2 transition-all group">
+                                            <div className="w-8 h-8 rounded-full bg-theme-bg-primary group-hover:bg-theme-bg-overlay flex items-center justify-center text-theme-text-muted group-hover:text-theme-text-primary transition-colors">
                                                 <Plus className="w-4 h-4" />
                                             </div>
                                             <span className="text-xs font-medium text-theme-text-muted group-hover:text-theme-text-primary transition-colors">
@@ -1239,10 +1239,10 @@ const GoalDetail = () => {
                             </div>
 
                             <div className="pt-4 border-t border-[#212121] flex justify-end gap-3">
-                                <button type="button" onClick={() => setShowCreateModal(false)} className="px-5 py-2.5 rounded-xl font-bold text-theme-text-muted hover:text-theme-text-primary bg-[#212121] hover:bg-theme-bg-overlay transition-colors">
+                                <button type="button" onClick={() => setShowCreateModal(false)} className="px-5 py-2.5 rounded-xl font-bold text-theme-text-muted hover:text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-overlay transition-colors">
                                     Cancel
                                 </button>
-                                <button type="submit" className="bg-white hover:bg-zinc-200 text-black px-4 md:px-6 py-2.5 rounded-xl font-bold transition-all shadow-sm">
+                                <button type="submit" className="bg-theme-text-primary hover:opacity-90 text-theme-bg-primary px-4 md:px-6 py-2.5 rounded-xl font-bold transition-all shadow-sm">
                                     Create Goal
                                 </button>
                             </div>
@@ -1254,7 +1254,7 @@ const GoalDetail = () => {
             {/* Custom Delete Goal Modal with Typo Confirmation */}
             {showDeleteGoalModal && (
                 <div className="fixed inset-0 z-[70] flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-                    <div className="bg-[#0a0a0a] border border-red-500/30 rounded-2xl w-full max-w-lg p-7 overflow-hidden shadow-2xl flex flex-col">
+                    <div className="bg-theme-bg-primary border border-red-500/30 rounded-2xl w-full max-w-lg p-7 overflow-hidden shadow-2xl flex flex-col">
                         <div className="flex items-center gap-3 mb-4 text-red-400">
                             <div className="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center border border-red-500/20 shrink-0">
                                 <Trash2 className="w-5 h-5" />
@@ -1284,7 +1284,7 @@ const GoalDetail = () => {
                             <button
                                 type="button"
                                 onClick={() => setShowDeleteGoalModal(false)}
-                                className="px-5 py-2.5 rounded-xl font-bold text-theme-text-muted hover:text-theme-text-primary bg-[#212121] hover:bg-theme-bg-overlay transition-colors"
+                                className="px-5 py-2.5 rounded-xl font-bold text-theme-text-muted hover:text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-overlay transition-colors"
                             >
                                 Cancel
                             </button>
@@ -1308,7 +1308,7 @@ const GoalDetail = () => {
             {/* Custom Delete Comment Modal */}
             {commentToDelete && (
                 <div className="fixed inset-0 z-[70] flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-                    <div className="bg-[#0a0a0a] border border-red-500/30 rounded-2xl w-full max-w-md p-4 md:p-6 overflow-hidden shadow-2xl text-center flex flex-col items-center">
+                    <div className="bg-theme-bg-primary border border-red-500/30 rounded-2xl w-full max-w-md p-4 md:p-6 overflow-hidden shadow-2xl text-center flex flex-col items-center">
                         <div className="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 mb-4">
                             <Trash2 className="w-6 h-6" />
                         </div>
@@ -1320,7 +1320,7 @@ const GoalDetail = () => {
                             <button
                                 type="button"
                                 onClick={() => setCommentToDelete(null)}
-                                className="flex-1 py-2.5 rounded-xl font-bold text-theme-text-secondary hover:text-theme-text-primary bg-[#212121] hover:bg-theme-bg-overlay transition-colors"
+                                className="flex-1 py-2.5 rounded-xl font-bold text-theme-text-secondary hover:text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-overlay transition-colors"
                             >
                                 Cancel
                             </button>
@@ -1339,7 +1339,7 @@ const GoalDetail = () => {
             {/* Custom Notice / Error Modal */}
             {noticeModal.show && (
                 <div className="fixed inset-0 z-[80] flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-                    <div className="bg-[#0a0a0a] border border-amber-500/30 rounded-2xl w-full max-w-md p-4 md:p-6 overflow-hidden shadow-2xl text-center flex flex-col items-center">
+                    <div className="bg-theme-bg-primary border border-amber-500/30 rounded-2xl w-full max-w-md p-4 md:p-6 overflow-hidden shadow-2xl text-center flex flex-col items-center">
                         <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-4">
                             <AlertTriangle className="w-6 h-6" />
                         </div>

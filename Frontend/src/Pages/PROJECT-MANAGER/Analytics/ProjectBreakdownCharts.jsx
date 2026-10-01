@@ -62,7 +62,7 @@ const ProjectBreakdownCharts = ({ teamId }) => {
     const hasData = byStatus.length > 0 || byPriority.length > 0;
 
     return (
-        <div className="bg-[#121215] border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 flex flex-col h-[380px] transition-all hover:border-white/20">
+        <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 flex flex-col h-[380px] transition-all hover:border-theme-border-primary/20">
             <div className="mb-4">
                 <h3 className="text-lg font-bold text-theme-text-primary tracking-tight flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#534AB7]"></span>
@@ -91,7 +91,7 @@ const ProjectBreakdownCharts = ({ teamId }) => {
                 ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 h-full">
                         {/* Status Breakdown */}
-                        <div className="flex flex-col items-center justify-center bg-white/[0.02] border border-white/5 rounded-xl p-3">
+                        <div className="flex flex-col items-center justify-center bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-xl p-3">
                             <span className="text-xs font-bold uppercase tracking-wider text-theme-text-muted mb-2">By Status</span>
                             <div className="w-full h-36">
                                 <ResponsiveContainer width="100%" height="100%">
@@ -133,7 +133,7 @@ const ProjectBreakdownCharts = ({ teamId }) => {
                         </div>
 
                         {/* Priority Breakdown */}
-                        <div className="flex flex-col items-center justify-center bg-white/[0.02] border border-white/5 rounded-xl p-3">
+                        <div className="flex flex-col items-center justify-center bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-xl p-3">
                             <span className="text-xs font-bold uppercase tracking-wider text-theme-text-muted mb-2">By Priority</span>
                             <div className="w-full h-36">
                                 <ResponsiveContainer width="100%" height="100%">

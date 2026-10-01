@@ -124,7 +124,7 @@ const Teams = () => {
     }
 
     return (
-        <div className="w-full min-h-screen bg-[#000000] font-sans text-theme-text-primary p-6 md:p-12 overflow-y-auto">
+        <div className="w-full min-h-screen bg-theme-bg-secondary font-sans text-theme-text-primary p-6 md:p-12 overflow-y-auto">
             <div className=" mx-auto">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 border-b border-theme-border-primary/10 pb-6">
                     <div>
@@ -138,7 +138,7 @@ const Teams = () => {
                         }} />
                         <button
                             onClick={() => setCreateModalOpen(true)}
-                            className="bg-[#0a0a0a] border border-theme-border-primary/10 hover:border-white/20 hover:opacity-90 text-[#FFFFFF] font-semibold py-3.5 px-6 rounded-xl transition-all whitespace-nowrap"
+                            className="bg-theme-bg-primary border border-theme-border-primary/10 hover:border-theme-border-primary/20 hover:opacity-90 text-[#FFFFFF] font-semibold py-3.5 px-6 rounded-xl transition-all whitespace-nowrap"
                         >
                             + New Team
                         </button>
@@ -148,11 +148,11 @@ const Teams = () => {
                 {loading ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {[1, 2, 3].map(i => (
-                            <div key={i} className="bg-[#0a0a0a] border border-theme-border-primary/10 h-48 rounded-2xl animate-pulse"></div>
+                            <div key={i} className="bg-theme-bg-primary border border-theme-border-primary/10 h-48 rounded-2xl animate-pulse"></div>
                         ))}
                     </div>
                 ) : teams.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center py-20 text-center bg-[#0a0a0a] border border-theme-border-primary/10 rounded-3xl">
+                    <div className="flex flex-col items-center justify-center py-20 text-center bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl">
                         <div className="w-20 h-20 bg-theme-border-primary/5 rounded-full flex items-center justify-center mb-6">
                             <svg className="w-10 h-10 text-theme-text-disabled" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                         </div>
@@ -181,7 +181,7 @@ const Teams = () => {
                                             </div>
                                             <div className="pt-0.5">
                                                 <h3 className="font-bold text-[#1f2937] text-lg leading-tight line-clamp-1">{team.name}</h3>
-                                                <p className="text-gray-400 text-[13px] font-medium mt-0.5">
+                                                <p className="text-theme-text-muted text-[13px] font-medium mt-0.5">
                                                     {team.owner?.firstName ? `Owner: ${team.owner.firstName}` : 'Workspace'}
                                                 </p>
                                             </div>
@@ -202,12 +202,12 @@ const Teams = () => {
                                     {/* Gray info block */}
                                     <div className="bg-[#f5f6fb] rounded-[20px] p-4 flex flex-col gap-3 mt-1">
                                         <div className="flex items-center gap-2 text-gray-600 text-[13px] font-semibold">
-                                            <Users size={15} className="text-gray-500" />
+                                            <Users size={15} className="text-theme-text-muted" />
                                             <span>{team.memberCount} Team {team.memberCount === 1 ? 'Member' : 'Members'}</span>
                                         </div>
                                         <div className="flex items-start gap-2 text-gray-600 text-[13px] font-medium">
-                                            <AlignLeft size={15} className="shrink-0 mt-0.5 text-gray-500" />
-                                            <span className="line-clamp-2 leading-relaxed text-gray-500">{team.description || "No description provided."}</span>
+                                            <AlignLeft size={15} className="shrink-0 mt-0.5 text-theme-text-muted" />
+                                            <span className="line-clamp-2 leading-relaxed text-theme-text-muted">{team.description || "No description provided."}</span>
                                         </div>
                                         
                                         {/* Member Avatars */}
@@ -232,7 +232,7 @@ const Teams = () => {
                                             })}
                                             {team.memberCount > 5 && (
                                                 <div className="w-8 h-8 rounded-full border-2 border-[#f5f6fb] flex items-center justify-center shrink-0 bg-white shadow-sm">
-                                                    <span className="text-[10px] font-extrabold tracking-tight text-gray-500">
+                                                    <span className="text-[10px] font-extrabold tracking-tight text-theme-text-muted">
                                                         +{team.memberCount - 5}
                                                     </span>
                                                 </div>
@@ -250,7 +250,7 @@ const Teams = () => {
                                                 }}
                                                 className="w-12 h-12 flex items-center justify-center rounded-full border border-gray-200 text-[#5a67f8] hover:bg-gray-50 transition-colors shrink-0 shadow-sm"
                                             >
-                                                <MoreHorizontal size={20} className="text-gray-500" />
+                                                <MoreHorizontal size={20} className="text-theme-text-muted" />
                                             </button>
                                             
                                             {activeMenuId === team._id && (

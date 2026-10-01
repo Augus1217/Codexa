@@ -1389,17 +1389,17 @@ const Notes = () => {
             initial={{ width: 0, opacity: 0 }}
             animate={{ width: 250, opacity: 1 }}
             exit={{ width: 0, opacity: 0 }}
-            className="flex-shrink-0 h-full bg-[#050505] border-r border-[#151515] flex flex-col overflow-hidden"
+            className="flex-shrink-0 h-full bg-[#050505] border-r border-theme-border-primary/10 flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="p-4 flex items-center justify-between border-b border-[#151515]">
+            <div className="p-4 flex items-center justify-between border-b border-theme-border-primary/10">
               <div className="flex items-center gap-2">
                 <BookOpen className="text-theme-text-primary" size={18} />
                 <span className="font-semibold tracking-tight text-theme-text-primary">Dev Diary</span>
               </div>
               <button
                 onClick={() => handleCreateNote("blank")}
-                className="p-1.5 rounded-lg bg-[#0A0A0A] hover:bg-[#151515] border border-[#222] transition duration-200"
+                className="p-1.5 rounded-lg bg-theme-bg-primary hover:bg-theme-bg-tertiary border border-[#222] transition duration-200"
                 title="New Note (Cmd+N)"
               >
                 <Plus size={16} />
@@ -1407,7 +1407,7 @@ const Notes = () => {
             </div>
 
             {/* Quick Templates Dropdown Select */}
-            <div className="px-4 py-2 border-b border-[#151515]">
+            <div className="px-4 py-2 border-b border-theme-border-primary/10">
               <label className="text-[10px] uppercase tracking-wider text-theme-text-disabled font-semibold mb-1 block">
                 Templates
               </label>
@@ -1416,7 +1416,7 @@ const Notes = () => {
                   <button
                     key={key}
                     onClick={() => handleCreateNote(key)}
-                    className="text-left text-xs px-2 py-1.5 rounded bg-[#0A0A0A] hover:bg-[#151515] text-theme-text-muted hover:text-theme-text-primary border border-[#1a1a1a] truncate transition duration-150"
+                    className="text-left text-xs px-2 py-1.5 rounded bg-theme-bg-primary hover:bg-theme-bg-tertiary text-theme-text-muted hover:text-theme-text-primary border border-[#1a1a1a] truncate transition duration-150"
                   >
                     {NOTE_TEMPLATES[key].name.replace(" Log", "").replace(" Concept", "")}
                   </button>
@@ -1428,54 +1428,54 @@ const Notes = () => {
             <div className="p-3 space-y-1 overflow-y-auto scrollbar-none flex-1">
               <button
                 onClick={() => { setActiveFilter("all"); setSelectedTag(null); }}
-                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "all" && !selectedTag ? "bg-[#0A0A0A] text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
+                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "all" && !selectedTag ? "bg-theme-bg-primary text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
               >
                 <span className="flex items-center gap-2.5">
                   <FileText size={15} /> All Notes
                 </span>
-                <span className="text-[10px] bg-[#151515] px-1.5 py-0.5 rounded text-theme-text-disabled">
+                <span className="text-[10px] bg-theme-bg-tertiary px-1.5 py-0.5 rounded text-theme-text-disabled">
                   {notes.filter(n => !n.isDeleted).length}
                 </span>
               </button>
 
               <button
                 onClick={() => { setActiveFilter("pinned"); setSelectedTag(null); }}
-                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "pinned" && !selectedTag ? "bg-[#0A0A0A] text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
+                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "pinned" && !selectedTag ? "bg-theme-bg-primary text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
               >
                 <span className="flex items-center gap-2.5">
                   <Pin size={15} /> Pinned
                 </span>
-                <span className="text-[10px] bg-[#151515] px-1.5 py-0.5 rounded text-theme-text-disabled">
+                <span className="text-[10px] bg-theme-bg-tertiary px-1.5 py-0.5 rounded text-theme-text-disabled">
                   {notes.filter(n => n.pinned && !n.isDeleted).length}
                 </span>
               </button>
 
               <button
                 onClick={() => { setActiveFilter("favorite"); setSelectedTag(null); }}
-                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "favorite" && !selectedTag ? "bg-[#0A0A0A] text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
+                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "favorite" && !selectedTag ? "bg-theme-bg-primary text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
               >
                 <span className="flex items-center gap-2.5">
                   <Star size={15} /> Favorites
                 </span>
-                <span className="text-[10px] bg-[#151515] px-1.5 py-0.5 rounded text-theme-text-disabled">
+                <span className="text-[10px] bg-theme-bg-tertiary px-1.5 py-0.5 rounded text-theme-text-disabled">
                   {notes.filter(n => n.favorite && !n.isDeleted).length}
                 </span>
               </button>
 
               <button
                 onClick={() => { setActiveFilter("deleted"); setSelectedTag(null); }}
-                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "deleted" && !selectedTag ? "bg-[#0A0A0A] text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
+                className={`flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition duration-150 ${activeFilter === "deleted" && !selectedTag ? "bg-theme-bg-primary text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
               >
                 <span className="flex items-center gap-2.5">
                   <Trash2 size={15} /> Deleted
                 </span>
-                <span className="text-[10px] bg-[#151515] px-1.5 py-0.5 rounded text-theme-text-disabled">
+                <span className="text-[10px] bg-theme-bg-tertiary px-1.5 py-0.5 rounded text-theme-text-disabled">
                   {notes.filter(n => n.isDeleted).length}
                 </span>
               </button>
 
               {/* Folders Section */}
-              <div className="pt-4 mt-4 border-t border-[#151515] text-left">
+              <div className="pt-4 mt-4 border-t border-theme-border-primary/10 text-left">
                 <div className="flex items-center justify-between px-3 mb-2">
                   <h3 className="text-[10px] font-semibold uppercase tracking-wider text-theme-text-disabled">
                     Folders
@@ -1498,7 +1498,7 @@ const Notes = () => {
                       return (
                         <div
                           key={folder._id}
-                          className={`group/folder flex items-center justify-between w-full px-3 py-1.5 rounded-lg text-xs transition duration-150 ${isFolderActive ? "bg-[#0A0A0A] text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
+                          className={`group/folder flex items-center justify-between w-full px-3 py-1.5 rounded-lg text-xs transition duration-150 ${isFolderActive ? "bg-theme-bg-primary text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
                         >
                           <button
                             onClick={() => {
@@ -1515,7 +1515,7 @@ const Notes = () => {
                           </button>
                           
                           <div className="flex items-center gap-1.5 flex-shrink-0">
-                            <span className="text-[9px] bg-[#151515] px-1.5 py-0.2 rounded text-zinc-600">
+                            <span className="text-[9px] bg-theme-bg-tertiary px-1.5 py-0.2 rounded text-zinc-600">
                               {noteCount}
                             </span>
                             <button
@@ -1549,7 +1549,7 @@ const Notes = () => {
               </div>
 
               {/* Tags Section */}
-              <div className="pt-4 mt-4 border-t border-[#151515]">
+              <div className="pt-4 mt-4 border-t border-theme-border-primary/10">
                 <h3 className="px-3 text-[10px] font-semibold uppercase tracking-wider text-theme-text-disabled mb-2">
                   Tags
                 </h3>
@@ -1561,12 +1561,12 @@ const Notes = () => {
                       <button
                         key={tag}
                         onClick={() => { setSelectedTag(tag); }}
-                        className={`flex items-center justify-between w-full px-3 py-1.5 rounded-lg text-xs transition duration-150 ${selectedTag === tag ? "bg-[#0A0A0A] text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
+                        className={`flex items-center justify-between w-full px-3 py-1.5 rounded-lg text-xs transition duration-150 ${selectedTag === tag ? "bg-theme-bg-primary text-theme-text-primary font-medium border border-[#222]" : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5"}`}
                       >
                         <span className="flex items-center gap-2 truncate">
                           <Tag size={12} className="text-theme-text-disabled" /> #{tag}
                         </span>
-                        <span className="text-[9px] bg-[#151515] px-1.5 py-0.2 rounded text-zinc-600">
+                        <span className="text-[9px] bg-theme-bg-tertiary px-1.5 py-0.2 rounded text-zinc-600">
                           {count}
                         </span>
                       </button>
@@ -1582,22 +1582,22 @@ const Notes = () => {
       </AnimatePresence>
 
       {/* Toggle Sidebar Collapse Handle Button */}
-      <div className="flex flex-col items-center justify-center bg-theme-bg-primary border-r border-[#151515] px-0.5 hover:bg-zinc-950 transition duration-150 cursor-pointer w-3"
+      <div className="flex flex-col items-center justify-center bg-theme-bg-primary border-r border-theme-border-primary/10 px-0.5 hover:bg-theme-bg-secondary transition duration-150 cursor-pointer w-3"
            onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}>
         <span className="h-8 w-1 rounded-full bg-theme-bg-overlay"></span>
       </div>
 
       {/* --- NOTES PREVIEW LIST (COLUMN 2) --- */}
-      <div className="w-[320px] flex-shrink-0 bg-theme-bg-primary border-r border-[#151515] flex flex-col">
+      <div className="w-[320px] flex-shrink-0 bg-theme-bg-primary border-r border-theme-border-primary/10 flex flex-col">
         {/* Search & Sort Panel */}
-        <div className="p-4 space-y-3 border-b border-[#151515]">
+        <div className="p-4 space-y-3 border-b border-theme-border-primary/10">
           <div className="relative">
             <input
               type="text"
               placeholder="Search title, tags, code..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#0A0A0A] border border-[#1a1a1a] rounded-lg pl-9 pr-4 py-2 text-sm text-theme-text-primary placeholder-zinc-500 focus:outline-none focus:border-[#333] transition"
+              className="w-full bg-theme-bg-primary border border-[#1a1a1a] rounded-lg pl-9 pr-4 py-2 text-sm text-theme-text-primary placeholder-zinc-500 focus:outline-none focus:border-[#333] transition"
             />
             <Search className="absolute left-3 top-2.5 text-theme-text-disabled" size={16} />
           </div>
@@ -1638,7 +1638,7 @@ const Notes = () => {
                 <div
                   key={note._id}
                   onClick={() => loadNoteIntoEditor(note)}
-                  className={`group p-4 cursor-pointer text-left transition duration-150 select-none relative ${isActive ? "bg-[#0A0A0A]" : "hover:bg-zinc-950/40"}`}
+                  className={`group p-4 cursor-pointer text-left transition duration-150 select-none relative ${isActive ? "bg-theme-bg-primary" : "hover:bg-theme-bg-secondary/40"}`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <h3 className={`text-sm font-medium truncate ${isActive ? "text-theme-text-primary" : "text-theme-text-secondary"} flex-1`}>
@@ -1653,7 +1653,7 @@ const Notes = () => {
                           e.stopPropagation();
                           setActiveMenuNoteId(activeMenuNoteId === note._id ? null : note._id);
                         }}
-                        className="p-1 rounded hover:bg-zinc-850 text-theme-text-disabled hover:text-theme-text-primary transition duration-150 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100"
+                        className="p-1 rounded hover:bg-theme-bg-elevated text-theme-text-disabled hover:text-theme-text-primary transition duration-150 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100"
                         aria-label="Note actions"
                       >
                         <MoreHorizontal size={14} />
@@ -1661,7 +1661,7 @@ const Notes = () => {
 
                       {/* Dropdown Menu */}
                       {activeMenuNoteId === note._id && (
-                        <div className="absolute right-0 top-6 z-50 w-40 bg-[#0A0A0A] border border-theme-border-subtle rounded-lg shadow-2xl py-1 text-xs text-theme-text-primary">
+                        <div className="absolute right-0 top-6 z-50 w-40 bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg shadow-2xl py-1 text-xs text-theme-text-primary">
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
@@ -1777,7 +1777,7 @@ const Notes = () => {
                                     }
                                   } catch (err) { console.error(err); }
                                 }}
-                                className="w-full text-left px-3 py-1.5 hover:bg-theme-bg-elevated transition text-red-400 hover:text-red-300 font-medium border-t border-theme-border-subtle mt-1"
+                                className="w-full text-left px-3 py-1.5 hover:bg-theme-bg-elevated transition text-red-400 hover:text-red-300 font-medium border-t border-theme-border-primary/10 mt-1"
                               >
                                 Delete
                               </button>
@@ -1798,7 +1798,7 @@ const Notes = () => {
                                     }
                                   } catch (err) { console.error(err); }
                                 }}
-                                className="w-full bg-theme-bg-primary text-theme-text-disabled hover:text-theme-text-primary px-2 py-1 text-[10px] focus:outline-none border-t border-theme-border-subtle mt-1 cursor-pointer font-mono"
+                                className="w-full bg-theme-bg-primary text-theme-text-disabled hover:text-theme-text-primary px-2 py-1 text-[10px] focus:outline-none border-t border-theme-border-primary/10 mt-1 cursor-pointer font-mono"
                               >
                                 <option value="">Move to: Personal</option>
                                 {projects.map(p => (
@@ -1822,7 +1822,7 @@ const Notes = () => {
                                     }
                                   } catch (err) { console.error(err); }
                                 }}
-                                className="w-full bg-theme-bg-primary text-theme-text-disabled hover:text-theme-text-primary px-2 py-1 text-[10px] focus:outline-none border-t border-theme-border-subtle mt-1 cursor-pointer font-mono"
+                                className="w-full bg-theme-bg-primary text-theme-text-disabled hover:text-theme-text-primary px-2 py-1 text-[10px] focus:outline-none border-t border-theme-border-primary/10 mt-1 cursor-pointer font-mono"
                               >
                                 <option value="">Move to Folder: Unsorted</option>
                                 {folders.map(f => (
@@ -1854,7 +1854,7 @@ const Notes = () => {
                     {note.tags && note.tags.length > 0 && (
                       <div className="flex gap-1 overflow-hidden max-w-[150px]">
                         {note.tags.slice(0, 2).map(tag => (
-                          <span key={tag} className="px-1.5 py-0.5 rounded bg-theme-bg-elevated border border-theme-border-subtle/50 text-theme-text-disabled max-w-[60px] truncate">
+                          <span key={tag} className="px-1.5 py-0.5 rounded bg-theme-bg-elevated border border-theme-border-primary/10/50 text-theme-text-disabled max-w-[60px] truncate">
                             #{tag}
                           </span>
                         ))}
@@ -1873,7 +1873,7 @@ const Notes = () => {
         {activeNote ? (
           <>
             {/* Editor Top Navigation Header / Toolbar */}
-            <div className="h-14 border-b border-[#151515] px-6 flex items-center justify-between bg-theme-bg-primary/60 backdrop-blur">
+            <div className="h-14 border-b border-theme-border-primary/10 px-6 flex items-center justify-between bg-theme-bg-primary/60 backdrop-blur">
               <div className="flex items-center gap-4 text-xs">
                 {/* Autosave Status Indicator */}
                 <div className="flex items-center gap-1.5 text-theme-text-disabled">
@@ -1911,7 +1911,7 @@ const Notes = () => {
                   <CustomSelect
                     value={noteType}
                     onChange={(e) => handleNoteUpdate("noteType", e.target.value)}
-                    className="bg-transparent text-theme-text-secondary font-semibold focus:outline-none border-b border-transparent hover:border-theme-border-subtle cursor-pointer"
+                    className="bg-transparent text-theme-text-secondary font-semibold focus:outline-none border-b border-transparent hover:border-theme-border-primary/10 cursor-pointer"
                   >
                     <option value="note">General Note</option>
                     <option value="diary">Dev Diary</option>
@@ -1956,7 +1956,7 @@ const Notes = () => {
 
                 <button
                   onClick={handleTogglePin}
-                  className={`p-1.5 rounded-lg hover:bg-theme-bg-elevated border transition duration-150 ${activeNote.pinned ? "border-theme-border-subtle bg-theme-bg-elevated/60 text-theme-text-primary" : "border-transparent text-theme-text-muted"}`}
+                  className={`p-1.5 rounded-lg hover:bg-theme-bg-elevated border transition duration-150 ${activeNote.pinned ? "border-theme-border-primary/10 bg-theme-bg-elevated/60 text-theme-text-primary" : "border-transparent text-theme-text-muted"}`}
                   title="Pin Note"
                 >
                   <Pin size={15} className="rotate-45" />
@@ -1964,7 +1964,7 @@ const Notes = () => {
 
                 <button
                   onClick={handleToggleFavorite}
-                  className={`p-1.5 rounded-lg hover:bg-theme-bg-elevated border transition duration-150 ${activeNote.favorite ? "border-theme-border-subtle bg-theme-bg-elevated/60 text-yellow-500" : "border-transparent text-theme-text-muted"}`}
+                  className={`p-1.5 rounded-lg hover:bg-theme-bg-elevated border transition duration-150 ${activeNote.favorite ? "border-theme-border-primary/10 bg-theme-bg-elevated/60 text-yellow-500" : "border-transparent text-theme-text-muted"}`}
                   title="Favorite Note"
                 >
                   <Star size={15} className={activeNote.favorite ? "fill-yellow-500 text-yellow-500" : ""} />
@@ -2013,7 +2013,7 @@ const Notes = () => {
                   <>
                     <button
                       onClick={handleRestoreNote}
-                      className="px-2.5 py-1.5 rounded-lg text-xs bg-theme-bg-elevated hover:bg-zinc-850 text-theme-text-primary border border-theme-border-subtle transition flex items-center gap-1"
+                      className="px-2.5 py-1.5 rounded-lg text-xs bg-theme-bg-elevated hover:bg-theme-bg-elevated text-theme-text-primary border border-theme-border-primary/10 transition flex items-center gap-1"
                     >
                       <RefreshCw size={13} /> Restore
                     </button>
@@ -2038,7 +2038,7 @@ const Notes = () => {
 
             {/* Note Metadata Details Bar (Project, Goal Links, Tags) */}
             {!activeNote.isDeleted && (
-              <div className="bg-[#050505] px-6 py-2 border-b border-[#151515] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-theme-text-disabled">
+              <div className="bg-[#050505] px-6 py-2 border-b border-theme-border-primary/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-theme-text-disabled">
                 {/* Project selector */}
                 <div className="flex items-center gap-1.5">
                   <Folder size={13} className="text-zinc-600" />
@@ -2095,7 +2095,7 @@ const Notes = () => {
 
                 {/* Linked Issue Display */}
                 {activeNote.linkedIssueId && (
-                  <div className="flex items-center gap-1.5 border border-theme-border-subtle bg-zinc-950 px-2 py-0.5 rounded text-theme-text-muted">
+                  <div className="flex items-center gap-1.5 border border-theme-border-primary/10 bg-theme-bg-secondary px-2 py-0.5 rounded text-theme-text-muted">
                     <AlertTriangle size={11} className="text-theme-text-disabled" />
                     <span>Linked Issue:</span>
                     <a
@@ -2113,7 +2113,7 @@ const Notes = () => {
                   <span>Tags:</span>
                   <div className="flex items-center gap-1.5">
                     {editorTags.map((tag) => (
-                      <span key={tag} className="px-2 py-0.5 rounded-full bg-theme-bg-elevated border border-theme-border-subtle text-[10px] text-theme-text-muted flex items-center gap-1">
+                      <span key={tag} className="px-2 py-0.5 rounded-full bg-theme-bg-elevated border border-theme-border-primary/10 text-[10px] text-theme-text-muted flex items-center gap-1">
                         #{tag}
                         <button
                           onClick={() => handleNoteUpdate("tags", editorTags.filter(t => t !== tag))}
@@ -2144,7 +2144,7 @@ const Notes = () => {
 
             {/* Note Editor Area */}
             <div
-              className={`flex-1 overflow-y-auto px-16 py-12 scrollbar-none flex flex-col transition-all duration-200 ${isDraggingOver ? "border-2 border-dashed border-theme-border-subtle bg-[#020202]" : ""}`}
+              className={`flex-1 overflow-y-auto px-16 py-12 scrollbar-none flex flex-col transition-all duration-200 ${isDraggingOver ? "border-2 border-dashed border-theme-border-primary/10 bg-[#020202]" : ""}`}
               onDragOver={(e) => {
                 e.preventDefault();
                 if (!activeNote.isDeleted) setIsDraggingOver(true);
@@ -2174,7 +2174,7 @@ const Notes = () => {
                 />
               </div>
 
-              <hr className="border-theme-border-subtle mb-8" />
+              <hr className="border-theme-border-primary/10 mb-8" />
 
               {/* Note Blocks Loop */}
               <div className="space-y-4 flex-1 pb-40">
@@ -2228,7 +2228,7 @@ const Notes = () => {
                         {block.type === "image" && (
                           <div className="group/image relative my-4 w-full">
                             {/* Image element */}
-                            <div className="relative rounded-lg overflow-hidden border border-theme-border-subtle bg-[#050505] inline-block max-w-full">
+                            <div className="relative rounded-lg overflow-hidden border border-theme-border-primary/10 bg-[#050505] inline-block max-w-full">
                               {block.content ? (
                                 <img
                                   src={block.content}
@@ -2241,7 +2241,7 @@ const Notes = () => {
                                 />
                               ) : (
                                 // Uploading state placeholder
-                                <div className="p-8 flex flex-col items-center justify-center border border-dashed border-theme-border-subtle rounded-lg w-[400px] max-w-full min-h-[150px] bg-[#0A0A0A]">
+                                <div className="p-8 flex flex-col items-center justify-center border border-dashed border-theme-border-primary/10 rounded-lg w-[400px] max-w-full min-h-[150px] bg-theme-bg-primary">
                                   <div className="h-2 w-24 bg-theme-bg-overlay rounded overflow-hidden relative">
                                     <div className="h-full w-1/2 bg-blue-500 rounded animate-pulse"></div>
                                   </div>
@@ -2251,7 +2251,7 @@ const Notes = () => {
 
                               {/* Overlay controls when hovering */}
                               {block.content && !activeNote.isDeleted && (
-                                <div className="absolute top-2 right-2 opacity-0 group-hover/image:opacity-100 transition duration-150 flex items-center gap-1.5 bg-theme-bg-primary/80 backdrop-blur border border-theme-border-subtle/80 rounded-md p-1">
+                                <div className="absolute top-2 right-2 opacity-0 group-hover/image:opacity-100 transition duration-150 flex items-center gap-1.5 bg-theme-bg-primary/80 backdrop-blur border border-theme-border-primary/10/80 rounded-md p-1">
                                   {/* Resize options */}
                                   <CustomSelect
                                     value={block.properties?.width || "100%"}
@@ -2418,7 +2418,7 @@ const Notes = () => {
 
                         {/* --- QUOTE BLOCK --- */}
                         {block.type === "quote" && (
-                          <div className="border-l-2 border-theme-border-subtle pl-4 py-0.5 italic">
+                          <div className="border-l-2 border-theme-border-primary/10 pl-4 py-0.5 italic">
                             <AutoResizeTextarea
                               textareaRef={(el) => (blockRefs.current[block.id] = el)}
                               value={block.content}
@@ -2434,9 +2434,9 @@ const Notes = () => {
 
                         {/* --- CODE BLOCK --- */}
                         {block.type === "code" && (
-                          <div className="rounded-xl border border-theme-border-subtle bg-[#050505] overflow-hidden my-3 w-full max-w-full">
+                          <div className="rounded-xl border border-theme-border-primary/10 bg-[#050505] overflow-hidden my-3 w-full max-w-full">
                             {/* Code block header bar */}
-                            <div className="px-4 py-2 border-b border-theme-border-subtle bg-[#080808] flex items-center justify-between text-xs text-theme-text-disabled">
+                            <div className="px-4 py-2 border-b border-theme-border-primary/10 bg-theme-bg-secondary flex items-center justify-between text-xs text-theme-text-disabled">
                               <div className="flex items-center gap-3">
                                 <Terminal size={14} className="text-theme-text-muted" />
                                 <CustomSelect
@@ -2511,15 +2511,15 @@ const Notes = () => {
                         {block.type === "divider" && (
                           <div className="w-full py-3 flex items-center cursor-pointer select-none"
                                onClick={() => addBlockAfter(block.id, "paragraph")}>
-                            <hr className="w-full border-theme-border-subtle hover:border-theme-border-subtle transition" />
+                            <hr className="w-full border-theme-border-primary/10 hover:border-theme-border-primary/10 transition" />
                           </div>
                         )}
                       </div>
 
                       {/* --- SLASH COMMANDS DROPDOWN MENU --- */}
                       {slashMenuBlockId === block.id && (
-                        <div className="absolute left-0 top-8 z-50 w-64 bg-[#0A0A0A] border border-theme-border-subtle rounded-lg shadow-2xl overflow-hidden py-1">
-                          <div className="px-3 py-1.5 border-b border-theme-border-subtle flex items-center justify-between text-[10px] text-theme-text-disabled uppercase tracking-wider font-semibold">
+                        <div className="absolute left-0 top-8 z-50 w-64 bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg shadow-2xl overflow-hidden py-1">
+                          <div className="px-3 py-1.5 border-b border-theme-border-primary/10 flex items-center justify-between text-[10px] text-theme-text-disabled uppercase tracking-wider font-semibold">
                             <span>Insert Block</span>
                             <span>Type to search</span>
                           </div>
@@ -2534,7 +2534,7 @@ const Notes = () => {
                                   onClick={() => convertBlockType(block.id, opt.type)}
                                   className="w-full text-left px-3 py-2 hover:bg-theme-bg-elevated transition duration-150 flex items-start gap-2.5"
                                 >
-                                  <div className="mt-0.5 p-1 rounded bg-theme-bg-elevated border border-theme-border-subtle text-theme-text-muted group-hover:text-theme-text-primary">
+                                  <div className="mt-0.5 p-1 rounded bg-theme-bg-elevated border border-theme-border-primary/10 text-theme-text-muted group-hover:text-theme-text-primary">
                                     {opt.icon}
                                   </div>
                                   <div>
@@ -2575,19 +2575,19 @@ const Notes = () => {
               <div className="flex flex-col gap-2 w-full max-w-[240px] mx-auto pt-2">
                 <button
                   onClick={() => handleCreateNote("blank")}
-                  className="w-full py-2 px-4 rounded-lg bg-white hover:bg-zinc-200 text-black font-semibold text-sm transition"
+                  className="w-full py-2 px-4 rounded-lg bg-theme-text-primary hover:opacity-90 text-theme-bg-primary font-semibold text-sm transition"
                 >
                   Create note
                 </button>
                 <button
                   onClick={() => handleCreateNote("diary")}
-                  className="w-full py-2 px-4 rounded-lg bg-theme-bg-elevated hover:bg-theme-bg-overlay text-theme-text-primary border border-theme-border-subtle font-medium text-sm transition flex items-center justify-center gap-1.5"
+                  className="w-full py-2 px-4 rounded-lg bg-theme-bg-elevated hover:bg-theme-bg-overlay text-theme-text-primary border border-theme-border-primary/10 font-medium text-sm transition flex items-center justify-center gap-1.5"
                 >
                   <Plus size={14} /> Start Dev Diary
                 </button>
               </div>
 
-              <div className="pt-6 border-t border-zinc-950 flex items-center justify-center gap-8 text-[11px] text-zinc-600">
+              <div className="pt-6 border-t border-theme-border-primary/10 flex items-center justify-center gap-8 text-[11px] text-zinc-600">
                 <span className="flex items-center gap-1">
                   <Command size={10} /> + N : New note
                 </span>
@@ -2606,17 +2606,17 @@ const Notes = () => {
               initial={{ x: 400, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: 400, opacity: 0 }}
-              className="absolute right-0 top-0 h-full w-[360px] bg-[#050505] border-l border-[#151515] flex flex-col shadow-2xl z-[100]"
+              className="absolute right-0 top-0 h-full w-[360px] bg-[#050505] border-l border-theme-border-primary/10 flex flex-col shadow-2xl z-[100]"
             >
               {/* Header */}
-              <div className="p-4 border-b border-[#151515] flex items-center justify-between bg-theme-bg-primary">
+              <div className="p-4 border-b border-theme-border-primary/10 flex items-center justify-between bg-theme-bg-primary">
                 <div className="flex items-center gap-2 text-theme-text-primary">
                   <Sparkles size={16} className="text-blue-400 animate-pulse" />
                   <span className="font-semibold tracking-tight">Ask Shastra AI</span>
                 </div>
                 <button
                   onClick={() => setShowShastraPanel(false)}
-                  className="p-1 rounded-lg text-theme-text-disabled hover:text-theme-text-primary hover:bg-[#151515]"
+                  className="p-1 rounded-lg text-theme-text-disabled hover:text-theme-text-primary hover:bg-theme-bg-tertiary"
                 >
                   <X size={16} />
                 </button>
@@ -2639,7 +2639,7 @@ const Notes = () => {
                       <button
                         key={opt.val}
                         onClick={() => setShastraActionType(opt.val)}
-                        className={`text-xs px-2.5 py-2 rounded-lg text-center font-medium border transition ${shastraActionType === opt.val ? "bg-blue-900/10 border-blue-800 text-blue-400" : "bg-[#0A0A0A] border-[#151515] text-theme-text-muted hover:text-theme-text-primary"}`}
+                        className={`text-xs px-2.5 py-2 rounded-lg text-center font-medium border transition ${shastraActionType === opt.val ? "bg-blue-900/10 border-blue-800 text-blue-400" : "bg-theme-bg-primary border-theme-border-primary/10 text-theme-text-muted hover:text-theme-text-primary"}`}
                       >
                         {opt.label}
                       </button>
@@ -2657,7 +2657,7 @@ const Notes = () => {
                       value={shastraCustomPrompt}
                       onChange={(e) => setShastraCustomPrompt(e.target.value)}
                       placeholder="e.g. Turn this note into a README.md snippet..."
-                      className="w-full bg-[#0A0A0A] border border-[#151515] rounded-lg p-2.5 text-xs text-theme-text-primary placeholder-zinc-600 focus:outline-none focus:border-[#333] resize-none h-20"
+                      className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg p-2.5 text-xs text-theme-text-primary placeholder-zinc-600 focus:outline-none focus:border-[#333] resize-none h-20"
                     />
                   </div>
                 )}
@@ -2681,7 +2681,7 @@ const Notes = () => {
 
                 {/* Output Panel */}
                 {(shastraResult || shastraLoading) && (
-                  <div className="pt-4 border-t border-[#151515] space-y-2 text-left">
+                  <div className="pt-4 border-t border-theme-border-primary/10 space-y-2 text-left">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] uppercase tracking-wider text-theme-text-disabled font-semibold">
                         Shastra Response
@@ -2706,7 +2706,7 @@ const Notes = () => {
                       )}
                     </div>
 
-                    <div className="bg-[#0A0A0A] border border-[#151515] rounded-lg p-3 max-h-[400px] overflow-y-auto scrollbar-none">
+                    <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg p-3 max-h-[400px] overflow-y-auto scrollbar-none">
                       {shastraLoading ? (
                         <div className="space-y-2 py-4">
                           <div className="h-3 bg-theme-bg-elevated rounded animate-pulse w-3/4"></div>
@@ -2728,7 +2728,7 @@ const Notes = () => {
 
         {/* Undo Delete Toast */}
         {deletedNoteToast && (
-          <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-[#0A0A0A] border border-[#222] text-theme-text-primary px-4 py-3 rounded-lg shadow-2xl flex items-center gap-4 text-sm animate-fadeIn">
+          <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-theme-bg-primary border border-[#222] text-theme-text-primary px-4 py-3 rounded-lg shadow-2xl flex items-center gap-4 text-sm animate-fadeIn">
             <span>Note moved to Recently Deleted</span>
             <button
               onClick={async () => {
@@ -2751,8 +2751,8 @@ const Notes = () => {
         {/* Convert to Issue Modal */}
         {showIssueModal && activeNote && (
           <div className="fixed inset-0 z-[110] flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-sm p-4">
-            <div className="w-full max-w-md bg-[#0A0A0A] border border-theme-border-subtle rounded-xl shadow-2xl p-5 space-y-4 animate-in fade-in zoom-in-95 duration-150">
-              <div className="flex items-center justify-between border-b border-theme-border-subtle/60 pb-3">
+            <div className="w-full max-w-md bg-theme-bg-primary border border-theme-border-primary/10 rounded-xl shadow-2xl p-5 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+              <div className="flex items-center justify-between border-b border-theme-border-primary/10/60 pb-3">
                 <h3 className="text-sm font-semibold text-theme-text-primary">Convert Note to CodeSarthi Issue</h3>
                 <button onClick={() => setShowIssueModal(false)} className="text-theme-text-disabled hover:text-theme-text-primary">
                   <X size={15} />
@@ -2766,7 +2766,7 @@ const Notes = () => {
                     type="text"
                     value={issueTitle}
                     onChange={(e) => setIssueTitle(e.target.value)}
-                    className="w-full bg-[#121212] border border-theme-border-subtle rounded-lg px-3 py-2 text-xs text-theme-text-primary placeholder-zinc-700 focus:outline-none"
+                    className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-lg px-3 py-2 text-xs text-theme-text-primary placeholder-zinc-700 focus:outline-none"
                     placeholder="e.g. WebSocket connection timeouts under heavy load"
                   />
                 </div>
@@ -2776,7 +2776,7 @@ const Notes = () => {
                   <CustomSelect
                     value={issueProjectId}
                     onChange={(e) => setIssueProjectId(e.target.value)}
-                    className="w-full bg-[#121212] border border-theme-border-subtle rounded-lg px-2.5 py-1.5 text-xs text-theme-text-secondary focus:outline-none"
+                    className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-lg px-2.5 py-1.5 text-xs text-theme-text-secondary focus:outline-none"
                   >
                     <option value="">Choose Project...</option>
                     {projects.map(p => (
@@ -2790,7 +2790,7 @@ const Notes = () => {
                   <textarea
                     value={issueDescription}
                     onChange={(e) => setIssueDescription(e.target.value)}
-                    className="w-full h-32 bg-[#121212] border border-theme-border-subtle rounded-lg p-3 text-xs text-theme-text-primary placeholder-zinc-700 focus:outline-none resize-none font-mono"
+                    className="w-full h-32 bg-theme-bg-secondary border border-theme-border-primary/10 rounded-lg p-3 text-xs text-theme-text-primary placeholder-zinc-700 focus:outline-none resize-none font-mono"
                     placeholder="Write detailed logs/explanation..."
                   />
                 </div>
@@ -2801,15 +2801,15 @@ const Notes = () => {
                     type="date"
                     value={issueDeadline}
                     onChange={(e) => setIssueDeadline(e.target.value)}
-                    className="w-full bg-[#121212] border border-theme-border-subtle rounded-lg px-3 py-2 text-xs text-theme-text-primary focus:outline-none"
+                    className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-lg px-3 py-2 text-xs text-theme-text-primary focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 border-t border-theme-border-subtle/60 pt-3">
+              <div className="flex justify-end gap-2 border-t border-theme-border-primary/10/60 pt-3">
                 <button
                   onClick={() => setShowIssueModal(false)}
-                  className="px-3 py-1.5 bg-transparent border border-theme-border-subtle text-theme-text-muted hover:text-theme-text-primary rounded-md text-xs transition"
+                  className="px-3 py-1.5 bg-transparent border border-theme-border-primary/10 text-theme-text-muted hover:text-theme-text-primary rounded-md text-xs transition"
                 >
                   Cancel
                 </button>
@@ -2818,7 +2818,7 @@ const Notes = () => {
                   isLoading={isLoading}
                   disabled={!issueProjectId || !issueTitle.trim()}
                   loadingText="Converting..."
-                  className="px-3 py-1.5 bg-white text-black font-semibold hover:bg-zinc-200 rounded-md text-xs transition disabled:bg-theme-bg-overlay disabled:text-theme-text-disabled"
+                  className="px-3 py-1.5 bg-theme-text-primary text-theme-bg-primary font-semibold hover:opacity-90 rounded-md text-xs transition disabled:bg-theme-bg-overlay disabled:text-theme-text-disabled"
                 >
                   Convert & Link
                 </LoadingButton>
@@ -2830,8 +2830,8 @@ const Notes = () => {
         {/* Post to Discussion Modal */}
         {showDiscussionModal && activeNote && (
           <div className="fixed inset-0 z-[110] flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-sm p-4">
-            <div className="w-full max-w-lg bg-[#0A0A0A] border border-theme-border-subtle rounded-xl shadow-2xl p-5 space-y-4 animate-in fade-in zoom-in-95 duration-150">
-              <div className="flex items-center justify-between border-b border-theme-border-subtle/60 pb-3">
+            <div className="w-full max-w-lg bg-theme-bg-primary border border-theme-border-primary/10 rounded-xl shadow-2xl p-5 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+              <div className="flex items-center justify-between border-b border-theme-border-primary/10/60 pb-3">
                 <h3 className="text-sm font-semibold text-theme-text-primary">Post to Team Discussion Chat</h3>
                 <button onClick={() => setShowDiscussionModal(false)} className="text-theme-text-disabled hover:text-theme-text-primary">
                   <X size={15} />
@@ -2845,7 +2845,7 @@ const Notes = () => {
                     <CustomSelect
                       value={selectedChatId}
                       onChange={(e) => setSelectedChatId(e.target.value)}
-                      className="w-full bg-[#121212] border border-theme-border-subtle rounded-lg px-2.5 py-1.5 text-xs text-theme-text-secondary focus:outline-none"
+                      className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-lg px-2.5 py-1.5 text-xs text-theme-text-secondary focus:outline-none"
                     >
                       {discussionChats.length === 0 ? (
                         <option value="">No Active Chats Found</option>
@@ -2866,7 +2866,7 @@ const Notes = () => {
                     <CustomSelect
                       value={postFormat}
                       onChange={(e) => handlePostFormatChange(e.target.value)}
-                      className="w-full bg-[#121212] border border-theme-border-subtle rounded-lg px-2.5 py-1.5 text-xs text-theme-text-secondary focus:outline-none"
+                      className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-lg px-2.5 py-1.5 text-xs text-theme-text-secondary focus:outline-none"
                     >
                       <option value="full">Full Note Text</option>
                       <option value="summary">AI-generated Shastra Summary</option>
@@ -2879,16 +2879,16 @@ const Notes = () => {
                   <textarea
                     value={discussionPreviewText}
                     onChange={(e) => setDiscussionPreviewText(e.target.value)}
-                    className="w-full h-40 bg-[#121212] border border-theme-border-subtle rounded-lg p-3 text-xs text-theme-text-primary focus:outline-none resize-none font-mono"
+                    className="w-full h-40 bg-theme-bg-secondary border border-theme-border-primary/10 rounded-lg p-3 text-xs text-theme-text-primary focus:outline-none resize-none font-mono"
                     placeholder="Content to share..."
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 border-t border-theme-border-subtle/60 pt-3">
+              <div className="flex justify-end gap-2 border-t border-theme-border-primary/10/60 pt-3">
                 <button
                   onClick={() => setShowDiscussionModal(false)}
-                  className="px-3 py-1.5 bg-transparent border border-theme-border-subtle text-theme-text-muted hover:text-theme-text-primary rounded-md text-xs transition"
+                  className="px-3 py-1.5 bg-transparent border border-theme-border-primary/10 text-theme-text-muted hover:text-theme-text-primary rounded-md text-xs transition"
                 >
                   Cancel
                 </button>
@@ -2897,7 +2897,7 @@ const Notes = () => {
                   isLoading={discussionLoading}
                   disabled={!selectedChatId}
                   loadingText="Posting..."
-                  className="px-3 py-1.5 bg-white text-black font-semibold hover:bg-zinc-200 rounded-md text-xs transition disabled:bg-theme-bg-overlay disabled:text-theme-text-disabled"
+                  className="px-3 py-1.5 bg-theme-text-primary text-theme-bg-primary font-semibold hover:opacity-90 rounded-md text-xs transition disabled:bg-theme-bg-overlay disabled:text-theme-text-disabled"
                 >
                   Post Message
                 </LoadingButton>
@@ -2998,7 +2998,7 @@ const Notes = () => {
               <button
                 type="button"
                 onClick={() => setIsErrorModalOpen(false)}
-                className="px-3 py-1.5 rounded bg-white hover:bg-zinc-200 text-black text-xs font-semibold border border-white transition duration-150"
+                className="px-3 py-1.5 rounded bg-theme-text-primary hover:opacity-90 text-theme-bg-primary text-xs font-semibold border border-white transition duration-150"
               >
                 Try Again
               </button>

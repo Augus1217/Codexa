@@ -92,7 +92,7 @@ const SecretRow = ({ secret, environmentId, teamId, projectId, hasRevealAccess, 
     };
 
     return (
-        <tr className="hover:bg-white/[0.02] transition-colors group">
+        <tr className="hover:bg-theme-bg-tertiary transition-colors group">
             <td className="px-6 py-5">
                 <div className="flex flex-col gap-1">
                     <span className="font-mono text-sm font-bold text-emerald-400">{secret.key}</span>
@@ -103,7 +103,7 @@ const SecretRow = ({ secret, environmentId, teamId, projectId, hasRevealAccess, 
             </td>
             <td className="px-6 py-5">
                 <div className="flex items-center gap-3">
-                    <div className="font-mono text-sm text-theme-text-secondary bg-theme-bg-primary/40 border border-white/5 px-3 py-1.5 rounded-lg flex-1 truncate">
+                    <div className="font-mono text-sm text-theme-text-secondary bg-theme-bg-primary/40 border border-theme-border-primary/10 px-3 py-1.5 rounded-lg flex-1 truncate">
                         {isRevealing ? (
                             <span className="animate-pulse text-theme-text-disabled">Decrypting...</span>
                         ) : revealedValue ? (

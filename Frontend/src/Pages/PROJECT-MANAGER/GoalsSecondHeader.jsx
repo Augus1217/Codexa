@@ -9,7 +9,7 @@ const GoalsSecondHeader = ({ selectedStatus, setSelectedStatus, selectedPriority
         "In Progress": "bg-blue-500/20 text-blue-400",
         "On Track": "bg-teal-500/20 text-teal-400",
         "At Risk": "bg-red-500/20 text-red-400",
-        "Not Started": "bg-gray-500/20 text-gray-300",
+        "Not Started": "bg-gray-500/20 text-theme-text-secondary",
         "On Hold": "bg-yellow-500/20 text-yellow-400"
     };
 
@@ -33,12 +33,12 @@ const GoalsSecondHeader = ({ selectedStatus, setSelectedStatus, selectedPriority
                             key={status}
                             onClick={() => setSelectedStatus(status)}
                             className={`whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-2 ${selectedStatus === status
-                                ? (status === 'All' ? 'bg-white text-black font-bold' : `${statusColors[status]} border border-theme-border-subtle font-bold bg-[#212121]`)
-                                : 'bg-[#0a0a0a] border border-[#212121] text-theme-text-muted hover:bg-[#212121] hover:text-theme-text-primary'
+                                ? (status === 'All' ? 'bg-theme-text-primary text-theme-bg-primary font-bold' : `${statusColors[status]} border border-theme-border-primary/10 font-bold bg-theme-bg-primary`)
+                                : 'bg-theme-bg-primary border border-theme-border-primary/20 text-theme-text-muted hover:bg-theme-bg-primary hover:text-theme-text-primary'
                                 }`}
                         >
                             {status !== 'All' && (
-                                <span className={`w-2 h-2 rounded-full ${dotColors[status] || 'bg-white'}`}></span>
+                                <span className={`w-2 h-2 rounded-full ${dotColors[status] || 'bg-theme-text-primary'}`}></span>
                             )}
                             {status}
                         </button>
@@ -55,8 +55,8 @@ const GoalsSecondHeader = ({ selectedStatus, setSelectedStatus, selectedPriority
                             key={priority}
                             onClick={() => setSelectedPriority(priority)}
                             className={`whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 ${selectedPriority === priority
-                                ? 'bg-white text-black font-bold'
-                                : 'bg-[#0a0a0a] border border-[#212121] text-theme-text-muted hover:bg-[#212121] hover:text-theme-text-primary'
+                                ? 'bg-theme-text-primary text-theme-bg-primary font-bold'
+                                : 'bg-theme-bg-primary border border-theme-border-primary/20 text-theme-text-muted hover:bg-theme-bg-primary hover:text-theme-text-primary'
                                 }`}
                         >
                             {priority === 'Critical' && <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping mr-1"></span>}

@@ -69,12 +69,12 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                className="relative w-full max-w-3xl bg-[#0a0a0a] border border-white/[0.08] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+                className="relative w-full max-w-3xl bg-theme-bg-primary border border-white/[0.08] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
             >
                 {/* Header */}
-                <div className="flex items-center justify-between px-4 md:px-6 py-5 border-b border-white/[0.06] bg-[#050505]">
+                <div className="flex items-center justify-between px-4 md:px-6 py-5 border-b border-theme-border-primary/10 bg-[#050505]">
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-theme-text-muted">
+                        <div className="w-10 h-10 rounded-xl bg-theme-bg-tertiary border border-theme-border-primary/10 flex items-center justify-center text-theme-text-muted">
                             <GitCommit className="w-5 h-5" />
                         </div>
                         <div>
@@ -94,7 +94,7 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                     </div>
                     <button 
                         onClick={onClose}
-                        className="p-2 rounded-xl text-theme-text-disabled hover:text-theme-text-primary hover:bg-white/[0.05] transition-colors"
+                        className="p-2 rounded-xl text-theme-text-disabled hover:text-theme-text-primary hover:bg-theme-bg-tertiary transition-colors"
                     >
                         <X className="w-5 h-5" />
                     </button>
@@ -105,14 +105,14 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                     {loading ? (
                         <div className="space-y-6 animate-pulse">
                             <div className="space-y-3">
-                                <div className="h-6 bg-white/[0.05] rounded-md w-3/4"></div>
-                                <div className="h-4 bg-white/[0.05] rounded-md w-1/2"></div>
+                                <div className="h-6 bg-theme-bg-tertiary rounded-md w-3/4"></div>
+                                <div className="h-4 bg-theme-bg-tertiary rounded-md w-1/2"></div>
                             </div>
-                            <div className="flex items-center gap-4 pt-4 border-t border-white/[0.05]">
-                                <div className="w-10 h-10 bg-white/[0.05] rounded-full"></div>
+                            <div className="flex items-center gap-4 pt-4 border-t border-theme-border-primary/10">
+                                <div className="w-10 h-10 bg-theme-bg-tertiary rounded-full"></div>
                                 <div className="space-y-2 flex-1">
-                                    <div className="h-4 bg-white/[0.05] rounded-md w-32"></div>
-                                    <div className="h-3 bg-white/[0.05] rounded-md w-24"></div>
+                                    <div className="h-4 bg-theme-bg-tertiary rounded-md w-32"></div>
+                                    <div className="h-3 bg-theme-bg-tertiary rounded-md w-24"></div>
                                 </div>
                             </div>
                         </div>
@@ -132,7 +132,7 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                             </div>
 
                             {/* Author & Actions */}
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#000000] border border-white/[0.06]">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-theme-bg-secondary border border-theme-border-primary/10">
                                 <div className="flex items-center gap-4">
                                     {details.author?.avatar_url ? (
                                         <img 
@@ -141,7 +141,7 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                                             className="w-10 h-10 rounded-full border border-white/[0.1]"
                                         />
                                     ) : (
-                                        <div className="w-10 h-10 rounded-full bg-white/[0.05] border border-white/[0.1] flex items-center justify-center">
+                                        <div className="w-10 h-10 rounded-full bg-theme-bg-tertiary border border-white/[0.1] flex items-center justify-center">
                                             <span className="text-sm font-bold text-theme-text-muted">
                                                 {(details.author?.login || details.commit.author.name || 'D')[0].toUpperCase()}
                                             </span>
@@ -161,7 +161,7 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                                     href={`https://github.com/${repository.owner}/${repository.name}/commit/${details.sha}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center justify-center gap-2 px-4 py-2 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-theme-text-secondary hover:text-theme-text-primary font-semibold rounded-xl text-xs transition-colors shrink-0"
+                                    className="flex items-center justify-center gap-2 px-4 py-2 bg-theme-bg-tertiary hover:bg-white/[0.1] border border-white/[0.08] text-theme-text-secondary hover:text-theme-text-primary font-semibold rounded-xl text-xs transition-colors shrink-0"
                                 >
                                     <Github className="w-4 h-4" />
                                     View on GitHub
@@ -201,9 +201,9 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                                 )}
 
                                 {details.files && details.files.length > 0 ? (
-                                    <div className="bg-[#000000] border border-white/[0.06] rounded-xl overflow-hidden divide-y divide-white/[0.04]">
+                                    <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl overflow-hidden divide-y divide-white/[0.04]">
                                         {details.files.map((file, idx) => (
-                                            <div key={idx} className="flex items-center justify-between gap-4 p-3 hover:bg-white/[0.02] transition-colors">
+                                            <div key={idx} className="flex items-center justify-between gap-4 p-3 hover:bg-theme-bg-tertiary transition-colors">
                                                 <div className="flex items-center gap-3 min-w-0">
                                                     <File className="w-4 h-4 text-theme-text-disabled shrink-0" />
                                                     <span className="text-sm text-theme-text-secondary truncate font-mono">

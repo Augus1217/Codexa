@@ -72,10 +72,10 @@ const SecretTable = ({ environment, teamId, projectId, hasWriteAccess, userPermi
                 </div>
             )}
 
-            <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-3xl overflow-hidden shadow-2xl">
+            <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl overflow-hidden shadow-2xl">
                 <table className="w-full text-left border-collapse">
                     <thead>
-                        <tr className="border-b border-white/[0.05] bg-white/[0.02]">
+                        <tr className="border-b border-theme-border-primary/10 bg-theme-bg-tertiary">
                             <th className="px-6 py-4 text-xs font-extrabold text-theme-text-muted uppercase tracking-wider w-1/3">Key</th>
                             <th className="px-6 py-4 text-xs font-extrabold text-theme-text-muted uppercase tracking-wider w-1/3">Value</th>
                             <th className="px-6 py-4 text-xs font-extrabold text-theme-text-muted uppercase tracking-wider text-right">Actions</th>

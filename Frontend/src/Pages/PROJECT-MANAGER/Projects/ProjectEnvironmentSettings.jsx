@@ -64,7 +64,7 @@ const ProjectEnvironmentSettings = ({ teamId, projectId, myRole }) => {
     const hasManageAccess = myRole === 'leader' || myRole === 'admin' || selectedEnv?.userPermissions?.includes('ENV_MANAGE_ACCESS');
 
     return (
-        <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-2xl p-4 md:p-6 space-y-6 shadow-lg relative mt-6">
+        <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 space-y-6 shadow-lg relative mt-6">
             <div className="absolute top-0 left-0 right-0 h-px bg-white/10" />
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
@@ -78,7 +78,7 @@ const ProjectEnvironmentSettings = ({ teamId, projectId, myRole }) => {
                 <CustomSelect
                     value={selectedEnvId}
                     onChange={(e) => setSelectedEnvId(e.target.value)}
-                    className="bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-2 text-theme-text-primary text-sm focus:outline-none focus:border-white/[0.2] appearance-none"
+                    className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-2 text-theme-text-primary text-sm focus:outline-none focus:border-white/[0.2] appearance-none"
                 >
                     {environments.map(env => (
                         <option key={env._id} value={env._id}>{env.name}</option>

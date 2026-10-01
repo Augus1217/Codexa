@@ -54,7 +54,7 @@ const AddSecretModal = ({ isOpen, onClose, environmentId, teamId, projectId, onS
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                className="relative w-full max-w-lg bg-[#0a0a0a] border border-theme-border-primary/10 rounded-3xl p-8 shadow-2xl"
+                className="relative w-full max-w-lg bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl p-8 shadow-2xl"
             >
                 <div className="flex items-center gap-3 mb-6">
                     <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
@@ -105,7 +105,7 @@ const AddSecretModal = ({ isOpen, onClose, environmentId, teamId, projectId, onS
                         />
                     </div>
                     
-                    <div className="flex gap-3 pt-4 border-t border-white/5">
+                    <div className="flex gap-3 pt-4 border-t border-theme-border-primary/10">
                         <button 
                             type="button"
                             onClick={onClose}

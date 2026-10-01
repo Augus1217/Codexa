@@ -69,7 +69,7 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
         handleInputRef.current?.focus();
     };
 
-    const defaultInputClassName = "w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-theme-text-primary placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-all";
+    const defaultInputClassName = "w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-all";
 
     return (
         <div className="relative w-full">
@@ -78,7 +78,7 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
                 <button
                     type="button"
                     onClick={handleImproveClick}
-                    className="flex items-center gap-1.5 text-theme-text-muted hover:text-theme-text-primary text-xs font-semibold transition-all bg-white/[0.05] hover:bg-white/[0.1] py-1 px-2.5 rounded-lg border border-white/[0.05]"
+                    className="flex items-center gap-1.5 text-theme-text-muted hover:text-theme-text-primary text-xs font-semibold transition-all bg-theme-bg-tertiary hover:bg-white/[0.1] py-1 px-2.5 rounded-lg border border-theme-border-primary/10"
                 >
                     <svg className="w-3 h-3 text-amber-500/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -123,7 +123,7 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
                                         {error}
                                     </div>
                                     <div className="flex justify-end mt-6">
-                                        <button type="button" onClick={() => setShowModal(false)} className="bg-white text-black font-bold py-2.5 px-5 rounded-xl hover:bg-zinc-200 transition-all">Close</button>
+                                        <button type="button" onClick={() => setShowModal(false)} className="bg-theme-text-primary text-theme-bg-primary font-bold py-2.5 px-5 rounded-xl hover:opacity-90 transition-all">Close</button>
                                     </div>
                                 </div>
                             ) : improvementData ? (
@@ -138,7 +138,7 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
                                         <button 
                                             type="button"
                                             onClick={() => applySuggestion(improvementData.suggestedTitle)}
-                                            className="w-full text-left bg-white/[0.05] border border-white/[0.1] hover:border-white/[0.3] p-4 rounded-xl transition-all group"
+                                            className="w-full text-left bg-theme-bg-tertiary border border-white/[0.1] hover:border-white/[0.3] p-4 rounded-xl transition-all group"
                                         >
                                             <div className="text-theme-text-primary font-semibold text-base group-hover:text-theme-text-primary">{improvementData.suggestedTitle}</div>
                                         </button>
@@ -164,7 +164,7 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
                                                         key={idx}
                                                         type="button"
                                                         onClick={() => applySuggestion(alt)}
-                                                        className="w-full text-left bg-[#000000] border border-white/[0.05] hover:border-white/[0.2] p-3 rounded-lg transition-all"
+                                                        className="w-full text-left bg-theme-bg-secondary border border-theme-border-primary/10 hover:border-white/[0.2] p-3 rounded-lg transition-all"
                                                     >
                                                         <div className="text-theme-text-secondary text-sm font-medium">{alt}</div>
                                                     </button>
@@ -174,8 +174,8 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
                                     )}
 
                                     <div className="flex justify-end gap-3 pt-2">
-                                        <button type="button" onClick={() => setShowModal(false)} className="bg-[#000] border border-white/[0.1] text-theme-text-primary py-2.5 px-5 rounded-xl hover:bg-white/[0.05] transition-all text-sm font-semibold">Keep Current</button>
-                                        <button type="button" onClick={() => applySuggestion(improvementData.suggestedTitle)} className="bg-white text-black font-bold py-2.5 px-5 rounded-xl hover:bg-zinc-200 transition-all text-sm">Use Suggestion</button>
+                                        <button type="button" onClick={() => setShowModal(false)} className="bg-theme-bg-primary border border-white/[0.1] text-theme-text-primary py-2.5 px-5 rounded-xl hover:bg-theme-bg-tertiary transition-all text-sm font-semibold">Keep Current</button>
+                                        <button type="button" onClick={() => applySuggestion(improvementData.suggestedTitle)} className="bg-theme-text-primary text-theme-bg-primary font-bold py-2.5 px-5 rounded-xl hover:opacity-90 transition-all text-sm">Use Suggestion</button>
                                     </div>
                                 </div>
                             ) : null}
@@ -193,7 +193,7 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
                             <h3 className="text-xl font-bold text-theme-text-primary mb-2">Title required</h3>
                             <p className="text-theme-text-muted text-sm mb-6">Add a short description of the work first. CodeSarthi can then help make it more specific.</p>
                             <div className="flex justify-end">
-                                <button type="button" onClick={closeMissingModal} className="bg-white text-black font-bold py-2.5 px-5 rounded-xl hover:bg-zinc-200 transition-all">Got it</button>
+                                <button type="button" onClick={closeMissingModal} className="bg-theme-text-primary text-theme-bg-primary font-bold py-2.5 px-5 rounded-xl hover:opacity-90 transition-all">Got it</button>
                             </div>
                         </motion.div>
                     </div>
@@ -209,7 +209,7 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
                             <h3 className="text-xl font-bold text-theme-text-primary mb-2">Title is too long</h3>
                             <p className="text-theme-text-muted text-sm mb-6">Keep the title concise and place additional details in the issue description.</p>
                             <div className="flex justify-end">
-                                <button type="button" onClick={() => setShowLengthModal(false)} className="bg-white text-black font-bold py-2.5 px-5 rounded-xl hover:bg-zinc-200 transition-all">Edit title</button>
+                                <button type="button" onClick={() => setShowLengthModal(false)} className="bg-theme-text-primary text-theme-bg-primary font-bold py-2.5 px-5 rounded-xl hover:opacity-90 transition-all">Edit title</button>
                             </div>
                         </motion.div>
                     </div>

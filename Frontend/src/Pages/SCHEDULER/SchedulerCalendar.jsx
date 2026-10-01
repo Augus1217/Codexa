@@ -414,13 +414,13 @@ const SchedulerCalendar = ({
                         onDrop={(e) => handleDropOnDay(e, y, m, d)}
                         className={`min-h-[350px] border rounded-xl p-3 cursor-pointer transition-all duration-200 flex flex-col group relative ${
                             isToday 
-                                ? 'bg-white/[0.05] border-white/40 shadow-sm' 
+                                ? 'bg-theme-bg-tertiary border-white/40 shadow-sm' 
                                 : m !== month 
-                                    ? 'bg-[#080808] border-white/[0.03] opacity-60' 
-                                    : 'bg-[#000000] border-white/[0.06] hover:border-white/20'
+                                    ? 'bg-theme-bg-secondary border-theme-border-primary/10 opacity-60' 
+                                    : 'bg-theme-bg-secondary border-theme-border-primary/10 hover:border-theme-border-primary/20'
                         }`}
                     >
-                        <div className="flex justify-between items-center mb-3 pb-2 border-b border-white/[0.06]">
+                        <div className="flex justify-between items-center mb-3 pb-2 border-b border-theme-border-primary/10">
                             <div>
                                 <span className={`text-base font-bold ${isToday ? 'text-theme-text-primary underline underline-offset-4' : 'text-theme-text-secondary'}`}>
                                     {d} {m !== month && <span className="text-xs text-theme-text-disabled">{monthNames[m].slice(0, 3)}</span>}
@@ -436,7 +436,7 @@ const SchedulerCalendar = ({
                                     setEditingSchedule(null);
                                     setIsModalOpen(true);
                                 }}
-                                className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/[0.08] hover:bg-white/20 text-theme-text-primary rounded-lg p-1"
+                                className="opacity-0 group-hover:opacity-100 transition-opacity bg-theme-text-primary/[0.08] hover:bg-theme-text-primary/20 text-theme-text-primary rounded-lg p-1"
                                 title="Open advanced schedule modal"
                             >
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4"></path></svg>
@@ -459,14 +459,14 @@ const SchedulerCalendar = ({
                                                 onDragStart={(e) => handleDragStart(e, goal, 'goal')}
                                                 onClick={(e) => { e.stopPropagation(); openDayDetail(d, daySchedules, dayGoals); }}
                                                 className={`text-xs px-2.5 py-2 rounded-xl border transition-all flex items-center justify-between gap-2 ${
-                                                    isHighlighted ? 'ring-2 ring-white border-white bg-white/[0.15]' :
-                                                    isDone ? 'bg-white/[0.02] border-white/5 text-theme-text-muted line-through' :
-                                                    isOverdue ? 'bg-theme-bg-elevated/80 border-theme-border-subtle/80 text-zinc-200 font-medium' :
-                                                    'bg-[#121215] border-theme-border-primary/10 text-theme-text-primary hover:border-white/25 font-medium'
+                                                    isHighlighted ? 'ring-2 ring-white border-white bg-theme-text-primary/[0.15]' :
+                                                    isDone ? 'bg-theme-bg-tertiary border-theme-border-primary/10 text-theme-text-muted line-through' :
+                                                    isOverdue ? 'bg-theme-bg-elevated/80 border-theme-border-primary/10/80 text-theme-text-secondary font-medium' :
+                                                    'bg-theme-bg-primary border-theme-border-primary/10 text-theme-text-primary hover:border-white/25 font-medium'
                                                 }`}
                                             >
                                                 <div className="flex items-center gap-2 truncate">
-                                                    <span className={`w-2 h-2 rounded-full shrink-0 ${isDone ? 'bg-white' : isOverdue ? 'border border-zinc-400 bg-transparent' : 'bg-white/70'}`} />
+                                                    <span className={`w-2 h-2 rounded-full shrink-0 ${isDone ? 'bg-theme-text-primary' : isOverdue ? 'border border-zinc-400 bg-transparent' : 'bg-theme-text-primary/70'}`} />
                                                     <span className="truncate">{goal.name || goal.title}</span>
                                                 </div>
                                                 <div className="flex items-center gap-1 shrink-0">
@@ -491,7 +491,7 @@ const SchedulerCalendar = ({
                                                 onDragStart={(e) => handleDragStart(e, schedule, 'schedule')}
                                                 onClick={(e) => { e.stopPropagation(); setEditingSchedule(schedule); setIsModalOpen(true); }}
                                                 className={`text-xs px-2.5 py-2 rounded-xl border transition-all flex items-center justify-between gap-2 ${
-                                                    isDone ? 'bg-white/[0.02] border-white/5 text-theme-text-muted line-through' : 'bg-[#151518] border-white/15 text-zinc-200 hover:border-white/30'
+                                                    isDone ? 'bg-theme-bg-tertiary border-theme-border-primary/10 text-theme-text-muted line-through' : 'bg-theme-bg-tertiary border-white/15 text-theme-text-secondary hover:border-theme-border-primary/30'
                                                 }`}
                                             >
                                                 <div className="flex items-center gap-2 truncate">
@@ -515,7 +515,7 @@ const SchedulerCalendar = ({
         const blanks = [];
         for (let i = 0; i < firstDay; i++) {
             blanks.push(
-                <div key={`blank-${i}`} className={`min-h-[115px] ${embedded ? 'border border-white/[0.02]' : 'border border-white/[0.03]'} rounded-xl bg-theme-bg-primary opacity-20 pointer-events-none`} />
+                <div key={`blank-${i}`} className={`min-h-[115px] ${embedded ? 'border border-theme-border-primary/10' : 'border border-theme-border-primary/10'} rounded-xl bg-theme-bg-primary opacity-20 pointer-events-none`} />
             );
         }
 
@@ -538,11 +538,11 @@ const SchedulerCalendar = ({
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={(e) => handleDropOnDay(e, year, month, d)}
                     className={`min-h-[115px] border rounded-xl p-2.5 cursor-pointer transition-all duration-200 flex flex-col group relative ${
-                        isToday ? 'bg-white/[0.06] border-white/40' : 'bg-[#000000] border-white/[0.06] hover:border-white/20'
+                        isToday ? 'bg-theme-bg-tertiary border-white/40' : 'bg-theme-bg-secondary border-theme-border-primary/10 hover:border-theme-border-primary/20'
                     }`}
                 >
                     <div className="flex justify-between items-start mb-1.5 shrink-0">
-                        <span className={`text-xs font-bold w-6 h-6 flex items-center justify-center rounded-full ${isToday ? 'bg-white text-black font-black' : 'text-theme-text-muted group-hover:text-theme-text-primary'}`}>
+                        <span className={`text-xs font-bold w-6 h-6 flex items-center justify-center rounded-full ${isToday ? 'bg-theme-text-primary text-theme-bg-primary font-black' : 'text-theme-text-muted group-hover:text-theme-text-primary'}`}>
                             {d}
                         </span>
                         {!embedded && (
@@ -553,7 +553,7 @@ const SchedulerCalendar = ({
                                     setEditingSchedule(null);
                                     setIsModalOpen(true);
                                 }}
-                                className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/10 hover:bg-white/20 text-theme-text-primary rounded p-1"
+                                className="opacity-0 group-hover:opacity-100 transition-opacity bg-theme-text-primary/10 hover:bg-theme-text-primary/20 text-theme-text-primary rounded p-1"
                                 title="Add timed schedule"
                             >
                                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4"></path></svg>
@@ -596,16 +596,16 @@ const SchedulerCalendar = ({
                                         }
                                     }}
                                     className={`text-[11px] px-2 py-1 rounded-lg border transition-all truncate flex items-center gap-1.5 ${
-                                        isHighlighted ? 'ring-1 ring-white border-white bg-white/20' :
-                                        isDone ? 'bg-white/[0.02] border-white/[0.04] text-theme-text-disabled line-through' :
-                                        isOverdue ? 'bg-theme-bg-elevated border-theme-border-subtle text-zinc-200 font-medium' :
-                                        'bg-[#121215] border-theme-border-primary/10 text-zinc-200 hover:border-white/25'
+                                        isHighlighted ? 'ring-1 ring-white border-white bg-theme-text-primary/20' :
+                                        isDone ? 'bg-theme-bg-tertiary border-theme-border-primary/10 text-theme-text-disabled line-through' :
+                                        isOverdue ? 'bg-theme-bg-elevated border-theme-border-primary/10 text-theme-text-secondary font-medium' :
+                                        'bg-theme-bg-primary border-theme-border-primary/10 text-theme-text-secondary hover:border-white/25'
                                     }`}
                                 >
                                     <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                                        isDone ? 'bg-white' : 
+                                        isDone ? 'bg-theme-text-primary' : 
                                         isOverdue ? 'border border-zinc-400 bg-transparent' : 
-                                        item.itemType === 'goal' ? 'bg-white/80' : 'bg-zinc-500'
+                                        item.itemType === 'goal' ? 'bg-theme-text-primary/80' : 'bg-zinc-500'
                                     }`} />
                                     <span className="truncate">{item.name || item.title}</span>
                                 </div>
@@ -618,7 +618,7 @@ const SchedulerCalendar = ({
                                     e.stopPropagation();
                                     openDayDetail(d, daySchedules, dayGoals);
                                 }}
-                                className="w-full text-left text-[10px] font-bold text-theme-text-muted hover:text-theme-text-primary px-1.5 py-0.5 rounded bg-white/[0.04] hover:bg-white/[0.08] border border-white/5 transition-colors truncate"
+                                className="w-full text-left text-[10px] font-bold text-theme-text-muted hover:text-theme-text-primary px-1.5 py-0.5 rounded bg-theme-bg-tertiary hover:bg-theme-text-primary/[0.08] border border-theme-border-primary/10 transition-colors truncate"
                             >
                                 +{combinedItems.length - showLimit} more
                             </button>
@@ -641,9 +641,9 @@ const SchedulerCalendar = ({
             {/* Floating Toast Feedback */}
             {toast && (
                 <div className={`fixed bottom-6 right-6 z-[100] px-4 py-3 rounded-xl border font-mono text-xs shadow-2xl animate-in fade-in slide-in-from-bottom duration-200 flex items-center gap-2.5 ${
-                    toast.type === 'error' ? 'bg-zinc-950/95 border-zinc-500 text-zinc-200 font-bold' : 'bg-[#000000]/95 border-white/25 text-theme-text-primary'
+                    toast.type === 'error' ? 'bg-theme-bg-secondary/95 border-zinc-500 text-theme-text-secondary font-bold' : 'bg-theme-bg-secondary/95 border-white/25 text-theme-text-primary'
                 }`}>
-                    <span className={`w-2 h-2 rounded-full ${toast.type === 'error' ? 'bg-zinc-300' : 'bg-white'}`} />
+                    <span className={`w-2 h-2 rounded-full ${toast.type === 'error' ? 'bg-zinc-300' : 'bg-theme-text-primary'}`} />
                     <span>{toast.message}</span>
                 </div>
             )}
@@ -656,31 +656,31 @@ const SchedulerCalendar = ({
                     </span>
                     <button
                         onClick={handleToday}
-                        className="px-3 py-1 bg-white/[0.04] hover:bg-white/[0.08] border border-theme-border-primary/10 rounded-lg text-xs text-theme-text-secondary font-medium transition-colors"
+                        className="px-3 py-1 bg-theme-bg-tertiary hover:bg-theme-text-primary/[0.08] border border-theme-border-primary/10 rounded-lg text-xs text-theme-text-secondary font-medium transition-colors"
                     >
                         Today
                     </button>
-                    <div className="flex items-center bg-white/[0.04] border border-theme-border-primary/10 rounded-lg overflow-hidden">
-                        <button onClick={handlePrevMonth} className="p-1.5 hover:bg-white/10 text-theme-text-muted hover:text-theme-text-primary transition-colors" title="Previous">
+                    <div className="flex items-center bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-lg overflow-hidden">
+                        <button onClick={handlePrevMonth} className="p-1.5 hover:bg-theme-text-primary/10 text-theme-text-muted hover:text-theme-text-primary transition-colors" title="Previous">
                             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path></svg>
                         </button>
-                        <button onClick={handleNextMonth} className="p-1.5 hover:bg-white/10 text-theme-text-muted hover:text-theme-text-primary transition-colors border-l border-theme-border-primary/10" title="Next">
+                        <button onClick={handleNextMonth} className="p-1.5 hover:bg-theme-text-primary/10 text-theme-text-muted hover:text-theme-text-primary transition-colors border-l border-theme-border-primary/10" title="Next">
                             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path></svg>
                         </button>
                     </div>
 
                     {/* View Density Toggle */}
                     {!embedded && (
-                        <div className="flex items-center bg-[#121215] border border-theme-border-primary/10 rounded-lg p-0.5 ml-2">
+                        <div className="flex items-center bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg p-0.5 ml-2">
                             <button 
                                 onClick={() => setViewDensity('month')} 
-                                className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${viewDensity === 'month' ? 'bg-white text-black' : 'text-theme-text-muted hover:text-theme-text-primary'}`}
+                                className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${viewDensity === 'month' ? 'bg-theme-text-primary text-theme-bg-primary' : 'text-theme-text-muted hover:text-theme-text-primary'}`}
                             >
                                 Month
                             </button>
                             <button 
                                 onClick={() => setViewDensity('week')} 
-                                className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${viewDensity === 'week' ? 'bg-white text-black' : 'text-theme-text-muted hover:text-theme-text-primary'}`}
+                                className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${viewDensity === 'week' ? 'bg-theme-text-primary text-theme-bg-primary' : 'text-theme-text-muted hover:text-theme-text-primary'}`}
                             >
                                 Week
                             </button>
@@ -699,7 +699,7 @@ const SchedulerCalendar = ({
                                 onFocus={() => setIsSearching(true)}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 onKeyDown={(e) => { if (e.key === 'Escape') { setSearchQuery(''); setIsSearching(false); } }}
-                                className="bg-[#121215] border border-theme-border-primary/10 rounded-xl pl-8 pr-3 py-1.5 text-xs text-theme-text-primary placeholder-zinc-500 focus:outline-none focus:border-white/30 w-48 sm:w-56 transition-all"
+                                className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-xl pl-8 pr-3 py-1.5 text-xs text-theme-text-primary placeholder-zinc-500 focus:outline-none focus:border-theme-border-primary/30 w-48 sm:w-56 transition-all"
                             />
                             <svg className="w-3.5 h-3.5 text-theme-text-disabled absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                             
@@ -712,7 +712,7 @@ const SchedulerCalendar = ({
                                             <button
                                                 key={res.id}
                                                 onClick={() => handleJumpToSearchItem(res)}
-                                                className="w-full text-left p-2 rounded-lg hover:bg-white/10 transition-colors flex items-center justify-between text-xs text-zinc-200"
+                                                className="w-full text-left p-2 rounded-lg hover:bg-theme-text-primary/10 transition-colors flex items-center justify-between text-xs text-theme-text-secondary"
                                             >
                                                 <div className="min-w-0 flex-1 pr-2">
                                                     <span className="truncate font-bold block text-theme-text-primary">{res.title}</span>
@@ -732,14 +732,14 @@ const SchedulerCalendar = ({
                     {embedded ? (
                         <button
                             onClick={() => navigate('/app/scheduler', { state: { targetDate: new Date().toISOString(), openModal: true } })}
-                            className="bg-white text-black hover:bg-zinc-200 px-3 py-1.5 rounded-xl font-bold transition-colors flex items-center gap-1.5 text-xs shadow-sm"
+                            className="bg-theme-text-primary text-theme-bg-primary hover:opacity-90 px-3 py-1.5 rounded-xl font-bold transition-colors flex items-center gap-1.5 text-xs shadow-sm"
                         >
                             <span>+ Add Task</span>
                         </button>
                     ) : (
                         <button
                             onClick={() => { setEditingSchedule(null); setSelectedDateForNew(new Date()); setIsModalOpen(true); }}
-                            className="bg-white text-black hover:bg-zinc-200 px-4 py-1.5 rounded-xl font-bold transition-colors flex items-center gap-2 text-xs shadow-sm"
+                            className="bg-theme-text-primary text-theme-bg-primary hover:opacity-90 px-4 py-1.5 rounded-xl font-bold transition-colors flex items-center gap-2 text-xs shadow-sm"
                         >
                             + Add Schedule
                         </button>
@@ -749,7 +749,7 @@ const SchedulerCalendar = ({
 
             {/* Graceful empty state notice if month has zero items */}
             {totalItemsThisMonth === 0 && !embedded && viewDensity === 'month' && (
-                <div className="bg-white/[0.02] border border-white/[0.05] rounded-xl py-2.5 px-4 text-center text-xs text-theme-text-muted mb-4 font-mono">
+                <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-xl py-2.5 px-4 text-center text-xs text-theme-text-muted mb-4 font-mono">
                     No focus blocks or goals scheduled for {monthNames[month]}. Click any date cell below or use quick-add to get started.
                 </div>
             )}
@@ -774,7 +774,7 @@ const SchedulerCalendar = ({
                     className="fixed inset-0 z-50 flex items-center justify-center bg-theme-bg-primary/75 backdrop-blur-xs p-4 animate-in fade-in duration-150"
                     onKeyDown={(e) => { if (e.key === 'Escape') setActiveDayDetail(null); }}
                 >
-                    <div className="bg-[#000000] border border-white/20 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5 max-h-[90vh] flex flex-col">
+                    <div className="bg-theme-bg-secondary border border-theme-border-primary/20 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5 max-h-[90vh] flex flex-col">
                         <div className="flex justify-between items-center border-b border-theme-border-primary/10 pb-4 shrink-0">
                             <div>
                                 <h3 className="text-base font-bold text-theme-text-primary tracking-tight">
@@ -805,7 +805,7 @@ const SchedulerCalendar = ({
                                             <div 
                                                 key={g._id} 
                                                 className={`flex items-center justify-between gap-3 p-3 rounded-xl border transition-colors ${
-                                                    isDone ? 'bg-white/[0.01] border-white/[0.04] text-theme-text-disabled' : 'bg-white/[0.03] border-theme-border-primary/10 text-theme-text-primary'
+                                                    isDone ? 'bg-theme-text-primary/[0.01] border-theme-border-primary/10 text-theme-text-disabled' : 'bg-theme-bg-tertiary border-theme-border-primary/10 text-theme-text-primary'
                                                 }`}
                                             >
                                                 <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -814,7 +814,7 @@ const SchedulerCalendar = ({
                                                         onClick={() => toggleGoalStatus(g)}
                                                         title={isDone ? "Mark In Progress" : "Mark Completed"}
                                                         className={`w-4 h-4 rounded shrink-0 border flex items-center justify-center transition-colors ${
-                                                            isDone ? 'bg-white text-black border-white' : 'border-zinc-500 hover:border-white'
+                                                            isDone ? 'bg-theme-text-primary text-theme-bg-primary border-white' : 'border-zinc-500 hover:border-white'
                                                         } disabled:opacity-50`}
                                                     >
                                                         {isDone && <svg className="w-3 h-3 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"></path></svg>}
@@ -829,7 +829,7 @@ const SchedulerCalendar = ({
                                                         </span>
                                                     )}
                                                 </div>
-                                                <span className="text-[10px] text-theme-text-muted uppercase font-mono px-2 py-0.5 rounded bg-white/[0.04] border border-white/5 shrink-0">
+                                                <span className="text-[10px] text-theme-text-muted uppercase font-mono px-2 py-0.5 rounded bg-theme-bg-tertiary border border-theme-border-primary/10 shrink-0">
                                                     {g.priority || 'Medium'}
                                                 </span>
                                             </div>
@@ -844,7 +844,7 @@ const SchedulerCalendar = ({
                                                 key={s._id} 
                                                 onClick={() => { setActiveDayDetail(null); setEditingSchedule(s); setIsModalOpen(true); }}
                                                 className={`flex items-center justify-between gap-3 p-3 rounded-xl border cursor-pointer hover:border-white/25 transition-colors ${
-                                                    isDone ? 'bg-white/[0.01] border-white/[0.04] text-theme-text-disabled' : 'bg-white/[0.03] border-theme-border-primary/10 text-theme-text-primary'
+                                                    isDone ? 'bg-theme-text-primary/[0.01] border-theme-border-primary/10 text-theme-text-disabled' : 'bg-theme-bg-tertiary border-theme-border-primary/10 text-theme-text-primary'
                                                 }`}
                                             >
                                                 <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -852,12 +852,12 @@ const SchedulerCalendar = ({
                                                         disabled={isFlight}
                                                         onClick={(e) => toggleScheduleStatus(e, s)}
                                                         className={`w-4 h-4 rounded shrink-0 border flex items-center justify-center transition-colors ${
-                                                            isDone ? 'bg-white text-black border-white' : 'border-zinc-500 hover:border-white'
+                                                            isDone ? 'bg-theme-text-primary text-theme-bg-primary border-white' : 'border-zinc-500 hover:border-white'
                                                         } disabled:opacity-50`}
                                                     >
                                                         {isDone && <svg className="w-3 h-3 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"></path></svg>}
                                                     </button>
-                                                    <span className={`text-xs font-medium truncate ${isDone ? 'line-through text-theme-text-disabled' : 'text-zinc-200'}`}>
+                                                    <span className={`text-xs font-medium truncate ${isDone ? 'line-through text-theme-text-disabled' : 'text-theme-text-secondary'}`}>
                                                         {s.title}
                                                     </span>
                                                 </div>
@@ -883,7 +883,7 @@ const SchedulerCalendar = ({
                                 placeholder="Goal title or focus objective..."
                                 value={quickTitle}
                                 onChange={(e) => setQuickTitle(e.target.value)}
-                                className="w-full bg-[#121215] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-theme-text-primary placeholder-zinc-500 focus:outline-none focus:border-white/40 transition-all"
+                                className="w-full bg-theme-bg-primary border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-theme-text-primary placeholder-zinc-500 focus:outline-none focus:border-white/40 transition-all"
                             />
                             
                             <div className="grid grid-cols-2 gap-2">
@@ -892,7 +892,7 @@ const SchedulerCalendar = ({
                                     <CustomSelect
                                         value={quickPriority}
                                         onChange={(e) => setQuickPriority(e.target.value)}
-                                        className="w-full bg-[#121215] border border-white/15 text-zinc-200 text-xs rounded-xl px-2.5 py-2 focus:outline-none focus:border-white/40"
+                                        className="w-full bg-theme-bg-primary border border-white/15 text-theme-text-secondary text-xs rounded-xl px-2.5 py-2 focus:outline-none focus:border-white/40"
                                     >
                                         <option value="Low">Low</option>
                                         <option value="Medium">Medium</option>
@@ -905,7 +905,7 @@ const SchedulerCalendar = ({
                                     <CustomSelect
                                         value={quickRecurrence}
                                         onChange={(e) => setQuickRecurrence(e.target.value)}
-                                        className="w-full bg-[#121215] border border-white/15 text-zinc-200 text-xs rounded-xl px-2.5 py-2 focus:outline-none focus:border-white/40"
+                                        className="w-full bg-theme-bg-primary border border-white/15 text-theme-text-secondary text-xs rounded-xl px-2.5 py-2 focus:outline-none focus:border-white/40"
                                     >
                                         <option value="none">One-off (None)</option>
                                         <option value="daily">Daily (Next 14 Days)</option>
@@ -919,7 +919,7 @@ const SchedulerCalendar = ({
                                 <button
                                     type="submit"
                                     disabled={isQuickAdding || !quickTitle.trim()}
-                                    className="flex-1 bg-white text-black font-bold py-2.5 rounded-xl text-xs hover:bg-zinc-200 transition-colors disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-1.5 shadow-sm"
+                                    className="flex-1 bg-theme-text-primary text-theme-bg-primary font-bold py-2.5 rounded-xl text-xs hover:opacity-90 transition-colors disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-1.5 shadow-sm"
                                 >
                                     {isQuickAdding ? "Saving..." : "+ Quick Add Goal"}
                                 </button>
@@ -932,7 +932,7 @@ const SchedulerCalendar = ({
                                             setActiveDayDetail(null);
                                             navigate('/app/scheduler', { state: { targetDate: dateStr, openModal: true } });
                                         }}
-                                        className="px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs font-bold text-theme-text-primary transition-colors"
+                                        className="px-3.5 py-2.5 rounded-xl bg-theme-bg-tertiary hover:bg-theme-text-primary/[0.1] border border-white/15 text-xs font-bold text-theme-text-primary transition-colors"
                                     >
                                         Full Scheduler
                                     </button>
@@ -946,7 +946,7 @@ const SchedulerCalendar = ({
                                             setEditingSchedule(null);
                                             setIsModalOpen(true);
                                         }}
-                                        className="px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs font-bold text-theme-text-primary transition-colors"
+                                        className="px-3.5 py-2.5 rounded-xl bg-theme-bg-tertiary hover:bg-theme-text-primary/[0.1] border border-white/15 text-xs font-bold text-theme-text-primary transition-colors"
                                         title="Create advanced time-blocked schedule"
                                     >
                                         + Advanced Task

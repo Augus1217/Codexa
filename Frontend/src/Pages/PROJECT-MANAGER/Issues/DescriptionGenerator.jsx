@@ -156,7 +156,7 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                     type="button"
                     onClick={() => handleGenerateClick(false)}
                     disabled={isGenerating}
-                    className="flex items-center gap-2 bg-white/[0.05] hover:bg-white/[0.1] text-theme-text-secondary font-semibold py-2 px-4 rounded-xl transition-all text-sm border border-white/[0.05] hover:border-white/[0.15]"
+                    className="flex items-center gap-2 bg-theme-bg-tertiary hover:bg-white/[0.1] text-theme-text-secondary font-semibold py-2 px-4 rounded-xl transition-all text-sm border border-theme-border-primary/10 hover:border-white/[0.15]"
                 >
                     {draftStatus ? "Regenerate Draft" : "Generate AI Description"}
                     <svg className="w-4 h-4 text-theme-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -181,7 +181,7 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                         exit={{ opacity: 0, height: 0 }}
                         className="overflow-hidden mt-3 "
                     >
-                        <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-xl p-4 flex justify-between items-center">
+                        <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-xl p-4 flex justify-between items-center">
                             <div className="space-y-2 text-sm text-theme-text-muted">
                                 <div className="flex items-center gap-2 text-theme-text-primary">
                                     <svg className="animate-spin h-4 w-4 text-theme-text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -199,7 +199,7 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                             <button
                                 type="button"
                                 onClick={cancelGeneration}
-                                className="text-xs text-theme-text-muted hover:text-theme-text-primary px-3 py-1.5 rounded-lg bg-white/[0.05]"
+                                className="text-xs text-theme-text-muted hover:text-theme-text-primary px-3 py-1.5 rounded-lg bg-theme-bg-tertiary"
                             >
                                 Cancel
                             </button>
@@ -219,12 +219,12 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
             {/* Results Metadata */}
             {meta && !isGenerating && (
                 <div className="mt-3 flex gap-3 text-sm">
-                    <div className="bg-white/[0.03] border border-white/[0.05] rounded-lg px-3 py-2 flex-1">
+                    <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-lg px-3 py-2 flex-1">
                         <span className="text-theme-text-disabled block text-xs uppercase tracking-wider mb-0.5">Verification Readiness</span>
                         <span className="text-theme-text-primary font-semibold">{meta.verificationReadiness || 0} / 100</span>
                     </div>
                     {meta.ambiguities?.length > 0 && (
-                        <div className="bg-white/[0.03] border border-white/[0.05] rounded-lg px-3 py-2 flex-1">
+                        <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-lg px-3 py-2 flex-1">
                             <span className="text-theme-text-disabled block text-xs uppercase tracking-wider mb-0.5">Ambiguities</span>
                             <span className="text-amber-400/90 font-medium">{meta.ambiguities.length} items need clarification</span>
                         </div>
@@ -241,7 +241,7 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                             <h3 className="text-xl font-bold text-theme-text-primary mb-2">Create an issue</h3>
                             <p className="text-theme-text-muted text-sm mb-6">A title is required before CodeSarthi can generate the engineering description.</p>
                             <div className="flex justify-end">
-                                <button type="button" onClick={() => setShowMissingTitleModal(false)} className="bg-white text-black font-bold py-2.5 px-5 rounded-xl hover:bg-zinc-200 transition-all">Got it</button>
+                                <button type="button" onClick={() => setShowMissingTitleModal(false)} className="bg-theme-text-primary text-theme-bg-primary font-bold py-2.5 px-5 rounded-xl hover:opacity-90 transition-all">Got it</button>
                             </div>
                         </motion.div>
                     </div>
@@ -257,8 +257,8 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                             <h3 className="text-xl font-bold text-theme-text-primary mb-2">Title too broad</h3>
                             <p className="text-theme-text-muted text-sm mb-6">This title is too broad to generate a reliable engineering description. Try something more specific, for example: <em>"Fix expired JWT acceptance in authentication middleware"</em></p>
                             <div className="flex justify-end gap-3">
-                                <button type="button" onClick={() => setShowBroadTitleModal(false)} className="bg-[#000] border border-white/[0.1] text-theme-text-primary py-2.5 px-4 rounded-xl hover:bg-white/[0.05] transition-all text-sm font-semibold">Edit Title</button>
-                                <button type="button" onClick={() => triggerGeneration(true)} className="bg-white text-black font-bold py-2.5 px-4 rounded-xl hover:bg-zinc-200 transition-all text-sm">Generate Anyway</button>
+                                <button type="button" onClick={() => setShowBroadTitleModal(false)} className="bg-theme-bg-primary border border-white/[0.1] text-theme-text-primary py-2.5 px-4 rounded-xl hover:bg-theme-bg-tertiary transition-all text-sm font-semibold">Edit Title</button>
+                                <button type="button" onClick={() => triggerGeneration(true)} className="bg-theme-text-primary text-theme-bg-primary font-bold py-2.5 px-4 rounded-xl hover:opacity-90 transition-all text-sm">Generate Anyway</button>
                             </div>
                         </motion.div>
                     </div>
@@ -274,8 +274,8 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                             <h3 className="text-xl font-bold text-theme-text-primary mb-2">Regenerate description?</h3>
                             <p className="text-theme-text-muted text-sm mb-6">Your current description contains manual edits. Regenerating may replace those changes.</p>
                             <div className="flex justify-end gap-3">
-                                <button type="button" onClick={() => setShowConfirmModal(false)} className="bg-[#000] border border-white/[0.1] text-theme-text-primary py-2.5 px-4 rounded-xl hover:bg-white/[0.05] transition-all text-sm font-semibold">Keep Current</button>
-                                <button type="button" onClick={() => triggerGeneration(true)} className="bg-white text-black font-bold py-2.5 px-4 rounded-xl hover:bg-zinc-200 transition-all text-sm">Regenerate</button>
+                                <button type="button" onClick={() => setShowConfirmModal(false)} className="bg-theme-bg-primary border border-white/[0.1] text-theme-text-primary py-2.5 px-4 rounded-xl hover:bg-theme-bg-tertiary transition-all text-sm font-semibold">Keep Current</button>
+                                <button type="button" onClick={() => triggerGeneration(true)} className="bg-theme-text-primary text-theme-bg-primary font-bold py-2.5 px-4 rounded-xl hover:opacity-90 transition-all text-sm">Regenerate</button>
                             </div>
                         </motion.div>
                     </div>

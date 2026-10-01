@@ -11,7 +11,7 @@ export default function NotificationFilters({ currentFilter, setFilter }) {
                     onClick={() => setFilter(filter)}
                     className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                         currentFilter === filter
-                            ? 'bg-white text-black'
+                            ? 'bg-theme-text-primary text-theme-bg-primary'
                             : 'bg-theme-border-primary/5 text-theme-text-muted hover:text-theme-text-primary hover:bg-white/10'
                     }`}
                 >

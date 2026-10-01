@@ -121,7 +121,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
             {(myRole === 'leader' || myRole === 'admin') && (
                 <button
                     onClick={() => setIsCreateModalOpen(true)}
-                    className="flex items-center gap-2 px-6 py-3 bg-white text-black hover:bg-zinc-200 rounded-xl font-bold transition-all"
+                    className="flex items-center gap-2 px-6 py-3 bg-theme-text-primary text-theme-bg-primary hover:opacity-90 rounded-xl font-bold transition-all"
                 >
                     <Plus className="w-5 h-5" />
                     Create First Environment
@@ -136,7 +136,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="bg-[#111111] border border-theme-border-primary/10 rounded-2xl p-6 w-full max-w-md shadow-2xl relative"
+                            className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-6 w-full max-w-md shadow-2xl relative"
                         >
                             <h2 className="text-xl font-bold text-theme-text-primary mb-6 text-left">New Environment</h2>
                             <form onSubmit={handleCreateEnvironment} className="space-y-4 text-left">
@@ -147,7 +147,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
                                         required
                                         value={newEnvData.name}
                                         onChange={e => setNewEnvData({ ...newEnvData, name: e.target.value })}
-                                        className="w-full bg-[#0a0a0a] border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#a78bfa] transition-colors"
+                                        className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#a78bfa] transition-colors"
                                         placeholder="e.g., Production, Staging"
                                     />
                                 </div>
@@ -156,7 +156,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
                                     <CustomSelect
                                         value={newEnvData.type}
                                         onChange={e => setNewEnvData({ ...newEnvData, type: e.target.value })}
-                                        className="w-full bg-[#0a0a0a] border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#a78bfa] transition-colors appearance-none"
+                                        className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#a78bfa] transition-colors appearance-none"
                                     >
                                         <option value="development">Development</option>
                                         <option value="staging">Staging</option>
@@ -174,7 +174,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
                                     </button>
                                     <button
                                         type="submit"
-                                        className="flex-1 px-4 py-2.5 bg-white text-black hover:bg-zinc-200 rounded-lg font-bold transition-colors"
+                                        className="flex-1 px-4 py-2.5 bg-theme-text-primary text-theme-bg-primary hover:opacity-90 rounded-lg font-bold transition-colors"
                                     >
                                         Create
                                     </button>

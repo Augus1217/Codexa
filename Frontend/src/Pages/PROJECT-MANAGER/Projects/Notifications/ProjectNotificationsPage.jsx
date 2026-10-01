@@ -4,7 +4,7 @@ import NotificationStack from './NotificationStack';
 
 export default function ProjectNotificationsPage({ projectId, teamId, myRole }) {
     return (
-        <div className="w-full flex flex-col h-full bg-[#000000] p-6 md:p-10  mx-auto">
+        <div className="w-full flex flex-col h-full bg-theme-bg-secondary p-6 md:p-10  mx-auto">
             {/* Header Area */}
             <NotificationHeader />
 

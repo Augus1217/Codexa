@@ -31,7 +31,7 @@ const SchedulerAnalytics = ({ analytics }) => {
 
     if (analytics.length === 0) {
         return (
-            <div className="flex flex-col items-center justify-center py-20 text-gray-500 font-poppins">
+            <div className="flex flex-col items-center justify-center py-20 text-theme-text-muted font-poppins">
                 <svg className="w-16 h-16 mb-4 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
                 <p>No analytics available. Start scheduling goals to see insights!</p>
             </div>
@@ -43,22 +43,22 @@ const SchedulerAnalytics = ({ analytics }) => {
             
             {/* Stats Overview */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="bg-[#121212] border border-[#2a2a2a] rounded-2xl p-6">
-                    <p className="text-gray-400 text-sm mb-1">Total Scheduled Time</p>
-                    <h3 className="text-3xl font-bold text-theme-text-primary">{totalScheduledHours.toFixed(1)} <span className="text-lg text-gray-500 font-normal">hrs</span></h3>
+                <div className="bg-theme-bg-secondary border border-[#2a2a2a] rounded-2xl p-6">
+                    <p className="text-theme-text-muted text-sm mb-1">Total Scheduled Time</p>
+                    <h3 className="text-3xl font-bold text-theme-text-primary">{totalScheduledHours.toFixed(1)} <span className="text-lg text-theme-text-muted font-normal">hrs</span></h3>
                 </div>
-                <div className="bg-[#121212] border border-[#2a2a2a] rounded-2xl p-6 relative overflow-hidden">
+                <div className="bg-theme-bg-secondary border border-[#2a2a2a] rounded-2xl p-6 relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-24 h-24 bg-green-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
-                    <p className="text-gray-400 text-sm mb-1 relative z-10">Completed Time</p>
+                    <p className="text-theme-text-muted text-sm mb-1 relative z-10">Completed Time</p>
                     <h3 className="text-3xl font-bold text-green-400 relative z-10">{totalCompletedHours.toFixed(1)} <span className="text-lg text-green-500/50 font-normal">hrs</span></h3>
                 </div>
-                <div className="bg-[#121212] border border-[#2a2a2a] rounded-2xl p-6">
-                    <p className="text-gray-400 text-sm mb-1">Total Sessions</p>
+                <div className="bg-theme-bg-secondary border border-[#2a2a2a] rounded-2xl p-6">
+                    <p className="text-theme-text-muted text-sm mb-1">Total Sessions</p>
                     <h3 className="text-3xl font-bold text-theme-text-primary">{totalSessions}</h3>
                 </div>
-                <div className="bg-[#121212] border border-[#2a2a2a] rounded-2xl p-6 relative overflow-hidden">
+                <div className="bg-theme-bg-secondary border border-[#2a2a2a] rounded-2xl p-6 relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
-                    <p className="text-gray-400 text-sm mb-1 relative z-10">Session Success Rate</p>
+                    <p className="text-theme-text-muted text-sm mb-1 relative z-10">Session Success Rate</p>
                     <h3 className="text-3xl font-bold text-blue-400 relative z-10">{completionRate}%</h3>
                 </div>
             </div>
@@ -66,7 +66,7 @@ const SchedulerAnalytics = ({ analytics }) => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
                 {/* Bar Chart: Scheduled vs Completed */}
-                <div className="lg:col-span-2 bg-[#121212] border border-[#2a2a2a] rounded-2xl p-6 min-h-[400px]">
+                <div className="lg:col-span-2 bg-theme-bg-secondary border border-[#2a2a2a] rounded-2xl p-6 min-h-[400px]">
                     <h3 className="text-lg font-bold text-theme-text-primary mb-6">Tracking by Goal</h3>
                     <ResponsiveContainer width="100%" height={300}>
                         <BarChart
@@ -88,9 +88,9 @@ const SchedulerAnalytics = ({ analytics }) => {
                 </div>
 
                 {/* Pie Chart: Time Distribution */}
-                <div className="bg-[#121212] border border-[#2a2a2a] rounded-2xl p-6 min-h-[400px] flex flex-col">
+                <div className="bg-theme-bg-secondary border border-[#2a2a2a] rounded-2xl p-6 min-h-[400px] flex flex-col">
                     <h3 className="text-lg font-bold text-theme-text-primary mb-2">Time Distribution</h3>
-                    <p className="text-sm text-gray-500 mb-6">Total scheduled hours per goal</p>
+                    <p className="text-sm text-theme-text-muted mb-6">Total scheduled hours per goal</p>
                     <div className="flex-1 min-h-0">
                         <ResponsiveContainer width="100%" height="100%">
                             <PieChart>
@@ -118,7 +118,7 @@ const SchedulerAnalytics = ({ analytics }) => {
                     {/* Custom Legend for Pie */}
                     <div className="mt-4 flex flex-wrap gap-2 justify-center">
                         {pieData.map((entry, idx) => (
-                            <div key={idx} className="flex items-center gap-1.5 text-xs text-gray-400">
+                            <div key={idx} className="flex items-center gap-1.5 text-xs text-theme-text-muted">
                                 <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: COLORS[idx % COLORS.length] }}></span>
                                 {entry.name}
                             </div>

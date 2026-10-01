@@ -78,7 +78,7 @@ const CreateTeamModal = ({ isOpen, onClose, onSuccess, initialName = '' }) => {
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full max-w-md bg-[#0a0a0a] rounded-2xl p-7 shadow-2xl overflow-hidden"
+                        className="relative w-full max-w-md bg-theme-bg-primary rounded-2xl p-7 shadow-2xl overflow-hidden"
                     >
                         <h2 className="text-2xl font-bold text-theme-text-primary mb-2 font-sans tracking-tight">Create a Team</h2>
                         <p className="text-sm text-theme-text-muted mb-6">Set up a new space to collaborate with your peers.</p>
@@ -122,12 +122,12 @@ const CreateTeamModal = ({ isOpen, onClose, onSuccess, initialName = '' }) => {
                                     <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-2">Import Personal Projects</label>
                                     <div className="max-h-32 overflow-y-auto space-y-2 pr-2 custom-scrollbar">
                                         {personalProjects.map(project => (
-                                            <label key={project._id} className="flex items-center gap-3 p-2 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:bg-white/[0.05] cursor-pointer transition-colors">
+                                            <label key={project._id} className="flex items-center gap-3 p-2 rounded-xl bg-theme-bg-tertiary border border-theme-border-primary/10 hover:bg-theme-bg-tertiary cursor-pointer transition-colors">
                                                 <input 
                                                     type="checkbox" 
                                                     checked={selectedProjectIds.includes(project._id)}
                                                     onChange={() => toggleProject(project._id)}
-                                                    className="w-4 h-4 rounded bg-[#0a0a0a] border-theme-border-primary/10 text-theme-text-primary focus:ring-white focus:ring-offset-0 focus:ring-offset-[#0a0a0a]"
+                                                    className="w-4 h-4 rounded bg-theme-bg-primary border-theme-border-primary/10 text-theme-text-primary focus:ring-white focus:ring-offset-0 focus:ring-offset-[#0a0a0a]"
                                                 />
                                                 <span className="text-sm font-semibold text-theme-text-primary line-clamp-1">{project.title}</span>
                                             </label>
@@ -140,14 +140,14 @@ const CreateTeamModal = ({ isOpen, onClose, onSuccess, initialName = '' }) => {
                                 <button
                                     type="button"
                                     onClick={onClose}
-                                    className="flex-1 bg-theme-bg-primary hover:bg-[#121212] text-theme-text-muted hover:text-theme-text-primary font-bold py-3 px-4 rounded-xl transition-colors shadow-sm"
+                                    className="flex-1 bg-theme-bg-primary hover:bg-theme-bg-secondary text-theme-text-muted hover:text-theme-text-primary font-bold py-3 px-4 rounded-xl transition-colors shadow-sm"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={loading || !name.trim()}
-                                    className="flex-1 bg-white hover:bg-zinc-200 text-black font-extrabold py-3 px-4 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+                                    className="flex-1 bg-theme-text-primary hover:opacity-90 text-theme-bg-primary font-extrabold py-3 px-4 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
                                 >
                                     {loading ? 'Creating...' : 'Create Team'}
                                 </button>

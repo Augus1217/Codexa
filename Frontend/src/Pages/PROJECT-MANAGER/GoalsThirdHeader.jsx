@@ -3,7 +3,7 @@ import { LayoutGrid, List } from 'lucide-react'
 
 const GoalsThirdHeader = ({ count, viewMode = 'grid', setViewMode }) => {
     return (
-        <div className='flex flex-col sm:flex-row sm:justify-between items-stretch sm:items-center gap-3 my-4 bg-[#0a0a0a] border border-[#212121] rounded-2xl px-4 sm:px-4 md:px-6 py-3.5 transition-all'>
+        <div className='flex flex-col sm:flex-row sm:justify-between items-stretch sm:items-center gap-3 my-4 bg-theme-bg-primary border border-[#212121] rounded-2xl px-4 sm:px-4 md:px-6 py-3.5 transition-all'>
             <div className='flex items-center justify-between sm:justify-start gap-3'>
                 <div className='flex items-center gap-2.5'>
                     <span className='w-2.5 h-2.5 rounded-full bg-white animate-pulse'></span>
@@ -11,7 +11,7 @@ const GoalsThirdHeader = ({ count, viewMode = 'grid', setViewMode }) => {
                         Active Goals
                     </span>
                 </div>
-                <span className='bg-[#212121] text-theme-text-primary border border-theme-border-subtle/60 font-mono text-xs font-bold px-3 py-1 rounded-full'>
+                <span className='bg-theme-bg-primary text-theme-text-primary border border-theme-border-primary/10/60 font-mono text-xs font-bold px-3 py-1 rounded-full'>
                     {count} Total
                 </span>
             </div>
@@ -22,8 +22,8 @@ const GoalsThirdHeader = ({ count, viewMode = 'grid', setViewMode }) => {
                     onClick={() => setViewMode && setViewMode('grid')}
                     className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3 sm:px-4 py-1.5 rounded-lg text-xs font-poppins font-medium transition-all duration-200 ${
                         viewMode === 'grid'
-                            ? 'bg-white text-black font-bold shadow-sm'
-                            : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-[#212121]'
+                            ? 'bg-theme-text-primary text-theme-bg-primary font-bold shadow-sm'
+                            : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-bg-primary'
                     }`}
                 >
                     <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
@@ -33,8 +33,8 @@ const GoalsThirdHeader = ({ count, viewMode = 'grid', setViewMode }) => {
                     onClick={() => setViewMode && setViewMode('list')}
                     className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3 sm:px-4 py-1.5 rounded-lg text-xs font-poppins font-medium transition-all duration-200 ${
                         viewMode === 'list'
-                            ? 'bg-white text-black font-bold shadow-sm'
-                            : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-[#212121]'
+                            ? 'bg-theme-text-primary text-theme-bg-primary font-bold shadow-sm'
+                            : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-bg-primary'
                     }`}
                 >
                     <List className="w-3.5 h-3.5 shrink-0" />

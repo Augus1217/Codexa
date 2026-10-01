@@ -117,7 +117,7 @@ const InvitePage = () => {
                     )}
 
                     {/* Team Info */}
-                    <div className="w-24 h-24 rounded-2xl bg-zinc-950 border border-theme-border-primary/10 flex items-center justify-center mb-4 overflow-hidden shadow-xl">
+                    <div className="w-24 h-24 rounded-2xl bg-theme-bg-secondary border border-theme-border-primary/10 flex items-center justify-center mb-4 overflow-hidden shadow-xl">
                         {inviteData?.logo ? (
                             <img src={inviteData.logo} alt="Team Logo" className="w-full h-full object-cover" />
                         ) : (
@@ -137,7 +137,7 @@ const InvitePage = () => {
                     <button
                         onClick={handleAcceptInvite}
                         disabled={accepting}
-                        className="w-full bg-white text-black hover:bg-zinc-200 active:scale-[0.98] font-bold py-3.5 rounded-xl transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] flex items-center justify-center gap-2"
+                        className="w-full bg-theme-text-primary text-theme-bg-primary hover:opacity-90 active:scale-[0.98] font-bold py-3.5 rounded-xl transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] flex items-center justify-center gap-2"
                     >
                         {accepting ? (
                             <div className="w-5 h-5 border-2 border-black/20 border-t-black rounded-full animate-spin"></div>

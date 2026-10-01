@@ -102,7 +102,7 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
 
     return (
         <div className="space-y-8">
-            <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-3xl p-6 shadow-2xl">
+            <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl p-6 shadow-2xl">
                 <h3 className="text-lg font-bold text-theme-text-primary mb-6 flex items-center gap-2">
                     <Shield className="w-5 h-5 text-theme-text-secondary" /> Grant New Access
                 </h3>
@@ -114,11 +114,11 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
                             value={newGrantUserId}
                             onChange={(e) => setNewGrantUserId(e.target.value)}
                             required
-                            className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 appearance-none"
+                            className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-theme-border-primary/30 focus:ring-1 focus:ring-white/30 appearance-none"
                         >
-                            <option value="" disabled className="bg-[#0a0a0a]">-- Select Member --</option>
+                            <option value="" disabled className="bg-theme-bg-primary">-- Select Member --</option>
                             {availableMembers.map(m => (
-                                <option key={m._id} value={m._id} className="bg-[#0a0a0a]">
+                                <option key={m._id} value={m._id} className="bg-theme-bg-primary">
                                     {m.firstName} {m.lastName} ({m.gmail}) - {m.role}
                                 </option>
                             ))}
@@ -133,8 +133,8 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
                                     key={perm.id} 
                                     className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                                         newGrantPermissions.includes(perm.id) 
-                                            ? 'bg-white/10 border-white/30 text-theme-text-primary' 
-                                            : 'bg-theme-border-primary/5 border-white/5 hover:bg-white/10 text-theme-text-muted'
+                                            ? 'bg-white/10 border-theme-border-primary/30 text-theme-text-primary' 
+                                            : 'bg-theme-border-primary/5 border-theme-border-primary/10 hover:bg-white/10 text-theme-text-muted'
                                     }`}
                                 >
                                     <input 
@@ -157,17 +157,17 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
                     <button 
                         type="submit"
                         disabled={isGranting || !newGrantUserId}
-                        className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 bg-white hover:bg-zinc-200 text-black rounded-xl font-bold transition-all disabled:opacity-50"
+                        className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 bg-theme-text-primary hover:opacity-90 text-theme-bg-primary rounded-xl font-bold transition-all disabled:opacity-50"
                     >
                         <Plus className="w-4 h-4" /> Grant Access
                     </button>
                 </form>
             </div>
 
-            <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-3xl overflow-hidden shadow-2xl">
+            <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl overflow-hidden shadow-2xl">
                 <table className="w-full text-left border-collapse">
                     <thead>
-                        <tr className="border-b border-white/[0.05] bg-white/[0.02]">
+                        <tr className="border-b border-theme-border-primary/10 bg-theme-bg-tertiary">
                             <th className="px-6 py-4 text-xs font-extrabold text-theme-text-muted uppercase tracking-wider">User</th>
                             <th className="px-6 py-4 text-xs font-extrabold text-theme-text-muted uppercase tracking-wider">Permissions</th>
                             <th className="px-6 py-4 text-xs font-extrabold text-theme-text-muted uppercase tracking-wider text-right">Actions</th>
@@ -180,7 +180,7 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
                             <tr><td colSpan="3" className="px-6 py-8 text-center text-theme-text-disabled">No explicit access grants yet. Team leaders have full access automatically.</td></tr>
                         ) : (
                             accessList.map(grant => (
-                                <tr key={grant._id} className="hover:bg-white/[0.02] transition-colors">
+                                <tr key={grant._id} className="hover:bg-theme-bg-tertiary transition-colors">
                                     <td className="px-6 py-4">
                                         <div className="flex items-center gap-3">
                                             {grant.userId?.photoUrl?.url ? (

@@ -339,7 +339,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
     return (
         <div className="w-full text-theme-text-primary font-sans overflow-y-auto scrollbar-none">
             {/* Header & Date Range Toolbar */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-4 border-b border-white/[0.06]">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-4 border-b border-theme-border-primary/10">
                 <div>
                     <h2 className="text-xl font-bold text-theme-text-primary tracking-tight">
                         Goals Deep-Analysis Dashboard
@@ -349,7 +349,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                     </p>
                 </div>
 
-                <div className="flex items-center gap-1 bg-[#121215] p-1 rounded-xl border border-theme-border-primary/10 shrink-0">
+                <div className="flex items-center gap-1 bg-theme-bg-primary p-1 rounded-xl border border-theme-border-primary/10 shrink-0">
                     {[
                         { key: '7', label: '7 Days' },
                         { key: '30', label: '30 Days' },
@@ -361,8 +361,8 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                             onClick={() => setDateRange(btn.key)}
                             className={`px-3.5 py-1 rounded-lg text-xs font-bold transition-colors ${
                                 dateRange === btn.key 
-                                    ? 'bg-white text-black shadow-sm' 
-                                    : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-white/[0.04]'
+                                    ? 'bg-theme-text-primary text-theme-bg-primary shadow-sm' 
+                                    : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-bg-tertiary'
                             }`}
                         >
                             {btn.label}
@@ -373,7 +373,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
 
             {loading ? (
                 <div className="flex flex-col items-center justify-center h-64 gap-4">
-                    <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+                    <div className="w-8 h-8 border-2 border-theme-border-primary/20 border-t-white rounded-full animate-spin"></div>
                 </div>
             ) : error ? (
                 <div className="bg-theme-bg-elevated border border-theme-border-primary/10 p-6 rounded-2xl text-center text-theme-text-secondary my-10 font-mono text-xs">
@@ -388,25 +388,25 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                 >
                     {/* 2. Summary Stat Cards Row */}
                     <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                        <div className="bg-[#000000] border border-white/[0.06] p-4 rounded-xl flex flex-col justify-between">
+                        <div className="bg-theme-bg-secondary border border-theme-border-primary/10 p-4 rounded-xl flex flex-col justify-between">
                             <p className="text-[11px] uppercase font-mono text-theme-text-muted">Total Goals</p>
                             <h3 className="text-2xl font-bold text-theme-text-primary mt-2">{analyticsData.totalCount}</h3>
                             <span className="text-[10px] text-theme-text-disabled mt-1">In selected timeframe</span>
                         </div>
 
-                        <div className="bg-[#000000] border border-white/[0.06] p-4 rounded-xl flex flex-col justify-between">
+                        <div className="bg-theme-bg-secondary border border-theme-border-primary/10 p-4 rounded-xl flex flex-col justify-between">
                             <p className="text-[11px] uppercase font-mono text-theme-text-muted">Completed Period</p>
                             <h3 className="text-2xl font-bold text-theme-text-primary mt-2">{analyticsData.completedThisPeriod}</h3>
                             <span className="text-[10px] text-theme-text-muted mt-1">Successfully finished</span>
                         </div>
 
-                        <div className="bg-[#000000] border border-white/[0.06] p-4 rounded-xl flex flex-col justify-between">
+                        <div className="bg-theme-bg-secondary border border-theme-border-primary/10 p-4 rounded-xl flex flex-col justify-between">
                             <p className="text-[11px] uppercase font-mono text-theme-text-muted">In Progress</p>
                             <h3 className="text-2xl font-bold text-theme-text-secondary mt-2">{analyticsData.currentInProgress}</h3>
                             <span className="text-[10px] text-theme-text-disabled mt-1">Active execution</span>
                         </div>
 
-                        <div className="bg-[#000000] border border-white/[0.06] p-4 rounded-xl flex flex-col justify-between">
+                        <div className="bg-theme-bg-secondary border border-theme-border-primary/10 p-4 rounded-xl flex flex-col justify-between">
                             <p className="text-[11px] uppercase font-mono text-theme-text-muted">Overdue Goals</p>
                             <h3 className={`text-2xl font-bold mt-2 ${analyticsData.overdueCount > 0 ? 'text-zinc-100 underline decoration-zinc-500 underline-offset-4' : 'text-theme-text-muted'}`}>
                                 {analyticsData.overdueCount}
@@ -414,7 +414,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                             <span className="text-[10px] text-theme-text-muted mt-1">Past target date</span>
                         </div>
 
-                        <div className="bg-[#000000] border border-white/[0.06] p-4 rounded-xl flex flex-col justify-between">
+                        <div className="bg-theme-bg-secondary border border-theme-border-primary/10 p-4 rounded-xl flex flex-col justify-between">
                             <p className="text-[11px] uppercase font-mono text-theme-text-muted">Completion Rate</p>
                             <h3 className="text-2xl font-bold text-theme-text-primary mt-2">{analyticsData.completionRate}%</h3>
                             <div className="w-full bg-theme-bg-overlay h-1 rounded-full mt-2 overflow-hidden">
@@ -433,7 +433,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                                 initial={{ opacity: 0, height: 0 }}
                                 animate={{ opacity: 1, height: 'auto' }}
                                 exit={{ opacity: 0, height: 0 }}
-                                className="bg-theme-bg-elevated border border-theme-border-primary/10 rounded-xl p-3 flex items-center justify-between px-4 text-xs text-zinc-200"
+                                className="bg-theme-bg-elevated border border-theme-border-primary/10 rounded-xl p-3 flex items-center justify-between px-4 text-xs text-theme-text-secondary"
                             >
                                 <div className="flex items-center gap-2">
                                     <span className="w-2 h-2 rounded-full bg-white"></span>
@@ -451,7 +451,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
 
                     {/* SECTION A — Stage & Status Analysis */}
                     <motion.div variants={itemVariants} className="space-y-4">
-                        <div className="flex items-center gap-2 border-b border-white/[0.06] pb-2">
+                        <div className="flex items-center gap-2 border-b border-theme-border-primary/10 pb-2">
                             <span className="text-xs font-bold text-theme-text-primary uppercase font-mono tracking-wider">Section A</span>
                             <span className="text-zinc-600">•</span>
                             <h3 className="text-sm font-bold text-theme-text-secondary">Stage & Status Analysis</h3>
@@ -459,7 +459,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                             {/* A1. Goal Stage Funnel */}
-                            <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col justify-between">
+                            <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-5 flex flex-col justify-between">
                                 <div>
                                     <h4 className="text-sm font-bold text-theme-text-primary">Goal Stage Funnel</h4>
                                     <p className="text-[11px] text-theme-text-muted mt-0.5 mb-5">Distribution across the 5-stage lifecycle.</p>
@@ -491,7 +491,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                             </div>
 
                             {/* A2. Started vs Completed */}
-                            <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col">
+                            <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-5 flex flex-col">
                                 <div className="mb-3">
                                     <h4 className="text-sm font-bold text-theme-text-primary">Started vs. Completed Over Time</h4>
                                     <p className="text-[11px] text-theme-text-muted mt-0.5">Activation trajectory compared against finished delivery.</p>
@@ -517,7 +517,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                             </div>
 
                             {/* A3. Priority Distribution (Interactive) */}
-                            <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col justify-between">
+                            <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-5 flex flex-col justify-between">
                                 <div>
                                     <span className="text-[10px] font-mono text-theme-text-disabled uppercase block">Interactive Donut</span>
                                     <h4 className="text-sm font-bold text-theme-text-primary mt-0.5">Active Priority Distribution</h4>
@@ -560,7 +560,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                                                 <button 
                                                     key={idx} 
                                                     onClick={() => handlePriorityClick(item)}
-                                                    className={`flex items-center gap-1.5 text-[11px] font-medium transition-opacity ${selectedPriority && selectedPriority !== item.name ? 'opacity-35' : 'opacity-100 text-zinc-200'}`}
+                                                    className={`flex items-center gap-1.5 text-[11px] font-medium transition-opacity ${selectedPriority && selectedPriority !== item.name ? 'opacity-35' : 'opacity-100 text-theme-text-secondary'}`}
                                                 >
                                                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }}></span>
                                                     {item.name} ({item.value})
@@ -572,7 +572,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                             </div>
 
                             {/* A4. Completion Rate by Priority */}
-                            <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col justify-between">
+                            <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-5 flex flex-col justify-between">
                                 <div>
                                     <h4 className="text-sm font-bold text-theme-text-primary">Completion Rate by Priority</h4>
                                     <p className="text-[11px] text-theme-text-muted mt-0.5">Percentage of completed goals per level.</p>
@@ -603,7 +603,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
 
                     {/* SECTION B — Timing & Duration Analysis */}
                     <motion.div variants={itemVariants} className="space-y-4">
-                        <div className="flex items-center gap-2 border-b border-white/[0.06] pb-2">
+                        <div className="flex items-center gap-2 border-b border-theme-border-primary/10 pb-2">
                             <span className="text-xs font-bold text-theme-text-primary uppercase font-mono tracking-wider">Section B</span>
                             <span className="text-zinc-600">•</span>
                             <h3 className="text-sm font-bold text-theme-text-secondary">Timing & Duration Analysis</h3>
@@ -611,7 +611,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                             {/* B1. Average Time-to-Completion */}
-                            <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col">
+                            <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-5 flex flex-col">
                                 <div className="mb-3">
                                     <h4 className="text-sm font-bold text-theme-text-primary">Average Time-to-Completion</h4>
                                     <p className="text-[11px] text-theme-text-muted mt-0.5">Average days from activation to final completion.</p>
@@ -639,7 +639,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                             </div>
 
                             {/* B2. Time-In-Stage Breakdown */}
-                            <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col justify-between">
+                            <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-5 flex flex-col justify-between">
                                 <div>
                                     <h4 className="text-sm font-bold text-theme-text-primary">Time-in-Stage Breakdown</h4>
                                     <p className="text-[11px] text-theme-text-muted mt-0.5">Average proportion of time spent across lifecycle stages.</p>
@@ -670,7 +670,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                         </div>
 
                         {/* B3. Overdue Goals List (Cross-linked to Calendar Stage) */}
-                        <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5">
+                        <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-5">
                             <div className="flex items-center justify-between mb-4">
                                 <div>
                                     <span className="text-[10px] font-bold uppercase font-mono tracking-widest text-theme-text-muted block">Action Required</span>
@@ -687,7 +687,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                                 <div className="overflow-x-auto scrollbar-none">
                                     <table className="w-full text-left border-collapse text-xs">
                                         <thead>
-                                            <tr className="border-b border-white/[0.06] text-theme-text-disabled font-mono text-[10px] uppercase tracking-wider">
+                                            <tr className="border-b border-theme-border-primary/10 text-theme-text-disabled font-mono text-[10px] uppercase tracking-wider">
                                                 <th className="py-2.5 px-3 font-medium">Goal Title</th>
                                                 <th className="py-2.5 px-3 font-medium">Priority</th>
                                                 <th className="py-2.5 px-3 font-medium">Target Date</th>
@@ -704,12 +704,12 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                                                             onJumpToCalendarDate(new Date(g.targetDate), g._id);
                                                         }
                                                     }}
-                                                    className="hover:bg-white/[0.04] transition-colors cursor-pointer group"
+                                                    className="hover:bg-theme-bg-tertiary transition-colors cursor-pointer group"
                                                     title="Click to view directly in Calendar Stage"
                                                 >
                                                     <td className="py-3 px-3 font-bold text-theme-text-primary max-w-xs truncate">{g.name || g.title}</td>
                                                     <td className="py-3 px-3">
-                                                        <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase font-mono border border-theme-border-primary/10 bg-white/[0.03] text-theme-text-secondary">
+                                                        <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase font-mono border border-theme-border-primary/10 bg-theme-bg-tertiary text-theme-text-secondary">
                                                             {g.priorityLabel}
                                                         </span>
                                                     </td>
@@ -731,7 +731,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
 
                     {/* SECTION C — Completion Trends & Composition */}
                     <motion.div variants={itemVariants} className="space-y-4">
-                        <div className="flex items-center gap-2 border-b border-white/[0.06] pb-2">
+                        <div className="flex items-center gap-2 border-b border-theme-border-primary/10 pb-2">
                             <span className="text-xs font-bold text-theme-text-primary uppercase font-mono tracking-wider">Section C</span>
                             <span className="text-zinc-600">•</span>
                             <h3 className="text-sm font-bold text-theme-text-secondary">Completion Trends & Composition</h3>
@@ -739,7 +739,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
 
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                             {/* C1. Cumulative completed over time */}
-                            <div className="lg:col-span-2 bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col">
+                            <div className="lg:col-span-2 bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-5 flex flex-col">
                                 <div className="mb-3">
                                     <h4 className="text-sm font-bold text-theme-text-primary">Cumulative Goals Completed Over Time</h4>
                                     <p className="text-[11px] text-theme-text-muted mt-0.5">Running lifetime trajectory of completed objectives.</p>
@@ -771,7 +771,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
                             {/* C2 & C3 Side column */}
                             <div className="flex flex-col gap-4">
                                 {/* C2. Abandonment Rate */}
-                                <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col justify-between flex-1">
+                                <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-5 flex flex-col justify-between flex-1">
                                     <div className="flex items-start justify-between">
                                         <div>
                                             <h4 className="text-sm font-bold text-theme-text-primary">Abandonment Rate</h4>
@@ -807,7 +807,7 @@ const GoalAnalytics = ({ userId, externalGoals = null, dateRange: propDateRange,
 
                                 {/* C3. Composition split */}
                                 {analyticsData.hasTeamField && (
-                                    <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-5 flex flex-col justify-between flex-1">
+                                    <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-5 flex flex-col justify-between flex-1">
                                         <div>
                                             <h4 className="text-sm font-bold text-theme-text-primary">Personal vs. TeamOS</h4>
                                         </div>

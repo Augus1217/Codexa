@@ -97,7 +97,7 @@ const Goal = () => {
     };
 
     return (
-        <div className='min-h-full bg-theme-bg-primary relative overflow-x-hidden px-5 sm:px-4 md:px-8 py-5 md:py-10 flex flex-col text-theme-text-primary font-poppins selection:bg-white/20'>
+        <div className='min-h-full bg-theme-bg-primary relative overflow-x-hidden px-5 sm:px-4 md:px-8 py-5 md:py-10 flex flex-col text-theme-text-primary font-poppins selection:bg-theme-text-primary/20'>
             <div className="relative z-10 max-w-[1600px] w-full mx-auto flex flex-col h-full">
                 <GoalsHeader
                     searchQuery={searchQuery}

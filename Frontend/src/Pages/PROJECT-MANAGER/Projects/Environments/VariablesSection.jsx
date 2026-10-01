@@ -148,8 +148,8 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
     };
 
     return (
-        <div className="border border-theme-border-primary/10 rounded-lg overflow-hidden bg-[#111111]">
-            <div className="p-6 border-b border-white/5">
+        <div className="border border-theme-border-primary/10 rounded-lg overflow-hidden bg-theme-bg-primary">
+            <div className="p-6 border-b border-theme-border-primary/10">
                 <h2 className="text-lg font-semibold text-theme-text-primary mb-1">Environment Variables</h2>
                 <p className="text-sm text-theme-text-muted">
                     Set environment-specific config and secrets (such as API keys), then read those values from your code. <a href="#" className="text-[#a78bfa] hover:underline">Learn more.</a>
@@ -176,7 +176,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
             {/* Variable Table */}
             {(secrets.length > 0 || isAdding) && (
                 <div className="w-full">
-                    <div className="grid grid-cols-[1fr_2fr_auto] gap-4 px-6 py-3 border-b border-white/5 text-xs font-semibold text-theme-text-disabled tracking-wider">
+                    <div className="grid grid-cols-[1fr_2fr_auto] gap-4 px-6 py-3 border-b border-theme-border-primary/10 text-xs font-semibold text-theme-text-disabled tracking-wider">
                         <div>KEY</div>
                         <div>VALUE</div>
                         <div className="w-24"></div>
@@ -185,7 +185,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                     <div className="divide-y divide-white/5">
                         {/* Existing Secrets */}
                         {secrets.map(secret => (
-                            <div key={secret._id} className="grid grid-cols-[1fr_2fr_auto] gap-4 px-6 py-3 items-start hover:bg-white/[0.02] transition-colors group">
+                            <div key={secret._id} className="grid grid-cols-[1fr_2fr_auto] gap-4 px-6 py-3 items-start hover:bg-theme-bg-tertiary transition-colors group">
                                 <div>
                                     <input 
                                         type="text" 
@@ -240,7 +240,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                             placeholder="NAME_OF_VARIABLE"
                                             value={row.key}
                                             onChange={(e) => updateNewRow(row.id, 'key', e.target.value.toUpperCase())}
-                                            className="w-full bg-[#0a0a0a] border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa]"
+                                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa]"
                                         />
                                     </div>
                                     <div className="relative">
@@ -249,7 +249,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                             value={row.value}
                                             onChange={(e) => updateNewRow(row.id, 'value', e.target.value)}
                                             rows={1}
-                                            className="w-full bg-[#0a0a0a] border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa] resize-none"
+                                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa] resize-none"
                                         />
                                     </div>
                                     <div className="flex items-center justify-end gap-3 w-24 pt-1.5">
@@ -280,7 +280,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="p-6 border-t border-white/5 flex justify-between items-center bg-[#111111]"
+                        className="p-6 border-t border-theme-border-primary/10 flex justify-between items-center bg-theme-bg-primary"
                     >
                         <div className="flex border border-theme-border-primary/10 rounded overflow-hidden bg-theme-border-primary/5">
                             <button 
@@ -300,12 +300,12 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                 <button 
                                     onClick={handleSave}
                                     disabled={saving}
-                                    className="px-4 py-1.5 text-sm font-medium text-black bg-white hover:bg-zinc-200 transition-colors disabled:opacity-50"
+                                    className="px-4 py-1.5 text-sm font-medium text-black bg-white hover:opacity-90 transition-colors disabled:opacity-50"
                                 >
                                     {saving ? 'Saving...' : 'Save variables'}
                                 </button>
                                 <div className="w-[1px] bg-theme-bg-primary/20" />
-                                <button className="px-2 py-1.5 text-black bg-white hover:bg-zinc-200 transition-colors">
+                                <button className="px-2 py-1.5 text-black bg-white hover:opacity-90 transition-colors">
                                     <ChevronDown className="w-4 h-4" />
                                 </button>
                             </div>

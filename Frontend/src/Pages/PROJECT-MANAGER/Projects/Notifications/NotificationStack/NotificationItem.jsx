@@ -38,8 +38,8 @@ export default function NotificationItem({ notif, onAction }) {
     // Determine Unread styling
     const containerClasses = `p-5 rounded-xl border transition-all relative ${
         isUnread
-            ? 'bg-[#0a0a0a] border-theme-border-primary/10 hover:bg-[#111111]'
-            : 'bg-transparent border-transparent hover:bg-white/[0.02]'
+            ? 'bg-theme-bg-primary border-theme-border-primary/10 hover:bg-theme-bg-primary'
+            : 'bg-transparent border-transparent hover:bg-theme-bg-tertiary'
     }`;
 
     return (
@@ -81,7 +81,7 @@ export default function NotificationItem({ notif, onAction }) {
                                 onClick={onAction}
                                 className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-colors ${
                                     isUnread || notif.priority === 'ACTION_REQUIRED'
-                                        ? 'bg-white text-black hover:bg-zinc-200'
+                                        ? 'bg-theme-text-primary text-theme-bg-primary hover:opacity-90'
                                         : 'bg-theme-border-primary/5 text-theme-text-secondary border border-theme-border-primary/10 hover:bg-white/10 hover:text-theme-text-primary'
                                 }`}
                             >

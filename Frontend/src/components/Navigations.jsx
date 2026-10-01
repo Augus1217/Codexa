@@ -1,7 +1,7 @@
 import { 
     UserRoundCheck, UserRound, FolderKanban, Target, Microscope, 
     TrendingUp, Briefcase, Map, FileText, Command, Brain, 
-    UserCircle, ClipboardCheck 
+    UserCircle, ClipboardCheck, Library 
 } from 'lucide-react';
 export const Pages = [
 
@@ -51,7 +51,7 @@ export const Pages = [
     {
         id: 6,
         name: "Toolkit",
-        icon: <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48"><defs><mask id="SVGKmZ2HFof"><g fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="2.2"><path strokeLinecap="round" d="M8 25v13a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3V25" /><path fill="#ffffff" d="M5 15a2 2 0 0 1 2-2h34a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" /><path strokeLinecap="round" d="M31 13V9a2 2 0 0 0-2-2H19a2 2 0 0 0-2 2v4m-2 10v6m18-6v6" /></g></mask></defs><path fill="currentColor" d="M0 0h48v48H0z" mask="url(#SVGKmZ2HFof)" /></svg>,
+        icon: <Library size={20} />,
         path: "/Toolkit"
     },
 ];

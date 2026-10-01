@@ -38,6 +38,7 @@ import Signup from "./Pages/auth/Signup";
 import InvitePage from "./Pages/InvitePage";
 
 /* ===== APP (PROTECTED) ===== */
+import Account from "./Pages/Account";
 import Dashboard from "./Pages/MainDashboard";
 import Discussions from "./Pages/DISCUSSION/Discussion";
 import Meeting from "./Pages/Meeting";
@@ -214,6 +215,7 @@ const App = () => {
             <Route element={<ProtectedRoute />}>
               <Route index element={<Dashboard />} />
               <Route path="dashboard" element={<Dashboard />} />
+              <Route path="account" element={<Account />} />
               <Route path="discussions" element={<Discussions />} />
               <Route path="management" element={<Collab />} />
               <Route path="meeting" element={<Meeting />} />

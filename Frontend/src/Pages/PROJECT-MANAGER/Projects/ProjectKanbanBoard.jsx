@@ -58,8 +58,8 @@ const getDeadlineSlang = (deadline, status) => {
 
 const KanbanColumn = ({ title, priority, issues, colorClass, teamId, onRefresh }) => {
     return (
-        <div className="flex flex-col bg-[#0a0a0a] rounded-2xl border border-white/[0.05] shadow-lg flex-1 min-w-[250px]">
-            <div className={`p-4 border-b border-white/[0.05] flex justify-between items-center ${colorClass}`}>
+        <div className="flex flex-col bg-theme-bg-primary rounded-2xl border border-theme-border-primary/10 shadow-lg flex-1 min-w-[250px]">
+            <div className={`p-4 border-b border-theme-border-primary/10 flex justify-between items-center ${colorClass}`}>
                 <h3 className="font-bold text-theme-text-primary tracking-tight">{title}</h3>
                 <span className="text-xs font-mono font-black bg-theme-bg-primary px-2 py-0.5 rounded-full shadow-inner">{issues.length}</span>
             </div>
@@ -79,10 +79,10 @@ const KanbanCard = ({ issue, teamId, onRefresh }) => {
 
     const getStatusColor = (status) => {
         switch ((status || '').toLowerCase()) {
-            case 'open': return 'bg-[#000000] text-theme-text-secondary border-white/[0.08]';
+            case 'open': return 'bg-theme-bg-secondary text-theme-text-secondary border-white/[0.08]';
             case 'in_progress': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
             case 'done': return 'bg-white/[0.08] text-theme-text-primary border-white/[0.12]';
-            default: return 'bg-[#000000] text-theme-text-muted border-white/[0.06]';
+            default: return 'bg-theme-bg-secondary text-theme-text-muted border-theme-border-primary/10';
         }
     };
 
@@ -113,7 +113,7 @@ const KanbanCard = ({ issue, teamId, onRefresh }) => {
         <motion.div 
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-[#000000] border border-white/[0.08] rounded-xl p-4 shadow-sm hover:border-white/[0.2] transition-colors group relative"
+            className="bg-theme-bg-secondary border border-white/[0.08] rounded-xl p-4 shadow-sm hover:border-white/[0.2] transition-colors group relative"
         >
             {claiming && (
                 <div className="absolute inset-0 bg-theme-bg-primary/60 rounded-xl flex items-center justify-center z-10 backdrop-blur-[1px]">
@@ -126,7 +126,7 @@ const KanbanCard = ({ issue, teamId, onRefresh }) => {
                     {(issue.status || 'open').replace('_', ' ')}
                 </span>
             </div>
-            <h4 className="text-sm font-bold text-theme-text-primary mb-2 line-clamp-2 leading-tight group-hover:text-zinc-200 transition-colors">
+            <h4 className="text-sm font-bold text-theme-text-primary mb-2 line-clamp-2 leading-tight group-hover:text-theme-text-secondary transition-colors">
                 {issue.title}
             </h4>
             
@@ -139,7 +139,7 @@ const KanbanCard = ({ issue, teamId, onRefresh }) => {
             )}
             
             {/* Assignee Footer */}
-            <div className="flex items-center justify-between mt-auto pt-3 border-t border-white/[0.05]">
+            <div className="flex items-center justify-between mt-auto pt-3 border-t border-theme-border-primary/10">
                 {issue.assignedTo ? (
                     <div className="flex items-center gap-2">
                         <div className="w-6 h-6 rounded-full bg-theme-bg-overlay flex items-center justify-center overflow-hidden border border-theme-border-primary/10 shrink-0">
@@ -159,7 +159,7 @@ const KanbanCard = ({ issue, teamId, onRefresh }) => {
                     <button 
                         onClick={handleClaim}
                         disabled={claiming}
-                        className="text-[10px] font-bold text-black bg-white hover:bg-zinc-200 px-3 py-1 rounded-md transition-all shadow-md active:scale-95"
+                        className="text-[10px] font-bold text-black bg-white hover:opacity-90 px-3 py-1 rounded-md transition-all shadow-md active:scale-95"
                     >
                         Claim Issue
                     </button>

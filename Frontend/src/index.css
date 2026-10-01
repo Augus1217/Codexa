@@ -24,6 +24,11 @@
     --border-primary: 0 0% 100%; /* Used with opacity like /10 */
     --border-subtle: 240 4% 16%; /* zinc-800 */
     
+    /* Inverted Colors (Sidebar) */
+    --bg-inverted: 0 0% 100%;    /* white in dark mode */
+    --text-inverted: 0 0% 0%;    /* black in dark mode */
+    --text-inverted-muted: 0 0% 40%; /* dark grey in dark mode */
+    
     /* Accents */
     --accent-blue: 217 91% 60%;  /* blue-500 */
     --accent-red: 0 84% 60%;     /* rose-500 / red-500 */
@@ -46,6 +51,11 @@
     /* Borders */
     --border-primary: 0 0% 0%;     /* Used with opacity like /10 or /5 */
     --border-subtle: 240 6% 90%;   /* Zinc-200 */
+
+    /* Inverted Colors (Sidebar) */
+    --bg-inverted: 0 0% 4%;      /* black in light mode */
+    --text-inverted: 0 0% 100%;  /* white in light mode */
+    --text-inverted-muted: 240 5% 65%; /* light grey in light mode */
   }
 }
 

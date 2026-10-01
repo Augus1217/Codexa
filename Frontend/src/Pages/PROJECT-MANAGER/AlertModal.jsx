@@ -6,9 +6,9 @@ const AlertModal = ({ isOpen, onClose, title, message, type = 'info' }) => {
     const getThemeConfig = () => {
         // Base styling for the dark minimal theme
         const base = {
-            modalBg: 'bg-[#0a0a0a]',
+            modalBg: 'bg-theme-bg-primary',
             border: 'border border-theme-border-primary/10',
-            buttonBg: 'bg-white text-black hover:bg-zinc-200 active:bg-zinc-300',
+            buttonBg: 'bg-theme-text-primary text-theme-bg-primary hover:opacity-90 active:bg-zinc-300',
             bgIcon: 'bg-theme-border-primary/5 border border-theme-border-primary/10 text-theme-text-primary',
         };
 

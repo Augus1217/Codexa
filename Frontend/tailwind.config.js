@@ -22,12 +22,15 @@ module.exports = {
             tertiary: "hsl(var(--bg-tertiary))",
             elevated: "hsl(var(--bg-elevated))",
             overlay: "hsl(var(--bg-overlay))",
+            inverted: "hsl(var(--bg-inverted))",
           },
           text: {
             primary: "hsl(var(--text-primary))",
             secondary: "hsl(var(--text-secondary))",
             muted: "hsl(var(--text-muted))",
             disabled: "hsl(var(--text-disabled))",
+            inverted: "hsl(var(--text-inverted))",
+            "inverted-muted": "hsl(var(--text-inverted-muted))",
           },
           border: {
             primary: "hsl(var(--border-primary))",

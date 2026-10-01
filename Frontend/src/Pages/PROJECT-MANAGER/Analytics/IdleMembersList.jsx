@@ -33,7 +33,7 @@ const IdleMembersList = ({ teamId }) => {
     };
 
     return (
-        <div className="bg-[#121215] border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 flex flex-col h-[380px] transition-all hover:border-white/20">
+        <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 flex flex-col h-[380px] transition-all hover:border-theme-border-primary/20">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
                 <div>
                     <h3 className="text-lg font-bold text-theme-text-primary tracking-tight flex items-center gap-2">
@@ -51,7 +51,7 @@ const IdleMembersList = ({ teamId }) => {
                         max="365"
                         value={days}
                         onChange={e => setDays(Math.max(1, Number(e.target.value) || 1))}
-                        className="w-10 bg-transparent text-center text-[#A7A0F8] font-bold focus:outline-none border-b border-white/20 focus:border-[#534AB7]"
+                        className="w-10 bg-transparent text-center text-[#A7A0F8] font-bold focus:outline-none border-b border-theme-border-primary/20 focus:border-[#534AB7]"
                     />
                     <span>days</span>
                 </div>
@@ -78,7 +78,7 @@ const IdleMembersList = ({ teamId }) => {
                     idleMembers.map((member) => (
                         <div
                             key={member.userId}
-                            className="bg-amber-500/[0.03] hover:bg-amber-500/[0.06] border border-white/5 border-l-4 border-l-amber-500/80 rounded-r-xl p-3.5 flex items-center justify-between gap-4 transition-all"
+                            className="bg-amber-500/[0.03] hover:bg-amber-500/[0.06] border border-theme-border-primary/10 border-l-4 border-l-amber-500/80 rounded-r-xl p-3.5 flex items-center justify-between gap-4 transition-all"
                         >
                             <div className="flex items-center gap-3 min-w-0">
                                 <div className="w-8 h-8 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-300 text-xs font-bold shrink-0">

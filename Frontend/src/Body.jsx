@@ -159,20 +159,23 @@ const Body = () => {
 
     return (
         <SocketProvider>
-            <div data-theme="caramellatte" className="bg-base-200 h-screen flex flex-col scrollbar-none">
-                <SEO {...seoConfig.appShell} />
-                <InternetPopup />
-                <div className="shrink-0 h-[53px]">
-                    <NavBar selectedChatUser={selectedChatUser} setSelectedChatUser={setSelectedChatUser} />
-                </div>
+            <div className="bg-theme-bg-primary h-screen flex flex-row w-full text-theme-text-primary scrollbar-none overflow-hidden">
+                {/* Spacer for fixed left Mini Sidebar */}
+                <div className="w-[80px] shrink-0 h-full hidden md:block z-0"></div>
 
-                <div data-scroll-root="true" className="flex-1 overflow-y-auto scrollbar-none">
+                <div className="flex-1 flex flex-col h-screen overflow-hidden relative">
+                    <SEO {...seoConfig.appShell} />
+                    <InternetPopup />
+                    <NavBar selectedChatUser={selectedChatUser} setSelectedChatUser={setSelectedChatUser} />
+
+                    <div data-scroll-root="true" className="flex-1 overflow-y-auto scrollbar-none">
                     <Outlet
                         context={{
                             selectedChatUser,
                             setSelectedChatUser,
                         }}
                     />
+                    </div>
                 </div>
             </div>
         </SocketProvider>

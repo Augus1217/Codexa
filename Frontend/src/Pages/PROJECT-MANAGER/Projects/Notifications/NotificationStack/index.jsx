@@ -131,7 +131,7 @@ export default function NotificationStack({ projectId, teamId }) {
 
     return (
         <div className="space-y-6">
-            <div className="flex justify-between items-center mb-6 border-b border-white/[0.05] pb-4">
+            <div className="flex justify-between items-center mb-6 border-b border-theme-border-primary/10 pb-4">
                 <NotificationFilters currentFilter={filter} setFilter={setFilter} />
                 
                 {notifications.some(n => !n.readAt) && (

@@ -124,13 +124,13 @@ const IssueLinksModal = ({ isOpen, onClose, issue, myRole, onAddLink, onRemoveLi
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full max-w-2xl bg-[#0a0a0a] border-none rounded-2xl shadow-2xl overflow-hidden p-4 md:p-6 z-10 flex flex-col max-h-[85vh]"
+                        className="relative w-full max-w-2xl bg-theme-bg-primary border-none rounded-2xl shadow-2xl overflow-hidden p-4 md:p-6 z-10 flex flex-col max-h-[85vh]"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Header */}
                         <div className="flex justify-between items-center pb-4 border-b border-[#1f1f1f] mb-5 shrink-0">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-[#000000] border-none flex items-center justify-center text-theme-text-primary">
+                                <div className="w-10 h-10 rounded-xl bg-theme-bg-secondary border-none flex items-center justify-center text-theme-text-primary">
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                                     </svg>
@@ -138,7 +138,7 @@ const IssueLinksModal = ({ isOpen, onClose, issue, myRole, onAddLink, onRemoveLi
                                 <div>
                                     <h3 className="text-lg font-bold text-theme-text-primary flex items-center gap-2">
                                         Issue Links
-                                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#000000] text-neutral-300">
+                                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-theme-bg-secondary text-neutral-300">
                                             {links.length}
                                         </span>
                                     </h3>
@@ -159,7 +159,7 @@ const IssueLinksModal = ({ isOpen, onClose, issue, myRole, onAddLink, onRemoveLi
                                 ) : (
                                     <button
                                         onClick={handleCancel}
-                                        className="bg-[#000000] hover:bg-[#111111] border-none text-neutral-300 text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5"
+                                        className="bg-theme-bg-secondary hover:bg-theme-bg-primary border-none text-neutral-300 text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5"
                                     >
                                         ← View Links
                                     </button>
@@ -185,7 +185,7 @@ const IssueLinksModal = ({ isOpen, onClose, issue, myRole, onAddLink, onRemoveLi
                                     </div>
                                     
                                     {error && (
-                                        <div className="bg-[#000000] rounded-xl p-3 text-xs text-theme-text-primary font-medium flex items-center gap-2 border border-red-500/50">
+                                        <div className="bg-theme-bg-secondary rounded-xl p-3 text-xs text-theme-text-primary font-medium flex items-center gap-2 border border-red-500/50">
                                             <svg className="w-4 h-4 shrink-0 fill-current text-red-500" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"/></svg>
                                             {error}
                                         </div>
@@ -203,7 +203,7 @@ const IssueLinksModal = ({ isOpen, onClose, issue, myRole, onAddLink, onRemoveLi
                                                         key={cat.id}
                                                         onClick={() => setCategory(cat.id)}
                                                         className={`p-3 rounded-xl border-none cursor-pointer transition-all flex items-center gap-3.5 ${
-                                                            isSelected ? 'bg-white text-black' : 'bg-[#000000] hover:bg-[#111111] text-neutral-400'
+                                                            isSelected ? 'bg-theme-text-primary text-theme-bg-primary' : 'bg-theme-bg-secondary hover:bg-theme-bg-primary text-neutral-400'
                                                         }`}
                                                     >
                                                         <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
@@ -233,7 +233,7 @@ const IssueLinksModal = ({ isOpen, onClose, issue, myRole, onAddLink, onRemoveLi
                                             value={title}
                                             onChange={(e) => setTitle(e.target.value)}
                                             placeholder="e.g., Pull Request #42, Figma UI Design"
-                                            className="w-full bg-[#000000] border-none rounded-xl px-4 py-3 text-sm text-theme-text-primary placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-white transition-colors"
+                                            className="w-full bg-theme-bg-secondary border-none rounded-xl px-4 py-3 text-sm text-theme-text-primary placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-white transition-colors"
                                             required
                                         />
                                     </div>
@@ -249,7 +249,7 @@ const IssueLinksModal = ({ isOpen, onClose, issue, myRole, onAddLink, onRemoveLi
                                                 value={url.replace(/^https?:\/\//i, '')}
                                                 onChange={(e) => setUrl(e.target.value)}
                                                 placeholder="github.com/org/repo/pull/42"
-                                                className="w-full bg-[#000000] border-none rounded-xl pl-20 pr-4 py-3 text-sm text-theme-text-primary placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-white transition-colors font-mono"
+                                                className="w-full bg-theme-bg-secondary border-none rounded-xl pl-20 pr-4 py-3 text-sm text-theme-text-primary placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-white transition-colors font-mono"
                                                 required
                                             />
                                         </div>
@@ -260,7 +260,7 @@ const IssueLinksModal = ({ isOpen, onClose, issue, myRole, onAddLink, onRemoveLi
                                             type="button"
                                             onClick={handleCancel}
                                             disabled={loading}
-                                            className="px-4 py-2.5 bg-[#000000] hover:bg-[#111111] border-none text-neutral-300 rounded-xl text-sm font-semibold transition-colors"
+                                            className="px-4 py-2.5 bg-theme-bg-secondary hover:bg-theme-bg-primary border-none text-neutral-300 rounded-xl text-sm font-semibold transition-colors"
                                         >
                                             Cancel
                                         </button>
@@ -277,8 +277,8 @@ const IssueLinksModal = ({ isOpen, onClose, issue, myRole, onAddLink, onRemoveLi
                             ) : (
                                 <>
                                     {links.length === 0 ? (
-                                        <div className="bg-[#000000] border-none rounded-2xl p-5 md:p-10 text-center flex flex-col items-center justify-center my-2">
-                                            <div className="w-12 h-12 rounded-full bg-[#0a0a0a] border-none flex items-center justify-center text-neutral-500 mb-3">
+                                        <div className="bg-theme-bg-secondary border-none rounded-2xl p-5 md:p-10 text-center flex flex-col items-center justify-center my-2">
+                                            <div className="w-12 h-12 rounded-full bg-theme-bg-primary border-none flex items-center justify-center text-neutral-500 mb-3">
                                                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
                                             </div>
                                             <div className="text-sm font-bold text-theme-text-primary mb-1">No links added yet</div>
@@ -300,11 +300,11 @@ const IssueLinksModal = ({ isOpen, onClose, issue, myRole, onAddLink, onRemoveLi
                                                 return (
                                                     <div
                                                         key={idx}
-                                                        className="group bg-[#000000] hover:bg-[#111111] border-none rounded-xl p-4 transition-all flex flex-col justify-between relative shadow-sm"
+                                                        className="group bg-theme-bg-secondary hover:bg-theme-bg-primary border-none rounded-xl p-4 transition-all flex flex-col justify-between relative shadow-sm"
                                                     >
                                                         <div>
                                                             <div className="flex items-center justify-between gap-2 mb-2.5">
-                                                                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-white text-black flex items-center gap-1.5">
+                                                                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-theme-text-primary text-theme-bg-primary flex items-center gap-1.5">
                                                                     {cat.icon}
                                                                     {cat.name.replace(' Link', '')}
                                                                 </span>

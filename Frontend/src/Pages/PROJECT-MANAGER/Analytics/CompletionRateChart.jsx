@@ -26,7 +26,7 @@ const CompletionRateChart = ({ teamId }) => {
     };
 
     return (
-        <div className="bg-[#121215] border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 flex flex-col h-[380px] transition-all hover:border-white/20">
+        <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 flex flex-col h-[380px] transition-all hover:border-theme-border-primary/20">
             <div className="mb-6">
                 <h3 className="text-lg font-bold text-theme-text-primary tracking-tight flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#534AB7]"></span>
@@ -56,7 +56,7 @@ const CompletionRateChart = ({ teamId }) => {
                     data.map((item, index) => {
                         const pct = Math.round((item.completionRate || 0) * 100);
                         return (
-                            <div key={item.userId || index} className="bg-white/[0.02] border border-white/5 rounded-xl p-3.5 hover:bg-white/[0.04] transition-all">
+                            <div key={item.userId || index} className="bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-xl p-3.5 hover:bg-theme-bg-tertiary transition-all">
                                 <div className="flex items-center justify-between gap-2 mb-2">
                                     <div className="flex items-center gap-2.5 min-w-0">
                                         <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-extrabold text-theme-text-primary ${index === 0 ? 'bg-[#A7A0F8] text-black' : 'bg-[#534AB7]'}`}>
@@ -67,7 +67,7 @@ const CompletionRateChart = ({ teamId }) => {
                                         </span>
                                     </div>
                                     <div className="flex items-center gap-2 shrink-0">
-                                        <span className="text-xs font-semibold px-2 py-0.5 rounded bg-theme-border-primary/5 text-theme-text-secondary border border-white/5">
+                                        <span className="text-xs font-semibold px-2 py-0.5 rounded bg-theme-border-primary/5 text-theme-text-secondary border border-theme-border-primary/10">
                                             {item.completed} / {item.totalAssigned} done
                                         </span>
                                         <span className="font-mono text-sm font-black text-[#A7A0F8] w-12 text-right">
@@ -75,7 +75,7 @@ const CompletionRateChart = ({ teamId }) => {
                                         </span>
                                     </div>
                                 </div>
-                                <div className="w-full h-2 bg-theme-bg-primary/50 rounded-full overflow-hidden border border-white/5">
+                                <div className="w-full h-2 bg-theme-bg-primary/50 rounded-full overflow-hidden border border-theme-border-primary/10">
                                     <div
                                         className="h-full bg-gradient-to-r from-[#534AB7] to-[#A7A0F8] rounded-full transition-all duration-500 ease-out"
                                         style={{ width: `${pct}%` }}

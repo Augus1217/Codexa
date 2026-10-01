@@ -248,10 +248,10 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
 
     const getStatusColor = (status) => {
         switch (status) {
-            case 'open': return 'bg-[#000000] text-theme-text-secondary border-white/[0.08]';
+            case 'open': return 'bg-theme-bg-secondary text-theme-text-secondary border-white/[0.08]';
             case 'in_progress': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
             case 'done': return 'bg-white/[0.08] text-theme-text-primary border-white/[0.12]';
-            default: return 'bg-[#000000] text-theme-text-muted border-white/[0.06]';
+            default: return 'bg-theme-bg-secondary text-theme-text-muted border-theme-border-primary/10';
         }
     };
 
@@ -269,9 +269,9 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
         switch (priority) {
             case 'urgent': return 'bg-red-500/10 text-red-400 border-red-500/20';
             case 'high': return 'bg-orange-500/10 text-orange-400 border-orange-500/20';
-            case 'medium': return 'bg-white/[0.06] text-theme-text-secondary border-white/[0.08]';
-            case 'low': return 'bg-[#000000] text-theme-text-muted border-white/[0.06]';
-            default: return 'bg-[#000000] text-theme-text-muted border-white/[0.06]';
+            case 'medium': return 'bg-theme-bg-tertiary text-theme-text-secondary border-white/[0.08]';
+            case 'low': return 'bg-theme-bg-secondary text-theme-text-muted border-theme-border-primary/10';
+            default: return 'bg-theme-bg-secondary text-theme-text-muted border-theme-border-primary/10';
         }
     };
 
@@ -289,7 +289,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                 <button
                     onClick={() => navigate('/app/discussions', { state: { openTeamId: teamId, openConversationId: issueId } })}
                     title="Open Discussion"
-                    className="p-2.5 text-theme-text-muted hover:text-theme-text-primary bg-[#000000] hover:bg-white/[0.05] rounded-xl transition-colors border border-white/[0.06] flex items-center justify-center shadow-sm"
+                    className="p-2.5 text-theme-text-muted hover:text-theme-text-primary bg-theme-bg-secondary hover:bg-theme-bg-tertiary rounded-xl transition-colors border border-theme-border-primary/10 flex items-center justify-center shadow-sm"
                 >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -300,7 +300,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                     <button
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                         title="Issue Options"
-                        className="p-2.5 text-theme-text-muted hover:text-theme-text-primary bg-[#000000] hover:bg-white/[0.05] rounded-xl transition-colors border border-white/[0.06] flex items-center justify-center shadow-sm"
+                        className="p-2.5 text-theme-text-muted hover:text-theme-text-primary bg-theme-bg-secondary hover:bg-theme-bg-tertiary rounded-xl transition-colors border border-theme-border-primary/10 flex items-center justify-center shadow-sm"
                     >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
@@ -308,10 +308,10 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                     </button>
 
                     {isMenuOpen && (
-                        <div className="absolute right-0 mt-2 w-52 bg-[#0a0a0a] border border-white/[0.08] rounded-xl shadow-2xl py-2 overflow-hidden animate-in fade-in zoom-in-95 duration-150 z-30">
+                        <div className="absolute right-0 mt-2 w-52 bg-theme-bg-primary border border-white/[0.08] rounded-xl shadow-2xl py-2 overflow-hidden animate-in fade-in zoom-in-95 duration-150 z-30">
                             <button
                                 onClick={() => { setIsMenuOpen(false); setIsLinkModalOpen(true); }}
-                                className="w-full text-left px-4 py-2.5 text-xs font-bold text-theme-text-primary hover:bg-white/[0.05] flex items-center justify-between transition-colors"
+                                className="w-full text-left px-4 py-2.5 text-xs font-bold text-theme-text-primary hover:bg-theme-bg-tertiary flex items-center justify-between transition-colors"
                             >
                                 <span className="flex items-center gap-2.5">
                                     <svg className="w-4 h-4 text-theme-text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
@@ -322,7 +322,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                 </span>
                             </button>
                             {(canArchive || canDelete) && (
-                                <div className="border-t border-white/[0.06] my-1" />
+                                <div className="border-t border-theme-border-primary/10 my-1" />
                             )}
                             {canArchive && (
                                 <button
@@ -352,7 +352,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                     <TitleImprover
                         title={editData.title}
                         setTitle={val => setEditData({ ...editData, title: val })}
-                        inputClassName="w-full bg-[#000000] border border-white/[0.08] rounded-xl px-4 py-2.5 text-theme-text-primary font-bold text-xl focus:outline-none focus:border-white/[0.2] transition-colors"
+                        inputClassName="w-full bg-theme-bg-secondary border border-white/[0.08] rounded-xl px-4 py-2.5 text-theme-text-primary font-bold text-xl focus:outline-none focus:border-white/[0.2] transition-colors"
                     />
 
                     <DescriptionGenerator
@@ -375,7 +375,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                             <CustomSelect
                                 value={editData.status}
                                 onChange={e => setEditData({ ...editData, status: e.target.value })}
-                                className="bg-[#000000] border border-white/[0.08] rounded-xl px-3.5 py-2 text-theme-text-primary text-sm font-semibold focus:outline-none focus:border-white/[0.2] transition-colors"
+                                className="bg-theme-bg-secondary border border-white/[0.08] rounded-xl px-3.5 py-2 text-theme-text-primary text-sm font-semibold focus:outline-none focus:border-white/[0.2] transition-colors"
                             >
                                 <option value="open">Open</option>
                                 <option value="in_progress">In Progress</option>
@@ -387,7 +387,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                             <CustomSelect
                                 value={editData.priority}
                                 onChange={e => setEditData({ ...editData, priority: e.target.value })}
-                                className="bg-[#000000] border border-white/[0.08] rounded-xl px-3.5 py-2 text-theme-text-primary text-sm font-semibold focus:outline-none focus:border-white/[0.2] transition-colors"
+                                className="bg-theme-bg-secondary border border-white/[0.08] rounded-xl px-3.5 py-2 text-theme-text-primary text-sm font-semibold focus:outline-none focus:border-white/[0.2] transition-colors"
                             >
                                 <option value="low">Low</option>
                                 <option value="medium">Medium</option>
@@ -401,15 +401,15 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                 type="date"
                                 value={editData.deadline || ''}
                                 onChange={e => setEditData({ ...editData, deadline: e.target.value })}
-                                className="bg-[#000000] border border-white/[0.08] rounded-xl px-3.5 py-2 text-theme-text-primary text-sm font-semibold focus:outline-none focus:border-white/[0.2] transition-colors"
+                                className="bg-theme-bg-secondary border border-white/[0.08] rounded-xl px-3.5 py-2 text-theme-text-primary text-sm font-semibold focus:outline-none focus:border-white/[0.2] transition-colors"
                             />
                         </div>
                     </div>
                     <div className="flex gap-2 pt-2">
-                        <button onClick={handleSave} disabled={saving} className="bg-white hover:bg-zinc-200 text-black font-bold px-5 py-2 rounded-xl text-sm transition-all shadow-[0_0_15px_rgba(255,255,255,0.15)] active:scale-95">
+                        <button onClick={handleSave} disabled={saving} className="bg-theme-text-primary hover:opacity-90 text-theme-bg-primary font-bold px-5 py-2 rounded-xl text-sm transition-all shadow-[0_0_15px_rgba(255,255,255,0.15)] active:scale-95">
                             {saving ? 'Saving...' : 'Save Changes'}
                         </button>
-                        <button onClick={() => setIsEditing(false)} className="bg-[#000000] hover:bg-white/[0.05] border border-white/[0.06] text-theme-text-secondary font-semibold px-4 py-2 rounded-xl text-sm transition-colors">
+                        <button onClick={() => setIsEditing(false)} className="bg-theme-bg-secondary hover:bg-theme-bg-tertiary border border-theme-border-primary/10 text-theme-text-secondary font-semibold px-4 py-2 rounded-xl text-sm transition-colors">
                             Cancel
                         </button>
                     </div>
@@ -421,12 +421,12 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                     </div>
                     <div className="flex items-center gap-3 mb-3">
                         <h2 className="text-2xl sm:text-3xl font-bold text-theme-text-primary tracking-tight">{issue.title}</h2>
-                        <button onClick={() => setIsEditing(true)} className="text-theme-text-disabled hover:text-theme-text-primary transition-colors p-1 rounded hover:bg-white/[0.05]" title="Edit Issue">
+                        <button onClick={() => setIsEditing(true)} className="text-theme-text-disabled hover:text-theme-text-primary transition-colors p-1 rounded hover:bg-theme-bg-tertiary" title="Edit Issue">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83l3.75 3.75z" /></svg>
                         </button>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8 bg-[#000000] border border-white/[0.06] rounded-xl p-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8 bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-4">
                         <div className="flex-1 space-y-1.5">
                             <span className="text-[10px] uppercase tracking-wider font-bold text-theme-text-disabled">Human Claim</span>
                             <div className="flex flex-wrap items-center gap-2">
@@ -441,7 +441,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                 </span>
                             </div>
                         </div>
-                        <div className="hidden sm:block w-px h-12 bg-white/[0.06]"></div>
+                        <div className="hidden sm:block w-px h-12 bg-theme-bg-tertiary"></div>
                         <div className="flex-1 space-y-1.5">
                             <span className="text-[10px] uppercase tracking-wider font-bold text-theme-text-disabled">Engineering Verification</span>
                             <div className="flex items-center gap-2">
@@ -452,13 +452,13 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                         </div>
                     </div>
 
-                    <div className="pt-6 mt-6 border-t border-theme-border-subtle/50 mb-8 grid grid-cols-1 xl:grid-cols-2 gap-8 items-stretch">
+                    <div className="pt-6 mt-6 border-t border-theme-border-primary/10/50 mb-8 grid grid-cols-1 xl:grid-cols-2 gap-8 items-stretch">
                         <div className="flex flex-col h-full relative group">
                             <h3 className="text-[11px] font-bold text-theme-text-disabled uppercase tracking-widest mb-3 flex items-center gap-2">
                                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h7" /></svg>
                                 Issue Description
                             </h3>
-                            <div className="flex-1 bg-[#09090b]/80 backdrop-blur-xl border border-theme-border-subtle/80 rounded-2xl p-6 shadow-[0_0_40px_rgba(0,0,0,0.5)] overflow-x-auto overflow-y-auto max-h-[85vh] xl:max-h-none xl:h-full custom-scrollbar transition-all duration-300 group-hover:border-theme-border-subtle/80">
+                            <div className="flex-1 bg-[#09090b]/80 backdrop-blur-xl border border-theme-border-primary/10/80 rounded-2xl p-6 shadow-[0_0_40px_rgba(0,0,0,0.5)] overflow-x-auto overflow-y-auto max-h-[85vh] xl:max-h-none xl:h-full custom-scrollbar transition-all duration-300 group-hover:border-theme-border-primary/10/80">
                                 <ProjectMarkdownRenderer content={issue.description} />
                             </div>
                         </div>
@@ -484,7 +484,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                             <h3 className="text-xs font-semibold text-theme-text-muted uppercase tracking-wider mb-2.5">Assignment</h3>
 
                             {issue.assignedTo ? (
-                                <div className="bg-[#000000] border border-white/[0.06] rounded-xl p-3 md:p-5 shadow-sm">
+                                <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-3 md:p-5 shadow-sm">
                                     <div className="flex items-center gap-3 mb-4">
                                         <div className="w-10 h-10 rounded-full bg-theme-bg-overlay flex items-center justify-center overflow-hidden shrink-0 border border-theme-border-primary/10">
                                             {issue.assignedTo.photoUrl?.url && issue.assignedTo.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
@@ -499,11 +499,11 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                         </div>
                                     </div>
 
-                                    <div className="flex items-center gap-2 pt-3 border-t border-white/[0.06]">
+                                    <div className="flex items-center gap-2 pt-3 border-t border-theme-border-primary/10">
                                         {String(issue.assignedTo._id) === String(user._id) && (
                                             <button
                                                 onClick={handleUnclaim}
-                                                className="text-xs font-semibold text-theme-text-muted hover:text-red-400 transition-colors px-3 py-1.5 rounded-lg hover:bg-white/[0.05] w-full text-center border border-transparent hover:border-red-400/20"
+                                                className="text-xs font-semibold text-theme-text-muted hover:text-red-400 transition-colors px-3 py-1.5 rounded-lg hover:bg-theme-bg-tertiary w-full text-center border border-transparent hover:border-red-400/20"
                                             >
                                                 Unclaim Issue
                                             </button>
@@ -523,8 +523,8 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                     </div>
                                 </div>
                             ) : (
-                                <div className="bg-[#000000] border border-dashed border-white/[0.08] rounded-xl p-4 md:p-6 text-center h-full flex flex-col justify-center">
-                                    <div className="w-10 h-10 mx-auto rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center mb-2.5">
+                                <div className="bg-theme-bg-secondary border border-dashed border-white/[0.08] rounded-xl p-4 md:p-6 text-center h-full flex flex-col justify-center">
+                                    <div className="w-10 h-10 mx-auto rounded-full bg-theme-bg-tertiary border border-white/[0.08] flex items-center justify-center mb-2.5">
                                         <span className="text-theme-text-muted text-sm font-bold">?</span>
                                     </div>
                                     <div className="text-sm font-bold text-theme-text-secondary mb-1">Unassigned</div>
@@ -535,7 +535,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                             onClick={handleClaim}
                                             disabled={!hasActiveContract}
                                             className={`w-full text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all ${hasActiveContract
-                                                ? "text-theme-text-primary hover:text-black bg-white/10 hover:bg-white border border-white/20 active:scale-95"
+                                                ? "text-theme-text-primary hover:text-black bg-white/10 hover:bg-white border border-theme-border-primary/20 active:scale-95"
                                                 : "text-zinc-600 bg-theme-border-primary/5 border border-theme-border-primary/10 cursor-not-allowed"
                                                 }`}
                                         >

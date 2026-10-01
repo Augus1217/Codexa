@@ -111,7 +111,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full md:w-3/4 bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-4 md:p-6 shadow-2xl max-h-[90vh] overflow-y-auto scrollbar-none"
+                        className="relative w-full md:w-3/4 bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 shadow-2xl max-h-[90vh] overflow-y-auto scrollbar-none"
                     >
                         <div className="absolute top-0 left-0 right-0 h-px bg-white/20" />
 
@@ -123,7 +123,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                             {/* Segmented Control for Type */}
                             <div>
                                 <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Type *</label>
-                                <div className="flex bg-[#000000] border border-white/[0.06] rounded-xl p-1 gap-1">
+                                <div className="flex bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-1 gap-1">
                                     {['issue', 'feature', 'problem'].map(t => (
                                         <button
                                             key={t}
@@ -131,7 +131,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                                             onClick={() => setType(t)}
                                             className={`flex-1 py-2 text-sm rounded-lg transition-all capitalize font-semibold ${type === t
                                                     ? 'bg-white/[0.12] text-theme-text-primary shadow-sm'
-                                                    : 'text-theme-text-disabled hover:text-theme-text-secondary hover:bg-white/[0.03]'
+                                                    : 'text-theme-text-disabled hover:text-theme-text-secondary hover:bg-theme-bg-tertiary'
                                                 }`}
                                         >
                                             {t}
@@ -146,7 +146,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                                     <CustomSelect
                                         value={localProjectId}
                                         onChange={(e) => setLocalProjectId(e.target.value)}
-                                        className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all font-semibold"
+                                        className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all font-semibold"
                                     >
                                         {projects.map(p => (
                                             <option key={p._id} value={p._id}>{p.title}</option>
@@ -201,7 +201,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                                 <CustomSelect
                                     value={priority}
                                     onChange={(e) => setPriority(e.target.value)}
-                                    className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all"
+                                    className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all"
                                 >
                                     <option value="low">Low</option>
                                     <option value="medium">Medium</option>
@@ -216,7 +216,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                                     type="date"
                                     value={deadline}
                                     onChange={(e) => setDeadline(e.target.value)}
-                                    className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all"
+                                    className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all"
                                 />
                             </div>
 
@@ -230,14 +230,14 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                                 <button
                                     type="button"
                                     onClick={onClose}
-                                    className="flex-1 bg-[#000000] hover:bg-white/[0.05] border border-white/[0.06] text-theme-text-secondary font-semibold py-3 px-4 rounded-xl transition-colors"
+                                    className="flex-1 bg-theme-bg-secondary hover:bg-theme-bg-tertiary border border-theme-border-primary/10 text-theme-text-secondary font-semibold py-3 px-4 rounded-xl transition-colors"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={loading || !title.trim() || isBlocked || checkingGitHub}
-                                    className="flex-1 bg-white hover:bg-zinc-200 text-black font-bold py-3 px-4 rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.15)] active:scale-95"
+                                    className="flex-1 bg-theme-text-primary hover:opacity-90 text-theme-bg-primary font-bold py-3 px-4 rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.15)] active:scale-95"
                                 >
                                     {loading ? 'Creating...' : 'Create'}
                                 </button>

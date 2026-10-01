@@ -60,7 +60,7 @@ const EnvironmentCard = ({ environment, onClick }) => {
             whileTap={{ scale: 0.98 }}
             onClick={hasReadAccess ? onClick : undefined}
             className={`
-                relative overflow-hidden rounded-3xl border border-white/5 bg-[#0d0d0d] 
+                relative overflow-hidden rounded-3xl border border-theme-border-primary/10 bg-[#0d0d0d] 
                 transition-all duration-300 cursor-pointer group
                 ${styles.glow}
                 ${!hasReadAccess ? 'opacity-70 grayscale-[30%] cursor-not-allowed' : ''}
@@ -80,7 +80,7 @@ const EnvironmentCard = ({ environment, onClick }) => {
                     </div>
                 </div>
                 
-                <h3 className="text-xl font-bold text-theme-text-primary mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-400 transition-all duration-300">
+                <h3 className="text-xl font-bold text-theme-text-primary mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-theme-text-primary group-hover:to-theme-text-muted transition-all duration-300">
                     {environment.name}
                 </h3>
                 
@@ -105,7 +105,7 @@ const EnvironmentCard = ({ environment, onClick }) => {
                     </div>
                 </div>
                 
-                <div className="flex items-center justify-between pt-4 border-t border-white/5">
+                <div className="flex items-center justify-between pt-4 border-t border-theme-border-primary/10">
                     <span className="text-xs text-theme-text-disabled">
                         Updated {formatDistanceToNow(new Date(environment.updatedAt))}
                     </span>

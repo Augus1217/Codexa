@@ -136,8 +136,8 @@ const FilesSection = ({ environment, teamId, projectId, hasWriteAccess, hasRevea
     };
 
     return (
-        <div className="border border-theme-border-primary/10 rounded-lg overflow-hidden bg-[#111111]">
-            <div className="p-6 border-b border-white/5">
+        <div className="border border-theme-border-primary/10 rounded-lg overflow-hidden bg-theme-bg-primary">
+            <div className="p-6 border-b border-theme-border-primary/10">
                 <h2 className="text-lg font-semibold text-theme-text-primary mb-1">Secret Files</h2>
                 <p className="text-sm text-theme-text-muted mb-2">
                     Store plaintext files containing secret data (such as a <code className="bg-white/10 px-1 py-0.5 rounded text-xs font-mono">.env</code> file or a private key).
@@ -167,7 +167,7 @@ const FilesSection = ({ environment, teamId, projectId, hasWriteAccess, hasRevea
             {/* Files Table */}
             {(files.length > 0 || isAdding) && (
                 <div className="w-full">
-                    <div className="grid grid-cols-[1fr_2fr_auto] gap-4 px-6 py-3 border-b border-white/5 text-xs font-semibold text-theme-text-disabled tracking-wider">
+                    <div className="grid grid-cols-[1fr_2fr_auto] gap-4 px-6 py-3 border-b border-theme-border-primary/10 text-xs font-semibold text-theme-text-disabled tracking-wider">
                         <div>FILENAME</div>
                         <div>CONTENT</div>
                         <div className="w-24"></div>
@@ -176,7 +176,7 @@ const FilesSection = ({ environment, teamId, projectId, hasWriteAccess, hasRevea
                     <div className="divide-y divide-white/5">
                         {/* Existing Files */}
                         {files.map(file => (
-                            <div key={file._id} className="grid grid-cols-[1fr_2fr_auto] gap-4 px-6 py-3 items-start hover:bg-white/[0.02] transition-colors group">
+                            <div key={file._id} className="grid grid-cols-[1fr_2fr_auto] gap-4 px-6 py-3 items-start hover:bg-theme-bg-tertiary transition-colors group">
                                 <div>
                                     <input 
                                         type="text" 
@@ -231,7 +231,7 @@ const FilesSection = ({ environment, teamId, projectId, hasWriteAccess, hasRevea
                                             placeholder=".env"
                                             value={row.key}
                                             onChange={(e) => updateNewRow(row.id, 'key', e.target.value)}
-                                            className="w-full bg-[#0a0a0a] border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa]"
+                                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa]"
                                         />
                                     </div>
                                     <div className="relative">
@@ -240,7 +240,7 @@ const FilesSection = ({ environment, teamId, projectId, hasWriteAccess, hasRevea
                                             value={row.value}
                                             onChange={(e) => updateNewRow(row.id, 'value', e.target.value)}
                                             rows={6}
-                                            className="w-full bg-[#0a0a0a] border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa] resize-y min-h-[40px]"
+                                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa] resize-y min-h-[40px]"
                                         />
                                     </div>
                                     <div className="flex items-center justify-end gap-3 w-24 pt-1.5">
@@ -265,7 +265,7 @@ const FilesSection = ({ environment, teamId, projectId, hasWriteAccess, hasRevea
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="p-6 border-t border-white/5 flex justify-between items-center bg-[#111111]"
+                        className="p-6 border-t border-theme-border-primary/10 flex justify-between items-center bg-theme-bg-primary"
                     >
                         <div className="flex border border-theme-border-primary/10 rounded overflow-hidden bg-theme-border-primary/5">
                             <button 
@@ -285,12 +285,12 @@ const FilesSection = ({ environment, teamId, projectId, hasWriteAccess, hasRevea
                                 <button 
                                     onClick={handleSave}
                                     disabled={saving}
-                                    className="px-4 py-1.5 text-sm font-medium text-black bg-white hover:bg-zinc-200 transition-colors disabled:opacity-50"
+                                    className="px-4 py-1.5 text-sm font-medium text-black bg-white hover:opacity-90 transition-colors disabled:opacity-50"
                                 >
                                     {saving ? 'Saving...' : 'Save files'}
                                 </button>
                                 <div className="w-[1px] bg-theme-bg-primary/20" />
-                                <button className="px-2 py-1.5 text-black bg-white hover:bg-zinc-200 transition-colors">
+                                <button className="px-2 py-1.5 text-black bg-white hover:opacity-90 transition-colors">
                                     <ChevronDown className="w-4 h-4" />
                                 </button>
                             </div>

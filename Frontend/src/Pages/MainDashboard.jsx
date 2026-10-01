@@ -22,7 +22,7 @@ const MONOCHROME_COLORS = {
 const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
         return (
-            <div className="bg-[#121212] border border-theme-border-primary/10 rounded-lg p-2.5 text-xs text-theme-text-primary shadow-xl z-50">
+            <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-lg p-2.5 text-xs text-theme-text-primary shadow-xl z-50">
                 {label && <div className="text-theme-text-muted mb-1.5 font-semibold border-b border-theme-border-primary/10 pb-1">{label}</div>}
                 {payload.map((entry, idx) => (
                     <div key={idx} className="flex items-center justify-between gap-4 py-0.5">
@@ -367,27 +367,27 @@ const MainDashboard = () => {
 
     if (loading) {
         return (
-            <div className="bg-[#212121] min-h-screen lg:h-screen lg:overflow-hidden p-4 lg:p-6 flex flex-col gap-6 text-theme-text-primary font-sans">
+            <div className="bg-theme-bg-primary min-h-screen lg:h-screen lg:overflow-hidden p-4 lg:p-6 flex flex-col gap-6 text-theme-text-primary font-sans">
                 <div className="shrink-0 grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div className="bg-[#000000] border border-white/[0.04] rounded-2xl h-80 p-5 flex flex-col gap-4">
+                    <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl h-80 p-5 flex flex-col gap-4">
                         <div className="w-1/3 h-5 bg-theme-bg-elevated rounded" />
                         <div className="w-full h-20 bg-theme-bg-elevated/60 rounded-xl" />
                         <div className="w-full flex-1 bg-theme-bg-elevated/40 rounded-xl" />
                     </div>
-                    <div className="bg-[#000000] border border-white/[0.04] rounded-2xl h-80 p-5 flex flex-col gap-4">
+                    <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl h-80 p-5 flex flex-col gap-4">
                         <div className="w-1/2 h-5 bg-theme-bg-elevated rounded" />
                         <div className="w-full h-10 bg-theme-bg-elevated/60 rounded-xl" />
                         <div className="w-full h-10 bg-theme-bg-elevated/60 rounded-xl" />
                         <div className="w-full h-10 bg-theme-bg-elevated/60 rounded-xl" />
                     </div>
-                    <div className="bg-[#000000] border border-white/[0.04] rounded-2xl h-80 p-5 flex flex-col gap-4">
+                    <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl h-80 p-5 flex flex-col gap-4">
                         <div className="w-1/2 h-5 bg-theme-bg-elevated rounded" />
                         <div className="w-full flex-1 bg-theme-bg-elevated/40 rounded-xl" />
                     </div>
                 </div>
                 <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-0">
-                    <div className="lg:col-span-7 bg-[#000000] border border-white/[0.04] rounded-2xl p-5 min-h-[400px] lg:min-h-0" />
-                    <div className="lg:col-span-5 bg-[#000000] border border-white/[0.04] rounded-2xl p-5 min-h-[400px] lg:min-h-0" />
+                    <div className="lg:col-span-7 bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-5 min-h-[400px] lg:min-h-0" />
+                    <div className="lg:col-span-5 bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-5 min-h-[400px] lg:min-h-0" />
                 </div>
             </div>
         );
@@ -398,12 +398,12 @@ const MainDashboard = () => {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="bg-[#000000] min-h-screen lg:h-screen lg:overflow-hidden p-4 lg:p-6 flex flex-col gap-6 text-theme-text-primary font-sans"
+            className="bg-theme-bg-secondary min-h-screen lg:h-screen lg:overflow-hidden p-4 lg:p-6 flex flex-col gap-6 text-theme-text-primary font-sans"
         >
             <div className="shrink-0 grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-                <div className="order-3 lg:order-1 bg-[#000000] border border-white/[0.06] rounded-2xl p-5 h-80 flex flex-col justify-between overflow-hidden">
-                    <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] pb-3 mb-3 shrink-0">
+                <div className="order-3 lg:order-1 bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-5 h-80 flex flex-col justify-between overflow-hidden">
+                    <div className="flex items-center justify-between gap-2 border-b border-theme-border-primary/10 pb-3 mb-3 shrink-0">
                         <div>
                             <h2 className="text-sm font-semibold text-theme-text-primary">Team Growth Analytics</h2>
                             <span className="text-[11px] text-theme-text-disabled font-medium">Leadership & engagement</span>
@@ -412,7 +412,7 @@ const MainDashboard = () => {
                             <CustomSelect
                                 value={selectedLeaderTeamId}
                                 onChange={(e) => setSelectedLeaderTeamId(e.target.value)}
-                                className="bg-[#121215] border border-theme-border-primary/10 text-xs text-theme-text-secondary rounded-lg px-2 py-1 outline-none focus:border-white/30"
+                                className="bg-theme-bg-primary border border-theme-border-primary/10 text-xs text-theme-text-secondary rounded-lg px-2 py-1 outline-none focus:border-theme-border-primary/30"
                             >
                                 {leaderTeams.map(t => (
                                     <option key={t._id} value={t._id}>{t.name}</option>
@@ -430,19 +430,19 @@ const MainDashboard = () => {
                     ) : (
                         <div className="flex flex-col flex-1 min-h-0 justify-between">
                             <div className="grid grid-cols-3 gap-2 py-1 shrink-0">
-                                <div className="bg-white/[0.02] border border-white/5 rounded-xl p-2.5 text-center">
+                                <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-xl p-2.5 text-center">
                                     <span className="text-xl font-bold text-theme-text-primary tracking-tight block">
                                         {leaderAnalytics.totalMembers || 0}
                                     </span>
                                     <span className="text-[10px] font-semibold text-theme-text-muted uppercase tracking-wider">Members</span>
                                 </div>
-                                <div className="bg-white/[0.02] border border-white/5 rounded-xl p-2.5 text-center">
+                                <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-xl p-2.5 text-center">
                                     <span className="text-xl font-bold text-theme-text-primary tracking-tight block">
                                         {leaderAnalytics.activeMembers}
                                     </span>
                                     <span className="text-[10px] font-semibold text-theme-text-muted uppercase tracking-wider">Active</span>
                                 </div>
-                                <div className="bg-white/[0.02] border border-white/5 rounded-xl p-2.5 text-center">
+                                <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-xl p-2.5 text-center">
                                     <span className="text-xl font-bold text-theme-text-primary tracking-tight block">
                                         {leaderAnalytics.idleMembers}
                                     </span>
@@ -470,8 +470,8 @@ const MainDashboard = () => {
                     )}
                 </div>
 
-                <div className="order-1 lg:order-2 bg-[#000000] border border-white/[0.06] rounded-2xl p-5 h-80 flex flex-col justify-between overflow-hidden">
-                    <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] pb-3 mb-3 shrink-0">
+                <div className="order-1 lg:order-2 bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-5 h-80 flex flex-col justify-between overflow-hidden">
+                    <div className="flex items-center justify-between gap-2 border-b border-theme-border-primary/10 pb-3 mb-3 shrink-0">
                         <h2 className="text-sm font-semibold text-theme-text-primary">Today's Focus</h2>
                         <span className="text-xs text-theme-text-muted font-semibold">
                             {todayItems.filter(i => i.completed).length} of {todayItems.length} done today
@@ -487,23 +487,23 @@ const MainDashboard = () => {
                             todayItems.map(item => (
                                 <div
                                     key={`${item.type}-${item.id}`}
-                                    className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border transition-colors ${item.completed ? 'bg-white/[0.01] border-white/[0.03] text-theme-text-disabled' : 'bg-white/[0.03] border-theme-border-primary/10 text-theme-text-primary hover:border-white/20'
+                                    className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border transition-colors ${item.completed ? 'bg-white/[0.01] border-theme-border-primary/10 text-theme-text-disabled' : 'bg-theme-bg-tertiary border-theme-border-primary/10 text-theme-text-primary hover:border-theme-border-primary/20'
                                         }`}
                                 >
                                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
                                         <button
                                             onClick={() => handleToggleItem(item)}
-                                            className={`w-4 h-4 rounded shrink-0 border flex items-center justify-center transition-colors ${item.completed ? 'bg-white text-black border-white' : 'border-zinc-500 hover:border-white'
+                                            className={`w-4 h-4 rounded shrink-0 border flex items-center justify-center transition-colors ${item.completed ? 'bg-theme-text-primary text-theme-bg-primary border-white' : 'border-zinc-500 hover:border-white'
                                                 }`}
                                         >
                                             {item.completed && <Check className="w-3 h-3 stroke-[3]" />}
                                         </button>
-                                        <span className={`text-xs font-medium truncate ${item.completed ? 'line-through text-theme-text-disabled' : 'text-zinc-200'}`}>
+                                        <span className={`text-xs font-medium truncate ${item.completed ? 'line-through text-theme-text-disabled' : 'text-theme-text-secondary'}`}>
                                             {item.title}
                                         </span>
                                     </div>
                                     <div className="flex items-center gap-2 shrink-0">
-                                        <span className="flex items-center gap-1 text-[10px] text-theme-text-muted font-semibold bg-white/[0.04] px-2 py-0.5 rounded">
+                                        <span className="flex items-center gap-1 text-[10px] text-theme-text-muted font-semibold bg-theme-bg-tertiary px-2 py-0.5 rounded">
                                             <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
                                             {item.priority}
                                         </span>
@@ -519,8 +519,8 @@ const MainDashboard = () => {
                     </div>
                 </div>
 
-                <div className="order-2 lg:order-3 bg-[#000000] border border-white/[0.06] rounded-2xl p-5 h-80 flex flex-col justify-between overflow-hidden">
-                    <div className="border-b border-white/[0.06] pb-3 mb-3 shrink-0">
+                <div className="order-2 lg:order-3 bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-5 h-80 flex flex-col justify-between overflow-hidden">
+                    <div className="border-b border-theme-border-primary/10 pb-3 mb-3 shrink-0">
                         <h2 className="text-sm font-semibold text-theme-text-primary">Activity & Recommendations</h2>
                         <span className="text-[11px] text-theme-text-disabled font-medium">System signals & updates</span>
                     </div>
@@ -541,9 +541,9 @@ const MainDashboard = () => {
                                 return (
                                     <div
                                         key={entry.id || index}
-                                        className="flex items-start gap-3 bg-white/[0.02] border border-white/[0.04] rounded-xl p-2.5 hover:bg-white/[0.04] transition-colors"
+                                        className="flex items-start gap-3 bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-xl p-2.5 hover:bg-theme-bg-tertiary transition-colors"
                                     >
-                                        <div className="p-1 rounded-lg bg-white/[0.05] text-theme-text-muted shrink-0 mt-0.5">
+                                        <div className="p-1 rounded-lg bg-theme-bg-tertiary text-theme-text-muted shrink-0 mt-0.5">
                                             <IconComp className="w-3.5 h-3.5" />
                                         </div>
                                         <div className="min-w-0 flex-1">
@@ -560,8 +560,8 @@ const MainDashboard = () => {
 
             <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:min-h-0">
 
-                <div className="lg:col-span-7 bg-[#000000] border border-white/[0.06] rounded-2xl p-5 overflow-y-auto scrollbar-none flex flex-col min-h-[500px] lg:min-h-0">
-                    <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-3 shrink-0">
+                <div className="lg:col-span-7 bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-5 overflow-y-auto scrollbar-none flex flex-col min-h-[500px] lg:min-h-0">
+                    <div className="flex items-center justify-between border-b border-theme-border-primary/10 pb-3 mb-3 shrink-0">
                         <div>
                             <h2 className="text-sm font-semibold text-theme-text-primary">Scheduler & Goal Tracker</h2>
                             <p className="text-[11px] text-theme-text-disabled">Click any day to inspect focus schedules or add inline goals</p>
@@ -576,13 +576,13 @@ const MainDashboard = () => {
                     </div>
                 </div>
 
-                <div className="lg:col-span-5 bg-[#000000] border border-white/[0.06] rounded-2xl p-5 overflow-y-auto scrollbar-none flex flex-col gap-6 min-h-[500px] lg:min-h-0">
-                    <div className="border-b border-white/[0.06] pb-3 shrink-0">
+                <div className="lg:col-span-5 bg-theme-bg-secondary border border-theme-border-primary/10 rounded-2xl p-5 overflow-y-auto scrollbar-none flex flex-col gap-6 min-h-[500px] lg:min-h-0">
+                    <div className="border-b border-theme-border-primary/10 pb-3 shrink-0">
                         <h2 className="text-sm font-semibold text-theme-text-primary">Performance & Coverage</h2>
                         <span className="text-[11px] text-theme-text-disabled">Monochrome cross-team analytics</span>
                     </div>
 
-                    <div className="bg-white/[0.02] border border-white/[0.05] rounded-xl p-4 flex flex-col shrink-0">
+                    <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-xl p-4 flex flex-col shrink-0">
                         <h3 className="text-xs font-semibold text-theme-text-secondary mb-2">Project Coverage Comparison</h3>
                         {projectCoverageData.length === 0 ? (
                             <div className="h-40 flex items-center justify-center text-center">
@@ -610,7 +610,7 @@ const MainDashboard = () => {
                                         </PieChart>
                                     </ResponsiveContainer>
                                 </div>
-                                <div className="flex flex-wrap items-center justify-center gap-4 pt-1 border-t border-white/5 text-xs">
+                                <div className="flex flex-wrap items-center justify-center gap-4 pt-1 border-t border-theme-border-primary/10 text-xs">
                                     {projectCoverageData.map(item => (
                                         <div key={item.name} className="flex items-center gap-1.5 font-medium text-theme-text-muted">
                                             <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: item.color }} />
@@ -622,7 +622,7 @@ const MainDashboard = () => {
                         )}
                     </div>
 
-                    <div className="bg-white/[0.02] border border-white/[0.05] rounded-xl p-4 flex flex-col shrink-0">
+                    <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-xl p-4 flex flex-col shrink-0">
                         <div className="flex items-center justify-between mb-3">
                             <h3 className="text-xs font-semibold text-theme-text-secondary">Weekly Goal Completions</h3>
                         </div>
@@ -644,7 +644,7 @@ const MainDashboard = () => {
                         </div>
                     </div>
 
-                    <div className="bg-white/[0.02] border border-white/[0.05] rounded-xl p-4 flex flex-col shrink-0">
+                    <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-xl p-4 flex flex-col shrink-0">
                         <h3 className="text-xs font-semibold text-theme-text-secondary mb-3">Issue Resolution Snapshot</h3>
                         {teamIssues.length === 0 ? (
                             <div className="py-6 flex items-center justify-center text-center">

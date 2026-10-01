@@ -27,7 +27,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
         fetchCapacity();
     }, [teamId]);
 
-    if (loading) return <div className="animate-pulse bg-[#0a0a0a] rounded-xl h-44 border border-theme-border-primary/10"></div>;
+    if (loading) return <div className="animate-pulse bg-theme-bg-primary rounded-xl h-44 border border-theme-border-primary/10"></div>;
 
     // Prepare chart data
     const chartData = heatmapData.map(item => {
@@ -65,9 +65,9 @@ const TeamCapacityHeatmap = ({ teamId }) => {
     ].filter(d => d.value > 0);
 
     return (
-        <div className="bg-[#0a0a0a] rounded-2xl border border-white/[0.08] overflow-hidden shadow-2xl">
+        <div className="bg-theme-bg-primary rounded-2xl border border-white/[0.08] overflow-hidden shadow-2xl">
             {/* Header with Switcher */}
-            <div className="px-6 py-4 border-b border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-zinc-950 via-zinc-900/60 to-zinc-950">
+            <div className="px-6 py-4 border-b border-theme-border-primary/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-zinc-950 via-zinc-900/60 to-zinc-950">
                 <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
                         <BarChart3 className="w-4 h-4" />
@@ -75,7 +75,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                     <div>
                         <div className="flex items-center gap-2">
                             <h2 className="text-sm font-bold text-theme-text-primary uppercase tracking-wider">Team Capacity & Accountability Ledger</h2>
-                            <span className="text-[10px] bg-theme-bg-overlay text-theme-text-secondary font-semibold px-2 py-0.5 rounded-full border border-white/5">
+                            <span className="text-[10px] bg-theme-bg-overlay text-theme-text-secondary font-semibold px-2 py-0.5 rounded-full border border-theme-border-primary/10">
                                 {teamUtilization}% Team Utilized
                             </span>
                         </div>
@@ -97,7 +97,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                             onClick={() => setViewMode('cards')}
                             className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
                                 viewMode === 'cards' 
-                                    ? 'bg-white text-black shadow-sm font-bold' 
+                                    ? 'bg-theme-text-primary text-theme-bg-primary shadow-sm font-bold' 
                                     : 'text-theme-text-muted hover:text-theme-text-primary'
                             }`}
                         >
@@ -109,7 +109,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                             onClick={() => setViewMode('chart')}
                             className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
                                 viewMode === 'chart' 
-                                    ? 'bg-white text-black shadow-sm font-bold' 
+                                    ? 'bg-theme-text-primary text-theme-bg-primary shadow-sm font-bold' 
                                     : 'text-theme-text-muted hover:text-theme-text-primary'
                             }`}
                         >
@@ -124,7 +124,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
             {viewMode === 'chart' && (
                 <div className="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6 animate-in fade-in duration-200">
                     {/* Bar Chart */}
-                    <div className="lg:col-span-2 bg-theme-bg-primary/40 border border-white/5 rounded-xl p-4">
+                    <div className="lg:col-span-2 bg-theme-bg-primary/40 border border-theme-border-primary/10 rounded-xl p-4">
                         <div className="flex items-center justify-between mb-4">
                             <span className="text-xs font-bold text-theme-text-secondary uppercase tracking-wider flex items-center gap-1.5">
                                 <Clock className="w-3.5 h-3.5 text-indigo-400" /> Committed Hours per Member
@@ -155,7 +155,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                                             if (active && payload && payload.length) {
                                                 const data = payload[0].payload;
                                                 return (
-                                                    <div className="bg-[#121214] border border-theme-border-subtle p-3 rounded-xl shadow-xl text-xs font-sans">
+                                                    <div className="bg-[#121214] border border-theme-border-primary/10 p-3 rounded-xl shadow-xl text-xs font-sans">
                                                         <div className="font-bold text-theme-text-primary mb-1.5">{data.fullName}</div>
                                                         <div className="space-y-1 text-[11px]">
                                                             <div className="flex justify-between gap-4">
@@ -166,7 +166,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                                                             </div>
                                                             <div className="flex justify-between gap-4">
                                                                 <span className="text-theme-text-muted">Active Tasks:</span>
-                                                                <span className="font-semibold text-zinc-200">{data.activeIssues}</span>
+                                                                <span className="font-semibold text-theme-text-secondary">{data.activeIssues}</span>
                                                             </div>
                                                             <div className="flex justify-between gap-4">
                                                                 <span className="text-theme-text-muted">Verified Output:</span>
@@ -193,7 +193,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                     </div>
 
                     {/* Donut Chart: Workload Distribution */}
-                    <div className="bg-theme-bg-primary/40 border border-white/5 rounded-xl p-4 flex flex-col">
+                    <div className="bg-theme-bg-primary/40 border border-theme-border-primary/10 rounded-xl p-4 flex flex-col">
                         <span className="text-xs font-bold text-theme-text-secondary uppercase tracking-wider mb-2 flex items-center gap-1.5">
                             <PieIcon className="w-3.5 h-3.5 text-indigo-400" /> Workload Health
                         </span>
@@ -219,7 +219,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                             </div>
                         </div>
                         {/* Legend */}
-                        <div className="mt-auto space-y-1.5 pt-3 border-t border-white/5 text-[11px]">
+                        <div className="mt-auto space-y-1.5 pt-3 border-t border-theme-border-primary/10 text-[11px]">
                             {distributionData.map((d, i) => (
                                 <div key={i} className="flex items-center justify-between">
                                     <div className="flex items-center gap-2 text-theme-text-muted">
@@ -258,8 +258,8 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                                         isOverloaded 
                                             ? 'bg-amber-500/[0.04] border-amber-500/30 shadow-lg shadow-amber-500/5' 
                                             : isIdle 
-                                            ? 'bg-white/[0.02] border-white/5 opacity-70 hover:opacity-100' 
-                                            : 'bg-zinc-950 border-white/[0.08] hover:border-theme-border-subtle'
+                                            ? 'bg-theme-bg-tertiary border-theme-border-primary/10 opacity-70 hover:opacity-100' 
+                                            : 'bg-theme-bg-secondary border-white/[0.08] hover:border-theme-border-primary/10'
                                     }`}
                                 >
                                     <div className="flex items-center gap-3 mb-4">
@@ -271,7 +271,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                                             )}
                                         </div>
                                         <div className="min-w-0 flex-1">
-                                            <div className="text-sm font-bold text-zinc-200 truncate">{developer.firstName} {developer.lastName}</div>
+                                            <div className="text-sm font-bold text-theme-text-secondary truncate">{developer.firstName} {developer.lastName}</div>
                                             <div className="text-[10px] text-theme-text-disabled flex items-center gap-1.5 mt-0.5">
                                                 <span>{capacity.activeIssueCount} active</span>
                                                 {isOverloaded && (
@@ -303,7 +303,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                                                 style={{ width: `${Math.min(100, capRatio * 100)}%` }}
                                             />
                                         </div>
-                                        <div className="flex justify-between items-center mt-3 pt-3 border-t border-white/5">
+                                        <div className="flex justify-between items-center mt-3 pt-3 border-t border-theme-border-primary/10">
                                             <span className="text-[10px] text-theme-text-disabled flex items-center gap-1">
                                                 <ShieldCheck className="w-3 h-3 text-emerald-400" /> Output
                                             </span>

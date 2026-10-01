@@ -17,7 +17,7 @@ export default function NotificationEmptyState({ filter }) {
     }
 
     return (
-        <div className="py-16 text-center flex flex-col items-center border-t border-white/[0.05]">
+        <div className="py-16 text-center flex flex-col items-center border-t border-theme-border-primary/10">
             <div className="w-12 h-12 rounded-xl bg-theme-border-primary/5 border border-theme-border-primary/10 flex items-center justify-center mb-4">
                 <Inbox size={24} className="text-theme-text-disabled" />
             </div>

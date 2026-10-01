@@ -132,7 +132,7 @@ const AssignIssueDropdown = ({
                     e.stopPropagation(); 
                     openModal(); 
                 }}
-                className={triggerClassName || "text-xs font-semibold text-theme-text-muted hover:text-theme-text-primary flex items-center gap-1.5 transition-colors px-2.5 py-1 rounded-lg hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"}
+                className={triggerClassName || "text-xs font-semibold text-theme-text-muted hover:text-theme-text-primary flex items-center gap-1.5 transition-colors px-2.5 py-1 rounded-lg hover:bg-theme-bg-tertiary border border-transparent hover:border-white/[0.08]"}
             >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>Assign</span>
@@ -160,10 +160,10 @@ const AssignIssueDropdown = ({
                             exit={{ opacity: 0, scale: 0.95, y: 12 }}
                             transition={{ duration: 0.2, ease: "easeOut" }}
                             onClick={(e) => e.stopPropagation()}
-                            className="relative w-full max-w-xl bg-[#0d0d0f] border border-theme-border-subtle rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh] text-left"
+                            className="relative w-full max-w-xl bg-[#0d0d0f] border border-theme-border-primary/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh] text-left"
                         >
                             {/* Modal Header */}
-                            <div className="px-6 py-5 border-b border-theme-border-subtle/80 bg-theme-bg-elevated/40 flex items-start justify-between gap-4">
+                            <div className="px-6 py-5 border-b border-theme-border-primary/10/80 bg-theme-bg-elevated/40 flex items-start justify-between gap-4">
                                 <div className="min-w-0">
                                     <div className="flex items-center gap-2">
                                         <div className="w-7 h-7 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
@@ -174,7 +174,7 @@ const AssignIssueDropdown = ({
                                         </h2>
                                     </div>
                                     <p className="text-xs text-theme-text-muted mt-1 truncate max-w-md">
-                                        <span className="font-semibold text-zinc-200">Issue:</span> {issueTitle}
+                                        <span className="font-semibold text-theme-text-secondary">Issue:</span> {issueTitle}
                                     </p>
                                     {issueAllocatedHours > 0 && (
                                         <div className="flex items-center gap-1.5 mt-2 text-[11px] font-medium text-emerald-400/90 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full w-fit">
@@ -192,7 +192,7 @@ const AssignIssueDropdown = ({
                             </div>
 
                             {/* Search Filter Bar */}
-                            <div className="px-6 py-3 border-b border-theme-border-subtle/60 bg-theme-bg-primary/30">
+                            <div className="px-6 py-3 border-b border-theme-border-primary/10/60 bg-theme-bg-primary/30">
                                 <div className="relative">
                                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-theme-text-disabled" />
                                     <input 
@@ -200,7 +200,7 @@ const AssignIssueDropdown = ({
                                         placeholder="Search developer by name or email..." 
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
-                                        className="w-full pl-9 pr-4 py-2 bg-theme-bg-elevated/80 border border-theme-border-subtle rounded-xl text-xs text-theme-text-primary placeholder:text-theme-text-disabled focus:outline-none focus:border-indigo-500/60 transition-colors"
+                                        className="w-full pl-9 pr-4 py-2 bg-theme-bg-elevated/80 border border-theme-border-primary/10 rounded-xl text-xs text-theme-text-primary placeholder:text-theme-text-disabled focus:outline-none focus:border-indigo-500/60 transition-colors"
                                     />
                                 </div>
                             </div>
@@ -222,7 +222,7 @@ const AssignIssueDropdown = ({
                                         <label className="block text-xs font-semibold text-theme-text-secondary mb-1.5">
                                             New Assignee
                                         </label>
-                                        <div className="flex items-center gap-3 p-3 bg-theme-bg-elevated border border-theme-border-subtle rounded-xl">
+                                        <div className="flex items-center gap-3 p-3 bg-theme-bg-elevated border border-theme-border-primary/10 rounded-xl">
                                             <div className="w-8 h-8 rounded-full bg-theme-bg-overlay flex items-center justify-center overflow-hidden border border-theme-border-primary/10 shrink-0">
                                                 {reassignTarget.photoUrl?.url && reassignTarget.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
                                                     <img src={reassignTarget.photoUrl.url} alt={reassignTarget.firstName} className="w-full h-full object-cover" />
@@ -250,7 +250,7 @@ const AssignIssueDropdown = ({
                                             value={reassignReason}
                                             onChange={(e) => setReassignReason(e.target.value)}
                                             placeholder="Provide reason for reassigning (e.g., developer on leave, capacity balancing)..."
-                                            className="w-full p-3 bg-theme-bg-elevated border border-theme-border-subtle rounded-xl text-xs text-theme-text-primary placeholder:text-theme-text-disabled focus:outline-none focus:border-indigo-500/60 resize-none"
+                                            className="w-full p-3 bg-theme-bg-elevated border border-theme-border-primary/10 rounded-xl text-xs text-theme-text-primary placeholder:text-theme-text-disabled focus:outline-none focus:border-indigo-500/60 resize-none"
                                         />
                                     </div>
 
@@ -315,7 +315,7 @@ const AssignIssueDropdown = ({
                                                             ? "bg-theme-bg-elevated/60 border-indigo-500/40 cursor-default"
                                                             : willOverload
                                                             ? "bg-amber-500/[0.03] border-amber-500/20 hover:border-amber-500/50 hover:bg-amber-500/[0.06]"
-                                                            : "bg-theme-bg-elevated/40 border-theme-border-subtle/80 hover:border-theme-border-subtle hover:bg-theme-bg-elevated"
+                                                            : "bg-theme-bg-elevated/40 border-theme-border-primary/10/80 hover:border-theme-border-primary/10 hover:bg-theme-bg-elevated"
                                                     }`}
                                                 >
                                                     <div className="flex items-center justify-between gap-3">
@@ -364,7 +364,7 @@ const AssignIssueDropdown = ({
                                                                     className={`text-[11px] font-bold px-3 py-1.5 rounded-lg border transition-all ${
                                                                         willOverload 
                                                                             ? "text-amber-400 border-amber-500/30 group-hover:bg-amber-500 group-hover:text-black" 
-                                                                            : "text-theme-text-secondary border-theme-border-subtle group-hover:bg-white group-hover:text-black group-hover:border-white"
+                                                                            : "text-theme-text-secondary border-theme-border-primary/10 group-hover:bg-white group-hover:text-black group-hover:border-white"
                                                                     }`}
                                                                 >
                                                                     {currentAssigneeId ? "Reassign" : "Assign"}
@@ -374,7 +374,7 @@ const AssignIssueDropdown = ({
                                                     </div>
 
                                                     {/* Workload Capacity Progress Bar */}
-                                                    <div className="mt-3 pt-2.5 border-t border-theme-border-subtle/60">
+                                                    <div className="mt-3 pt-2.5 border-t border-theme-border-primary/10/60">
                                                         <div className="flex items-center justify-between text-[10px] mb-1.5">
                                                             <div className="flex items-center gap-1.5 text-theme-text-muted">
                                                                 <span>Current: <strong className="text-theme-text-primary">{currentLoad.toFixed(1)}h</strong> / {ceiling}h</span>
@@ -424,7 +424,7 @@ const AssignIssueDropdown = ({
 
                             {/* Modal Footer */}
                             {!reassignTarget && (
-                                <div className="px-6 py-3.5 border-t border-theme-border-subtle/80 bg-theme-bg-elevated/30 flex items-center justify-between text-[11px] text-theme-text-disabled">
+                                <div className="px-6 py-3.5 border-t border-theme-border-primary/10/80 bg-theme-bg-elevated/30 flex items-center justify-between text-[11px] text-theme-text-disabled">
                                     <div className="flex items-center gap-3">
                                         <span className="flex items-center gap-1.5">
                                             <span className="w-2 h-2 rounded-full bg-emerald-400" /> Safe Capacity

@@ -62,7 +62,7 @@ const PublicProjectPage = () => {
             <div className="min-h-screen bg-theme-bg-primary flex flex-col items-center justify-center text-center px-4">
                 <h1 className="text-4xl font-black text-theme-text-primary mb-4">404</h1>
                 <p className="text-theme-text-muted max-w-md">{error}</p>
-                <Link to="/" className="mt-8 px-6 py-2.5 bg-white text-black font-bold rounded-xl hover:bg-zinc-200 transition-colors">
+                <Link to="/" className="mt-8 px-6 py-2.5 bg-theme-text-primary text-theme-bg-primary font-bold rounded-xl hover:opacity-90 transition-colors">
                     Return Home
                 </Link>
             </div>
@@ -95,7 +95,7 @@ const PublicProjectPage = () => {
                 onClick={() => setActiveTab('dashboard')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 font-bold text-sm whitespace-nowrap ${
                     activeTab === 'dashboard' 
-                    ? 'bg-white text-black shadow-lg shadow-white/10' 
+                    ? 'bg-theme-text-primary text-theme-bg-primary shadow-lg shadow-white/10' 
                     : 'text-theme-text-muted hover:bg-white/[0.05] hover:text-theme-text-primary'
                 }`}
             >
@@ -106,7 +106,7 @@ const PublicProjectPage = () => {
                 onClick={() => setActiveTab('issues')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 font-bold text-sm whitespace-nowrap ${
                     activeTab === 'issues' 
-                    ? 'bg-white text-black shadow-lg shadow-white/10' 
+                    ? 'bg-theme-text-primary text-theme-bg-primary shadow-lg shadow-white/10' 
                     : 'text-theme-text-muted hover:bg-white/[0.05] hover:text-theme-text-primary'
                 }`}
             >
