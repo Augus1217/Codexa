@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Trash2, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
   const [draft, setDraft] = useState({
@@ -112,7 +114,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
                                   }}
                                   className="w-full bg-[#0D0D0E] p-2 text-sm text-zinc-200 focus:outline-none"
                                 />
-                                <select 
+                                <CustomSelect 
                                   id={`timeUnit-${idx}`}
                                   className="bg-zinc-800 text-zinc-300 text-xs px-2 focus:outline-none border-l border-zinc-700"
                                   defaultValue={task.estimatedMinutes && task.estimatedMinutes % 60 === 0 ? "hours" : "minutes"}
@@ -128,12 +130,12 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
                                 >
                                     <option value="hours">Hours</option>
                                     <option value="minutes">Mins</option>
-                                </select>
+                                </CustomSelect>
                               </div>
                             </div>
                             <div className="w-1/3">
                               <label className="text-[10px] text-zinc-500 uppercase tracking-wider mb-1 block">Priority</label>
-                              <select
+                              <CustomSelect
                                 value={task.priority || 'Medium'}
                                 onChange={(e) => handleArrayChange('subtasks', idx, 'priority', e.target.value)}
                                 className="w-full bg-[#0D0D0E] border border-zinc-800 rounded-md p-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600"
@@ -142,7 +144,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
                                 <option value="High">High</option>
                                 <option value="Medium">Medium</option>
                                 <option value="Low">Low</option>
-                              </select>
+                              </CustomSelect>
                             </div>
                         </div>
                     </div>
@@ -207,7 +209,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <label className="text-[10px] text-zinc-500 uppercase tracking-wider mb-1 block">Category</label>
-                        <select
+                        <CustomSelect
                           value={directive.category || 'architecture'}
                           onChange={(e) => handleArrayChange('strategicDirectives', idx, 'category', e.target.value)}
                           className="w-full bg-[#0D0D0E] border border-zinc-800 rounded-md p-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600"
@@ -216,11 +218,11 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
                           <option value="security">Security</option>
                           <option value="performance">Performance</option>
                           <option value="maintainability">Maintainability</option>
-                        </select>
+                        </CustomSelect>
                       </div>
                       <div>
                         <label className="text-[10px] text-zinc-500 uppercase tracking-wider mb-1 block">Priority</label>
-                        <select
+                        <CustomSelect
                           value={directive.priority || 'Medium'}
                           onChange={(e) => handleArrayChange('strategicDirectives', idx, 'priority', e.target.value)}
                           className="w-full bg-[#0D0D0E] border border-zinc-800 rounded-md p-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-600"
@@ -229,7 +231,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
                           <option value="High">High</option>
                           <option value="Medium">Medium</option>
                           <option value="Low">Low</option>
-                        </select>
+                        </CustomSelect>
                       </div>
                     </div>
                   </div>

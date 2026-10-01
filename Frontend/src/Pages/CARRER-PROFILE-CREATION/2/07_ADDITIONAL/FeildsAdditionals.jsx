@@ -12,6 +12,8 @@ import Step from '../Step';
 import Preview from '../Preview';
 import { useDispatch, useSelector } from 'react-redux';
 import { setRes } from '@/utils/resStore';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 
 // ─── reusable field ───────────────────────────────────────────────────────────
@@ -672,7 +674,7 @@ text-sm sm:text-base text-white outline-none
 
                                             {/* Add language */}
                                             <div className="flex items-center w-full justify-between gap-10 ">
-                                                <select
+                                                <CustomSelect
                                                     value={language.status}
                                                     onChange={(e) =>
                                                         handleChange2(index, "status", e.target.value)
@@ -689,7 +691,7 @@ text-sm sm:text-base text-white outline-none
                                                             {status}
                                                         </option>
                                                     ))}
-                                                </select>
+                                                </CustomSelect>
                                             </div>
                                         </div>
                                     ))}

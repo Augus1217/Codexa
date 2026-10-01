@@ -5,6 +5,8 @@ import BASE_URL from '../../auth/baseURL';
 import { setTeamProjects, addProjectToTeam, updateProjectInTeam } from '../../../utils/projectSlice';
 import CreateProjectModal from './CreateProjectModal';
 import { Github } from 'lucide-react';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const pastelCards = [
     { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
@@ -76,7 +78,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
         <div className="space-y-6">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div className="flex gap-2">
-                    <select
+                    <CustomSelect
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
                         className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-zinc-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
@@ -86,8 +88,8 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                         <option value="active">Active</option>
                         <option value="on_hold">On Hold</option>
                         <option value="completed">Completed</option>
-                    </select>
-                    <select
+                    </CustomSelect>
+                    <CustomSelect
                         value={priorityFilter}
                         onChange={(e) => setPriorityFilter(e.target.value)}
                         className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-zinc-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
@@ -97,7 +99,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                         <option value="high">High</option>
                         <option value="medium">Medium</option>
                         <option value="low">Low</option>
-                    </select>
+                    </CustomSelect>
                 </div>
 
                 <button

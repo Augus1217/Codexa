@@ -6,6 +6,8 @@ import { Pencil, Copy, Check, Sparkles, User, Building2, Briefcase, Code2, FileT
 import Toast from "../Pages/CARRER-PROFILE-CREATION/2/Toast";
 import { AnimatePresence } from "framer-motion";
 import { addNewUser } from "@/utils/userSlice";
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 function parseFlatSkills(input) {
     if (!input || typeof input !== "string") return [];
@@ -576,7 +578,7 @@ const EditProfile = () => {
                                         <div className="space-y-1.5">
                                             <label htmlFor="gender" className="text-xs font-semibold text-gray-300 ml-1">Gender Identity</label>
                                             <div className="relative">
-                                                <select
+                                                <CustomSelect
                                                     id="gender"
                                                     className="w-full rounded-2xl bg-black px-4 py-3 text-white text-sm appearance-none cursor-pointer transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
                                                     value={formData.gender}
@@ -586,7 +588,7 @@ const EditProfile = () => {
                                                     <option value="male" className="bg-gray-900 text-white">Male</option>
                                                     <option value="female" className="bg-gray-900 text-white">Female</option>
                                                     <option value="other" className="bg-gray-900 text-white">Other</option>
-                                                </select>
+                                                </CustomSelect>
                                                 <div className="pointer-events-none absolute inset-y-0 right-4 flex items-center px-2 text-gray-400">
                                                     <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" /></svg>
                                                 </div>

@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { X, Sparkles } from "lucide-react";
 import LoadingButton from "./Modal/LoadingButton";
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const BASE_URL = "/api";
 
@@ -203,7 +205,7 @@ const QuickCaptureModal = ({ open, onClose }) => {
                   <label className="text-[9px] uppercase tracking-wider text-zinc-500 font-semibold">
                     Template Type
                   </label>
-                  <select
+                  <CustomSelect
                     value={selectedTemplate}
                     onChange={(e) => setSelectedTemplate(e.target.value)}
                     className="w-full bg-[#121212] border border-zinc-900 rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-zinc-800"
@@ -214,14 +216,14 @@ const QuickCaptureModal = ({ open, onClose }) => {
                     <option value="architecture-decision">Architecture ADR</option>
                     <option value="command">Command Reference</option>
                     <option value="api-reference">API Reference</option>
-                  </select>
+                  </CustomSelect>
                 </div>
 
                 <div className="space-y-1 text-left">
                   <label className="text-[9px] uppercase tracking-wider text-zinc-500 font-semibold">
                     Scope Project
                   </label>
-                  <select
+                  <CustomSelect
                     value={selectedProjectId}
                     onChange={(e) => setSelectedProjectId(e.target.value)}
                     className="w-full bg-[#121212] border border-zinc-900 rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-zinc-800"
@@ -232,7 +234,7 @@ const QuickCaptureModal = ({ open, onClose }) => {
                         {proj.title}
                       </option>
                     ))}
-                  </select>
+                  </CustomSelect>
                 </div>
               </div>
 

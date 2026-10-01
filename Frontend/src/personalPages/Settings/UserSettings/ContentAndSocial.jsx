@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
+import CustomSelect from '@/components/ui/CustomSelect';
+
 const RadioOption = ({ label, desc, selected, setSelected }) => {
     return (
         <div
@@ -94,33 +96,33 @@ const ContentAndSocial = () => {
                         <div>
                             <p className="font-medium">Direct messages from friends</p>
                         </div>
-                        <select className="bg-zinc-800 border border-zinc-700 hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                        <CustomSelect className="bg-zinc-800 border border-zinc-700 hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
                             <option>Show</option>
                             <option>Blur</option>
                             <option>Block</option>
-                        </select>
+                        </CustomSelect>
                     </div>
 
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-zinc-800/70 pb-4">
                         <div>
                             <p className="font-medium">Direct messages from others</p>
                         </div>
-                        <select className="bg-zinc-800 border border-zinc-700 hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                        <CustomSelect className="bg-zinc-800 border border-zinc-700 hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
                             <option>Show</option>
                             <option>Blur</option>
                             <option>Block</option>
-                        </select>
+                        </CustomSelect>
                     </div>
 
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
                             <p className="font-medium">Messages in server channels</p>
                         </div>
-                        <select className="bg-zinc-800 border border-zinc-700 hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                        <CustomSelect className="bg-zinc-800 border border-zinc-700 hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
                             <option>Show</option>
                             <option>Blur</option>
                             <option>Block</option>
-                        </select>
+                        </CustomSelect>
                     </div>
 
                 </div>

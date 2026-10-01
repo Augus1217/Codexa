@@ -22,9 +22,11 @@ import {
     Filter
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import CustomSelect from '@/components/ui/CustomSelect';
 
 // Mock Data Imports
 import { 
+
     currentGoalData, 
     readinessMetrics, 
     gapAnalysis, 
@@ -169,27 +171,27 @@ const OnboardingModal = ({ isOpen, onClose }) => {
                 <div className="space-y-4 text-left">
                     <div>
                         <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-1.5 block">Target Role</label>
-                        <select className="w-full bg-black border border-[#2a2a2a] rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-orange-500">
+                        <CustomSelect className="w-full bg-black border border-[#2a2a2a] rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-orange-500">
                             <option>Backend Engineer</option>
                             <option>Frontend Engineer</option>
                             <option>Full Stack Engineer</option>
-                        </select>
+                        </CustomSelect>
                     </div>
                     <div>
                         <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-1.5 block">Seniority</label>
-                        <select className="w-full bg-black border border-[#2a2a2a] rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-orange-500">
+                        <CustomSelect className="w-full bg-black border border-[#2a2a2a] rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-orange-500">
                             <option>Entry Level</option>
                             <option>Junior</option>
                             <option>Mid Level</option>
-                        </select>
+                        </CustomSelect>
                     </div>
                     <div>
                         <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-1.5 block">Available Time</label>
-                        <select className="w-full bg-black border border-[#2a2a2a] rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-orange-500">
+                        <CustomSelect className="w-full bg-black border border-[#2a2a2a] rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-orange-500">
                             <option>90 min/day</option>
                             <option>2 hours/day</option>
                             <option>Weekends only</option>
-                        </select>
+                        </CustomSelect>
                     </div>
                 </div>
 

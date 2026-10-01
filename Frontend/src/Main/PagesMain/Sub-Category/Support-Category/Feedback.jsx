@@ -6,6 +6,8 @@ import axios from 'axios';
 import BASE_URL from '../../../../Pages/auth/baseURL';
 import SEO from '@/seo/SEO';
 import seoConfig from '@/seo/seoConfig';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
@@ -293,14 +295,14 @@ function Step4({ name, onNameChange, email, onEmailChange, source, onSourceChang
 
             <div className="mb-10">
                 <label className={TW.fieldLabel}>How did you hear about CodeSarthi? <span className="text-white/20 font-normal ml-1">(optional)</span></label>
-                <select
+                <CustomSelect
                     value={source}
                     onChange={e => onSourceChange(e.target.value)}
                     className={`${TW.input} appearance-none cursor-pointer text-white/70`}
                 >
                     <option value="" className="bg-black">Select…</option>
                     {HEAR_OPTIONS.map(o => <option key={o} value={o} className="bg-black">{o}</option>)}
-                </select>
+                </CustomSelect>
             </div>
 
             <div className="flex gap-3">

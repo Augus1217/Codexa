@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Calendar, Video, MessageSquare, Check, Lock, Zap } from "lucide-react";
 import Nav from "./Nav";
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 /* ---------------------------------- */
 /* Button                             */
@@ -76,12 +78,12 @@ function TextArea({ error, className = "", ...props }) {
 
 function Select({ error, className = "", children, ...props }) {
   return (
-    <select
+    <CustomSelect
       {...props}
       className={`${fieldBase} appearance-none cursor-pointer ${error ? "border-red-500" : "border-[#2A2A2A]"} ${className}`}
     >
       {children}
-    </select>
+    </CustomSelect>
   );
 }
 

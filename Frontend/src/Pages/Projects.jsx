@@ -9,6 +9,8 @@ import ProjectDetailPanel from './PROJECT-MANAGER/Projects/ProjectDetailPanel';
 
 import { getVanityProjectUrl } from '../utils/vanityUrls';
 import { Github } from 'lucide-react';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const pastelCards = [
     { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
@@ -380,7 +382,7 @@ const Projects = () => {
 
                         {/* Filter Dropdowns */}
                         <div className="flex flex-wrap sm:flex-nowrap gap-2.5 items-center">
-                            <select
+                            <CustomSelect
                                 value={selectedTeamFilter}
                                 onChange={(e) => setSelectedTeamFilter(e.target.value)}
                                 aria-label="Filter by Team"
@@ -390,9 +392,9 @@ const Projects = () => {
                                 {teams.map(t => (
                                     <option key={t._id} value={t._id}>{t.name}</option>
                                 ))}
-                            </select>
+                            </CustomSelect>
 
-                            <select
+                            <CustomSelect
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value)}
                                 aria-label="Filter by Status"
@@ -403,9 +405,9 @@ const Projects = () => {
                                 <option value="active">Active</option>
                                 <option value="on_hold">On Hold</option>
                                 <option value="completed">Completed</option>
-                            </select>
+                            </CustomSelect>
 
-                            <select
+                            <CustomSelect
                                 value={priorityFilter}
                                 onChange={(e) => setPriorityFilter(e.target.value)}
                                 aria-label="Filter by Priority"
@@ -416,7 +418,7 @@ const Projects = () => {
                                 <option value="high">High</option>
                                 <option value="medium">Medium</option>
                                 <option value="low">Low</option>
-                            </select>
+                            </CustomSelect>
 
                             {isFiltered && (
                                 <button

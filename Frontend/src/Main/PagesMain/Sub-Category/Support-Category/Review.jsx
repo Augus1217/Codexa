@@ -6,6 +6,8 @@ import axios from 'axios';
 import BASE_URL from '../../../../Pages/auth/baseURL';
 import SEO from '@/seo/SEO';
 import seoConfig from '@/seo/seoConfig';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
@@ -140,17 +142,17 @@ function Step1({ data, onChange, role, onRole, onNext }) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
                 <div>
                     <label className={TW.fieldLabel}>Experience level <span className="text-white/20 font-normal ml-1">(optional)</span></label>
-                    <select className={`${TW.input} appearance-none cursor-pointer text-white/70`} value={expLevel} onChange={e => onChange('expLevel', e.target.value)}>
+                    <CustomSelect className={`${TW.input} appearance-none cursor-pointer text-white/70`} value={expLevel} onChange={e => onChange('expLevel', e.target.value)}>
                         <option value="" className="bg-black">Select…</option>
                         {EXP_LEVELS.map(o => <option key={o} className="bg-black">{o}</option>)}
-                    </select>
+                    </CustomSelect>
                 </div>
                 <div>
                     <label className={TW.fieldLabel}>Time using CodeSarthi <span className="text-white/20 font-normal ml-1">(optional)</span></label>
-                    <select className={`${TW.input} appearance-none cursor-pointer text-white/70`} value={duration} onChange={e => onChange('duration', e.target.value)}>
+                    <CustomSelect className={`${TW.input} appearance-none cursor-pointer text-white/70`} value={duration} onChange={e => onChange('duration', e.target.value)}>
                         <option value="" className="bg-black">Select…</option>
                         {DURATION_OPTIONS.map(o => <option key={o} className="bg-black">{o}</option>)}
-                    </select>
+                    </CustomSelect>
                 </div>
             </div>
 
@@ -290,10 +292,10 @@ function Step3({ data, onChange, tags, onToggleTag, onBack, onNext }) {
 
             <div className="mb-10">
                 <label className={TW.fieldLabel}>Would you replace your current tools with CodeSarthi?</label>
-                <select className={`${TW.input} appearance-none cursor-pointer text-white/70`} value={replace} onChange={e => onChange('replace', e.target.value)}>
+                <CustomSelect className={`${TW.input} appearance-none cursor-pointer text-white/70`} value={replace} onChange={e => onChange('replace', e.target.value)}>
                     <option value="" className="bg-black">Select…</option>
                     {REPLACE_OPTIONS.map(o => <option key={o} className="bg-black">{o}</option>)}
-                </select>
+                </CustomSelect>
             </div>
 
             <div className="flex gap-3">
@@ -343,10 +345,10 @@ function Step4({ data, onChange, publishAllowed, onTogglePublish, onBack, onSubm
 
             <div className="mb-6">
                 <label className={TW.fieldLabel}>How did you discover CodeSarthi? <span className="text-white/20 font-normal ml-1">(optional)</span></label>
-                <select className={`${TW.input} appearance-none cursor-pointer text-white/70`} value={discover} onChange={e => onChange('discover', e.target.value)}>
+                <CustomSelect className={`${TW.input} appearance-none cursor-pointer text-white/70`} value={discover} onChange={e => onChange('discover', e.target.value)}>
                     <option value="" className="bg-black">Select…</option>
                     {DISCOVER_OPTIONS.map(o => <option key={o} className="bg-black">{o}</option>)}
-                </select>
+                </CustomSelect>
             </div>
 
             <div className="mb-10">

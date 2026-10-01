@@ -2,6 +2,8 @@ import React, { useState, useRef } from 'react';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import { X, Image as ImageIcon, CheckCircle, BarChart2, Plus, Trash2, ShieldAlert } from 'lucide-react';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const AnnouncementComposer = ({ isOpen, onClose, teamWorkspace, onSuccess }) => {
   const [type, setType] = useState('ANNOUNCEMENT'); // 'ANNOUNCEMENT' or 'POLL'
@@ -152,7 +154,7 @@ const AnnouncementComposer = ({ isOpen, onClose, teamWorkspace, onSuccess }) => 
               {scope === 'PROJECT' && (
                 <div>
                   <label className="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-2">Select Project</label>
-                  <select 
+                  <CustomSelect 
                     value={projectId} 
                     onChange={(e) => setProjectId(e.target.value)}
                     className="w-full bg-[#121212] border border-white/5 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 transition-colors"
@@ -161,7 +163,7 @@ const AnnouncementComposer = ({ isOpen, onClose, teamWorkspace, onSuccess }) => 
                     {teamWorkspace?.projects?.map(p => (
                       <option key={p._id} value={p._id}>{p.title}</option>
                     ))}
-                  </select>
+                  </CustomSelect>
                 </div>
               )}
             </div>

@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSuccess, initialName = '' }) => {
     const [title, setTitle] = useState(initialName);
@@ -201,7 +203,7 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                     {!teamId && (
                                         <div>
                                             <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Target Team *</label>
-                                            <select
+                                            <CustomSelect
                                                 value={selectedTeamId}
                                                 onChange={(e) => setSelectedTeamId(e.target.value)}
                                                 className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/[0.2] transition-all"
@@ -213,7 +215,7 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                                         {t.name} ({t.myRole ? t.myRole.toUpperCase() : 'MEMBER'})
                                                     </option>
                                                 ))}
-                                            </select>
+                                            </CustomSelect>
                                         </div>
                                     )}
 
@@ -245,7 +247,7 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                     <div className="flex gap-4">
                                         <div className="flex-1">
                                             <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Status</label>
-                                            <select
+                                            <CustomSelect
                                                 value={status}
                                                 onChange={(e) => setStatus(e.target.value)}
                                                 className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/[0.2] transition-all"
@@ -254,11 +256,11 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                                 <option value="active">Active</option>
                                                 <option value="on_hold">On Hold</option>
                                                 <option value="completed">Completed</option>
-                                            </select>
+                                            </CustomSelect>
                                         </div>
                                         <div className="flex-1">
                                             <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Priority</label>
-                                            <select
+                                            <CustomSelect
                                                 value={priority}
                                                 onChange={(e) => setPriority(e.target.value)}
                                                 className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/[0.2] transition-all"
@@ -267,7 +269,7 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                                 <option value="medium">Medium</option>
                                                 <option value="high">High</option>
                                                 <option value="urgent">Urgent</option>
-                                            </select>
+                                            </CustomSelect>
                                         </div>
                                     </div>
 

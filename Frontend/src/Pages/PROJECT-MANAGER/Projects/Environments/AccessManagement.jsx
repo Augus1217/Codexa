@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import BASE_URL from '../../../auth/baseURL';
 import { Shield, Plus, X, User as UserIcon } from 'lucide-react';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const AccessManagement = ({ environment, teamId, projectId }) => {
     const [accessList, setAccessList] = useState([]);
@@ -35,7 +37,10 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
             ]);
 
             if (accessRes.data.success) setAccessList(accessRes.data.access);
-            if (membersRes.data.success) setAvailableMembers(membersRes.data.members);
+            if (membersRes.data.success) {
+                // Filter out the leader from the available members dropdown
+                setAvailableMembers(membersRes.data.members.filter(m => m.role !== 'leader'));
+            }
         } catch (err) {
             console.error('Failed to load access data', err);
         } finally {
@@ -99,17 +104,17 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
         <div className="space-y-8">
             <div className="bg-[#0a0a0a] border border-white/[0.05] rounded-3xl p-6 shadow-2xl">
                 <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-                    <Shield className="w-5 h-5 text-emerald-400" /> Grant New Access
+                    <Shield className="w-5 h-5 text-zinc-300" /> Grant New Access
                 </h3>
                 
                 <form onSubmit={handleGrantAccess} className="space-y-6">
                     <div className="space-y-3">
                         <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Select Team Member</label>
-                        <select
+                        <CustomSelect
                             value={newGrantUserId}
                             onChange={(e) => setNewGrantUserId(e.target.value)}
                             required
-                            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 appearance-none"
+                            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 appearance-none"
                         >
                             <option value="" disabled className="bg-[#0a0a0a]">-- Select Member --</option>
                             {availableMembers.map(m => (
@@ -117,7 +122,7 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
                                     {m.firstName} {m.lastName} ({m.gmail}) - {m.role}
                                 </option>
                             ))}
-                        </select>
+                        </CustomSelect>
                     </div>
 
                     <div className="space-y-3">
@@ -128,8 +133,8 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
                                     key={perm.id} 
                                     className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                                         newGrantPermissions.includes(perm.id) 
-                                            ? 'bg-emerald-500/10 border-emerald-500/30' 
-                                            : 'bg-white/5 border-white/5 hover:bg-white/10'
+                                            ? 'bg-white/10 border-white/30 text-white' 
+                                            : 'bg-white/5 border-white/5 hover:bg-white/10 text-zinc-400'
                                     }`}
                                 >
                                     <input 
@@ -139,7 +144,7 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
                                         onChange={() => togglePermissionForNewGrant(perm.id)}
                                     />
                                     <div className={`w-4 h-4 rounded flex items-center justify-center ${
-                                        newGrantPermissions.includes(perm.id) ? 'bg-emerald-500' : 'bg-white/20'
+                                        newGrantPermissions.includes(perm.id) ? 'bg-white' : 'bg-white/20'
                                     }`}>
                                         {newGrantPermissions.includes(perm.id) && <X className="w-3 h-3 text-black rotate-45" />}
                                     </div>
@@ -152,7 +157,7 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
                     <button 
                         type="submit"
                         disabled={isGranting || !newGrantUserId}
-                        className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl font-bold transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)] disabled:opacity-50"
+                        className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 bg-white hover:bg-zinc-200 text-black rounded-xl font-bold transition-all disabled:opacity-50"
                     >
                         <Plus className="w-4 h-4" /> Grant Access
                     </button>
@@ -178,8 +183,8 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
                                 <tr key={grant._id} className="hover:bg-white/[0.02] transition-colors">
                                     <td className="px-6 py-4">
                                         <div className="flex items-center gap-3">
-                                            {grant.userId?.photoUrl ? (
-                                                <img src={grant.userId.photoUrl} alt="" className="w-10 h-10 rounded-full border border-white/10" />
+                                            {grant.userId?.photoUrl?.url ? (
+                                                <img src={grant.userId.photoUrl.url} alt="" className="w-10 h-10 rounded-full border border-white/10" />
                                             ) : (
                                                 <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
                                                     <UserIcon className="w-5 h-5 text-zinc-400" />
@@ -201,12 +206,16 @@ const AccessManagement = ({ environment, teamId, projectId }) => {
                                         </div>
                                     </td>
                                     <td className="px-6 py-4 text-right">
-                                        <button 
-                                            onClick={() => handleRevoke(grant._id)}
-                                            className="text-xs font-bold text-rose-400 hover:text-rose-300 transition-colors px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20"
-                                        >
-                                            Revoke
-                                        </button>
+                                        {grant.userId?.role !== 'leader' ? (
+                                            <button 
+                                                onClick={() => handleRevoke(grant._id)}
+                                                className="text-xs font-bold text-rose-400 hover:text-rose-300 transition-colors px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20"
+                                            >
+                                                Revoke
+                                            </button>
+                                        ) : (
+                                            <span className="text-xs font-bold text-zinc-500 bg-zinc-500/10 px-3 py-1.5 rounded-lg">Implicit Access</span>
+                                        )}
                                     </td>
                                 </tr>
                             ))

@@ -3,6 +3,8 @@ import axios from 'axios';
 import BASE_URL from '../../Pages/auth/baseURL';
 import AlertModal from '../PROJECT-MANAGER/AlertModal';
 import DeleteConfirmModal from '../PROJECT-MANAGER/DeleteConfirmModal';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, onScheduleAdded, onScheduleUpdated, onScheduleDeleted }) => {
 
@@ -111,7 +113,7 @@ const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, on
                     {/* Goal Selection */}
                     <div>
                         <label className="block text-sm font-medium text-gray-400 mb-1.5">Linked Goal *</label>
-                        <select
+                        <CustomSelect
                             required
                             disabled={!!scheduleToEdit} // Usually don't change goal after scheduling
                             value={formData.goal}
@@ -122,7 +124,7 @@ const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, on
                             {goals.map(g => (
                                 <option key={g._id} value={g._id}>{g.name}</option>
                             ))}
-                        </select>
+                        </CustomSelect>
                     </div>
 
                     {/* Title */}

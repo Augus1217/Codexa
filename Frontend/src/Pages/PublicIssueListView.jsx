@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import PublicIssueDetailPanel from './PublicIssueDetailPanel';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const getDeadlineSlang = (deadline, status) => {
     if (!deadline) return { text: "No rush... for now 👀", color: "text-zinc-500 bg-zinc-500/10 border-zinc-500/20" };
@@ -100,7 +102,7 @@ const PublicIssueListView = ({ allIssues = [] }) => {
         <div className="space-y-6 mt-8">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div className="flex flex-wrap gap-2">
-                    <select
+                    <CustomSelect
                         value={typeFilter}
                         onChange={(e) => setTypeFilter(e.target.value)}
                         className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-zinc-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
@@ -109,8 +111,8 @@ const PublicIssueListView = ({ allIssues = [] }) => {
                         <option value="issue">Issue</option>
                         <option value="feature">Feature</option>
                         <option value="problem">Problem</option>
-                    </select>
-                    <select
+                    </CustomSelect>
+                    <CustomSelect
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
                         className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-zinc-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
@@ -119,8 +121,8 @@ const PublicIssueListView = ({ allIssues = [] }) => {
                         <option value="open">Open</option>
                         <option value="in_progress">In Progress</option>
                         <option value="done">Done</option>
-                    </select>
-                    <select
+                    </CustomSelect>
+                    <CustomSelect
                         value={priorityFilter}
                         onChange={(e) => setPriorityFilter(e.target.value)}
                         className="bg-[#0a0a0a] border border-white/[0.06] text-sm font-semibold text-zinc-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
@@ -130,7 +132,7 @@ const PublicIssueListView = ({ allIssues = [] }) => {
                         <option value="high">High</option>
                         <option value="medium">Medium</option>
                         <option value="low">Low</option>
-                    </select>
+                    </CustomSelect>
                 </div>
             </div>
 

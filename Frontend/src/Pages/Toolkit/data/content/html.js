@@ -1,3 +1,4 @@
+import CustomSelect from '@/components/ui/CustomSelect';
 export default {
   "categories": [
     {
@@ -1711,7 +1712,7 @@ export default {
         },
         {
           "heading": "Inline Elements",
-          "description": "An inline element is the opposite of the block-level element. It does not start on a new line and takes up only the necessary width ie., it only occupies the space bounded by the tags defining the HTML element, instead of breaking the flow of the content.\n\nCommon inline elements:\n<br>, <button>, <time>, <tt>, <var>, <a>, <abbr>, <acronym>, <b>, <cite>, <code>, <dfn>, <em>, <i>, <output>, <q>, <samp>, <script>, <select>, <small>, <span>, <strong>, <sub>, <sup>, <textarea>, <bdo>, <big>, <img>, <input>, <kbd>, <label>, <map>, <object>"
+          "description": "An inline element is the opposite of the block-level element. It does not start on a new line and takes up only the necessary width ie., it only occupies the space bounded by the tags defining the HTML element, instead of breaking the flow of the content.\n\nCommon inline elements:\n<br>, <button>, <time>, <tt>, <var>, <a>, <abbr>, <acronym>, <b>, <cite>, <code>, <dfn>, <em>, <i>, <output>, <q>, <samp>, <script>, <CustomSelect>, <small>, <span>, <strong>, <sub>, <sup>, <textarea>, <bdo>, <big>, <img>, <input>, <kbd>, <label>, <map>, <object>"
         },
         {
           "heading": "span element",
@@ -4170,7 +4171,7 @@ export default {
                 "It defines a clickable button to control other elements or execute a functionality."
               ],
               [
-                "<select>",
+                "<CustomSelect>",
                 "It is used to create a drop-down list."
               ],
               [

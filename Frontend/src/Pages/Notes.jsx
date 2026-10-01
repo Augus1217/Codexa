@@ -54,6 +54,8 @@ import ConfirmModal from "../components/Modal/ConfirmModal";
 import InputModal from "../components/Modal/InputModal";
 import FeedbackToast from "../components/Modal/FeedbackToast";
 import LoadingButton from "../components/Modal/LoadingButton";
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 // --- CUSTOM AUTORESIZE TEXTAREA ---
 const AutoResizeTextarea = ({
@@ -1603,7 +1605,7 @@ const Notes = () => {
           <div className="flex items-center justify-between text-xs text-zinc-500">
             <span>Sort by</span>
             <div className="flex items-center gap-1">
-              <select
+              <CustomSelect
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 className="bg-transparent text-zinc-400 hover:text-white focus:outline-none cursor-pointer"
@@ -1611,7 +1613,7 @@ const Notes = () => {
                 <option value="updatedAt">Updated Time</option>
                 <option value="createdAt">Created Time</option>
                 <option value="title">Alphabetical</option>
-              </select>
+              </CustomSelect>
             </div>
           </div>
         </div>
@@ -1780,7 +1782,7 @@ const Notes = () => {
                                 Delete
                               </button>
                               
-                              <select
+                              <CustomSelect
                                 value={note.projectId || ""}
                                 onClick={(e) => e.stopPropagation()}
                                 onChange={async (e) => {
@@ -1802,9 +1804,9 @@ const Notes = () => {
                                 {projects.map(p => (
                                   <option key={p._id} value={p._id}>{p.title}</option>
                                 ))}
-                              </select>
+                              </CustomSelect>
 
-                              <select
+                              <CustomSelect
                                 value={note.folderId || ""}
                                 onClick={(e) => e.stopPropagation()}
                                 onChange={async (e) => {
@@ -1826,7 +1828,7 @@ const Notes = () => {
                                 {folders.map(f => (
                                   <option key={f._id} value={f._id}>{f.name}</option>
                                 ))}
-                              </select>
+                              </CustomSelect>
                             </>
                           )}
                         </div>
@@ -1906,7 +1908,7 @@ const Notes = () => {
                 {/* Note Type Selector */}
                 <div className="flex items-center gap-1">
                   <span className="text-zinc-500">Type:</span>
-                  <select
+                  <CustomSelect
                     value={noteType}
                     onChange={(e) => handleNoteUpdate("noteType", e.target.value)}
                     className="bg-transparent text-zinc-300 font-semibold focus:outline-none border-b border-transparent hover:border-zinc-700 cursor-pointer"
@@ -1920,7 +1922,7 @@ const Notes = () => {
                     <option value="command">Command Reference</option>
                     <option value="api-reference">API Reference</option>
                     <option value="interview">Interview Concept</option>
-                  </select>
+                  </CustomSelect>
                 </div>
               </div>
 
@@ -2041,7 +2043,7 @@ const Notes = () => {
                 <div className="flex items-center gap-1.5">
                   <Folder size={13} className="text-zinc-600" />
                   <span>Project:</span>
-                  <select
+                  <CustomSelect
                     value={selectedProject}
                     onChange={(e) => handleNoteUpdate("projectId", e.target.value)}
                     className="bg-transparent text-zinc-300 focus:outline-none cursor-pointer"
@@ -2052,14 +2054,14 @@ const Notes = () => {
                         {p.title} ({p.teamName})
                       </option>
                     ))}
-                  </select>
+                  </CustomSelect>
                 </div>
 
                 {/* Goal Selector */}
                 <div className="flex items-center gap-1.5">
                   <CheckSquare size={13} className="text-zinc-600" />
                   <span>Goal:</span>
-                  <select
+                  <CustomSelect
                     value={selectedGoal}
                     onChange={(e) => handleNoteUpdate("goalId", e.target.value)}
                     className="bg-transparent text-zinc-300 focus:outline-none cursor-pointer"
@@ -2070,14 +2072,14 @@ const Notes = () => {
                         {g.name}
                       </option>
                     ))}
-                  </select>
+                  </CustomSelect>
                 </div>
 
                 {/* Folder Selector */}
                 <div className="flex items-center gap-1.5">
                   <Folder size={13} className="text-zinc-600" />
                   <span>Folder:</span>
-                  <select
+                  <CustomSelect
                     value={selectedFolder}
                     onChange={(e) => handleNoteUpdate("folderId", e.target.value)}
                     className="bg-transparent text-zinc-300 focus:outline-none cursor-pointer"
@@ -2088,7 +2090,7 @@ const Notes = () => {
                         {f.name}
                       </option>
                     ))}
-                  </select>
+                  </CustomSelect>
                 </div>
 
                 {/* Linked Issue Display */}
@@ -2251,7 +2253,7 @@ const Notes = () => {
                               {block.content && !activeNote.isDeleted && (
                                 <div className="absolute top-2 right-2 opacity-0 group-hover/image:opacity-100 transition duration-150 flex items-center gap-1.5 bg-black/80 backdrop-blur border border-zinc-800/80 rounded-md p-1">
                                   {/* Resize options */}
-                                  <select
+                                  <CustomSelect
                                     value={block.properties?.width || "100%"}
                                     onChange={(e) => {
                                       updateBlockProperties(block.id, { width: e.target.value });
@@ -2262,7 +2264,7 @@ const Notes = () => {
                                     <option value="50%">Medium</option>
                                     <option value="75%">Large</option>
                                     <option value="100%">Full Width</option>
-                                  </select>
+                                  </CustomSelect>
 
                                   <div className="h-3 w-px bg-zinc-800"></div>
 
@@ -2437,7 +2439,7 @@ const Notes = () => {
                             <div className="px-4 py-2 border-b border-zinc-900 bg-[#080808] flex items-center justify-between text-xs text-zinc-500">
                               <div className="flex items-center gap-3">
                                 <Terminal size={14} className="text-zinc-400" />
-                                <select
+                                <CustomSelect
                                   value={block.properties?.language || "javascript"}
                                   onChange={(e) => {
                                     if (activeNote.isDeleted) return;
@@ -2457,7 +2459,7 @@ const Notes = () => {
                                   <option value="css">CSS</option>
                                   <option value="json">JSON</option>
                                   <option value="shell">Shell/Bash</option>
-                                </select>
+                                </CustomSelect>
                               </div>
 
                               <div className="flex items-center gap-3">
@@ -2771,7 +2773,7 @@ const Notes = () => {
 
                 <div className="space-y-1">
                   <label className="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Select Project</label>
-                  <select
+                  <CustomSelect
                     value={issueProjectId}
                     onChange={(e) => setIssueProjectId(e.target.value)}
                     className="w-full bg-[#121212] border border-zinc-900 rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none"
@@ -2780,7 +2782,7 @@ const Notes = () => {
                     {projects.map(p => (
                       <option key={p._id} value={p._id}>{p.title}</option>
                     ))}
-                  </select>
+                  </CustomSelect>
                 </div>
 
                 <div className="space-y-1">
@@ -2840,7 +2842,7 @@ const Notes = () => {
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <label className="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Select Chat Discussion</label>
-                    <select
+                    <CustomSelect
                       value={selectedChatId}
                       onChange={(e) => setSelectedChatId(e.target.value)}
                       className="w-full bg-[#121212] border border-zinc-900 rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none"
@@ -2856,19 +2858,19 @@ const Notes = () => {
                           </option>
                         ))
                       )}
-                    </select>
+                    </CustomSelect>
                   </div>
 
                   <div className="space-y-1">
                     <label className="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Share Format</label>
-                    <select
+                    <CustomSelect
                       value={postFormat}
                       onChange={(e) => handlePostFormatChange(e.target.value)}
                       className="w-full bg-[#121212] border border-zinc-900 rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none"
                     >
                       <option value="full">Full Note Text</option>
                       <option value="summary">AI-generated Shastra Summary</option>
-                    </select>
+                    </CustomSelect>
                   </div>
                 </div>
 

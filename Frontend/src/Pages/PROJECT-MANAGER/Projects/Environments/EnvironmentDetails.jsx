@@ -1,27 +1,63 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronDown } from 'lucide-react';
+import { ChevronLeft, ChevronDown, Trash2, AlertTriangle, Settings } from 'lucide-react';
+import axios from 'axios';
+import BASE_URL from '../../../auth/baseURL';
 import VariablesSection from './VariablesSection';
 import FilesSection from './FilesSection';
 import GroupsSection from './GroupsSection';
 import AccessManagement from './AccessManagement';
 
-const EnvironmentDetails = ({ environment, environments = [], setSelectedEnvironment, teamId, projectId, myRole }) => {
+const EnvironmentDetails = ({ environment, environments = [], setSelectedEnvironment, teamId, projectId, myRole, onEnvironmentDeleted }) => {
     const hasWriteAccess = environment.userPermissions?.includes('ENV_WRITE');
     const hasManageAccess = environment.userPermissions?.includes('ENV_MANAGE_ACCESS');
     const hasRevealAccess = environment.userPermissions?.includes('ENV_REVEAL');
     const hasDeleteAccess = environment.userPermissions?.includes('ENV_DELETE');
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+    const [isDeleting, setIsDeleting] = useState(false);
+    const [deleteConfirmation, setDeleteConfirmation] = useState('');
+
+    const handleDeleteEnvironment = async () => {
+        try {
+            setIsDeleting(true);
+            const endpoint = teamId
+                ? `${BASE_URL}/api/projects/${projectId}/environments/${environment._id}`
+                : `${BASE_URL}/api/personal-projects/${projectId}/environments/${environment._id}`;
+
+            const response = await axios.delete(endpoint, {
+                withCredentials: true
+            });
+
+            if (response.data.success) {
+                setIsDeleteModalOpen(false);
+                if (onEnvironmentDeleted) {
+                    onEnvironmentDeleted(environment._id);
+                }
+            }
+        } catch (err) {
+            alert(err.response?.data?.message || 'Failed to delete environment');
+        } finally {
+            setIsDeleting(false);
+        }
+    };
+
+    const scrollToSettings = () => {
+        const el = document.getElementById('environment-settings');
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    };
 
     return (
-        <div className="p-6 md:p-10 space-y-8 max-w-5xl mx-auto min-h-screen font-sans text-white bg-[#0e0e0e]">
+        <div className="p-6 md:p-10 space-y-8 mx-auto min-h-screen font-sans text-white bg-transparent">
             {/* Header with Switcher */}
             <div className="flex items-center gap-4 border-b border-white/[0.05] pb-6 relative">
                 <h1 className="text-2xl font-semibold tracking-tight text-[#f1f1f1]">Environment</h1>
-                
+
                 {environments.length > 0 && (
                     <div className="relative">
-                        <button 
+                        <button
                             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                             className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium bg-white/5 border border-white/10 rounded hover:bg-white/10 transition-colors"
                         >
@@ -31,7 +67,7 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
 
                         <AnimatePresence>
                             {isDropdownOpen && (
-                                <motion.div 
+                                <motion.div
                                     initial={{ opacity: 0, y: -5 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: -5 }}
@@ -54,10 +90,25 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
                         </AnimatePresence>
                     </div>
                 )}
+
+                <div className="ml-auto">
+                    {(myRole === 'leader' || myRole === 'admin' || hasDeleteAccess) && (
+                        <button
+                            onClick={() => {
+                                setDeleteConfirmation('');
+                                setIsDeleteModalOpen(true);
+                            }}
+                            title="Delete Environment"
+                            className="p-2 text-white/70 hover:text-red-500 bg-black  rounded-xl transition-colors flex items-center justify-center hover:bg-black"
+                        >
+                            <Trash2 className="w-5 h-5" />
+                        </button>
+                    )}
+                </div>
             </div>
 
             <div className="space-y-8 pb-20">
-                <VariablesSection 
+                <VariablesSection
                     environment={environment}
                     teamId={teamId}
                     projectId={projectId}
@@ -65,8 +116,8 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
                     hasRevealAccess={hasRevealAccess}
                     hasDeleteAccess={hasDeleteAccess}
                 />
-                
-                <FilesSection 
+
+                <FilesSection
                     environment={environment}
                     teamId={teamId}
                     projectId={projectId}
@@ -74,25 +125,71 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
                     hasRevealAccess={hasRevealAccess}
                     hasDeleteAccess={hasDeleteAccess}
                 />
-                
-                <GroupsSection 
+
+                <GroupsSection
                     environment={environment}
                     teamId={teamId}
                     projectId={projectId}
                     hasWriteAccess={hasWriteAccess}
                 />
             </div>
-            
-            {hasManageAccess && (
-                <div className="border-t border-white/[0.05] pt-10">
-                    <h2 className="text-xl font-semibold mb-6 text-[#f1f1f1]">Access Management</h2>
-                    <AccessManagement 
-                        environment={environment}
-                        teamId={teamId}
-                        projectId={projectId}
-                    />
-                </div>
-            )}
+
+            {/* Delete Confirmation Modal */}
+            <AnimatePresence>
+                {isDeleteModalOpen && (
+                    <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/60 backdrop-blur-sm">
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.95 }}
+                            className="bg-[#111111] border border-red-500/20 rounded-2xl p-6 w-full max-w-md shadow-2xl relative"
+                        >
+                            <div className="flex items-center gap-3 text-red-500 mb-4">
+                                <AlertTriangle className="w-6 h-6" />
+                                <h2 className="text-xl font-bold">Delete Environment</h2>
+                            </div>
+                            <p className="text-zinc-300 mb-4">
+                                This action cannot be undone. This will permanently delete the <span className="font-semibold text-white">{environment.name}</span> environment and all associated variables and secrets.
+                            </p>
+                            <div className="mb-6">
+                                <label className="block text-sm font-medium text-zinc-400 mb-2">
+                                    Please type <span className="font-bold text-red-400">{environment.name}</span> to confirm.
+                                </label>
+                                <input
+                                    type="text"
+                                    value={deleteConfirmation}
+                                    onChange={(e) => setDeleteConfirmation(e.target.value)}
+                                    className="w-full bg-[#0a0a0a] border border-white/10 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-red-500 transition-colors"
+                                    placeholder={environment.name}
+                                />
+                            </div>
+                            <div className="flex gap-3">
+                                <button
+                                    onClick={() => setIsDeleteModalOpen(false)}
+                                    className="flex-1 px-4 py-2.5 rounded-lg font-medium border border-white/10 text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
+                                    disabled={isDeleting}
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    onClick={handleDeleteEnvironment}
+                                    disabled={isDeleting || deleteConfirmation !== environment.name}
+                                    className="flex-1 px-4 py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-lg font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                                >
+                                    {isDeleting ? (
+                                        <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                    ) : (
+                                        <>
+                                            <Trash2 className="w-4 h-4" />
+                                            Delete
+                                        </>
+                                    )}
+                                </button>
+                            </div>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
         </div>
     );
 };

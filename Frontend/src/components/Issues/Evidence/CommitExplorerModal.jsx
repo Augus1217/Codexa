@@ -4,6 +4,8 @@ import BASE_URL from '../../../Pages/auth/baseURL';
 import CommitReviewModal from './CommitReviewModal';
 import CommitDiffDrawer from './CommitDiffDrawer';
 import { GitCommit, Search, X, Check, FileDiff } from 'lucide-react';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const CommitExplorerModal = ({ isOpen, onClose, issueId, projectId, contractVersion, onSubmissionComplete }) => {
     const [commits, setCommits] = useState([]);
@@ -123,14 +125,14 @@ const CommitExplorerModal = ({ isOpen, onClose, issueId, projectId, contractVers
                             className="w-full bg-[#0a0a0a] border border-white/[0.06] rounded-xl pl-9 pr-4 py-2 text-sm text-white focus:outline-none focus:border-white/[0.2] transition-colors"
                         />
                     </div>
-                    <select 
+                    <CustomSelect 
                         value={author}
                         onChange={(e) => setAuthor(e.target.value)}
                         className="bg-[#0a0a0a] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-zinc-300 focus:outline-none focus:border-white/[0.2]"
                     >
                         <option value="All">All Authors</option>
                         <option value="Me">Me</option>
-                    </select>
+                    </CustomSelect>
                 </div>
 
                 {/* Commit List */}

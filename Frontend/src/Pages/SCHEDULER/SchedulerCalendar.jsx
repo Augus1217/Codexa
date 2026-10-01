@@ -4,6 +4,8 @@ import ScheduleModal from './ScheduleModal';
 import axios from 'axios';
 import BASE_URL from '../../Pages/auth/baseURL';
 import { Camera } from 'lucide-react';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const SchedulerCalendar = ({ 
     schedules = [], 
@@ -887,7 +889,7 @@ const SchedulerCalendar = ({
                             <div className="grid grid-cols-2 gap-2">
                                 <div className="space-y-1">
                                     <label className="text-[10px] text-zinc-400 font-mono uppercase">Priority</label>
-                                    <select
+                                    <CustomSelect
                                         value={quickPriority}
                                         onChange={(e) => setQuickPriority(e.target.value)}
                                         className="w-full bg-[#121215] border border-white/15 text-zinc-200 text-xs rounded-xl px-2.5 py-2 focus:outline-none focus:border-white/40"
@@ -896,11 +898,11 @@ const SchedulerCalendar = ({
                                         <option value="Medium">Medium</option>
                                         <option value="High">High</option>
                                         <option value="Urgent">Urgent</option>
-                                    </select>
+                                    </CustomSelect>
                                 </div>
                                 <div className="space-y-1">
                                     <label className="text-[10px] text-zinc-400 font-mono uppercase">Recurrence</label>
-                                    <select
+                                    <CustomSelect
                                         value={quickRecurrence}
                                         onChange={(e) => setQuickRecurrence(e.target.value)}
                                         className="w-full bg-[#121215] border border-white/15 text-zinc-200 text-xs rounded-xl px-2.5 py-2 focus:outline-none focus:border-white/40"
@@ -909,7 +911,7 @@ const SchedulerCalendar = ({
                                         <option value="daily">Daily (Next 14 Days)</option>
                                         <option value="weekly">Weekly (Next 8 Weeks)</option>
                                         <option value="monthly">Monthly (Next 3 Months)</option>
-                                    </select>
+                                    </CustomSelect>
                                 </div>
                             </div>
 

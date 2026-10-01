@@ -4,6 +4,8 @@ import BASE_URL from '../../../auth/baseURL';
 import { Lock, Plus, Server, CheckCircle2, AlertCircle } from 'lucide-react';
 import EnvironmentDetails from './EnvironmentDetails';
 import { motion, AnimatePresence } from 'framer-motion';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
     const [environments, setEnvironments] = useState([]);
@@ -66,6 +68,16 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
         }
     };
 
+    const handleEnvironmentDeleted = (deletedEnvId) => {
+        const updatedEnvs = environments.filter(env => env._id !== deletedEnvId);
+        setEnvironments(updatedEnvs);
+        if (updatedEnvs.length > 0) {
+            setSelectedEnvironment(updatedEnvs[0]);
+        } else {
+            setSelectedEnvironment(null);
+        }
+    };
+
     if (loading) {
         return (
             <div className="flex items-center justify-center h-[500px]">
@@ -93,6 +105,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
                 teamId={teamId}
                 projectId={projectId}
                 myRole={myRole}
+                onEnvironmentDeleted={handleEnvironmentDeleted}
             />
         );
     }
@@ -140,7 +153,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
                                 </div>
                                 <div>
                                     <label className="block text-sm font-medium text-zinc-400 mb-1.5">Type</label>
-                                    <select
+                                    <CustomSelect
                                         value={newEnvData.type}
                                         onChange={e => setNewEnvData({ ...newEnvData, type: e.target.value })}
                                         className="w-full bg-[#0a0a0a] border border-white/10 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#a78bfa] transition-colors appearance-none"
@@ -149,7 +162,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
                                         <option value="staging">Staging</option>
                                         <option value="production">Production</option>
                                         <option value="custom">Custom</option>
-                                    </select>
+                                    </CustomSelect>
                                 </div>
                                 <div className="pt-4 flex gap-3">
                                     <button

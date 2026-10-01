@@ -11,9 +11,12 @@ import ProjectLinksModal from './ProjectLinksModal';
 import ProjectDashboard from './ProjectDashboard';
 import ProjectNotificationsPage from './Notifications/ProjectNotificationsPage';
 import ProjectEnvironmentsPage from './Environments/ProjectEnvironmentsPage';
+import ProjectEnvironmentSettings from './ProjectEnvironmentSettings';
 import { useNavigate } from 'react-router-dom';
 import { MessageCircle, Users } from 'lucide-react';
 import { getVanityTeamUrl } from '../../../utils/vanityUrls';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId }) => {
     const navigate = useNavigate();
@@ -592,7 +595,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                             className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-white/[0.2] resize-none"
                         />
                         <div className="flex gap-4">
-                            <select
+                            <CustomSelect
                                 value={editData.status}
                                 onChange={e => setEditData({ ...editData, status: e.target.value })}
                                 className="bg-[#000000] border border-white/[0.06] rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-white/[0.2]"
@@ -601,8 +604,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                                 <option value="active">Active</option>
                                 <option value="on_hold">On Hold</option>
                                 <option value="completed">Completed</option>
-                            </select>
-                            <select
+                            </CustomSelect>
+                            <CustomSelect
                                 value={editData.priority}
                                 onChange={e => setEditData({ ...editData, priority: e.target.value })}
                                 className="bg-[#000000] border border-white/[0.06] rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-white/[0.2]"
@@ -611,7 +614,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                                 <option value="medium">Medium</option>
                                 <option value="high">High</option>
                                 <option value="urgent">Urgent</option>
-                            </select>
+                            </CustomSelect>
                         </div>
                         <div className="flex gap-3 pt-2">
                             <button onClick={handleSave} disabled={saving} className="bg-white hover:bg-zinc-200 text-black font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-[0_0_15px_rgba(255,255,255,0.1)] active:scale-95">
@@ -863,7 +866,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                                     <form onSubmit={handleConnectRepository} className="space-y-3">
                                         <div className="flex flex-col gap-2">
                                             <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Repository</label>
-                                            <select
+                                            <CustomSelect
                                                 value={selectedRepoId}
                                                 onChange={(e) => setSelectedRepoId(e.target.value)}
                                                 className="bg-[#0a0a0a] border border-white/[0.06] rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-white/[0.2] transition-colors"
@@ -874,7 +877,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                                                         {repo.full_name}
                                                     </option>
                                                 ))}
-                                            </select>
+                                            </CustomSelect>
                                         </div>
                                         {myRole === 'leader' && (
                                             <div className="flex gap-2">
@@ -1028,6 +1031,9 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                             </label>
                         </div>
                     </div>
+                    
+                    <ProjectEnvironmentSettings teamId={teamId} projectId={projectId} myRole={myRole} />
+
                     {/* Danger Zone (Leader Only) */}
                     {myRole === 'leader' && (
                         <div className="bg-[#0a0a0a] border border-red-500/10 rounded-2xl p-4 md:p-6 space-y-4 shadow-lg relative">

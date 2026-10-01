@@ -6,6 +6,8 @@ import { ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar, LineChart, Lin
 import { Target, Layers, Check, Users, Clock, Info, AlertCircle, Calendar } from 'lucide-react';
 import BASE_URL from './auth/baseURL';
 import Scheduler from './SCHEDULER/Scheduler';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const MONOCHROME_COLORS = {
     completed: '#FFFFFF',
@@ -407,7 +409,7 @@ const MainDashboard = () => {
                             <span className="text-[11px] text-zinc-500 font-medium">Leadership & engagement</span>
                         </div>
                         {leaderTeams.length > 1 && (
-                            <select
+                            <CustomSelect
                                 value={selectedLeaderTeamId}
                                 onChange={(e) => setSelectedLeaderTeamId(e.target.value)}
                                 className="bg-[#121215] border border-white/10 text-xs text-zinc-300 rounded-lg px-2 py-1 outline-none focus:border-white/30"
@@ -415,7 +417,7 @@ const MainDashboard = () => {
                                 {leaderTeams.map(t => (
                                     <option key={t._id} value={t._id}>{t.name}</option>
                                 ))}
-                            </select>
+                            </CustomSelect>
                         )}
                     </div>
 

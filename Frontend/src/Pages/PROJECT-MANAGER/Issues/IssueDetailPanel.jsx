@@ -16,6 +16,8 @@ import VerificationContractView from '../../../components/Issues/VerificationCon
 import EvidenceSubmissionSection from '../../../components/Issues/Evidence/EvidenceSubmissionSection';
 import ProjectMarkdownRenderer from '../../../components/ProjectMarkdown/ProjectMarkdownRenderer';
 import ProjectMarkdownEditor from '../../../components/ProjectMarkdown/ProjectMarkdownEditor';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 const getDeadlineSlang = (deadline, status) => {
     if (!deadline) return { text: "No rush... for now 👀", color: "text-zinc-500 bg-zinc-500/10 border-zinc-500/20" };
     if (status === 'done') return { text: "Done & dusted! ✅", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20" };
@@ -370,7 +372,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                     <div className="flex flex-wrap gap-3 items-end">
                         <div className="flex flex-col gap-1">
                             <label className="text-[10px] text-zinc-500 uppercase font-semibold">Status</label>
-                            <select
+                            <CustomSelect
                                 value={editData.status}
                                 onChange={e => setEditData({ ...editData, status: e.target.value })}
                                 className="bg-[#000000] border border-white/[0.08] rounded-xl px-3.5 py-2 text-white text-sm font-semibold focus:outline-none focus:border-white/[0.2] transition-colors"
@@ -378,11 +380,11 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                 <option value="open">Open</option>
                                 <option value="in_progress">In Progress</option>
                                 <option value="done">Done</option>
-                            </select>
+                            </CustomSelect>
                         </div>
                         <div className="flex flex-col gap-1">
                             <label className="text-[10px] text-zinc-500 uppercase font-semibold">Priority</label>
-                            <select
+                            <CustomSelect
                                 value={editData.priority}
                                 onChange={e => setEditData({ ...editData, priority: e.target.value })}
                                 className="bg-[#000000] border border-white/[0.08] rounded-xl px-3.5 py-2 text-white text-sm font-semibold focus:outline-none focus:border-white/[0.2] transition-colors"
@@ -391,7 +393,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                 <option value="medium">Medium</option>
                                 <option value="high">High</option>
                                 <option value="urgent">Urgent</option>
-                            </select>
+                            </CustomSelect>
                         </div>
                         <div className="flex flex-col gap-1 min-w-[150px]">
                             <label className="text-[10px] text-zinc-500 uppercase font-semibold">Deadline</label>

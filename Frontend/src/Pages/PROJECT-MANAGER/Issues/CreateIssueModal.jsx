@@ -6,6 +6,8 @@ import BASE_URL from '../../auth/baseURL';
 import TitleImprover from './TitleImprover';
 import DescriptionGenerator from './DescriptionGenerator';
 import ProjectMarkdownEditor from '../../../components/ProjectMarkdown/ProjectMarkdownEditor';
+import CustomSelect from '@/components/ui/CustomSelect';
+
 
 const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], onSuccess }) => {
     const [type, setType] = useState('issue');
@@ -141,7 +143,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                             {!projectId && projects.length > 0 && (
                                 <div>
                                     <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5 font-semibold">Select Project *</label>
-                                    <select
+                                    <CustomSelect
                                         value={localProjectId}
                                         onChange={(e) => setLocalProjectId(e.target.value)}
                                         className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/[0.2] transition-all font-semibold"
@@ -149,7 +151,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                                         {projects.map(p => (
                                             <option key={p._id} value={p._id}>{p.title}</option>
                                         ))}
-                                    </select>
+                                    </CustomSelect>
                                 </div>
                             )}
 
@@ -196,7 +198,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
 
                             <div>
                                 <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Priority</label>
-                                <select
+                                <CustomSelect
                                     value={priority}
                                     onChange={(e) => setPriority(e.target.value)}
                                     className="w-full bg-[#000000] border border-white/[0.06] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/[0.2] transition-all"
@@ -205,7 +207,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                                     <option value="medium">Medium</option>
                                     <option value="high">High</option>
                                     <option value="urgent">Urgent</option>
-                                </select>
+                                </CustomSelect>
                             </div>
 
                             <div>

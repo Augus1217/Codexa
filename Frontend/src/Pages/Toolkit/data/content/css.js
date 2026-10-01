@@ -1,3 +1,4 @@
+import CustomSelect from '@/components/ui/CustomSelect';
 export default {
   categories: [
     {
@@ -7579,7 +7580,7 @@ body {
         {
           heading: "Form Pseudo-Classes: :checked",
           description:
-            "### Form Validation & State Pseudo-Classes\nThese specialized form selectors enable rich styling feedback driven entirely by user interaction state and native input validity validation rules without scripting intervention.\n\n#### `:checked`\nThe `:checked` pseudo-class triggers whenever an interactive toggle control—specifically checkboxes, radio option inputs, or `<select>` dropdown `<option>` items—is currently toggled into an active checked state by the user.\n- In this interactive demonstration, enabling the checkbox outlines the input frame with an emphatic `5px solid red` ring indicator.",
+            "### Form Validation & State Pseudo-Classes\nThese specialized form selectors enable rich styling feedback driven entirely by user interaction state and native input validity validation rules without scripting intervention.\n\n#### `:checked`\nThe `:checked` pseudo-class triggers whenever an interactive toggle control—specifically checkboxes, radio option inputs, or `<CustomSelect>` dropdown `<option>` items—is currently toggled into an active checked state by the user.\n- In this interactive demonstration, enabling the checkbox outlines the input frame with an emphatic `5px solid red` ring indicator.",
           language: "html",
           code: `<html>
 <head>
