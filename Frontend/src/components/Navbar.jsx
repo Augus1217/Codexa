@@ -281,7 +281,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
 
                                         >
 
-                                            <span className={`absolute left-1.5 w-1.5 h-6 rounded-full transition-all duration-200 ${activePage === item.name && isSidebarHovered ? "bg-black " : "bg-transparent opacity-0"}`}></span>
+                                            <span className={`absolute left-1.5 w-1.5 h-6 rounded-full transition-all duration-200 ${activePage === item.name && isSidebarHovered ? "bg-theme-text-inverted " : "bg-transparent opacity-0"}`}></span>
 
                                             <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
                                                 {item.icon}
@@ -334,7 +334,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                         data-active={isSidebarHovered && isCareerArenaOpen && activePage === item.name}
                                                         className={`group relative flex items-center py-2 w-full text-left text-sm ${isSidebarHovered ? 'px-4 gap-3' : 'justify-center'} text-theme-text-inverted ${activePage !== item.name ? "hover:bg-theme-text-inverted/10" : ""} rounded-xl`}
                                                     >
-                                                        <span className={`absolute left-1.5 w-1 h-4 rounded-full transition-all duration-200 ${activePage === item.name && isSidebarHovered ? "bg-black" : "bg-transparent opacity-0"}`}></span>
+                                                        <span className={`absolute left-1.5 w-1 h-4 rounded-full transition-all duration-200 ${activePage === item.name && isSidebarHovered ? "bg-theme-text-inverted" : "bg-transparent opacity-0"}`}></span>
                                                         <span className="flex items-center justify-center opacity-80">
                                                             {item.icon}
                                                         </span>
@@ -409,7 +409,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                                     data-active={isSidebarHovered && isTeamsProjectsOpen && activePage === item.name}
                                                     className={`group relative flex items-center py-2 w-full text-left text-sm ${isSidebarHovered ? 'px-4 gap-3' : 'justify-center'} text-theme-text-inverted ${activePage !== item.name ? "hover:bg-theme-text-inverted/10" : ""} rounded-xl`}
                                                 >
-                                                    <span className={`absolute left-1.5 w-1 h-4 rounded-full transition-all duration-200 ${activePage === item.name && isSidebarHovered ? "bg-black" : "bg-transparent opacity-0"}`}></span>
+                                                    <span className={`absolute left-1.5 w-1 h-4 rounded-full transition-all duration-200 ${activePage === item.name && isSidebarHovered ? "bg-theme-text-inverted" : "bg-transparent opacity-0"}`}></span>
                                                     <span className="flex items-center justify-center opacity-80">
                                                         {item.icon}
                                                     </span>
