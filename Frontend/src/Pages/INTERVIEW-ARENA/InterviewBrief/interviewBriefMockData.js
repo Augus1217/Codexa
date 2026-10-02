@@ -11,7 +11,7 @@ export const mockInterviews = [
         outcome: "Awaiting decision",
         jobMatchScore: 91,
         preInterviewReadiness: 72,
-        projectsDiscussed: ["CodeSarthi", "Developer Dashboard"],
+        projectsDiscussed: ["Codexa", "Developer Dashboard"],
         previousMocks: 2,
         
         performance: {
@@ -143,7 +143,7 @@ export const mockInterviews = [
                 category: "Project",
                 type: "Application",
                 tags: ["Architecture", "Authentication"],
-                question: "Explain the authentication architecture in the CodeSarthi project.",
+                question: "Explain the authentication architecture in the Codexa project.",
                 answer: "We used JWTs stored in HTTP-only cookies. The backend validates the signature using a secret key. This prevents XSS attacks from reading the token.",
                 assessment: {
                     status: "Strong",
@@ -184,7 +184,7 @@ export const mockInterviews = [
         
         projectDefense: {
             projectId: "proj-1",
-            projectName: "CodeSarthi",
+            projectName: "Codexa",
             score: 78,
             strong: "Project architecture familiarity",
             weak: "Trade-off explanation for database choices"

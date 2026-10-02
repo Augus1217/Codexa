@@ -490,7 +490,7 @@ async function uploadTeamLogo(req, res) {
 
     // upload to cloudinary
     const cloud = await cloudinary.uploader.upload(fileBuffer.content, {
-      folder: "CodeSarthi-TeamLogos",
+      folder: "Codexa-TeamLogos",
       resource_type: "image",
       transformation: [
         { width: 500, height: 500, crop: "thumb", quality: "auto", fetch_format: "auto" }

@@ -1,12 +1,12 @@
 ---
 sidebar_position: 3
 title: "Docker Deploy"
-description: "Deploy CodeSarthi with Docker Compose."
+description: "Deploy Codexa with Docker Compose."
 ---
 
 # Docker Deploy
 
-This guide shows you how to deploy CodeSarthi using Docker Compose with NGINX as a reverse proxy.
+This guide shows you how to deploy Codexa using Docker Compose with NGINX as a reverse proxy.
 
 ## Prerequisites
 
@@ -121,7 +121,7 @@ services:
       - /etc/letsencrypt:/etc/letsencrypt:ro
     restart: unless-stopped
     networks:
-      - codesarthi-network
+      - codexa-network
 
   frontend:
     build:
@@ -131,7 +131,7 @@ services:
       - "80"
     restart: unless-stopped
     networks:
-      - codesarthi-network
+      - codexa-network
 
   backend:
     build:
@@ -143,10 +143,10 @@ services:
       - "3000"
     restart: unless-stopped
     networks:
-      - codesarthi-network
+      - codexa-network
 
 networks:
-  codesarthi-network:
+  codexa-network:
     driver: bridge
 ```
 

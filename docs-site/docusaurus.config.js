@@ -3,15 +3,15 @@ import { themes as prismThemes } from "prism-react-renderer";
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: "CodeSarthi Docs",
+  title: "Codexa Docs",
   tagline: "Developer productivity platform — documentation",
   favicon: "img/favicon.ico",
 
-  url: "https://docs.codesarthi.in",
+  url: "https://docs.codexa.in",
   baseUrl: "/",
 
-  organizationName: "codesarthi",
-  projectName: "codesarthi-docs",
+  organizationName: "codexa",
+  projectName: "codexa-docs",
 
   onBrokenLinks: "warn",
 
@@ -38,7 +38,7 @@ const config = {
           routeBasePath: "/",
           sidebarPath: "./sidebars.js",
           editUrl:
-            "https://github.com/codesarthi/codesarthi/tree/main/docs-site/",
+            "https://github.com/codexa/codexa/tree/main/docs-site/",
         },
         blog: false,
         theme: {
@@ -57,7 +57,7 @@ const config = {
         respectPrefersColorScheme: true,
       },
       navbar: {
-        title: "CodeSarthi",
+        title: "Codexa",
         items: [
           {
             type: "docSidebar",
@@ -66,12 +66,12 @@ const config = {
             label: "Docs",
           },
           {
-            href: "https://codesarthi.in",
+            href: "https://codexa.in",
             label: "App",
             position: "right",
           },
           {
-            href: "https://github.com/codesarthi/codesarthi",
+            href: "https://github.com/codexa/codexa",
             label: "GitHub",
             position: "right",
           },
@@ -102,12 +102,12 @@ const config = {
           {
             title: "Community",
             items: [
-              { label: "GitHub", href: "https://github.com/codesarthi/codesarthi" },
-              { label: "Support", href: "https://codesarthi.in/support" },
+              { label: "GitHub", href: "https://github.com/codexa/codexa" },
+              { label: "Support", href: "https://codexa.in/support" },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} CodeSarthi.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Codexa.`,
       },
       prism: {
         theme: prismThemes.github,

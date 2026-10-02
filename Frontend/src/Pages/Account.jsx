@@ -99,10 +99,10 @@ const Account = () => {
     return (
         <div className="h-full w-full bg-theme-bg-primary text-theme-text-primary overflow-y-auto custom-scrollbar flex justify-center p-6 sm:p-10 lg:p-16">
             <div className="w-full max-w-5xl flex flex-col lg:flex-row gap-12 lg:gap-24 animate-fade-in-up">
-                
+
                 {/* LEFT COLUMN: Profile Identity & Stack */}
                 <div className="w-full lg:w-[45%] flex flex-col space-y-12 lg:space-y-16 shrink-0">
-                    
+
                     {/* Header Section */}
                     <div className="flex flex-col gap-6 relative">
                         <div className="flex justify-between items-start">
@@ -115,7 +115,7 @@ const Account = () => {
                                     />
                                 </div>
                             </div>
-                            
+
                             <button
                                 onClick={toggleTheme}
                                 className="p-2.5 rounded-full hover:bg-theme-bg-secondary text-theme-text-muted hover:text-theme-text-primary transition-all duration-300"
@@ -124,7 +124,7 @@ const Account = () => {
                                 {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
                             </button>
                         </div>
-                        
+
                         <div className="flex flex-col gap-1.5">
                             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-theme-text-primary">
                                 {user.firstName} {user.lastName}
@@ -133,6 +133,7 @@ const Account = () => {
                                 <span className="text-sm font-medium text-theme-text-muted">{user.gmail}</span>
                                 {user.tier === "Saarthi Pro" && (
                                     <>
+
                                         <span className="w-1 h-1 rounded-full bg-theme-border-primary/20"></span>
                                         <span className="text-[10px] font-bold tracking-widest uppercase text-[#d4af37]">Saarthi Pro</span>
                                     </>
@@ -164,7 +165,7 @@ const Account = () => {
                                     )}
                                 </div>
                             )}
-                            
+
                             {user.about && (
                                 <div className="flex flex-col gap-1.5">
                                     <span className="text-[10px] font-bold text-theme-text-muted tracking-[0.2em] uppercase flex items-center gap-2">
@@ -243,7 +244,7 @@ const Account = () => {
                                 </div>
                             </div>
                         ))}
-                        
+
                         {/* Sign Out Action */}
                         <div className="flex flex-col pt-6 border-t border-theme-border-primary/5 mt-auto mb-10">
                             <button

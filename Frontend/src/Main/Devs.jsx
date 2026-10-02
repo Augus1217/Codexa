@@ -91,7 +91,7 @@ justify-center items-center justify-center'>
 sm:text-xl
 text-white
   justify-start'>
-            "I built CodeSarthi alone, from scratch, while managing everything else in life. Every server, every domain, every tool you see here was paid out of pocket."
+            "I built Codexa alone, from scratch, while managing everything else in life. Every server, every domain, every tool you see here was paid out of pocket."
           </p>
           <p className='text-white/50 font-poppins font-extralight text-sm
 sm:text-md
@@ -110,7 +110,7 @@ sm:text-md
             </p>
             <p className='flex  justify-end text-white/50 mt-1 font-poppins font-medium text-sm
 sm:text-md
-'>Engineer  @CodeSarthi
+'>Engineer  @Codexa
             </p>
           </div>
 
@@ -214,7 +214,7 @@ md:text-lg border bg-gray-400/40 mx-auto cursor-pointer group border-white/10 fo
 
               <motion.div
 
-                onClick={() => window.open("https://codesarthi.in", "_blank")}
+                onClick={() => window.open("https://codexa.in", "_blank")}
                 variants={parentVariant}
                 initial="initial"
                 whileHover="hover"

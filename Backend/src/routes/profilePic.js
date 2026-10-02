@@ -38,7 +38,7 @@ profilePic.post(
 
             // upload to cloudinary
             const cloud = await cloudinary.uploader.upload(fileBuffer.content, {
-                folder: "CodeSarthi-ProfileCloud",
+                folder: "Codexa-ProfileCloud",
                 resource_type: "image",
                 transformation: [
                     {

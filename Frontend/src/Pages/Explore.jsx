@@ -157,7 +157,7 @@ const DeveloperCard = ({ dev, onConnect, pendingAction, isSent, isRemoving }) =>
         <h3 className="text-theme-text-primary font-bold text-lg mb-0.5">{dev.firstName} {dev.lastName}</h3>
         <p className="text-theme-text-disabled text-xs mb-3">@{dev.username}</p>
         
-        <p className="text-theme-text-muted text-sm mb-4 line-clamp-2 min-h-[40px]">{dev.profession || dev.about || "Developer at CodeSarthi"}</p>
+        <p className="text-theme-text-muted text-sm mb-4 line-clamp-2 min-h-[40px]">{dev.profession || dev.about || "Developer at Codexa"}</p>
 
         {/* Project Counts */}
         <div className="flex items-center gap-4 mb-6 w-full justify-center bg-theme-bg-tertiary py-2 rounded-xl border border-theme-border-primary/10">
@@ -388,10 +388,10 @@ export default function Explore() {
                 {/* EXPLORE HEADER & SEARCH */}
                 <div className="text-center max-w-4xl mx-auto pt-8">
                     <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-4 bg-gradient-to-r from-theme-text-primary via-theme-text-primary to-theme-text-muted bg-clip-text text-transparent">
-                        Explore CodeSarthi
+                        Explore Codexa
                     </h1>
                     <p className="text-lg md:text-xl text-theme-text-muted mb-10">
-                        Discover developers, projects, and ideas shaping the CodeSarthi community.
+                        Discover developers, projects, and ideas shaping the Codexa community.
                     </p>
                     
                     <div className='relative flex items-center justify-center w-full h-[60px] mx-auto' style={{ maxWidth: '672px' }}>
@@ -577,7 +577,7 @@ export default function Explore() {
                                     <div className="p-6 border-b border-theme-border-primary/10 relative">
                                         <div className="flex items-center justify-between">
                                             <h2 className="text-2xl font-bold text-theme-text-primary flex items-center gap-2">
-                                                <Star className="text-yellow-500 fill-yellow-500/20" /> CodeSarthi Builders
+                                                <Star className="text-yellow-500 fill-yellow-500/20" /> Codexa Builders
                                             </h2>
                                             <button 
                                                 onClick={() => setShowRules(!showRules)}

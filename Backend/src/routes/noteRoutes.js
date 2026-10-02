@@ -49,7 +49,7 @@ router.post("/notes/upload-image", userAuth, upload.single("image"), async (req,
 
     const fileBuffer = getDataUrl(file);
     const cloud = await cloudinary.uploader.upload(fileBuffer.content, {
-      folder: "CodeSarthi-Notes",
+      folder: "Codexa-Notes",
       resource_type: "image",
       quality: "auto",
       fetch_format: "auto"

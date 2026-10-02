@@ -456,7 +456,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
 
                                             <div className="flex p-2 justify-between items-center w-full">
                                                 <div className="flex flex-col">
-                                                    <span className='font-extrabold'>CodeSarthi</span>
+                                                    <span className='font-extrabold'>Codexa</span>
                                                     <span className='text-xs font-light'>Due Date : Nov,26</span>
                                                 </div>
 
@@ -470,7 +470,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
 
                                             <div className="flex p-2 justify-between items-center w-full">
                                                 <div className="flex flex-col">
-                                                    <span className='font-extrabold'>CodeSarthi</span>
+                                                    <span className='font-extrabold'>Codexa</span>
                                                     <span className='text-xs font-light'>Due Date : Nov,26</span>
                                                 </div>
 
@@ -484,7 +484,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
 
                                             <div className="flex p-2 justify-between items-center w-full">
                                                 <div className="flex flex-col">
-                                                    <span className='font-extrabold'>CodeSarthi</span>
+                                                    <span className='font-extrabold'>Codexa</span>
                                                     <span className='text-xs font-light'>Due Date : Nov,26</span>
                                                 </div>
 
@@ -498,7 +498,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
 
                                             <div className="flex p-2 justify-between items-center w-full">
                                                 <div className="flex flex-col">
-                                                    <span className='font-extrabold'>CodeSarthi</span>
+                                                    <span className='font-extrabold'>Codexa</span>
                                                     <span className='text-xs font-light'>Due Date : Nov,26</span>
                                                 </div>
 
@@ -512,7 +512,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
 
                                             <div className="flex p-2 justify-between items-center w-full">
                                                 <div className="flex flex-col">
-                                                    <span className='font-extrabold'>CodeSarthi</span>
+                                                    <span className='font-extrabold'>Codexa</span>
                                                     <span className='text-xs font-light'>Due Date : Nov,26</span>
                                                 </div>
 

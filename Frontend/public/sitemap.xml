@@ -3,14 +3,14 @@
     xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
     <url>
-        <loc>https://www.codesarthi.in/</loc>
+        <loc>https://www.codexa.in/</loc>
         <lastmod>2026-07-18</lastmod>
         <changefreq>daily</changefreq>
         <priority>1.0</priority>
     </url>
 
     <url>
-        <loc>https://www.codesarthi.in/login</loc>
+        <loc>https://www.codexa.in/login</loc>
         <lastmod>2026-07-18</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>

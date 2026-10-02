@@ -1,25 +1,25 @@
 {
   "id": "getting-started/quickstart",
   "title": "Quickstart",
-  "description": "Run CodeSarthi locally in 10 minutes.",
+  "description": "Run Codexa locally in 10 minutes.",
   "source": "@site/docs/getting-started/quickstart.md",
   "sourceDirName": "getting-started",
   "slug": "/getting-started/quickstart",
   "permalink": "/getting-started/quickstart",
   "draft": false,
   "unlisted": false,
-  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/getting-started/quickstart.md",
+  "editUrl": "https://github.com/codexa/codexa/tree/main/docs-site/docs/getting-started/quickstart.md",
   "tags": [],
   "version": "current",
   "sidebarPosition": 1,
   "frontMatter": {
     "sidebar_position": 1,
     "title": "Quickstart",
-    "description": "Run CodeSarthi locally in 10 minutes."
+    "description": "Run Codexa locally in 10 minutes."
   },
   "sidebar": "docsSidebar",
   "previous": {
-    "title": "Welcome to CodeSarthi",
+    "title": "Welcome to Codexa",
     "permalink": "/"
   },
   "next": {

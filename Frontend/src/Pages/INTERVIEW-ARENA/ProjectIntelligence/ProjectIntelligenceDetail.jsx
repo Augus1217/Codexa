@@ -212,7 +212,7 @@ const ProjectIntelligenceDetail = () => {
                             <div className="sm:ml-4 sm:pl-8 sm:border-l border-[#2a2a2a] flex-1">
                                 <p className="text-xs text-theme-text-muted leading-relaxed flex items-start gap-2">
                                     <Info size={16} className="shrink-0 mt-0.5 text-theme-text-disabled" />
-                                    This score is a CodeSarthi product indicator based on the available project evidence in the repository and description. It is not a definitive measure of software quality or employability.
+                                    This score is a Codexa product indicator based on the available project evidence in the repository and description. It is not a definitive measure of software quality or employability.
                                 </p>
                             </div>
                         </div>
@@ -498,7 +498,7 @@ const ProjectIntelligenceDetail = () => {
                                         <p className="text-sm text-theme-text-muted italic bg-theme-bg-primary p-3 rounded-lg border border-[#1a1a1a]">"{project.resumeIntelligence.currentText}"</p>
                                     </div>
                                     <div className="mb-4">
-                                        <span className="text-xs font-semibold text-orange-500 uppercase tracking-wider block mb-1">CodeSarthi Recommendation (Better)</span>
+                                        <span className="text-xs font-semibold text-orange-500 uppercase tracking-wider block mb-1">Codexa Recommendation (Better)</span>
                                         <p className="text-sm text-theme-text-primary bg-orange-500/5 p-3 rounded-lg border border-orange-500/20">"{project.resumeIntelligence.recommendedText}"</p>
                                     </div>
                                     <p className="text-xs text-theme-text-disabled flex items-start gap-1.5 mb-4">

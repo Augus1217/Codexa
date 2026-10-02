@@ -14,7 +14,7 @@ async function recordGitMergeConflict(pullRequestId, conflictFiles = []) {
     pr.conflictFiles = conflictFiles;
     await pr.save();
 
-    // 2. Find any linked CodeSarthi Issue
+    // 2. Find any linked Codexa Issue
     const linkedIssue = await IssueLink.findOne({
       entityType: 'pull_request',
       entityId: pullRequestId

@@ -57,7 +57,7 @@ passRoute.patch("/auth/reset-password", userAuth, async (req, res) => {
         await targetUser.save();
 
         const { data, error } = await resend.emails.send({
-            from: 'CodeSarthi <astra@codesarthi.in>',
+            from: 'Codexa <astra@codexa.in>',
             to: [gmail],
             subject: "Security Alert!",
             html: `<body style="margin:0; padding:0; background-color:#f0f2ff; font-family:Arial,Helvetica,sans-serif;">
@@ -65,7 +65,7 @@ passRoute.patch("/auth/reset-password", userAuth, async (req, res) => {
     <!-- Preheader -->
     <div
         style="display:none;font-size:1px;color:#f0f2ff;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
-        Security Alert: Your CodeSarthi password was just changed. If this wasn't you, secure your account immediately.
+        Security Alert: Your Codexa password was just changed. If this wasn't you, secure your account immediately.
     </div>
 
     <table width="100%" cellpadding="0" cellspacing="0" border="0" style="padding:32px 16px;">
@@ -89,7 +89,7 @@ passRoute.patch("/auth/reset-password", userAuth, async (req, res) => {
                                                 </td>
                                                 <td
                                                     style="padding-left:10px; font-size:20px; font-weight:700; color:#ffffff; letter-spacing:0.3px;">
-                                                    CodeSarthi
+                                                    Codexa
                                                 </td>
                                             </tr>
                                         </table>
@@ -125,7 +125,7 @@ passRoute.patch("/auth/reset-password", userAuth, async (req, res) => {
                                 Your password was changed
                             </h1>
                             <p style="margin:0; font-size:14px; color:rgba(255,255,255,0.70);">
-                                A security change was made to your CodeSarthi account
+                                A security change was made to your Codexa account
                             </p>
                         </td>
                     </tr>
@@ -148,7 +148,7 @@ passRoute.patch("/auth/reset-password", userAuth, async (req, res) => {
                             <!-- Greeting -->
                             <p style="margin:0 0 20px; font-size:15px; color:#2d3060; line-height:1.6;">
                                 Hello, <strong style="color:#1a1a2e;">${firstName} ${lastName}</strong> 👋<br>
-                                This is a confirmation that the password for your CodeSarthi account was successfully
+                                This is a confirmation that the password for your Codexa account was successfully
                                 changed. Review the details below and take action if this wasn't you.
                             </p>
 
@@ -300,7 +300,7 @@ passRoute.patch("/auth/reset-password", userAuth, async (req, res) => {
                                                         Contact our support team</p>
                                                     <p
                                                         style="margin:0; font-size:13px; color:#7a7fa8; line-height:1.5;">
-                                                        Report the incident to codesarthi.help@gmail.com so we can freeze
+                                                        Report the incident to codexa.help@gmail.com so we can freeze
                                                         your account and investigate.</p>
                                                 </td>
                                             </tr>
@@ -339,8 +339,8 @@ passRoute.patch("/auth/reset-password", userAuth, async (req, res) => {
                             <p
                                 style="margin:20px 0 0; font-size:13px; color:#9b9fc4; text-align:center; line-height:1.6;">
                                 Need help? Reach us at
-                                <a href="mailto:support@codesarthi.com"
-                                    style="color:#4f46e5; font-weight:600; text-decoration:none;">codesarthi.help@gmail.com</a>
+                                <a href="mailto:support@codexa.com"
+                                    style="color:#4f46e5; font-weight:600; text-decoration:none;">codexa.help@gmail.com</a>
                             </p>
 
                         </td>
@@ -354,26 +354,26 @@ passRoute.patch("/auth/reset-password", userAuth, async (req, res) => {
                                 style="margin-bottom:14px;">
                                 <tr>
                                     <td style="padding:0 12px;">
-                                        <a href="https://www.codesarthi.in/help-center"
+                                        <a href="https://www.codexa.in/help-center"
                                             style="font-size:13px; color:#4f46e5; font-weight:500; text-decoration:none;">Help
                                             Center</a>
                                     </td>
                                     <td style="font-size:13px; color:#dde0f5;">|</td>
                                     <td style="padding:0 12px;">
-                                        <a href="https://www.codesarthi.in/privacy-policy"
+                                        <a href="https://www.codexa.in/privacy-policy"
                                             style="font-size:13px; color:#4f46e5; font-weight:500; text-decoration:none;">Privacy
                                             Policy</a>
                                     </td>
                                     <td style="font-size:13px; color:#dde0f5;">|</td>
                                     <td style="padding:0 12px;">
-                                        <a href="mailto:codesarthi.help@gmail.com"
+                                        <a href="mailto:codexa.help@gmail.com"
                                             style="font-size:13px; color:#4f46e5; font-weight:500; text-decoration:none;">Contact
                                             Support</a>
                                     </td>
                                 </tr>
                             </table>
                             <p style="margin:0; font-size:12px; color:#b0b4d4; line-height:1.6;">
-                                © 2026 CodeSarthi &nbsp;·&nbsp; Kanpur, Uttar Pradesh, India<br>
+                                © 2026 Codexa &nbsp;·&nbsp; Kanpur, Uttar Pradesh, India<br>
                                 This is an automated security alert. Please do not reply directly to this email.
                             </p>
                         </td>
@@ -445,7 +445,7 @@ passRoute.post("/auth/forgot-password", async (req, res) => {
         /* ---------------- SEND EMAIL ---------------- */
 
         const { data, error } = await resend.emails.send({
-            from: 'CodeSarthi <astra@codesarthi.in>',
+            from: 'Codexa <astra@codexa.in>',
             to: [user.gmail],
             subject: "Your Verificat!ion code",
             html: `<body style="margin:0; padding:0; background-color:#f0f2ff; font-family:Arial,Helvetica,sans-serif;">
@@ -453,7 +453,7 @@ passRoute.post("/auth/forgot-password", async (req, res) => {
     <!-- Preheader -->
     <div
         style="display:none;font-size:1px;color:#f0f2ff;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
-        Your CodeSarthi password reset code is ${passOtp} — expires in 10 minutes. If this wasn't you, secure your account
+        Your Codexa password reset code is ${passOtp} — expires in 10 minutes. If this wasn't you, secure your account
         now.
     </div>
 
@@ -478,7 +478,7 @@ passRoute.post("/auth/forgot-password", async (req, res) => {
                                                 </td>
                                                 <td
                                                     style="padding-left:10px; font-size:20px; font-weight:700; color:#ffffff; letter-spacing:0.3px;">
-                                                    CodeSarthi
+                                                    Codexa
                                                 </td>
                                             </tr>
                                         </table>
@@ -517,7 +517,7 @@ passRoute.post("/auth/forgot-password", async (req, res) => {
                                 Password reset requested
                             </h1>
                             <p style="margin:0; font-size:14px; color:rgba(255,255,255,0.70);">
-                                We received a request to reset your CodeSarthi password
+                                We received a request to reset your Codexa password
                             </p>
                         </td>
                     </tr>
@@ -689,7 +689,7 @@ passRoute.post("/auth/forgot-password", async (req, res) => {
                                                     style="font-size:18px; vertical-align:top; padding-right:12px; padding-top:1px;">
                                                     &#128274;</td>
                                                 <td style="font-size:13px; color:#78350f; line-height:1.5;">
-                                                    <strong>Security tip:</strong> CodeSarthi will never call or message
+                                                    <strong>Security tip:</strong> Codexa will never call or message
                                                     you to ask for this code. Never share it with anyone — not even our
                                                     support team.
                                                 </td>
@@ -702,8 +702,8 @@ passRoute.post("/auth/forgot-password", async (req, res) => {
                             <!-- Support -->
                             <p style="margin:0; font-size:13px; color:#9b9fc4; text-align:center; line-height:1.6;">
                                 Need help? Contact us at
-                                <a href="mailto:codesarthi.help@gmail.com"
-                                    style="color:#4f46e5; font-weight:600; text-decoration:none;">codesarthi.help@gmail.com</a>
+                                <a href="mailto:codexa.help@gmail.com"
+                                    style="color:#4f46e5; font-weight:600; text-decoration:none;">codexa.help@gmail.com</a>
                             </p>
 
                         </td>
@@ -717,26 +717,26 @@ passRoute.post("/auth/forgot-password", async (req, res) => {
                                 style="margin-bottom:14px;">
                                 <tr>
                                     <td style="padding:0 12px;">
-                                        <a href="https://www.codesarthi.in/help-center"
+                                        <a href="https://www.codexa.in/help-center"
                                             style="font-size:13px; color:#4f46e5; font-weight:500; text-decoration:none;">Help
                                             Center</a>
                                     </td>
                                     <td style="font-size:13px; color:#dde0f5;">|</td>
                                     <td style="padding:0 12px;">
-                                        <a href="https://www.codesarthi.in/privacy-policy"
+                                        <a href="https://www.codexa.in/privacy-policy"
                                             style="font-size:13px; color:#4f46e5; font-weight:500; text-decoration:none;">Privacy
                                             Policy</a>
                                     </td>
                                     <td style="font-size:13px; color:#dde0f5;">|</td>
                                     <td style="padding:0 12px;">
-                                        <a href="mailto:codesarthi.help@gmail.com"
+                                        <a href="mailto:codexa.help@gmail.com"
                                             style="font-size:13px; color:#4f46e5; font-weight:500; text-decoration:none;">Contact
                                             Support</a>
                                     </td>
                                 </tr>
                             </table>
                             <p style="margin:0; font-size:12px; color:#b0b4d4; line-height:1.6;">
-                                © 2026 CodeSarthi &nbsp;·&nbsp; Kanpur, Uttar Pradesh, India<br>
+                                © 2026 Codexa &nbsp;·&nbsp; Kanpur, Uttar Pradesh, India<br>
                                 This is an automated message. Please do not reply directly to this email.
                             </p>
                         </td>
@@ -846,7 +846,7 @@ passRoute.patch("/auth/forgot-password/:token1", async (req, res) => {
 
 
         const { data, error } = await resend.emails.send({
-            from: 'CodeSarthi <astra@codesarthi.in>',
+            from: 'Codexa <astra@codexa.in>',
             to: [user.gmail],
             subject: "Security Alert!",
             html: `<body style="margin:0; padding:0; background-color:#f0f2ff; font-family:Arial,Helvetica,sans-serif;">
@@ -854,7 +854,7 @@ passRoute.patch("/auth/forgot-password/:token1", async (req, res) => {
     <!-- Preheader -->
     <div
         style="display:none;font-size:1px;color:#f0f2ff;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
-        Security Alert: Your CodeSarthi password was just changed. If this wasn't you, secure your account immediately.
+        Security Alert: Your Codexa password was just changed. If this wasn't you, secure your account immediately.
     </div>
 
     <table width="100%" cellpadding="0" cellspacing="0" border="0" style="padding:32px 16px;">
@@ -878,7 +878,7 @@ passRoute.patch("/auth/forgot-password/:token1", async (req, res) => {
                                                 </td>
                                                 <td
                                                     style="padding-left:10px; font-size:20px; font-weight:700; color:#ffffff; letter-spacing:0.3px;">
-                                                    CodeSarthi
+                                                    Codexa
                                                 </td>
                                             </tr>
                                         </table>
@@ -914,7 +914,7 @@ passRoute.patch("/auth/forgot-password/:token1", async (req, res) => {
                                 Your password was changed
                             </h1>
                             <p style="margin:0; font-size:14px; color:rgba(255,255,255,0.70);">
-                                A security change was made to your CodeSarthi account
+                                A security change was made to your Codexa account
                             </p>
                         </td>
                     </tr>
@@ -937,7 +937,7 @@ passRoute.patch("/auth/forgot-password/:token1", async (req, res) => {
                             <!-- Greeting -->
                             <p style="margin:0 0 20px; font-size:15px; color:#2d3060; line-height:1.6;">
                                 Hello, <strong style="color:#1a1a2e;">${user.firstName} ${user.lastName}</strong> 👋<br>
-                                This is a confirmation that the password for your CodeSarthi account was successfully
+                                This is a confirmation that the password for your Codexa account was successfully
                                 changed. Review the details below and take action if this wasn't you.
                             </p>
 
@@ -1089,7 +1089,7 @@ passRoute.patch("/auth/forgot-password/:token1", async (req, res) => {
                                                         Contact our support team</p>
                                                     <p
                                                         style="margin:0; font-size:13px; color:#7a7fa8; line-height:1.5;">
-                                                        Report the incident to codesarthi.help@gmail.com so we can freeze
+                                                        Report the incident to codexa.help@gmail.com so we can freeze
                                                         your account and investigate.</p>
                                                 </td>
                                             </tr>
@@ -1102,7 +1102,7 @@ passRoute.patch("/auth/forgot-password/:token1", async (req, res) => {
                             <table width="100%" cellpadding="0" cellspacing="0" border="0">
                                 <tr>
                                     <td align="center">
-                                        <a href="https://www.codesarthi.in/forgot-password"
+                                        <a href="https://www.codexa.in/forgot-password"
                                             style="display:inline-block; background:#b91c1c; color:#ffffff; text-decoration:none; border-radius:12px; padding:16px 32px; font-size:15px; font-weight:700; letter-spacing:0.3px; width:80%; text-align:center;">
                                             I didn't do this — Secure my account &rarr;
                                         </a>
@@ -1117,8 +1117,8 @@ passRoute.patch("/auth/forgot-password/:token1", async (req, res) => {
                             <p
                                 style="margin:20px 0 0; font-size:13px; color:#9b9fc4; text-align:center; line-height:1.6;">
                                 Need help? Reach us at
-                                <a href="mailto:codesarthi.help@gmail.com"
-                                    style="color:#4f46e5; font-weight:600; text-decoration:none;">codesarthi.help@gmail.com</a>
+                                <a href="mailto:codexa.help@gmail.com"
+                                    style="color:#4f46e5; font-weight:600; text-decoration:none;">codexa.help@gmail.com</a>
                             </p>
 
                         </td>
@@ -1132,26 +1132,26 @@ passRoute.patch("/auth/forgot-password/:token1", async (req, res) => {
                                 style="margin-bottom:14px;">
                                 <tr>
                                     <td style="padding:0 12px;">
-                                        <a href="https://www.codesarthi.in/help-center"
+                                        <a href="https://www.codexa.in/help-center"
                                             style="font-size:13px; color:#4f46e5; font-weight:500; text-decoration:none;">Help
                                             Center</a>
                                     </td>
                                     <td style="font-size:13px; color:#dde0f5;">|</td>
                                     <td style="padding:0 12px;">
-                                        <a href="https://www.codesarthi.in/privacy-policy"
+                                        <a href="https://www.codexa.in/privacy-policy"
                                             style="font-size:13px; color:#4f46e5; font-weight:500; text-decoration:none;">Privacy
                                             Policy</a>
                                     </td>
                                     <td style="font-size:13px; color:#dde0f5;">|</td>
                                     <td style="padding:0 12px;">
-                                        <a href="mailto:codesarthi.help@gmail.com"
+                                        <a href="mailto:codexa.help@gmail.com"
                                             style="font-size:13px; color:#4f46e5; font-weight:500; text-decoration:none;">Contact
                                             Support</a>
                                     </td>
                                 </tr>
                             </table>
                             <p style="margin:0; font-size:12px; color:#b0b4d4; line-height:1.6;">
-                                © 2026 CodeSarthi &nbsp;·&nbsp; Kanpur, Uttar Pradesh, India<br>
+                                © 2026 Codexa &nbsp;·&nbsp; Kanpur, Uttar Pradesh, India<br>
                                 This is an automated security alert. Please do not reply directly to this email.
                             </p>
                         </td>

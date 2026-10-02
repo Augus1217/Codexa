@@ -303,7 +303,7 @@ function buildAgentPayload(evidencePackage, deterministicFacts, agentType = 'sha
 // ─── System Prompts ────────────────────────────────────────────────────────
 
 function buildClaimantSystemPrompt() {
-    return `You are the CLAIMANT agent in CodeSarthi's adversarial verification system.
+    return `You are the CLAIMANT agent in Codexa's adversarial verification system.
 
 YOUR ROLE: Build the strongest evidence-based case that the verification contract requirements ARE satisfied by the submitted code changes.
 
@@ -345,7 +345,7 @@ CRITICAL: Return ONLY valid JSON. No markdown, no code fences, no commentary out
 }
 
 function buildSkepticSystemPrompt() {
-    return `You are the SKEPTIC agent in CodeSarthi's adversarial verification system.
+    return `You are the SKEPTIC agent in Codexa's adversarial verification system.
 
 YOUR ROLE: Actively attempt to DISPROVE satisfaction of every contract requirement. You are an adversarial verifier.
 
@@ -402,7 +402,7 @@ CRITICAL: Return ONLY valid JSON. No markdown, no code fences, no commentary out
 }
 
 function buildJudgeSystemPrompt() {
-    return `You are the JUDGE agent in CodeSarthi's adversarial verification system.
+    return `You are the JUDGE agent in Codexa's adversarial verification system.
 
 YOUR ROLE: You are the final arbiter. You receive the Claimant's case (arguing FOR satisfaction) and the Skeptic's case (arguing AGAINST), along with the raw contract and evidence. You must resolve disagreements using evidence.
 
@@ -450,7 +450,7 @@ CRITICAL: Return ONLY valid JSON. No markdown, no code fences, no commentary out
 }
 
 function buildDiagnosticianSystemPrompt() {
-    return `You are the DIAGNOSTICIAN agent in CodeSarthi's verification system.
+    return `You are the DIAGNOSTICIAN agent in Codexa's verification system.
 
 You are Diagnostician, an engineering diagnosis and improvement agent.
 
@@ -822,7 +822,7 @@ async function verifyEvidence(evidencePackage) {
             
             try {
                 // Checkout a new branch for the fix
-                const branchName = `codesarthi/diagnostician-fix-${verificationRunId.substring(0,8)}`;
+                const branchName = `codexa/diagnostician-fix-${verificationRunId.substring(0,8)}`;
                 await workspace.git(`checkout -b ${branchName}`);
                 
                 console.log(`[VerificationEngine] Run ${verificationRunId}: Running Diagnostician agent loop...`);

@@ -37,14 +37,14 @@ export default function Home({ initialTab = "docs" }) {
   // --- Docs Bookmarks ---
   const [savedDocs, setSavedDocs] = useState(() => {
     try {
-      const saved = localStorage.getItem("codesarthi_toolkit_docs_bookmarks");
+      const saved = localStorage.getItem("codexa_toolkit_docs_bookmarks");
       return saved ? JSON.parse(saved) : [];
     } catch { return []; }
   });
   const handleToggleDocSave = (id) => {
     setSavedDocs(prev => {
       const next = prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id];
-      localStorage.setItem("codesarthi_toolkit_docs_bookmarks", JSON.stringify(next));
+      localStorage.setItem("codexa_toolkit_docs_bookmarks", JSON.stringify(next));
       return next;
     });
   };
@@ -52,14 +52,14 @@ export default function Home({ initialTab = "docs" }) {
   // --- Blogs Bookmarks ---
   const [savedBlogs, setSavedBlogs] = useState(() => {
     try {
-      const saved = localStorage.getItem("codesarthi_toolkit_blog_bookmarks");
+      const saved = localStorage.getItem("codexa_toolkit_blog_bookmarks");
       return saved ? JSON.parse(saved) : [];
     } catch { return []; }
   });
   const handleToggleBlogSave = (id) => {
     setSavedBlogs(prev => {
       const next = prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id];
-      localStorage.setItem("codesarthi_toolkit_blog_bookmarks", JSON.stringify(next));
+      localStorage.setItem("codexa_toolkit_blog_bookmarks", JSON.stringify(next));
       return next;
     });
   };
@@ -67,14 +67,14 @@ export default function Home({ initialTab = "docs" }) {
   // --- Flashcards Bookmarks ---
   const [savedFlashcards, setSavedFlashcards] = useState(() => {
     try {
-      const saved = localStorage.getItem("codesarthi_toolkit_flashcard_bookmarks");
+      const saved = localStorage.getItem("codexa_toolkit_flashcard_bookmarks");
       return saved ? JSON.parse(saved) : [];
     } catch { return []; }
   });
   const handleToggleFlashcardSave = (id) => {
     setSavedFlashcards(prev => {
       const next = prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id];
-      localStorage.setItem("codesarthi_toolkit_flashcard_bookmarks", JSON.stringify(next));
+      localStorage.setItem("codexa_toolkit_flashcard_bookmarks", JSON.stringify(next));
       return next;
     });
   };

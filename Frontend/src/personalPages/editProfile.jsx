@@ -365,7 +365,7 @@ const EditProfile = () => {
                             Edit Main Profile
                         </h1>
                         <p className="text-base sm:text-lg text-gray-400 mt-2 max-w-2xl font-normal leading-relaxed">
-                            Your developer identity is your primary impression on CodeSarthi. Craft your bio, refine your tech stack, and make it unforgettable.
+                            Your developer identity is your primary impression on Codexa. Craft your bio, refine your tech stack, and make it unforgettable.
                         </p>
                     </div>
                 </div>
@@ -423,7 +423,7 @@ const EditProfile = () => {
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" className="text-gray-400 shrink-0">
                                     <path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4l-8 5l-8-5V6l8 5l8-5z" />
                                 </svg>
-                                {user?.gmail || "no-email@codesarthi.in"}
+                                {user?.gmail || "no-email@codexa.in"}
                             </span>
                             <button
                                 onClick={() => handleCopyEmail(user?.gmail)}
@@ -974,7 +974,7 @@ const EditProfile = () => {
                         </div>
 
                         <p className="mt-5 max-w-[480px] text-xs sm:text-sm text-gray-400 leading-relaxed">
-                            Please wait while we process, crop, and securely synchronize your avatar across all CodeSarthi developer services.
+                            Please wait while we process, crop, and securely synchronize your avatar across all Codexa developer services.
                         </p>
                     </div>
                 </div>

@@ -211,17 +211,24 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                     >
 
                         {/* Sidebar header */}
-                        <div className="flex justify-between items-center p-3 border-b mb-2 pb-4 relative top-1 border-theme-border-primary/10 shrink-0" >
-                            <div className="top flex gap-3">
-                                <div className="flex items-center gap-2">
-
-
-                                    <img src="https://res.cloudinary.com/dggoaxqxl/image/upload/v1776693732/image_wxefat.png" onClick={() => navigate("/app/dashboard")} alt="" className="w-[50px] border rounded-full border-transparent cursor-pointer " />
-
-
+                        <div className={`flex items-center ${isSidebarHovered ? 'justify-between p-3' : 'justify-center py-3'} border-b mb-2 pb-4 relative top-1 border-theme-border-primary/10 shrink-0`} >
+                            <div className={`top flex ${isSidebarHovered ? 'gap-3' : 'justify-center w-full'}`}>
+                                <div className={`flex items-center ${isSidebarHovered ? 'gap-2' : 'justify-center w-full'}`}>
+                                    <svg 
+                                        onClick={() => navigate("/app/dashboard")} 
+                                        className={`${isSidebarHovered ? 'w-[40px] ml-1' : 'w-[42px]'} cursor-pointer text-theme-text-inverted transition-all duration-300`} 
+                                        viewBox="0 0 141 128" 
+                                        fill="none" 
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path d="M28.001 9.5L2.50103 54.5C0.998931 58.5834 0.640802 60.8842 0.50103 65C0.938517 68.5876 1.2838 70.4643 2.50103 73L30.001 120.5C35.4895 125.639 38.9529 126.875 45.501 127.5H99.001C105.055 125.113 108.146 123.091 113.001 118L138.001 74.5C137.555 72.8604 137.011 72.6945 136.001 72.5H120.501C115.678 74.645 113.297 76.327 109.501 80C100.469 95.3741 95.8945 104.483 85.001 118C79.395 121.617 75.9883 122.881 69.001 122.5C61.7381 121.647 58.3542 120.112 53.501 115.5L26.501 70C24.9477 65.1254 24.8432 61.7609 27.501 57L52.501 14.5C56.0812 9.93194 58.5322 7.57464 64.001 6H73.501C80.5077 6.26746 82.9476 8.58767 87.501 13C95.4738 21.4342 94.5253 25.7724 102.001 37C105.329 43.6932 111.503 52.4157 121.001 56H137.501C138.562 54.4501 138.56 53.4612 137.501 51.5L110.001 6.5C104.567 2.11059 101.303 0.697955 95.001 0.5H42.001C35.9066 2.76829 32.8347 4.72468 28.001 9.5Z" fill="currentColor"/>
+                                        <path d="M73.001 28.5L72.501 12.5C70.7058 11.0543 69.8735 11.3238 68.501 12.5V28.5C66.6181 38.531 63.7181 43.4648 56.501 51.5C48.4748 57.6826 43.6156 60.3666 33.501 62C31.6617 63.574 30.9902 64.4922 33.501 66.5C43.8214 67.5752 48.5852 70.34 56.501 76.5C62.7019 83.5583 65.51 88.1063 68.501 98V115.5C70.2071 116.947 71.1914 116.977 73.001 115.5V98C75.4015 88.542 78.0024 83.8767 84.501 76.5C91.0133 71.4181 95.0764 69.1031 103.501 66.5H139.001C140.933 64.5141 140.478 63.5826 139.001 62L103.501 61.5C95.2528 59.0485 91.2098 56.5163 84.501 51C78.304 44.7688 75.3678 39.8531 73.001 28.5Z" fill="currentColor"/>
+                                        <path d="M28.001 9.5L2.50103 54.5C0.998931 58.5834 0.640802 60.8842 0.50103 65C0.938517 68.5876 1.2838 70.4643 2.50103 73L30.001 120.5C35.4895 125.639 38.9529 126.875 45.501 127.5H99.001C105.055 125.113 108.146 123.091 113.001 118L138.001 74.5C137.555 72.8604 137.011 72.6945 136.001 72.5H120.501C115.678 74.645 113.297 76.327 109.501 80C100.469 95.3741 95.8945 104.483 85.001 118C79.395 121.617 75.9883 122.881 69.001 122.5C61.7381 121.647 58.3542 120.112 53.501 115.5L26.501 70C24.9477 65.1254 24.8432 61.7609 27.501 57L52.501 14.5C56.0812 9.93194 58.5322 7.57464 64.001 6H73.501C80.5077 6.26746 82.9476 8.58767 87.501 13C95.4738 21.4342 94.5253 25.7724 102.001 37C105.329 43.6932 111.503 52.4157 121.001 56H137.501C138.562 54.4501 138.56 53.4612 137.501 51.5L110.001 6.5C104.567 2.11059 101.303 0.697955 95.001 0.5H42.001C35.9066 2.76829 32.8347 4.72468 28.001 9.5Z" stroke="currentColor"/>
+                                        <path d="M73.001 28.5L72.501 12.5C70.7058 11.0543 69.8735 11.3238 68.501 12.5V28.5C66.6181 38.531 63.7181 43.4648 56.501 51.5C48.4748 57.6826 43.6156 60.3666 33.501 62C31.6617 63.574 30.9902 64.4922 33.501 66.5C43.8214 67.5752 48.5852 70.34 56.501 76.5C62.7019 83.5583 65.51 88.1063 68.501 98V115.5C70.2071 116.947 71.1914 116.977 73.001 115.5V98C75.4015 88.542 78.0024 83.8767 84.501 76.5C91.0133 71.4181 95.0764 69.1031 103.501 66.5H139.001C140.933 64.5141 140.478 63.5826 139.001 62L103.501 61.5C95.2528 59.0485 91.2098 56.5163 84.501 51C78.304 44.7688 75.3678 39.8531 73.001 28.5Z" stroke="currentColor"/>
+                                    </svg>
                                 </div>
                                 <div className={`flex flex-col items-start gap-1 transition-opacity duration-300 ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden'}`}>
-                                    <span className="text-lg font-bold text-theme-text-inverted whitespace-nowrap">CodeSarthi</span>
+                                    <span className="text-lg font-bold text-theme-text-inverted whitespace-nowrap">Codexa</span>
                                     <p className="text-[10px] text-theme-text-inverted-muted mt-[-8px] whitespace-nowrap">Empowering Dev Workflows</p>
                                 </div>
                             </div>

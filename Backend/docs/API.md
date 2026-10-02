@@ -1,6 +1,6 @@
 # Backend API reference
 
-> Every HTTP route registered in `Backend/src/index.js`, grouped by product section. For field-level schema details, see [Models → relevant model](./MODELS.md). Auth uses cookie-based JWT (`token` cookie) unless noted otherwise. "Auth: `userAuth`" means the [`userAuth`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/middlewares/userAuth.js) middleware is applied.
+> Every HTTP route registered in `Backend/src/index.js`, grouped by product section. For field-level schema details, see [Models → relevant model](./MODELS.md). Auth uses cookie-based JWT (`token` cookie) unless noted otherwise. "Auth: `userAuth`" means the [`userAuth`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/middlewares/userAuth.js) middleware is applied.
 
 ---
 
@@ -270,6 +270,6 @@ The real-time layer uses **native WebSocket** (`ws` library) — not Socket.IO �
 | `typing` | conversationId, isTyping, messageType, members, conversationType | Typing indicator broadcast |
 | `message` | clientMessageId, conversationId, content, messageType, members, type, replyTo, localChatKey, attachments | Send chat message in real-time |
 
-**Authentication**: JWT verified via [`authenticateSocket`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/Socket/Auth/authenticateSocket.js). Connection closed with `1008 Unauthorized` on failure.
+**Authentication**: JWT verified via [`authenticateSocket`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/Socket/Auth/authenticateSocket.js). Connection closed with `1008 Unauthorized` on failure.
 
 **Heartbeat**: Server pings every 30 seconds, terminates stale connections.

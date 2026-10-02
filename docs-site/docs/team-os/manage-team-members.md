@@ -22,7 +22,7 @@ Each team has exactly one leader.
 
 1. Navigate to your team dashboard.
 2. Click **Invite Members** → **Generate Invite Link**.
-3. Share the generated link: `https://codesarthi.in/invite/<code>`
+3. Share the generated link: `https://codexa.in/invite/<code>`
 
 ```bash
 # API

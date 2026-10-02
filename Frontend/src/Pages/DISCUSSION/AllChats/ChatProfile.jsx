@@ -49,7 +49,7 @@ const ChatProfile = ({ selectedChatUser, setSelectedChatUser }) => {
                         {selectedChatUser?.info?.firstName ? (
                             <>{selectedChatUser?.info?.firstName} {selectedChatUser?.info?.middleName} {selectedChatUser?.info?.lastName} </>
                         ) : (
-                            <>CodeSarthi User</>
+                            <>Codexa User</>
                         )}
                     </span>
                     <span className="text-info text-md pl-1 flex justify-center items-center gap-1">

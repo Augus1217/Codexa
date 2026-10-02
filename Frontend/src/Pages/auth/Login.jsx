@@ -230,7 +230,7 @@ bg-[size:100%_100%,130px_130px,130px_130px]
                         {/* Links */}
                         <div className="flex flex-col sm:flex-row justify-between items-center text-sm gap-3 px-2">
                             <div className="text-gray-600">
-                                New to CodeSarthi?{" "}
+                                New to Codexa?{" "}
                                 <Link
                                     to="/signup"
                                     className="text-[#919191] hover:text-accent-content transition-colors"

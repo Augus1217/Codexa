@@ -1,4 +1,4 @@
-# PROJECT_CONTEXT.md — CodeSarthi Single Source of Truth
+# PROJECT_CONTEXT.md — Codexa Single Source of Truth
 
 > **Purpose**: This file is the single source of truth from which all docs pages are written. Every claim is verified against the codebase. Items marked `TODO(verify)` require manual confirmation.
 >
@@ -8,9 +8,9 @@
 
 ## 1. Product summary
 
-**CodeSarthi** is an all-in-one developer productivity platform. It combines project management, social networking, AI-powered career tools, and a personal knowledge base into a single SPA.
+**Codexa** is an all-in-one developer productivity platform. It combines project management, social networking, AI-powered career tools, and a personal knowledge base into a single SPA.
 
-**Domain**: `codesarthi.in`
+**Domain**: `codexa.in`
 
 ### Five product sections
 
@@ -156,7 +156,7 @@ sequenceDiagram
     participant WS as ws Server (Backend :3000)
     participant DB as MongoDB
 
-    B->>N: wss://codesarthi.in/api/ (Upgrade)
+    B->>N: wss://codexa.in/api/ (Upgrade)
     N->>WS: WebSocket upgrade
     WS->>WS: authenticateSocket(JWT from cookie or ?token=)
     WS->>WS: addSocket(userId, socket)
@@ -776,7 +776,7 @@ None found in code. The outbox processor uses `setInterval` (not a cron).
 ## 8. WebSocket events
 
 **Protocol**: Native WebSocket (`ws` library), NOT Socket.IO.
-**URL**: `wss://codesarthi.in/api/` (proxied by NGINX).
+**URL**: `wss://codexa.in/api/` (proxied by NGINX).
 **Auth**: JWT from `token` cookie or `?token=` query parameter.
 **Heartbeat**: 30-second ping, stale connections terminated.
 
@@ -839,7 +839,7 @@ None found in code. The outbox processor uses `setInterval` (not a cron).
 
 | Name | Purpose | Required | Example |
 |------|---------|----------|---------|
-| `DB_LINK` | MongoDB connection string | ✅ | `mongodb+srv://<user>:<pass>@cluster.mongodb.net/codesarthi` |
+| `DB_LINK` | MongoDB connection string | ✅ | `mongodb+srv://<user>:<pass>@cluster.mongodb.net/codexa` |
 | `PORT` | Server port | — | `3000` |
 | `JWT_SECRET` | JWT signing secret | ✅ | `<random-64-char-string>` |
 | `NODE_ENV` | Environment | — | `development` |
@@ -855,7 +855,7 @@ None found in code. The outbox processor uses `setInterval` (not a cron).
 | `AT_FRONT` | Frontend URL | ✅ | `http://localhost:5173` |
 | `AT_BACK` | Backend URL | ✅ | `http://localhost:3000` |
 | `AT_PORT` | API path prefix | — | `/api` |
-| `AT_SYSTEM_API` | Production URL | — | `https://codesarthi.in` |
+| `AT_SYSTEM_API` | Production URL | — | `https://codexa.in` |
 | `RESEND_API_KEY` | Resend email API key | ✅ | `re_<key>` |
 | `RAZORPAY_KEY_ID` | Razorpay key ID | — | `rzp_test_<id>` |
 | `RAZORPAY_SECRET` | Razorpay secret | — | `<secret>` |
@@ -875,7 +875,7 @@ None found in code. The outbox processor uses `setInterval` (not a cron).
 | `GITHUB_APP_ID` | GitHub App ID | — | `123456` |
 | `GITHUB_APP_PRIVATE_KEY` | GitHub App RSA private key | — | `-----BEGIN RSA PRIVATE KEY-----\n...` |
 | `GITHUB_WEBHOOK_SECRET` | GitHub webhook secret | — | `<secret>` |
-| `GITHUB_APP_SLUG` | GitHub App slug | — | `codesarthi-app` |
+| `GITHUB_APP_SLUG` | GitHub App slug | — | `codexa-app` |
 
 > **Note**: `REDIS_URL` is used in `configs/queue.js` as fallback (`redis://localhost:6379`) but is NOT in `.env.example`. TODO(verify): confirm if this needs to be documented separately.
 

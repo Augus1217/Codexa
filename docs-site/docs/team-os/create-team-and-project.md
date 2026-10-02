@@ -10,7 +10,7 @@ This tutorial walks you through creating a team, inviting a member, and setting 
 
 ## Prerequisites
 
-- A running CodeSarthi instance (see [Quickstart](../getting-started/quickstart.md))
+- A running Codexa instance (see [Quickstart](../getting-started/quickstart.md))
 - A registered account
 
 ## 1. Create a team
@@ -49,7 +49,7 @@ You are now the **team leader**. This is the only role that can delete the team,
 2. Click **Generate Invite Link**.
 3. Copy the link and share it with your teammate.
 
-The invite link format: `https://codesarthi.in/invite/<code>`
+The invite link format: `https://codexa.in/invite/<code>`
 
 Invite codes expire after the configured duration. You can regenerate them at any time.
 

@@ -245,7 +245,7 @@ Generate or regenerate an invite code.
 {
   "data": {
     "inviteCode": "abc123xyz",
-    "inviteUrl": "https://codesarthi.in/invite/abc123xyz",
+    "inviteUrl": "https://codexa.in/invite/abc123xyz",
     "expiresAt": "2026-02-01T..."
   }
 }

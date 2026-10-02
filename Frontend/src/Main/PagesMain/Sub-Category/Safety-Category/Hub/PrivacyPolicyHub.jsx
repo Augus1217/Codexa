@@ -115,7 +115,7 @@ const SECTIONS = [
                     { label: 'Encryption', text: 'AES-256 encryption applied at rest and in transit across all services and data stores.' },
                     { label: 'Access controls', text: 'Role-based access controls, firewall protections, and regular third-party security audits.' },
                     { label: 'Breach notification', text: 'In the event of a high-risk data breach, we will notify the relevant authorities and affected users within 72 hours in accordance with DPDP Act obligations.' },
-                    { label: 'Reporting', text: 'Report any suspected security incidents to dpo@codesarthi.in for immediate investigation.' },
+                    { label: 'Reporting', text: 'Report any suspected security incidents to dpo@codexa.in for immediate investigation.' },
                 ],
             },
         ],
@@ -133,7 +133,7 @@ const SECTIONS = [
             { icon: (<svg xmlns="http://www.w3.org/2000/svg" width={30} height={30} viewBox="0 0 32 32"><g fill="none"><path fill="#212121" d="M7.5 18A3.5 3.5 0 0 0 4 21.5v.5c0 2.393 1.523 4.417 3.685 5.793C9.859 29.177 12.802 30 16 30s6.14-.823 8.315-2.206C26.477 26.418 28 24.394 28 22v-.5a3.5 3.5 0 0 0-3.5-3.5z"></path><path fill="url(#SVGKCH4Jk8K)" d="M7.5 18A3.5 3.5 0 0 0 4 21.5v.5c0 2.393 1.523 4.417 3.685 5.793C9.859 29.177 12.802 30 16 30s6.14-.823 8.315-2.206C26.477 26.418 28 24.394 28 22v-.5a3.5 3.5 0 0 0-3.5-3.5z"></path><path fill="url(#SVGcp1ycBLD)" d="M7.5 18A3.5 3.5 0 0 0 4 21.5v.5c0 2.393 1.523 4.417 3.685 5.793C9.859 29.177 12.802 30 16 30s6.14-.823 8.315-2.206C26.477 26.418 28 24.394 28 22v-.5a3.5 3.5 0 0 0-3.5-3.5z"></path><path fill="#242424" d="M16 16a7 7 0 1 0 0-14a7 7 0 0 0 0 14"></path><path fill="url(#SVGUxDSsduC)" d="M16 16a7 7 0 1 0 0-14a7 7 0 0 0 0 14"></path><defs><linearGradient id="SVGKCH4Jk8K" x1={9.707} x2={13.584} y1={19.595} y2={31.977} gradientUnits="userSpaceOnUse"><stop offset={0.125} stopColor="#9c6cfe"></stop><stop offset={1} stopColor="#7a41dc"></stop></linearGradient><linearGradient id="SVGcp1ycBLD" x1={16} x2={21.429} y1={16.571} y2={36.857} gradientUnits="userSpaceOnUse"><stop stopColor="#885edb" stopOpacity={0}></stop><stop offset={1} stopColor="#e362f8"></stop></linearGradient><linearGradient id="SVGUxDSsduC" x1={12.329} x2={19.464} y1={3.861} y2={15.254} gradientUnits="userSpaceOnUse"><stop offset={0.125} stopColor="#9c6cfe"></stop><stop offset={1} stopColor="#7a41dc"></stop></linearGradient></defs></g></svg>), right: 'Nominee Access', desc: 'Designate a nominee to exercise your data rights in the event of your incapacity or death.' },
             { icon: (<svg xmlns="http://www.w3.org/2000/svg" width={30} height={30} viewBox="0 0 48 48"><g fill="none"><path fill="#2859c5" fillRule="evenodd" d="M44.5 19.5a2 2 0 0 1-2 2h-3a2 2 0 1 1 0-4h3a2 2 0 0 1 2 2m-38 0a2 2 0 0 0 2 2h3a2 2 0 1 0 0-4h-3a2 2 0 0 0-2 2m19-19a2 2 0 0 0-2 2v3a2 2 0 1 0 4 0v-3a2 2 0 0 0-2-2M12.064 6.067a2 2 0 0 0 0 2.828l2.122 2.121a2 2 0 1 0 2.828-2.828l-2.121-2.121a2 2 0 0 0-2.829 0m26.87 0a2 2 0 0 1 0 2.828l-2.122 2.121a2 2 0 1 1-2.828-2.828l2.121-2.121a2 2 0 0 1 2.829 0m-16.74 29.41a2 2 0 0 0-1.414 2.45l.594 2.216a2.59 2.59 0 1 1-5.005 1.341l-.495-1.847a2 2 0 0 0-3.864 1.035l.495 1.848a6.59 6.59 0 1 0 12.733-3.412l-.594-2.217a2 2 0 0 0-2.45-1.414" clipRule="evenodd"></path><path fill="#8fbffa" fillRule="evenodd" d="M27.169 10.137a1.5 1.5 0 0 0-2.233 2.004c-8.604 7.6-17.611 16.789-20.875 20.165c-1.181 1.222-1.598 3.056-.881 4.691a19 19 0 0 0 .919 1.855a19 19 0 0 0 1.147 1.724C6.304 42.014 8.1 42.57 9.75 42.158c4.555-1.138 17.015-4.345 27.9-7.996a1.5 1.5 0 0 0 2.85-.935l-.001-.002a13 13 0 0 0-.275-.751a41 41 0 0 0-.924-2.147c-.886-1.928-2.368-4.88-4.773-9.045s-4.22-6.925-5.447-8.656a41 41 0 0 0-1.397-1.874a18 18 0 0 0-.512-.612z" clipRule="evenodd"></path><path fill="#2859c5" d="M33.869 35.396a72 72 0 0 0-1.256-2.88a98 98 0 0 0-4.048-7.789a98 98 0 0 0-4.721-7.399a72 72 0 0 0-1.866-2.527c-.74.676-1.48 1.359-2.212 2.042l.208.271a70 70 0 0 1 1.419 1.944a95 95 0 0 1 4.574 7.17a95 95 0 0 1 3.922 7.546a69 69 0 0 1 1.105 2.517q1.438-.44 2.875-.895"></path></g></svg>), right: 'Right to Grieve', desc: 'Escalate unresolved concerns to our Data Protection Officer (DPO) and further to the Data Protection Board of India.' },
         ],
-        footer: 'Exercise your rights via Settings → Privacy → Requests, or email dpo@codesarthi.in.',
+        footer: 'Exercise your rights via Settings → Privacy → Requests, or email dpo@codexa.in.',
     },
     {
         id: 'cookies',
@@ -152,7 +152,7 @@ const SECTIONS = [
         title: 'Third-Party Links & Services',
         content: [
             { heading: 'Integrations', text: 'The Platform may integrate with third-party services such as Zoom for video calls and GitHub for developer profiles. These services operate under their own independent privacy policies, which we encourage you to review before connecting.' },
-            { heading: 'No Liability', text: 'CodeSarthi is not responsible for the privacy practices or data handling of third-party services accessed through our Platform.' },
+            { heading: 'No Liability', text: 'Codexa is not responsible for the privacy practices or data handling of third-party services accessed through our Platform.' },
         ],
     },
     {
@@ -160,7 +160,7 @@ const SECTIONS = [
         num: '10',
         title: "Children's Privacy",
         content: [
-            { heading: 'Age Restriction', text: 'CodeSarthi is not designed for or directed at persons under 18 years of age. We do not knowingly collect personal data from minors.' },
+            { heading: 'Age Restriction', text: 'Codexa is not designed for or directed at persons under 18 years of age. We do not knowingly collect personal data from minors.' },
             { heading: 'Discovery & Deletion', text: 'If we become aware that personal data has been collected from a person under 18 without verifiable parental consent, we will immediately delete that data and terminate the associated account.' },
         ],
     },
@@ -179,7 +179,7 @@ const SECTIONS = [
         num: '12',
         title: 'Grievance Redressal',
         content: [
-            { heading: 'Data Protection Officer', text: 'Mr. Vineet Singh — dpo@codesarthi.in — reachable at +91-XXXX-XXXXXX during business hours (Monday–Friday, 10:00–18:00 IST).' },
+            { heading: 'Data Protection Officer', text: 'Mr. Vineet Singh — dpo@codexa.in — reachable at +91-XXXX-XXXXXX during business hours (Monday–Friday, 10:00–18:00 IST).' },
             { heading: 'Response Timeline', text: 'Grievances will be acknowledged within 7 days and fully resolved within 30 days of receipt.' },
             { heading: 'Escalation', text: 'If you are not satisfied with our response, you may escalate your complaint to the Data Protection Board of India, as constituted under the DPDP Act 2023.' },
         ],
@@ -406,7 +406,7 @@ const PrivacyPolicyHub = () => {
                             <span className="text-neutral-400 font-light">Policy</span>
                         </h1>
                         <p className="text-base sm:text-lg text-neutral-400 max-w-2xl leading-relaxed font-light">
-                            CodeSarthi is committed to transparent, secure, and responsible data handling. This policy explains exactly what we collect, why we collect it, and how you control it — in plain language.
+                            Codexa is committed to transparent, secure, and responsible data handling. This policy explains exactly what we collect, why we collect it, and how you control it — in plain language.
                         </p>
                     </div>
 
@@ -458,7 +458,7 @@ const PrivacyPolicyHub = () => {
                             Questions about your data?
                         </h4>
                         <p className="text-xs sm:text-sm text-neutral-400 font-light leading-relaxed">
-                            <strong className="text-white font-semibold">Contact us at <a href="mailto:codesarthi.help@gmail.com" className="hover:underline">codesarthi.help@gmail.com</a>.</strong> We respond within 7 days.
+                            <strong className="text-white font-semibold">Contact us at <a href="mailto:codexa.help@gmail.com" className="hover:underline">codexa.help@gmail.com</a>.</strong> We respond within 7 days.
                         </p>
                     </div>
                 </div>
@@ -488,7 +488,7 @@ const PrivacyPolicyHub = () => {
                         <div className="bg-black/60 rounded-2xl p-6 sm:p-8 border border-[#171717] flex flex-col gap-6">
                             <div>
                                 <h3 className="text-lg sm:text-xl font-bold text-white mb-1">
-                                    CodeSarthi Technologies Private Limited
+                                    Codexa Technologies Private Limited
                                 </h3>
                                 <p className="text-sm text-neutral-400 font-light">
                                     Registered under the Indian Companies Act &middot; CIN pending
@@ -497,7 +497,7 @@ const PrivacyPolicyHub = () => {
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#1a1a1a]">
                                 <a 
-                                    href="mailto:codesarthi.help@gmail.com" 
+                                    href="mailto:codexa.help@gmail.com" 
                                     className="flex items-center gap-3 p-4 rounded-xl bg-[#0a0a0a] hover:bg-black transition-colors group"
                                 >
                                     <div className="w-10 h-10 rounded-lg bg-black flex items-center justify-center text-neutral-400 group-hover:text-white transition-colors border border-[#222]">
@@ -505,12 +505,12 @@ const PrivacyPolicyHub = () => {
                                     </div>
                                     <div>
                                         <span className="text-xs text-neutral-500 font-mono block">General support</span>
-                                        <span className="text-sm font-medium text-white group-hover:underline">codesarthi.help@gmail.com</span>
+                                        <span className="text-sm font-medium text-white group-hover:underline">codexa.help@gmail.com</span>
                                     </div>
                                 </a>
 
                                 <a 
-                                    href="mailto:dpo@codesarthi.in" 
+                                    href="mailto:dpo@codexa.in" 
                                     className="flex items-center gap-3 p-4 rounded-xl bg-[#0a0a0a] hover:bg-black transition-colors group"
                                 >
                                     <div className="w-10 h-10 rounded-lg bg-black flex items-center justify-center text-neutral-400 group-hover:text-white transition-colors border border-[#222]">
@@ -518,7 +518,7 @@ const PrivacyPolicyHub = () => {
                                     </div>
                                     <div>
                                         <span className="text-xs text-neutral-500 font-mono block">Data Protection Officer</span>
-                                        <span className="text-sm font-medium text-white group-hover:underline">dpo@codesarthi.in</span>
+                                        <span className="text-sm font-medium text-white group-hover:underline">dpo@codexa.in</span>
                                     </div>
                                 </a>
 
@@ -533,7 +533,7 @@ const PrivacyPolicyHub = () => {
                                 </div>
                                 
                                 <a 
-                                    href="https://codesarthi.in" 
+                                    href="https://codexa.in" 
                                     target="_blank"
                                     rel="noreferrer"
                                     className="flex items-center gap-3 p-4 rounded-xl bg-[#0a0a0a] hover:bg-black transition-colors group"
@@ -543,7 +543,7 @@ const PrivacyPolicyHub = () => {
                                     </div>
                                     <div>
                                         <span className="text-xs text-neutral-500 font-mono block">Website</span>
-                                        <span className="text-sm font-medium text-white group-hover:underline">codesarthi.in</span>
+                                        <span className="text-sm font-medium text-white group-hover:underline">codexa.in</span>
                                     </div>
                                 </a>
                             </div>
@@ -579,7 +579,7 @@ const PrivacyPolicyHub = () => {
 
                         {/* SECONDARY BUTTON -> #000000 / #0a0a0a styling */}
                         <a 
-                            href="mailto:codesarthi.help@gmail.com"
+                            href="mailto:codexa.help@gmail.com"
                             className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#000000] hover:bg-[#141414] text-neutral-300 hover:text-white font-bold text-base transition-all duration-300 border border-[#252525] flex items-center justify-center gap-2"
                         >
                             <span>Contact Support</span>

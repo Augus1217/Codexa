@@ -254,7 +254,7 @@ async function importSecrets(req, res) {
 
 /**
  * POST /api/projects/:projectId/environments/:environmentId/cli-inject
- * Batch reveal for CLI injection (codesarthi run).
+ * Batch reveal for CLI injection (codexa run).
  */
 async function cliInject(req, res) {
   try {

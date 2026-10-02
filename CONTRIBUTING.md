@@ -1,11 +1,11 @@
-# Contributing to CodeSarthi
+# Contributing to Codexa
 
-Thank you for your interest in contributing to CodeSarthi! This guide covers the process from fork to merged PR.
+Thank you for your interest in contributing to Codexa! This guide covers the process from fork to merged PR.
 
 ## Getting started
 
 1. **Fork** the repository on GitHub.
-2. **Clone** your fork: `git clone https://github.com/YOUR_USERNAME/codesarthi.git`
+2. **Clone** your fork: `git clone https://github.com/YOUR_USERNAME/codexa.git`
 3. **Set up** the development environment — see the [Development Setup](./docs-site/docs/contributing/development-setup.md) guide.
 
 ## Development workflow
@@ -104,4 +104,4 @@ Open an issue on GitHub with:
 
 ## Questions?
 
-Reach out via the [Support](https://codesarthi.in/support) page or open a GitHub Discussion.
+Reach out via the [Support](https://codexa.in/support) page or open a GitHub Discussion.

@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
 title: "Data Models"
-description: "Core Mongoose schemas powering the CodeSarthi backend."
+description: "Core Mongoose schemas powering the Codexa backend."
 ---
 
 # Data Models
 
-CodeSarthi uses MongoDB with Mongoose. This page outlines the core domain entities and their relationships.
+Codexa uses MongoDB with Mongoose. This page outlines the core domain entities and their relationships.
 
 ## Core Entities
 

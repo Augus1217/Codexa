@@ -69,7 +69,7 @@ const feedbackSchema = new Schema({
         match: [/^\S+@\S+\.\S+$/, "Please use a valid email address"],
     },
 
-    howDidYouHearAboutCodeSarthi: {
+    howDidYouHearAboutCodexa: {
         type: String,
         enum: [
             "Friend or colleague",

@@ -6,7 +6,7 @@ description: "How BullMQ workers and the transactional outbox pattern process as
 
 # Background Jobs
 
-CodeSarthi uses two async processing systems: **BullMQ job queues** for heavy AI workloads and a **transactional outbox** for event-driven side effects.
+Codexa uses two async processing systems: **BullMQ job queues** for heavy AI workloads and a **transactional outbox** for event-driven side effects.
 
 ## Why two systems?
 

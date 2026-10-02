@@ -1,38 +1,38 @@
 /**
- * Structured Data (JSON-LD) generators for CodeSarthi.
+ * Structured Data (JSON-LD) generators for Codexa.
  * All schemas follow https://schema.org specifications.
  */
 
-const BASE_URL = 'https://codesarthi.in';
+const BASE_URL = 'https://codexa.in';
 const LOGO_URL = `${BASE_URL}/favicon/favicon-96x96.png`;
 
 /**
- * Organization schema — represents CodeSarthi as an entity.
+ * Organization schema — represents Codexa as an entity.
  */
 export const organizationSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${BASE_URL}/#organization`,
-  name: 'CodeSarthi',
+  name: 'Codexa',
   url: BASE_URL,
   logo: LOGO_URL,
-  email: 'codesarthi.help@gmail.com',
+  email: 'codexa.help@gmail.com',
   sameAs: [
-    'https://github.com/Vineet-Chandel/Code-Sarthi',
-    'https://www.instagram.com/codesarthi/',
-    'https://x.com/codesarthi',
-    'https://www.youtube.com/@CodeSarthi-Social',
+    'https://github.com/Vineet-Chandel/Codexa',
+    'https://www.instagram.com/codexa/',
+    'https://x.com/codexa',
+    'https://www.youtube.com/@Codexa-Social',
   ],
 });
 
 /**
- * WebSite schema — represents the CodeSarthi website.
+ * WebSite schema — represents the Codexa website.
  */
 export const websiteSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': `${BASE_URL}/#website`,
-  name: 'CodeSarthi',
+  name: 'Codexa',
   url: BASE_URL,
   publisher: {
     '@id': `${BASE_URL}/#organization`,
@@ -61,12 +61,12 @@ export const webPageSchema = ({ name, description, url }) => ({
 });
 
 /**
- * SoftwareApplication schema for the CodeSarthi platform.
+ * SoftwareApplication schema for the Codexa platform.
  */
 export const softwareApplicationSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'CodeSarthi',
+  name: 'Codexa',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Web',
   url: BASE_URL,

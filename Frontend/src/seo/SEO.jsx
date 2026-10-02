@@ -1,11 +1,11 @@
 import { Helmet } from 'react-helmet';
 
-const BASE_URL = 'https://codesarthi.in';
+const BASE_URL = 'https://codexa.in';
 const DEFAULT_OG_IMAGE = `${BASE_URL}/img/image.png`;
-const SITE_NAME = 'CodeSarthi';
+const SITE_NAME = 'Codexa';
 
 /**
- * Central SEO component for CodeSarthi.
+ * Central SEO component for Codexa.
  * Uses react-helmet to manage document head per route.
  *
  * @param {Object} props

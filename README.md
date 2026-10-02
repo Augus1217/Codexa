@@ -1,12 +1,12 @@
-# CodeSarthi
+# Codexa
 
 > All-in-one developer productivity platform — project management, social networking, AI career tools, and personal knowledge base.
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## What is CodeSarthi?
+## What is Codexa?
 
-CodeSarthi helps developers manage their work, connect with peers, and advance their careers — all in one place.
+Codexa helps developers manage their work, connect with peers, and advance their careers — all in one place.
 
 | Section | What it does |
 |---------|-------------|
@@ -37,8 +37,8 @@ CodeSarthi helps developers manage their work, connect with peers, and advance t
 
 ```bash
 # Clone
-git clone https://github.com/codesarthi/codesarthi.git
-cd codesarthi
+git clone https://github.com/codexa/codexa.git
+cd codexa
 
 # Backend
 cd Backend

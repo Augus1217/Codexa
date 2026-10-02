@@ -68,7 +68,7 @@ text-white font-extrabold
                     >
                         Defend Your Career with{" "} <br />
                         <span className="bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
-                            CodeSarthi
+                            Codexa
                         </span>
                     </h1>
 

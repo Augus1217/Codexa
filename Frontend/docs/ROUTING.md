@@ -1,6 +1,6 @@
 # Frontend routing
 
-> Every route defined in [`App.jsx`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Frontend/src/App.jsx). The app uses React Router v7 with a single `<BrowserRouter>`. Protected routes are nested under the [`Body`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Frontend/src/Body.jsx) layout and guarded by [`ProtectedRoute`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Frontend/src/ProtectedRoute.jsx). This file does not cover individual component internals.
+> Every route defined in [`App.jsx`](file:///Users/vineetchandel/Developer/Codexa-main/Frontend/src/App.jsx). The app uses React Router v7 with a single `<BrowserRouter>`. Protected routes are nested under the [`Body`](file:///Users/vineetchandel/Developer/Codexa-main/Frontend/src/Body.jsx) layout and guarded by [`ProtectedRoute`](file:///Users/vineetchandel/Developer/Codexa-main/Frontend/src/ProtectedRoute.jsx). This file does not cover individual component internals.
 
 ---
 
@@ -117,7 +117,7 @@ graph TD
 | `/engineering` | `Engineering` | — | — | none |
 | `/new-updates` | `NewUpdates` | — | — | none |
 | `/new-updates/:slug` | `UpdateDetail` | — | — | none |
-| `/how-to-use` | `UseCodeSarthi` | — | — | none |
+| `/how-to-use` | `UseCodexa` | — | — | none |
 | `/mock-interview` | `MockInterview` | — | — | none |
 | `/resume-builder` | `ResumeBuilder` | — | — | none |
 | `/smart-scheduler---lakshya` | `SmartSchedulerLakshya` | — | — | none |
@@ -125,7 +125,7 @@ graph TD
 
 ### Protected routes (under `/app`, `Body` layout + `ProtectedRoute` guard)
 
-All routes below are nested inside `<Body>` → `<ProtectedRoute>`. The `Body` component renders the [`NavBar`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Frontend/src/components/Navbar) shell and wraps children in a [`SocketProvider`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Frontend/src/socket/SocketProvider).
+All routes below are nested inside `<Body>` → `<ProtectedRoute>`. The `Body` component renders the [`NavBar`](file:///Users/vineetchandel/Developer/Codexa-main/Frontend/src/components/Navbar) shell and wraps children in a [`SocketProvider`](file:///Users/vineetchandel/Developer/Codexa-main/Frontend/src/socket/SocketProvider).
 
 #### Core
 
@@ -242,7 +242,7 @@ All routes below are nested inside `<Body>` → `<ProtectedRoute>`. The `Body` c
 
 ## Layout and shell
 
-The [`Body`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Frontend/src/Body.jsx) component serves as the shared layout for all protected routes:
+The [`Body`](file:///Users/vineetchandel/Developer/Codexa-main/Frontend/src/Body.jsx) component serves as the shared layout for all protected routes:
 
 1. **On mount**: fetches user profile via `GET /profile/me`, dispatches to Redux store (`addUser`). Redirects to `/login` on 401.
 2. **Renders**: `SocketProvider` → fixed-height `NavBar` (53px) → scrollable `<Outlet>` area.
@@ -250,11 +250,11 @@ The [`Body`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Frontend/src/
 
 ## Route guard
 
-[`ProtectedRoute`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Frontend/src/ProtectedRoute.jsx) reads `user` and `loading` from the Redux `user` slice. If `user` is null and loading is complete, it redirects to `/login`. Otherwise renders `<Outlet>` passing through the Body's outlet context.
+[`ProtectedRoute`](file:///Users/vineetchandel/Developer/Codexa-main/Frontend/src/ProtectedRoute.jsx) reads `user` and `loading` from the Redux `user` slice. If `user` is null and loading is complete, it redirects to `/login`. Otherwise renders `<Outlet>` passing through the Body's outlet context.
 
 ## Global overlays
 
 Two global keyboard-triggered overlays are registered in `App.jsx`:
 
-- **Search palette** (`⌘K`): [`SearchPalette`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Frontend/src/Pages/Toolkit/components/docs/SearchPalette) component.
-- **Quick capture** (`⌘⇧K` or `⌘J`): [`QuickCaptureModal`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Frontend/src/components/QuickCaptureModal) component.
+- **Search palette** (`⌘K`): [`SearchPalette`](file:///Users/vineetchandel/Developer/Codexa-main/Frontend/src/Pages/Toolkit/components/docs/SearchPalette) component.
+- **Quick capture** (`⌘⇧K` or `⌘J`): [`QuickCaptureModal`](file:///Users/vineetchandel/Developer/Codexa-main/Frontend/src/components/QuickCaptureModal) component.

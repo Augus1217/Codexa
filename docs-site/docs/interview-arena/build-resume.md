@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
 title: "Build Your Resume"
-description: "Tutorial: create a professional resume using the CodeSarthi resume builder."
+description: "Tutorial: create a professional resume using the Codexa resume builder."
 ---
 
 # Build Your Resume
 
-This tutorial walks you through creating a complete professional resume using the CodeSarthi resume builder. You can then analyze and improve it with AI.
+This tutorial walks you through creating a complete professional resume using the Codexa resume builder. You can then analyze and improve it with AI.
 
 ## Open the resume builder
 

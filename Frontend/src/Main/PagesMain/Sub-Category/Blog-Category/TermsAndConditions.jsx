@@ -14,7 +14,7 @@ const SECTIONS = [
         num: '01',
         title: 'Acceptance of Terms',
         content: [
-            { heading: '1.1 Binding Contract', text: 'Your use of the Platform creates a binding contract between you and CodeSarthi Technologies Private Limited ("CodeSarthi", "we", "us"), a company registered in Kanpur, Uttar Pradesh, India.' },
+            { heading: '1.1 Binding Contract', text: 'Your use of the Platform creates a binding contract between you and Codexa Technologies Private Limited ("Codexa", "we", "us"), a company registered in Kanpur, Uttar Pradesh, India.' },
             { heading: '1.2 Modifications', text: 'We may update these Terms. Continued use after notice (via email, Platform notification, or website posting) constitutes acceptance of the updated Terms.' },
             { heading: '1.3 Additional Terms', text: 'Certain features (e.g., Premium Subscriptions, API access) are subject to Additional Terms provided at signup or feature activation.' },
         ],
@@ -35,7 +35,7 @@ const SECTIONS = [
         title: 'User Accounts & Security',
         content: [
             { heading: '3.1 Account Creation', text: 'Provide accurate, complete information. You control account settings and must update them promptly when information changes.' },
-            { heading: '3.2 Credentials', text: 'Keep login credentials strictly confidential. Notify us immediately of any unauthorized use at codesarthi.help@gmail.com .' },
+            { heading: '3.2 Credentials', text: 'Keep login credentials strictly confidential. Notify us immediately of any unauthorized use at codexa.help@gmail.com .' },
             { heading: '3.3 Account Responsibility', text: 'You are solely liable for all activities under your account, including activities carried out by authorized users you permit.' },
             { heading: '3.4 Suspension/Termination', text: 'We may suspend or terminate accounts for violations of these Terms, without prior notice, at our sole discretion.' },
         ],
@@ -60,7 +60,7 @@ const SECTIONS = [
         title: 'User Content & Collaboration',
         content: [
             { heading: '5.1 Ownership', text: 'You retain full ownership of User Content (e.g., resumes, messages, projects, code, media) that you upload or share on the Platform.' },
-            { heading: '5.2 License Grant', text: 'By uploading or sharing, you grant CodeSarthi a worldwide, non-exclusive, royalty-free, sublicensable license to store, process, display, distribute, and create derivative works (e.g., AI-enhanced resumes) from your User Content for Platform functionality, and to promote the Platform with your prior consent.' },
+            { heading: '5.2 License Grant', text: 'By uploading or sharing, you grant Codexa a worldwide, non-exclusive, royalty-free, sublicensable license to store, process, display, distribute, and create derivative works (e.g., AI-enhanced resumes) from your User Content for Platform functionality, and to promote the Platform with your prior consent.' },
             { heading: '5.3 Representations', text: 'You warrant that your User Content does not infringe any applicable laws or third-party rights, and that you hold all necessary permissions. You agree to indemnify us for any claims arising from your content.' },
             { heading: '5.4 Collaboration Features', text: 'Content shared in workspaces or projects is visible to invited collaborators. Project leaders control member access; all members must respect confidentiality obligations.' },
         ],
@@ -144,7 +144,7 @@ const SECTIONS = [
         title: 'Disclaimers & Limitation of Liability',
         content: [
             { heading: '13.1 Disclaimer', text: 'THE PLATFORM IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND — EXPRESS OR IMPLIED — INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. AI outputs and career tools provide no guarantee of job placement or career outcomes.' },
-            { heading: '13.2 Limitation', text: 'TO THE MAXIMUM EXTENT PERMITTED BY LAW, CODESARTHI\'S TOTAL AGGREGATE LIABILITY SHALL NOT EXCEED THE FEES YOU PAID IN THE PRIOR 12 MONTHS. WE ARE NOT LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES INCLUDING LOST PROFITS, DATA LOSS, OR LOST CAREER OPPORTUNITIES.' },
+            { heading: '13.2 Limitation', text: 'TO THE MAXIMUM EXTENT PERMITTED BY LAW, CODEXA\'S TOTAL AGGREGATE LIABILITY SHALL NOT EXCEED THE FEES YOU PAID IN THE PRIOR 12 MONTHS. WE ARE NOT LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES INCLUDING LOST PROFITS, DATA LOSS, OR LOST CAREER OPPORTUNITIES.' },
             { heading: '13.3 Third Parties', text: 'We are not responsible for user-generated content, third-party links or integrated services, or outcomes resulting from team collaboration on the Platform.' },
         ],
     },
@@ -153,9 +153,9 @@ const SECTIONS = [
         num: '14',
         title: 'Intellectual Property',
         content: [
-            { heading: '14.1 Our Rights', text: 'The Platform, including its AI models, design, codebase, trademarks, and all associated intellectual property, is owned exclusively by CodeSarthi Technologies Private Limited and protected by applicable IP laws.' },
+            { heading: '14.1 Our Rights', text: 'The Platform, including its AI models, design, codebase, trademarks, and all associated intellectual property, is owned exclusively by Codexa Technologies Private Limited and protected by applicable IP laws.' },
             { heading: '14.2 Restrictions', text: 'You may not reverse-engineer, scrape, copy, or commercially exploit any part of the Platform without an express written license from us.' },
-            { heading: '14.3 Feedback', text: 'Any suggestions, ideas, or feedback you voluntarily submit to us may be used by CodeSarthi without restriction, and may be compensated at our sole discretion.' },
+            { heading: '14.3 Feedback', text: 'Any suggestions, ideas, or feedback you voluntarily submit to us may be used by Codexa without restriction, and may be compensated at our sole discretion.' },
         ],
     },
     {
@@ -174,7 +174,7 @@ const SECTIONS = [
         content: [
             { heading: '16.1 Governing Law', text: 'These Terms are governed exclusively by the laws of India, without regard to conflict of law principles.' },
             { heading: '16.2 Jurisdiction', text: 'The courts of Kanpur, Uttar Pradesh, India shall have exclusive jurisdiction over any disputes arising out of or in connection with these Terms.' },
-            { heading: '16.3 Dispute Notice', text: 'Prior to initiating any legal proceedings, you must provide CodeSarthi with 30 days\' written notice of the dispute to allow for good-faith resolution.' },
+            { heading: '16.3 Dispute Notice', text: 'Prior to initiating any legal proceedings, you must provide Codexa with 30 days\' written notice of the dispute to allow for good-faith resolution.' },
         ],
     },
     {
@@ -182,7 +182,7 @@ const SECTIONS = [
         num: '17',
         title: 'Miscellaneous',
         content: [
-            { heading: '17.1 Entire Agreement', text: 'These Terms, together with our Privacy Policy and any applicable Additional Terms, constitute the entire agreement between you and CodeSarthi regarding the Platform.' },
+            { heading: '17.1 Entire Agreement', text: 'These Terms, together with our Privacy Policy and any applicable Additional Terms, constitute the entire agreement between you and Codexa regarding the Platform.' },
             { heading: '17.2 Severability', text: 'If any provision of these Terms is held invalid or unenforceable, the remaining provisions will continue in full force and effect.' },
             { heading: '17.3 No Waiver', text: 'Our failure to enforce any right or provision of these Terms shall not constitute a waiver of that right or provision.' },
             { heading: '17.4 Assignment', text: 'We may assign or transfer our rights and obligations under these Terms. You may not assign your rights without our prior written consent.' },
@@ -342,7 +342,7 @@ const TermsAndConditions = () => {
                             <span className="text-neutral-400 font-light">Conditions</span>
                         </h1>
                         <p className="text-base sm:text-lg text-neutral-400 max-w-2xl leading-relaxed font-light">
-                            These architectural rules and contractual obligations govern your access to and use of the CodeSarthi developer ecosystem—including our AI engines, code collaboration workspaces, and API integrations.
+                            These architectural rules and contractual obligations govern your access to and use of the Codexa developer ecosystem—including our AI engines, code collaboration workspaces, and API integrations.
                         </p>
                     </div>
 
@@ -385,7 +385,7 @@ const TermsAndConditions = () => {
                             Important Advisory
                         </h4>
                         <p className="text-xs sm:text-sm text-neutral-400 font-light leading-relaxed">
-                            <strong className="text-white font-semibold">These Terms constitute an enlivened digital contract under Indian law.</strong> By continuing to use, interact with, or register inside CodeSarthi workspaces, you formally verify that you possess the statutory legal capacity (18+ years) and assent to be bound unconditionally by every covenant documented below.
+                            <strong className="text-white font-semibold">These Terms constitute an enlivened digital contract under Indian law.</strong> By continuing to use, interact with, or register inside Codexa workspaces, you formally verify that you possess the statutory legal capacity (18+ years) and assent to be bound unconditionally by every covenant documented below.
                         </p>
                     </div>
                 </div>
@@ -415,7 +415,7 @@ const TermsAndConditions = () => {
                         <div className="bg-black/60 rounded-2xl p-6 sm:p-8 border border-[#171717] flex flex-col gap-6">
                             <div>
                                 <h3 className="text-lg sm:text-xl font-bold text-white mb-1">
-                                    CodeSarthi Technologies Private Limited
+                                    Codexa Technologies Private Limited
                                 </h3>
                                 <p className="text-sm text-neutral-400 font-light">
                                     Engineered with passion in INDIA 🇮🇳 &mdash; Dedicated to radical software craftsmanship.
@@ -424,7 +424,7 @@ const TermsAndConditions = () => {
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#1a1a1a]">
                                 <a 
-                                    href="mailto:codesarthi.help@gmail.com" 
+                                    href="mailto:codexa.help@gmail.com" 
                                     className="flex items-center gap-3 p-4 rounded-xl bg-[#0a0a0a] hover:bg-black transition-colors group"
                                 >
                                     <div className="w-10 h-10 rounded-lg bg-black flex items-center justify-center text-neutral-400 group-hover:text-white transition-colors border border-[#222]">
@@ -432,7 +432,7 @@ const TermsAndConditions = () => {
                                     </div>
                                     <div>
                                         <span className="text-xs text-neutral-500 font-mono block">Legal Inquiry Desk</span>
-                                        <span className="text-sm font-medium text-white group-hover:underline">codesarthi.help@gmail.com</span>
+                                        <span className="text-sm font-medium text-white group-hover:underline">codexa.help@gmail.com</span>
                                     </div>
                                 </a>
 
@@ -478,7 +478,7 @@ const TermsAndConditions = () => {
 
                         {/* SECONDARY BUTTON -> #000000 / #0a0a0a styling */}
                         <a 
-                            href="mailto:codesarthi.help@gmail.com"
+                            href="mailto:codexa.help@gmail.com"
                             className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#000000] hover:bg-[#141414] text-neutral-300 hover:text-white font-bold text-base transition-all duration-300 border border-[#252525] flex items-center justify-center gap-2"
                         >
                             <span>Contact Support Desk</span>

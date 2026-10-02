@@ -131,7 +131,7 @@ const ProjectIntelligenceDashboard = () => {
                                 <ul className="space-y-3">
                                     <li className="flex items-start gap-3 text-sm text-theme-text-secondary">
                                         <div className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />
-                                        <span>Improve API architecture documentation on <strong>CodeSarthi</strong> to boost architecture evidence.</span>
+                                        <span>Improve API architecture documentation on <strong>Codexa</strong> to boost architecture evidence.</span>
                                     </li>
                                     <li className="flex items-start gap-3 text-sm text-theme-text-secondary">
                                         <div className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 shrink-0" />

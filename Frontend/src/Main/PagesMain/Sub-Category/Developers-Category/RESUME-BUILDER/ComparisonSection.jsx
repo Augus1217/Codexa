@@ -224,7 +224,7 @@ export default function ComparisonSection() {
                                         className="text-xl font-extrabold"
 
                                     >
-                                        CodeSarthi Resume Builder
+                                        Codexa Resume Builder
                                     </span>
                                 </div>
                                 <div className="absolute inset-0 rounded-none pointer-events-none" style={{ boxShadow: "inset 0 0 40px rgba(52,211,153,0.03)" }} />
@@ -326,7 +326,7 @@ export default function ComparisonSection() {
                                         className="p-4 md:p-5  bg-white w-full rounded-b-xl flex-col flex items-start gap-2 justify-start relative border-accent "
 
                                     >
-                                        <div className="text-black font-bold">CodeSarthi Resume Builder </div>
+                                        <div className="text-black font-bold">Codexa Resume Builder </div>
                                         <Cell data={items.ours} highlight={true} />
                                     </div>
                                 </span>

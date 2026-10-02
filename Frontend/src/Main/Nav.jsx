@@ -11,7 +11,7 @@ const socials = [
                 <path strokeLinecap="round" d="M15.9 8.1v.01"></path>
                 <circle cx={12} cy={12} r={3}></circle>
             </g>
-        </svg>), label: "Instagram", href: "https://www.instagram.com/codesarthik06/"
+        </svg>), label: "Instagram", href: "https://www.instagram.com/codexak06/"
     },
     {
         icon: (<svg xmlns="http://www.w3.org/2000/svg" width="1.7em" height="1.7em" viewBox="0 0 24 24">
@@ -20,17 +20,17 @@ const socials = [
                 <path stroke="#b5b3b3ff" strokeLinejoin="round" strokeMiterlimit={10} strokeWidth={1.5} d="M20.595 4.463A2.77 2.77 0 0 1 22.54 6.42c.46 1.728.46 5.33.46 5.33s0 3.604-.46 5.33a2.77 2.77 0 0 1-1.945 1.958C18.88 19.5 12 19.5 12 19.5s-6.879 0-8.595-.462A2.77 2.77 0 0 1 1.46 17.08C1 15.353 1 11.75 1 11.75s0-3.602.46-5.33a2.77 2.77 0 0 1 1.945-1.957C5.12 4 12 4 12 4s6.88 0 8.595.463Z"></path>
                 <path stroke="#b5b3b3ff" strokeLinejoin="round" strokeMiterlimit={10} strokeWidth={1.5} d="M9.75 15.021V8.48l5.75 3.271z"></path>
             </g>
-        </svg>), label: "YouTube", href: "https://www.youtube.com/@CodeSarthi-ZENITH"
+        </svg>), label: "YouTube", href: "https://www.youtube.com/@Codexa-ZENITH"
     },
     {
         icon: (<svg xmlns="http://www.w3.org/2000/svg" width="1.7em" height="1.7em" viewBox="0 0 24 24">
             <path fill="#b5b3b3ff" d="M7.125 3.75h9.75c.813 0 1.468 0 2 .043c.546.045 1.026.14 1.47.366a3.75 3.75 0 0 1 1.64 1.639c.226.444.32.924.365 1.47q.01.12.016.247a.75.75 0 0 1 .014.336c.013.41.013.879.013 1.417v5.464c0 .813 0 1.469-.043 2c-.045.546-.14 1.026-.366 1.47a3.75 3.75 0 0 1-1.639 1.64c-.444.226-.924.32-1.47.365c-.532.043-1.187.043-2 .043h-9.75c-.813 0-1.468 0-2-.043c-.546-.045-1.026-.14-1.47-.366a3.75 3.75 0 0 1-1.639-1.639c-.226-.444-.32-.924-.365-1.47c-.044-.531-.044-1.187-.044-2V9.268c0-.538 0-1.007.013-1.417a.75.75 0 0 1 .014-.336q.007-.128.017-.246c.044-.547.139-1.027.365-1.471a3.75 3.75 0 0 1 1.639-1.64c.444-.226.924-.32 1.47-.365c.532-.043 1.187-.043 2-.043M20.85 7.341c-.038-.423-.105-.672-.202-.862a2.25 2.25 0 0 0-.983-.984c-.198-.1-.459-.17-.913-.207c-.462-.037-1.057-.038-1.909-.038H7.157c-.852 0-1.446 0-1.91.038c-.453.037-.714.107-.911.207a2.25 2.25 0 0 0-.984.984c-.096.19-.164.439-.202.862l6.604 4.403c1.01.674 1.363.895 1.722.981a2.25 2.25 0 0 0 1.048 0c.36-.086.711-.307 1.723-.981z"></path>
-        </svg>), label: "Email", href: "mailto:codesarthi.headmail@gmail.com"
+        </svg>), label: "Email", href: "mailto:codexa.headmail@gmail.com"
     },
     {
         icon: (<svg xmlns="http://www.w3.org/2000/svg" width="1.7em" height="1.7em" viewBox="0 0 24 24">
             <path fill="#b5b3b3ff" d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"></path>
-        </svg>), label: "GitHub", href: "https://github.com/Vineet-Chandel/Code-Sarthi"
+        </svg>), label: "GitHub", href: "https://github.com/Vineet-Chandel/Codexa"
     },
 ];
 
@@ -89,7 +89,7 @@ const blogsCategories = [
             title: "RESOURCES",
             items: [
                 { name: "Engineering and Developers", desc: "Deep dives into our engineering", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M16 18l6-6-6-6"></path><path d="M8 6l-6 6 6 6"></path></svg>, path: "/engineering-and-developers" },
-                { name: "How to use CodeSarthi", desc: "Guides and tutorials", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>, path: "/how-to-use-codesarthi" }
+                { name: "How to use Codexa", desc: "Guides and tutorials", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>, path: "/how-to-use-codexa" }
             ]
         }
     ]
@@ -157,7 +157,7 @@ const Nav = ({ ctaData }) => {
 
 
             <div onClick={() => {
-                if (ctaData === "Open Codesarthi") {
+                if (ctaData === "Open Codexa") {
                     navigate("/app/dashboard")
                 } else {
                     navigate("/login")

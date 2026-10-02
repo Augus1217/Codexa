@@ -1,5 +1,5 @@
 
-# This the docker file of the CodeSarthi Backend
+# This the docker file of the Codexa Backend
 
 # We know that the project is of the Node.js so rather than creating the Docker image on the top of unbuntu or scratch we will create on the top of node.js
 
@@ -12,7 +12,7 @@ FROM node:22-alpine AS builder
 # | node:22-slim     | 220–300 MB | Production      |
 # | node:22-alpine   | 60–90 MB   | Lightweight     |
 
-WORKDIR /CodeSarthi-Backend
+WORKDIR /Codexa-Backend
 
 # now the work of copying the file to image arises,
 # there is the command as -- 

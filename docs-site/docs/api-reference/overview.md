@@ -1,19 +1,19 @@
 ---
 sidebar_position: 1
 title: "API Overview"
-description: "Base URL, authentication, errors, and conventions for the CodeSarthi API."
+description: "Base URL, authentication, errors, and conventions for the Codexa API."
 ---
 
 # API Reference — Overview
 
-This section documents every HTTP endpoint in the CodeSarthi backend. All routes are mounted under the `/api` prefix.
+This section documents every HTTP endpoint in the Codexa backend. All routes are mounted under the `/api` prefix.
 
 ## Base URL
 
 | Environment | Base URL |
 |-------------|----------|
 | Local dev | `http://localhost:3000/api` |
-| Production | `https://codesarthi.in/api` |
+| Production | `https://codexa.in/api` |
 
 ## Authentication
 

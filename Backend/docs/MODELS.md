@@ -55,7 +55,7 @@ erDiagram
 
 ## Users
 
-**Collection**: `Users` · **File**: [`user.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/user.js)
+**Collection**: `Users` · **File**: [`user.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/user.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -86,22 +86,22 @@ erDiagram
 
 | File | Access |
 |---|---|
-| [`middlewares/userAuth.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/middlewares/userAuth.js) | read (findById) |
-| [`routes/authentication.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/authentication.js) | read/write (signup, signin, verify email) |
-| [`routes/profRouter.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/profRouter.js) | read/write (profile CRUD, delete account) |
-| [`routes/passwordManagment.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/passwordManagment.js) | read/write (reset / forgot password) |
-| [`routes/userPreferennce.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/userPreferennce.js) | read (feed, connections lists) |
-| [`routes/request.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/request.js) | read (lookup by username) |
-| [`routes/profilePic.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/profilePic.js) | write (photo upload) |
-| [`workers/outboxProcessor.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/workers/outboxProcessor.js) | read (lookup for email) |
-| [`Socket/Auth/authenticateSocket.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/Socket/Auth/authenticateSocket.js) | read (WebSocket auth) |
-| [`controllers/exploreController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/exploreController.js) | read (developer search/feed) |
+| [`middlewares/userAuth.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/middlewares/userAuth.js) | read (findById) |
+| [`routes/authentication.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/authentication.js) | read/write (signup, signin, verify email) |
+| [`routes/profRouter.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/profRouter.js) | read/write (profile CRUD, delete account) |
+| [`routes/passwordManagment.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/passwordManagment.js) | read/write (reset / forgot password) |
+| [`routes/userPreferennce.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/userPreferennce.js) | read (feed, connections lists) |
+| [`routes/request.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/request.js) | read (lookup by username) |
+| [`routes/profilePic.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/profilePic.js) | write (photo upload) |
+| [`workers/outboxProcessor.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/workers/outboxProcessor.js) | read (lookup for email) |
+| [`Socket/Auth/authenticateSocket.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/Socket/Auth/authenticateSocket.js) | read (WebSocket auth) |
+| [`controllers/exploreController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/exploreController.js) | read (developer search/feed) |
 
 ---
 
 ## Team
 
-**Collection**: `Team` · **File**: [`team.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/team.js)
+**Collection**: `Team` · **File**: [`team.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/team.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -122,16 +122,16 @@ erDiagram
 
 | File | Access |
 |---|---|
-| [`routes/teamRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/teamRoutes.js) | CRUD, invite, archive, logo upload |
-| [`controllers/teamController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/teamController.js) | read/write |
-| [`middleware/team.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/middleware/team.js) | read (membership check) |
-| [`services/teamSuccession.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/teamSuccession.js) | write (ownership succession) |
+| [`routes/teamRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/teamRoutes.js) | CRUD, invite, archive, logo upload |
+| [`controllers/teamController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/teamController.js) | read/write |
+| [`middleware/team.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/middleware/team.js) | read (membership check) |
+| [`services/teamSuccession.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/teamSuccession.js) | write (ownership succession) |
 
 ---
 
 ## TeamMember
 
-**Collection**: `TeamMember` · **File**: [`teamMember.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/teamMember.js)
+**Collection**: `TeamMember` · **File**: [`teamMember.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/teamMember.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -148,16 +148,16 @@ erDiagram
 
 | File | Access |
 |---|---|
-| [`middleware/team.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/middleware/team.js) | read (requireTeamMembership) |
-| [`controllers/teamController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/teamController.js) | read/write (join, leave, remove, role change) |
-| [`services/teamSuccession.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/teamSuccession.js) | read/write (find successor) |
-| [`controllers/analyticsController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/analyticsController.js) | read |
+| [`middleware/team.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/middleware/team.js) | read (requireTeamMembership) |
+| [`controllers/teamController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/teamController.js) | read/write (join, leave, remove, role change) |
+| [`services/teamSuccession.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/teamSuccession.js) | read/write (find successor) |
+| [`controllers/analyticsController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/analyticsController.js) | read |
 
 ---
 
 ## Project
 
-**Collection**: `Project` · **File**: [`project.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/project.js)
+**Collection**: `Project` · **File**: [`project.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/project.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -181,20 +181,20 @@ erDiagram
 
 | File | Access |
 |---|---|
-| [`routes/projectRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/projectRoutes.js) | CRUD, banner, slug |
-| [`controllers/projectController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/projectController.js) | read/write |
-| [`routes/personalProjectRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/personalProjectRoutes.js) | CRUD for teamId=null projects |
-| [`controllers/personalProjectController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/personalProjectController.js) | read/write |
-| [`routes/publicRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/publicRoutes.js) | read (by publicSlug) |
-| [`routes/githubRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/githubRoutes.js) | read/write (connect repo) |
-| [`workers/githubSyncWorker.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/workers/githubSyncWorker.js) | read |
-| [`controllers/exploreController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/exploreController.js) | read (public projects) |
+| [`routes/projectRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/projectRoutes.js) | CRUD, banner, slug |
+| [`controllers/projectController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/projectController.js) | read/write |
+| [`routes/personalProjectRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/personalProjectRoutes.js) | CRUD for teamId=null projects |
+| [`controllers/personalProjectController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/personalProjectController.js) | read/write |
+| [`routes/publicRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/publicRoutes.js) | read (by publicSlug) |
+| [`routes/githubRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/githubRoutes.js) | read/write (connect repo) |
+| [`workers/githubSyncWorker.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/workers/githubSyncWorker.js) | read |
+| [`controllers/exploreController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/exploreController.js) | read (public projects) |
 
 ---
 
 ## Issue
 
-**Collection**: `Issue` · **File**: [`issue.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/issue.js)
+**Collection**: `Issue` · **File**: [`issue.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/issue.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -223,19 +223,19 @@ erDiagram
 
 | File | Access |
 |---|---|
-| [`routes/issueRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/issueRoutes.js) | CRUD, claim/assign/unclaim |
-| [`controllers/issueController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/issueController.js) | read/write |
-| [`routes/projectRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/projectRoutes.js) | create/list under project |
-| [`middleware/issue.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/middleware/issue.js) | read (ownership check) |
-| [`services/contractGenerationService.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/contractGenerationService.js) | read |
-| [`services/verificationLifecycleService.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/verificationLifecycleService.js) | write (update verification status) |
-| [`controllers/noteController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/noteController.js) | write (note-to-issue conversion) |
+| [`routes/issueRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/issueRoutes.js) | CRUD, claim/assign/unclaim |
+| [`controllers/issueController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/issueController.js) | read/write |
+| [`routes/projectRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/projectRoutes.js) | create/list under project |
+| [`middleware/issue.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/middleware/issue.js) | read (ownership check) |
+| [`services/contractGenerationService.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/contractGenerationService.js) | read |
+| [`services/verificationLifecycleService.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/verificationLifecycleService.js) | write (update verification status) |
+| [`controllers/noteController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/noteController.js) | write (note-to-issue conversion) |
 
 ---
 
 ## VerificationContract
 
-**Collection**: `VerificationContract` · **File**: [`verificationContract.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/verificationContract.js)
+**Collection**: `VerificationContract` · **File**: [`verificationContract.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/verificationContract.js)
 
 Contains sub-schemas: Requirement, Checkpoint, EdgeCase, ExpectedBehavior, TestExpectation, EvidenceRequirement, VerificationRule, StrategicDirective.
 
@@ -271,16 +271,16 @@ Contains sub-schemas: Requirement, Checkpoint, EdgeCase, ExpectedBehavior, TestE
 
 | File | Access |
 |---|---|
-| [`routes/verificationContractRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/verificationContractRoutes.js) | CRUD, approve, regenerate |
-| [`controllers/verificationContractController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/verificationContractController.js) | read/write |
-| [`services/contractGenerationService.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/contractGenerationService.js) | write (AI generation) |
-| [`workers/outboxProcessor.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/workers/outboxProcessor.js) | triggers generation via outbox |
+| [`routes/verificationContractRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/verificationContractRoutes.js) | CRUD, approve, regenerate |
+| [`controllers/verificationContractController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/verificationContractController.js) | read/write |
+| [`services/contractGenerationService.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/contractGenerationService.js) | write (AI generation) |
+| [`workers/outboxProcessor.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/workers/outboxProcessor.js) | triggers generation via outbox |
 
 ---
 
 ## EvidenceSubmission
 
-**Collection**: `EvidenceSubmission` · **File**: [`evidenceSubmission.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/evidenceSubmission.js)
+**Collection**: `EvidenceSubmission` · **File**: [`evidenceSubmission.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/evidenceSubmission.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -305,15 +305,15 @@ Contains sub-schemas: Requirement, Checkpoint, EdgeCase, ExpectedBehavior, TestE
 
 | File | Access |
 |---|---|
-| [`routes/evidenceSubmissionRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/evidenceSubmissionRoutes.js) | submit, list, details |
-| [`controllers/evidenceSubmissionController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/evidenceSubmissionController.js) | read/write |
-| [`workers/evidenceCollectorWorker.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/workers/evidenceCollectorWorker.js) | read/write (main processing) |
+| [`routes/evidenceSubmissionRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/evidenceSubmissionRoutes.js) | submit, list, details |
+| [`controllers/evidenceSubmissionController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/evidenceSubmissionController.js) | read/write |
+| [`workers/evidenceCollectorWorker.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/workers/evidenceCollectorWorker.js) | read/write (main processing) |
 
 ---
 
 ## VerificationResult
 
-**Collection**: `VerificationResult` · **File**: [`verificationResult.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/verificationResult.js)
+**Collection**: `VerificationResult` · **File**: [`verificationResult.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/verificationResult.js)
 
 This is the largest model in the system. It stores the immutable audit trail of the 3-agent verification pipeline (Claimant / Skeptic / Judge).
 
@@ -346,15 +346,15 @@ Key fields (abbreviated — see source for full 200-line schema):
 
 | File | Access |
 |---|---|
-| [`workers/evidenceCollectorWorker.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/workers/evidenceCollectorWorker.js) | write (save result) |
-| [`controllers/evidenceSubmissionController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/evidenceSubmissionController.js) | read (latest verification, resolve) |
-| [`services/verificationLifecycleService.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/verificationLifecycleService.js) | read (update issue status from verdict) |
+| [`workers/evidenceCollectorWorker.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/workers/evidenceCollectorWorker.js) | write (save result) |
+| [`controllers/evidenceSubmissionController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/evidenceSubmissionController.js) | read (latest verification, resolve) |
+| [`services/verificationLifecycleService.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/verificationLifecycleService.js) | read (update issue status from verdict) |
 
 ---
 
 ## Conversation
 
-**Collection**: `conversation` · **File**: [`conversation.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/conversation.js)
+**Collection**: `conversation` · **File**: [`conversation.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/conversation.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -377,16 +377,16 @@ Key fields (abbreviated — see source for full 200-line schema):
 
 | File | Access |
 |---|---|
-| [`routes/chatController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/chatController.js) | read/write (list chats, send message, saved messages) |
-| [`Socket/Handlers/messageHandler.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/Socket/Handlers/messageHandler.js) | read (member lookup for broadcast) |
-| [`Socket/Services/MessageService.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/Socket/Services/MessageService.js) | read/write |
-| [`controllers/teamController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/teamController.js) | write (create generalConversation on team create) |
+| [`routes/chatController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/chatController.js) | read/write (list chats, send message, saved messages) |
+| [`Socket/Handlers/messageHandler.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/Socket/Handlers/messageHandler.js) | read (member lookup for broadcast) |
+| [`Socket/Services/MessageService.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/Socket/Services/MessageService.js) | read/write |
+| [`controllers/teamController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/teamController.js) | write (create generalConversation on team create) |
 
 ---
 
 ## Message
 
-**Collection**: `message` · **File**: [`message.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/message.js)
+**Collection**: `message` · **File**: [`message.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/message.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -410,14 +410,14 @@ Key fields (abbreviated — see source for full 200-line schema):
 
 | File | Access |
 |---|---|
-| [`routes/chatController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/chatController.js) | read/write |
-| [`Socket/Services/MessageService.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/Socket/Services/MessageService.js) | write (WebSocket messages) |
+| [`routes/chatController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/chatController.js) | read/write |
+| [`Socket/Services/MessageService.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/Socket/Services/MessageService.js) | write (WebSocket messages) |
 
 ---
 
 ## Note
 
-**Collection**: `Notes` · **File**: [`note.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/note.js)
+**Collection**: `Notes` · **File**: [`note.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/note.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -443,14 +443,14 @@ Key fields (abbreviated — see source for full 200-line schema):
 
 | File | Access |
 |---|---|
-| [`routes/noteRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/noteRoutes.js) | CRUD, restore, convert-to-issue, Shastra AI action |
-| [`controllers/noteController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/noteController.js) | read/write |
+| [`routes/noteRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/noteRoutes.js) | CRUD, restore, convert-to-issue, Shastra AI action |
+| [`controllers/noteController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/noteController.js) | read/write |
 
 ---
 
 ## Goals
 
-**Collection**: `Goals` · **File**: [`goals.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/goals.js)
+**Collection**: `Goals` · **File**: [`goals.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/goals.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -477,14 +477,14 @@ Key fields (abbreviated — see source for full 200-line schema):
 
 | File | Access |
 |---|---|
-| [`routes/goalsRoute.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/goalsRoute.js) | CRUD, comments, reactions, photos |
-| [`controllers/goalsController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/goalsController.js) | read/write |
+| [`routes/goalsRoute.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/goalsRoute.js) | CRUD, comments, reactions, photos |
+| [`controllers/goalsController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/goalsController.js) | read/write |
 
 ---
 
 ## Schedules
 
-**Collection**: `Schedules` · **File**: [`schedules.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/schedules.js)
+**Collection**: `Schedules` · **File**: [`schedules.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/schedules.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -500,14 +500,14 @@ Key fields (abbreviated — see source for full 200-line schema):
 
 | File | Access |
 |---|---|
-| [`routes/schedulesRoute.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/schedulesRoute.js) | CRUD, analytics |
-| [`controllers/schedulesController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/schedulesController.js) | read/write |
+| [`routes/schedulesRoute.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/schedulesRoute.js) | CRUD, analytics |
+| [`controllers/schedulesController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/schedulesController.js) | read/write |
 
 ---
 
 ## Folder
 
-**Collection**: `Folders` · **File**: [`folder.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/folder.js)
+**Collection**: `Folders` · **File**: [`folder.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/folder.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -516,13 +516,13 @@ Key fields (abbreviated — see source for full 200-line schema):
 
 **Indexes**: `{ owner: 1, name: 1 }`
 
-**Used in**: [`routes/folderRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/folderRoutes.js), [`controllers/folderController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/folderController.js)
+**Used in**: [`routes/folderRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/folderRoutes.js), [`controllers/folderController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/folderController.js)
 
 ---
 
 ## ResumeProfile (Shastra AI resume engine)
 
-**Collection**: `resumeprofiles` · **File**: [`ResumeProfileSchema.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/ResumeProfileSchema.js)
+**Collection**: `resumeprofiles` · **File**: [`ResumeProfileSchema.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/ResumeProfileSchema.js)
 
 Contains sub-schemas: Header, Project, Experience, Education, Skill, Certification, Language, CareerIntelligence (with IntelligenceDimension sub-schema).
 
@@ -546,14 +546,14 @@ Contains sub-schemas: Header, Project, Experience, Education, Skill, Certificati
 
 | File | Access |
 |---|---|
-| [`routes/resumeAPI.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/resumeAPI.js) | CRUD (save header/skills/projects/experience/education/certifications/achievements/languages/summary, get resume, career intelligence) |
-| [`routes/aiWork.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/aiWork.js) | read (for AI resume audit/strategy/rewrite) |
+| [`routes/resumeAPI.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/resumeAPI.js) | CRUD (save header/skills/projects/experience/education/certifications/achievements/languages/summary, get resume, career intelligence) |
+| [`routes/aiWork.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/aiWork.js) | read (for AI resume audit/strategy/rewrite) |
 
 ---
 
 ## BotConversation
 
-**Collection**: `bot_conversations` · **File**: [`botConversation.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/botConversation.js)
+**Collection**: `bot_conversations` · **File**: [`botConversation.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/botConversation.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -568,13 +568,13 @@ Contains sub-schemas: Header, Project, Experience, Education, Skill, Certificati
 
 **Indexes**: `{ userId: 1, isArchived: 1, updatedAt: -1 }`
 
-**Used in**: [`routes/bot.routes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/bot.routes.js), [`controllers/bot.controller.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/bot.controller.js)
+**Used in**: [`routes/bot.routes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/bot.routes.js), [`controllers/bot.controller.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/bot.controller.js)
 
 ---
 
 ## BotMessage
 
-**Collection**: `bot_messages` · **File**: [`botMessage.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/botMessage.js)
+**Collection**: `bot_messages` · **File**: [`botMessage.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/botMessage.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -589,13 +589,13 @@ Contains sub-schemas: Header, Project, Experience, Education, Skill, Certificati
 
 **Indexes**: `{ conversationId: 1, createdAt: 1 }`, `{ content: "text" }` (text search)
 
-**Used in**: [`routes/bot.routes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/bot.routes.js), [`controllers/bot.controller.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/bot.controller.js)
+**Used in**: [`routes/bot.routes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/bot.routes.js), [`controllers/bot.controller.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/bot.controller.js)
 
 ---
 
 ## Repository
 
-**Collection**: `Repository` · **File**: [`repository.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/repository.js)
+**Collection**: `Repository` · **File**: [`repository.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/repository.js)
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
@@ -613,7 +613,7 @@ Contains sub-schemas: Header, Project, Experience, Education, Skill, Certificati
 
 **Indexes**: `{ teamId: 1 }`, `{ projectId: 1 }`
 
-**Used in**: [`routes/githubRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/githubRoutes.js), [`controllers/githubController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/githubController.js), [`workers/githubSyncWorker.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/workers/githubSyncWorker.js), [`services/evidencePackageService.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/evidencePackageService.js)
+**Used in**: [`routes/githubRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/githubRoutes.js), [`controllers/githubController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/githubController.js), [`workers/githubSyncWorker.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/workers/githubSyncWorker.js), [`services/evidencePackageService.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/evidencePackageService.js)
 
 ---
 
@@ -621,13 +621,13 @@ Contains sub-schemas: Header, Project, Experience, Education, Skill, Certificati
 
 Git-related models synced from GitHub. Brief summaries:
 
-- **Commit** ([`commit.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/commit.js)): `{ repositoryId, sha, author{name,email,username}, userId, message, timestamp }`. Indexes: `{ repositoryId: 1, sha: 1 }` (unique), `{ sha: 1 }`, `{ userId: 1 }`.
-- **Branch** ([`branch.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/branch.js)): `{ repositoryId, name, sha, deletedAt }`. Index: `{ repositoryId: 1, name: 1 }` (unique).
-- **PullRequest** ([`pullRequest.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/pullRequest.js)): `{ repositoryId, githubPrNumber, title, description, sourceBranch, targetBranch, headSha, mergeSha, state, conflicting, conflictFiles }`. Index: `{ repositoryId: 1, githubPrNumber: 1 }` (unique).
-- **CIExecution** ([`ciExecution.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/ciExecution.js)): `{ repositoryId, githubWorkflowRunId, workflowName, branch, sha, status, conclusion, startedAt, completedAt }`. Indexes: `{ repositoryId: 1 }`, `{ sha: 1 }`.
-- **Conflict** ([`conflict.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/conflict.js)): `{ pullRequestId, issueId, type, status, severity, description, affectedFiles, details, resolvedAt }`. Indexes: `{ pullRequestId: 1 }`, `{ issueId: 1 }`, `{ type: 1 }`.
+- **Commit** ([`commit.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/commit.js)): `{ repositoryId, sha, author{name,email,username}, userId, message, timestamp }`. Indexes: `{ repositoryId: 1, sha: 1 }` (unique), `{ sha: 1 }`, `{ userId: 1 }`.
+- **Branch** ([`branch.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/branch.js)): `{ repositoryId, name, sha, deletedAt }`. Index: `{ repositoryId: 1, name: 1 }` (unique).
+- **PullRequest** ([`pullRequest.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/pullRequest.js)): `{ repositoryId, githubPrNumber, title, description, sourceBranch, targetBranch, headSha, mergeSha, state, conflicting, conflictFiles }`. Index: `{ repositoryId: 1, githubPrNumber: 1 }` (unique).
+- **CIExecution** ([`ciExecution.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/ciExecution.js)): `{ repositoryId, githubWorkflowRunId, workflowName, branch, sha, status, conclusion, startedAt, completedAt }`. Indexes: `{ repositoryId: 1 }`, `{ sha: 1 }`.
+- **Conflict** ([`conflict.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/conflict.js)): `{ pullRequestId, issueId, type, status, severity, description, affectedFiles, details, resolvedAt }`. Indexes: `{ pullRequestId: 1 }`, `{ issueId: 1 }`, `{ type: 1 }`.
 
-**Used in**: [`workers/githubSyncWorker.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/workers/githubSyncWorker.js) (write all), [`services/githubService.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/githubService.js) (read), [`services/conflictService.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/conflictService.js), [`controllers/githubController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/githubController.js) (read commits), [`routes/publicRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/publicRoutes.js) (read public commits)
+**Used in**: [`workers/githubSyncWorker.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/workers/githubSyncWorker.js) (write all), [`services/githubService.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/githubService.js) (read), [`services/conflictService.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/conflictService.js), [`controllers/githubController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/githubController.js) (read commits), [`routes/publicRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/publicRoutes.js) (read public commits)
 
 ---
 
@@ -635,10 +635,10 @@ Git-related models synced from GitHub. Brief summaries:
 
 Issue-related satellite models:
 
-- **IssueActivity** ([`issueActivity.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/issueActivity.js)): audit log of status changes, verification events, assignments. Used in [`services/verificationLifecycleService.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/verificationLifecycleService.js), [`controllers/issueController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/issueController.js).
-- **IssueLink** ([`issueLink.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/issueLink.js)): links issues to branches/commits/PRs. Used in [`services/githubService.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/githubService.js), [`routes/webhookRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/webhookRoutes.js).
-- **Comment** ([`comment.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/comment.js)): issue comments. Used in [`controllers/commentController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/commentController.js), [`routes/issueRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/issueRoutes.js).
-- **AssignmentEvent** ([`assignmentEvent.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/assignmentEvent.js)): audit trail for issue claims/assignments. Used in [`controllers/issueController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/issueController.js).
+- **IssueActivity** ([`issueActivity.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/issueActivity.js)): audit log of status changes, verification events, assignments. Used in [`services/verificationLifecycleService.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/verificationLifecycleService.js), [`controllers/issueController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/issueController.js).
+- **IssueLink** ([`issueLink.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/issueLink.js)): links issues to branches/commits/PRs. Used in [`services/githubService.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/githubService.js), [`routes/webhookRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/webhookRoutes.js).
+- **Comment** ([`comment.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/comment.js)): issue comments. Used in [`controllers/commentController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/commentController.js), [`routes/issueRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/issueRoutes.js).
+- **AssignmentEvent** ([`assignmentEvent.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/assignmentEvent.js)): audit trail for issue claims/assignments. Used in [`controllers/issueController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/issueController.js).
 
 ---
 
@@ -646,9 +646,9 @@ Issue-related satellite models:
 
 Social/networking models:
 
-- **ConnectionRequest** ([`connectionRequest.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/connectionRequest.js)): `{ requesterId, receiverId, status }`. Status enum: `REQUESTED`, `REJECTED`. Used in [`routes/request.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/request.js), [`routes/userPreferennce.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/userPreferennce.js).
-- **Connection** ([`connections.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/connections.js)): `{ requesterId, receiverId }`. Created when a request is accepted. Used in [`routes/request.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/request.js), [`routes/userPreferennce.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/userPreferennce.js).
-- **BlockConnection** ([`blockConnection.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/blockConnection.js)): `{ requesterId, receiverId }`. Used in [`routes/request.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/request.js), [`routes/userPreferennce.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/userPreferennce.js).
+- **ConnectionRequest** ([`connectionRequest.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/connectionRequest.js)): `{ requesterId, receiverId, status }`. Status enum: `REQUESTED`, `REJECTED`. Used in [`routes/request.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/request.js), [`routes/userPreferennce.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/userPreferennce.js).
+- **Connection** ([`connections.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/connections.js)): `{ requesterId, receiverId }`. Created when a request is accepted. Used in [`routes/request.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/request.js), [`routes/userPreferennce.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/userPreferennce.js).
+- **BlockConnection** ([`blockConnection.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/blockConnection.js)): `{ requesterId, receiverId }`. Used in [`routes/request.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/request.js), [`routes/userPreferennce.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/userPreferennce.js).
 
 ---
 
@@ -656,27 +656,27 @@ Social/networking models:
 
 Team communication models:
 
-- **Announcement** ([`announcement.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/announcement.js)): `{ teamId, scope, projectId, authorId, type, title, content, attachments, status, pinned, publishedAt, poll }`. Scope enum: `TEAM`, `PROJECT`. Type enum: `ANNOUNCEMENT`, `POLL`. Used in [`routes/announcementRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/announcementRoutes.js), [`controllers/announcementController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/announcementController.js).
-- **PollResponse** ([`pollResponse.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/pollResponse.js)): `{ announcementId, userId, selectedOptions }`. Unique on `{ announcementId, userId }`. Used in [`controllers/announcementController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/announcementController.js).
+- **Announcement** ([`announcement.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/announcement.js)): `{ teamId, scope, projectId, authorId, type, title, content, attachments, status, pinned, publishedAt, poll }`. Scope enum: `TEAM`, `PROJECT`. Type enum: `ANNOUNCEMENT`, `POLL`. Used in [`routes/announcementRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/announcementRoutes.js), [`controllers/announcementController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/announcementController.js).
+- **PollResponse** ([`pollResponse.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/pollResponse.js)): `{ announcementId, userId, selectedOptions }`. Unique on `{ announcementId, userId }`. Used in [`controllers/announcementController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/announcementController.js).
 
 ---
 
 ## ProjectNotification
 
-**Collection**: `ProjectNotification` · **File**: [`projectNotification.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/projectNotification.js)
+**Collection**: `ProjectNotification` · **File**: [`projectNotification.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/projectNotification.js)
 
-In-app notification system for project events (verification results, announcements, PR activity). Used in [`controllers/projectNotificationController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/projectNotificationController.js), [`services/notificationDispatcher.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/notificationDispatcher.js).
+In-app notification system for project events (verification results, announcements, PR activity). Used in [`controllers/projectNotificationController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/projectNotificationController.js), [`services/notificationDispatcher.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/notificationDispatcher.js).
 
 ---
 
 ## Remaining models
 
-- **Attachment** ([`attachment.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/attachment.js)): file uploads for chat messages. Used in [`routes/attachmentRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/attachmentRoutes.js), [`controllers/attachmentController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/attachmentController.js).
-- **Review** ([`review.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/review.js)): product reviews/testimonials. Used in [`routes/review.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/review.js).
-- **Feedback** ([`feedback.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/feedback.js)): user feedback submissions. Used in [`routes/feedbackRoute.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/feedbackRoute.js).
-- **NewsletterSubscriber** ([`newsLetter.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/newsLetter.js)): email newsletter subscriptions. Used in [`routes/newsLetterAPI.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/newsLetterAPI.js).
-- **SupportRequest** ([`supportRequest.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/supportRequest.js)): user support tickets. Used in [`routes/supportRequestRoute.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/supportRequestRoute.js).
-- **EventOutbox** ([`eventOutbox.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/eventOutbox.js)): transactional outbox for async events (emails, repo sync, contract generation). Used in [`workers/outboxProcessor.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/workers/outboxProcessor.js), [`services/teamSuccession.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/teamSuccession.js).
-- **TeamAuditLog** ([`teamAuditLog.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/teamAuditLog.js)): ownership succession audit trail. Used in [`services/teamSuccession.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/teamSuccession.js).
-- **GithubEvent** ([`githubEvent.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/githubEvent.js)): raw GitHub webhook events (idempotency). Used in [`routes/webhookRoutes.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/routes/webhookRoutes.js).
-- **GithubInstallState** ([`githubInstallState.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/models/githubInstallState.js)): OAuth state tokens for GitHub App install flow. TTL index on `expiresAt`. Used in [`controllers/githubController.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/controllers/githubController.js).
+- **Attachment** ([`attachment.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/attachment.js)): file uploads for chat messages. Used in [`routes/attachmentRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/attachmentRoutes.js), [`controllers/attachmentController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/attachmentController.js).
+- **Review** ([`review.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/review.js)): product reviews/testimonials. Used in [`routes/review.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/review.js).
+- **Feedback** ([`feedback.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/feedback.js)): user feedback submissions. Used in [`routes/feedbackRoute.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/feedbackRoute.js).
+- **NewsletterSubscriber** ([`newsLetter.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/newsLetter.js)): email newsletter subscriptions. Used in [`routes/newsLetterAPI.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/newsLetterAPI.js).
+- **SupportRequest** ([`supportRequest.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/supportRequest.js)): user support tickets. Used in [`routes/supportRequestRoute.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/supportRequestRoute.js).
+- **EventOutbox** ([`eventOutbox.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/eventOutbox.js)): transactional outbox for async events (emails, repo sync, contract generation). Used in [`workers/outboxProcessor.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/workers/outboxProcessor.js), [`services/teamSuccession.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/teamSuccession.js).
+- **TeamAuditLog** ([`teamAuditLog.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/teamAuditLog.js)): ownership succession audit trail. Used in [`services/teamSuccession.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/teamSuccession.js).
+- **GithubEvent** ([`githubEvent.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/githubEvent.js)): raw GitHub webhook events (idempotency). Used in [`routes/webhookRoutes.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/routes/webhookRoutes.js).
+- **GithubInstallState** ([`githubInstallState.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/models/githubInstallState.js)): OAuth state tokens for GitHub App install flow. TTL index on `expiresAt`. Used in [`controllers/githubController.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/controllers/githubController.js).

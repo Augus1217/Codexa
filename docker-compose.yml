@@ -21,7 +21,7 @@ services:
     restart: unless-stopped
 
     networks:
-      - codesarthi-network
+      - codexa-network
 
   frontend:
     build:
@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
 
     networks:
-      - codesarthi-network
+      - codexa-network
 
   backend:
     build:
@@ -52,8 +52,8 @@ services:
     restart: unless-stopped
 
     networks:
-      - codesarthi-network
+      - codexa-network
 
 networks:
-  codesarthi-network:
+  codexa-network:
     driver: bridge

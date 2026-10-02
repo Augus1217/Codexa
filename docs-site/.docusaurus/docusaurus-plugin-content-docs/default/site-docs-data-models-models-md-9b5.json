@@ -1,21 +1,21 @@
 {
   "id": "data-models/models",
   "title": "Data Models",
-  "description": "Core Mongoose schemas powering the CodeSarthi backend.",
+  "description": "Core Mongoose schemas powering the Codexa backend.",
   "source": "@site/docs/data-models/models.md",
   "sourceDirName": "data-models",
   "slug": "/data-models/models",
   "permalink": "/data-models/models",
   "draft": false,
   "unlisted": false,
-  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/data-models/models.md",
+  "editUrl": "https://github.com/codexa/codexa/tree/main/docs-site/docs/data-models/models.md",
   "tags": [],
   "version": "current",
   "sidebarPosition": 1,
   "frontMatter": {
     "sidebar_position": 1,
     "title": "Data Models",
-    "description": "Core Mongoose schemas powering the CodeSarthi backend."
+    "description": "Core Mongoose schemas powering the Codexa backend."
   },
   "sidebar": "docsSidebar",
   "previous": {

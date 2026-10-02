@@ -25,7 +25,7 @@ const ResumeBuilder = () => {
                     webPageSchema({
                         name: seoConfig.resumeBuilder.title,
                         description: seoConfig.resumeBuilder.description,
-                        url: 'https://codesarthi.in/resume-builder',
+                        url: 'https://codexa.in/resume-builder',
                     }),
                     breadcrumbSchema(breadcrumbItems.map(b => ({ name: b.label, url: b.to }))),
                 ]}

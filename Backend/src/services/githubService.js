@@ -40,7 +40,7 @@ async function getInstallationAccessToken(installationId) {
         headers: {
           Authorization: `Bearer ${appJwt}`,
           Accept: "application/vnd.github+json",
-          "User-Agent": "CodeSarthi-App",
+          "User-Agent": "Codexa-App",
         },
       }
     );
@@ -68,7 +68,7 @@ async function getInstallationRepositories(installationId) {
         headers: {
           Authorization: `token ${token}`,
           Accept: "application/vnd.github+json",
-          "User-Agent": "CodeSarthi-App",
+          "User-Agent": "Codexa-App",
         },
       }
     );
@@ -90,13 +90,13 @@ const MOCK_DATA = {
       {
         sha: "authmainsha123",
         commit: {
-          author: { name: "Vineet Chandel", email: "vineet@codesarthi.in", date: new Date().toISOString() },
-          committer: { name: "Vineet Chandel", email: "vineet@codesarthi.in", date: new Date().toISOString() },
+          author: { name: "Vineet Chandel", email: "vineet@codexa.in", date: new Date().toISOString() },
+          committer: { name: "Vineet Chandel", email: "vineet@codexa.in", date: new Date().toISOString() },
           message: "feat: add argon2 password hashing (#112)",
           tree: { sha: "authtree1" }
         },
         parents: [],
-        html_url: "https://github.com/codesarthi-projects/auth-service/commit/authmainsha123"
+        html_url: "https://github.com/codexa-projects/auth-service/commit/authmainsha123"
       },
       {
         sha: "authdevsha456",
@@ -107,7 +107,7 @@ const MOCK_DATA = {
           tree: { sha: "authtree2" }
         },
         parents: [{ sha: "authmainsha123" }],
-        html_url: "https://github.com/codesarthi-projects/auth-service/commit/authdevsha456"
+        html_url: "https://github.com/codexa-projects/auth-service/commit/authdevsha456"
       }
     ],
     prs: [
@@ -117,7 +117,7 @@ const MOCK_DATA = {
         title: "Implement argon2 password hashing",
         body: "Closes #112. Replaces basic bcrypt with argon2id hashing strategy.",
         state: "open",
-        html_url: "https://github.com/codesarthi-projects/auth-service/pull/112",
+        html_url: "https://github.com/codexa-projects/auth-service/pull/112",
         head: { ref: "feature/argon2-hash", sha: "authhashsha789" },
         base: { ref: "main", sha: "authmainsha123" },
         user: { id: 112201, login: "vineetchandel" },
@@ -134,7 +134,7 @@ const MOCK_DATA = {
         head_sha: "authmainsha123",
         status: "completed",
         conclusion: "success",
-        html_url: "https://github.com/codesarthi-projects/auth-service/actions/runs/7728001",
+        html_url: "https://github.com/codexa-projects/auth-service/actions/runs/7728001",
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString()
       }
@@ -150,13 +150,13 @@ const MOCK_DATA = {
       {
         sha: "frmainsha123",
         commit: {
-          author: { name: "Vineet Chandel", email: "vineet@codesarthi.in", date: new Date().toISOString() },
-          committer: { name: "Vineet Chandel", email: "vineet@codesarthi.in", date: new Date().toISOString() },
+          author: { name: "Vineet Chandel", email: "vineet@codexa.in", date: new Date().toISOString() },
+          committer: { name: "Vineet Chandel", email: "vineet@codexa.in", date: new Date().toISOString() },
           message: "feat: implement interactive dashboard widgets (#142)",
           tree: { sha: "frtree1" }
         },
         parents: [],
-        html_url: "https://github.com/codesarthi-projects/frontend/commit/frmainsha123"
+        html_url: "https://github.com/codexa-projects/frontend/commit/frmainsha123"
       },
       {
         sha: "frdevsha456",
@@ -167,7 +167,7 @@ const MOCK_DATA = {
           tree: { sha: "frtree2" }
         },
         parents: [{ sha: "frmainsha123" }],
-        html_url: "https://github.com/codesarthi-projects/frontend/commit/frdevsha456"
+        html_url: "https://github.com/codexa-projects/frontend/commit/frdevsha456"
       }
     ],
     prs: [
@@ -177,7 +177,7 @@ const MOCK_DATA = {
         title: "Design glassmorphism sidebar widgets",
         body: "Closes #142 and resolves responsive layout issues.",
         state: "open",
-        html_url: "https://github.com/codesarthi-projects/frontend/pull/142",
+        html_url: "https://github.com/codexa-projects/frontend/pull/142",
         head: { ref: "feature/dashboard-widgets", sha: "frwidgetsha789" },
         base: { ref: "main", sha: "frmainsha123" },
         user: { id: 112202, login: "vineetchandel" },
@@ -194,7 +194,7 @@ const MOCK_DATA = {
         head_sha: "frmainsha123",
         status: "completed",
         conclusion: "success",
-        html_url: "https://github.com/codesarthi-projects/frontend/actions/runs/7728002",
+        html_url: "https://github.com/codexa-projects/frontend/actions/runs/7728002",
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString()
       }
@@ -210,13 +210,13 @@ const MOCK_DATA = {
       {
         sha: "ntmainsha123",
         commit: {
-          author: { name: "Vineet Chandel", email: "vineet@codesarthi.in", date: new Date().toISOString() },
-          committer: { name: "Vineet Chandel", email: "vineet@codesarthi.in", date: new Date().toISOString() },
+          author: { name: "Vineet Chandel", email: "vineet@codexa.in", date: new Date().toISOString() },
+          committer: { name: "Vineet Chandel", email: "vineet@codexa.in", date: new Date().toISOString() },
           message: "feat: integrate Resend API client (#105)",
           tree: { sha: "nttree1" }
         },
         parents: [],
-        html_url: "https://github.com/codesarthi-projects/notification-service/commit/ntmainsha123"
+        html_url: "https://github.com/codexa-projects/notification-service/commit/ntmainsha123"
       },
       {
         sha: "ntdevsha456",
@@ -227,7 +227,7 @@ const MOCK_DATA = {
           tree: { sha: "nttree2" }
         },
         parents: [{ sha: "ntmainsha123" }],
-        html_url: "https://github.com/codesarthi-projects/notification-service/commit/ntdevsha456"
+        html_url: "https://github.com/codexa-projects/notification-service/commit/ntdevsha456"
       }
     ],
     prs: [
@@ -237,7 +237,7 @@ const MOCK_DATA = {
         title: "Add email outbox templates",
         body: "Closes #105. Incorporates responsive HTML outbox template mappings.",
         state: "open",
-        html_url: "https://github.com/codesarthi-projects/notification-service/pull/105",
+        html_url: "https://github.com/codexa-projects/notification-service/pull/105",
         head: { ref: "feature/resend-outbox", sha: "ntresendsha789" },
         base: { ref: "main", sha: "ntmainsha123" },
         user: { id: 112203, login: "vineetchandel" },
@@ -254,7 +254,7 @@ const MOCK_DATA = {
         head_sha: "ntmainsha123",
         status: "completed",
         conclusion: "success",
-        html_url: "https://github.com/codesarthi-projects/notification-service/actions/runs/7728003",
+        html_url: "https://github.com/codexa-projects/notification-service/actions/runs/7728003",
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString()
       }
@@ -277,13 +277,13 @@ function getMockDataForRepo(repo) {
       {
         sha: `${repo}sha123`,
         commit: {
-          author: { name: "Developer", email: "dev@codesarthi.in", date: new Date().toISOString() },
-          committer: { name: "Developer", email: "dev@codesarthi.in", date: new Date().toISOString() },
+          author: { name: "Developer", email: "dev@codexa.in", date: new Date().toISOString() },
+          committer: { name: "Developer", email: "dev@codexa.in", date: new Date().toISOString() },
           message: `feat: initialize ${cleanName} configuration (#101)`,
           tree: { sha: `${repo}tree1` }
         },
         parents: [],
-        html_url: `https://github.com/codesarthi-projects/${repo}/commit/${repo}sha123`
+        html_url: `https://github.com/codexa-projects/${repo}/commit/${repo}sha123`
       }
     ],
     prs: [
@@ -293,7 +293,7 @@ function getMockDataForRepo(repo) {
         title: `Configure base setup for ${cleanName}`,
         body: `Closes #101. Integrates starting workspace config files for ${repo}.`,
         state: "open",
-        html_url: `https://github.com/codesarthi-projects/${repo}/pull/101`,
+        html_url: `https://github.com/codexa-projects/${repo}/pull/101`,
         head: { ref: `feature/${repo}-init`, sha: `${repo}sha789` },
         base: { ref: "main", sha: `${repo}sha123` },
         user: { id: 99999, login: "developer" },
@@ -310,7 +310,7 @@ function getMockDataForRepo(repo) {
         head_sha: `${repo}sha123`,
         status: "completed",
         conclusion: "success",
-        html_url: `https://github.com/codesarthi-projects/${repo}/actions/runs/7000000`,
+        html_url: `https://github.com/codexa-projects/${repo}/actions/runs/7000000`,
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString()
       }
@@ -333,7 +333,7 @@ async function getInstallationBranches(installationId, owner, repo) {
         headers: {
           Authorization: `token ${token}`,
           Accept: "application/vnd.github+json",
-          "User-Agent": "CodeSarthi-App",
+          "User-Agent": "Codexa-App",
         },
       }
     );
@@ -364,7 +364,7 @@ async function getInstallationCommits(installationId, owner, repo, sha, page = 1
           headers: {
             Authorization: `token ${token}`,
             Accept: "application/vnd.github+json",
-            "User-Agent": "CodeSarthi-App"
+            "User-Agent": "Codexa-App"
           }
         }
       );
@@ -388,7 +388,7 @@ async function getInstallationCommits(installationId, owner, repo, sha, page = 1
         params,
         headers: {
           Accept: "application/vnd.github+json",
-          "User-Agent": "CodeSarthi-App"
+          "User-Agent": "Codexa-App"
         }
       }
     );
@@ -419,7 +419,7 @@ async function getInstallationPullRequests(installationId, owner, repo, state = 
         headers: {
           Authorization: `token ${token}`,
           Accept: "application/vnd.github+json",
-          "User-Agent": "CodeSarthi-App",
+          "User-Agent": "Codexa-App",
         },
       }
     );
@@ -446,7 +446,7 @@ async function getInstallationWorkflowRuns(installationId, owner, repo, perPage 
         headers: {
           Authorization: `token ${token}`,
           Accept: "application/vnd.github+json",
-          "User-Agent": "CodeSarthi-App",
+          "User-Agent": "Codexa-App",
         },
       }
     );
@@ -470,7 +470,7 @@ async function getCommitDetails(installationId, owner, repo, sha) {
           headers: {
             Authorization: `token ${token}`,
             Accept: "application/vnd.github+json",
-            "User-Agent": "CodeSarthi-App",
+            "User-Agent": "Codexa-App",
           },
         }
       );
@@ -489,7 +489,7 @@ async function getCommitDetails(installationId, owner, repo, sha) {
       {
         headers: {
           Accept: "application/vnd.github+json",
-          "User-Agent": "CodeSarthi-App",
+          "User-Agent": "Codexa-App",
         },
       }
     );
@@ -520,7 +520,7 @@ async function getPullRequestReviews(installationId, owner, repo, pullNumber) {
         headers: {
           Authorization: `token ${token}`,
           Accept: "application/vnd.github+json",
-          "User-Agent": "CodeSarthi-App",
+          "User-Agent": "Codexa-App",
         },
       }
     );
@@ -547,7 +547,7 @@ async function getPullRequestComments(installationId, owner, repo, pullNumber) {
         headers: {
           Authorization: `token ${token}`,
           Accept: "application/vnd.github+json",
-          "User-Agent": "CodeSarthi-App",
+          "User-Agent": "Codexa-App",
         },
       }
     );
@@ -574,7 +574,7 @@ async function getWorkflowRunJobs(installationId, owner, repo, runId) {
         headers: {
           Authorization: `token ${token}`,
           Accept: "application/vnd.github+json",
-          "User-Agent": "CodeSarthi-App",
+          "User-Agent": "Codexa-App",
         },
       }
     );

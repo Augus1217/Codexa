@@ -350,7 +350,7 @@ const uploadGoalPhotos = async (req, res) => {
             files.map(async (file) => {
                 const fileBuffer = getDataUrl(file);
                 const cloud = await cloudinary.uploader.upload(fileBuffer.content, {
-                    folder: "CodeSarthi-ProfileCloud",
+                    folder: "Codexa-ProfileCloud",
                     resource_type: "image",
                     quality: "auto",
                     fetch_format: "auto",

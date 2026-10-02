@@ -27,14 +27,14 @@ exports.uploadAttachmentFile = async (req, res) => {
         }
 
         let resourceType = "raw"; // default to raw for files, pdfs, zips, code
-        let folder = "CodeSarthi-Attachments/Raw";
+        let folder = "Codexa-Attachments/Raw";
 
         if (category === "IMAGE" || category === "GIF") {
             resourceType = "image";
-            folder = "CodeSarthi-Attachments/Images";
+            folder = "Codexa-Attachments/Images";
         } else if (category === "VIDEO" || category === "AUDIO") {
             resourceType = "video";
-            folder = "CodeSarthi-Attachments/Media";
+            folder = "Codexa-Attachments/Media";
         }
 
         // Upload to Cloudinary using stream

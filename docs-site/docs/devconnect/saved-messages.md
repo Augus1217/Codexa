@@ -6,7 +6,7 @@ description: "How to use Saved Messages as a personal bookmarking system."
 
 # Saved Messages
 
-CodeSarthi includes a special "Saved Messages" conversation that acts as a personal bookmarking system and scratchpad within DevConnect.
+Codexa includes a special "Saved Messages" conversation that acts as a personal bookmarking system and scratchpad within DevConnect.
 
 ## What is it?
 

@@ -191,7 +191,7 @@ const TitleImprover = ({ title, setTitle, inputClassName }) => {
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-theme-bg-primary/60 backdrop-blur-sm" onClick={closeMissingModal} />
                         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-sm bg-[#0f0f0f] border border-white/[0.08] rounded-2xl p-4 md:p-6 shadow-2xl">
                             <h3 className="text-xl font-bold text-theme-text-primary mb-2">Title required</h3>
-                            <p className="text-theme-text-muted text-sm mb-6">Add a short description of the work first. CodeSarthi can then help make it more specific.</p>
+                            <p className="text-theme-text-muted text-sm mb-6">Add a short description of the work first. Codexa can then help make it more specific.</p>
                             <div className="flex justify-end">
                                 <button type="button" onClick={closeMissingModal} className="bg-theme-text-primary text-theme-bg-primary font-bold py-2.5 px-5 rounded-xl hover:opacity-90 transition-all">Got it</button>
                             </div>

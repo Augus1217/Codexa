@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 title: "Public Project Pages"
-description: "How to make projects public and discoverable on CodeSarthi."
+description: "How to make projects public and discoverable on Codexa."
 ---
 
 # Public Project Pages

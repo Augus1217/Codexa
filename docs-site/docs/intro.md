@@ -1,12 +1,12 @@
 ---
 slug: /
 sidebar_position: 1
-title: Welcome to CodeSarthi
+title: Welcome to Codexa
 ---
 
-# CodeSarthi Documentation
+# Codexa Documentation
 
-CodeSarthi is an all-in-one developer productivity platform. It combines project management, social networking, AI-powered career tools, and a personal knowledge base into a single application.
+Codexa is an all-in-one developer productivity platform. It combines project management, social networking, AI-powered career tools, and a personal knowledge base into a single application.
 
 ## What you can do
 

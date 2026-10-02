@@ -22,7 +22,7 @@ const JobInputModal = ({ isOpen, onClose }) => {
     const steps = [
         "Reading job description...",
         "Identifying role requirements...",
-        "Comparing skills with CodeSarthi Profile...",
+        "Comparing skills with Codexa Profile...",
         "Reviewing project evidence...",
         "Evaluating career alignment...",
         "Building preparation plan..."

@@ -1,6 +1,6 @@
-# CodeSarthi — architecture
+# Codexa — architecture
 
-> System-level architecture of the CodeSarthi platform. This document covers deployment topology, layer structure, data flow, and the 3-agent verification pipeline. For field-level model docs see [`Backend/docs/MODELS.md`](./Backend/docs/MODELS.md); for API routes see [`Backend/docs/API.md`](./Backend/docs/API.md); for frontend routing see [`Frontend/docs/ROUTING.md`](./Frontend/docs/ROUTING.md).
+> System-level architecture of the Codexa platform. This document covers deployment topology, layer structure, data flow, and the 3-agent verification pipeline. For field-level model docs see [`Backend/docs/MODELS.md`](./Backend/docs/MODELS.md); for API routes see [`Backend/docs/API.md`](./Backend/docs/API.md); for frontend routing see [`Frontend/docs/ROUTING.md`](./Frontend/docs/ROUTING.md).
 
 ---
 
@@ -11,7 +11,7 @@ graph TB
     Browser["Browser (React SPA)"]
 
     subgraph "Docker Compose / cloud"
-        Nginx["NGINX reverse proxy<br/>codesarthi.in:443"]
+        Nginx["NGINX reverse proxy<br/>codexa.in:443"]
         FE["Frontend<br/>Vite static build<br/>:80"]
         BE["Backend<br/>Express 5 + ws<br/>:3000"]
         Mongo[(MongoDB)]
@@ -159,7 +159,7 @@ sequenceDiagram
 
 ## Verification pipeline — Pramana (3-agent adversarial)
 
-The heart of CodeSarthi's project management system. When a developer submits evidence for a completed issue, the system runs a three-agent adversarial verification pipeline.
+The heart of Codexa's project management system. When a developer submits evidence for a completed issue, the system runs a three-agent adversarial verification pipeline.
 
 ### Pipeline overview
 
@@ -250,7 +250,7 @@ Before any AI agent runs, the engine extracts hard facts that cannot be hallucin
 
 ### Verdict policy
 
-The [`verificationPolicy.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/configs/verificationPolicy.js) applies deterministic aggregation:
+The [`verificationPolicy.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/configs/verificationPolicy.js) applies deterministic aggregation:
 
 | Priority weight | Multiplier |
 |---|---|
@@ -306,7 +306,7 @@ graph LR
 WebSocket (native `ws`) mounted on the same HTTP server. NGINX proxies WebSocket upgrades from `/api/` path.
 
 ```
-Browser → wss://codesarthi.in/api/ → NGINX (Upgrade header) → Backend (ws server)
+Browser → wss://codexa.in/api/ → NGINX (Upgrade header) → Backend (ws server)
 ```
 
 Authentication: JWT from cookie or `?token=` query param.
@@ -325,13 +325,13 @@ Message types: `typing` (indicator broadcast) and `message` (persisted + broadca
 | MongoDB | external managed | — |
 | Redis | external managed | — |
 
-SSL: Let's Encrypt certificates at `/etc/letsencrypt/live/codesarthi.in/`. TLS 1.2+1.3, HTTP/2 enabled. All HTTP → HTTPS redirect. `www` → non-`www` redirect.
+SSL: Let's Encrypt certificates at `/etc/letsencrypt/live/codexa.in/`. TLS 1.2+1.3, HTTP/2 enabled. All HTTP → HTTPS redirect. `www` → non-`www` redirect.
 
 ---
 
 ## Environment variables
 
-See [`Backend/.env.example`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/.env.example) for the full list. Major groups:
+See [`Backend/.env.example`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/.env.example) for the full list. Major groups:
 
 | Group | Variables | Purpose |
 |---|---|---|

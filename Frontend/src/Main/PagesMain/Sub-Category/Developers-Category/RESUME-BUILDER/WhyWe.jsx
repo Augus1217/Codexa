@@ -819,7 +819,7 @@ const WhyWe = () => {
                 Why Interview Arena Wins
               </h2>
               <p className="text-zinc-400 text-base">
-                See how CodeSarthi's autonomous Shastra AI completely redefines technical interview readiness compared to legacy practices.
+                See how Codexa's autonomous Shastra AI completely redefines technical interview readiness compared to legacy practices.
               </p>
             </div>
 
@@ -856,12 +856,12 @@ const WhyWe = () => {
                 </div>
               </div>
 
-              {/* CodeSarthi Interview Arena Card */}
+              {/* Codexa Interview Arena Card */}
               <div className="bg-[#0a0a0a] border border-white/30 rounded-3xl p-8 shadow-2xl relative overflow-hidden flex flex-col justify-between">
                 <div className="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
                 <div>
                   <div className="text-xs font-mono font-bold text-white uppercase mb-3 flex items-center justify-between">
-                    <span>CodeSarthi Ecosystem</span>
+                    <span>Codexa Ecosystem</span>
                     <Check className="w-5 h-5 text-white" />
                   </div>
                   <h3 className="text-2xl font-extrabold text-white mb-6">Shastra AI Powered</h3>

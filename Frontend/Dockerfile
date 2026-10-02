@@ -1,5 +1,5 @@
 
-# This the docker file of the CodeSarthi Frontend
+# This the docker file of the Codexa Frontend
 
 # We know that the project is of the Node.js so rather than creating the Docker image on the top of unbuntu or scratch we will create on the top of node.js
 
@@ -12,7 +12,7 @@ FROM node:22-alpine AS builder
 # | node:22-slim     | 220–300 MB | Production      |
 # | node:22-alpine   | 60–90 MB   | Lightweight     |
 
-WORKDIR /CodeSarthi-Frontend
+WORKDIR /Codexa-Frontend
 
 # now the work of copying the file to image arises,
 # there is the command as -- 
@@ -43,7 +43,7 @@ RUN npm run build
 
 
 FROM nginx:alpine
-COPY --from=builder /CodeSarthi-Frontend/dist /usr/share/nginx/html
+COPY --from=builder /Codexa-Frontend/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
 

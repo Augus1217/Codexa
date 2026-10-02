@@ -237,7 +237,9 @@ describe('Verification Engine Test Suite', () => {
 
         it('produces NEEDS_HUMAN_REVIEW if both Claimant and Skeptic fail', async () => {
             // Mock both failing
-            mockCreate.mockRejectedValue(new Error('Network error'));
+            const error = new Error('Network error');
+            error.status = 503;
+            mockCreate.mockRejectedValue(error);
 
             const result = await verifyEvidence(dummyEvidence);
 
@@ -246,7 +248,7 @@ describe('Verification Engine Test Suite', () => {
             expect(result.summary).toMatch(/both Claimant and Skeptic agents failed/i);
             
             // Judge should NOT be called
-            expect(mockCreate).toHaveBeenCalledTimes(6); // 2 agents * 3 retries = 6 calls
+            expect(mockCreate).toHaveBeenCalledTimes(4); // 2 agents * 2 retries = 4 calls
         });
 
         it('produces NEEDS_HUMAN_REVIEW if Judge fails', async () => {

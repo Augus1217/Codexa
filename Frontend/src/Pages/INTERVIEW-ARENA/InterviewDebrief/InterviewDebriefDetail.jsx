@@ -210,7 +210,7 @@ const InterviewDebriefDetail = () => {
                                 <Settings size={20} className="text-theme-text-muted" />
                                 Proposed Career Updates
                             </h2>
-                            <p className="text-sm text-theme-text-muted">Based on evidence from this interview, CodeSarthi recommends the following updates to your Career Arena.</p>
+                            <p className="text-sm text-theme-text-muted">Based on evidence from this interview, Codexa recommends the following updates to your Career Arena.</p>
                         </div>
                         <button 
                             onClick={() => setAppliedUpdates(true)}

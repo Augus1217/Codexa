@@ -13,10 +13,10 @@ export const portfolioMetrics = {
 export const mockProjects = [
     {
         id: "proj_1",
-        name: "CodeSarthi",
+        name: "Codexa",
         description: "Developer Career Platform with AI-powered resume and interview intelligence.",
-        repositoryUrl: "https://github.com/vineetchandel/CodeSarthi",
-        liveUrl: "https://codesarthi.com",
+        repositoryUrl: "https://github.com/vineetchandel/Codexa",
+        liveUrl: "https://codexa.com",
         technologies: ["Node.js", "React", "MongoDB", "AWS", "Express"],
         category: "Full Stack Web Application",
         status: "Analyzed", // Needs Analysis, Analyzed, Needs Improvement, Interview Ready, Strong Evidence

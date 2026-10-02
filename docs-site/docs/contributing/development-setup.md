@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: "Development Setup"
-description: "Set up your development environment for contributing to CodeSarthi."
+description: "Set up your development environment for contributing to Codexa."
 ---
 
 # Development Setup
@@ -12,8 +12,8 @@ This guide walks you through forking the repository, running the development env
 
 ```bash
 # Fork the repo on GitHub, then:
-git clone https://github.com/YOUR_USERNAME/codesarthi.git
-cd codesarthi
+git clone https://github.com/YOUR_USERNAME/codexa.git
+cd codexa
 ```
 
 ## 2. Set up the backend
@@ -78,7 +78,7 @@ Tests:       X passed, X total
 ## 5. Project structure
 
 ```
-CodeSarthi/
+Codexa/
 ├── Backend/
 │   ├── src/
 │   │   ├── index.js           # Entry point

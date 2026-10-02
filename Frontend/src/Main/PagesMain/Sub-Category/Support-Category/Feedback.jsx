@@ -294,7 +294,7 @@ function Step4({ name, onNameChange, email, onEmailChange, source, onSourceChang
             </div>
 
             <div className="mb-10">
-                <label className={TW.fieldLabel}>How did you hear about CodeSarthi? <span className="text-white/20 font-normal ml-1">(optional)</span></label>
+                <label className={TW.fieldLabel}>How did you hear about Codexa? <span className="text-white/20 font-normal ml-1">(optional)</span></label>
                 <CustomSelect
                     value={source}
                     onChange={e => onSourceChange(e.target.value)}
@@ -332,7 +332,7 @@ function Scenery() {
             {bgImage && (
                 <img
                     src={bgImage}
-                    alt="CodeSarthi"
+                    alt="Codexa"
                     className="absolute inset-0 w-full h-full object-cover opacity-80 animate-in fade-in duration-1000"
                 />
             )}
@@ -343,9 +343,9 @@ function Scenery() {
             <div className="absolute bottom-12 left-12 z-20">
                 <div className="flex items-center gap-4 mb-4">
                     <div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-2xl overflow-hidden backdrop-blur-sm p-1">
-                        <img src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1779801993/Untitled_design_3_-Photoroom_hkidic.webp" alt="CodeSarthi Logo" className="w-full h-full object-contain" />
+                        <img src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1779801993/Untitled_design_3_-Photoroom_hkidic.webp" alt="Codexa Logo" className="w-full h-full object-contain" />
                     </div>
-                    <h2 className="text-[36px] font-bold text-white tracking-tight leading-none">CodeSarthi</h2>
+                    <h2 className="text-[36px] font-bold text-white tracking-tight leading-none">Codexa</h2>
                 </div>
 
             </div>
@@ -363,7 +363,7 @@ function SuccessScreen({ onReset }) {
                 Feedback received.
             </h2>
             <p className="text-[16px] text-white/50 leading-relaxed max-w-[380px] mx-auto mb-10 font-medium">
-                Thank you for helping us improve. Your insights directly shape the future of CodeSarthi.
+                Thank you for helping us improve. Your insights directly shape the future of Codexa.
             </p>
             <button
                 onClick={onReset}
@@ -463,7 +463,7 @@ const Feedback = () => {
             if (feedbackArea) formData.append('feedbackArea', feedbackArea);
             if (name) formData.append('name', name);
             if (email) formData.append('email', email);
-            if (source) formData.append('howDidYouHearAboutCodeSarthi', source);
+            if (source) formData.append('howDidYouHearAboutCodexa', source);
             if (file) formData.append('photo', file);
 
             await axios.post(`${BASE_URL}/feedback`, formData, {
@@ -504,7 +504,7 @@ const Feedback = () => {
                             Feedback.
                         </h1>
                         <p className="text-[18px] text-white/50 font-medium leading-relaxed max-w-[500px]">
-                            Your input directly shapes the future of CodeSarthi. Help us build the ultimate platform for developers.
+                            Your input directly shapes the future of Codexa. Help us build the ultimate platform for developers.
                         </p>
                     </div>
 

@@ -715,7 +715,7 @@ const shareConversation = async (req, res) => {
         res.json({
             success: true,
             share: conversation.share,
-            shareUrl: conversation.share.enabled ? `/codeSarthi/share/${conversation.share.shareId}` : null,
+            shareUrl: conversation.share.enabled ? `/Codexa/share/${conversation.share.shareId}` : null,
         });
     } catch (err) {
         console.error("❌ shareConversation error:", err.message);

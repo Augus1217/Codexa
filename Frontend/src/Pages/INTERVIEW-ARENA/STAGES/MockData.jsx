@@ -119,7 +119,7 @@ export const mockAuditData = {
                 }
             ],
             "quickWins": [
-                "Fix the start date on your Backend Developer role at CodeSarthi (currently shows 2029, likely a typo)",
+                "Fix the start date on your Backend Developer role at Codexa (currently shows 2029, likely a typo)",
                 "Remove duplicate LeetCode achievement — you have it listed twice word-for-word"
             ],
             "auditSummary": "This profile has a solid foundation, but there are several critical fields missing and content quality needs cleanup before applying. The biggest strength is the candidate's experience with Java and Spring Boot, but the most urgent thing to fix is the lack of relevant skills, such as TypeScript and Azure. With some focused effort on learning these skills and cleaning up the profile, the candidate can become a stronger contender for the Software Development Engineer role at Microsoft."
@@ -130,7 +130,7 @@ export const mockStrategyData = {
     "success": true,
     "data": {
         "data": {
-            "positioningStatement": "A full-stack engineer with experience building React and Node.js products at CodeSarthi, targeting a mid-level SDE role at Microsoft with strong DSA fundamentals and backend experience.",
+            "positioningStatement": "A full-stack engineer with experience building React and Node.js products at Codexa, targeting a mid-level SDE role at Microsoft with strong DSA fundamentals and backend experience.",
             "coreNarrative": "His experience in optimizing RESTful API endpoints, implementing JWT authentication, and designing microservices architecture showcases his technical expertise. Vineet's achievements, such as achieving a top 5% ranking on LeetCode and securing a high CGPA in his academic pursuits, demonstrate his commitment to excellence and problem-solving skills.",
             "mustIncludeKeywords": [
                 "React",
@@ -179,7 +179,7 @@ export const mockStrategyData = {
                 "certifications"
             ],
             "summaryStrategy": {
-                "openWith": "Lead with the React and Node.js full-stack experience at CodeSarthi and the LeetCode top 5% ranking as proof of DSA strength",
+                "openWith": "Lead with the React and Node.js full-stack experience at Codexa and the LeetCode top 5% ranking as proof of DSA strength",
                 "keywordsToFrontload": [
                     "React",
                     "Node.js",
@@ -196,13 +196,13 @@ export const mockStrategyData = {
                 "general": "Emphasize technical skills, achievements, and impact in each role. Use strong past-tense action verbs like Built, Engineered, and Architected.",
                 "perRole": [
                     {
-                        "company": "CodeSarthi",
+                        "company": "Codexa",
                         "role": "Frontend Developer",
                         "relevanceToTarget": "high",
                         "instruction": "Emphasize experience with React, Node.js, and RESTful APIs. Highlight achievements in optimizing API endpoints and implementing JWT authentication."
                     },
                     {
-                        "company": "CodeSarthi",
+                        "company": "Codexa",
                         "role": "Backend Developer",
                         "relevanceToTarget": "high",
                         "instruction": "Emphasize experience with Node.js, RESTful APIs, and microservices architecture. Highlight achievements in optimizing database queries and implementing OAuth2 flow."
@@ -277,7 +277,7 @@ export const mockRewritingData =
         "data": [
             {
                 "role": "Frontend Developer",
-                "company": "CodeSarthi",
+                "company": "Codexa",
                 "location": "Kanpur, India",
                 "startDate": "2026-01",
                 "endDate": "2026-01",
@@ -293,7 +293,7 @@ export const mockRewritingData =
             },
             {
                 "role": "Backend Developer",
-                "company": "CodeSarthi",
+                "company": "Codexa",
                 "location": "Kanpur, India",
                 "startDate": "2029-06",
                 "endDate": "2030-12",
@@ -314,9 +314,9 @@ export const mockRewritingData =
             {
                 "name": "code sarhti",
                 "stack": "React, Mongo db",
-                "github": "https://github.com/Vineet-Chandel/Code-Sarthi",
-                "live": "https://www.codesarthi.in/",
-                "description": "CodeSarthi connects you with a global developer community to build and scale. Designed to boost productivity while keeping workflows fast and efficient.",
+                "github": "https://github.com/Vineet-Chandel/Codexa",
+                "live": "https://www.codexa.in/",
+                "description": "Codexa connects you with a global developer community to build and scale. Designed to boost productivity while keeping workflows fast and efficient.",
                 "bullets": [
                     "Engineered a scalable React.js component architecture, integrating with a Node.js backend via RESTful API, to achieve a 35% reduction in load time and significantly boost user engagement",
                     "Architected a MongoDB database with sharding, ensuring seamless support for 50k concurrent developers and showcasing expertise in Cloud Computing with Azure",

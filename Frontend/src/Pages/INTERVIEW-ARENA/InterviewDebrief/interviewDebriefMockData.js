@@ -68,7 +68,7 @@ export const mockDebriefs = [
                 { skill: "System Design", newState: "High Priority Development", previousState: "Developing" }
             ],
             projectIntelligence: [
-                { project: "CodeSarthi", recommendation: "Document architecture boundaries and trade-off decisions made during development." }
+                { project: "Codexa", recommendation: "Document architecture boundaries and trade-off decisions made during development." }
             ]
         },
 

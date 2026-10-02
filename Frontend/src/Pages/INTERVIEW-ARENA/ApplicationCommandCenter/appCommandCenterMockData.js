@@ -120,11 +120,11 @@ export const mockApplications = [
             created: "Sep 12",
             optimizedFor: "Backend Engineer",
             skillsEmphasized: ["Node.js", "PostgreSQL", "Docker"],
-            projectsEmphasized: ["CodeSarthi Backend", "Developer Dashboard"],
+            projectsEmphasized: ["Codexa Backend", "Developer Dashboard"],
             performance: "8 applications, 2 interviews"
         },
         projectsShowcased: [
-            { name: "CodeSarthi", why: "Strong relevance to backend requirements" },
+            { name: "Codexa", why: "Strong relevance to backend requirements" },
             { name: "Developer Dashboard", why: "Demonstrates full-stack capabilities" }
         ],
         preparation: {
@@ -267,11 +267,11 @@ export const mockApplications = [
             created: "Sep 12",
             optimizedFor: "Backend Engineer",
             skillsEmphasized: ["Node.js", "PostgreSQL", "Docker"],
-            projectsEmphasized: ["CodeSarthi Backend", "Developer Dashboard"],
+            projectsEmphasized: ["Codexa Backend", "Developer Dashboard"],
             performance: "8 applications, 2 interviews"
         },
         projectsShowcased: [
-            { name: "CodeSarthi", why: "Strong relevance to backend requirements" }
+            { name: "Codexa", why: "Strong relevance to backend requirements" }
         ],
         preparation: {
             readiness: 90,

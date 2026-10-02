@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 
 const DEFAULT_STAGES = [
-    "CodeSarthi is thinking...",
+    "Codexa is thinking...",
     "Analyzing the request...",
     "Inspecting relevant context...",
     "Comparing engineering patterns...",
@@ -42,14 +42,14 @@ export const ShastraThinking = ({ stages = DEFAULT_STAGES, customStatus }) => {
 
     return (
         <div
-            className="codeSarthi-thinking-container flex items-center gap-3.5 py-2 select-none"
+            className="Codexa-thinking-container flex items-center gap-3.5 py-2 select-none"
             role="status"
             aria-live="polite"
             aria-label={currentText}
         >
             {/* Embedded GPU-accelerated CSS Keyframes */}
             <style>{`
-                @keyframes codeSarthi-dot-1 {
+                @keyframes Codexa-dot-1 {
                     0% {
                         transform: translate3d(-10px, 0px, 0) scale(1);
                         opacity: 0.85;
@@ -81,7 +81,7 @@ export const ShastraThinking = ({ stages = DEFAULT_STAGES, customStatus }) => {
                     }
                 }
 
-                @keyframes codeSarthi-dot-2 {
+                @keyframes Codexa-dot-2 {
                     0% {
                         transform: translate3d(0px, 0px, 0) scale(1.1);
                         opacity: 1;
@@ -113,7 +113,7 @@ export const ShastraThinking = ({ stages = DEFAULT_STAGES, customStatus }) => {
                     }
                 }
 
-                @keyframes codeSarthi-dot-3 {
+                @keyframes Codexa-dot-3 {
                     0% {
                         transform: translate3d(10px, 0px, 0) scale(1);
                         opacity: 0.85;
@@ -144,27 +144,27 @@ export const ShastraThinking = ({ stages = DEFAULT_STAGES, customStatus }) => {
                     }
                 }
 
-                .codeSarthi-dot-item-1 {
-                    animation: codeSarthi-dot-1 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+                .Codexa-dot-item-1 {
+                    animation: Codexa-dot-1 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
                     will-change: transform, opacity;
                 }
 
-                .codeSarthi-dot-item-2 {
-                    animation: codeSarthi-dot-2 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+                .Codexa-dot-item-2 {
+                    animation: Codexa-dot-2 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
                     animation-delay: 0.12s;
                     will-change: transform, opacity;
                 }
 
-                .codeSarthi-dot-item-3 {
-                    animation: codeSarthi-dot-3 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+                .Codexa-dot-item-3 {
+                    animation: Codexa-dot-3 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
                     animation-delay: 0.24s;
                     will-change: transform, opacity;
                 }
 
                 @media (prefers-reduced-motion: reduce) {
-                    .codeSarthi-dot-item-1,
-                    .codeSarthi-dot-item-2,
-                    .codeSarthi-dot-item-3 {
+                    .Codexa-dot-item-1,
+                    .Codexa-dot-item-2,
+                    .Codexa-dot-item-3 {
                         animation: none !important;
                         opacity: 0.9 !important;
                         transform: none !important;
@@ -179,17 +179,17 @@ export const ShastraThinking = ({ stages = DEFAULT_STAGES, customStatus }) => {
 
                 {/* Dot 1: Left / Top Apex */}
                 <div
-                    className="codeSarthi-dot-item-1 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-purple-400 to-indigo-300 shadow-[0_0_8px_rgba(168,85,247,0.7)]"
+                    className="Codexa-dot-item-1 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-purple-400 to-indigo-300 shadow-[0_0_8px_rgba(168,85,247,0.7)]"
                 />
 
                 {/* Dot 2: Center / Bottom-Left */}
                 <div
-                    className="codeSarthi-dot-item-2 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-indigo-300 to-cyan-300 shadow-[0_0_8px_rgba(99,102,241,0.7)]"
+                    className="Codexa-dot-item-2 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-indigo-300 to-cyan-300 shadow-[0_0_8px_rgba(99,102,241,0.7)]"
                 />
 
                 {/* Dot 3: Right / Bottom-Right */}
                 <div
-                    className="codeSarthi-dot-item-3 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-purple-300 via-pink-300 to-indigo-300 shadow-[0_0_8px_rgba(236,72,153,0.7)]"
+                    className="Codexa-dot-item-3 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-purple-300 via-pink-300 to-indigo-300 shadow-[0_0_8px_rgba(236,72,153,0.7)]"
                 />
             </div>
 
@@ -208,21 +208,21 @@ export const ShastraThinking = ({ stages = DEFAULT_STAGES, customStatus }) => {
 
 export const ShastraThinkingLoader = ShastraThinking;
 
-export const CodeSarthiAudioLoader = () => {
+export const CodexaAudioLoader = () => {
     return (
         <div className="flex items-center gap-1 h-3">
             {[0, 1, 2, 3].map((i) => (
                 <div
                     key={i}
                     style={{
-                        animation: `codeSarthi-audio-wave 0.8s ease-in-out infinite alternate`,
+                        animation: `Codexa-audio-wave 0.8s ease-in-out infinite alternate`,
                         animationDelay: `${i * 0.15}s`
                     }}
                     className="w-0.5 h-full bg-purple-400 rounded-full"
                 />
             ))}
             <style>{`
-                @keyframes codeSarthi-audio-wave {
+                @keyframes Codexa-audio-wave {
                     0% { transform: scaleY(0.4); }
                     100% { transform: scaleY(1); }
                 }
@@ -231,7 +231,7 @@ export const CodeSarthiAudioLoader = () => {
     );
 };
 
-export const CodeSarthiSkeleton = () => {
+export const CodexaSkeleton = () => {
     return (
         <div className="space-y-3 w-full max-w-lg mt-2">
             <div className="h-4 bg-theme-border-primary/5 rounded-md w-3/4 animate-pulse" />

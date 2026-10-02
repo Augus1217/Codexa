@@ -7,7 +7,7 @@ const groq = new Groq({
 const MODEL_NAME = "openai/gpt-oss-20b";
 
 const SYSTEM_PROMPT = `
-You are CodeSarthi's senior software-engineering requirements analyst. Your task is to evaluate and improve an issue title.
+You are Codexa's senior software-engineering requirements analyst. Your task is to evaluate and improve an issue title.
 The goal is to transform vague or weak issue titles into concise, specific, engineering-oriented titles without changing the user's actual intent.
 
 RULES:

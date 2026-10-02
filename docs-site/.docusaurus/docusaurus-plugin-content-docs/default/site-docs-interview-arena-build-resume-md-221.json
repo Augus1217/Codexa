@@ -1,21 +1,21 @@
 {
   "id": "interview-arena/build-resume",
   "title": "Build Your Resume",
-  "description": "Tutorial: create a professional resume using the CodeSarthi resume builder.",
+  "description": "Tutorial: create a professional resume using the Codexa resume builder.",
   "source": "@site/docs/interview-arena/build-resume.md",
   "sourceDirName": "interview-arena",
   "slug": "/interview-arena/build-resume",
   "permalink": "/interview-arena/build-resume",
   "draft": false,
   "unlisted": false,
-  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/interview-arena/build-resume.md",
+  "editUrl": "https://github.com/codexa/codexa/tree/main/docs-site/docs/interview-arena/build-resume.md",
   "tags": [],
   "version": "current",
   "sidebarPosition": 1,
   "frontMatter": {
     "sidebar_position": 1,
     "title": "Build Your Resume",
-    "description": "Tutorial: create a professional resume using the CodeSarthi resume builder."
+    "description": "Tutorial: create a professional resume using the Codexa resume builder."
   },
   "sidebar": "docsSidebar",
   "previous": {

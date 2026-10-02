@@ -7,7 +7,7 @@ const groq = new Groq({
 const MODEL_NAME = "openai/gpt-oss-20b";
 
 const SYSTEM_PROMPT = `
-You are CodeSarthi's senior software-engineering requirements analyst.
+You are Codexa's senior software-engineering requirements analyst.
 
 Your job is to transform an issue title and optional project context into a concise, professional, GitHub-style engineering issue specification that is useful for implementation and later verification.
 

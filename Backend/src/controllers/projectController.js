@@ -494,7 +494,7 @@ const connectProjectRepository = async (req, res) => {
       }
     }
 
-    // Create or update the Repository record in CodeSarthi
+    // Create or update the Repository record in Codexa
     const RepositoryModel = require("../models/repository");
     const repositoryRecord = await RepositoryModel.findOneAndUpdate(
       { githubRepositoryId: selectedRepo.id },
@@ -652,7 +652,7 @@ async function uploadProjectBanner(req, res) {
     }
 
     const cloud = await cloudinary.uploader.upload(fileBuffer.content, {
-        folder: "CodeSarthi-ProjectBanners",
+        folder: "Codexa-ProjectBanners",
         resource_type: "image",
         transformation: [
             { width: 1200, height: 400, crop: "fill", gravity: "center", quality: "auto", fetch_format: "auto" }

@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 
 const faqs1 = [
     {
-        question: "What is CodeSarthi?",
-        answer: "CodeSarthi is an AI-powered career and collaboration platform that helps you build resumes, prepare for interviews, collaborate with teams, and boost productivity from a single workspace."
+        question: "What is Codexa?",
+        answer: "Codexa is an AI-powered career and collaboration platform that helps you build resumes, prepare for interviews, collaborate with teams, and boost productivity from a single workspace."
     },
     {
-        question: "What can I do with CodeSarthi?",
+        question: "What can I do with Codexa?",
         answer: "Create ATS-friendly resumes, analyze resumes, build your career profile, practice interviews, collaborate with teammates, communicate in real time, and automate everyday workflows using AI."
     },
     {
@@ -15,7 +15,7 @@ const faqs1 = [
     },
     {
         question: "How does the AI Resume Builder work?",
-        answer: "Enter your education, experience, skills, and projects, and CodeSarthi instantly generates a professional, ATS-optimized resume customized for your target role."
+        answer: "Enter your education, experience, skills, and projects, and Codexa instantly generates a professional, ATS-optimized resume customized for your target role."
     }
 ];
 
@@ -25,7 +25,7 @@ const faqs2 = [
         answer: "It evaluates your resume for ATS compatibility, highlights missing keywords, identifies formatting issues, and suggests improvements to maximize interview opportunities."
     },
     {
-        question: "Can CodeSarthi help me prepare for interviews?",
+        question: "Can Codexa help me prepare for interviews?",
         answer: "Yes. Practice technical and HR interviews with AI, receive instant feedback, improve your responses, and prepare confidently for real-world hiring processes."
     },
     {
@@ -33,27 +33,27 @@ const faqs2 = [
         answer: "Create a professional digital profile that showcases your education, projects, certifications, skills, achievements, and work experience in one shareable portfolio."
     },
     {
-        question: "Does CodeSarthi support team collaboration?",
+        question: "Does Codexa support team collaboration?",
         answer: "Yes. Collaborate through real-time chat, voice and video meetings, shared workspaces, file sharing, and AI-powered productivity tools designed for modern teams."
     }
 ];
 
 const faqs3 = [
     {
-        question: "How does CodeSarthi improve team productivity?",
+        question: "How does Codexa improve team productivity?",
         answer: "AI Dental automates repetitive tasks like planning, documentation, meeting summaries, and task management, allowing teams to spend more time building and less time coordinating."
     },
     {
-        question: "Who is CodeSarthi designed for?",
-        answer: "CodeSarthi is built for students, job seekers, professionals, freelancers, startups, recruiters, educators, and organizations looking to work smarter with AI."
+        question: "Who is Codexa designed for?",
+        answer: "Codexa is built for students, job seekers, professionals, freelancers, startups, recruiters, educators, and organizations looking to work smarter with AI."
     },
     {
-        question: "Is my data safe on CodeSarthi?",
+        question: "Is my data safe on Codexa?",
         answer: "Absolutely. Your resumes, files, conversations, and personal information are protected using modern security standards with privacy as a core priority."
     },
     {
-        question: "Can I use CodeSarthi on any device?",
-        answer: "Yes. Access CodeSarthi from any modern browser and continue working, collaborating, or preparing for your career anytime, anywhere."
+        question: "Can I use Codexa on any device?",
+        answer: "Yes. Access Codexa from any modern browser and continue working, collaborating, or preparing for your career anytime, anywhere."
     }
 ];
 
@@ -128,8 +128,8 @@ const ContentSecond2 = () => {
                 </h2>
                 <p className="text-gray-400 text-base md:text-lg max-w-xl leading-relaxed">
                     We are here to help you with any questions you may have. If you don't find what you need, please contact us at{' '}
-                    <a href="mailto:codesarthi.help@gmail.com" className="underline underline-offset-4 text-blue-400 hover:text-blue-300 transition-colors">
-                        codesarthi.help@gmail.com
+                    <a href="mailto:codexa.help@gmail.com" className="underline underline-offset-4 text-blue-400 hover:text-blue-300 transition-colors">
+                        codexa.help@gmail.com
                     </a>
                 </p>
             </div>

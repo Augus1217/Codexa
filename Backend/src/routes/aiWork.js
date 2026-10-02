@@ -503,7 +503,7 @@ Return ONLY valid JSON. No prose. No markdown fences.
       "skill": "skill name",
       "importance": "critical | preferred",
       "reason": "why this skill matters for this specific role and company",
-      "howToAcquire": "specific actionable path — e.g. 'Build a TypeScript project using the official docs, then add it to CodeSarthi'"
+      "howToAcquire": "specific actionable path — e.g. 'Build a TypeScript project using the official docs, then add it to Codexa'"
     }
   ],
 
@@ -841,7 +841,7 @@ Follow this EXACT shape:
       "field": "e.g. portfolio, summary, github link",
       "importance": "critical | recommended | optional",
       "whyItMatters": "one sentence on why this field matters for the target role",
-      "prompt": "a fill-in-the-blank style prompt to help user know what to write — e.g. 'Add 2–3 lines describing what CodeSarthi does and your role in it'"
+      "prompt": "a fill-in-the-blank style prompt to help user know what to write — e.g. 'Add 2–3 lines describing what Codexa does and your role in it'"
     }
   ],
 
@@ -889,7 +889,7 @@ Follow this EXACT shape:
   ],
 
   "quickWins": [
-    "short one-liner actions the user can do TODAY to improve their profile — e.g. 'Fix the start date on your Backend Developer role at CodeSarthi (currently shows 2029, likely a typo)', 'Remove duplicate LeetCode achievement — you have it listed twice word-for-word'"
+    "short one-liner actions the user can do TODAY to improve their profile — e.g. 'Fix the start date on your Backend Developer role at Codexa (currently shows 2029, likely a typo)', 'Remove duplicate LeetCode achievement — you have it listed twice word-for-word'"
   ],
 
   "auditSummary": "2–3 sentence honest paragraph summarizing the overall state of this profile for the target role. Mention the biggest strength and the most urgent thing to fix. Sound like a mentor, not a robot."
@@ -1047,7 +1047,7 @@ ${JSON.stringify(auditResult)}
 Return ONLY a valid JSON object. No prose. No markdown fences.
 
 {
-  "positioningStatement": "One precise sentence: who this person IS for this role, grounded in their actual experience. Not aspirational — factual. E.g. 'A full-stack engineer with 2 years building React/Node.js products at CodeSarthi, targeting a mid-level SDE role at Microsoft with strong DSA fundamentals and backend experience.'",
+  "positioningStatement": "One precise sentence: who this person IS for this role, grounded in their actual experience. Not aspirational — factual. E.g. 'A full-stack engineer with 2 years building React/Node.js products at Codexa, targeting a mid-level SDE role at Microsoft with strong DSA fundamentals and backend experience.'",
 
   "coreNarrative": "2–3 sentences: the through-line story connecting their background to this role. What journey does their profile tell? What makes this application coherent, not random? Grounded in real data only.",
 
@@ -1074,7 +1074,7 @@ Return ONLY a valid JSON object. No prose. No markdown fences.
   "sectionPriority": ["summary", "experience", "projects", "skills", "education", "certifications"],
 
   "summaryStrategy": {
-    "openWith": "Exactly what the summary should open with — e.g. 'Lead with the React + Node.js full-stack experience at CodeSarthi and the LeetCode top 5% ranking as proof of DSA strength'",
+    "openWith": "Exactly what the summary should open with — e.g. 'Lead with the React + Node.js full-stack experience at Codexa and the LeetCode top 5% ranking as proof of DSA strength'",
     "keywordsToFrontload": ["keywords that must appear in the first 1–2 sentences"],
     "toneInstruction": "Specific tone directive — e.g. 'Technical and confident, not modest. Avoid buzzwords like results-driven or passionate.'",
     "avoid": ["things the summary must NOT say or do — e.g. 'Do not open with I', 'Do not mention Java or Spring Boot — not relevant for this role'"]

@@ -14,7 +14,7 @@ export const MainCTAbutton = ({ ClassName = "", ctaData }) => {
 
 
         <div onClick={() => {
-            if (ctaData === "Open Codesarthi") {
+            if (ctaData === "Open Codexa") {
                 navigate("/app/dashboard")
             } else {
                 navigate("/login")
@@ -41,7 +41,7 @@ export const MainCTAbutton = ({ ClassName = "", ctaData }) => {
     )
 }
 
-export const MainCTAbutton2 = ({ ClassName = "", ctaData="About CodeSarthi", onClick }) => {
+export const MainCTAbutton2 = ({ ClassName = "", ctaData="About Codexa", onClick }) => {
     const navigate = useNavigate()
     return (
 

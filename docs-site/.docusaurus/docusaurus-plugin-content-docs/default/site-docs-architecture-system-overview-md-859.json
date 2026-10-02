@@ -1,21 +1,21 @@
 {
   "id": "architecture/system-overview",
   "title": "System Overview",
-  "description": "High-level architecture of the CodeSarthi platform.",
+  "description": "High-level architecture of the Codexa platform.",
   "source": "@site/docs/architecture/system-overview.md",
   "sourceDirName": "architecture",
   "slug": "/architecture/system-overview",
   "permalink": "/architecture/system-overview",
   "draft": false,
   "unlisted": false,
-  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/architecture/system-overview.md",
+  "editUrl": "https://github.com/codexa/codexa/tree/main/docs-site/docs/architecture/system-overview.md",
   "tags": [],
   "version": "current",
   "sidebarPosition": 1,
   "frontMatter": {
     "sidebar_position": 1,
     "title": "System Overview",
-    "description": "High-level architecture of the CodeSarthi platform."
+    "description": "High-level architecture of the Codexa platform."
   },
   "sidebar": "docsSidebar",
   "previous": {

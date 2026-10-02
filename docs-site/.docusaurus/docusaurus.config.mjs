@@ -4,13 +4,13 @@
  * Modify the docusaurus.config.js file at your site's root instead.
  */
 export default {
-  "title": "CodeSarthi Docs",
+  "title": "Codexa Docs",
   "tagline": "Developer productivity platform — documentation",
   "favicon": "img/favicon.ico",
-  "url": "https://docs.codesarthi.in",
+  "url": "https://docs.codexa.in",
   "baseUrl": "/",
-  "organizationName": "codesarthi",
-  "projectName": "codesarthi-docs",
+  "organizationName": "codexa",
+  "projectName": "codexa-docs",
   "onBrokenLinks": "warn",
   "i18n": {
     "defaultLocale": "en",
@@ -47,7 +47,7 @@ export default {
         "docs": {
           "routeBasePath": "/",
           "sidebarPath": "./sidebars.js",
-          "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/"
+          "editUrl": "https://github.com/codexa/codexa/tree/main/docs-site/"
         },
         "blog": false,
         "theme": {
@@ -63,7 +63,7 @@ export default {
       "respectPrefersColorScheme": true
     },
     "navbar": {
-      "title": "CodeSarthi",
+      "title": "Codexa",
       "items": [
         {
           "type": "docSidebar",
@@ -72,12 +72,12 @@ export default {
           "label": "Docs"
         },
         {
-          "href": "https://codesarthi.in",
+          "href": "https://codexa.in",
           "label": "App",
           "position": "right"
         },
         {
-          "href": "https://github.com/codesarthi/codesarthi",
+          "href": "https://github.com/codexa/codexa",
           "label": "GitHub",
           "position": "right"
         }
@@ -126,16 +126,16 @@ export default {
           "items": [
             {
               "label": "GitHub",
-              "href": "https://github.com/codesarthi/codesarthi"
+              "href": "https://github.com/codexa/codexa"
             },
             {
               "label": "Support",
-              "href": "https://codesarthi.in/support"
+              "href": "https://codexa.in/support"
             }
           ]
         }
       ],
-      "copyright": "Copyright © 2026 CodeSarthi."
+      "copyright": "Copyright © 2026 Codexa."
     },
     "prism": {
       "theme": {

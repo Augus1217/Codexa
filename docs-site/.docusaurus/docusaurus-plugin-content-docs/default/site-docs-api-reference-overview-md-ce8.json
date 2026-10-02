@@ -1,21 +1,21 @@
 {
   "id": "api-reference/overview",
   "title": "API Overview",
-  "description": "Base URL, authentication, errors, and conventions for the CodeSarthi API.",
+  "description": "Base URL, authentication, errors, and conventions for the Codexa API.",
   "source": "@site/docs/api-reference/overview.md",
   "sourceDirName": "api-reference",
   "slug": "/api-reference/overview",
   "permalink": "/api-reference/overview",
   "draft": false,
   "unlisted": false,
-  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/api-reference/overview.md",
+  "editUrl": "https://github.com/codexa/codexa/tree/main/docs-site/docs/api-reference/overview.md",
   "tags": [],
   "version": "current",
   "sidebarPosition": 1,
   "frontMatter": {
     "sidebar_position": 1,
     "title": "API Overview",
-    "description": "Base URL, authentication, errors, and conventions for the CodeSarthi API."
+    "description": "Base URL, authentication, errors, and conventions for the Codexa API."
   },
   "sidebar": "docsSidebar",
   "previous": {

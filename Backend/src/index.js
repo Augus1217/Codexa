@@ -1,6 +1,6 @@
 require("dotenv").config();
 const express = require("express");
-const CodeSarthi = require("./configs/Database");
+const Codexa = require("./configs/Database");
 const app = express();
 app.set("trust proxy", 1);
 const cors = require("cors");
@@ -126,7 +126,7 @@ const PORT = process.env.PORT || 8000;
 
 (async () => {
     try {
-        await CodeSarthi();
+        await Codexa();
         console.log("✅ Database connected successfully");
 
         await redis.connect();

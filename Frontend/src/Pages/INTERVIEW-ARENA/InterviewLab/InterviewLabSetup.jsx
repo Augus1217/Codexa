@@ -56,7 +56,7 @@ const InterviewLabSetup = () => {
                                             <ShieldCheck size={12} className="text-green-500" /> Career Profile
                                         </span>
                                         <span className="bg-[#121212] border border-[#2a2a2a] px-3 py-1.5 rounded-lg text-xs flex items-center gap-1">
-                                            <ShieldCheck size={12} className="text-green-500" /> CodeSarthi Project
+                                            <ShieldCheck size={12} className="text-green-500" /> Codexa Project
                                         </span>
                                         <span className="bg-[#121212] border border-[#2a2a2a] px-3 py-1.5 rounded-lg text-xs flex items-center gap-1">
                                             <ShieldCheck size={12} className="text-orange-500" /> Debrief: Trade-offs

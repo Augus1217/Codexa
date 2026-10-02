@@ -5,12 +5,12 @@ export default defineConfig({
   plugins: [react()],
   preview: {
     allowedHosts: [
-      "www.codesarthi.in",
-      "codesarthi.in",
-      "https://codesarthi.in",
-      "https://www.codesarthi.in",
-      "code-sarthi-main-backend.onrender.com",
-      "https://code-sarthi-main-backend.onrender.com"
+      "www.codexa.in",
+      "codexa.in",
+      "https://codexa.in",
+      "https://www.codexa.in",
+      "codexa-main-backend.onrender.com",
+      "https://codexa-main-backend.onrender.com"
     ]
   },
   // Add this block to bypass the broken fsevents macOS binary

@@ -4,7 +4,7 @@ const path = require('path');
 const os = require('os');
 
 // Ensure tmp directory exists
-const tmpDir = path.join(os.tmpdir(), 'codesarthi-attachments');
+const tmpDir = path.join(os.tmpdir(), 'codexa-attachments');
 if (!fs.existsSync(tmpDir)) {
     fs.mkdirSync(tmpDir, { recursive: true });
 }

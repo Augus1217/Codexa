@@ -6,7 +6,7 @@ description: "How to use the Shastra AI chatbot for developer assistance."
 
 # Shastra AI Bot
 
-Shastra AI is CodeSarthi's built-in chatbot powered by Gemini. It provides developer assistance, code explanations, and platform guidance.
+Shastra AI is Codexa's built-in chatbot powered by Gemini. It provides developer assistance, code explanations, and platform guidance.
 
 ## Start a conversation
 
@@ -27,9 +27,9 @@ Body: { "content": "Explain useEffect cleanup functions" }
 ## Features
 
 - **Code explanations**: paste code and ask for explanations
-- **Platform guidance**: ask how to use CodeSarthi features
+- **Platform guidance**: ask how to use Codexa features
 - **Developer Q&A**: general programming questions
-- **Context-aware**: the bot has knowledge of the CodeSarthi platform via `configs/botKnowledge.js` (23KB knowledge base)
+- **Context-aware**: the bot has knowledge of the Codexa platform via `configs/botKnowledge.js` (23KB knowledge base)
 
 ## Manage conversations
 
@@ -79,7 +79,7 @@ GET /api/share/:shareId
 # Public — no auth required
 ```
 
-Frontend URL: `https://codesarthi.in/shastra/share/:shareId`
+Frontend URL: `https://codexa.in/shastra/share/:shareId`
 
 ## Text-to-speech
 

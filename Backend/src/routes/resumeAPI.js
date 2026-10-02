@@ -58,7 +58,7 @@ class CareerIntelligenceService {
         };
 
         const systemInstruction = `
-            SYSTEM ROLE: You are CodeSarthi Career Intelligence Engine.
+            SYSTEM ROLE: You are Codexa Career Intelligence Engine.
             Your job is to evaluate a candidate's career readiness using ONLY the evidence supplied in the input JSON.
             You are NOT a hiring decision maker.
             Do not interpret the score as probability of employment.

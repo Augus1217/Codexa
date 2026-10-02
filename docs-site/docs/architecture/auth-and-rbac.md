@@ -1,12 +1,12 @@
 ---
 sidebar_position: 5
 title: "Auth and RBAC"
-description: "How authentication and role-based access control work in CodeSarthi."
+description: "How authentication and role-based access control work in Codexa."
 ---
 
 # Auth and RBAC
 
-CodeSarthi uses cookie-based JWT authentication with Google OAuth as an alternative sign-in method. Access control is enforced at three levels: platform, team, and issue.
+Codexa uses cookie-based JWT authentication with Google OAuth as an alternative sign-in method. Access control is enforced at three levels: platform, team, and issue.
 
 ## Authentication methods
 

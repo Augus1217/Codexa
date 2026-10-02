@@ -214,7 +214,7 @@ bg-[size:100%_100%,130px_130px,130px_130px]
                                 <input
                                     id="username"
                                     type="text"
-                                    placeholder="codesarthi_user"
+                                    placeholder="codexa_user"
                                     className="w-full outline-none text-primary bg-transparent placeholder-accent-content placeholder:opacity-70 text-lg"
                                     required
                                     value={username}

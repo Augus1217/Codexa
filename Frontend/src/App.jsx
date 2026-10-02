@@ -26,7 +26,7 @@ import NewUpdates from "./Main/PagesMain/Sub-Category/Blog-Category/NewUpdates";
 import UpdateDetail from "./Main/PagesMain/Sub-Category/Blog-Category/UpdateDetail";
 
 
-import UseCodeSarthi from "./Main/PagesMain/Sub-Category/Blog-Category/UseCodeSarthi";
+import UseCodexa from "./Main/PagesMain/Sub-Category/Blog-Category/UseCodexa";
 
 import Feedback from "./Main/PagesMain/Sub-Category/Support-Category/Feedback";
 import SubmitARequest from "./Main/PagesMain/Sub-Category/Support-Category/SubmitARequest";
@@ -161,7 +161,7 @@ const App = () => {
           <Route path="/shastra/share/:shareId" element={<SharedConversation />} />
           <Route path="/p/:slug" element={<PublicProjectPage />} />
 
-          {/* Route "/" is means the user simple type the domain link example : www.codesarthi.in or the default route of the project */}
+          {/* Route "/" is means the user simple type the domain link example : www.codexa.in or the default route of the project */}
           <Route path="/" element={<Hero />} />
           {/* 📌 PAGE NOT FOUND ROUTE */}
           <Route path="*" element={<PageNotFound />} />
@@ -197,7 +197,7 @@ const App = () => {
           <Route path="/new-updates/:slug" element={<UpdateDetail />} />
 
 
-          <Route path="/how-to-use" element={<UseCodeSarthi />} />
+          <Route path="/how-to-use" element={<UseCodexa />} />
 
 
           {/* 🔐 AUTH */}

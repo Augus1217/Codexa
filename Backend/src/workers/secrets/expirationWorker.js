@@ -10,8 +10,6 @@ const { connection } = require('../../configs/queue');
 const Secret = require('../../models/Secret');
 const auditService = require('../../services/secrets/auditService');
 
-console.log('[DEBUG] Connection in expirationWorker:', connection ? 'DEFINED' : 'UNDEFINED', connection);
-
 // Create the expiration queue
 const expirationQueue = new Queue('secret-expiration', { connection });
 

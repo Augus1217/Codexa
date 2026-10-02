@@ -8,7 +8,7 @@ const uploadFeedbackPhoto = require("../middlewares/multerGoals"); // Reusing th
 // ➤ Create Feedback
 feedbackRouter.post("/feedback", uploadFeedbackPhoto.single("photo"), async (req, res) => {
     try {
-        const { type, title, description, stars, feedbackArea, name, email, howDidYouHearAboutCodeSarthi } = req.body;
+        const { type, title, description, stars, feedbackArea, name, email, howDidYouHearAboutCodexa } = req.body;
 
         // ✅ Proper validation
         if (!type || !title || !description) {
@@ -27,7 +27,7 @@ feedbackRouter.post("/feedback", uploadFeedbackPhoto.single("photo"), async (req
         if (req.file) {
             const fileBuffer = getDataUrl(req.file);
             const cloud = await cloudinary.uploader.upload(fileBuffer.content, {
-                folder: "CodeSarthi-Feedback",
+                folder: "Codexa-Feedback",
                 resource_type: "image",
                 transformation: [
                     { quality: "auto", fetch_format: "auto" }
@@ -48,7 +48,7 @@ feedbackRouter.post("/feedback", uploadFeedbackPhoto.single("photo"), async (req
             feedbackArea,
             name,
             email,
-            howDidYouHearAboutCodeSarthi,
+            howDidYouHearAboutCodexa,
             photoUrl
         });
 

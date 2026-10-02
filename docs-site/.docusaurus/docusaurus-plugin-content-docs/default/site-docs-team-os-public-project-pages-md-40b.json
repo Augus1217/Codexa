@@ -1,21 +1,21 @@
 {
   "id": "team-os/public-project-pages",
   "title": "Public Project Pages",
-  "description": "How to make projects public and discoverable on CodeSarthi.",
+  "description": "How to make projects public and discoverable on Codexa.",
   "source": "@site/docs/team-os/public-project-pages.md",
   "sourceDirName": "team-os",
   "slug": "/team-os/public-project-pages",
   "permalink": "/team-os/public-project-pages",
   "draft": false,
   "unlisted": false,
-  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/team-os/public-project-pages.md",
+  "editUrl": "https://github.com/codexa/codexa/tree/main/docs-site/docs/team-os/public-project-pages.md",
   "tags": [],
   "version": "current",
   "sidebarPosition": 10,
   "frontMatter": {
     "sidebar_position": 10,
     "title": "Public Project Pages",
-    "description": "How to make projects public and discoverable on CodeSarthi."
+    "description": "How to make projects public and discoverable on Codexa."
   },
   "sidebar": "docsSidebar",
   "previous": {

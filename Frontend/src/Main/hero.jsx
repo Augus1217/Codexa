@@ -44,7 +44,7 @@ const Hero = () => {
                 );
 
                 if (res.data.success) {
-                    setCtaData("Open Codesarthi");
+                    setCtaData("Open Codexa");
                 }
             } catch (err) { }
         };
@@ -91,7 +91,7 @@ const Hero = () => {
                     webPageSchema({
                         name: seoConfig.home.title,
                         description: seoConfig.home.description,
-                        url: 'https://codesarthi.in/',
+                        url: 'https://codexa.in/',
                     }),
                 ]}
             />

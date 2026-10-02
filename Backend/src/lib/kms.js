@@ -21,8 +21,8 @@ export async function generateEnvironmentDEK(environmentId) {
         KeySpec: "AES_256",
 
         EncryptionContext: {
-            "codesarthi:purpose": "environment-dek",
-            "codesarthi:environmentId": environmentId,
+            "codexa:purpose": "environment-dek",
+            "codexa:environmentId": environmentId,
         },
     });
 
@@ -48,8 +48,8 @@ export async function decryptEnvironmentDEK(
         CiphertextBlob: encryptedDEK,
 
         EncryptionContext: {
-            "codesarthi:purpose": "environment-dek",
-            "codesarthi:environmentId": environmentId,
+            "codexa:purpose": "environment-dek",
+            "codexa:environmentId": environmentId,
         },
     });
 

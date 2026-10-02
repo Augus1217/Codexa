@@ -19,7 +19,7 @@ export const simulationModes = [
     { id: "full", title: "Full Mock", desc: "30-45 mins. Intro, technical, project, and behavioral.", icon: "Target" },
     { id: "technical", title: "Technical Simulation", desc: "Focused technical round with depth escalation.", icon: "Code2" },
     { id: "system_design", title: "System Design", desc: "Architecture, trade-offs, scaling, and failure cases.", icon: "Server" },
-    { id: "project", title: "Project Defense", desc: "Defend CodeSarthi architecture and your specific contributions.", icon: "Briefcase" },
+    { id: "project", title: "Project Defense", desc: "Defend Codexa architecture and your specific contributions.", icon: "Briefcase" },
     { id: "behavioral", title: "Behavioral", desc: "STAR-style questions focused on past experiences.", icon: "Users" },
     { id: "drill", title: "Weakness Drill", desc: "Targeted 10-minute session on your lowest performing skill.", icon: "Zap" }
 ];

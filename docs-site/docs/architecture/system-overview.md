@@ -1,23 +1,23 @@
 ---
 sidebar_position: 1
 title: "System Overview"
-description: "High-level architecture of the CodeSarthi platform."
+description: "High-level architecture of the Codexa platform."
 ---
 
 # System Overview
 
-This page explains how CodeSarthi's components connect, how data flows through the system, and what runs where.
+This page explains how Codexa's components connect, how data flows through the system, and what runs where.
 
 ## Deployment topology
 
-CodeSarthi runs as three Docker containers behind an NGINX reverse proxy.
+Codexa runs as three Docker containers behind an NGINX reverse proxy.
 
 ```mermaid
 graph TB
     Browser["Browser (React 19 SPA)"]
 
     subgraph "Docker Compose / cloud"
-        Nginx["NGINX reverse proxy<br/>codesarthi.in:443"]
+        Nginx["NGINX reverse proxy<br/>codexa.in:443"]
         FE["Frontend<br/>Vite static build<br/>:80"]
         BE["Backend<br/>Express 5 + ws<br/>:3000"]
         Mongo[(MongoDB)]
@@ -140,7 +140,7 @@ See [Background Jobs](./background-jobs.md) for details.
 WebSocket connections are handled by the native `ws` library, mounted on the same HTTP server.
 
 ```
-Browser → wss://codesarthi.in/api/ → NGINX (Upgrade) → Backend (ws server)
+Browser → wss://codexa.in/api/ → NGINX (Upgrade) → Backend (ws server)
 ```
 
 Two message types: `message` (persisted + broadcast) and `typing` (broadcast only). See [Real-time Architecture](./real-time.md) for details.

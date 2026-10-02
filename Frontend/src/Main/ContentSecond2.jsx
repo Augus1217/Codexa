@@ -10,76 +10,76 @@ import React, {
 
 const faqs1 = [
     {
-        question: "What is CodeSarthi?",
-        answer: "CodeSarthi is a place where you can build your career, improve your skills, prepare for opportunities, and work with others—all with helpful AI tools by your side."
+        question: "What is Codexa?",
+        answer: "Codexa is a place where you can build your career, improve your skills, prepare for opportunities, and work with others—all with helpful AI tools by your side."
     },
 
     {
-        question: "How can CodeSarthi help me?",
-        answer: "Whether you are building your first resume, preparing for an interview, creating a project, or working with a team, CodeSarthi brings the tools you need together in one simple place."
+        question: "How can Codexa help me?",
+        answer: "Whether you are building your first resume, preparing for an interview, creating a project, or working with a team, Codexa brings the tools you need together in one simple place."
     },
 
     {
         question: "What is Shastra AI?",
-        answer: "Shastra is CodeSarthi's built-in AI assistant. You can talk to it, ask questions, get guidance, improve your work, prepare for interviews, and get suggestions based on what you are trying to achieve."
+        answer: "Shastra is Codexa's built-in AI assistant. You can talk to it, ask questions, get guidance, improve your work, prepare for interviews, and get suggestions based on what you are trying to achieve."
     },
 
     {
-        question: "Can CodeSarthi help me create a resume?",
-        answer: "Yes. You can add your education, experience, skills, projects, and other details, and CodeSarthi helps you turn them into a professional resume that is clear, well-structured, and ready for job applications."
+        question: "Can Codexa help me create a resume?",
+        answer: "Yes. You can add your education, experience, skills, projects, and other details, and Codexa helps you turn them into a professional resume that is clear, well-structured, and ready for job applications."
     },
 
     {
-        question: "Where can I learn more about CodeSarthi?",
-        answer: "You can explore CodeSarthi at codesarthi.in or visit our Help Center whenever you need guidance."
+        question: "Where can I learn more about Codexa?",
+        answer: "You can explore Codexa at codexa.in or visit our Help Center whenever you need guidance."
     }
 ];
 
 const faqs2 = [
     {
-        question: "Can CodeSarthi check my resume?",
-        answer: "Yes. CodeSarthi can review your resume, point out areas that could be improved, identify missing details or keywords, and give you practical suggestions to make your resume stronger."
+        question: "Can Codexa check my resume?",
+        answer: "Yes. Codexa can review your resume, point out areas that could be improved, identify missing details or keywords, and give you practical suggestions to make your resume stronger."
     },
 
     {
-        question: "Can I practice interviews on CodeSarthi?",
+        question: "Can I practice interviews on Codexa?",
         answer: "Yes. You can practice different types of interview questions with AI, improve your answers, receive useful feedback, and become more confident before a real interview."
     },
 
     {
         question: "What is a Career Profile?",
-        answer: "Your Career Profile is your professional space on CodeSarthi. You can showcase your education, skills, projects, certifications, achievements, and experience in one place and share it when needed."
+        answer: "Your Career Profile is your professional space on Codexa. You can showcase your education, skills, projects, certifications, achievements, and experience in one place and share it when needed."
     },
 
     {
-        question: "Can I work with my team on CodeSarthi?",
-        answer: "Yes. CodeSarthi helps you stay connected with your team through chat, meetings, shared workspaces, files, tasks, and other tools that make working together easier."
+        question: "Can I work with my team on Codexa?",
+        answer: "Yes. Codexa helps you stay connected with your team through chat, meetings, shared workspaces, files, tasks, and other tools that make working together easier."
     }
 ];
 
 const faqs3 = [
     {
-        question: "How can CodeSarthi make my work easier?",
-        answer: "CodeSarthi helps take care of repetitive work like organizing tasks, creating content, summarizing information, planning work, and keeping everything in one place, so you can focus more on what really matters."
+        question: "How can Codexa make my work easier?",
+        answer: "Codexa helps take care of repetitive work like organizing tasks, creating content, summarizing information, planning work, and keeping everything in one place, so you can focus more on what really matters."
     },
 
     {
-        question: "Who can use CodeSarthi?",
-        answer: "CodeSarthi is made for anyone who wants to learn, grow, build, or work better. This includes students, job seekers, professionals, freelancers, creators, teams, startups, educators, and organizations."
+        question: "Who can use Codexa?",
+        answer: "Codexa is made for anyone who wants to learn, grow, build, or work better. This includes students, job seekers, professionals, freelancers, creators, teams, startups, educators, and organizations."
     },
 
     {
-        question: "Is my information safe on CodeSarthi?",
-        answer: "Your privacy matters to us. We work to protect your personal information, resumes, files, and conversations and build CodeSarthi with security and responsible data handling in mind."
+        question: "Is my information safe on Codexa?",
+        answer: "Your privacy matters to us. We work to protect your personal information, resumes, files, and conversations and build Codexa with security and responsible data handling in mind."
     },
 
     {
-        question: "Can I use CodeSarthi from my phone or laptop?",
-        answer: "Yes. CodeSarthi is designed to work through modern web browsers, so you can access your work, career tools, AI assistant, and team spaces from the device that works best for you."
+        question: "Can I use Codexa from my phone or laptop?",
+        answer: "Yes. Codexa is designed to work through modern web browsers, so you can access your work, career tools, AI assistant, and team spaces from the device that works best for you."
     },
     {
         question: "What if I need help?",
-        answer: "We are here to help. You can visit our Help Center for useful guides and answers, or reach out to our support team at codesarthi.help@gmail.com."
+        answer: "We are here to help. You can visit our Help Center for useful guides and answers, or reach out to our support team at codexa.help@gmail.com."
     },
 
 ];
@@ -207,7 +207,7 @@ const ContentSecond2 = () => {
 
                         Platform Guardians
                     </h2>
-                    <p className="text-gray-400 text-base">Meet the CodeSarthi Guardians driving the core integrity of CodeSarthi.</p>
+                    <p className="text-gray-400 text-base">Meet the Codexa Guardians driving the core integrity of Codexa.</p>
                 </div>
 
                 <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -264,8 +264,8 @@ const ContentSecond2 = () => {
                 </h2>
                 <p className="text-gray-400 text-base md:text-lg max-w-xl leading-relaxed">
                     We are here to help you with any questions you may have. If you don't find what you need, please contact us at{' '}
-                    <a href="mailto:codesarthi.help@gmail.com" className="underline underline-offset-4 text-blue-400 hover:text-blue-300 transition-colors">
-                        codesarthi.help@gmail.com
+                    <a href="mailto:codexa.help@gmail.com" className="underline underline-offset-4 text-blue-400 hover:text-blue-300 transition-colors">
+                        codexa.help@gmail.com
                     </a>
                 </p>
             </div>

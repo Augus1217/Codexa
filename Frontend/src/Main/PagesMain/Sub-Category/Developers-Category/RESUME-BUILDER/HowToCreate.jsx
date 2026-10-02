@@ -52,7 +52,7 @@ const HowToCreate = () => {
                                     lg:w-[70%]
                                 '
                             >
-                                Creating a mistake-free resume with CodeSarthi&apos;s AI Resume Builder is not only fast, but easy to do!
+                                Creating a mistake-free resume with Codexa&apos;s AI Resume Builder is not only fast, but easy to do!
                             </p>
 
                         </div>

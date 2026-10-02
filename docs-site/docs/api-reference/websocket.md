@@ -6,14 +6,14 @@ description: "API reference for WebSocket events and message formats."
 
 # API Reference — WebSocket
 
-CodeSarthi uses a native `ws` WebSocket connection for real-time chat, typing indicators, and background job progress.
+Codexa uses a native `ws` WebSocket connection for real-time chat, typing indicators, and background job progress.
 
 ## Connection
 
 Connect to the WebSocket server using the `/api/` endpoint. NGINX will upgrade the connection.
 
 ```javascript
-const ws = new WebSocket('wss://api.codesarthi.in/api/?token=YOUR_JWT_TOKEN');
+const ws = new WebSocket('wss://api.codexa.in/api/?token=YOUR_JWT_TOKEN');
 ```
 
 Authentication is handled either via the `token` query parameter or an `httpOnly` cookie.

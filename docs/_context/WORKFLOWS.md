@@ -1,4 +1,4 @@
-# CodeSarthi — workflows
+# Codexa — workflows
 
 > User-facing workflows traced end-to-end through the codebase. Each workflow shows the exact sequence of frontend navigation, API calls, backend processing, and data mutations. For API details see [`Backend/docs/API.md`](./Backend/docs/API.md); for model schemas see [`Backend/docs/MODELS.md`](./Backend/docs/MODELS.md).
 
@@ -103,7 +103,7 @@ sequenceDiagram
 
 ### Ownership succession (on member leave)
 
-When the team owner leaves, [`teamSuccession.js`](file:///Users/vineetchandel/Developer/CodeSarthi-main/Backend/src/services/teamSuccession.js) handles automatic succession:
+When the team owner leaves, [`teamSuccession.js`](file:///Users/vineetchandel/Developer/Codexa-main/Backend/src/services/teamSuccession.js) handles automatic succession:
 
 1. Find oldest admin → promote to leader
 2. If no admin, find oldest active member → promote to leader

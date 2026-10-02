@@ -57,7 +57,7 @@ export const mockJobs = [
             text: "YES — Apply Now",
             why: [
                 "Strong alignment with core backend requirements",
-                "Relevant project evidence (CodeSarthi Backend)",
+                "Relevant project evidence (Codexa Backend)",
                 "Most required technologies are demonstrated"
             ],
             gaps: [
@@ -68,7 +68,7 @@ export const mockJobs = [
         },
         requirements: [
             { id: "req_1", category: "Must Have", title: "Node.js", importance: "Must Have", evidenceLevel: "Strong Evidence", evidenceSource: ["Project A", "GitHub", "Resume"] },
-            { id: "req_2", category: "Must Have", title: "REST APIs", importance: "Must Have", evidenceLevel: "Strong Evidence", evidenceSource: ["CodeSarthi API", "GitHub"] },
+            { id: "req_2", category: "Must Have", title: "REST APIs", importance: "Must Have", evidenceLevel: "Strong Evidence", evidenceSource: ["Codexa API", "GitHub"] },
             { id: "req_3", category: "Must Have", title: "PostgreSQL", importance: "Must Have", evidenceLevel: "Strong Evidence", evidenceSource: ["Project B", "Skill Arena"] },
             { id: "req_4", category: "Important", title: "Docker", importance: "Important", evidenceLevel: "Moderate Evidence", evidenceSource: ["Configuration detected", "Limited project usage"] },
             { id: "req_5", category: "Nice to Have", title: "Redis", importance: "Nice to Have", evidenceLevel: "Limited Evidence", evidenceSource: ["Dependency detected", "No advanced usage"] },
@@ -84,7 +84,7 @@ export const mockJobs = [
             { skill: "AWS", importance: "Preferred", evidence: "Limited", gapLevel: "Small", why: "Preferred skill rather than core requirement.", recommendedAction: "Do not delay application solely for this skill", effort: "High", impact: "Low" }
         ],
         projectRelevance: [
-            { name: "CodeSarthi Backend", relevance: "High relevance", details: ["Demonstrates APIs, authentication, deployment mapping to major job responsibilities"] },
+            { name: "Codexa Backend", relevance: "High relevance", details: ["Demonstrates APIs, authentication, deployment mapping to major job responsibilities"] },
             { name: "E-Commerce Microservice", relevance: "Moderate relevance", details: ["Demonstrates PostgreSQL integration"] }
         ],
         interviewPrep: {
@@ -102,7 +102,7 @@ export const mockJobs = [
         resumeStrategy: {
             emphasize: ["REST APIs", "PostgreSQL", "Docker"],
             reduceEmphasis: ["Frontend tools (React, CSS)"],
-            projectsToFeature: ["CodeSarthi Backend", "E-Commerce Microservice"],
+            projectsToFeature: ["Codexa Backend", "E-Commerce Microservice"],
             missingEvidence: ["Automated testing (Jest/Mocha)"]
         },
         preparationPlan: {

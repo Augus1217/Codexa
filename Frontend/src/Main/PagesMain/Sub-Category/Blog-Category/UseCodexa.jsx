@@ -2,13 +2,13 @@ import React from 'react'
 import SEO from '@/seo/SEO'
 import seoConfig from '@/seo/seoConfig'
 
-const UseCodeSarthi = () => {
+const UseCodexa = () => {
     return (
         <>
             <SEO {...seoConfig.howToUse} />
-            <div>UseCodeSarthi</div>
+            <div>UseCodexa</div>
         </>
     )
 }
 
-export default UseCodeSarthi
+export default UseCodexa

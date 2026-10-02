@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: "Environment Variables"
-description: "Every environment variable used by the CodeSarthi backend."
+description: "Every environment variable used by the Codexa backend."
 ---
 
 # Environment Variables
@@ -14,7 +14,7 @@ These must be set for the server to start and core features to work.
 
 | Variable | Purpose | Example |
 |----------|---------|---------|
-| `DB_LINK` | MongoDB connection string | `mongodb+srv://user:pass@cluster.mongodb.net/codesarthi` |
+| `DB_LINK` | MongoDB connection string | `mongodb+srv://user:pass@cluster.mongodb.net/codexa` |
 | `JWT_SECRET` | Secret for signing JWT tokens | `a-random-64-character-string` |
 | `REDIS_HOST` | Redis server hostname | `localhost` |
 | `REDIS_PORT` | Redis server port | `6379` |
@@ -44,7 +44,7 @@ These enable additional features. The app starts without them, but related featu
 | `DB_CONNECTION_SECRET` | DB connection secret (alternative) | — | — |
 | `REDIS_USERNAME` | Redis username | — | `default` |
 | `AT_PORT` | API path prefix | — | `/api` |
-| `AT_SYSTEM_API` | Production system URL | — | `https://codesarthi.in` |
+| `AT_SYSTEM_API` | Production system URL | — | `https://codexa.in` |
 | `EMAIL` | Nodemailer sender email (legacy) | — | `noreply@example.com` |
 | `PASSWORD` | Nodemailer app password (legacy) | — | `app-password` |
 | `RAZORPAY_KEY_ID` | Razorpay payment key ID | — | `rzp_test_abc123` |
@@ -59,7 +59,7 @@ These enable additional features. The app starts without them, but related featu
 | `GITHUB_APP_ID` | GitHub App ID | — | `123456` |
 | `GITHUB_APP_PRIVATE_KEY` | GitHub App RSA private key (PEM) | — | `-----BEGIN RSA PRIVATE KEY-----\n...` |
 | `GITHUB_WEBHOOK_SECRET` | GitHub webhook signature secret | — | `webhook-secret` |
-| `GITHUB_APP_SLUG` | GitHub App URL slug | — | `codesarthi-app` |
+| `GITHUB_APP_SLUG` | GitHub App URL slug | — | `codexa-app` |
 
 ## Variable groups
 
@@ -89,7 +89,7 @@ Two Redis clients exist:
 The OAuth flow uses `OAUTH_CLIENT`, `OAUTH_SECRET_KEY`, and `GOOGLE_REDIRECT_URI`. The callback URL must match what you configured in the Google Cloud Console.
 
 - **Local development**: `http://localhost:3000/login/google/callback`
-- **Production**: `https://codesarthi.in/login/google/callback`
+- **Production**: `https://codexa.in/login/google/callback`
 
 ### Frontend
 

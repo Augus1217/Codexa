@@ -8,42 +8,42 @@ const featureTabs = [
     bgColor: '#f6bbf5', // pink
     icon: <Boxes className="w-6 h-6 text-black" />,
     title: 'Agentic Work Management',
-    description: 'Agentic Work Management brings together AI Teammates, AI Studio, CodeSarthi Dash, and MCP and AI Connectors — so your team and your agents run critical workflows together.',
+    description: 'Agentic Work Management brings together AI Teammates, AI Studio, Codexa Dash, and MCP and AI Connectors — so your team and your agents run critical workflows together.',
     imageUrl: 'https://res.cloudinary.com/dj0ivep44/image/upload/v1787489385/ChatGPT_Image_Aug_23_2026_06_18_16_PM_cmveed.png'
   },
   {
     id: 'service',
-    label: 'CodeSarthi Service Management',
+    label: 'Codexa Service Management',
     bgColor: '#a9f3b1', // green
     icon: <UserCircle className="w-6 h-6 text-black" />,
-    title: 'CodeSarthi Service Management',
+    title: 'Codexa Service Management',
     description: 'One AI-native enterprise service management platform for IT, HR, facilities, and legal.',
     imageUrl: 'https://res.cloudinary.com/dj0ivep44/image/upload/v1786027775/Screenshot_2026-08-06_at_8.19.25_PM_wjt4pq.png'
   },
   {
     id: 'client',
-    label: 'CodeSarthi Client Management',
+    label: 'Codexa Client Management',
     bgColor: '#e8f75b', // yellow
     icon: <Briefcase className="w-6 h-6 text-black" />,
-    title: 'CodeSarthi Client Management',
+    title: 'Codexa Client Management',
     description: 'Build lasting client relationships on an AI-native platform built for agency work.',
     imageUrl: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=2000'
   },
   {
     id: 'command',
-    label: 'Command by CodeSarthi',
+    label: 'Command by Codexa',
     bgColor: '#a4d2ff', // blue
     icon: <Command className="w-6 h-6 text-black" />,
-    title: 'Command by CodeSarthi',
+    title: 'Command by Codexa',
     description: 'Ship faster with humans and agents in sync.',
     imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=2000'
   },
   {
     id: 'Shastra Ai',
-    label: 'Shastra Ai by CodeSarthi',
+    label: 'Shastra Ai by Codexa',
     bgColor: '#e9c0ff', // purple
     icon: <LayoutGrid className="w-6 h-6 text-black" />,
-    title: 'Shastra Ai by CodeSarthi',
+    title: 'Shastra Ai by Codexa',
     description: 'Drag and drop to create powerful Agentic Workflows connected to any app, with enterprise-level governance.',
     imageUrl: 'https://images.unsplash.com/photo-1618761714954-0b8cd0026356?auto=format&fit=crop&q=80&w=2000'
   }

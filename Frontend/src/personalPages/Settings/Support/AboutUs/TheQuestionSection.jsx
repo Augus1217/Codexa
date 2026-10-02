@@ -60,7 +60,7 @@ const TheQuestionSection = () => {
       {/* Editorial Concluding Note */}
       <div className="mt-16 text-center max-w-xl mx-auto">
         <p className="text-sm text-theme-text-muted font-mono">
-          CodeSarthi was born to bridge this exact void between the ticket and the commit.
+          Codexa was born to bridge this exact void between the ticket and the commit.
         </p>
       </div>
     </section>

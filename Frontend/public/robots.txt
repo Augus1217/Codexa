@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.codesarthi.in/sitemap.xml
+Sitemap: https://www.codexa.in/sitemap.xml

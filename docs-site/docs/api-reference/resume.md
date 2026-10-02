@@ -6,7 +6,7 @@ description: "API reference for resume builder and AI analysis endpoints."
 
 # API Reference — Resume
 
-Endpoints for building, managing, and analyzing resumes using the CodeSarthi builder and AI pipeline.
+Endpoints for building, managing, and analyzing resumes using the Codexa builder and AI pipeline.
 
 ## Resume Builder
 

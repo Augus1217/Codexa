@@ -370,8 +370,8 @@ export default function SessionHero() {
             <span className="text-[#8B8B8B] text-sm">Weekends only · Sat &amp; Sun · 12–9 PM IST</span>
             <span className="text-[#8B8B8B] text-sm">
               Facing any issue while booking? Just mail me:{" "}
-              <a href="mailto:codesarthi.help@gmail.com" className="text-[#FF6B00] hover:underline">
-                codesarthi.help@gmail.com
+              <a href="mailto:codexa.help@gmail.com" className="text-[#FF6B00] hover:underline">
+                codexa.help@gmail.com
               </a>
             </span>
           </div>

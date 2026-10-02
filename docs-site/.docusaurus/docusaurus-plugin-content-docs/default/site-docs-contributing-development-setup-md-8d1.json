@@ -1,21 +1,21 @@
 {
   "id": "contributing/development-setup",
   "title": "Development Setup",
-  "description": "Set up your development environment for contributing to CodeSarthi.",
+  "description": "Set up your development environment for contributing to Codexa.",
   "source": "@site/docs/contributing/development-setup.md",
   "sourceDirName": "contributing",
   "slug": "/contributing/development-setup",
   "permalink": "/contributing/development-setup",
   "draft": false,
   "unlisted": false,
-  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/contributing/development-setup.md",
+  "editUrl": "https://github.com/codexa/codexa/tree/main/docs-site/docs/contributing/development-setup.md",
   "tags": [],
   "version": "current",
   "sidebarPosition": 1,
   "frontMatter": {
     "sidebar_position": 1,
     "title": "Development Setup",
-    "description": "Set up your development environment for contributing to CodeSarthi."
+    "description": "Set up your development environment for contributing to Codexa."
   },
   "sidebar": "docsSidebar",
   "previous": {

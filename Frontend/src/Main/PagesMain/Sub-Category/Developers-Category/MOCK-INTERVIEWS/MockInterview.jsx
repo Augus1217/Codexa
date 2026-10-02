@@ -23,7 +23,7 @@ const MockInterview = () => {
                     webPageSchema({
                         name: seoConfig.mockInterview.title,
                         description: seoConfig.mockInterview.description,
-                        url: 'https://codesarthi.in/mock-interview',
+                        url: 'https://codexa.in/mock-interview',
                     }),
                     breadcrumbSchema(breadcrumbItems.map(b => ({ name: b.label, url: b.to }))),
                 ]}

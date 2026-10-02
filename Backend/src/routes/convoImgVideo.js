@@ -37,7 +37,7 @@ imgOrVideo.post(
                 : "image";
 
             let uploadOptions = {
-                folder: "CodeSarthi-ImageVideoCloud",
+                folder: "Codexa-ImageVideoCloud",
                 resource_type: resourceType,
             };
 

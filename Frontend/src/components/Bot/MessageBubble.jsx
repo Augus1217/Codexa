@@ -421,7 +421,7 @@ const MessageBubble = React.memo(function MessageBubble({
                     </div>
                 ) : (
                     <div className="space-y-3">
-                        <div className="codeSarthi-markdown-prose">
+                        <div className="Codexa-markdown-prose">
                             <ReactMarkdown
                                 remarkPlugins={[remarkGfm, remarkBreaks]}
                                 components={markdownComponents}

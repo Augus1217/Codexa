@@ -105,9 +105,9 @@ router.post("/newsletter/subscribe", async (req, res) => {
 
 
         const { data, error } = await resend.emails.send({
-            from: 'CodeSarthi <zenith@codesarthi.in>',
+            from: 'Codexa <zenith@codexa.in>',
             to: [normalizedEmail],
-            subject: "Welcome to CodeSarthi",
+            subject: "Welcome to Codexa",
             html: `<body
     style="margin: 0; padding: 0; width: 100% !important; background-color: #f4f4f7; font-family: 'Sora', Arial, sans-serif; -webkit-font-smoothing: antialiased; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
 
@@ -132,7 +132,7 @@ router.post("/newsletter/subscribe", async (req, res) => {
                                 <tr>
                                     <td align="center" valign="middle"
                                         style="cursor: pointer; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(102, 126, 234, 0.3); border-radius: 50px; padding: 8px 20px 8px 8px;">
-                                        <a href="https://www.codesarthi.in/"
+                                        <a href="https://www.codexa.in/"
                                             style="text-decoration: none; color: inherit;">
                                             <table border="0" cellpadding="0" cellspacing="0">
 
@@ -141,11 +141,11 @@ router.post("/newsletter/subscribe", async (req, res) => {
                                                         <img src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1776693732/image_wxefat.png"
                                                             width="32" height="32"
                                                             style="display: block; border-radius: 8px; border: 0;"
-                                                            alt="CodeSarthi Logo" />
+                                                            alt="Codexa Logo" />
                                                     </td>
                                                     <td valign="middle"
                                                         style="padding-left: 10px; font-family: 'Sora', Arial, sans-serif; font-size: 18px; font-weight: 700; color: #ffffff; letter-spacing: 0.5px; line-height: 32px;">
-                                                        CodeSarthi
+                                                        Codexa
                                                     </td>
                                                 </tr>
                                         </a>
@@ -234,16 +234,16 @@ router.post("/newsletter/subscribe", async (req, res) => {
 
                 <h1
                     style="font-family: 'Sora', Arial, sans-serif; font-size: 26px; font-weight: 800; color: #0f0e1a; line-height: 1.3; margin: 0 0 12px 0; letter-spacing: -0.5px;">
-                    Welcome to CodeSarthi, <span style="color: #4f46e5;">!</span> 🎉<br />
+                    Welcome to Codexa, <span style="color: #4f46e5;">!</span> 🎉<br />
 
                 </h1>
 
                 <p
                     style="font-family: 'Sora', Arial, sans-serif; font-size: 14px; color: #6b7280; line-height: 1.7; margin: 0 0 32px 0;">
-                    Welcome to <strong style="color: #4f46e5; font-weight: 600;">CodeSarthi</strong> —
+                    Welcome to <strong style="color: #4f46e5; font-weight: 600;">Codexa</strong> —
                     You’ll now receive updates about new developer tools, AI features,
                     resume builder upgrades, project collaboration tools, and community launches
-                    from CodeSarthi.
+                    from Codexa.
                 </p>
 
 
@@ -262,7 +262,7 @@ router.post("/newsletter/subscribe", async (req, res) => {
                             </p>
                             <p
                                 style="font-family: 'Sora', Arial, sans-serif; font-size: 12px; color: #7c3aed; font-weight: 700; margin: 0;">
-                                — Team CodeSarthi</p>
+                                — Team Codexa</p>
                         </td>
                     </tr>
                 </table>
@@ -282,7 +282,7 @@ router.post("/newsletter/subscribe", async (req, res) => {
                                         <p
                                             style="font-family: 'Sora', Arial, sans-serif; font-size: 12.5px; color: #78350f; line-height: 1.6; margin: 0;">
                                             <strong style="font-weight: 700;">Keep your account
-                                                safe:</strong> CodeSarthi will never request credentials or
+                                                safe:</strong> Codexa will never request credentials or
                                             account passwords via email or platform chats. Ensure you enable
                                             two-factor authentication in your account profile metrics for
                                             optimized data security.
@@ -302,18 +302,18 @@ router.post("/newsletter/subscribe", async (req, res) => {
             <td style="background-color: #0f0e1a; padding: 36px 32px; text-align: center;" align="center" valign="top">
 
                 <!-- Footnote Mini Brand Module -->
-                <a href="https://www.codesarthi.in/" target="_blank" 
+                <a href="https://www.codexa.in/" target="_blank" 
                     style="text-decoration: none; color: inherit; cursor: pointer;">
                     <table border="0" cellpadding="0" cellspacing="0" align="center" style="margin-bottom: 20px; ">
                         <tr>
                             <td valign="middle" style="padding: 0; margin: 0; line-height: 0;">
                                 <img src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1776693732/image_wxefat.png"
                                     width="26" height="26" style="display: block; border-radius: 6px; border: 0;"
-                                    alt="CodeSarthi Mini Icon" />
+                                    alt="Codexa Mini Icon" />
                             </td>
                             <td valign="middle"
                                 style="padding-left: 8px; font-family: 'Sora', Arial, sans-serif; font-size: 14px; font-weight: 700; color: rgba(255, 255, 255, 0.7); letter-spacing: 0.3px;">
-                                CodeSarthi
+                                Codexa
                             </td>
 
                         </tr>
@@ -323,7 +323,7 @@ router.post("/newsletter/subscribe", async (req, res) => {
                 <table border="0" cellpadding="0" cellspacing="0" align="center" style="margin-bottom: 24px; ">
                     <tr>
                         <td align="center" style="padding: 0 6px;">
-                            <a href="https://www.instagram.com/codesarthik06/" target="_blank"
+                            <a href="https://www.instagram.com/codexak06/" target="_blank"
                                 style="text-decoration: none; display: block; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 4px 8px;">
                                 <img width="24" height="24" style="display: block; border: 0;"
                                     src="https://img.icons8.com/?size=100&id=32292&format=png&color=ffffff"
@@ -331,7 +331,7 @@ router.post("/newsletter/subscribe", async (req, res) => {
                             </a>
                         </td>
                         <td align="center" style="padding: 0 6px;">
-                            <a href="https://www.youtube.com/@CodeSarthi-ZENITH" target="_blank"
+                            <a href="https://www.youtube.com/@Codexa-ZENITH" target="_blank"
                                 style="text-decoration: none; display: block; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 4px 8px;">
                                 <img width="24" height="24" style="display: block; border: 0;"
                                     src="https://img.icons8.com/?size=100&id=37325&format=png&color=ffffff"
@@ -339,7 +339,7 @@ router.post("/newsletter/subscribe", async (req, res) => {
                             </a>
                         </td>
                         <td align="center" style="padding: 0 6px;">
-                            <a href="mailto:codesarthi.headmail@gmail.com"
+                            <a href="mailto:codexa.headmail@gmail.com"
                                 style="text-decoration: none; display: block; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 4px 8px;">
                                 <img width="24" height="24" style="display: block; border: 0;"
                                     src="https://img.icons8.com/?size=100&id=53388&format=png&color=ffffff"
@@ -347,7 +347,7 @@ router.post("/newsletter/subscribe", async (req, res) => {
                             </a>
                         </td>
                         <td align="center" style="padding: 0 6px;">
-                            <a href="https://github.com/Vineet-Chandel/Code-Sarthi" target="_blank"
+                            <a href="https://github.com/Vineet-Chandel/Codexa" target="_blank"
                                 style="text-decoration: none; display: block; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 4px 8px;">
                                 <img width="24" height="24" style="display: block; border: 0;"
                                     src="https://img.icons8.com/?size=100&id=xLUf9A2uno5L&format=png&color=ffffff"
@@ -359,22 +359,22 @@ router.post("/newsletter/subscribe", async (req, res) => {
 
                 <!-- Utility Platform Hyperlink Navigation Bar Module -->
                 <div style="margin-bottom: 20px; font-family: 'Sora', Arial, sans-serif;">
-                    <a href="https://www.codesarthi.in/help-center" target="_blank"
+                    <a href="https://www.codexa.in/help-center" target="_blank"
                         style="font-size: 12.5px; color: #a78bfa; text-decoration: none; font-weight: 500; margin: 0 12px;">Help
                         Center</a>
                     <span style="color: rgba(255, 255, 255, 0.15); font-size: 12px;">|</span>
-                    <a href="https://www.codesarthi.in/privacy-&-policy-hub" target="_blank"
+                    <a href="https://www.codexa.in/privacy-&-policy-hub" target="_blank"
                         style="font-size: 12.5px; color: #a78bfa; text-decoration: none; font-weight: 500; margin: 0 12px;">Privacy
                         Policy</a>
                     <span style="color: rgba(255, 255, 255, 0.15); font-size: 12px;">|</span>
-                    <a href="mailto:codesarthi.help@gmail.com"
+                    <a href="mailto:codexa.help@gmail.com"
                         style="font-size: 12.5px; color: #a78bfa; text-decoration: none; font-weight: 500; margin: 0 12px;">Support</a>
                 </div>
 
                 <!-- Legal Disclaimer & Regional Data Segment Block -->
                 <p
                     style="font-family: 'Sora', Arial, sans-serif; font-size: 11.5px; color: rgba(255, 255, 255, 0.3); line-height: 1.7; margin: 0;">
-                    © 2026 CodeSarthi &nbsp;·&nbsp; Kanpur, Uttar Pradesh, India<br />
+                    © 2026 Codexa &nbsp;·&nbsp; Kanpur, Uttar Pradesh, India<br />
                     This is an automated system dispatch. Please do not reply directly to this mail account.
                 </p>
 

@@ -119,8 +119,8 @@ const PublicProjectPage = () => {
     return (
         <div className="min-h-screen bg-theme-bg-primary text-theme-text-primary selection:bg-emerald-500/30">
             <Helmet>
-                <title>{project.title} | CodeSarthi Public Project</title>
-                <meta name="description" content={project.description || 'A public project on CodeSarthi'} />
+                <title>{project.title} | Codexa Public Project</title>
+                <meta name="description" content={project.description || 'A public project on Codexa'} />
                 {project.banner?.url && <meta property="og:image" content={project.banner.url} />}
             </Helmet>
 
@@ -132,9 +132,9 @@ const PublicProjectPage = () => {
                             <ChevronLeft className="w-4 h-4" />
                             <span className="font-semibold hidden sm:inline">Back</span>
                         </button>
-                        <a href="https://codesarthi.in" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 relative z-30 text-2xl font-extrabold cursor-pointer group">
-                            <img className="h-9 w-9 md:h-10 md:w-10 object-contain text-theme-text-primary" src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1779801993/Untitled_design_3_-Photoroom_hkidic.webp" alt="CodeSarthi Logo" />
-                            <span className="text-xl font-black tracking-tighter text-theme-text-primary hidden sm:block">CodeSarthi</span>
+                        <a href="https://codexa.in" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 relative z-30 text-2xl font-extrabold cursor-pointer group">
+                            <img className="h-9 w-9 md:h-10 md:w-10 object-contain text-theme-text-primary" src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1779801993/Untitled_design_3_-Photoroom_hkidic.webp" alt="Codexa Logo" />
+                            <span className="text-xl font-black tracking-tighter text-theme-text-primary hidden sm:block">Codexa</span>
                         </a>
                     </div>
                     <div className="flex items-center gap-4">

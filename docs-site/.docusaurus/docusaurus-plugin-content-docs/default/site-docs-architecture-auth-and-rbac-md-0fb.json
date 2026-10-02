@@ -1,21 +1,21 @@
 {
   "id": "architecture/auth-and-rbac",
   "title": "Auth and RBAC",
-  "description": "How authentication and role-based access control work in CodeSarthi.",
+  "description": "How authentication and role-based access control work in Codexa.",
   "source": "@site/docs/architecture/auth-and-rbac.md",
   "sourceDirName": "architecture",
   "slug": "/architecture/auth-and-rbac",
   "permalink": "/architecture/auth-and-rbac",
   "draft": false,
   "unlisted": false,
-  "editUrl": "https://github.com/codesarthi/codesarthi/tree/main/docs-site/docs/architecture/auth-and-rbac.md",
+  "editUrl": "https://github.com/codexa/codexa/tree/main/docs-site/docs/architecture/auth-and-rbac.md",
   "tags": [],
   "version": "current",
   "sidebarPosition": 5,
   "frontMatter": {
     "sidebar_position": 5,
     "title": "Auth and RBAC",
-    "description": "How authentication and role-based access control work in CodeSarthi."
+    "description": "How authentication and role-based access control work in Codexa."
   },
   "sidebar": "docsSidebar",
   "previous": {
