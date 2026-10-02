@@ -20,6 +20,7 @@ router.delete('/:projectId/environments/:environmentId', userAuth, requireProjec
 router.get('/:projectId/environments/:environmentId/secrets', userAuth, requireProjectAccess(), requireEnvironmentAccess(), requireEnvironmentPermission('ENV_READ'), secretController.listSecrets);
 router.post('/:projectId/environments/:environmentId/secrets', userAuth, requireProjectAccess(), requireEnvironmentAccess(), requireEnvironmentPermission('ENV_WRITE'), secretController.createSecret);
 router.patch('/:projectId/environments/:environmentId/secrets/:secretId', userAuth, requireProjectAccess(), requireEnvironmentAccess(), requireEnvironmentPermission('ENV_WRITE'), secretController.updateSecret);
+router.patch('/:projectId/environments/:environmentId/secrets/:secretId/status', userAuth, requireProjectAccess(), requireEnvironmentAccess(), requireEnvironmentPermission('ENV_READ'), secretController.updateSecretStatus);
 router.delete('/:projectId/environments/:environmentId/secrets/:secretId', userAuth, requireProjectAccess(), requireEnvironmentAccess(), requireEnvironmentPermission('ENV_DELETE'), secretController.deleteSecret);
 
 // Secret Operations (Reveal, Rollback, History)

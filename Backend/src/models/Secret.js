@@ -9,8 +9,9 @@ const SecretSchema = new Schema({
   key: { type: String, required: true, trim: true, maxlength: 256 },
   type: { type: String, enum: ['variable', 'file'], default: 'variable' },
   description: { type: String, maxlength: 500, default: '' },
-  
   currentVersion: { type: Number, default: 1 },
+  
+  status: { type: String, enum: ['working', 'not working', 'needs a change'], default: 'working' },
 
   isActive: { type: Boolean, default: true },
 

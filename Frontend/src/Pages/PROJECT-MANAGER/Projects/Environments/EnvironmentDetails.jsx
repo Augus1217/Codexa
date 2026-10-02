@@ -99,7 +99,7 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
                             <span className="text-sm font-medium px-2 flex gap-2 items-center"><Plus /> New Environment</span>
                         </button>
                     )}
-                    {(myRole === 'leader' || myRole === 'admin' || hasDeleteAccess) && (
+                    {(myRole === 'leader' || hasDeleteAccess) && (
                         <button
                             onClick={() => {
                                 setDeleteConfirmation('');

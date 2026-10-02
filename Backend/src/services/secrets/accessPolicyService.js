@@ -62,8 +62,16 @@ async function verifyEnvironmentOwnership(environmentId, projectId) {
  */
 async function checkPermission(userId, environmentId, permission, membership = null) {
   // Team leaders get full access to all environments
-  if (membership && (membership.role === 'leader' || membership.role === 'admin')) {
+  if (membership && membership.role === 'leader') {
     return { allowed: true, role: membership.role };
+  }
+
+  // Admins get full access ONLY to environments they created
+  if (membership && membership.role === 'admin') {
+    const env = await ProjectEnvironment.findById(environmentId);
+    if (env && env.createdBy.toString() === userId.toString()) {
+      return { allowed: true, role: membership.role };
+    }
   }
 
   const access = await EnvironmentAccess.findOne({
@@ -86,9 +94,17 @@ async function checkPermission(userId, environmentId, permission, membership = n
  * Get all permissions a user has on an environment.
  */
 async function getUserPermissions(userId, environmentId, membership = null) {
-  // Leaders and admins get all permissions
-  if (membership && (membership.role === 'leader' || membership.role === 'admin')) {
+  // Leaders get all permissions
+  if (membership && membership.role === 'leader') {
     return VALID_PERMISSIONS;
+  }
+
+  // Admins get all permissions ONLY if they created the environment
+  if (membership && membership.role === 'admin') {
+    const env = await ProjectEnvironment.findById(environmentId);
+    if (env && env.createdBy.toString() === userId.toString()) {
+      return VALID_PERMISSIONS;
+    }
   }
 
   const access = await EnvironmentAccess.findOne({

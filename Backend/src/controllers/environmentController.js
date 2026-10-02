@@ -131,6 +131,17 @@ async function updateEnvironment(req, res) {
   try {
     const { name, description } = req.body;
 
+    // Leader can edit any. Admin can edit if they created it.
+    if (req.membership.role !== 'leader') {
+      if (req.membership.role === 'admin') {
+        if (req.environment.createdBy.toString() !== req.user._id.toString()) {
+          return res.status(403).json({ success: false, message: 'Admins can only edit environments they created' });
+        }
+      } else {
+        return res.status(403).json({ success: false, message: 'Only team leaders or admins who created the environment can edit it' });
+      }
+    }
+
     const updated = await environmentService.updateEnvironment(
       req.environment._id, req.project._id, { name, description }
     );
@@ -164,9 +175,15 @@ async function updateEnvironment(req, res) {
  */
 async function deleteEnvironment(req, res) {
   try {
-    // Only leaders can delete environments
+    // Leader can delete any. Admin can delete if they created it.
     if (req.membership.role !== 'leader') {
-      return res.status(403).json({ success: false, message: 'Only team leaders can delete environments' });
+      if (req.membership.role === 'admin') {
+        if (req.environment.createdBy.toString() !== req.user._id.toString()) {
+          return res.status(403).json({ success: false, message: 'Admins can only delete environments they created' });
+        }
+      } else {
+        return res.status(403).json({ success: false, message: 'Only team leaders or admins who created the environment can delete it' });
+      }
     }
 
     await environmentService.deleteEnvironment(req.environment._id, req.project._id);

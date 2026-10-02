@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import BASE_URL from '../../../auth/baseURL';
-import { Plus, Trash2, ChevronDown, Wand2, Eye, EyeOff, Copy, MoreHorizontal } from 'lucide-react';
+import { Plus, Trash2, ChevronDown, Wand2, Eye, EyeOff, Copy, MoreHorizontal, Download, CheckCircle2, XCircle, AlertTriangle, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ImportPreviewModal from './ImportPreviewModal';
 import AddFromEnvModal from './AddFromEnvModal';
@@ -19,6 +19,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
     // For revealing existing secrets
     const [revealedValues, setRevealedValues] = useState({});
     const [revealingIds, setRevealingIds] = useState(new Set());
+    const [searchQuery, setSearchQuery] = useState('');
 
     // Bulk import state
     const [previewData, setPreviewData] = useState(null);
@@ -28,6 +29,10 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
     const [isTopAddMenuOpen, setIsTopAddMenuOpen] = useState(false);
     const [isBottomAddMenuOpen, setIsBottomAddMenuOpen] = useState(false);
     const [isEnvModalOpen, setIsEnvModalOpen] = useState(false);
+    const [statusDropdownOpen, setStatusDropdownOpen] = useState(null); // track which secret's status dropdown is open
+    
+    // Download state
+    const [isDownloading, setIsDownloading] = useState(false);
 
     const generateSecret = () => {
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+';
@@ -292,6 +297,80 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
         }
     };
 
+    const handleDownloadEnv = async () => {
+        try {
+            setIsDownloading(true);
+            const endpoint = teamId
+                ? `${BASE_URL}/api/projects/${projectId}/environments/${environment._id}/export`
+                : `${BASE_URL}/api/personal-projects/${projectId}/environments/${environment._id}/export`;
+
+            const response = await axios.post(endpoint, {}, {
+                withCredentials: true,
+                responseType: 'blob' // Important for file download
+            });
+
+            // Determine filename from Content-Disposition or fallback
+            let filename = `${environment.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}.env`;
+            const disposition = response.headers['content-disposition'];
+            if (disposition && disposition.indexOf('attachment') !== -1) {
+                const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                const matches = filenameRegex.exec(disposition);
+                if (matches != null && matches[1]) {
+                    filename = matches[1].replace(/['"]/g, '');
+                }
+            }
+
+            const url = window.URL.createObjectURL(new Blob([response.data]));
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', filename);
+            document.body.appendChild(link);
+            link.click();
+            link.parentNode.removeChild(link);
+            window.URL.revokeObjectURL(url);
+            
+        } catch (err) {
+            if (err.response?.data instanceof Blob) {
+                const text = await err.response.data.text();
+                try {
+                    const json = JSON.parse(text);
+                    alert(json.message || 'Unable to download the environment file. Please try again.');
+                } catch {
+                    alert('Unable to download the environment file. Please try again.');
+                }
+            } else if (err.response?.data?.message) {
+                alert(err.response.data.message);
+            } else {
+                alert('We couldn\'t decrypt this environment securely. Please try again.');
+            }
+        } finally {
+            setIsDownloading(false);
+        }
+    };
+
+    const handleStatusUpdate = async (secretId, newStatus) => {
+        try {
+            const endpoint = teamId
+                ? `${BASE_URL}/api/projects/${projectId}/environments/${environment._id}/secrets/${secretId}/status`
+                : `${BASE_URL}/api/personal-projects/${projectId}/environments/${environment._id}/secrets/${secretId}/status`;
+            
+            await axios.patch(endpoint, { status: newStatus }, { withCredentials: true });
+            setStatusDropdownOpen(null);
+            fetchSecrets(); // refresh
+        } catch (err) {
+            alert(err.response?.data?.message || 'Failed to update status');
+        }
+    };
+
+    const getStatusConfig = (status) => {
+        switch(status) {
+            case 'working': return { icon: <CheckCircle2 className="w-4 h-4" />, color: 'text-emerald-600 dark:text-emerald-500', bg: 'bg-emerald-500/10 hover:bg-emerald-500/20', label: 'Working' };
+            case 'not working': return { icon: <XCircle className="w-4 h-4" />, color: 'text-red-600 dark:text-red-500', bg: 'bg-red-500/10 hover:bg-red-500/20', label: 'Not Working' };
+            case 'needs a change': return { icon: <AlertTriangle className="w-4 h-4" />, color: 'text-amber-600 dark:text-amber-500', bg: 'bg-amber-500/10 hover:bg-amber-500/20', label: 'Needs Change' };
+            default: return { icon: <CheckCircle2 className="w-4 h-4" />, color: 'text-emerald-600 dark:text-emerald-500', bg: 'bg-emerald-500/10 hover:bg-emerald-500/20', label: 'Working' };
+        }
+    };
+
     return (
         <div className="border border-theme-border-primary/10 rounded-lg overflow-hidden bg-theme-bg-primary">
             <ImportPreviewModal
@@ -309,56 +388,89 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                 }}
             />
             <div className="p-6 border-b border-theme-border-primary/10">
-                <h2 className="text-lg font-semibold text-theme-text-primary mb-1">Environment Variables</h2>
+                <div className="flex justify-between items-start mb-1">
+                    <h2 className="text-lg font-semibold text-theme-text-primary">Environment Variables</h2>
+                    {(hasRevealAccess || hasWriteAccess) && secrets.length > 0 && (
+                        <button
+                            onClick={handleDownloadEnv}
+                            disabled={isDownloading}
+                            className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg hover:bg-theme-border-primary/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-theme-text-primary"
+                        >
+                            {isDownloading ? (
+                                <>
+                                    <div className="w-4 h-4 border-2 border-theme-text-primary/30 border-t-theme-text-primary rounded-full animate-spin" />
+                                    Preparing...
+                                </>
+                            ) : (
+                                <>
+                                    <Download className="w-4 h-4" />
+                                    Download .env
+                                </>
+                            )}
+                        </button>
+                    )}
+                </div>
                 <p className="text-sm text-theme-text-muted">
                     Set environment-specific config and secrets (such as API keys), then read those values from your code.
                 </p>
-
-                {!isAdding && hasWriteAccess && (
-                    <div className="mt-6 flex relative">
-                        <div className="flex border border-theme-border-primary/10 rounded overflow-hidden">
-                            <button
-                                onClick={handleAddRow}
-                                className="flex items-center gap-2 px-4 py-1.5 text-sm font-medium hover:bg-theme-border-primary/5 transition-colors"
-                            >
-                                <Plus className="w-4 h-4" /> Add variable
-                            </button>
-                            <div className="w-[1px] bg-white/10" />
-                            <button
-                                onClick={() => setIsTopAddMenuOpen(!isTopAddMenuOpen)}
-                                className="px-2 py-1.5 hover:bg-theme-border-primary/5 transition-colors"
-                            >
-                                <ChevronDown className="w-4 h-4" />
-                            </button>
+                <div className="mt-6 flex gap-4">
+                    {!isAdding && hasWriteAccess && (
+                        <div className="flex relative shrink-0">
+                            <div className="flex border border-theme-border-primary/10 rounded overflow-hidden">
+                                <button
+                                    onClick={handleAddRow}
+                                    className="flex items-center gap-2 px-4 py-1.5 text-sm font-medium hover:bg-theme-border-primary/5 transition-colors"
+                                >
+                                    <Plus className="w-4 h-4" /> Add variable
+                                </button>
+                                <div className="w-[1px] bg-white/10" />
+                                <button
+                                    onClick={() => setIsTopAddMenuOpen(!isTopAddMenuOpen)}
+                                    className="px-2 py-1.5 hover:bg-theme-border-primary/5 transition-colors"
+                                >
+                                    <ChevronDown className="w-4 h-4" />
+                                </button>
+                            </div>
+                            <AnimatePresence>
+                                {isTopAddMenuOpen && (
+                                    <>
+                                        <div className="fixed inset-0 z-40" onClick={() => setIsTopAddMenuOpen(false)} />
+                                        <motion.div
+                                            initial={{ opacity: 0, scale: 0.95, y: 5 }}
+                                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                                            exit={{ opacity: 0, scale: 0.95, y: 5 }}
+                                            className="absolute left-0 top-full mt-2 w-48 bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg shadow-xl z-50 py-1"
+                                        >
+                                            <button
+                                                onClick={handleGenerateSecret}
+                                                className="w-full text-left px-4 py-2 text-sm text-theme-text-primary hover:bg-theme-border-primary/5 transition-colors"
+                                            >
+                                                Generate secret
+                                            </button>
+                                            <button
+                                                onClick={() => { setIsTopAddMenuOpen(false); setIsEnvModalOpen(true); }}
+                                                className="w-full text-left px-4 py-2 text-sm text-theme-text-primary hover:bg-theme-border-primary/5 transition-colors"
+                                            >
+                                                Import from .env
+                                            </button>
+                                        </motion.div>
+                                    </>
+                                )}
+                            </AnimatePresence>
                         </div>
-                        <AnimatePresence>
-                            {isTopAddMenuOpen && (
-                                <>
-                                    <div className="fixed inset-0 z-40" onClick={() => setIsTopAddMenuOpen(false)} />
-                                    <motion.div
-                                        initial={{ opacity: 0, scale: 0.95, y: 5 }}
-                                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                                        exit={{ opacity: 0, scale: 0.95, y: 5 }}
-                                        className="absolute left-0 top-full mt-2 w-48 bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg shadow-xl z-50 py-1"
-                                    >
-                                        <button
-                                            onClick={handleGenerateSecret}
-                                            className="w-full text-left px-4 py-2 text-sm text-theme-text-primary hover:bg-theme-border-primary/5 transition-colors"
-                                        >
-                                            Generate secret
-                                        </button>
-                                        <button
-                                            onClick={() => { setIsTopAddMenuOpen(false); setIsEnvModalOpen(true); }}
-                                            className="w-full text-left px-4 py-2 text-sm text-theme-text-primary hover:bg-theme-border-primary/5 transition-colors"
-                                        >
-                                            Import from .env
-                                        </button>
-                                    </motion.div>
-                                </>
-                            )}
-                        </AnimatePresence>
+                    )}
+
+                    <div className="relative flex-1 max-w-sm">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-theme-text-disabled" />
+                        <input 
+                            type="text" 
+                            placeholder="Search by variable name..." 
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg pl-9 pr-4 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa]"
+                        />
                     </div>
-                )}
+                </div>
             </div>
 
             {secrets.length === 0 && !isAdding && (
@@ -384,15 +496,18 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
             {/* Variable Table */}
             {(secrets.length > 0 || isAdding) && (
                 <div className="w-full">
-                    <div className="grid grid-cols-[1fr_2fr_auto] gap-4 px-6 py-3 border-b border-theme-border-primary/10 text-xs font-semibold text-theme-text-disabled tracking-wider">
-                        <div>KEY</div>
+                    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] gap-4 px-6 py-3 border-b border-theme-border-primary/10 text-xs font-semibold text-theme-text-disabled tracking-wider">
+                        <div className="flex items-center gap-2">
+                            <div className="w-14 text-left shrink-0">STATUS</div>
+                            <div>KEY</div>
+                        </div>
                         <div>VALUE</div>
                         <div className="w-24"></div>
                     </div>
 
                     <div className="divide-y divide-white/5">
                         {/* Existing Secrets */}
-                        {secrets.map(secret => {
+                        {secrets.filter(s => s.key.toLowerCase().includes(searchQuery.toLowerCase())).map(secret => {
                             const editing = editingRows[secret._id];
                             const currentKey = editing !== undefined ? editing.key : secret.key;
                             const currentDesc = editing !== undefined ? editing.description : (secret.description || '');
@@ -402,24 +517,65 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
 
                             return (
                                 <div key={secret._id} className="flex flex-col gap-2 px-6 py-4 border-b border-white/5 hover:bg-theme-bg-tertiary transition-colors group">
-                                    <div className="grid grid-cols-[1fr_2fr_auto] gap-4 items-start">
-                                        <div>
-                                            <input
-                                                type="text"
-                                                value={currentKey}
-                                                onChange={(e) => handleExistingChange(secret._id, 'key', e.target.value.toUpperCase())}
-                                                readOnly={!hasWriteAccess}
-                                                className={`w-full bg-theme-bg-primary border rounded px-3 py-1.5 text-sm font-mono text-theme-text-secondary focus:outline-none ${keyError ? 'border-red-500/50 focus:border-red-500' : 'border-theme-border-primary/10 focus:border-[#a78bfa]'}`}
-                                            />
+                                    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] gap-4 items-start">
+                                        <div className="flex flex-col w-full min-w-0">
+                                            <div className="flex items-center gap-2 w-full">
+                                                <div className="relative shrink-0 w-14 flex items-center justify-start">
+                                                    {!editing && (
+                                                        <>
+                                                            <button
+                                                                onClick={() => setStatusDropdownOpen(statusDropdownOpen === secret._id ? null : secret._id)}
+                                                                title={getStatusConfig(secret.status).label}
+                                                                className={`flex items-center justify-center p-1.5 rounded-md transition-colors border border-transparent ${getStatusConfig(secret.status).bg} ${getStatusConfig(secret.status).color}`}
+                                                            >
+                                                                {getStatusConfig(secret.status).icon}
+                                                            </button>
+                                                            <AnimatePresence>
+                                                                {statusDropdownOpen === secret._id && (
+                                                                    <>
+                                                                        <div className="fixed inset-0 z-40" onClick={() => setStatusDropdownOpen(null)} />
+                                                                        <motion.div
+                                                                            initial={{ opacity: 0, y: 5 }}
+                                                                            animate={{ opacity: 1, y: 0 }}
+                                                                            exit={{ opacity: 0, y: 5 }}
+                                                                            className="absolute left-0 mt-1 w-40 bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg shadow-xl z-50 py-1 overflow-hidden"
+                                                                        >
+                                                                            {['working', 'not working', 'needs a change'].map(st => (
+                                                                                <button
+                                                                                    key={st}
+                                                                                    onClick={() => handleStatusUpdate(secret._id, st)}
+                                                                                    className={`w-full flex items-center gap-2 px-3 py-2 text-xs hover:bg-theme-border-primary/5 transition-colors ${getStatusConfig(st).color}`}
+                                                                                >
+                                                                                    {getStatusConfig(st).icon}
+                                                                                    {getStatusConfig(st).label}
+                                                                                </button>
+                                                                            ))}
+                                                                        </motion.div>
+                                                                    </>
+                                                                )}
+                                                            </AnimatePresence>
+                                                        </>
+                                                    )}
+                                                </div>
+                                                <div className="flex-1 min-w-0">
+                                                    <input
+                                                        type="text"
+                                                        value={currentKey}
+                                                        onChange={(e) => handleExistingChange(secret._id, 'key', e.target.value.toUpperCase())}
+                                                        readOnly={!hasWriteAccess}
+                                                        className={`w-full bg-theme-bg-primary border rounded px-3 py-1.5 text-sm font-mono text-theme-text-secondary focus:outline-none ${keyError ? 'border-red-500/50 focus:border-red-500' : 'border-theme-border-primary/10 focus:border-[#a78bfa]'}`}
+                                                    />
+                                                </div>
+                                            </div>
                                             {keyError && <div className="text-red-400 text-xs mt-1.5 flex items-center gap-1">⚠ {keyError}</div>}
                                         </div>
-                                        <div className="relative flex">
+                                        <div className="relative flex min-w-0 w-full">
                                             <textarea
                                                 value={revealingIds.has(secret._id) ? 'Decrypting...' : (revealedValues[secret._id] ? revealedValues[secret._id].replace(/\\n/g, '\n') : (editing?.value !== undefined ? editing.value.replace(/\\n/g, '\n') : '••••••••••••••••'))}
                                                 onChange={(e) => handleExistingChange(secret._id, 'value', e.target.value)}
                                                 readOnly={!hasWriteAccess}
                                                 rows={revealedValues[secret._id] ? revealedValues[secret._id].replace(/\\n/g, '\n').split('\n').length : (editing?.value ? editing.value.replace(/\\n/g, '\n').split('\n').length : 1)}
-                                                className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-muted focus:outline-none focus:border-[#a78bfa] resize-none"
+                                                className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-muted focus:outline-none focus:border-[#a78bfa] resize-none break-all"
                                             />
                                         </div>
                                         <div className="flex items-center justify-end gap-3 w-28 pt-1.5">
@@ -548,26 +704,31 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                         exit={{ opacity: 0, height: 0 }}
                                         className="flex flex-col gap-2 px-6 py-4 items-start bg-black border-b border-theme-border-primary/10"
                                     >
-                                        <div className="grid grid-cols-[1fr_2fr_auto] gap-4 items-start w-full">
-                                            <div>
-                                                <input
-                                                    type="text"
-                                                    placeholder="NAME_OF_VARIABLE"
-                                                    value={row.key}
-                                                    onChange={(e) => updateNewRow(row.id, 'key', e.target.value.toUpperCase())}
-                                                    onPaste={handlePaste}
-                                                    className={`w-full bg-theme-bg-primary border rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none ${keyError ? 'border-red-500/50 focus:border-red-500' : 'border-theme-border-primary/10 focus:border-[#a78bfa]'}`}
-                                                />
+                                        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] gap-4 items-start w-full">
+                                            <div className="flex flex-col w-full min-w-0">
+                                                <div className="flex items-center gap-2 w-full">
+                                                    <div className="shrink-0 w-14"></div>
+                                                    <div className="flex-1 min-w-0">
+                                                        <input
+                                                            type="text"
+                                                            placeholder="NAME_OF_VARIABLE"
+                                                            value={row.key}
+                                                            onChange={(e) => updateNewRow(row.id, 'key', e.target.value.toUpperCase())}
+                                                            onPaste={handlePaste}
+                                                            className={`w-full bg-theme-bg-primary border rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none ${keyError ? 'border-red-500/50 focus:border-red-500' : 'border-theme-border-primary/10 focus:border-[#a78bfa]'}`}
+                                                        />
+                                                    </div>
+                                                </div>
                                                 {keyError && <div className="text-red-400 text-xs mt-1.5 flex items-center gap-1">⚠ {keyError}</div>}
                                             </div>
-                                            <div className="relative w-full">
+                                            <div className="relative w-full min-w-0">
                                                 <textarea
                                                     placeholder="value"
                                                     value={row.value}
                                                     onChange={(e) => updateNewRow(row.id, 'value', e.target.value)}
                                                     onPaste={handlePaste}
                                                     rows={row.value ? row.value.replace(/\\n/g, '\n').split('\n').length : 1}
-                                                    className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa] resize-none"
+                                                    className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa] resize-none break-all"
                                                 />
                                             </div>
                                             <div className="flex items-center justify-end gap-3 w-28 pt-1.5">

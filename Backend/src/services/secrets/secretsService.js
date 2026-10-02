@@ -115,6 +115,7 @@ async function createSecret({ projectId, environmentId, teamId, key, value, type
       key: secret.key,
       description: secret.description,
       currentVersion: secret.currentVersion,
+      status: secret.status,
       isActive: secret.isActive,
       expiresAt: secret.expiresAt,
       createdAt: secret.createdAt,
@@ -218,6 +219,61 @@ async function updateSecret({ secretId, environmentId, projectId, key, value, de
 }
 
 /**
+ * Update a secret's status.
+ */
+async function updateSecretStatus({ secretId, environmentId, projectId, status, userId, req, teamId, role, isEnvironmentOwner }) {
+  const session = await mongoose.startSession();
+  session.startTransaction();
+
+  try {
+    const validStatuses = ['working', 'not working', 'needs a change'];
+    if (!validStatuses.includes(status)) {
+      throw Object.assign(new Error('Invalid status'), { isCustomValidation: true });
+    }
+
+    // Role-based logic: only leaders or the admin owner can set status to 'working'
+    if (status === 'working') {
+      if (role !== 'leader' && !(role === 'admin' && isEnvironmentOwner)) {
+        throw Object.assign(new Error('Only team leaders or the environment owner can set the status back to working'), { isCustomValidation: true });
+      }
+    }
+
+    const secret = await Secret.findOne({
+      _id: secretId,
+      environmentId,
+      projectId,
+      isActive: true,
+    }).session(session);
+
+    if (!secret) {
+      throw Object.assign(new Error('Secret not found'), { isCustomValidation: true });
+    }
+
+    await Secret.findByIdAndUpdate(secret._id, { $set: { status, updatedBy: userId } }, { session });
+
+    await session.commitTransaction();
+
+    auditService.recordAuditEvent({
+      teamId, projectId, environmentId,
+      actorId: userId,
+      action: 'SECRET_STATUS_UPDATED',
+      resourceType: 'secret',
+      resourceId: secret._id,
+      metadata: { key: secret.key, status },
+      ipAddress: auditService.getClientIp(req),
+      userAgent: auditService.getUserAgent(req),
+    });
+
+    return { status };
+  } catch (err) {
+    await session.abortTransaction();
+    throw err;
+  } finally {
+    session.endSession();
+  }
+}
+
+/**
  * List secret metadata for an environment.
  * NEVER decrypts — returns only metadata.
  */
@@ -226,7 +282,7 @@ async function listSecrets(environmentId, projectId) {
     environmentId,
     projectId,
     isActive: true,
-  }).select('key description currentVersion isActive expiresAt createdBy updatedBy createdAt updatedAt')
+  }).select('key description currentVersion status isActive expiresAt createdBy updatedBy createdAt updatedAt')
     .sort({ key: 1 })
     .lean();
 }
@@ -420,6 +476,17 @@ async function exportSecrets({ environmentId, projectId, userId, req, teamId }) 
     environmentId, projectId, isActive: true,
   }).sort({ key: 1 });
 
+  if (secrets.length === 0) {
+    throw Object.assign(new Error("This environment doesn't contain any variables to download."), { isCustomValidation: true, status: 400 });
+  }
+
+  // Duplicate detection
+  const keys = secrets.map(s => s.key);
+  const uniqueKeys = new Set(keys);
+  if (keys.length !== uniqueKeys.size) {
+    throw Object.assign(new Error("This environment contains duplicate variable names and cannot be exported safely."), { isCustomValidation: true, status: 400 });
+  }
+
   const lines = [];
 
   for (const secret of secrets) {
@@ -602,4 +669,5 @@ module.exports = {
   importSecrets,
   parseEnvContent,
   batchRevealForCLI,
+  updateSecretStatus,
 };

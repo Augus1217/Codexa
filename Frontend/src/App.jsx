@@ -19,6 +19,8 @@ import Blogs from "./Main/PagesMain/Main-Category/Blogs";
 import Support from "./Main/PagesMain/Main-Category/Support";
 import Developers from "./Main/PagesMain/Main-Category/Developers";
 import AiCodeReview from "./Main/AiCodeReview/Main"
+import EnvironmentVault from "./Main/EnvironmentsVault/Main"
+
 /* =====Sub - CATEGORIES ===== */
 
 import Engineering from "./Main/PagesMain/Sub-Category/Blog-Category/Engineering";
@@ -130,6 +132,7 @@ const App = () => {
           <Route path="/book-session" element={<SessionHero />} />
           <Route path="/fuel-my-next-commit" element={<BuyMeChai />} />
           <Route path="/ai-code-reviews" element={<AiCodeReview />} />
+          <Route path="/environments-vault" element={<EnvironmentVault />} />
 
           {/*  <Route path="/feedback" element={<Feedback />} />
            this lines means connect the route "/feedback" to the "Feedback component"

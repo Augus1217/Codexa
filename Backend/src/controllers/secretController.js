@@ -100,6 +100,37 @@ async function updateSecret(req, res) {
 }
 
 /**
+ * PATCH /api/projects/:projectId/environments/:environmentId/secrets/:secretId/status
+ * Update a secret's status.
+ */
+async function updateSecretStatus(req, res) {
+  try {
+    const { status } = req.body;
+    if (!status) {
+      return res.status(400).json({ success: false, message: 'Status is required' });
+    }
+
+    const isEnvironmentOwner = req.environment.createdBy.toString() === req.user._id.toString();
+
+    const result = await secretsService.updateSecretStatus({
+      secretId: req.params.secretId,
+      environmentId: req.environment._id,
+      projectId: req.project._id,
+      teamId: req.teamId,
+      status,
+      userId: req.user._id,
+      req,
+      role: req.membership.role,
+      isEnvironmentOwner,
+    });
+
+    res.json({ success: true, ...result });
+  } catch (err) {
+    return handleRouteError(err, res);
+  }
+}
+
+/**
  * DELETE /api/projects/:projectId/environments/:environmentId/secrets/:secretId
  * Soft-delete a secret.
  */
@@ -206,13 +237,16 @@ async function exportSecrets(req, res) {
       req,
     });
 
+    const sanitizeFilename = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    const filename = `${sanitizeFilename(req.environment.name)}.env`;
+
     // Prevent caching
     res.set({
       'Cache-Control': 'no-store, no-cache, must-revalidate, private',
       'Pragma': 'no-cache',
       'Expires': '0',
       'Content-Type': 'text/plain',
-      'Content-Disposition': `attachment; filename="${req.environment.slug}.env"`,
+      'Content-Disposition': `attachment; filename="${filename}"`,
     });
 
     res.send(envContent);
@@ -289,4 +323,5 @@ module.exports = {
   exportSecrets,
   importSecrets,
   cliInject,
+  updateSecretStatus,
 };
