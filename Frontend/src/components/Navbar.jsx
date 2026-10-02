@@ -5,6 +5,7 @@ import { matchPath, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
     Pages,
+    ToolkitPage,
     NextPages,
     ProfilePlace,
     SettingPlace,
@@ -343,6 +344,21 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                         </div>
                                     </div>
                                 </div>
+
+                                {/* Toolkit - standalone below Teams & Projects */}
+                                <button
+                                    onClick={() => {
+                                        setActivePage(ToolkitPage.name); closeSidebar(); navigate(`/app${ToolkitPage.path}`)
+                                    }}
+                                    data-active={activePage === ToolkitPage.name}
+                                    className={`group relative flex items-center py-2.5 w-full text-left ${isSidebarHovered ? 'px-4 gap-3' : 'justify-center'} text-theme-text-inverted ${activePage !== ToolkitPage.name ? "hover:bg-theme-text-inverted/10" : ""} rounded-xl`}
+                                >
+                                    <span className={`absolute left-1.5 w-1.5 h-6 rounded-full transition-all duration-200 ${activePage === ToolkitPage.name && isSidebarHovered ? "bg-theme-text-inverted" : "bg-transparent opacity-0"}`}></span>
+                                    <span className={`font-medium transition-all duration-200 ${activePage === ToolkitPage.name ? "font-semibold" : "font-normal"}`}>
+                                        {ToolkitPage.icon}
+                                    </span>
+                                    <span className={`font-medium transition-all duration-200 whitespace-nowrap ${activePage === ToolkitPage.name ? "font-semibold" : "font-normal"} ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}>{ToolkitPage.name}</span>
+                                </button>
                             </nav>
                         </div>
 

@@ -313,6 +313,7 @@ const ProfileOther = () => {
                             </div>
                         )}
                     </div>
+            </div>
                 </div>
 
         </div>

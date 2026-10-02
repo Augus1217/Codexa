@@ -1,14 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronDown, Trash2, AlertTriangle, Settings } from 'lucide-react';
+import { ChevronLeft, ChevronDown, Trash2, AlertTriangle, Settings, Plus } from 'lucide-react';
 import axios from 'axios';
 import BASE_URL from '../../../auth/baseURL';
 import VariablesSection from './VariablesSection';
-import FilesSection from './FilesSection';
-import GroupsSection from './GroupsSection';
 import AccessManagement from './AccessManagement';
 
-const EnvironmentDetails = ({ environment, environments = [], setSelectedEnvironment, teamId, projectId, myRole, onEnvironmentDeleted }) => {
+const EnvironmentDetails = ({ environment, environments = [], setSelectedEnvironment, teamId, projectId, myRole, onEnvironmentDeleted, onAddEnvironment }) => {
     const hasWriteAccess = environment.userPermissions?.includes('ENV_WRITE');
     const hasManageAccess = environment.userPermissions?.includes('ENV_MANAGE_ACCESS');
     const hasRevealAccess = environment.userPermissions?.includes('ENV_REVEAL');
@@ -91,7 +89,16 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
                     </div>
                 )}
 
-                <div className="ml-auto">
+                <div className="ml-auto flex items-center gap-2">
+                    {(myRole === 'leader' || myRole === 'admin') && onAddEnvironment && (
+                        <button
+                            onClick={onAddEnvironment}
+                            title="Add Environment"
+                            className="p-2 text-theme-text-primary/70 hover:text-theme-text-primary bg-theme-bg-primary rounded-xl transition-colors flex items-center justify-center  border border-theme-border-primary/10"
+                        >
+                            <span className="text-sm font-medium px-2 flex gap-2 items-center"><Plus /> New Environment</span>
+                        </button>
+                    )}
                     {(myRole === 'leader' || myRole === 'admin' || hasDeleteAccess) && (
                         <button
                             onClick={() => {
@@ -99,7 +106,7 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
                                 setIsDeleteModalOpen(true);
                             }}
                             title="Delete Environment"
-                            className="p-2 text-theme-text-primary/70 hover:text-red-500 bg-theme-bg-primary  rounded-xl transition-colors flex items-center justify-center hover:bg-theme-bg-primary"
+                            className="p-2 text-theme-text-primary/70 hover:text-red-500 bg-theme-bg-primary rounded-xl transition-colors flex items-center justify-center hover:bg-theme-bg-primary"
                         >
                             <Trash2 className="w-5 h-5" />
                         </button>
@@ -117,21 +124,9 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
                     hasDeleteAccess={hasDeleteAccess}
                 />
 
-                <FilesSection
-                    environment={environment}
-                    teamId={teamId}
-                    projectId={projectId}
-                    hasWriteAccess={hasWriteAccess}
-                    hasRevealAccess={hasRevealAccess}
-                    hasDeleteAccess={hasDeleteAccess}
-                />
 
-                <GroupsSection
-                    environment={environment}
-                    teamId={teamId}
-                    projectId={projectId}
-                    hasWriteAccess={hasWriteAccess}
-                />
+
+
             </div>
 
             {/* Delete Confirmation Modal */}

@@ -98,15 +98,73 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
     // If environments exist, render the Details page directly (passing environments so we can switch between them)
     if (environments.length > 0 && selectedEnvironment) {
         return (
-            <EnvironmentDetails 
-                environment={selectedEnvironment}
-                environments={environments}
-                setSelectedEnvironment={setSelectedEnvironment}
-                teamId={teamId}
-                projectId={projectId}
-                myRole={myRole}
-                onEnvironmentDeleted={handleEnvironmentDeleted}
-            />
+            <>
+                <EnvironmentDetails 
+                    environment={selectedEnvironment}
+                    environments={environments}
+                    setSelectedEnvironment={setSelectedEnvironment}
+                    teamId={teamId}
+                    projectId={projectId}
+                    myRole={myRole}
+                    onEnvironmentDeleted={handleEnvironmentDeleted}
+                    onAddEnvironment={() => setIsCreateModalOpen(true)}
+                />
+                <AnimatePresence>
+                    {isCreateModalOpen && (
+                        <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-theme-bg-primary/60 backdrop-blur-sm">
+                            <motion.div 
+                                initial={{ opacity: 0, scale: 0.95 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.95 }}
+                                className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-6 w-full max-w-md shadow-2xl relative"
+                            >
+                                <h2 className="text-xl font-bold text-theme-text-primary mb-6 text-left">New Environment</h2>
+                                <form onSubmit={handleCreateEnvironment} className="space-y-4 text-left">
+                                    <div>
+                                        <label className="block text-sm font-medium text-theme-text-muted mb-1.5">Environment Name</label>
+                                        <input
+                                            type="text"
+                                            required
+                                            value={newEnvData.name}
+                                            onChange={e => setNewEnvData({ ...newEnvData, name: e.target.value })}
+                                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#a78bfa] transition-colors"
+                                            placeholder="e.g., Production, Staging"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-medium text-theme-text-muted mb-1.5">Type</label>
+                                        <CustomSelect
+                                            value={newEnvData.type}
+                                            onChange={e => setNewEnvData({ ...newEnvData, type: e.target.value })}
+                                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#a78bfa] transition-colors appearance-none"
+                                        >
+                                            <option value="development">Development</option>
+                                            <option value="staging">Staging</option>
+                                            <option value="production">Production</option>
+                                            <option value="custom">Custom</option>
+                                        </CustomSelect>
+                                    </div>
+                                    <div className="pt-4 flex gap-3">
+                                        <button
+                                            type="button"
+                                            onClick={() => setIsCreateModalOpen(false)}
+                                            className="flex-1 px-4 py-2.5 rounded-lg font-medium border border-theme-border-primary/10 text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-border-primary/5 transition-colors"
+                                        >
+                                            Cancel
+                                        </button>
+                                        <button
+                                            type="submit"
+                                            className="flex-1 px-4 py-2.5 bg-theme-text-primary text-theme-bg-primary hover:opacity-90 rounded-lg font-bold transition-colors"
+                                        >
+                                            Create
+                                        </button>
+                                    </div>
+                                </form>
+                            </motion.div>
+                        </div>
+                    )}
+                </AnimatePresence>
+            </>
         );
     }
 
