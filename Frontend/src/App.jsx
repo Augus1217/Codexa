@@ -43,26 +43,6 @@ import Dashboard from "./Pages/MainDashboard";
 import Discussions from "./Pages/DISCUSSION/Discussion";
 import Meeting from "./Pages/Meeting";
 import Explore from "./Pages/Explore";
-import AfterTemplate from "./Pages/CARRER-PROFILE-CREATION/4/AfterTemplate";
-import Templates from "./Pages/CARRER-PROFILE-CREATION/2/Templates";
-import HeaderContent from "./Pages/CARRER-PROFILE-CREATION/2/01_HEADER/StartHeader"
-import BuildResume from "./Pages/CARRER-PROFILE-CREATION/2/01_HEADER/BuildResume";
-import ProjectIntelligenceDashboard from "./Pages/INTERVIEW-ARENA/ProjectIntelligence/ProjectIntelligenceDashboard";
-import ProjectIntelligenceDetail from "./Pages/INTERVIEW-ARENA/ProjectIntelligence/ProjectIntelligenceDetail";
-import CareerRoadmap from "./Pages/INTERVIEW-ARENA/CareerRoadmap/CareerRoadmap";
-import AppCommandCenterDashboard from "./Pages/INTERVIEW-ARENA/ApplicationCommandCenter/AppCommandCenterDashboard";
-import AppCommandCenterDetail from "./Pages/INTERVIEW-ARENA/ApplicationCommandCenter/AppCommandCenterDetail";
-import InterviewBriefDashboard from "./Pages/INTERVIEW-ARENA/InterviewBrief/InterviewBriefDashboard";
-import InterviewBriefDetail from "./Pages/INTERVIEW-ARENA/InterviewBrief/InterviewBriefDetail";
-import InterviewDebriefDashboard from "./Pages/INTERVIEW-ARENA/InterviewDebrief/InterviewDebriefDashboard";
-import InterviewDebriefDetail from "./Pages/INTERVIEW-ARENA/InterviewDebrief/InterviewDebriefDetail";
-import InterviewLabDashboard from "./Pages/INTERVIEW-ARENA/InterviewLab/InterviewLabDashboard";
-import InterviewLabSetup from "./Pages/INTERVIEW-ARENA/InterviewLab/InterviewLabSetup";
-import InterviewLabLive from "./Pages/INTERVIEW-ARENA/InterviewLab/InterviewLabLive";
-import SkillArenaDashboard from "./Pages/INTERVIEW-ARENA/SkillArena/SkillArenaDashboard";
-import SkillArenaDetail from "./Pages/INTERVIEW-ARENA/SkillArena/SkillArenaDetail";
-import JobMatchDashboard from "./Pages/INTERVIEW-ARENA/JobMatch/JobMatchDashboard";
-import JobMatchDetail from "./Pages/INTERVIEW-ARENA/JobMatch/JobMatchDetail";
 import Shastra from "./Pages/Shastra/Shastra";
 import Teams from "./Pages/Teams";
 import Scheduler from "./Pages/SCHEDULER/Scheduler";
@@ -71,7 +51,6 @@ import Assignment from "./Pages/Assignment";
 import Notes from "./Pages/Notes";
 import EditProfile from "./personalPages/editProfile";
 import Connections from "./personalPages/Connections";
-import Collab from "./Pages/Collab";
 
 // import HTML from "./Pages/Toolkit/Htmlw";
 // import Css from "./Pages/Toolkit/Css";
@@ -86,30 +65,8 @@ import RequestedUser from "./personalPages/RequestedUser";
 import ReceivedRequests from "./personalPages/ReceivedRequests";
 import SmartSchedulerLakshya from "./Main/PagesMain/Sub-Category/Blog-Category/SmartSchedulerLakshya";
 import PrivacyPolicyHub from "./Main/PagesMain/Sub-Category/Safety-Category/Hub/PrivacyPolicyHub";
-import IntroProject from "./Pages/CARRER-PROFILE-CREATION/2/06_PROJECT/IntroProject"
-import IntroEXP from "./Pages/CARRER-PROFILE-CREATION/2/02_EXP/IntroEXP";
-import IntroPreview from "./Pages/CARRER-PROFILE-CREATION/2/08_PREVIEW/IntroPreview";
-
-import IntroSummary from "./Pages/CARRER-PROFILE-CREATION/2/05_PRSUM/IntroProfileSummary";
-import Experience from "./Pages/CARRER-PROFILE-CREATION/2/02_EXP/Experinece";
-import IntroEdu from "./Pages/CARRER-PROFILE-CREATION/2/03_EDU/IntroEdu";
-import Education from "./Pages/CARRER-PROFILE-CREATION/2/03_EDU/Education";
-import IntroSkill from "./Pages/CARRER-PROFILE-CREATION/2/04_SKILLS/IntroSkills";
-import Skills from "./Pages/CARRER-PROFILE-CREATION/2/04_SKILLS/Skills";
 import PageNotFound from "./ErrorSaver/PageNotFound";
 import FlashcardsPage from "./Pages/Toolkit/pages/FlashcardsPage";
-import Summary from "./Pages/CARRER-PROFILE-CREATION/2/05_PRSUM/ProfileSummary";
-
-import Preview from "./Pages/CARRER-PROFILE-CREATION/2/08_PREVIEW/Preview";
-import CareerIntelligenceDashboard from "./Pages/CARRER-PROFILE-CREATION/2/08_PREVIEW/CareerIntelligenceDashboard";
-import Project from "./Pages/CARRER-PROFILE-CREATION/2/06_PROJECT/Project";
-import IntroAdditional from "./Pages/CARRER-PROFILE-CREATION/2/07_ADDITIONAL/IntroAdditonals";
-import FeildsAdditionals from "./Pages/CARRER-PROFILE-CREATION/2/07_ADDITIONAL/FeildsAdditionals";
-import CareerProfileca from "./Pages/INTERVIEW-ARENA/InterviewArena";
-import ProgressAndReadiness from "./Pages/INTERVIEW-ARENA/ProgressAndReadiness";
-
-import MockInterview from "./Main/PagesMain/Sub-Category/Developers-Category/MOCK-INTERVIEWS/MockInterview";
-import ResumeBuilder from "./Main/PagesMain/Sub-Category/Developers-Category/RESUME-BUILDER/ResumeBuilder";
 import SessionHero from "./Main/SessionHero";
 import BuyMeChai from "./Main/BuyMeAChai";
 import Goal from "./Pages/PROJECT-MANAGER/Goal";
@@ -178,11 +135,6 @@ const App = () => {
            this lines means connect the route "/feedback" to the "Feedback component"
            So when i will type "/feedback" in the URL, it will open the Feedback component.*/}
 
-          <Route path="/mock-interview" element={<MockInterview />} />
-          <Route path="/resume-builder" element={<ResumeBuilder />} />
-
-
-
           <Route path="/feedback" element={<Feedback />} />
           <Route path="/submit-a-request" element={<SubmitARequest />} />
 
@@ -217,7 +169,6 @@ const App = () => {
               <Route path="dashboard" element={<Dashboard />} />
               <Route path="account" element={<Account />} />
               <Route path="discussions" element={<Discussions />} />
-              <Route path="management" element={<Collab />} />
               <Route path="meeting" element={<Meeting />} />
               <Route path="explore" element={<Explore />} />
 
@@ -243,46 +194,6 @@ const App = () => {
 
 
 
-
-
-
-              <Route path="career/profile" element={<CareerProfileca />} />
-              <Route path="career/progress-readiness" element={<ProgressAndReadiness />} />
-              <Route path="career/project-intelligence" element={<ProjectIntelligenceDashboard />} />
-              <Route path="career/project-intelligence/:projectId" element={<ProjectIntelligenceDetail />} />
-              <Route path="career/roadmap" element={<CareerRoadmap />} />
-              <Route path="career/application-command-center" element={<AppCommandCenterDashboard />} />
-              <Route path="career/application-command-center/:appId" element={<AppCommandCenterDetail />} />
-              <Route path="career/interview-brief" element={<InterviewBriefDashboard />} />
-              <Route path="career/interview-brief/:appId" element={<InterviewBriefDetail />} />
-              <Route path="career/interview-debrief" element={<InterviewDebriefDashboard />} />
-              <Route path="career/interview-debrief/:id" element={<InterviewDebriefDetail />} />
-              <Route path="career/interview-lab" element={<InterviewLabDashboard />} />
-              <Route path="career/interview-lab/setup" element={<InterviewLabSetup />} />
-              <Route path="career/interview-lab/live" element={<InterviewLabLive />} />
-              <Route path="career/skill-arena" element={<SkillArenaDashboard />} />
-              <Route path="career/skill-arena/:skillId" element={<SkillArenaDetail />} />
-              <Route path="career/job-match" element={<JobMatchDashboard />} />
-              <Route path="career/job-match/:jobId" element={<JobMatchDetail />} />
-              <Route path="build-resume" element={<BuildResume />} />
-              <Route path="career/resume-studio" element={<Templates />} />
-              <Route path="build-resume/header-content" element={<HeaderContent />} />
-              <Route path="build-resume/project-content" element={<Project />} />
-              <Route path="build-resume/intro-additionals-page" element={<IntroAdditional />} />
-              <Route path="build-resume/additional-details" element={<FeildsAdditionals />} />
-              <Route path="build-resume/intro-exp-page" element={<IntroEXP />} />
-              <Route path="build-resume/intro-edu-page" element={< IntroEdu />} />
-              <Route path="build-resume/intro-preview-page" element={< IntroPreview />} />
-              <Route path="build-resume/intro-project-page" element={< IntroProject />} />
-              <Route path="build-resume/intro-skill-page" element={< IntroSkill />} />
-              <Route path="build-resume/intro-summary-page" element={< IntroSummary />} />
-              <Route path="build-resume/summary-content" element={<Summary />} />
-              <Route path="build-resume/preview-content" element={<Preview />} />
-              <Route path="build-resume/intelligence" element={<CareerIntelligenceDashboard />} />
-              <Route path="build-resume/skill-content" element={<Skills />} />
-              <Route path="build-resume/experience-content" element={<Experience />} />
-              <Route path="build-resume/education-content" element={<Education />} />
-              <Route path="final-resume" element={<AfterTemplate />} />
 
 
 

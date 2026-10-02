@@ -13,45 +13,31 @@ const BASE_URL = 'https://codexa.in';
 
 const seoConfig = {
   home: {
-    title: 'Codexa | AI Resume, Interview Prep & Developer Tools',
+    title: 'Codexa | AI Project Management & Developer Tools',
     description:
-      'Build your developer career with Codexa. AI-powered resume builder, mock interview practice, project management, team collaboration, and productivity tools for students and developers.',
+      'Build better software with Codexa. AI-powered project management with verification pipelines, team collaboration, developer toolkit, and productivity tools for students and developers.',
     canonical: '/',
     ogType: 'website',
-  },
-
-  resumeBuilder: {
-    title: 'AI Resume Builder for Developers | Codexa',
-    description:
-      'Create professional developer resumes with AI-powered analysis and smart templates. Build, analyze, and improve your resume to stand out in technical job applications.',
-    canonical: '/resume-builder',
-  },
-
-  mockInterview: {
-    title: 'AI Mock Interview Practice for Developers | Codexa',
-    description:
-      'Prepare for technical and HR interviews with AI-driven mock interview sessions. Practice coding questions, system design, and behavioral rounds to build confidence.',
-    canonical: '/mock-interview',
   },
 
   developers: {
     title: 'Developer Resources & Community | Codexa',
     description:
-      'Access developer-focused tools, resources, and community features. Resume building, mock interviews, project collaboration, and career growth tools in one platform.',
+      'Access developer-focused tools, resources, and community features. Project management, team collaboration, developer toolkit, and productivity tools in one platform.',
     canonical: '/developers',
   },
 
   blogs: {
-    title: 'Blog — Developer Career & Productivity | Codexa',
+    title: 'Blog — Developer Productivity | Codexa',
     description:
-      'Read articles on developer career growth, resume tips, interview preparation, project management, and productivity. Practical guides for students and developers.',
+      'Read articles on developer productivity, project management, and engineering practices. Practical guides for students and developers.',
     canonical: '/blogs',
   },
 
   support: {
     title: 'Help & Support | Codexa',
     description:
-      'Get help with Codexa features. Find answers to your questions about resume builder, mock interviews, project management, and team collaboration tools.',
+      'Get help with Codexa features. Find answers to your questions about project management, team collaboration, developer toolkit, and more.',
     canonical: '/support',
   },
 
@@ -72,14 +58,14 @@ const seoConfig = {
   review: {
     title: 'Write a Review | Codexa',
     description:
-      'Share your experience with Codexa. Your review helps other developers discover tools for resume building, interview prep, and project management.',
+      'Share your experience with Codexa. Your review helps other developers discover tools for project management, collaboration, and developer productivity.',
     canonical: '/review',
   },
 
   termsAndConditions: {
     title: 'Terms and Conditions | Codexa',
     description:
-      'Read the terms and conditions governing your use of Codexa platform, including resume tools, mock interviews, project management, and collaboration features.',
+      'Read the terms and conditions governing your use of Codexa platform, including project management, developer toolkit, and collaboration features.',
     canonical: '/terms-and-conditions',
   },
 
@@ -107,7 +93,7 @@ const seoConfig = {
   howToUse: {
     title: 'How to Use Codexa — Getting Started Guide | Codexa',
     description:
-      'Learn how to use Codexa effectively. Step-by-step guide covering resume builder, mock interviews, project management, team collaboration, and more.',
+      'Learn how to use Codexa effectively. Step-by-step guide covering project management, team collaboration, developer toolkit, and more.',
     canonical: '/how-to-use',
   },
 
@@ -142,14 +128,14 @@ const seoConfig = {
   // Auth pages — noindex
   login: {
     title: 'Log In | Codexa',
-    description: 'Log in to your Codexa account to access your dashboard, resume tools, mock interviews, and project management features.',
+    description: 'Log in to your Codexa account to access your dashboard, project management, team collaboration, and developer toolkit.',
     canonical: '/login',
     noindex: true,
   },
 
   signup: {
     title: 'Create Your Account | Codexa',
-    description: 'Sign up for Codexa and start building your developer career with AI-powered resume tools, mock interviews, and project management.',
+    description: 'Sign up for Codexa and start building better software with AI-powered project management, team collaboration, and developer tools.',
     canonical: '/signup',
     noindex: true,
   },

@@ -3,7 +3,7 @@ import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 import BASE_URL from '../Pages/auth/baseURL';
 import { Loader2 } from 'lucide-react';
-import Toast from '../Pages/CARRER-PROFILE-CREATION/2/Toast';
+import Toast from '@/components/ui/Toast';
 
 const ContentThird = () => {
   const [email, setEmail] = useState("");

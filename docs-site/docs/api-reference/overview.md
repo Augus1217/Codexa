@@ -121,7 +121,6 @@ Real-time features use native WebSocket, not REST. See the [WebSocket Reference]
 | Issues | Issue CRUD, comments, assignment | [Issues](./issues.md) |
 | Verification | Contracts, evidence, results | [Verification](./verification.md) |
 | GitHub | App install, repo sync, webhooks | [GitHub](./github.md) |
-| Resume | Resume builder + AI analysis | [Resume](./resume.md) |
 | Shastra Bot | AI chatbot conversations | [Shastra Bot](./shastra-bot.md) |
 | Goals/Notes/Schedules | Dev diary endpoints | [Dev Diary](./goals-notes-schedules.md) |
 | Explore | Discovery, leaderboard, search | [Explore](./explore.md) |

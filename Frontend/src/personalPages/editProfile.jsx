@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import BASE_URL from "../Pages/auth/baseURL";
 import { Pencil, Copy, Check, Sparkles, User, Building2, Briefcase, Code2, FileText, Calendar, Loader2 } from "lucide-react";
-import Toast from "../Pages/CARRER-PROFILE-CREATION/2/Toast";
+import Toast from "@/components/ui/Toast";
 import { AnimatePresence } from "framer-motion";
 import { addNewUser } from "@/utils/userSlice";
 import CustomSelect from '@/components/ui/CustomSelect';

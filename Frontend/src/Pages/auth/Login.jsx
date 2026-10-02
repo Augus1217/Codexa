@@ -9,7 +9,7 @@ import BASE_URL from "./baseURL";
 import Welcome from './Welcome';
 import { motion } from "framer-motion";
 import { AnimatePresence } from "framer-motion";
-import Toast from '../CARRER-PROFILE-CREATION/2/Toast';
+import Toast from '@/components/ui/Toast';
 import { useState } from 'react';
 
 import CrediRight from "./CrediRight";

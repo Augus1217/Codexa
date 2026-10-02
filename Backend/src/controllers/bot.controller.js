@@ -79,7 +79,7 @@ async function streamCachedResponse(res, text, metaData = {}) {
  */
 async function generateTitleAndTopic(userText) {
     try {
-        const prompt = `You are a helpful conversation categorizer for a technical engineering copilot. For the user message below, create a short 3-5 word concise title and classify it into exactly one of these topics: ["Coding", "Architecture", "DSA", "Roadmap", "Debugging", "DevConnect", "ProjectManager", "DevToolkit", "Resume", "Interview", "General"]. Return pure valid JSON only in this exact format: {"title": "...", "topic": "..."}. Do not include markdown formatting or quotes around the JSON object.\n\nUser Message: "${userText.slice(0, 300)}"`;
+        const prompt = `You are a helpful conversation categorizer for a technical engineering copilot. For the user message below, create a short 3-5 word concise title and classify it into exactly one of these topics: ["Coding", "Architecture", "DSA", "Roadmap", "Debugging", "DevConnect", "ProjectManager", "DevToolkit", "General"]. Return pure valid JSON only in this exact format: {"title": "...", "topic": "..."}. Do not include markdown formatting or quotes around the JSON object.\n\nUser Message: "${userText.slice(0, 300)}"`;
         const resp = await groq.chat.completions.create({
             model: FAST_MODEL,
             temperature: 0.3,
@@ -89,7 +89,7 @@ async function generateTitleAndTopic(userText) {
         });
         const parsed = JSON.parse(resp.choices[0].message.content);
         const title = parsed.title || userText.slice(0, 30) + "...";
-        const validTopics = ["Coding", "Architecture", "DSA", "Roadmap", "Debugging", "DevConnect", "ProjectManager", "DevToolkit", "Resume", "Interview", "General"];
+        const validTopics = ["Coding", "Architecture", "DSA", "Roadmap", "Debugging", "DevConnect", "ProjectManager", "DevToolkit", "General"];
         const topic = validTopics.includes(parsed.topic) ? parsed.topic : "General";
         return { title, topic };
     } catch (err) {

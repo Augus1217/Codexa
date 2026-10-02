@@ -8,7 +8,6 @@
 
 ## 1. Product summary
 
-**Codexa** is an all-in-one developer productivity platform. It combines project management, social networking, AI-powered career tools, and a personal knowledge base into a single SPA.
 
 **Domain**: `codexa.in`
 
@@ -18,7 +17,6 @@
 |---------|--------------|---------|
 | **Project Management** | TeamOS | Teams → Projects → Issues → Verification. AI-generated contracts, 3-agent adversarial verification (Pramana pipeline), GitHub integration, analytics, announcements |
 | **Interaction** | DevConnect | Connection requests, real-time chat (WebSocket), attachments, explore/leaderboard, user feed |
-| **Interview Arena** | Shastra AI + Chakravyūha AI | AI resume builder/analyzer (6-stage pipeline), career intelligence, TTS, Shastra AI chatbot, project intelligence, interview lab, skill arena, job match |
 | **Dev Diary** | Dev Diary | Goals tracking, notes (block editor), schedules/calendar, folders, convert-note-to-issue |
 | **Toolkit** | Toolkit | Tech documentation viewer, flashcards, blog content |
 
@@ -45,7 +43,6 @@
 | Fuse.js | 7.5.0 | Client-side fuzzy search |
 | socket.io-client | 4.8.3 | Legacy WebSocket client |
 | Axios | 1.13.2 | HTTP client |
-| jsPDF + html2canvas | 4.2.1 / 1.4.1 | PDF generation |
 | Radix UI | 1.4.3 | Accessible UI primitives |
 | Lucide React | 0.577.0 | Icons |
 
@@ -298,8 +295,6 @@ Frontend/src/
 ├── Pages/                            # Page components by section
 │   ├── auth/                         # Login, Signup
 │   ├── PROJECT-MANAGER/              # TeamOS project management
-│   ├── INTERVIEW-ARENA/              # Interview Arena sub-modules
-│   ├── CARRER-PROFILE-CREATION/      # Resume builder wizard
 │   ├── DISCUSSION/                   # Discussion forums
 │   ├── SCHEDULER/                    # Schedule/calendar
 │   ├── Shastra/                      # Shastra AI chatbot
@@ -550,44 +545,19 @@ Frontend/src/
 | GET | `/public/projects/:slug/issues` | — | Public project issues |
 | GET | `/public/projects/:slug/commits` | — | Public project commits |
 
-### Resume builder (Interview Arena)
 
 | Method | Path | Auth | Description |
 |--------|------|------|-------------|
-| POST | `/build-resume/header-info-save` | ua | Save header info |
-| POST | `/build-resume/skills-info-save` | ua | Save skills |
-| POST | `/build-resume/project-info-save` | ua | Save projects |
-| POST | `/build-resume/experience-info-save` | ua | Save experience |
-| POST | `/build-resume/education-info-save` | ua | Save education |
-| POST | `/build-resume/certifications-info-save` | ua | Save certifications |
-| POST | `/build-resume/achievements-info-save` | ua | Save achievements |
-| POST | `/build-resume/languages-info-save` | ua | Save languages |
-| POST | `/build-resume/summary-body` | ua | Save summary |
-| GET | `/build-resume/get-resume` | ua | Get own resume |
-| GET | `/build-resume/get-resume/:username` | — | Get resume by username |
-| GET | `/resume/career-intelligence` | ua | Get career intelligence scores |
-| POST | `/resume/career-intelligence/generate` | ua | Generate career intelligence |
 
-### AI resume analysis (Interview Arena)
 
 | Method | Path | Auth | Description |
 |--------|------|------|-------------|
-| POST | `/resume/audit` | ua | AI resume audit (Groq) |
-| POST | `/resume/strategy` | ua | AI resume strategy |
-| POST | `/resume/rewrite/summary` | ua | AI rewrite: summary |
-| POST | `/resume/rewrite/experience` | ua | AI rewrite: experience |
-| POST | `/resume/rewrite/projects` | ua | AI rewrite: projects |
-| POST | `/resume/rewrite/skills` | ua | AI rewrite: skills |
-| POST | `/resume/coherence` | ua | AI coherence check |
-| POST | `/resume/skillgap` | ua | AI skill gap analysis |
-| POST | `/resume/growth` | ua | AI growth plan |
 | POST | `/generate-exp-pointer` | ua | Generate experience bullets |
 | POST | `/generate-edu-pointer` | ua | Generate education bullets |
 | POST | `/generate-skills` | ua | Generate skills list |
 | POST | `/generate-summary` | ua | Generate professional summary |
 | POST | `/improve-pointer` | ua | Improve bullet point |
 | POST | `/generate-project-pointer` | ua | Generate project bullets |
-| POST | `/resume/generate-jd` | ua | Generate job description |
 
 ### TTS
 
@@ -717,7 +687,6 @@ erDiagram
     BotConversation ||--o{ BotMessage : "conversationId"
     Users ||--o{ Conversation : "members"
     Conversation ||--o{ Message : "conversation_id"
-    Users ||--o{ ResumeProfile : "userId"
     Team ||--o{ Announcement : "teamId"
     Announcement ||--o{ PollResponse : "announcementId"
     Project ||--o{ ProjectNotification : "projectId"
@@ -741,7 +710,6 @@ erDiagram
 | Message | message | conversation_id, sender_id, content, messageType, attachments[], replyTo, status | — |
 | Goals | Goals | name, status, progress, owner→Users, priority, category, description, tags[], photos[], comments[], sourceIssueId | sourceIssueId |
 | Note | Notes | owner→Users, title, blocks[], tags[], noteType, folderId, linkedIssueId, pinned, favorite | (owner,isDeleted,updatedAt), tags, projectId, goalId, folderId |
-| ResumeProfile | resumeprofiles | userId→Users, header, skills[], projects[], experience[], education[], certifications[], achievements[], languages[], summaryBody, careerIntelligence | userId |
 | ConnectionRequest | ConnectionRequest | requesterId→Users, receiverId→Users, status (REQUESTED/REJECTED) | (fromUserId,toUserId) unique |
 | Repository | Repository | projectId, owner, name, installationId, syncStatus, lastSyncAt | — |
 
@@ -861,7 +829,6 @@ None found in code. The outbox processor uses `setInterval` (not a cron).
 | `RAZORPAY_SECRET` | Razorpay secret | — | `<secret>` |
 | `GEMINI_CHAT_API_KEY` | Gemini AI key (Shastra AI) | ✅ | `<api-key>` |
 | `GEMINI_VERIFICATION_ENGINE_API_KEY` | Gemini AI key (verification) | ✅ | `<api-key>` |
-| `GROQ_API_KEY` | Groq API key (resume) | ✅ | `gsk_<key>` |
 | `GROQ_DESCRIPTION_API_KEY` | Groq key (issue descriptions) | — | `gsk_<key>` |
 | `GROQ_CONTRACT_API_KEY` | Groq key (contract gen) | — | `gsk_<key>` |
 | `OAUTH_CLIENT` | Google OAuth client ID | ✅ | `<client-id>.apps.googleusercontent.com` |
@@ -907,19 +874,12 @@ None found in code. The outbox processor uses `setInterval` (not a cron).
 **Input**: Issue title + description + repo context
 **Output**: Requirements[], checkpoints[], subtasks[], effort estimates, edge cases, expected behaviors
 
-### c) Resume pipeline (6 stages)
 
 **File**: `routes/aiWork.js`
 **Model**: Groq (LLaMA)
 
 | Stage | Route | Purpose |
 |-------|-------|---------|
-| 0. Audit | `/resume/audit` | Initial resume analysis |
-| 1. Strategy | `/resume/strategy` | Strategic improvement plan |
-| 2. Rewrite | `/resume/rewrite/{summary,experience,projects,skills}` | Section-by-section rewrite |
-| 3. Coherence | `/resume/coherence` | Cross-section consistency check |
-| 4. Skill gap | `/resume/skillgap` | Gap analysis vs target role |
-| 5. Growth | `/resume/growth` | Growth plan + career roadmap |
 
 **Additional generators**: experience pointers, education pointers, skills list, summary, project pointers, JD generation, pointer improvement.
 
@@ -959,4 +919,3 @@ None found in code. The outbox processor uses `setInterval` (not a cron).
 | 11 | TODO(verify) | `convoImgVideo.js` route file — may contain additional media upload routes |
 | 12 | TODO(verify) | `passwordManagment.js` — contains 67KB of code, likely includes additional OTP/reset routes beyond what's in API.md |
 | 13 | No CORS configuration for WebSocket | WebSocket auth relies on JWT only |
-| 14 | Interview Arena frontend pages | Multiple sub-modules (ProjectIntelligence, CareerRoadmap, AppCommandCenter, InterviewBrief, InterviewDebrief, InterviewLab, SkillArena, JobMatch) exist as frontend pages but may not have corresponding backend routes yet |

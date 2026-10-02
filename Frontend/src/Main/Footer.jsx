@@ -67,7 +67,6 @@ const Footer = () => {
     const sitemapLinks = [
         { name: "Home", path: "home" },
         { name: "Scaling Teams", path: "scaling" },
-        { name: "Resume Generation", path: "resume" },
         { name: "Testimonials", path: "testimonials" },
         { name: "FAQ's", path: "faqs" },
         { name: "Founder's Desk", path: "founder" }
@@ -91,8 +90,6 @@ const Footer = () => {
 
     ]
     const features = [
-        { name: "Resume Builder  ", path: "/resume-builder" },
-        { name: "AI Mock Interview", path: "/mock-interview" },
         { name: "Developer Toolkit", path: "/developer-toolkit" },
         { name: "Global Developers Community", path: "/global-developers-community" },
         { name: "Developer Help Center", path: "/developers-help-center" },

@@ -27,7 +27,6 @@ graph TB
     subgraph "External services"
         GitHub["GitHub API<br/>+ Webhooks"]
         Gemini["Gemini AI<br/>(verification engine,<br/>contract generation,<br/>Shastra AI chat)"]
-        Groq["Groq AI<br/>(resume pipeline,<br/>description generation)"]
         Cloudinary["Cloudinary<br/>(image uploads)"]
         Resend["Resend<br/>(transactional email)"]
         ElevenLabs["ElevenLabs<br/>(text-to-speech)"]
@@ -64,7 +63,6 @@ graph TB
 | Animation | Framer Motion, GSAP | Page transitions, micro-animations |
 | Data viz | Recharts, XYFlow, Mermaid | Charts, flowcharts, architecture diagrams |
 | Rich editing | Monaco Editor | Code blocks in notes |
-| PDF | jsPDF + html2canvas + react-to-print | Resume PDF generation |
 | Real-time | Native WebSocket | Chat, typing indicators |
 | Search | Fuse.js | Client-side fuzzy search |
 
@@ -78,7 +76,6 @@ graph TB
 | Database | Mongoose 9 / MongoDB | Primary data store (maxPoolSize: 10) |
 | Cache | Redis (`redis` client) | OTP storage, session caching |
 | Job queue | BullMQ (`ioredis`) | Evidence collection, repo sync, contract generation |
-| AI | OpenAI SDK (Gemini), Groq SDK, Google GenAI SDK | Verification, Shastra AI, resume pipeline |
 | Email | Resend (primary), Nodemailer (legacy) | Transactional email |
 | File storage | Cloudinary + Multer | Image/file uploads |
 | Payments | Razorpay | Order creation |

@@ -260,23 +260,10 @@ sequenceDiagram
 
 ---
 
-## 5. Resume builder flow (Shastra AI)
 
-The resume builder is a multi-step wizard at `/app/build-resume/*`.
 
 ```mermaid
 graph LR
-    A["Templates<br/>/career/resume-studio"]
-    B["Header<br/>/build-resume/header-content"]
-    C["Experience<br/>/build-resume/experience-content"]
-    D["Education<br/>/build-resume/education-content"]
-    E["Skills<br/>/build-resume/skill-content"]
-    F["Summary<br/>/build-resume/summary-content"]
-    G["Projects<br/>/build-resume/project-content"]
-    H["Additional<br/>/build-resume/additional-details"]
-    I["Preview<br/>/build-resume/preview-content"]
-    J["Intelligence<br/>/build-resume/intelligence"]
-    K["Final<br/>/final-resume"]
 
     A --> B --> C --> D --> E --> F --> G --> H --> I --> J --> K
 ```
@@ -285,27 +272,10 @@ Each step calls a dedicated save endpoint:
 
 | Step | API endpoint | Saved to |
 |---|---|---|
-| Header | `POST /api/build-resume/header-info-save` | `ResumeProfile.header` |
-| Experience | `POST /api/build-resume/experience-info-save` | `ResumeProfile.experience` |
-| Education | `POST /api/build-resume/education-info-save` | `ResumeProfile.education` |
-| Skills | `POST /api/build-resume/skills-info-save` | `ResumeProfile.skills` |
-| Summary | `POST /api/build-resume/summary-body` | `ResumeProfile.summaryBody` |
-| Projects | `POST /api/build-resume/project-info-save` | `ResumeProfile.projects` |
-| Certifications | `POST /api/build-resume/certifications-info-save` | `ResumeProfile.certifications` |
-| Achievements | `POST /api/build-resume/achievements-info-save` | `ResumeProfile.achievements` |
-| Languages | `POST /api/build-resume/languages-info-save` | `ResumeProfile.languages` |
 
-### AI-powered resume analysis (after resume is built)
 
 | Feature | Endpoint | AI provider |
 |---|---|---|
-| Resume audit | `POST /api/resume/audit` | Groq |
-| Resume strategy | `POST /api/resume/strategy` | Groq |
-| Section rewrite (summary, experience, projects, skills) | `POST /api/resume/rewrite/*` | Groq |
-| Coherence check | `POST /api/resume/coherence` | Groq |
-| Skill gap analysis | `POST /api/resume/skillgap` | Groq |
-| Growth plan | `POST /api/resume/growth` | Groq |
-| Career intelligence | `POST /api/resume/career-intelligence/generate` | Groq |
 
 ---
 

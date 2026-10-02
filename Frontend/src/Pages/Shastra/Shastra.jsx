@@ -45,16 +45,16 @@ const SUGGESTIONS = [
 
     {
         id: 2,
-        label: "Analyze my resume and tell me what to improve",
+        label: "Help me plan the architecture for my project",
         icon: FileSearch,
-        sub: "ATS score, weak sections & actionable fixes"
+        sub: "System design, diagrams, and component breakdown"
     },
 
     {
         id: 3,
-        label: "Take a mock technical interview with me",
+        label: "Explain the closure concept in JavaScript",
         icon: Mic2,
-        sub: "Practice questions with real interview feedback"
+        sub: "Clear explanations with practical code examples"
     },
 
     {

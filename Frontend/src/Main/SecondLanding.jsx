@@ -9,7 +9,7 @@ function ImagesBadgeDemo() {
     return (
         <div className="flex h-[10rem] w-full items-center justify-center">
             <ImagesBadge
-                text="From Career Profile to Resume accoring to the particular JOB!"
+                text="From Ideas to Production according to your project's Needs!"
                 images={[
                     "https://res.cloudinary.com/dj0ivep44/image/upload/v1781378265/Screenshot_2026-06-14_at_12.47.19_AM_d90eld.webp",
                     "https://res.cloudinary.com/dj0ivep44/image/upload/v1781378320/Screenshot_2026-06-14_at_12.48.06_AM_v8lzoz.webp",
@@ -27,7 +27,7 @@ const SecondLanding = () => {
 
     return (
 
-        <div id="resume" className="w-full flex flex-col items-center justify-center">
+        <div id="features" className="w-full flex flex-col items-center justify-center">
             < div
                 className=" w-[95%]  mx-auto mt-10  bg-gray-200 flex flex-col items-center justify-between    " >
                 <div className="w-full justify-start  flex sm:flex-row flex-col mt-10 mb-[-20px]">
@@ -96,7 +96,7 @@ text-start
                                     <div className="flex gap-2">
                                         <span className="text-white/40">●</span>
                                         <span className="text-sm text-white/70">
-                                            Auditing your career profile at several levels
+                                            Auditing your project goals at several levels
                                         </span>
                                     </div>
 
@@ -117,7 +117,7 @@ text-start
                                     <div className="flex gap-2">
                                         <span className="text-white/40">●</span>
                                         <span className="text-sm text-white/70">
-                                            Plan a strategy to re-write your resume
+                                            Plan a strategy to execute your architecture
                                         </span>
                                     </div>
 

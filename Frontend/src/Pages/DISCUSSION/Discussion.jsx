@@ -8,7 +8,7 @@ import axios from 'axios'
 import BASE_URL from '../auth/baseURL'
 import { useDispatch, useSelector } from 'react-redux';
 import { addMessage, setConversationMessages } from "../../utils/messageSlice"
-import Toast from '../CARRER-PROFILE-CREATION/2/Toast'
+import Toast from '@/components/ui/Toast'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useOutletContext, useLocation } from 'react-router-dom'
 import { TeamChatProvider } from './TeamChatProvider'

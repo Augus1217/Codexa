@@ -5,7 +5,6 @@ import { matchPath, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
     Pages,
-    CareerArenaPages,
     NextPages,
     ProfilePlace,
     SettingPlace,
@@ -41,13 +40,11 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
 
     const [showSidebar, setShowSidebar] = useState(false);
     const [isSidebarHovered, setIsSidebarHovered] = useState(false);
-        const [isCareerArenaOpen, setIsCareerArenaOpen] = useState(false);
     const [isTeamsProjectsOpen, setIsTeamsProjectsOpen] = useState(false);
     const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0, opacity: 0 });
     const navContainerRef = useRef(null);
     useEffect(() => {
         if (!isSidebarHovered) {
-            setIsCareerArenaOpen(false);
             setIsTeamsProjectsOpen(false);
         }
     }, [isSidebarHovered]);
@@ -77,7 +74,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
             clearTimeout(timer1);
             clearTimeout(timer2);
         };
-    }, [activePage, isSidebarHovered, isCareerArenaOpen, isTeamsProjectsOpen]);
+    }, [activePage, isSidebarHovered, isTeamsProjectsOpen]);
 
     const sidebarRef = useRef(null);
     const sidebarOverlayRef = useRef(null);
@@ -164,7 +161,6 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
     }
     const allPages = [
         ...Pages,
-        ...CareerArenaPages,
         ...NextPages,
         ...ProfilePlace,
         ...SettingPlace,
@@ -291,79 +287,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                     )
                                 ))}
 
-                                {/* Career Arena Dropdown */}
-                                <div>
-                                    <button
-        onClick={() => setIsCareerArenaOpen(!isCareerArenaOpen)}
-        data-active={(!isSidebarHovered || !isCareerArenaOpen) && CareerArenaPages.some(p => p.name === activePage)}
-        className={`group relative flex items-center ${isSidebarHovered ? 'justify-between px-4' : 'justify-center'} py-2.5 w-full text-left text-theme-text-inverted hover:text-theme-text-inverted hover:bg-theme-text-inverted/10 rounded-xl`}
-    >
-        <div className={`flex items-center ${isSidebarHovered ? 'gap-3' : ''}`}>
-            <span className="font-medium font-normal flex items-center justify-center">
-                {(!isSidebarHovered && CareerArenaPages.find(p => p.name === activePage)) ? (
-                    CareerArenaPages.find(p => p.name === activePage).icon
-                ) : (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 15 15">
-                        <path fill="currentColor" d="M7 1v4.01c-2.83.094-4.998.957-5 1.99v4.5c0 1.105 2.462 2 5.5 2s5.5-.895 5.5-2V7c-.002-1.033-2.17-1.896-5-1.99v-.947l3-1.313zM3 8.147c.515.267 1.201.484 2 .632v2.967c-1.205-.269-2-.726-2-1.246zm9 .001V10.5c0 .52-.795.977-2 1.246V8.781c.799-.148 1.485-.366 2-.633m-6 .774a14.7 14.7 0 0 0 3 .002v2.984c-.471.056-.971.092-1.5.092s-1.029-.036-1.5-.092z"></path>
-                    </svg>
-                )}
-            </span>
-            <span className={`font-medium font-normal whitespace-nowrap ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}>Career Arena</span>
-        </div>
-                                        <svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            className={`h-4 w-4 transition-transform duration-300 ${isCareerArenaOpen ? "rotate-180" : ""} ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}
-                                            fill="none"
-                                            viewBox="0 0 24 24"
-                                            stroke="currentColor"
-                                        >
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                        </svg>
-                                    </button>
 
-                                    {/* Dropdown Items */}
-                                    <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isCareerArenaOpen ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
-                                        <div className={`mt-1 space-y-1 ${isSidebarHovered ? 'pl-4' : 'pl-0'}`}>
-                                            {CareerArenaPages.map((item) => (
-                                                (item.name === "Career Profile" || item.name === "Progress & Readiness" || item.name === "Resume Studio" || item.name === "Project Intelligence" || item.name === "Career Roadmap" || item.name === "Job Match" || item.name === "Skill Arena" || item.name === "Application Command Center" || item.name === "Interview Brief" || item.name === "Interview Debrief" || item.name === "Interview Lab") ? (
-                                                    <button
-                                                        key={item.id}
-                                                        onClick={() => {
-                                                            setActivePage(item.name); closeSidebar(); navigate(`/app${item.path}`)
-                                                        }}
-                                                        data-active={isSidebarHovered && isCareerArenaOpen && activePage === item.name}
-                                                        className={`group relative flex items-center py-2 w-full text-left text-sm ${isSidebarHovered ? 'px-4 gap-3' : 'justify-center'} text-theme-text-inverted ${activePage !== item.name ? "hover:bg-theme-text-inverted/10" : ""} rounded-xl`}
-                                                    >
-                                                        <span className={`absolute left-1.5 w-1 h-4 rounded-full transition-all duration-200 ${activePage === item.name && isSidebarHovered ? "bg-theme-text-inverted" : "bg-transparent opacity-0"}`}></span>
-                                                        <span className="flex items-center justify-center opacity-80">
-                                                            {item.icon}
-                                                        </span>
-                                                        <span className={`transition-all duration-200 whitespace-nowrap ${activePage === item.name ? "font-semibold" : "font-normal"} ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}>{item.name}</span>
-                                                    </button>
-                                                ) : (
-                                                    <div
-                                                        key={item.id}
-                                                        className={`group relative flex items-center justify-between py-2 px-4 w-full text-left text-sm text-theme-text-inverted-muted cursor-not-allowed`}
-                                                    >
-                                                        <div className={`flex items-center ${isSidebarHovered ? 'gap-3' : ''}`}>
-
-                                                            <span className="flex items-center justify-center opacity-50">
-                                                                {item.icon}
-                                                            </span>
-                                                            <span className={`transition-all duration-200 font-normal opacity-70 whitespace-nowrap ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}>{item.name}</span>
-                                                        </div>
-                                                        <div className={`flex items-center ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}>
-                                                            <span className="flex items-center gap-1.5 text-[10px] font-semibold text-orange-500 bg-orange-500/10 px-2 py-0.5 rounded-full whitespace-nowrap">
-                                                                Coming soon
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-80"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                )
-                                            ))}
-                                        </div>
-                                    </div>
-                                </div>
 
                             </nav>
                             <nav className="p-1 space-y-1 border-b mb-5 pb-5 border-theme-text-inverted/10">

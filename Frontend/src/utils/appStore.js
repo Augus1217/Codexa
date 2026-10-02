@@ -9,7 +9,6 @@ import blocksReducer from "./blockedSlice";
 import RequestedUser from "./requestedUserSlice";
 import ReceivedRequests from "./receivedConnection";
 import chatsReducer from "./chat-user-slice";
-import resReducer from "./resStore";
 import messageReducer from "./messageSlice";
 import goalReducer from "./goalSlice";
 import projectReducer from "./projectSlice";
@@ -23,7 +22,6 @@ const appStore = configureStore({
         requestedUser: RequestedUser,
         receivedConnection: ReceivedRequests,
         chats: chatsReducer,
-        res: resReducer,
         messages: messageReducer,
         goals: goalReducer,
         projects: projectReducer

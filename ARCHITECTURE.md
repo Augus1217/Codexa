@@ -21,7 +21,6 @@ graph TB
     subgraph "External services"
         GitHub["GitHub API<br/>+ Webhooks"]
         Gemini["Gemini AI<br/>(verification engine,<br/>contract generation,<br/>Shastra AI chat)"]
-        Groq["Groq AI<br/>(resume pipeline,<br/>description generation)"]
         Cloudinary["Cloudinary<br/>(image uploads)"]
         Resend["Resend<br/>(transactional email)"]
         ElevenLabs["ElevenLabs<br/>(text-to-speech)"]
@@ -60,7 +59,6 @@ graph TB
 | **Animation** | Framer Motion, GSAP | Page transitions, micro-animations |
 | **Data viz** | Recharts, XYFlow, Mermaid | Charts, flowcharts, architecture diagrams |
 | **Rich editing** | Monaco Editor | Code blocks in notes |
-| **PDF** | jsPDF + html2canvas + react-to-print | Resume PDF generation |
 | **Real-time** | Native WebSocket (+ socket.io-client for legacy) | Chat, typing indicators |
 | **Search** | Fuse.js | Client-side fuzzy search |
 
@@ -74,7 +72,6 @@ graph TB
 | **Database** | Mongoose 9 / MongoDB | Primary data store, connection pooling (maxPoolSize: 10) |
 | **Cache / pub-sub** | Redis (node `redis` client) | OTP storage, session caching |
 | **Job queue** | BullMQ (via `ioredis`) | Evidence collection, repo sync, contract generation |
-| **AI** | OpenAI SDK (Gemini endpoint), Groq SDK, Google GenAI SDK | Verification engine, Shastra AI, resume pipeline |
 | **Email** | Resend (primary), Nodemailer (legacy) | Transactional email |
 | **File storage** | Cloudinary + Multer | Image/file uploads |
 | **Payments** | Razorpay | Order creation |
@@ -342,7 +339,6 @@ See [`Backend/.env.example`](file:///Users/vineetchandel/Developer/Codexa-main/B
 | Cloudinary | `CLOUD_NAME`, `CLOUD_KEY`, `CLOUD_SECRET` | Image uploads |
 | Email | `EMAIL`, `PASSWORD`, `RESEND_API_KEY` | Nodemailer + Resend |
 | Payments | `RAZORPAY_KEY_ID`, `RAZORPAY_SECRET` | Razorpay integration |
-| AI | `GEMINI_CHAT_API_KEY`, `GEMINI_VERIFICATION_ENGINE_API_KEY`, `GROQ_API_KEY`, `GROQ_DESCRIPTION_API_KEY`, `GROQ_CONTRACT_API_KEY` | Multiple AI services |
 | OAuth | `OAUTH_CLIENT`, `OAUTH_SECRET_KEY`, `GOOGLE_REDIRECT_URI` | Google sign-in |
 | TTS | `ELEVENLABS_API_KEY`, `ELEVENLABS_*_VOICE_ID`, `ELEVENLABS_MODEL_ID` | Text-to-speech |
 | GitHub | `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY`, `GITHUB_WEBHOOK_SECRET`, `GITHUB_APP_SLUG` | GitHub App integration |

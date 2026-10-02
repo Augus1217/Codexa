@@ -6,7 +6,6 @@ import BASE_URL from "../Pages/auth/baseURL";
 import { useNavigate } from "react-router-dom";
 
 
-import ShortPreview from "./INTERVIEW-ARENA/MediumPreview";
 
 const Dashboard = () => {
 
@@ -542,7 +541,6 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
 
 
                         {/* Projects Section */}
-                        <ShortPreview />
 
 
 

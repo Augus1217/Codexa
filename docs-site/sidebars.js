@@ -48,17 +48,7 @@ const sidebars = {
         "devconnect/saved-messages",
       ],
     },
-    {
-      type: "category",
-      label: "Interview Arena — AI Career Tools",
-      items: [
-        "interview-arena/build-resume",
-        "interview-arena/ai-resume-pipeline",
-        "interview-arena/career-intelligence",
-        "interview-arena/shastra-ai-bot",
-        "interview-arena/text-to-speech",
-      ],
-    },
+
     {
       type: "category",
       label: "Dev Diary — Notes & Goals",
@@ -83,7 +73,7 @@ const sidebars = {
         "api-reference/issues",
         "api-reference/verification",
         "api-reference/github",
-        "api-reference/resume",
+
         "api-reference/shastra-bot",
         "api-reference/goals-notes-schedules",
         "api-reference/explore",

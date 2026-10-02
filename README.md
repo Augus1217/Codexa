@@ -1,18 +1,15 @@
 # Codexa
 
-> All-in-one developer productivity platform — project management, social networking, AI career tools, and personal knowledge base.
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ## What is Codexa?
 
-Codexa helps developers manage their work, connect with peers, and advance their careers — all in one place.
 
 | Section | What it does |
 |---------|-------------|
 | **TeamOS** | Teams → Projects → Issues → AI Verification. 3-agent adversarial verification (Pramana). GitHub integration. Analytics. |
 | **DevConnect** | Connection requests. Real-time chat (WebSocket). Developer discovery. Leaderboard. |
-| **Interview Arena** | AI resume builder + analyzer (6-stage pipeline). Career intelligence. Shastra AI chatbot. TTS. |
 | **Dev Diary** | Goals tracking. Block-editor notes. Schedules. Convert notes to issues. |
 | **Toolkit** | Tech documentation viewer. Flashcards. |
 
@@ -22,7 +19,6 @@ Codexa helps developers manage their work, connect with peers, and advance their
 |-------|-------------|
 | **Frontend** | React 19, Vite, Tailwind CSS 3, DaisyUI 5, Redux Toolkit, Framer Motion, GSAP |
 | **Backend** | Express 5, Mongoose 9, native WebSocket (`ws`), BullMQ |
-| **AI** | Gemini 3.6 Flash (verification), Groq/LLaMA (resume), ElevenLabs (TTS) |
 | **Infrastructure** | MongoDB, Redis, NGINX, Docker Compose |
 
 ## Getting started

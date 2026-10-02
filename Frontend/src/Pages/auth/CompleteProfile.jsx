@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import Toast from '../CARRER-PROFILE-CREATION/2/Toast';
+import Toast from '@/components/ui/Toast';
 import CrediRight from "./CrediRight";
 import BASE_URL from "./baseURL";
 
