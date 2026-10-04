@@ -585,6 +585,175 @@ async function getWorkflowRunJobs(installationId, owner, repo, runId) {
   }
 }
 
+// ─── Architecture Analysis Methods ───
+
+async function getRepositoryInfo(installationId, owner, repo) {
+  const privateKey = getPrivateKey();
+
+  // Try authenticated
+  if (privateKey && installationId && Number(installationId) !== 99999) {
+    try {
+      const token = await getInstallationAccessToken(installationId);
+      const response = await axios.get(
+        `https://api.github.com/repos/${owner}/${repo}`,
+        {
+          headers: {
+            Authorization: `token ${token}`,
+            Accept: "application/vnd.github+json",
+            "User-Agent": "Codexa-App",
+          },
+        }
+      );
+      return response.data;
+    } catch (err) {
+      console.warn(`Authenticated repo info fetch failed for ${owner}/${repo}: ${err.message}. Trying public API...`);
+    }
+  }
+
+  // Try public
+  try {
+    const response = await axios.get(
+      `https://api.github.com/repos/${owner}/${repo}`,
+      {
+        headers: {
+          Accept: "application/vnd.github+json",
+          "User-Agent": "Codexa-App",
+        },
+      }
+    );
+    return response.data;
+  } catch (err) {
+    console.error(`Public repo info fetch failed for ${owner}/${repo}:`, err.message);
+    throw err;
+  }
+}
+
+async function getRepositoryTree(installationId, owner, repo, sha = 'HEAD') {
+  const privateKey = getPrivateKey();
+
+  // Try authenticated
+  if (privateKey && installationId && Number(installationId) !== 99999) {
+    try {
+      const token = await getInstallationAccessToken(installationId);
+      const response = await axios.get(
+        `https://api.github.com/repos/${owner}/${repo}/git/trees/${sha}?recursive=1`,
+        {
+          headers: {
+            Authorization: `token ${token}`,
+            Accept: "application/vnd.github+json",
+            "User-Agent": "Codexa-App",
+          },
+        }
+      );
+      return response.data;
+    } catch (err) {
+      console.warn(`Authenticated tree fetch failed for ${owner}/${repo}: ${err.message}. Trying public API...`);
+    }
+  }
+
+  // Try public
+  try {
+    const response = await axios.get(
+      `https://api.github.com/repos/${owner}/${repo}/git/trees/${sha}?recursive=1`,
+      {
+        headers: {
+          Accept: "application/vnd.github+json",
+          "User-Agent": "Codexa-App",
+        },
+      }
+    );
+    return response.data;
+  } catch (err) {
+    console.error(`Public tree fetch failed for ${owner}/${repo}:`, err.message);
+    throw err;
+  }
+}
+
+async function getFileContent(installationId, owner, repo, path, ref) {
+  const privateKey = getPrivateKey();
+  const params = ref ? { ref } : {};
+
+  // Try authenticated
+  if (privateKey && installationId && Number(installationId) !== 99999) {
+    try {
+      const token = await getInstallationAccessToken(installationId);
+      const response = await axios.get(
+        `https://api.github.com/repos/${owner}/${repo}/contents/${path}`,
+        {
+          params,
+          headers: {
+            Authorization: `token ${token}`,
+            Accept: "application/vnd.github.v3.raw",
+            "User-Agent": "Codexa-App",
+          },
+        }
+      );
+      return response.data;
+    } catch (err) {
+      console.warn(`Authenticated file fetch failed for ${owner}/${repo}/${path}: ${err.message}`);
+    }
+  }
+
+  // Try public
+  try {
+    const response = await axios.get(
+      `https://api.github.com/repos/${owner}/${repo}/contents/${path}`,
+      {
+        params,
+        headers: {
+          Accept: "application/vnd.github.v3.raw",
+          "User-Agent": "Codexa-App",
+        },
+      }
+    );
+    return response.data;
+  } catch (err) {
+    console.warn(`Public file fetch failed for ${owner}/${repo}/${path}:`, err.message);
+    return null;
+  }
+}
+
+async function getRepositoryLanguages(installationId, owner, repo) {
+  const privateKey = getPrivateKey();
+
+  // Try authenticated
+  if (privateKey && installationId && Number(installationId) !== 99999) {
+    try {
+      const token = await getInstallationAccessToken(installationId);
+      const response = await axios.get(
+        `https://api.github.com/repos/${owner}/${repo}/languages`,
+        {
+          headers: {
+            Authorization: `token ${token}`,
+            Accept: "application/vnd.github+json",
+            "User-Agent": "Codexa-App",
+          },
+        }
+      );
+      return response.data; // { "JavaScript": 12345, "CSS": 6789, ... }
+    } catch (err) {
+      console.warn(`Authenticated languages fetch failed for ${owner}/${repo}: ${err.message}`);
+    }
+  }
+
+  // Try public
+  try {
+    const response = await axios.get(
+      `https://api.github.com/repos/${owner}/${repo}/languages`,
+      {
+        headers: {
+          Accept: "application/vnd.github+json",
+          "User-Agent": "Codexa-App",
+        },
+      }
+    );
+    return response.data;
+  } catch (err) {
+    console.error(`Public languages fetch failed for ${owner}/${repo}:`, err.message);
+    return {};
+  }
+}
+
 module.exports = {
   generateAppJwt,
   getInstallationAccessToken,
@@ -597,6 +766,10 @@ module.exports = {
   getCommitDetails,
   getPullRequestReviews,
   getPullRequestComments,
-  getWorkflowRunJobs
+  getWorkflowRunJobs,
+  getRepositoryInfo,
+  getRepositoryTree,
+  getFileContent,
+  getRepositoryLanguages
 };
 

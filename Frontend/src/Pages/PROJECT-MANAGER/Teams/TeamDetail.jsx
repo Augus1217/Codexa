@@ -8,6 +8,7 @@ import TeamMembersPanel from './TeamMembersPanel';
 import TeamSettingsPanel from './TeamSettingsPanel';
 import ProjectListView from '../Projects/ProjectListView';
 import TeamAnalytics from './TeamAnalytics';
+import TeamOnboardingPanel from './TeamOnboardingPanel';
 import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
 import { getVanityProjectUrl } from '../../../utils/vanityUrls';
@@ -165,6 +166,13 @@ const TeamDetail = ({ teamId, onBack }) => {
                     {activeTab === 'analytics' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
                 </button>
                 <button
+                    onClick={() => setActiveTab('onboarding')}
+                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'onboarding' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
+                >
+                    Onboarding
+                    {activeTab === 'onboarding' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
+                </button>
+                <button
                     onClick={() => setActiveTab('settings')}
                     className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'settings' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                 >
@@ -189,6 +197,11 @@ const TeamDetail = ({ teamId, onBack }) => {
                         teamId={teamId} 
                         myRole={membership.role} 
                         ownerId={team.ownerId?._id || team.ownerId} 
+                    />
+                )}
+                {activeTab === 'onboarding' && (
+                    <TeamOnboardingPanel 
+                        teamId={teamId} 
                     />
                 )}
                 {activeTab === 'settings' && (

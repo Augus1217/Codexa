@@ -66,4 +66,21 @@ router.post('/:projectId/banner/github', fetchGithubBanner);
 router.delete('/:projectId/banner', removeProjectBanner);
 router.post('/:projectId/regenerate-slug', requireTeamLeader, regeneratePublicSlug);
 
+// Architecture endpoints
+const {
+  getArchitecture,
+  startAnalysis,
+  getAnalysisStatus,
+  getArchitectureFiles,
+  getArchitectureDependencies,
+  getArchitectureLanguages
+} = require('../controllers/architectureController');
+
+router.get('/:projectId/architecture', getArchitecture);
+router.post('/:projectId/architecture/analyze', startAnalysis);
+router.get('/:projectId/architecture/status', getAnalysisStatus);
+router.get('/:projectId/architecture/files', getArchitectureFiles);
+router.get('/:projectId/architecture/dependencies', getArchitectureDependencies);
+router.get('/:projectId/architecture/languages', getArchitectureLanguages);
+
 module.exports = router;

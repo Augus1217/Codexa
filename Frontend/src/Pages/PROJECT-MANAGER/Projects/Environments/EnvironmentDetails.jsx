@@ -51,7 +51,7 @@ const EnvironmentDetails = ({ environment, environments = [], setSelectedEnviron
         <div className="p-6 md:p-10 space-y-8 mx-auto min-h-screen font-sans text-theme-text-primary bg-transparent">
             {/* Header with Switcher */}
             <div className="flex items-center gap-4 border-b border-theme-border-primary/10 pb-6 relative">
-                <h1 className="text-2xl font-semibold tracking-tight text-[#f1f1f1]">Environment</h1>
+                <h1 className="text-2xl font-semibold tracking-tight text-theme-text-primary">Environment</h1>
 
                 {environments.length > 0 && (
                     <div className="relative">
