@@ -54,7 +54,7 @@ const CommitReviewModal = ({ isOpen, onClose, selectedCommits, issueId, projectI
                     </button>
                 </div>
 
-                <div className="p-5 overflow-y-auto space-y-6 custom-scrollbar">
+                <div className="p-5 overflow-y-auto scrollbar-none space-y-6 custom-scrollbar">
                     {/* Contract Info */}
                     <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 flex gap-3">
                         <div className="mt-0.5 shrink-0">

@@ -76,7 +76,7 @@ const CustomSelect = ({ value, onChange, children, className, required, id, disa
                         className="absolute z-50 mt-1 bg-[#0a0a0a] border border-white/[0.1] rounded-xl shadow-2xl overflow-hidden left-0"
                     >
                         {/* Custom thin scrollbar */}
-                        <div className="max-h-60 overflow-y-auto custom-scrollbar" style={{ scrollbarWidth: 'thin', scrollbarColor: '#333 transparent' }}>
+                        <div className="max-h-60 overflow-y-auto scrollbar-none custom-scrollbar" style={{ scrollbarWidth: 'thin', scrollbarColor: '#333 transparent' }}>
                             {options.map((option, idx) => (
                                 <button
                                     key={idx}

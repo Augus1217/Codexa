@@ -279,7 +279,7 @@ const AssignIssueDropdown = ({
                                 </div>
                             ) : (
                                 /* Member List View */
-                                <div className="p-4 sm:p-6 overflow-y-auto custom-scrollbar flex-1 space-y-2.5">
+                                <div className="p-4 sm:p-6 overflow-y-auto scrollbar-none custom-scrollbar flex-1 space-y-2.5">
                                     {loading ? (
                                         <div className="py-12 text-center">
                                             <div className="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto mb-3" />

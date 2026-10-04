@@ -159,7 +159,7 @@ const TeamWorkspacePanel = () => {
       </div>
 
       {/* Workspace Menu List */}
-      <div className="flex-1 overflow-y-auto p-2 flex flex-col gap-4 scrollbar-none">
+      <div className="flex-1 overflow-y-auto scrollbar-none p-2 flex flex-col gap-4 scrollbar-none">
         
         {/* Pinned General Chat & Announcements */}
         <div className="flex flex-col gap-1">

@@ -120,7 +120,7 @@ const CreateTeamModal = ({ isOpen, onClose, onSuccess, initialName = '' }) => {
                             ) : personalProjects.length > 0 ? (
                                 <div className="pt-2">
                                     <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-2">Import Personal Projects</label>
-                                    <div className="max-h-32 overflow-y-auto space-y-2 pr-2 custom-scrollbar">
+                                    <div className="max-h-32 overflow-y-auto scrollbar-none space-y-2 pr-2 custom-scrollbar">
                                         {personalProjects.map(project => (
                                             <label key={project._id} className="flex items-center gap-3 p-2 rounded-xl bg-theme-bg-tertiary border border-theme-border-primary/10 hover:bg-theme-bg-tertiary cursor-pointer transition-colors">
                                                 <input 

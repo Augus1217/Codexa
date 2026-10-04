@@ -2144,7 +2144,7 @@ const Notes = () => {
 
             {/* Note Editor Area */}
             <div
-              className={`flex-1 overflow-y-auto px-16 py-12 scrollbar-none flex flex-col transition-all duration-200 ${isDraggingOver ? "border-2 border-dashed border-theme-border-primary/10 bg-[#020202]" : ""}`}
+              className={`flex-1 overflow-y-auto scrollbar-none px-16 py-12 scrollbar-none flex flex-col transition-all duration-200 ${isDraggingOver ? "border-2 border-dashed border-theme-border-primary/10 bg-[#020202]" : ""}`}
               onDragOver={(e) => {
                 e.preventDefault();
                 if (!activeNote.isDeleted) setIsDraggingOver(true);

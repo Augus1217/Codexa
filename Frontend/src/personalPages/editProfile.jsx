@@ -344,7 +344,7 @@ const EditProfile = () => {
     };
 
     return (
-        <div className="w-screen min-h-screen bg-bg-100 flex justify-center items-start px-3 sm:px-6 md:px-10 py-6 overflow-y-auto bg-theme-bg-primary">
+        <div className="w-screen min-h-screen bg-bg-100 flex justify-center items-start px-3 sm:px-6 md:px-10 py-6 overflow-y-auto scrollbar-none bg-theme-bg-primary">
             <ToastContainer toasts={toasts} removeToast={removeToast} />
 
             <div className="w-full  relative mx-auto p-5 sm:p-8 md:p-10 rounded-[36px] bg-theme-bg-primary shadow-[0_20px_80px_rgba(0,0,0,0.8)] flex flex-col gap-8 overflow-hidden">

@@ -41,7 +41,7 @@ const CustomDropdown = ({ options, value, onChange, placeholder = "Select...", m
                     animate={{ opacity: 1, y: 0 }}
                     className="absolute top-full left-0 mt-2 w-full bg-theme-bg-primary border border-white/[0.08] rounded-xl shadow-2xl z-50 overflow-hidden"
                 >
-                    <div className="max-h-[250px] overflow-y-auto custom-scrollbar">
+                    <div className="max-h-[250px] overflow-y-auto scrollbar-none custom-scrollbar">
                         {options.map((opt) => (
                             <div
                                 key={opt.value}

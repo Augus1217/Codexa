@@ -234,7 +234,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                         </div>
 
                         {/* Scrollable Navigation links */}
-                        <div className="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar p-2 pb-6 relative" ref={navContainerRef}>
+                        <div className="flex-1 overflow-y-auto scrollbar-none overflow-x-hidden custom-scrollbar p-2 pb-6 relative" ref={navContainerRef}>
                             {/* Sliding Background Indicator */}
                             <div
                                 className={`absolute left-1/2 -translate-x-1/2 transition-all duration-300 ease-in-out pointer-events-none ${isSidebarHovered ? 'w-[calc(100%-16px)] rounded-xl bg-gradient-to-r from-theme-text-inverted/20 to-theme-text-inverted/5' : 'w-10 rounded-full bg-theme-text-inverted/10'}`}

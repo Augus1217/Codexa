@@ -194,7 +194,7 @@ const SECTIONS = [
 
 function TableOfContents({ active, onJump }) {
     return (
-        <nav className="hidden lg:flex flex-col sticky top-28 w-72 shrink-0 bg-[#0a0a0a] p-6 rounded-3xl h-fit max-h-[calc(100vh-8rem)] overflow-y-auto [scrollbar-width:none]">
+        <nav className="hidden lg:flex flex-col sticky top-28 w-72 shrink-0 bg-[#0a0a0a] p-6 rounded-3xl h-fit max-h-[calc(100vh-8rem)] overflow-y-auto scrollbar-none [scrollbar-width:none]">
             <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-neutral-400 mb-4 px-2">
                 <FileText className="w-4 h-4 text-white" />
                 <span>Legal Index</span>

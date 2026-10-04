@@ -116,7 +116,7 @@ const CodebaseView = ({ architecture, repository }) => {
                 />
               </div>
               
-              <div className="flex-1 overflow-y-auto p-2 space-y-1">
+              <div className="flex-1 overflow-y-auto scrollbar-none p-2 space-y-1">
                 {filteredModules.length === 0 ? (
                   <div className="p-4 text-center text-sm text-theme-text-muted">No modules found.</div>
                 ) : (
@@ -155,7 +155,7 @@ const CodebaseView = ({ architecture, repository }) => {
             </div>
 
             {/* Module Details Pane */}
-            <div className="flex-1 overflow-y-auto p-8">
+            <div className="flex-1 overflow-y-auto scrollbar-none p-8">
               {!selectedModule || !moduleData ? (
                 <div className="flex flex-col items-center justify-center h-full text-theme-text-muted">
                   <div className="max-w-xl text-center">

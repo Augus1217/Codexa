@@ -23,7 +23,7 @@ const IssueLedgerHistory = ({ history }) => {
             <div className="px-4 py-3 border-b border-white/[0.06] flex items-center justify-between">
                 <h3 className="text-xs font-bold text-theme-text-muted uppercase tracking-wider">Accountability Ledger</h3>
             </div>
-            <div className="p-4 space-y-4 max-h-80 overflow-y-auto custom-scrollbar">
+            <div className="p-4 space-y-4 max-h-80 overflow-y-auto scrollbar-none custom-scrollbar">
                 {history.map((tx, idx) => (
                     <motion.div 
                         initial={{ opacity: 0, y: 5 }}

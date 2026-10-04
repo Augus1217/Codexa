@@ -143,7 +143,7 @@ const FilesView = ({ files = [], modules = [] }) => {
       {/* Content */}
       <div className="flex flex-1 overflow-hidden">
         {/* Tree */}
-        <div className="flex-1 overflow-y-auto p-2 border-r border-theme-border-primary/10">
+        <div className="flex-1 overflow-y-auto scrollbar-none p-2 border-r border-theme-border-primary/10">
           {tree.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-theme-text-muted py-10">
               <FolderOpen className="w-8 h-8 mb-2 opacity-50" />
@@ -159,7 +159,7 @@ const FilesView = ({ files = [], modules = [] }) => {
         </div>
 
         {/* Modules Sidebar */}
-        <div className="hidden md:flex w-64 flex-col overflow-y-auto bg-theme-bg-secondary/20 p-4">
+        <div className="hidden md:flex w-64 flex-col overflow-y-auto scrollbar-none bg-theme-bg-secondary/20 p-4">
           <h3 className="text-xs font-bold text-theme-text-muted uppercase tracking-wider mb-4">Detected Modules</h3>
           {modules && modules.length > 0 ? (
             <div className="space-y-3">

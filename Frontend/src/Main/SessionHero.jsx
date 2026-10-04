@@ -229,7 +229,7 @@ function BookingModal({ open, onClose }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="booking-modal-title"
-            className="relative w-full max-w-[650px] max-h-[90vh] overflow-y-auto bg-[#111111] border border-[#252525] rounded-[28px] p-6 sm:p-10"
+            className="relative w-full max-w-[650px] max-h-[90vh] overflow-y-auto scrollbar-none bg-[#111111] border border-[#252525] rounded-[28px] p-6 sm:p-10"
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.92 }}

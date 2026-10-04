@@ -81,7 +81,7 @@ const ShastraSettings = ({ isOpen, onClose }) => {
                         </div>
 
                         {/* Content */}
-                        <div className="flex-1 overflow-y-auto p-5 space-y-8 scrollbar-none">
+                        <div className="flex-1 overflow-y-auto scrollbar-none p-5 space-y-8 scrollbar-none">
 
                             {/* Language Section */}
                             <section className="space-y-4">

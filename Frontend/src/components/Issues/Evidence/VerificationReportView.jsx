@@ -479,7 +479,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
 
                 {/* 2. BODY CONTENT */}
                 {loading ? (
-                    <div className="flex-1 p-8 space-y-6 animate-pulse overflow-y-auto">
+                    <div className="flex-1 p-8 space-y-6 animate-pulse overflow-y-auto scrollbar-none">
                         <div className="bg-gray-50 border border-gray-200 rounded-2xl p-6 h-36"></div>
                         <div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} as={motion.div} className="space-y-4">
                             <div className="h-28 bg-gray-50 rounded-2xl border border-gray-200"></div>
@@ -494,7 +494,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                         <button onClick={fetchSubmissionDetails} className="bg-gray-900 hover:bg-gray-800 text-theme-text-primary font-bold px-5 py-2 rounded-xl text-sm">Retry</button>
                     </div>
                 ) : (
-                    <div className="flex-1 flex flex-col min-h-0 overflow-y-auto scrollbar-hidden">
+                    <div className="flex-1 flex flex-col min-h-0 overflow-y-auto scrollbar-none scrollbar-hidden">
                         
                         {/* 2.1 VERDICT SUMMARY BANNER */}
                         <div className="p-6 border-b border-gray-200 bg-white shrink-0">
@@ -660,7 +660,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                             </h3>
                                             <p className="text-[11px] text-gray-500 mt-0.5">Ground truth from what the user actually submitted</p>
                                         </div>
-                                        <div className="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar">
+                                        <div className="flex-1 overflow-y-auto scrollbar-none p-4 space-y-3 custom-scrollbar">
                                             {(!submission?.evidencePackage?.commits || submission.evidencePackage.commits.length === 0) ? (
                                                 <div className="text-center py-8 text-gray-500 text-sm border border-dashed border-gray-200 rounded-lg">
                                                     No commits found in the submission package.
@@ -718,7 +718,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                             </h3>
                                             <p className="text-[11px] text-gray-500 mt-0.5">The exact context facts passed to the LLM agents</p>
                                         </div>
-                                        <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
+                                        <div className="flex-1 overflow-y-auto scrollbar-none p-4 custom-scrollbar">
                                             {(!result?.evidenceFacts && !result?.rawAgentPayload) ? (
                                                 <div className="text-center py-8 text-gray-500 text-sm border border-dashed border-gray-200 rounded-lg">
                                                     No pipeline context was extracted or recorded.

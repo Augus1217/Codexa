@@ -289,7 +289,7 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
 
 
                         {/* Projects Section */}
-                        <div className={` relative overflow-y-auto   group transition-all duration-500 ease-in-out min-h-[400px] bg-base-100 border border-base-300 rounded-3xl p-3 shadow-xl`}>
+                        <div className={` relative overflow-y-auto scrollbar-none   group transition-all duration-500 ease-in-out min-h-[400px] bg-base-100 border border-base-300 rounded-3xl p-3 shadow-xl`}>
 
                             <div className="flex flex-col justify-between items-start mb-2  ">
                                 <h2 className="text-2xl flex gap-1 items-center font-bold text-secondary-content ml-1 mt-2">

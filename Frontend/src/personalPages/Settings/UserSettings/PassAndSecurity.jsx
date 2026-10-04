@@ -471,7 +471,7 @@ const PasswordSecuritySettings = () => {
                 </div>
 
 
-                {editPrivate && (<div className="fixed inset-0 z-50 bg-theme-bg-primary/70  flex justify-center items-center p-4 overflow-y-auto" onClick={() => { setEditPrivateisOpen(false); setError("") }}>
+                {editPrivate && (<div className="fixed inset-0 z-50 bg-theme-bg-primary/70  flex justify-center items-center p-4 overflow-y-auto scrollbar-none" onClick={() => { setEditPrivateisOpen(false); setError("") }}>
 
                     {/* CARD */}
                     <div className="w-full max-w-[440px] rounded-3xl overflow-hidden bg-base-200 " onClick={(e) => e.stopPropagation()} >

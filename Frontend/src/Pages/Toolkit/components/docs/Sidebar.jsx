@@ -89,7 +89,7 @@ export default function Sidebar({ topics = [], categories = null, activeTopic, o
   return (
     <aside
       ref={asideRef}
-      className="sticky top-20 hidden h-[85vh] w-64 shrink-0 overflow-y-auto pr-3 lg:block scrollbar-none"
+      className="sticky top-20 hidden h-[85vh] w-64 shrink-0 overflow-y-auto scrollbar-none pr-3 lg:block scrollbar-none"
     >
       <div className="mb-4 px-2 flex items-center justify-between">
         <p className="text-[11px] font-semibold uppercase tracking-wider text-theme-text-primary/65 flex items-center gap-1.5">

@@ -334,7 +334,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
 
                 {/* 2. BODY CONTENT */}
                 {loading ? (
-                    <div className="flex-1 p-8 overflow-y-auto space-y-6 animate-pulse">
+                    <div className="flex-1 p-8 overflow-y-auto scrollbar-none space-y-6 animate-pulse">
                         <div className="bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-2xl p-6 h-36"></div>
                         <div className="bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl p-4 h-16"></div>
                         <div className="space-y-4">
@@ -363,14 +363,14 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                     <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
                         
                         {/* 2.1 COMMIT DETAILS & METADATA SECTION */}
-                        <div className="p-6 border-b border-white/[0.06] bg-[#09090b] shrink-0 overflow-y-auto max-h-[35vh] custom-scrollbar">
+                        <div className="p-6 border-b border-white/[0.06] bg-[#09090b] shrink-0 overflow-y-auto scrollbar-none max-h-[35vh] custom-scrollbar">
                             <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
                                 <div className="space-y-3 flex-1 min-w-0">
                                     <h1 className="text-xl sm:text-2xl font-bold text-theme-text-primary leading-snug tracking-tight">
                                         {commitTitle}
                                     </h1>
                                     {commitBody && (
-                                        <pre className="text-xs text-theme-text-muted font-mono whitespace-pre-wrap bg-white/[0.02] p-3 rounded-xl border border-white/[0.04] leading-relaxed max-h-24 overflow-y-auto custom-scrollbar">
+                                        <pre className="text-xs text-theme-text-muted font-mono whitespace-pre-wrap bg-white/[0.02] p-3 rounded-xl border border-white/[0.04] leading-relaxed max-h-24 overflow-y-auto scrollbar-none custom-scrollbar">
                                             {commitBody}
                                         </pre>
                                     )}
@@ -540,7 +540,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                     </button>
                                 </div>
 
-                                <div className="flex-1 overflow-y-auto p-2 space-y-1 custom-scrollbar">
+                                <div className="flex-1 overflow-y-auto scrollbar-none p-2 space-y-1 custom-scrollbar">
                                     {filteredFiles.map((file, idx) => {
                                         const isSelected = activeFileIndex === idx;
                                         return (
@@ -644,7 +644,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                 </div>
 
                                 {/* FILE-BY-FILE DIFF CARDS */}
-                                <div ref={diffContainerRef} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 custom-scrollbar">
+                                <div ref={diffContainerRef} className="flex-1 overflow-y-auto scrollbar-none p-4 sm:p-6 space-y-6 custom-scrollbar">
                                     
                                     {commitDetails?.diffError && (
                                         <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs flex items-start gap-3">

@@ -482,7 +482,7 @@ export default function DocPage() {
               exit={{ y: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[75vh] w-full overflow-y-auto rounded-t-3xl border-t border-white/15 bg-[#0F0F12] p-6 shadow-2xl"
+              className="max-h-[75vh] w-full overflow-y-auto scrollbar-none rounded-t-3xl border-t border-white/15 bg-[#0F0F12] p-6 shadow-2xl"
             >
               <div className="flex items-center justify-between mb-4 pb-3 border-b border-theme-border-primary/10">
                 <div className="flex items-center gap-2 font-bold text-theme-text-primary text-base">

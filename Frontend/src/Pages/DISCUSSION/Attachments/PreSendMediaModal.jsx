@@ -274,7 +274,7 @@ const PreSendMediaModal = ({ files: initialFiles = [], onClose, onSend }) => {
                                     }
                                 }}
                                 placeholder="Add a caption..."
-                                className="flex-1 bg-transparent text-theme-text-primary placeholder:text-theme-text-disabled py-1.5 outline-none text-sm font-medium resize-none min-h-[20px] max-h-32 overflow-y-auto"
+                                className="flex-1 bg-transparent text-theme-text-primary placeholder:text-theme-text-disabled py-1.5 outline-none text-sm font-medium resize-none min-h-[20px] max-h-32 overflow-y-auto scrollbar-none"
                                 rows={1}
                                 autoFocus
                             />

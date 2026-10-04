@@ -20,7 +20,7 @@ const ArchitectureOverview = ({ architecture, repositoryMeta, onStartTour }) => 
   const ov = overview || {};
 
   return (
-    <div className="absolute inset-0 overflow-y-auto p-6">
+    <div className="absolute inset-0 overflow-y-auto scrollbar-none p-6">
       {/* Hero Section */}
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-1">

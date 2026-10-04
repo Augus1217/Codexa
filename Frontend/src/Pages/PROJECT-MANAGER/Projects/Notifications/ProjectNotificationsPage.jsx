@@ -9,7 +9,7 @@ export default function ProjectNotificationsPage({ projectId, teamId, myRole }) 
             <NotificationHeader />
 
             {/* Content Area */}
-            <div className="flex-1 overflow-y-auto mt-6">
+            <div className="flex-1 overflow-y-auto scrollbar-none mt-6">
                 <NotificationStack projectId={projectId} teamId={teamId} />
             </div>
         </div>

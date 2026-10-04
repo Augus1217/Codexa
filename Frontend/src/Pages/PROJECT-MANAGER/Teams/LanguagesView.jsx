@@ -81,7 +81,7 @@ const LanguagesView = ({ languages = [] }) => {
       </div>
 
       {/* List Section */}
-      <div className="w-full md:w-[350px] bg-theme-bg-secondary/30 overflow-y-auto p-4 flex flex-col gap-2">
+      <div className="w-full md:w-[350px] bg-theme-bg-secondary/30 overflow-y-auto scrollbar-none p-4 flex flex-col gap-2">
         {languages.map((lang, idx) => (
           <div key={idx} className="flex items-center justify-between p-3 rounded-lg bg-theme-bg-primary border border-theme-border-primary/5 hover:border-theme-border-primary/20 transition-colors group">
             <div className="flex items-center gap-3">

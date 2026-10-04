@@ -611,7 +611,7 @@ const ChatArea = ({ setNewConvoFinded, newConvoFinded, subLoading, forwardTabOpe
                             value={message}
                             onChange={(e) => setMessage(e.target.value)}
                             placeholder="Write a message..."
-                            className="flex-1 text-base sm:text-lg md:text-xl bg-transparent outline-none resize-none min-h-[24px] max-h-32 overflow-y-auto pt-1"
+                            className="flex-1 text-base sm:text-lg md:text-xl bg-transparent outline-none resize-none min-h-[24px] max-h-32 overflow-y-auto scrollbar-none pt-1"
                             rows={1}
                         />
 

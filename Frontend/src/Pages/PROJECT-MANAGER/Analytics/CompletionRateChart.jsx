@@ -35,7 +35,7 @@ const CompletionRateChart = ({ teamId }) => {
                 <p className="text-xs text-theme-text-muted mt-0.5">Follow-through ratio on assigned tasks per member</p>
             </div>
 
-            <div className="flex-1 w-full overflow-y-auto pr-1 space-y-4">
+            <div className="flex-1 w-full overflow-y-auto scrollbar-none pr-1 space-y-4">
                 {loading ? (
                     <div className="w-full h-40 flex items-center justify-center">
                         <div className="w-6 h-6 border-2 border-[#534AB7] border-t-transparent rounded-full animate-spin"></div>

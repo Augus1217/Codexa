@@ -237,7 +237,7 @@ const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwar
             }
 
 
-            <div className='h-full w-full overflow-y-auto   scrollbar-none '>
+            <div className='h-full w-full overflow-y-auto scrollbar-none '>
 
 
                 {!selectedChatUser?.isOpenTab &&

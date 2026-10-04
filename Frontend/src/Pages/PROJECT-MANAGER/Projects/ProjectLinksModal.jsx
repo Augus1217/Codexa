@@ -109,7 +109,7 @@ const ProjectLinksModal = ({ isOpen, onClose, project, myRole, onAddLink, onRemo
     return (
         <AnimatePresence>
             {isOpen && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-4 md:p-6 overflow-y-auto">
+                <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-4 md:p-6 overflow-y-auto scrollbar-none">
                     {/* Backdrop */}
                     <motion.div
                         initial={{ opacity: 0 }}
@@ -177,7 +177,7 @@ const ProjectLinksModal = ({ isOpen, onClose, project, myRole, onAddLink, onRemo
                         </div>
 
                         {/* Content Body */}
-                        <div className="overflow-y-auto flex-1 pr-1 space-y-4">
+                        <div className="overflow-y-auto scrollbar-none flex-1 pr-1 space-y-4">
                             {isAdding ? (
                                 <form onSubmit={handleSubmit} className="space-y-4 pt-1">
                                     <div className="text-sm font-bold text-theme-text-primary mb-2">

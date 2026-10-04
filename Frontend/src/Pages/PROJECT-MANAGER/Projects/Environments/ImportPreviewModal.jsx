@@ -53,7 +53,7 @@ const ImportPreviewModal = ({ isOpen, onClose, onImport, parsedData, existingKey
                             </button>
                         </div>
 
-                        <div className="p-6 overflow-y-auto custom-scrollbar">
+                        <div className="p-6 overflow-y-auto scrollbar-none custom-scrollbar">
                             <div className="grid grid-cols-3 gap-4 mb-6">
                                 <div className="bg-theme-bg-tertiary rounded-lg p-4 border border-theme-border-primary/5">
                                     <div className="text-sm text-theme-text-muted mb-1">Total Detected</div>
@@ -125,7 +125,7 @@ const ImportPreviewModal = ({ isOpen, onClose, onImport, parsedData, existingKey
                                 <div>
                                     <h4 className="text-sm font-medium text-theme-text-primary mb-3">Ready to Import</h4>
                                     <div className="bg-theme-bg-tertiary rounded-lg border border-theme-border-primary/5 overflow-hidden">
-                                        <div className="max-h-48 overflow-y-auto custom-scrollbar p-1">
+                                        <div className="max-h-48 overflow-y-auto scrollbar-none custom-scrollbar p-1">
                                             {newVars.map(v => (
                                                 <div key={v.key} className="flex gap-4 px-3 py-2 text-sm border-b border-white/5 last:border-0 hover:bg-white/5 rounded">
                                                     <div className="font-mono text-theme-text-secondary w-1/2 truncate">{v.key}</div>

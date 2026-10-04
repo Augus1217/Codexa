@@ -296,7 +296,7 @@ const IssueComments = ({ issueId, teamId, currentUserId }) => {
                 <div className="flex-1 border-t border-theme-border-primary/10 ml-4"></div>
             </div>
             
-            <div className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-none max-h-[300px] space-y-4 mb-4 pr-2 max-w-full">
+            <div className="flex-1 overflow-y-auto scrollbar-none overflow-x-hidden scrollbar-none max-h-[300px] space-y-4 mb-4 pr-2 max-w-full">
                 {loading ? (
                     <div className="animate-pulse space-y-4">
                         {[1, 2].map(i => (

@@ -38,7 +38,7 @@ const ServiceExplorer = ({ modules = [], files = [], onSelectNode }) => {
           />
         </div>
         
-        <div className="flex-1 overflow-y-auto p-2 space-y-1">
+        <div className="flex-1 overflow-y-auto scrollbar-none p-2 space-y-1">
           {filteredModules.map(mod => (
             <button
               key={mod.id}
@@ -68,7 +68,7 @@ const ServiceExplorer = ({ modules = [], files = [], onSelectNode }) => {
       </div>
 
       {/* Module Detail */}
-      <div className="flex-1 overflow-y-auto bg-theme-bg-primary p-6">
+      <div className="flex-1 overflow-y-auto scrollbar-none bg-theme-bg-primary p-6">
         {!selectedModule ? (
           <div className="flex flex-col items-center justify-center h-full text-theme-text-muted">
             <Layers className="w-10 h-10 mb-3 opacity-50" />

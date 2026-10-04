@@ -154,7 +154,7 @@ const CodeEntryPopover = ({ onClose, onAdd }) => {
                     </button>
 
                     {isLangOpen && (
-                        <div className="absolute bottom-full left-0 mb-1 w-32 max-h-48 overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 rounded-xl bg-[#1a1a21] border border-theme-border-primary/10 shadow-xl z-50">
+                        <div className="absolute bottom-full left-0 mb-1 w-32 max-h-48 overflow-y-auto scrollbar-none scrollbar-thin scrollbar-thumb-white/10 rounded-xl bg-[#1a1a21] border border-theme-border-primary/10 shadow-xl z-50">
                             {LANGUAGES.map(lang => (
                                 <button
                                     key={lang.value}

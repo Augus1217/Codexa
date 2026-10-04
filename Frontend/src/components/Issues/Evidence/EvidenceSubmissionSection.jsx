@@ -375,7 +375,7 @@ const EvidenceSubmissionSection = ({
                             </button>
                         </div>
                         
-                        <div className="overflow-y-auto pr-2 space-y-4">
+                        <div className="overflow-y-auto scrollbar-none pr-2 space-y-4">
                             {submissions.map((sub, sIdx) => {
                                 const summary = sub.verdictSummary || {};
                                 return (

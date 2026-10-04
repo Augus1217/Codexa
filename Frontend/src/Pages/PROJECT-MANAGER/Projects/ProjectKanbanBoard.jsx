@@ -63,7 +63,7 @@ const KanbanColumn = ({ title, priority, issues, colorClass, teamId, onRefresh }
                 <h3 className="font-bold text-theme-text-primary tracking-tight">{title}</h3>
                 <span className="text-xs font-mono font-black bg-theme-bg-primary px-2 py-0.5 rounded-full shadow-inner">{issues.length}</span>
             </div>
-            <div className="p-3 space-y-3 overflow-y-auto flex-1 max-h-[70vh] custom-scrollbar">
+            <div className="p-3 space-y-3 overflow-y-auto scrollbar-none flex-1 max-h-[70vh] custom-scrollbar">
                 {issues.length > 0 ? issues.map((issue) => (
                     <KanbanCard key={issue._id} issue={issue} teamId={teamId} onRefresh={onRefresh} />
                 )) : (

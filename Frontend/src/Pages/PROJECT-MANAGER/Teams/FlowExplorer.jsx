@@ -103,7 +103,7 @@ const FlowExplorer = ({ flows = [], onSelectNode }) => {
         </div>
 
         {/* Flow List */}
-        <div className="flex-1 overflow-y-auto px-2 py-4 space-y-1">
+        <div className="flex-1 overflow-y-auto scrollbar-none px-2 py-4 space-y-1">
           {categories.length === 0 ? (
             <div className="text-center text-xs text-theme-text-muted mt-10">No matching flows found.</div>
           ) : (
@@ -155,7 +155,7 @@ const FlowExplorer = ({ flows = [], onSelectNode }) => {
       </div>
 
       {/* Right Pane: Flow Visualization */}
-      <div className="flex-1 overflow-y-auto p-6 bg-theme-bg-primary">
+      <div className="flex-1 overflow-y-auto scrollbar-none p-6 bg-theme-bg-primary">
         {!selectedFlow ? (
           <div className="flex flex-col items-center justify-center h-full text-theme-text-muted">
             <Play className="w-10 h-10 mb-3 opacity-50" />

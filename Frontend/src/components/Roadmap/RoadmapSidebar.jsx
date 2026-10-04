@@ -20,7 +20,7 @@ export default function RoadmapSidebar({ stages }) {
     const progressPercentage = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
 
     return (
-        <div className="w-64 bg-white border-r border-gray-200 shadow-[2px_0_10px_rgba(0,0,0,0.02)] hidden lg:flex flex-col h-full z-10 overflow-y-auto">
+        <div className="w-64 bg-white border-r border-gray-200 shadow-[2px_0_10px_rgba(0,0,0,0.02)] hidden lg:flex flex-col h-full z-10 overflow-y-auto scrollbar-none">
             <div className="p-6 border-b border-gray-100">
                 <h3 className="text-sm font-bold text-gray-900 uppercase tracking-widest mb-4 flex items-center gap-2">
                     <Compass className="w-4 h-4 text-blue-500" />

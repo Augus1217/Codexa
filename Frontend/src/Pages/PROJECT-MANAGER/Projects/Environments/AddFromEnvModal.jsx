@@ -62,7 +62,7 @@ const AddFromEnvModal = ({ isOpen, onClose, onProcess }) => {
                             </button>
                         </div>
 
-                        <div className="p-6 overflow-y-auto custom-scrollbar flex-1 flex flex-col">
+                        <div className="p-6 overflow-y-auto scrollbar-none custom-scrollbar flex-1 flex flex-col">
                             <div className="relative flex-1 min-h-[250px] border border-[#333] rounded-md overflow-hidden bg-black focus-within:border-[#888] transition-colors">
                                 <textarea
                                     value={envContent}

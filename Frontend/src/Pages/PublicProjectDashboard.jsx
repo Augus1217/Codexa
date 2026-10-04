@@ -565,7 +565,7 @@ const PublicProjectDashboard = ({ commits = [], activeIssues = [] }) => {
                             <h3 className="font-bold text-theme-text-primary tracking-tight">Recent Activity</h3>
                         </div>
                     </div>
-                    <div className="flex-1 overflow-y-auto p-2">
+                    <div className="flex-1 overflow-y-auto scrollbar-none p-2">
                         {commits.length > 0 ? (
                             <div className="space-y-1">
                                 {commits.map((commit) => (

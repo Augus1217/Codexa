@@ -387,7 +387,7 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
 
   if (isEditing) {
     return (
-      <div className="h-full overflow-y-auto p-4 custom-scrollbar">
+      <div className="h-full overflow-y-auto scrollbar-none p-4 custom-scrollbar">
         <ContractEditor 
           contract={contract} 
           onSave={handleSaveEdit} 

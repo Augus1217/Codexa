@@ -24,7 +24,7 @@ const AnnouncementFeed = ({ announcements, loading, teamId, onAnnouncementUpdate
   }
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8 space-y-6 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+    <div className="flex-1 overflow-y-auto scrollbar-none p-4 md:p-6 lg:p-8 space-y-6 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
       {announcements.map((ann) => (
         <AnnouncementItem 
           key={ann._id} 

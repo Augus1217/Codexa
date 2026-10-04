@@ -114,7 +114,7 @@ const ArchitectureAnalysisSchema = new Schema({
     databases: [{
       id: String,
       name: String,
-      type: { type: String, enum: ['postgresql', 'mongodb', 'mysql', 'sqlite', 'redis', 'dynamodb', 'firestore', 'other'] },
+      type: { type: String },
       orm: String,
       evidence: [String],
       confidence: { type: Number, default: 0.5 }
@@ -222,7 +222,8 @@ const ArchitectureAnalysisSchema = new Schema({
     // ── Diagnostics ──
     diagnostics: {
       apiAnalysis: mongoose.Schema.Types.Mixed,
-      flowAnalysis: mongoose.Schema.Types.Mixed
+      flowAnalysis: mongoose.Schema.Types.Mixed,
+      dataAnalysis: mongoose.Schema.Types.Mixed
     }
   }
 }, { timestamps: true });

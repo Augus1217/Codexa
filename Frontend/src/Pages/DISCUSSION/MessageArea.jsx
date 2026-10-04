@@ -614,9 +614,9 @@ xl:max-w-[55%] break-words [overflow-wrap:anywhere]   whitespace-pre-wrap overfl
                     })
                     : (
                         subLoading ?
-                            (<div className="h-full w-full flex flex-col justify-end overflow-y-auto p-4 space-y-4 animate-pulse">
+                            (<div className="h-full w-full flex flex-col justify-end overflow-y-auto scrollbar-none p-4 space-y-4 animate-pulse">
                                 {/* Left Message */}
-                                <div className="flex justify-start overflow-y-auto">
+                                <div className="flex justify-start overflow-y-auto scrollbar-none">
                                     <div className="flex items-end  gap-2 max-w-[75%]">
                                         <div className="w-8 h-8 rounded-full bg-gray-300"></div>
 

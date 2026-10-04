@@ -57,7 +57,7 @@ const Account = () => {
 
     const handleLogout = async () => {
         try {
-            await axios.post(`${BASE_URL}/logout`, {}, { withCredentials: true });
+            await axios.post(`${BASE_URL}/auth/signout`, {}, { withCredentials: true });
             dispatch(removeUser());
             navigate("/login");
         } catch (err) {
@@ -97,7 +97,7 @@ const Account = () => {
     ];
 
     return (
-        <div className="h-full w-full bg-theme-bg-primary text-theme-text-primary overflow-y-auto custom-scrollbar flex justify-center p-6 sm:p-10 lg:p-16">
+        <div className="h-full w-full bg-theme-bg-primary text-theme-text-primary overflow-y-auto scrollbar-none custom-scrollbar flex justify-center p-6 sm:p-10 lg:p-16">
             <div className="w-full max-w-5xl flex flex-col lg:flex-row gap-12 lg:gap-24 animate-fade-in-up">
 
                 {/* LEFT COLUMN: Profile Identity & Stack */}

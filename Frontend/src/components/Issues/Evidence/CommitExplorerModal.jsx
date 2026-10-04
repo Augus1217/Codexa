@@ -136,7 +136,7 @@ const CommitExplorerModal = ({ isOpen, onClose, issueId, projectId, contractVers
                 </div>
 
                 {/* Commit List */}
-                <div className="flex-1 overflow-y-auto p-2 bg-[#000000] custom-scrollbar">
+                <div className="flex-1 overflow-y-auto scrollbar-none p-2 bg-[#000000] custom-scrollbar">
                     {loading && commits.length === 0 ? (
                         <div className="flex flex-col gap-2 p-4">
                             {[1, 2, 3, 4, 5].map(i => (

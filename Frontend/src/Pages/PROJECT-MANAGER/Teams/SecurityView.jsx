@@ -5,7 +5,7 @@ const SecurityView = ({ security }) => {
   if (!security) return null;
 
   return (
-    <div className="absolute inset-0 p-6 overflow-y-auto bg-theme-bg-primary">
+    <div className="absolute inset-0 p-6 overflow-y-auto scrollbar-none bg-theme-bg-primary">
       <div className="max-w-4xl mx-auto space-y-6">
         
         {/* Main Banner */}
@@ -82,7 +82,7 @@ const SecurityView = ({ security }) => {
               <Lock className="w-4 h-4 text-red-400" />
               <h3 className="text-sm font-bold text-theme-text-primary">Protected Routes ({security.protectedRoutes.length})</h3>
             </div>
-            <div className="max-h-[300px] overflow-y-auto space-y-2 pr-2">
+            <div className="max-h-[300px] overflow-y-auto scrollbar-none space-y-2 pr-2">
               {security.protectedRoutes.map((route, i) => (
                 <div key={i} className="flex items-center justify-between p-3 bg-theme-bg-primary rounded-lg border border-white/[0.05]">
                   <div className="flex items-center gap-3">

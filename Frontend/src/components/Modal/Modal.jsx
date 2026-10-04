@@ -29,7 +29,7 @@ export const Modal = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 overflow-x-hidden overflow-y-auto">
+        <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 overflow-x-hidden overflow-y-auto scrollbar-none">
           {/* Backdrop Overlay */}
           <motion.div
             initial={{ opacity: 0 }}

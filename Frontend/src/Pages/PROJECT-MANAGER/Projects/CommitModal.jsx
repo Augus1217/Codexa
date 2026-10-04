@@ -101,7 +101,7 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                 </div>
 
                 {/* Body */}
-                <div className="flex-1 overflow-y-auto p-4 md:p-6 md:p-4 md:p-8 space-y-8">
+                <div className="flex-1 overflow-y-auto scrollbar-none p-4 md:p-6 md:p-4 md:p-8 space-y-8">
                     {loading ? (
                         <div className="space-y-6 animate-pulse">
                             <div className="space-y-3">

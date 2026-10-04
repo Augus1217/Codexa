@@ -71,7 +71,7 @@ const BlockInspectorModal = ({ isOpen, onClose, block }) => {
                         </div>
 
                         {/* Body / Code Display */}
-                        <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 p-0 md:p-4 bg-[#0d0d12]">
+                        <div className="flex-1 overflow-y-auto scrollbar-none scrollbar-thin scrollbar-thumb-white/10 p-0 md:p-4 bg-[#0d0d12]">
                             {block.type === "code" || block.language !== "plaintext" ? (
                                 <CodeBlock 
                                     rawCode={block.content} 

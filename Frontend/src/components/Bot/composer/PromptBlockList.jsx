@@ -7,7 +7,7 @@ const PromptBlockList = ({ blocks, onRemove }) => {
     const [inspectedBlock, setInspectedBlock] = useState(null);
 
     return (
-        <div className="w-full flex flex-wrap gap-3 mb-2 items-end max-h-[30vh] overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 pb-1">
+        <div className="w-full flex flex-wrap gap-3 mb-2 items-end max-h-[30vh] overflow-y-auto scrollbar-none scrollbar-thin scrollbar-thumb-white/10 pb-1">
             <BlockInspectorModal 
                 isOpen={!!inspectedBlock} 
                 onClose={() => setInspectedBlock(null)} 

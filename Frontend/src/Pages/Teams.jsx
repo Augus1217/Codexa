@@ -124,7 +124,7 @@ const Teams = () => {
     }
 
     return (
-        <div className="w-full min-h-screen bg-theme-bg-secondary font-sans text-theme-text-primary p-6 md:p-12 overflow-y-auto">
+        <div className="w-full min-h-screen bg-theme-bg-secondary font-sans text-theme-text-primary p-6 md:p-12 overflow-y-auto scrollbar-none">
             <div className=" mx-auto">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 border-b border-theme-border-primary/10 pb-6">
                     <div>

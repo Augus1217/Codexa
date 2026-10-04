@@ -474,7 +474,7 @@ const Arrow = ({ active }) => (
 const MegaMenuDropdown = ({ categories }) => {
     const navigate = useNavigate();
     return (
-        <div className="flex flex-col md:flex-row w-[90vw] md:w-max md:max-w-[1200px] md:min-w-[1050px] bg-white rounded-2xl shadow-xl overflow-hidden text-left cursor-default max-h-[80vh] md:max-h-none overflow-y-auto">
+        <div className="flex flex-col md:flex-row w-[90vw] md:w-max md:max-w-[1200px] md:min-w-[1050px] bg-white rounded-2xl shadow-xl overflow-hidden text-left cursor-default max-h-[80vh] md:max-h-none overflow-y-auto scrollbar-none">
             {/* Left Side: Categories */}
             <div className="flex-1 p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
                 {categories.map((col, colIdx) => (

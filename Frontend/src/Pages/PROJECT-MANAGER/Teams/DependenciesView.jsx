@@ -69,7 +69,7 @@ const DependenciesList = ({ dependencies = [], applications = [] }) => {
       </div>
 
       {/* List */}
-      <div className="flex-1 overflow-y-auto p-4">
+      <div className="flex-1 overflow-y-auto scrollbar-none p-4">
         {filteredDependencies.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-theme-text-muted">
             <Package className="w-12 h-12 mb-2 opacity-50" />
@@ -190,7 +190,7 @@ const DependenciesView = ({ dependencies = [], applications = [], infrastructure
   }
 
   return (
-    <div className="flex flex-col h-full bg-theme-bg-primary p-6 lg:p-10 absolute inset-0 overflow-y-auto">
+    <div className="flex flex-col h-full bg-theme-bg-primary p-6 lg:p-10 absolute inset-0 overflow-y-auto scrollbar-none">
       <div className="max-w-5xl mx-auto w-full">
         <div className="mb-10 text-center">
           <h2 className="text-3xl font-black text-theme-text-primary mb-3">System Dependencies</h2>

@@ -274,7 +274,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
             </ReactFlow>
           </div>
         ) : (
-          <div className="flex-1 overflow-y-auto p-6">
+          <div className="flex-1 overflow-y-auto scrollbar-none p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
               {filteredModels.map((model) => {
                 const relations = computedRelationships.filter(r => r.source === model.name);
@@ -365,7 +365,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
               </button>
             </div>
             
-            <div className="flex-1 overflow-y-auto p-6 space-y-8">
+            <div className="flex-1 overflow-y-auto scrollbar-none p-6 space-y-8">
               {/* Fields */}
               <div>
                 <h4 className="text-sm font-bold text-theme-text-primary mb-4 flex items-center gap-2 uppercase tracking-wider">

@@ -435,7 +435,7 @@ const GoalDetail = () => {
                 </div>
 
                 {/* Sidebar Content Area */}
-                <div className="flex-1 overflow-y-auto custom-scrollbar p-4 md:p-6 space-y-5">
+                <div className="flex-1 overflow-y-auto scrollbar-none custom-scrollbar p-4 md:p-6 space-y-5">
                     {/* Add New Goal Button inside Sidebar */}
                     <button
                         onClick={() => {
@@ -651,7 +651,7 @@ const GoalDetail = () => {
                                 Discussion
                             </h2>
 
-                            <div className="space-y-6 mb-6 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
+                            <div className="space-y-6 mb-6 max-h-[400px] overflow-y-auto scrollbar-none pr-2 custom-scrollbar">
                                 {comments.length === 0 ? (
                                     <p className="text-theme-text-disabled text-center py-4">No comments yet. Be the first to start the discussion!</p>
                                 ) : (
@@ -839,7 +839,7 @@ const GoalDetail = () => {
                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                             </button>
                         </div>
-                        <form onSubmit={handleEditGoal} className="p-4 md:p-6 space-y-6 max-h-[75vh] overflow-y-auto custom-scrollbar">
+                        <form onSubmit={handleEditGoal} className="p-4 md:p-6 space-y-6 max-h-[75vh] overflow-y-auto scrollbar-none custom-scrollbar">
 
                             {/* Name & Category */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1065,7 +1065,7 @@ const GoalDetail = () => {
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
-                        <form onSubmit={handleCreateGoal} className="p-4 md:p-6 space-y-6 max-h-[75vh] overflow-y-auto custom-scrollbar">
+                        <form onSubmit={handleCreateGoal} className="p-4 md:p-6 space-y-6 max-h-[75vh] overflow-y-auto scrollbar-none custom-scrollbar">
                             {/* Name & Category */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>

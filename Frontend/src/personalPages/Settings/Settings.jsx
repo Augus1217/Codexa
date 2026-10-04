@@ -255,7 +255,7 @@ const Settings = () => {
             )}
 
             {/* Scrollable Navigation List */}
-            <div className="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar p-2 space-y-4">
+            <div className="flex-1 overflow-y-auto scrollbar-none overflow-x-hidden custom-scrollbar p-2 space-y-4">
                 {/* User Settings */}
                 {filteredUserSettings.length > 0 && (
                     <div>
@@ -358,7 +358,7 @@ const Settings = () => {
             </AnimatePresence>
 
             {/* Main Content Area */}
-            <main className="flex-1 h-screen overflow-y-auto custom-scrollbar flex flex-col min-w-0">
+            <main className="flex-1 h-screen overflow-y-auto scrollbar-none custom-scrollbar flex flex-col min-w-0">
                 {/* Content Header */}
                 <div className="sticky top-0 z-10 bg-theme-bg-primary/80 backdrop-blur-md border-b border-white/[0.06] p-4 sm:p-6 flex items-center justify-between">
                     <div className="flex items-center gap-3">

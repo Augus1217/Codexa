@@ -99,7 +99,7 @@ const VerificationActivity = ({ teamId }) => {
                     <p className="text-sm text-theme-text-disabled">No verification activity found.</p>
                 </div>
             ) : (
-                <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
+                <div className="space-y-3 max-h-[400px] overflow-y-auto scrollbar-none pr-2 custom-scrollbar">
                     {activities.map((activity) => (
                         <div key={activity._id} className={`p-4 rounded-xl border ${activity.humanReviewRequired && !activity.humanReviewDecision ? 'border-amber-500/30 bg-amber-500/5' : 'border-theme-border-primary/10 bg-theme-bg-primary'} transition-colors group flex flex-col md:flex-row md:items-center justify-between gap-4`}>
                             <div>

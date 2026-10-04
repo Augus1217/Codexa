@@ -390,7 +390,7 @@ export default function DiagnosticianView({ diag, result }) {
                                         {validation?.buildStatus && (
                                             <div>
                                                 <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Build Output</h4>
-                                                <div className="bg-[#0D1117] text-[#C9D1D9] font-mono text-[13px] p-5 rounded-xl max-h-64 overflow-y-auto whitespace-pre-wrap leading-relaxed shadow-inner border border-gray-800">
+                                                <div className="bg-[#0D1117] text-[#C9D1D9] font-mono text-[13px] p-5 rounded-xl max-h-64 overflow-y-auto scrollbar-none whitespace-pre-wrap leading-relaxed shadow-inner border border-gray-800">
                                                     {validation.buildStatus.length > 1200 ? validation.buildStatus.substring(0, 1200) + '...\n\n[Output Truncated]' : validation.buildStatus}
                                                 </div>
                                             </div>

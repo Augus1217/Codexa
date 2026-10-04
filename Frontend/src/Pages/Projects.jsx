@@ -253,7 +253,7 @@ const Projects = () => {
     // Render detail panel if a project is selected (No Team front-end displayed!)
     if (selectedProject) {
         return (
-            <div className="w-full min-h-screen bg-theme-bg-secondary text-theme-text-primary p-4 md:p-12 overflow-y-auto font-sans">
+            <div className="w-full min-h-screen bg-theme-bg-secondary text-theme-text-primary p-4 md:p-12 overflow-y-auto scrollbar-none font-sans">
                 <div className="">
                     <ProjectDetailPanel
                         teamId={selectedProject.teamId}
@@ -271,7 +271,7 @@ const Projects = () => {
     }
 
     return (
-        <div className="w-full min-h-screen bg-theme-bg-secondary text-theme-text-primary p-4 md:p-12 overflow-y-auto font-sans selection:bg-theme-text-primary/20">
+        <div className="w-full min-h-screen bg-theme-bg-secondary text-theme-text-primary p-4 md:p-12 overflow-y-auto scrollbar-none font-sans selection:bg-theme-text-primary/20">
             <div className="w-full mx-auto space-y-8">
                 {/* Header */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-theme-border-primary/10 pb-6">

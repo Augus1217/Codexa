@@ -89,7 +89,7 @@ const PublicIssueDetailPanel = ({ issue, onBack }) => {
             </div>
 
             {/* Content */}
-            <div className="flex-1 p-4 md:p-6 bg-[#000000] overflow-y-auto">
+            <div className="flex-1 p-4 md:p-6 bg-[#000000] overflow-y-auto scrollbar-none">
                 <div className="prose prose-invert prose-sm md:prose-base max-w-none">
                     {issue.description ? (
                         <ProjectMarkdownRenderer content={issue.description} />
