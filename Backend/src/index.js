@@ -58,6 +58,7 @@ require("./workers/evidenceCollectorWorker"); // Register worker
 require("./workers/verificationContractWorker"); // Register VC generation worker
 require("./workers/secrets/expirationWorker"); // Register secret expiration worker
 require("./workers/secrets/rotationWorker"); // Register secret rotation worker
+require("./workers/projectTasksWorker"); // Register project tasks worker
 cloudinary.config({
     cloud_name: process.env.CLOUD_NAME,
     api_key: process.env.CLOUD_KEY,

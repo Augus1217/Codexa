@@ -9,6 +9,8 @@ const initialState = {
     isAllProjectsFetched: false,
     projectDetails: {},
     issuesByProject: {},
+    dashboardByProject: {},
+    architectureByProject: {},
     error: null
 };
 
@@ -136,6 +138,28 @@ const projectSlice = createSlice({
             }
         },
 
+        // Dashboard per Project
+        setProjectDashboard: (state, action) => {
+            const { projectId, data } = action.payload;
+            state.dashboardByProject[projectId] = { data, isFetched: true };
+        },
+        invalidateProjectDashboard: (state, action) => {
+            if (state.dashboardByProject[action.payload]) {
+                state.dashboardByProject[action.payload].isFetched = false;
+            }
+        },
+
+        // Architecture per Project
+        setProjectArchitecture: (state, action) => {
+            const { projectId, data } = action.payload;
+            state.architectureByProject[projectId] = { data, isFetched: true };
+        },
+        invalidateProjectArchitecture: (state, action) => {
+            if (state.architectureByProject[action.payload]) {
+                state.architectureByProject[action.payload].isFetched = false;
+            }
+        },
+
         // Clear all projects data on logout or account switch
         clearProjects: (state) => {
             state.teams = [];
@@ -146,6 +170,8 @@ const projectSlice = createSlice({
             state.isAllProjectsFetched = false;
             state.projectDetails = {};
             state.issuesByProject = {};
+            state.dashboardByProject = {};
+            state.architectureByProject = {};
             state.error = null;
         }
     }
@@ -173,6 +199,10 @@ export const {
     updateIssueInProject,
     removeIssueFromProject,
     invalidateProjectIssues,
+    setProjectDashboard,
+    invalidateProjectDashboard,
+    setProjectArchitecture,
+    invalidateProjectArchitecture,
     clearProjects
 } = projectSlice.actions;
 

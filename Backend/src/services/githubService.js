@@ -628,15 +628,16 @@ async function getRepositoryInfo(installationId, owner, repo) {
   }
 }
 
-async function getRepositoryTree(installationId, owner, repo, sha = 'HEAD') {
+async function getRepositoryTree(installationId, owner, repo, sha = 'HEAD', recursive = true) {
   const privateKey = getPrivateKey();
+  const queryParams = recursive ? '?recursive=1' : '';
 
   // Try authenticated
   if (privateKey && installationId && Number(installationId) !== 99999) {
     try {
       const token = await getInstallationAccessToken(installationId);
       const response = await axios.get(
-        `https://api.github.com/repos/${owner}/${repo}/git/trees/${sha}?recursive=1`,
+        `https://api.github.com/repos/${owner}/${repo}/git/trees/${sha}${queryParams}`,
         {
           headers: {
             Authorization: `token ${token}`,
@@ -654,7 +655,7 @@ async function getRepositoryTree(installationId, owner, repo, sha = 'HEAD') {
   // Try public
   try {
     const response = await axios.get(
-      `https://api.github.com/repos/${owner}/${repo}/git/trees/${sha}?recursive=1`,
+      `https://api.github.com/repos/${owner}/${repo}/git/trees/${sha}${queryParams}`,
       {
         headers: {
           Accept: "application/vnd.github+json",

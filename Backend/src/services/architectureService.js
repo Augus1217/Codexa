@@ -7,7 +7,6 @@
  */
 
 const githubService = require("./githubService");
-const ApiFlowAnalyzer = require("./apiFlowAnalyzer");
 const { runDataAnalysis } = require("./data/index");
 
 // ── Exclusion patterns ──
@@ -202,7 +201,7 @@ async function runAnalysis(analysis, owner, name, installationId, defaultBranch)
   const steps = [
     'fetch_metadata', 'fetch_tree', 'detect_files',
     'analyze_languages', 'analyze_dependencies', 'detect_services',
-    'detect_databases', 'analyze_security', 'detect_flows',
+    'detect_databases', 'analyze_security',
     'detect_data_models', 'build_architecture'
   ];
 
@@ -262,9 +261,7 @@ async function runAnalysis(analysis, owner, name, installationId, defaultBranch)
       installationId, owner, name, branch, importantFiles, filteredTree
     );
 
-    // Advanced API & Flow Analysis
-    const flowAnalyzer = new ApiFlowAnalyzer(filteredTree, githubService, installationId, owner, name, branch);
-    const apis = await flowAnalyzer.analyzeAPIs();
+    // Flow Analyzer removed as requested
 
     // Step 6: Detect services / applications
     await updateProgress('detect_services', 5);
@@ -279,11 +276,10 @@ async function runAnalysis(analysis, owner, name, installationId, defaultBranch)
 
     // Step 8: Analyze security
     await updateProgress('analyze_security', 7);
-    const security = analyzeSecurity(dependencies, filteredTree, apis);
+    const security = analyzeSecurity(dependencies, filteredTree, []);
 
-    // Step 9: Detect flows
-    await updateProgress('detect_flows', 8);
-    const flows = await flowAnalyzer.buildFlows(apis, databases, externalServices);
+    // Step 9: Detect flows (removed)
+    const flows = [];
 
     // Step 10: Detect data models
     await updateProgress('detect_data_models', 9);
@@ -316,7 +312,6 @@ async function runAnalysis(analysis, owner, name, installationId, defaultBranch)
       flows,
       dataModels,
       diagnostics: {
-        flowDiagnostics: flowAnalyzer.diagnostics,
         dataAnalysis: dataDiagnostics
       }
     };
@@ -955,209 +950,6 @@ function analyzeSecurity(dependencies, filteredTree, apis) {
   return security;
 }
 
-/**
- * FlowAnalyzer — infer application flows from routes + controllers + services
- */
-function detectFlows(apis, modules, applications, databases, externalServices, filteredTree) {
-  const flows = [];
-
-  // Group APIs by domain
-  const domainMap = {};
-  for (const api of apis) {
-    const domain = inferDomain(api.path, api.file);
-    if (!domainMap[domain]) domainMap[domain] = [];
-    domainMap[domain].push(api);
-  }
-
-  for (const [domain, domainApis] of Object.entries(domainMap)) {
-    // Generate flows for significant API groups
-    for (const api of domainApis) {
-      if (api.method === 'USE') continue; // Skip middleware registrations
-
-      const flowName = generateFlowName(api.method, api.path, domain);
-      const steps = [];
-
-      // Step 1: Client
-      steps.push({
-        id: `${domain}-client`,
-        type: 'client',
-        name: 'Browser / Client',
-        file: null,
-        detail: `${api.method} ${api.path}`,
-        evidence: []
-      });
-
-      // Step 2: Route
-      steps.push({
-        id: `${domain}-route-${api.method}-${api.path}`,
-        type: 'route',
-        name: `${api.method} ${api.path}`,
-        file: api.file,
-        detail: `Route handler in ${api.file}`,
-        evidence: api.evidence || []
-      });
-
-      // Step 3: Middleware (if auth)
-      if (api.authentication) {
-        steps.push({
-          id: `${domain}-middleware`,
-          type: 'middleware',
-          name: `Auth Middleware (${api.authentication})`,
-          file: null,
-          detail: `Authentication check: ${api.authentication}`,
-          evidence: []
-        });
-      }
-
-      // Step 4: Controller (look for matching controller file)
-      const controllerFile = findRelatedFile(filteredTree, domain, 'CONTROLLER');
-      if (controllerFile) {
-        steps.push({
-          id: `${domain}-controller`,
-          type: 'controller',
-          name: `${capitalize(domain)} Controller`,
-          file: controllerFile.path,
-          detail: `Business logic handler`,
-          evidence: [controllerFile.path]
-        });
-      }
-
-      // Step 5: Service (look for matching service file)
-      const serviceFile = findRelatedFile(filteredTree, domain, 'SERVICE');
-      if (serviceFile) {
-        steps.push({
-          id: `${domain}-service`,
-          type: 'service',
-          name: `${capitalize(domain)} Service`,
-          file: serviceFile.path,
-          detail: `Core business logic`,
-          evidence: [serviceFile.path]
-        });
-      }
-
-      // Step 6: Database (if detected)
-      if (databases.length > 0) {
-        steps.push({
-          id: `${domain}-database`,
-          type: 'database',
-          name: databases[0].name,
-          file: null,
-          detail: `Data persistence via ${databases[0].orm || databases[0].type}`,
-          evidence: databases[0].evidence || []
-        });
-      }
-
-      // Step 7: Response
-      steps.push({
-        id: `${domain}-response`,
-        type: 'response',
-        name: 'Response',
-        file: null,
-        detail: `JSON response to client`,
-        evidence: []
-      });
-
-      flows.push({
-        id: `flow-${domain}-${api.method}-${api.path.replace(/[^a-zA-Z0-9]/g, '-')}`,
-        name: flowName,
-        domain,
-        steps,
-        evidence: api.evidence || [],
-        confidence: controllerFile && serviceFile ? 0.9 : 0.6
-      });
-    }
-  }
-
-  // Deduplicate and keep only the most representative flows per domain
-  const deduped = deduplicateFlows(flows);
-  return deduped;
-}
-
-function inferDomain(path, file) {
-  const combined = `${path} ${file || ''}`.toLowerCase();
-  
-  if (combined.includes('auth') || combined.includes('login') || combined.includes('signup') || combined.includes('register')) return 'auth';
-  if (combined.includes('project')) return 'projects';
-  if (combined.includes('team')) return 'teams';
-  if (combined.includes('user') || combined.includes('profile')) return 'users';
-  if (combined.includes('message') || combined.includes('chat') || combined.includes('conversation')) return 'messaging';
-  if (combined.includes('issue') || combined.includes('ticket') || combined.includes('bug')) return 'issues';
-  if (combined.includes('comment')) return 'comments';
-  if (combined.includes('notification')) return 'notifications';
-  if (combined.includes('environment') || combined.includes('deploy')) return 'environments';
-  if (combined.includes('github') || combined.includes('repo')) return 'github';
-  if (combined.includes('file') || combined.includes('upload') || combined.includes('attachment')) return 'files';
-  if (combined.includes('payment') || combined.includes('billing') || combined.includes('subscription')) return 'payments';
-  if (combined.includes('analytics') || combined.includes('stat')) return 'analytics';
-  if (combined.includes('setting') || combined.includes('config') || combined.includes('preference')) return 'settings';
-  if (combined.includes('note')) return 'notes';
-  if (combined.includes('goal')) return 'goals';
-  if (combined.includes('schedule')) return 'schedules';
-  if (combined.includes('secret') || combined.includes('vault')) return 'secrets';
-  if (combined.includes('contract') || combined.includes('verification')) return 'verification';
-  if (combined.includes('explore') || combined.includes('discover')) return 'explore';
-  return 'general';
-}
-
-function generateFlowName(method, path, domain) {
-  const pathParts = path.split('/').filter(Boolean);
-  const hasId = pathParts.some(p => p.startsWith(':') || p.startsWith('{'));
-  
-  const domainLabel = capitalize(domain);
-  
-  switch (method) {
-    case 'GET':
-      return hasId ? `Get ${domainLabel} Details` : `List ${domainLabel}`;
-    case 'POST':
-      if (path.includes('login')) return 'User Login';
-      if (path.includes('signup') || path.includes('register')) return 'User Registration';
-      if (path.includes('logout')) return 'User Logout';
-      return `Create ${domainLabel}`;
-    case 'PUT':
-    case 'PATCH':
-      return `Update ${domainLabel}`;
-    case 'DELETE':
-      return `Delete ${domainLabel}`;
-    default:
-      return `${method} ${domainLabel}`;
-  }
-}
-
-function findRelatedFile(filteredTree, domain, role) {
-  const candidates = filteredTree.filter(f =>
-    f.type === 'file' &&
-    f.category === 'source' &&
-    f.semanticRole === role
-  );
-  
-  // Try exact match first
-  const exact = candidates.find(f => f.path.toLowerCase().includes(domain.replace(/s$/, '')));
-  if (exact) return exact;
-  
-  // Try partial match
-  const partial = candidates.find(f => {
-    const fileName = f.path.split('/').pop().toLowerCase();
-    return fileName.includes(domain.replace(/s$/, ''));
-  });
-  return partial || null;
-}
-
-function deduplicateFlows(flows) {
-  // Keep one representative flow per (domain, method) combination
-  const seen = new Map();
-  const result = [];
-  
-  for (const flow of flows) {
-    const key = `${flow.domain}-${flow.name}`;
-    if (!seen.has(key)) {
-      seen.set(key, true);
-      result.push(flow);
-    }
-  }
-  
-  // Cap at 30 flows to avoid bloat
-  return result.slice(0, 30);
-}
 
 /**
  * DataModelAnalyzer — detect schemas/models from source
@@ -1284,6 +1076,5 @@ module.exports = {
   detectInfrastructure,
   buildRelationships,
   analyzeSecurity,
-  detectFlows,
   buildOverview
 };

@@ -174,34 +174,7 @@ const ArchitectureAnalysisSchema = new Schema({
       evidence: [String]
     },
 
-    // ── Application flows ──
-    flows: [{
-      id: String,
-      name: String,                   // e.g. "Login", "Create Project"
-      category: String,               // e.g. "auth", "projects" (replaces domain)
-      type: { type: String, enum: ['http', 'websocket', 'background_job', 'event', 'scheduled', 'frontend', 'other'], default: 'http' },
-      http: {
-        method: String,
-        path: String,
-        framework: String,
-        authentication: String
-      },
-      status: { type: String, enum: ['complete', 'partial', 'unresolved'], default: 'partial' },
-      steps: [{
-        id: String,
-        type: { type: String, enum: ['client', 'route', 'middleware', 'controller', 'service', 'database', 'external', 'response'] },
-        name: String,
-        file: String,
-        detail: String,              // e.g. "POST /api/auth/login"
-        lineStart: Number,
-        lineEnd: Number,
-        symbol: String,
-        relationship: String,
-        evidence: [String]
-      }],
-      evidence: [String],
-      confidence: { type: Number, default: 0.5 }
-    }],
+
 
     // ── Data models / schemas ──
     dataModels: [{
@@ -221,8 +194,6 @@ const ArchitectureAnalysisSchema = new Schema({
 
     // ── Diagnostics ──
     diagnostics: {
-      apiAnalysis: mongoose.Schema.Types.Mixed,
-      flowAnalysis: mongoose.Schema.Types.Mixed,
       dataAnalysis: mongoose.Schema.Types.Mixed
     }
   }

@@ -3,6 +3,8 @@ import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import { Loader2, Server, Database, Code, Shield, Network, RefreshCw, AlertCircle, LayoutDashboard, Play, Globe, Box, ServerCrash, Table } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useSelector, useDispatch } from 'react-redux';
+import { setProjectArchitecture } from '../../../utils/projectSlice';
 
 // Existing views
 import ArchitectureGraph from './ArchitectureGraph';
@@ -13,7 +15,6 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 
 // New views
 import ArchitectureOverview from './ArchitectureOverview';
-import FlowExplorer from './FlowExplorer';
 import CodebaseView from './CodebaseView';
 import DataArchitecture from './DataArchitecture';
 
@@ -26,10 +27,33 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
   const [activeView, setActiveView] = useState('overview'); // overview, graph, flows, apis, services, data, files, dependencies, languages, infra, security
   const [loadingTime, setLoadingTime] = useState(0);
 
-  const fetchArchitecture = async () => {
+  const dispatch = useDispatch();
+  const cachedArchitecture = useSelector(store => store.projects?.architectureByProject?.[projectId]);
+
+  const fetchArchitecture = async (forceCache = false) => {
+    // If not polling/forcing, and we have cache, use it
+    if (!forceCache && cachedArchitecture?.isFetched && status !== 'queued' && status !== 'running' && cachedArchitecture.data.status !== 'queued' && cachedArchitecture.data.status !== 'running') {
+      const data = cachedArchitecture.data;
+      setStatus(data.status);
+      if (data.status === 'completed') {
+        setArchitecture(data.architecture);
+        setMeta({
+          analyzedAt: data.analyzedAt,
+          commitSha: data.commitSha
+        });
+      }
+      setProgress(data.progress);
+      setError(data.error);
+      return;
+    }
+
     try {
       const res = await axios.get(`${BASE_URL}/teams/${teamId}/projects/${projectId}/architecture`, { withCredentials: true });
       const data = res.data;
+      
+      // Save to Redux cache
+      dispatch(setProjectArchitecture({ projectId, data }));
+
       setStatus(data.status);
       
       if (data.status === 'completed') {
@@ -57,7 +81,7 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
     let interval;
     if (status === 'queued' || status === 'running') {
       interval = setInterval(() => {
-        fetchArchitecture();
+        fetchArchitecture(true); // force bypass cache during polling
       }, 3000);
     }
     return () => clearInterval(interval);
@@ -87,8 +111,10 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
     setStatus('loading');
     try {
       const res = await axios.post(`${BASE_URL}/teams/${teamId}/projects/${projectId}/architecture/analyze${force ? '?force=true' : ''}`, {}, { withCredentials: true });
-      setStatus(res.data.status);
-      setProgress(res.data.progress);
+      const data = res.data;
+      dispatch(setProjectArchitecture({ projectId, data }));
+      setStatus(data.status);
+      setProgress(data.progress);
     } catch (err) {
       setError(err.response?.data?.error || "Failed to start analysis");
       setStatus('error');
@@ -187,7 +213,6 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
   const TABS = [
     { id: 'overview', icon: LayoutDashboard, label: 'Overview' },
     { id: 'graph', icon: Network, label: 'Graph' },
-    { id: 'flows', icon: Play, label: 'Flows' },
     { id: 'codebase', icon: Box, label: 'Codebase' },
     { id: 'data', icon: Table, label: 'Data' },
     { id: 'dependencies', icon: Database, label: 'Dependencies' }
@@ -250,9 +275,8 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
       {/* Content Area */}
       <div className="flex-1 bg-theme-bg-primary rounded-2xl border border-theme-border-primary/10 overflow-hidden relative min-h-[600px]">
         <ErrorBoundary>
-          {activeView === 'overview' && <ArchitectureOverview architecture={architecture} repositoryMeta={repository} onStartTour={() => setActiveView('flows')} />}
+          {activeView === 'overview' && <ArchitectureOverview architecture={architecture} repositoryMeta={repository} onStartTour={() => setActiveView('codebase')} />}
           {activeView === 'graph' && <ArchitectureGraph architecture={architecture} />}
-          {activeView === 'flows' && <FlowExplorer flows={architecture?.flows} />}
           {activeView === 'codebase' && <CodebaseView architecture={architecture} repository={repository} />}
           {activeView === 'data' && <DataArchitecture dataModels={architecture?.dataModels} databases={architecture?.databases} />}
           {activeView === 'dependencies' && <DependenciesView 

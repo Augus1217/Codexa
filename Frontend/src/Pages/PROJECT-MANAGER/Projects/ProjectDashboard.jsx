@@ -55,7 +55,7 @@ import {
 import BASE_URL from '../../auth/baseURL';
 import CommitDiffDrawer from '../../../components/Issues/Evidence/CommitDiffDrawer';
 import { getVanityIssueUrl } from '../../../utils/vanityUrls';
-import { setProjectIssues } from '../../../utils/projectSlice';
+import { setProjectIssues, setProjectDashboard } from '../../../utils/projectSlice';
 
 // Helper to format dates to MMM DD
 const formatDate = (dateString) => {
@@ -94,6 +94,8 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
     const [selectedCommit, setSelectedCommit] = useState(null);
     const [searchQuery, setSearchQuery] = useState('');
     const [isSearching, setIsSearching] = useState(false);
+
+    const cachedDashboard = useSelector(store => store.projects?.dashboardByProject?.[projectId]);
 
     const currentApiPage = Math.ceil(page / 3) || 1;
     const startIndex = ((page - 1) % 3) * 10;
@@ -137,6 +139,20 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             return;
         }
 
+        const isDefaultQuery = currentApiPage === 1 && !searchQuery.trim();
+
+        // If it's the default query and we have it in cache, use it immediately
+        if (isDefaultQuery && cachedDashboard?.isFetched) {
+            setCommits(cachedDashboard.data.commits || []);
+            setPagination(cachedDashboard.data.pagination || { hasNextPage: false, hasPreviousPage: false, total: 0 });
+            if (cachedDashboard.data.repoMeta) {
+                setRepoMeta(cachedDashboard.data.repoMeta);
+            }
+            setLoadedApiPage(1);
+            setLoading(false);
+            return;
+        }
+
         const fetchCommits = async () => {
             setLoading(true);
             setError(null);
@@ -155,12 +171,23 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                 });
 
                 if (res.data.success) {
-                    setCommits(res.data.data.commits || []);
-                    setPagination(res.data.data.pagination || { hasNextPage: false, hasPreviousPage: false, total: 0 });
-                    if (res.data.data.repoMeta) {
-                        setRepoMeta(res.data.data.repoMeta);
+                    const responseData = {
+                        commits: res.data.data.commits || [],
+                        pagination: res.data.data.pagination || { hasNextPage: false, hasPreviousPage: false, total: 0 },
+                        repoMeta: res.data.data.repoMeta
+                    };
+
+                    setCommits(responseData.commits);
+                    setPagination(responseData.pagination);
+                    if (responseData.repoMeta) {
+                        setRepoMeta(responseData.repoMeta);
                     }
                     setLoadedApiPage(currentApiPage);
+
+                    // Only cache the default initial view
+                    if (isDefaultQuery) {
+                        dispatch(setProjectDashboard({ projectId, data: responseData }));
+                    }
                 }
             } catch (err) {
                 console.error("Failed to load commits:", err);
@@ -176,7 +203,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
         }, isSearching ? 500 : 0);
 
         return () => clearTimeout(debounceTimer);
-    }, [projectId, repository, currentApiPage, searchQuery]);
+    }, [projectId, repository, currentApiPage, searchQuery, cachedDashboard?.isFetched, dispatch]);
 
     const handleSearch = (e) => {
         setSearchQuery(e.target.value);

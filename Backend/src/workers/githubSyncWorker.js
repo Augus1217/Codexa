@@ -35,8 +35,8 @@ async function syncRepositoryData(projectId, repositoryId) {
 
     // 3. Fetch recent commits (on default branch)
     console.log(`Fetching commits for ${owner}/${name}...`);
-    const commits = await githubService.getInstallationCommits(installationId, owner, name, repository.defaultBranch, 30);
-    for (const c of commits) {
+    const { commits } = await githubService.getInstallationCommits(installationId, owner, name, repository.defaultBranch, 30);
+    for (const c of (commits || [])) {
       await Commit.findOneAndUpdate(
         { repositoryId: repository._id, sha: c.sha },
         {
@@ -51,7 +51,7 @@ async function syncRepositoryData(projectId, repositoryId) {
         { upsert: true }
       );
     }
-    console.log(`Synced ${commits.length} commits.`);
+    console.log(`Synced ${(commits || []).length} commits.`);
 
     // 4. Fetch pull requests (open & closed)
     console.log(`Fetching pull requests for ${owner}/${name}...`);
@@ -106,6 +106,13 @@ async function syncRepositoryData(projectId, repositoryId) {
     repository.lastSyncError = null;
     await repository.save();
     console.log(`Sync completed successfully for Project ${projectId}`);
+
+    // Trigger post-sync pipeline
+    const EventOutbox = require("../models/eventOutbox");
+    await EventOutbox.create({
+      type: 'POST_REPO_SYNC_PIPELINE',
+      payload: { projectId, repositoryId: repository._id }
+    });
 
   } catch (error) {
     console.error(`Repository sync failed for Project ${projectId}:`, error);

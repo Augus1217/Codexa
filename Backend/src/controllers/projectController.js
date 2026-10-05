@@ -935,7 +935,7 @@ async function getPublicProjectCommits(req, res) {
     const pageSize = parseInt(limit) || 30;
     const pageNum = parseInt(page) || 1;
 
-    const fetchedCommits = await getInstallationCommits(
+    const { commits: fetchedCommits } = await getInstallationCommits(
       project.githubInstallationId || repository?.installationId || 99999,
       owner,
       name,
@@ -985,6 +985,31 @@ async function getPublicProjectCommits(req, res) {
   }
 }
 
+const getProjectSyncStatus = async (req, res) => {
+    try {
+        const { projectId } = req.params;
+        const { projectTasksQueue } = require('../workers/projectTasksWorker');
+        
+        // Get all active and waiting jobs
+        const activeJobs = await projectTasksQueue.getJobs(['active', 'waiting', 'delayed']);
+        
+        // Find if there's any job for this project
+        const syncJob = activeJobs.find(j => j.name === 'post-sync-pipeline' && j.data.projectId === projectId);
+        
+        if (syncJob) {
+            return res.json({ 
+                isSyncing: true, 
+                progress: syncJob.progress || { percentage: 0, message: 'Queued' } 
+            });
+        }
+        
+        return res.json({ isSyncing: false });
+    } catch(err) {
+        console.error("Failed to fetch sync status", err);
+        return res.status(500).json({ error: err.message });
+    }
+};
+
 module.exports = {
   uploadProjectBanner,
   fetchGithubBanner,
@@ -1004,5 +1029,6 @@ module.exports = {
   regeneratePublicSlug,
   getPublicProjectDetails,
   getPublicProjectIssues,
-  getPublicProjectCommits
+  getPublicProjectCommits,
+  getProjectSyncStatus
 };

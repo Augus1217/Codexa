@@ -83,4 +83,35 @@ router.get('/:projectId/architecture/files', getArchitectureFiles);
 router.get('/:projectId/architecture/dependencies', getArchitectureDependencies);
 router.get('/:projectId/architecture/languages', getArchitectureLanguages);
 
+// Documentation endpoints
+const {
+  getNodes,
+  createFolder,
+  createDocument,
+  updateNode,
+  deleteNode,
+  getDocumentRevisions,
+  exportPdf
+} = require('../controllers/documentationController');
+
+router.get('/:projectId/docs', getNodes);
+router.post('/:projectId/docs/folders', requireTeamLeader, createFolder);
+router.post('/:projectId/docs/documents', requireTeamLeader, createDocument);
+router.patch('/:projectId/docs/:id', requireTeamLeader, updateNode);
+router.delete('/:projectId/docs/:id', requireTeamLeader, deleteNode);
+router.get('/:projectId/docs/:id/revisions', getDocumentRevisions);
+router.get('/:projectId/docs/:id/export', exportPdf);
+
+// Documentation Suggestion endpoints
+const {
+  getSuggestions,
+  actionSuggestion
+} = require('../controllers/documentationSuggestionController');
+
+const { getProjectSyncStatus } = require('../controllers/projectController');
+
+router.get('/:projectId/docs/suggestions', getSuggestions);
+router.post('/:projectId/docs/suggestions/:suggestionId/action', requireTeamLeader, actionSuggestion);
+router.get('/:projectId/sync-status', getProjectSyncStatus);
+
 module.exports = router;

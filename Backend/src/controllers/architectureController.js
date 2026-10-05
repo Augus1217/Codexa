@@ -193,20 +193,13 @@ exports.startAnalysis = async (req, res) => {
       }
     });
 
-    // Run analysis asynchronously (non-blocking)
-    setImmediate(async () => {
-      try {
-        analysis.status = 'running';
-        await analysis.save();
-        await architectureService.runAnalysis(analysis, owner, name, installationId, defaultBranch);
-      } catch (err) {
-        console.error(`Architecture analysis worker error for project ${projectId}:`, err);
-        // Force update bypassing save validation in case model has strictly structured validation
-        await require('../models/architectureAnalysis').updateOne(
-          { _id: analysis._id },
-          { $set: { status: 'failed', error: err.message || 'Unknown error occurred during analysis.' } }
-        );
-      }
+    const { projectTasksQueue } = require('../workers/projectTasksWorker');
+    await projectTasksQueue.add('architecture-analysis', {
+      analysisId: analysis._id,
+      owner,
+      name,
+      installationId,
+      defaultBranch
     });
 
     return res.status(202).json({

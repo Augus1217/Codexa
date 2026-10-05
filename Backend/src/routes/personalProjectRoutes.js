@@ -46,4 +46,34 @@ router.post('/:projectId/banner/github', userAuth, fetchGithubBanner);
 router.delete('/:projectId/banner', userAuth, removeProjectBanner);
 router.post('/:projectId/regenerate-slug', userAuth, regeneratePublicSlug);
 
+// Documentation endpoints
+const {
+  getNodes,
+  createFolder,
+  createDocument,
+  updateNode,
+  deleteNode,
+  getDocumentRevisions,
+  exportPdf
+} = require('../controllers/documentationController');
+
+router.get('/:projectId/docs', userAuth, getNodes);
+router.post('/:projectId/docs/folders', userAuth, createFolder);
+router.post('/:projectId/docs/documents', userAuth, createDocument);
+router.patch('/:projectId/docs/:id', userAuth, updateNode);
+router.delete('/:projectId/docs/:id', userAuth, deleteNode);
+router.get('/:projectId/docs/:id/revisions', userAuth, getDocumentRevisions);
+router.get('/:projectId/docs/:id/export', userAuth, exportPdf);
+
+const {
+  getSuggestions,
+  actionSuggestion
+} = require('../controllers/documentationSuggestionController');
+
+const { getProjectSyncStatus } = require('../controllers/projectController');
+
+router.get('/:projectId/docs/suggestions', userAuth, getSuggestions);
+router.post('/:projectId/docs/suggestions/:suggestionId/action', userAuth, actionSuggestion);
+router.get('/:projectId/sync-status', userAuth, getProjectSyncStatus);
+
 module.exports = router;

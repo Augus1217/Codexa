@@ -12,6 +12,7 @@ import ProjectDashboard from './ProjectDashboard';
 import ProjectNotificationsPage from './Notifications/ProjectNotificationsPage';
 import ProjectEnvironmentsPage from './Environments/ProjectEnvironmentsPage';
 import ProjectEnvironmentSettings from './ProjectEnvironmentSettings';
+import ProjectDocumentationPage from './Documentation/ProjectDocumentationPage';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { MessageCircle, Users } from 'lucide-react';
 import { getVanityTeamUrl } from '../../../utils/vanityUrls';
@@ -551,6 +552,33 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
         );
     }
 
+    if (activeTab === 'documentation') {
+        return (
+            <div className="flex flex-col h-[calc(100vh-40px)] -mx-2 sm:-mx-6 -my-2 sm:-my-6 bg-theme-bg-primary rounded-xl overflow-hidden shadow-2xl border border-theme-border-primary/10">
+                <div className="shrink-0 px-6 py-4 border-b border-theme-border-primary/10 flex items-center justify-between bg-theme-bg-secondary/50">
+                    <button 
+                        onClick={() => setActiveTab('dashboard')} 
+                        className="text-theme-text-muted hover:text-theme-text-primary flex items-center gap-2 text-sm font-bold transition-colors bg-theme-bg-primary px-3 py-1.5 rounded-lg border border-white/[0.05]"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m15 18l-6-6l6-6" /></svg>
+                        Back to Project Dashboard
+                    </button>
+                    <div className="flex items-center gap-3">
+                        <span className="text-sm font-black text-theme-text-primary">{project?.title}</span>
+                        <span className="text-xs font-bold text-theme-text-muted bg-theme-bg-primary border border-white/[0.05] px-2 py-1 rounded-md">Documentation</span>
+                    </div>
+                </div>
+                <div className="flex-1 overflow-hidden relative bg-theme-bg-primary">
+                    <ProjectDocumentationPage 
+                        teamId={teamId}
+                        projectId={projectId}
+                        myRole={myRole}
+                    />
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className="space-y-6  ">
             <button onClick={onBack} className="text-theme-text-muted hover:text-theme-text-primary flex items-center gap-2 text-sm font-semibold transition-colors">
@@ -708,15 +736,6 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     )}
                 </button>
                 <button
-                    onClick={() => setActiveTab('architecture')}
-                    className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'architecture' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
-                >
-                    Architecture
-                    {activeTab === 'architecture' && (
-                        <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
-                    )}
-                </button>
-                <button
                     onClick={() => setActiveTab('notifications')}
                     className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'notifications' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                 >
@@ -740,6 +759,24 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                 >
                     Settings
                     {activeTab === 'settings' && (
+                        <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
+                    )}
+                </button>
+                <button
+                    onClick={() => setActiveTab('architecture')}
+                    className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'architecture' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
+                >
+                    Architecture
+                    {activeTab === 'architecture' && (
+                        <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
+                    )}
+                </button>
+                <button
+                    onClick={() => setActiveTab('documentation')}
+                    className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'documentation' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
+                >
+                    Documentation
+                    {activeTab === 'documentation' && (
                         <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
                     )}
                 </button>

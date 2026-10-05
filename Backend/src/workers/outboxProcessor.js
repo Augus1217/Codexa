@@ -58,6 +58,14 @@ async function processOutbox() {
                     event.processedAt = new Date();
                     await event.save();
                     continue;
+                } else if (event.type === 'POST_REPO_SYNC_PIPELINE') {
+                    const { projectId, repositoryId } = event.payload;
+                    const { projectTasksQueue } = require('./projectTasksWorker');
+                    await projectTasksQueue.add('post-sync-pipeline', { projectId, repositoryId });
+                    event.status = 'processed';
+                    event.processedAt = new Date();
+                    await event.save();
+                    continue;
                 } else if (event.type === 'VERIFICATION_CONTRACT_GENERATE') {
                     const { issueId } = event.payload;
                     const { generateContractForIssue } = require('../services/contractGenerationService');

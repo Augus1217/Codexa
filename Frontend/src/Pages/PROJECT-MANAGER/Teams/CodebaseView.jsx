@@ -9,7 +9,6 @@ const CodebaseView = ({ architecture, repository }) => {
 
   const modules = architecture?.modules || [];
   const files = architecture?.files || [];
-  const apis = (architecture?.flows || []).filter(f => f.type === 'http');
   const dataModels = architecture?.dataModels || [];
 
   // Filter modules
@@ -38,9 +37,7 @@ const CodebaseView = ({ architecture, repository }) => {
       (selectedModule.path && f.path.startsWith(selectedModule.path + '/'))
     );
     
-    // Connect APIs to module by checking if any step file is in modFiles
-    const modApis = apis.filter(flow => flow.steps?.some(step => modFiles.some(f => f.path === step.file)));
-    
+
     // Connect Data Models to module
     const modModels = dataModels.filter(model => modFiles.some(f => f.path === model.file));
 
@@ -55,11 +52,10 @@ const CodebaseView = ({ architecture, repository }) => {
 
     return {
       files: modFiles,
-      apis: modApis,
       models: modModels,
       filesByDir
     };
-  }, [selectedModule, files, apis, dataModels]);
+  }, [selectedModule, files, dataModels]);
 
   const openGitHubFile = (filePath) => {
     if (!repository?.owner || !repository?.name) return;
@@ -221,13 +217,7 @@ const CodebaseView = ({ architecture, repository }) => {
                           <div className="text-[10px] text-theme-text-muted uppercase font-bold">Source Files</div>
                         </div>
                       </div>
-                      <div className="bg-theme-bg-secondary border border-white/[0.05] rounded-xl p-4 flex-1 flex items-center gap-3">
-                        <div className="bg-theme-bg-primary p-2 rounded-lg"><Globe className="w-5 h-5 text-purple-400" /></div>
-                        <div>
-                          <div className="text-xl font-black text-theme-text-primary">{moduleData.apis.length}</div>
-                          <div className="text-[10px] text-theme-text-muted uppercase font-bold">APIs</div>
-                        </div>
-                      </div>
+
                       <div className="bg-theme-bg-secondary border border-white/[0.05] rounded-xl p-4 flex-1 flex items-center gap-3">
                         <div className="bg-theme-bg-primary p-2 rounded-lg"><Database className="w-5 h-5 text-emerald-400" /></div>
                         <div>
@@ -238,37 +228,6 @@ const CodebaseView = ({ architecture, repository }) => {
                     </div>
                   </div>
 
-                  {/* Connected APIs */}
-                  {moduleData.apis.length > 0 && (
-                    <div className="mb-8">
-                      <h3 className="text-sm font-bold text-theme-text-primary mb-4 flex items-center gap-2">
-                        <Globe className="w-4 h-4 text-theme-text-muted" /> APIs
-                      </h3>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        {moduleData.apis.map((api, idx) => {
-                          const method = api.http?.method || 'GET';
-                          const path = api.http?.path || api.name;
-                          // Find the file that matches this module, or take the first evidence file
-                          const displayFile = api.steps?.find(s => s.type === 'route' || s.type === 'controller')?.file || api.evidence?.[0] || 'Unknown source';
-                          
-                          return (
-                            <div key={idx} className="flex flex-col bg-theme-bg-secondary border border-white/[0.05] rounded-xl p-3">
-                              <div className="flex items-center gap-2 mb-2">
-                                <span className={`text-[10px] font-black px-2 py-0.5 rounded ${
-                                  method === 'GET' ? 'bg-blue-500/20 text-blue-400' :
-                                  method === 'POST' ? 'bg-emerald-500/20 text-emerald-400' :
-                                  method === 'DELETE' ? 'bg-red-500/20 text-red-400' :
-                                  'bg-amber-500/20 text-amber-400'
-                                }`}>{method}</span>
-                                <span className="text-xs font-mono text-theme-text-primary truncate">{path}</span>
-                              </div>
-                              <span className="text-[10px] text-theme-text-muted font-mono truncate">{displayFile.split('/').pop()}</span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
 
                   {/* Connected Models */}
                   {moduleData.models.length > 0 && (

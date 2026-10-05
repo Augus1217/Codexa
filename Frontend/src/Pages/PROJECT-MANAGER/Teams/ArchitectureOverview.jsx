@@ -129,20 +129,7 @@ const ArchitectureOverview = ({ architecture, repositoryMeta, onStartTour }) => 
         </div>
       )}
 
-      {/* Start Tour CTA */}
-      {onStartTour && (
-        <div className="p-5 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-xl border border-blue-500/20">
-          <h3 className="text-sm font-bold text-theme-text-primary mb-1">New to this project?</h3>
-          <p className="text-xs text-theme-text-muted mb-4">Follow a guided walkthrough of the architecture to understand how this application works.</p>
-          <button
-            onClick={onStartTour}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white text-sm font-bold rounded-lg hover:bg-blue-400 transition-colors"
-          >
-            <Sparkles className="w-4 h-4" />
-            Start Guided Tour
-          </button>
-        </div>
-      )}
+
     </div>
   );
 };
