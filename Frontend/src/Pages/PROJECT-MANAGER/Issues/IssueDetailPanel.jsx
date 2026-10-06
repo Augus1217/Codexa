@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { setIssueDetail } from '../../../utils/projectSlice';
 import { useNavigate } from 'react-router-dom';
 import AssignmentBadge from './AssignmentBadge';
 import AssignIssueDropdown from './AssignIssueDropdown';
@@ -74,8 +75,10 @@ const getDeadlineSlang = (deadline, status) => {
 const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
     const navigate = useNavigate();
     const user = useSelector(store => store.user?.user?.DATA || store.user);
-    const [issue, setIssue] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const dispatch = useDispatch();
+    const cachedIssueDetail = useSelector(store => store.projects?.issueDetails?.[issueId]);
+    const [issue, setIssue] = useState(cachedIssueDetail?.issue || null);
+    const [loading, setLoading] = useState(!cachedIssueDetail?.isFetched);
     const [error, setError] = useState(null);
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
     const [deleting, setDeleting] = useState(false);
@@ -155,21 +158,35 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
     const [saving, setSaving] = useState(false);
 
     useEffect(() => {
-        fetchIssue();
-    }, [issueId]);
+        if (cachedIssueDetail?.isFetched) {
+            setIssue(cachedIssueDetail.issue);
+            setHasActiveContract(cachedIssueDetail.hasActiveContract || false);
+            setEditData({
+                title: cachedIssueDetail.issue.title,
+                description: cachedIssueDetail.issue.description,
+                status: cachedIssueDetail.issue.status,
+                priority: cachedIssueDetail.issue.priority,
+                deadline: cachedIssueDetail.issue.deadline ? new Date(cachedIssueDetail.issue.deadline).toISOString().split('T')[0] : ''
+            });
+            setLoading(false);
+        } else {
+            fetchIssue();
+        }
+    }, [issueId, cachedIssueDetail?.isFetched]);
 
     const fetchIssue = async () => {
         try {
+            if (!cachedIssueDetail?.isFetched) setLoading(true);
             const res = await axios.get(`${BASE_URL}/teams/${teamId}/issues/${issueId}`, { withCredentials: true });
-            setIssue(res.data.issue);
-            setHasActiveContract(res.data.hasActiveContract || false);
-            setEditData({
-                title: res.data.issue.title,
-                description: res.data.issue.description,
-                status: res.data.issue.status,
-                priority: res.data.issue.priority,
-                deadline: res.data.issue.deadline ? new Date(res.data.issue.deadline).toISOString().split('T')[0] : ''
-            });
+            
+            // Dispatch to Redux to cache it
+            dispatch(setIssueDetail({
+                issueId,
+                issue: res.data.issue,
+                hasActiveContract: res.data.hasActiveContract || false
+            }));
+            
+            // Local state will be updated via the useEffect watching cachedIssueDetail
         } catch (err) {
             setError(err.response?.data?.error || "Failed to load issue");
         } finally {
@@ -235,7 +252,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
         }
     };
 
-    if (loading) return <div className="text-theme-text-disabled animate-pulse">Loading issue details...</div>;
+    if (loading || !issue) return <div className="text-theme-text-disabled animate-pulse">Loading issue details...</div>;
     if (error) return <div className="text-red-400">{error}</div>;
 
     const getTypeIcon = (type) => {

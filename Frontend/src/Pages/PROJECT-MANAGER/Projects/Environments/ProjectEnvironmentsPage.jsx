@@ -170,7 +170,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
 
     // Zero State: No Environments
     return (
-        <div className="flex flex-col items-center justify-center py-32 px-4 bg-[#0e0e0e] min-h-screen relative overflow-hidden text-center rounded-3xl">
+        <div className="flex flex-col flex-1 h-full items-center justify-center py-32 px-4 bg-[#0e0e0e] relative overflow-hidden text-center rounded-3xl">
             <Server className="w-20 h-20 text-zinc-700 mb-6 drop-shadow-xl" />
             <h3 className="text-2xl font-bold text-theme-text-primary mb-3">No Environments Yet</h3>
             <p className="text-theme-text-muted max-w-sm mb-8">

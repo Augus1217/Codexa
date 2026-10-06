@@ -183,9 +183,12 @@ const App = () => {
               <Route path="projects" element={<Projects />} />
               {/* Fallback for legacy links */}
               <Route path="projects/:username/:projectId" element={<Projects />} />
+              <Route path="projects/:username/:projectId/:tab" element={<Projects />} />
               {/* Vanity Project Routes */}
               <Route path="projects/:teamName/:projectName/:projectId" element={<Projects />} />
               <Route path="projects/:projectName/:projectId" element={<Projects />} />
+              <Route path="projects/:teamName/:projectName/:projectId/:tab" element={<Projects />} />
+              <Route path="projects/:projectName/:projectId/:tab" element={<Projects />} />
               {/* Vanity Issue Routes */}
               <Route path="projects/:teamName/:projectName/:projectId/issue/:issueName/:issueId" element={<Projects />} />
               <Route path="projects/:projectName/:projectId/issue/:issueName/:issueId" element={<Projects />} />

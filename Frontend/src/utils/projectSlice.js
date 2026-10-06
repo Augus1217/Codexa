@@ -9,6 +9,7 @@ const initialState = {
     isAllProjectsFetched: false,
     projectDetails: {},
     issuesByProject: {},
+    issueDetails: {},
     dashboardByProject: {},
     architectureByProject: {},
     error: null
@@ -125,16 +126,32 @@ const projectSlice = createSlice({
                     state.issuesByProject[projectId].issues[idx] = issue;
                 }
             }
+            // Sync with individual issue cache if it exists
+            if (state.issueDetails[issue._id] && state.issueDetails[issue._id].isFetched) {
+                state.issueDetails[issue._id].issue = issue;
+            }
         },
         removeIssueFromProject: (state, action) => {
             const { projectId, issueId } = action.payload;
             if (state.issuesByProject[projectId]) {
                 state.issuesByProject[projectId].issues = state.issuesByProject[projectId].issues.filter(i => i._id !== issueId);
             }
+            delete state.issueDetails[issueId];
         },
         invalidateProjectIssues: (state, action) => {
             if (state.issuesByProject[action.payload]) {
                 state.issuesByProject[action.payload].isFetched = false;
+            }
+        },
+
+        // Single Issue Detail
+        setIssueDetail: (state, action) => {
+            const { issueId, issue, hasActiveContract } = action.payload;
+            state.issueDetails[issueId] = { issue, hasActiveContract, isFetched: true };
+        },
+        invalidateIssueDetail: (state, action) => {
+            if (state.issueDetails[action.payload]) {
+                state.issueDetails[action.payload].isFetched = false;
             }
         },
 
@@ -170,6 +187,7 @@ const projectSlice = createSlice({
             state.isAllProjectsFetched = false;
             state.projectDetails = {};
             state.issuesByProject = {};
+            state.issueDetails = {};
             state.dashboardByProject = {};
             state.architectureByProject = {};
             state.error = null;
@@ -199,6 +217,8 @@ export const {
     updateIssueInProject,
     removeIssueFromProject,
     invalidateProjectIssues,
+    setIssueDetail,
+    invalidateIssueDetail,
     setProjectDashboard,
     invalidateProjectDashboard,
     setProjectArchitecture,

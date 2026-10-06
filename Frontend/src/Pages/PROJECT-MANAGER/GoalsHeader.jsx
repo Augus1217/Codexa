@@ -2,11 +2,7 @@ import React from 'react'
 import { Search, X } from 'lucide-react'
 
 const GoalsHeader = ({ searchQuery, setSearchQuery, primaryFilter, setPrimaryFilter }) => {
-    const data1 = [
-        { id: 1, title: "All Goals" },
-        { id: 2, title: "My Goals" },
-        { id: 3, title: "Archived" }
-    ]
+
 
     return (
         <div className='w-full'>
@@ -15,21 +11,6 @@ const GoalsHeader = ({ searchQuery, setSearchQuery, primaryFilter, setPrimaryFil
                     <h1 className='text-3xl font-poppins font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-theme-text-primary via-theme-text-primary to-theme-text-muted tracking-tight'>
                         Goals Studio
                     </h1>
-                    <ul className='flex items-center gap-1 bg-theme-bg-primary border border-theme-border-primary/20 p-1 rounded-xl'>
-                        {data1.map((item, idx) => (
-                            <li 
-                                onClick={() => setPrimaryFilter(item.title)} 
-                                key={idx} 
-                                className={`cursor-pointer font-poppins text-xs font-medium px-4 py-1.5 rounded-lg transition-all duration-200 ${
-                                    primaryFilter === item.title 
-                                        ? "bg-theme-text-primary text-theme-bg-primary font-bold shadow-sm" 
-                                        : "text-theme-text-muted hover:text-theme-text-primary hover:bg-theme-bg-primary"
-                                }`}
-                            >
-                                {item.title}
-                            </li>
-                        ))}
-                    </ul>
                 </div>
 
                 {/* Modern search box */}

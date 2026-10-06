@@ -57,7 +57,7 @@ const TeamOnboardingPanel = ({ teamId }) => {
 
     const handleProjectSelect = (project) => {
         const enrichedProject = { ...project, teamName: team?.name };
-        navigate(getVanityProjectUrl(enrichedProject) + '?tab=architecture');
+        navigate(getVanityProjectUrl(enrichedProject) + '/architecture');
     };
 
     if (loading) {

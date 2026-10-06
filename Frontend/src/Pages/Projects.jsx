@@ -33,7 +33,14 @@ const getColorTheme = (str) => {
 const Projects = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const { projectId, issueId } = useParams();
+    const params = useParams();
+    const issueId = params.issueId;
+    // Because of route ambiguity with vanity URLs, React Router might assign the actual projectId to `tab` or `projectName`.
+    // In project vanity URLs (without issue), the projectId is the ONLY 24-character hex string.
+    // If issueId is present, the static '/issue/' segment disambiguates the route, so params.projectId is correct.
+    const projectId = issueId 
+        ? params.projectId 
+        : Object.values(params).find(val => val && /^[0-9a-fA-F]{24}$/.test(val));
     const loggedInUser = useSelector(store => store.user?.user);
     const { teams, isTeamsFetched, allProjects: cachedProjects, isAllProjectsFetched } = useSelector((store) => store.projects || { teams: [], isTeamsFetched: false, allProjects: [], isAllProjectsFetched: false });
 
@@ -253,8 +260,8 @@ const Projects = () => {
     // Render detail panel if a project is selected (No Team front-end displayed!)
     if (selectedProject) {
         return (
-            <div className="w-full min-h-screen bg-theme-bg-secondary text-theme-text-primary p-4 md:p-12 overflow-y-auto scrollbar-none font-sans">
-                <div className="">
+            <div className="flex flex-col w-full min-h-screen bg-theme-bg-secondary text-theme-text-primary p-4 md:p-12 font-sans">
+                <div className="flex-1 flex flex-col">
                     <ProjectDetailPanel
                         teamId={selectedProject.teamId}
                         projectId={selectedProject._id}

@@ -9,7 +9,7 @@ const ConnectRepositoryModal = ({ isOpen, onClose, teamId, projectId, title = "R
   const handleConnect = () => {
     onClose();
     // Navigate to project settings where they can link repo
-    navigate(`/teams/${teamId}/projects/${projectId}?tab=settings`);
+    navigate(`/app/projects/t/p/${projectId}/settings`);
   };
 
   return (

@@ -20,22 +20,29 @@ import DataArchitecture from './DataArchitecture';
 
 const ProjectArchitecture = ({ teamId, projectId, repository }) => {
   const [architecture, setArchitecture] = useState(null);
-  const [status, setStatus] = useState('loading'); // loading, not_connected, not_analyzed, queued, running, completed, failed
+  const [status, setStatus] = useState('loading'); // loading, queued, running, completed, failed, none
+  const [repoState, setRepoState] = useState({ connected: false, status: 'NOT_CONNECTED' });
+  const [generationAllowed, setGenerationAllowed] = useState(false);
+  const [isStale, setIsStale] = useState(false);
   const [progress, setProgress] = useState(null);
   const [error, setError] = useState(null);
   const [meta, setMeta] = useState(null);
-  const [activeView, setActiveView] = useState('overview'); // overview, graph, flows, apis, services, data, files, dependencies, languages, infra, security
+  const [activeView, setActiveView] = useState('overview');
   const [loadingTime, setLoadingTime] = useState(0);
+  const [showTip, setShowTip] = useState(false);
 
   const dispatch = useDispatch();
   const cachedArchitecture = useSelector(store => store.projects?.architectureByProject?.[projectId]);
 
   const fetchArchitecture = async (forceCache = false) => {
     // If not polling/forcing, and we have cache, use it
-    if (!forceCache && cachedArchitecture?.isFetched && status !== 'queued' && status !== 'running' && cachedArchitecture.data.status !== 'queued' && cachedArchitecture.data.status !== 'running') {
+    if (!forceCache && cachedArchitecture?.isFetched && status !== 'queued' && status !== 'running' && cachedArchitecture.data?.analysisStatus !== 'queued' && cachedArchitecture.data?.analysisStatus !== 'running') {
       const data = cachedArchitecture.data;
-      setStatus(data.status);
-      if (data.status === 'completed') {
+      setStatus(data.analysisStatus || 'none');
+      setRepoState(data.repository || { connected: false, status: 'NOT_CONNECTED' });
+      setGenerationAllowed(data.generationAllowed);
+      setIsStale(data.isStale);
+      if (data.analysisStatus === 'completed' && data.architecture) {
         setArchitecture(data.architecture);
         setMeta({
           analyzedAt: data.analyzedAt,
@@ -49,14 +56,17 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
 
     try {
       const res = await axios.get(`${BASE_URL}/teams/${teamId}/projects/${projectId}/architecture`, { withCredentials: true });
-      const data = res.data;
+      const data = res.data.data;
       
       // Save to Redux cache
       dispatch(setProjectArchitecture({ projectId, data }));
 
-      setStatus(data.status);
+      setStatus(data.analysisStatus || 'none');
+      setRepoState(data.repository || { connected: false, status: 'NOT_CONNECTED' });
+      setGenerationAllowed(data.generationAllowed);
+      setIsStale(data.isStale);
       
-      if (data.status === 'completed') {
+      if (data.analysisStatus === 'completed' && data.architecture) {
         setArchitecture(data.architecture);
         setMeta({
           analyzedAt: data.analyzedAt,
@@ -75,6 +85,17 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
   useEffect(() => {
     fetchArchitecture();
   }, [teamId, projectId]);
+
+  // Tip timer
+  useEffect(() => {
+    if (architecture) {
+      setShowTip(true);
+      const timer = setTimeout(() => {
+        setShowTip(false);
+      }, 7000);
+      return () => clearTimeout(timer);
+    }
+  }, [architecture]);
 
   // Polling for progress
   useEffect(() => {
@@ -108,20 +129,32 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
   }, [status]);
 
   const startAnalysis = async (force = false) => {
+    if (!generationAllowed) {
+      setError("Repository is not established. Connect and sync a repository before generating the architecture.");
+      return;
+    }
     setStatus('loading');
     try {
       const res = await axios.post(`${BASE_URL}/teams/${teamId}/projects/${projectId}/architecture/analyze${force ? '?force=true' : ''}`, {}, { withCredentials: true });
-      const data = res.data;
+      const data = res.data.data;
       dispatch(setProjectArchitecture({ projectId, data }));
-      setStatus(data.status);
+      setStatus(data.analysisStatus || 'none');
       setProgress(data.progress);
+      setError(null);
     } catch (err) {
-      setError(err.response?.data?.error || "Failed to start analysis");
-      setStatus('error');
+      if (err.response?.data?.code === 'REPOSITORY_NOT_ESTABLISHED') {
+        setGenerationAllowed(false);
+      }
+      setError(err.response?.data?.message || err.response?.data?.error || "Failed to start analysis");
+      setStatus('failed');
     }
   };
 
   const handleRegenerate = () => {
+    if (!generationAllowed) {
+      setError("Repository must be connected and synced before regeneration.");
+      return;
+    }
     startAnalysis(true);
   };
 
@@ -134,40 +167,59 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
     );
   }
 
-  if (status === 'not_connected') {
+  // Handle repository disconnected/missing when there's NO architecture
+  if (!architecture && (repoState.status === 'NOT_CONNECTED' || repoState.status === 'DISCONNECTED' || repoState.status === 'SYNC_FAILED')) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center animate-in fade-in zoom-in-95">
         <Network className="w-12 h-12 text-theme-text-muted mb-4 opacity-50" />
-        <h3 className="text-lg font-bold text-theme-text-primary mb-2">Repository Not Connected</h3>
-        <p className="text-sm text-theme-text-muted max-w-md">
-          Please connect a GitHub repository to analyze and view the project architecture.
+        <h3 className="text-lg font-bold text-theme-text-primary mb-2">
+          {repoState.status === 'SYNC_FAILED' ? 'Repository Sync Failed' : 'Repository Required'}
+        </h3>
+        <p className="text-sm text-theme-text-muted max-w-md mb-6">
+          {repoState.status === 'SYNC_FAILED' 
+            ? 'The repository could not be synchronized. Architecture generation is unavailable until the repository is successfully synced.'
+            : 'Connect and sync a repository to generate your project\'s architecture.'}
         </p>
       </div>
     );
   }
 
-  if (status === 'not_analyzed' || status === 'failed') {
+  if (!architecture && repoState.status === 'SYNCING') {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center animate-in fade-in zoom-in-95">
-        {status === 'failed' ? (
+        <RefreshCw className="w-12 h-12 text-theme-text-primary mb-4 animate-spin opacity-80" />
+        <h3 className="text-lg font-bold text-theme-text-primary mb-2">Repository Syncing</h3>
+        <p className="text-sm text-theme-text-muted max-w-md">
+          Your repository is currently being synchronized. Architecture generation will become available once syncing is complete.
+        </p>
+      </div>
+    );
+  }
+
+  // Handle ready to generate (synced repo, no architecture yet) or generation failed
+  if (!architecture && (status === 'none' || status === 'failed' || status === 'error')) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 text-center animate-in fade-in zoom-in-95">
+        {status === 'failed' || error ? (
           <AlertCircle className="w-12 h-12 text-red-400 mb-4 opacity-50" />
         ) : (
           <Network className="w-12 h-12 text-theme-text-muted mb-4 opacity-50" />
         )}
         <h3 className="text-lg font-bold text-theme-text-primary mb-2">
-          {status === 'failed' ? 'Analysis Failed' : 'Architecture Not Analyzed'}
+          {status === 'failed' || error ? 'Analysis Failed' : 'Repository Connected ✓'}
         </h3>
         <p className="text-sm text-theme-text-muted max-w-md mb-6">
-          {status === 'failed' 
-            ? (error || "An error occurred during repository analysis. This may be due to heavy repository size or temporary GitHub rate limits.") 
-            : "Click below to scan the repository and build an interactive architecture graph."}
+          {status === 'failed' || error
+            ? (error || "An error occurred during repository analysis.") 
+            : "Architecture generation is available. Click below to scan the repository."}
         </p>
         <button
           onClick={() => startAnalysis(true)}
-          className="flex items-center gap-2 px-6 py-2.5 bg-theme-text-primary text-theme-bg-primary font-bold rounded-xl hover:opacity-90 transition-all shadow-lg hover:shadow-xl active:scale-95"
+          disabled={!generationAllowed}
+          className="flex items-center gap-2 px-6 py-2.5 bg-theme-text-primary text-theme-bg-primary font-bold rounded-xl hover:opacity-90 transition-all shadow-lg hover:shadow-xl active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Server className="w-4 h-4" />
-          {status === 'failed' ? 'Retry Analysis' : 'Start Analysis'}
+          {status === 'failed' || error ? 'Retry Analysis' : 'Generate Architecture'}
         </button>
       </div>
     );
@@ -244,28 +296,67 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
           </div>
         </div>
         
-        <button
-          onClick={handleRegenerate}
-          className="flex items-center gap-2 px-4 py-2 bg-theme-bg-secondary text-theme-text-primary text-sm font-bold rounded-xl border border-theme-border-primary/20 hover:bg-theme-bg-tertiary transition-all shrink-0"
-        >
-          <RefreshCw className="w-4 h-4" />
-          Regenerate
-        </button>
+        <div className="flex items-center gap-2">
+          <div className={`overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] flex items-center justify-end ${showTip ? 'max-w-[250px]' : 'max-w-0'}`}>
+            <div className={`whitespace-nowrap px-3 py-1.5 bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl text-xs font-medium text-theme-text-secondary flex items-center gap-1.5 transition-opacity duration-300 delay-150 ${showTip ? 'opacity-100' : 'opacity-0'}`}>
+              <span className="text-[10px]">💡</span>
+              Always regenerate for best results!
+            </div>
+          </div>
+          <button
+            onClick={handleRegenerate}
+            disabled={!generationAllowed}
+            className={`flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-xl border transition-all shrink-0 ${
+              generationAllowed 
+                ? 'bg-theme-bg-secondary text-theme-text-primary border-theme-border-primary/20 hover:bg-theme-bg-tertiary' 
+                : 'bg-theme-bg-tertiary text-theme-text-muted border-theme-border-primary/10 cursor-not-allowed opacity-60'
+            }`}
+            title={!generationAllowed ? "Repository must be connected and synced before regeneration." : "Regenerate architecture"}
+          >
+            <RefreshCw className="w-4 h-4" />
+            Regenerate
+          </button>
+        </div>
       </div>
 
-      {/* Stale Warning */}
-      {meta?.analyzedAt && (new Date() - new Date(meta.analyzedAt)) > 7 * 24 * 60 * 60 * 1000 && (
+      {/* Disconnected Repository Warning */}
+      {architecture && repoState.status !== 'SYNCED' && (
         <div className="flex items-start gap-3 p-4 mb-6 bg-amber-500/10 border border-amber-500/20 rounded-xl">
           <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
           <div className="flex-1">
-            <h4 className="text-sm font-bold text-amber-500">Analysis may be outdated</h4>
+            <h4 className="text-sm font-bold text-amber-500">⚠ Repository disconnected</h4>
             <p className="text-xs text-amber-500/80 mt-1">
-              This architecture was last generated {new Date(meta.analyzedAt).toLocaleDateString()}. If major changes, new commits, or package updates occurred recently, please regenerate it to get the latest insights.
+              This architecture was generated from a repository that is no longer connected or synced to this project. 
+              You can still view this architecture, but regeneration is unavailable until the repository is successfully connected and synced again.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Error Message if regeneration attempt failed */}
+      {error && architecture && (
+        <div className="flex items-start gap-3 p-4 mb-6 bg-red-500/10 border border-red-500/20 rounded-xl">
+          <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+          <div className="flex-1">
+            <h4 className="text-sm font-bold text-red-500">Action Failed</h4>
+            <p className="text-xs text-red-500/80 mt-1">{error}</p>
+          </div>
+        </div>
+      )}
+
+      {/* Stale Warning */}
+      {isStale && generationAllowed && (
+        <div className="flex items-start gap-3 p-4 mb-6 bg-blue-500/10 border border-blue-500/20 rounded-xl">
+          <AlertCircle className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
+          <div className="flex-1">
+            <h4 className="text-sm font-bold text-blue-500">Architecture may be outdated</h4>
+            <p className="text-xs text-blue-500/80 mt-1">
+              The repository has changed since this architecture was generated. Please regenerate it to get the latest insights.
             </p>
           </div>
           <button 
             onClick={handleRegenerate}
-            className="px-3 py-1.5 bg-amber-500 text-[#1a1a1a] text-xs font-bold rounded-lg hover:bg-amber-400 transition-colors"
+            className="px-3 py-1.5 bg-blue-500 text-white text-xs font-bold rounded-lg hover:bg-blue-600 transition-colors"
           >
             Regenerate Now
           </button>

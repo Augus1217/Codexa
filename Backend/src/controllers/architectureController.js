@@ -23,6 +23,31 @@ function resolveRepoFromProject(project, repository) {
 }
 
 /**
+ * Helper to determine unified repository status
+ */
+function getRepositoryStatus(project, repository) {
+  if (!repository) return 'NOT_CONNECTED';
+  switch (repository.syncStatus) {
+    case 'QUEUED':
+    case 'SYNCING':
+      return 'SYNCING';
+    case 'FAILED':
+      return 'SYNC_FAILED';
+    case 'COMPLETED':
+      return 'SYNCED';
+    default:
+      return 'NOT_CONNECTED';
+  }
+}
+
+/**
+ * Helper to determine if generation is allowed
+ */
+function isGenerationAllowed(repoStatus) {
+  return repoStatus === 'SYNCED';
+}
+
+/**
  * GET /projects/:projectId/architecture
  * Get the latest completed architecture analysis for a project
  */
@@ -32,20 +57,13 @@ exports.getArchitecture = async (req, res) => {
 
     const project = await Project.findById(projectId);
     if (!project) {
-      return res.status(404).json({ error: "Project not found" });
+      return res.status(404).json({ success: false, error: "Project not found" });
     }
 
-    // Check repository connection
     const repository = await Repository.findOne({ projectId: project._id });
+    const repoStatus = getRepositoryStatus(project, repository);
+    const generationAllowed = isGenerationAllowed(repoStatus);
     const { owner, name } = resolveRepoFromProject(project, repository);
-
-    if (!owner || !name) {
-      return res.status(200).json({
-        status: 'not_connected',
-        architecture: null,
-        message: 'No GitHub repository connected to this project.'
-      });
-    }
 
     // Find latest analysis
     const analysis = await ArchitectureAnalysis.findOne({
@@ -53,22 +71,8 @@ exports.getArchitecture = async (req, res) => {
       status: { $in: ['completed', 'running', 'queued', 'failed'] }
     }).sort({ createdAt: -1 });
 
-    if (!analysis) {
-      return res.status(200).json({
-        status: 'not_analyzed',
-        architecture: null,
-        repositoryMeta: {
-          owner,
-          name,
-          fullName: `${owner}/${name}`,
-          url: project.githubRepo
-        },
-        message: 'Repository connected but not yet analyzed.'
-      });
-    }
-
     // Timeout check (3 minutes = 180000 ms)
-    if (['queued', 'running'].includes(analysis.status)) {
+    if (analysis && ['queued', 'running'].includes(analysis.status)) {
       const now = new Date();
       if (now - new Date(analysis.updatedAt) > 3 * 60 * 1000) {
         await require('../models/architectureAnalysis').updateOne(
@@ -80,14 +84,31 @@ exports.getArchitecture = async (req, res) => {
       }
     }
 
+    let isStale = false;
+    if (analysis && analysis.status === 'completed' && repository && repository.lastSyncAt) {
+        if (new Date(repository.lastSyncAt) > new Date(analysis.analyzedAt)) {
+            isStale = true;
+        }
+    }
+
     return res.status(200).json({
-      status: analysis.status,
-      architecture: analysis.status === 'completed' ? analysis.architecture : null,
-      repositoryMeta: analysis.repositoryMeta || { owner, name, fullName: `${owner}/${name}`, url: project.githubRepo },
-      progress: analysis.progress,
-      commitSha: analysis.commitSha,
-      analyzedAt: analysis.analyzedAt,
-      error: analysis.status === 'failed' ? analysis.error : null
+      success: true,
+      data: {
+        architecture: analysis && analysis.status === 'completed' ? analysis.architecture : null,
+        repository: {
+          connected: !!repository,
+          status: repoStatus,
+          owner: owner || null,
+          name: name || null
+        },
+        generationAllowed,
+        isStale,
+        analysisStatus: analysis ? analysis.status : 'none',
+        progress: analysis ? analysis.progress : null,
+        commitSha: analysis ? analysis.commitSha : null,
+        analyzedAt: analysis ? analysis.analyzedAt : null,
+        error: analysis && analysis.status === 'failed' ? analysis.error : null
+      }
     });
 
   } catch (error) {
@@ -106,17 +127,27 @@ exports.startAnalysis = async (req, res) => {
 
     const project = await Project.findById(projectId);
     if (!project) {
-      return res.status(404).json({ error: "Project not found" });
+      return res.status(404).json({ success: false, error: "Project not found" });
     }
 
-    // Check repository connection
     const repository = await Repository.findOne({ projectId: project._id });
-    const { owner, name } = resolveRepoFromProject(project, repository);
+    const repoStatus = getRepositoryStatus(project, repository);
+    const generationAllowed = isGenerationAllowed(repoStatus);
 
+    if (!generationAllowed) {
+      return res.status(409).json({
+        success: false,
+        code: "REPOSITORY_NOT_ESTABLISHED",
+        message: "Repository is not established. Connect and sync a repository before generating the architecture."
+      });
+    }
+
+    const { owner, name } = resolveRepoFromProject(project, repository);
     if (!owner || !name) {
-      return res.status(400).json({
-        error: "No GitHub repository connected to this project.",
-        status: 'not_connected'
+      return res.status(409).json({
+        success: false,
+        code: "REPOSITORY_NOT_ESTABLISHED",
+        message: "No GitHub repository connected to this project."
       });
     }
 
@@ -141,10 +172,13 @@ exports.startAnalysis = async (req, res) => {
         );
       } else {
         return res.status(200).json({
-          status: existingRunning.status,
-          message: 'Analysis is already in progress.',
-          progress: existingRunning.progress,
-          analysisId: existingRunning._id
+          success: true,
+          data: {
+             analysisStatus: existingRunning.status,
+             message: 'Analysis is already in progress.',
+             progress: existingRunning.progress,
+             analysisId: existingRunning._id
+          }
         });
       }
     }
@@ -165,13 +199,16 @@ exports.startAnalysis = async (req, res) => {
 
           if (cachedAnalysis) {
             return res.status(200).json({
-              status: 'completed',
-              message: 'Analysis is already up-to-date for the current HEAD.',
-              architecture: cachedAnalysis.architecture,
-              repositoryMeta: cachedAnalysis.repositoryMeta,
-              commitSha: cachedAnalysis.commitSha,
-              analyzedAt: cachedAnalysis.analyzedAt,
-              cached: true
+              success: true,
+              data: {
+                analysisStatus: 'completed',
+                message: 'Analysis is already up-to-date for the current HEAD.',
+                architecture: cachedAnalysis.architecture,
+                repositoryMeta: cachedAnalysis.repositoryMeta,
+                commitSha: cachedAnalysis.commitSha,
+                analyzedAt: cachedAnalysis.analyzedAt,
+                cached: true
+              }
             });
           }
         }
@@ -183,7 +220,7 @@ exports.startAnalysis = async (req, res) => {
     // Create new analysis record
     const analysis = await ArchitectureAnalysis.create({
       projectId: project._id,
-      repositoryId: repository?._id || null,
+      repositoryId: repository._id,
       status: 'queued',
       progress: {
         currentStep: 'queued',
@@ -199,14 +236,18 @@ exports.startAnalysis = async (req, res) => {
       owner,
       name,
       installationId,
-      defaultBranch
+      defaultBranch,
+      repositoryId: repository._id
     });
 
     return res.status(202).json({
-      status: 'queued',
-      message: 'Architecture analysis has been queued.',
-      analysisId: analysis._id,
-      progress: analysis.progress
+      success: true,
+      data: {
+        analysisStatus: 'queued',
+        message: 'Architecture analysis has been queued.',
+        analysisId: analysis._id,
+        progress: analysis.progress
+      }
     });
 
   } catch (error) {
@@ -223,12 +264,22 @@ exports.getAnalysisStatus = async (req, res) => {
   try {
     const { projectId } = req.params;
 
+    const project = await Project.findById(projectId);
+    const repository = await Repository.findOne({ projectId });
+    const repoStatus = getRepositoryStatus(project, repository);
+
     const analysis = await ArchitectureAnalysis.findOne({
       projectId
     }).sort({ createdAt: -1 }).select('status progress commitSha analyzedAt error repositoryMeta updatedAt');
 
     if (!analysis) {
-      return res.status(200).json({ status: 'not_analyzed' });
+      return res.status(200).json({ 
+        success: true, 
+        data: { 
+            analysisStatus: 'none',
+            repository: { status: repoStatus, connected: !!repository }
+        } 
+      });
     }
 
     // Timeout check (3 minutes = 180000 ms)
@@ -245,11 +296,15 @@ exports.getAnalysisStatus = async (req, res) => {
     }
 
     return res.status(200).json({
-      status: analysis.status,
-      progress: analysis.progress,
-      commitSha: analysis.commitSha,
-      analyzedAt: analysis.analyzedAt,
-      error: analysis.status === 'failed' ? analysis.error : null
+      success: true,
+      data: {
+        analysisStatus: analysis.status,
+        progress: analysis.progress,
+        commitSha: analysis.commitSha,
+        analyzedAt: analysis.analyzedAt,
+        error: analysis.status === 'failed' ? analysis.error : null,
+        repository: { status: repoStatus, connected: !!repository }
+      }
     });
 
   } catch (error) {

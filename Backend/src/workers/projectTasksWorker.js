@@ -10,9 +10,20 @@ const projectTasksWorker = new Worker('projectTasks', async (job) => {
     console.log(`[ProjectTasks] Processing job: ${job.name} (${job.id})`);
     
     if (job.name === 'architecture-analysis') {
-        const { analysisId, owner, name, installationId, defaultBranch } = job.data;
+        const { analysisId, owner, name, installationId, defaultBranch, repositoryId } = job.data;
         const analysis = await ArchitectureAnalysis.findById(analysisId);
         if (!analysis) throw new Error("Analysis record not found");
+        
+        // Re-validate repository
+        const Repository = require('../models/repository');
+        const repo = await Repository.findById(repositoryId);
+        if (!repo || repo.syncStatus !== 'COMPLETED') {
+            analysis.status = 'failed';
+            analysis.error = 'Repository is not established or synced. Generation cancelled.';
+            await analysis.save();
+            console.log(`[ProjectTasks] Architecture job cancelled: generationId=${analysisId} repositoryStatus=${repo ? repo.syncStatus : 'DISCONNECTED'}`);
+            throw new Error("REPOSITORY_NOT_ESTABLISHED");
+        }
         
         analysis.status = 'running';
         await analysis.save();

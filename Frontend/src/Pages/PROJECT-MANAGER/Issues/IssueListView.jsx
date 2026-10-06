@@ -13,6 +13,7 @@ import { getVanityIssueUrl, getVanityProjectUrl } from '../../../utils/vanityUrl
 import { setProjectIssues, updateIssueInProject, addIssueToProject } from '../../../utils/projectSlice';
 import { AlertTriangle } from 'lucide-react';
 import CustomSelect from '@/components/ui/CustomSelect';
+import AdvancedFilter from '@/components/ui/AdvancedFilter';
 
 
 const pastelCards = [
@@ -132,9 +133,15 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
     }, [socket, projectId, issues]);
 
     // Filters
-    const [typeFilter, setTypeFilter] = useState('');
-    const [statusFilter, setStatusFilter] = useState('');
-    const [priorityFilter, setPriorityFilter] = useState('');
+    const [filters, setFilters] = useState({
+        type: '',
+        status: '',
+        priority: ''
+    });
+
+    const typeFilter = filters.type;
+    const statusFilter = filters.status;
+    const priorityFilter = filters.priority;
 
     useEffect(() => {
         if (selectedIssueId) return;
@@ -227,7 +234,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                 myRole={myRole}
                 onBack={() => {
                     setSelectedIssueId(null);
-                    navigate(getVanityProjectUrl({ _id: projectId, title: projectTitle, teamName: teamName }), { replace: true });
+                    navigate(`${getVanityProjectUrl({ _id: projectId, title: projectTitle, teamName: teamName })}/issues`, { replace: true });
                     fetchIssues();
                 }}
             />
@@ -238,37 +245,43 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
         <div className="space-y-6">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div className="flex flex-wrap gap-2">
-                    <CustomSelect
-                        value={typeFilter}
-                        onChange={(e) => setTypeFilter(e.target.value)}
-                        className="bg-theme-bg-primary border border-theme-border-primary/10 text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
-                    >
-                        <option value="">All Types</option>
-                        <option value="issue">Issue</option>
-                        <option value="feature">Feature</option>
-                        <option value="problem">Problem</option>
-                    </CustomSelect>
-                    <CustomSelect
-                        value={statusFilter}
-                        onChange={(e) => setStatusFilter(e.target.value)}
-                        className="bg-theme-bg-primary border border-theme-border-primary/10 text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
-                    >
-                        <option value="">All Statuses</option>
-                        <option value="open">Open</option>
-                        <option value="in_progress">In Progress</option>
-                        <option value="done">Done</option>
-                    </CustomSelect>
-                    <CustomSelect
-                        value={priorityFilter}
-                        onChange={(e) => setPriorityFilter(e.target.value)}
-                        className="bg-theme-bg-primary border border-theme-border-primary/10 text-sm font-semibold text-theme-text-secondary rounded-xl px-3.5 py-2 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer"
-                    >
-                        <option value="">All Priorities</option>
-                        <option value="urgent">Urgent</option>
-                        <option value="high">High</option>
-                        <option value="medium">Medium</option>
-                        <option value="low">Low</option>
-                    </CustomSelect>
+                    <AdvancedFilter
+                        config={[
+                            {
+                                id: 'type',
+                                label: 'Type',
+                                options: [
+                                    { value: '', label: 'Any' },
+                                    { value: 'issue', label: 'Issue' },
+                                    { value: 'feature', label: 'Feature' },
+                                    { value: 'problem', label: 'Problem' }
+                                ]
+                            },
+                            {
+                                id: 'status',
+                                label: 'Status',
+                                options: [
+                                    { value: '', label: 'Any' },
+                                    { value: 'open', label: 'Open' },
+                                    { value: 'in_progress', label: 'In Progress' },
+                                    { value: 'done', label: 'Done' }
+                                ]
+                            },
+                            {
+                                id: 'priority',
+                                label: 'Priority',
+                                options: [
+                                    { value: '', label: 'Any' },
+                                    { value: 'low', label: 'Low' },
+                                    { value: 'medium', label: 'Medium' },
+                                    { value: 'high', label: 'High' },
+                                    { value: 'urgent', label: 'Urgent' }
+                                ]
+                            }
+                        ]}
+                        value={filters}
+                        onChange={setFilters}
+                    />
                 </div>
 
                 <button

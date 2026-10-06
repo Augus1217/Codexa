@@ -13,9 +13,9 @@ import ProjectNotificationsPage from './Notifications/ProjectNotificationsPage';
 import ProjectEnvironmentsPage from './Environments/ProjectEnvironmentsPage';
 import ProjectEnvironmentSettings from './ProjectEnvironmentSettings';
 import ProjectDocumentationPage from './Documentation/ProjectDocumentationPage';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams, useParams } from 'react-router-dom';
 import { MessageCircle, Users } from 'lucide-react';
-import { getVanityTeamUrl } from '../../../utils/vanityUrls';
+import { getVanityTeamUrl, getVanityProjectUrl } from '../../../utils/vanityUrls';
 import CustomSelect from '@/components/ui/CustomSelect';
 import ProjectArchitecture from '../Teams/ProjectArchitecture';
 
@@ -38,19 +38,37 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
     const menuRef = useRef(null);
     const fileInputRef = useRef(null);
 
+    const params = useParams();
     const [searchParams] = useSearchParams();
     
+    // Valid tabs for a project
+    const validTabs = ['dashboard', 'issues', 'notifications', 'environments', 'settings', 'architecture', 'documentation'];
+    // Because of route ambiguity with vanity URLs, React Router might map the tab to `projectId` or another param.
+    // We search the parameter values directly to find if any of them is a valid tab.
+    const urlTab = Object.values(params).find(val => val && validTabs.includes(val));
+    
     // Settings tab states
-    const [activeTab, setActiveTab] = useState(searchParams.get('tab') || (initialIssueId ? 'issues' : 'dashboard'));
+    const [activeTab, setActiveTab] = useState(urlTab || searchParams.get('tab') || (initialIssueId ? 'issues' : 'dashboard'));
     
     // Sync tab when navigating to a specific issue from dashboard or search params change
     useEffect(() => {
         if (initialIssueId) {
             setActiveTab('issues');
+        } else if (urlTab) {
+            setActiveTab(urlTab);
         } else if (searchParams.get('tab')) {
             setActiveTab(searchParams.get('tab'));
+        } else {
+            setActiveTab('dashboard');
         }
-    }, [initialIssueId, searchParams]);
+    }, [initialIssueId, searchParams, urlTab]);
+
+    const handleTabClick = (newTab) => {
+        setActiveTab(newTab);
+        if (project) {
+            navigate(`${getVanityProjectUrl(project)}/${newTab}`);
+        }
+    };
 
     const [githubUrl, setGithubUrl] = useState('');
     const [connecting, setConnecting] = useState(false);
@@ -534,7 +552,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
             <div className="flex flex-col h-[calc(100vh-40px)] -mx-2 sm:-mx-6 -my-2 sm:-my-6 bg-theme-bg-primary rounded-xl overflow-hidden shadow-2xl border border-theme-border-primary/10">
                 <div className="shrink-0 px-6 py-4 border-b border-theme-border-primary/10 flex items-center justify-between bg-theme-bg-secondary/50">
                     <button 
-                        onClick={() => setActiveTab('dashboard')} 
+                        onClick={() => handleTabClick('dashboard')} 
                         className="text-theme-text-muted hover:text-theme-text-primary flex items-center gap-2 text-sm font-bold transition-colors bg-theme-bg-primary px-3 py-1.5 rounded-lg border border-white/[0.05]"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m15 18l-6-6l6-6" /></svg>
@@ -557,7 +575,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
             <div className="flex flex-col h-[calc(100vh-40px)] -mx-2 sm:-mx-6 -my-2 sm:-my-6 bg-theme-bg-primary rounded-xl overflow-hidden shadow-2xl border border-theme-border-primary/10">
                 <div className="shrink-0 px-6 py-4 border-b border-theme-border-primary/10 flex items-center justify-between bg-theme-bg-secondary/50">
                     <button 
-                        onClick={() => setActiveTab('dashboard')} 
+                        onClick={() => handleTabClick('dashboard')} 
                         className="text-theme-text-muted hover:text-theme-text-primary flex items-center gap-2 text-sm font-bold transition-colors bg-theme-bg-primary px-3 py-1.5 rounded-lg border border-white/[0.05]"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m15 18l-6-6l6-6" /></svg>
@@ -580,7 +598,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
     }
 
     return (
-        <div className="space-y-6  ">
+        <div className="space-y-6 flex-1 flex flex-col">
             <button onClick={onBack} className="text-theme-text-muted hover:text-theme-text-primary flex items-center gap-2 text-sm font-semibold transition-colors">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m15 18l-6-6l6-6" /></svg>
                 Back to Projects
@@ -718,7 +736,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
             {/* Tab Navigation */}
             <div className="flex border-b border-theme-border-primary/10 gap-6 mt-8 mb-6 relative">
                 <button
-                    onClick={() => setActiveTab('dashboard')}
+                    onClick={() => handleTabClick('dashboard')}
                     className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'dashboard' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                 >
                     Dashboard
@@ -727,7 +745,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     )}
                 </button>
                 <button
-                    onClick={() => setActiveTab('issues')}
+                    onClick={() => handleTabClick('issues')}
                     className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'issues' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                 >
                     Issues
@@ -736,7 +754,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     )}
                 </button>
                 <button
-                    onClick={() => setActiveTab('notifications')}
+                    onClick={() => handleTabClick('notifications')}
                     className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'notifications' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                 >
                     Notifications
@@ -745,7 +763,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     )}
                 </button>
                 <button
-                    onClick={() => setActiveTab('environments')}
+                    onClick={() => handleTabClick('environments')}
                     className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'environments' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                 >
                     Environments
@@ -754,7 +772,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     )}
                 </button>
                 <button
-                    onClick={() => setActiveTab('settings')}
+                    onClick={() => handleTabClick('settings')}
                     className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'settings' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                 >
                     Settings
@@ -763,7 +781,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     )}
                 </button>
                 <button
-                    onClick={() => setActiveTab('architecture')}
+                    onClick={() => handleTabClick('architecture')}
                     className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'architecture' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                 >
                     Architecture
@@ -772,7 +790,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     )}
                 </button>
                 <button
-                    onClick={() => setActiveTab('documentation')}
+                    onClick={() => handleTabClick('documentation')}
                     className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'documentation' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
                 >
                     Documentation
@@ -784,7 +802,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
 
             {/* Tab Contents */}
             {activeTab === 'dashboard' ? (
-                <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl p-4 md:p-8 min-h-[500px]">
+                <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl p-4 md:p-8 min-h-[500px] flex-1 flex flex-col">
                     <ProjectDashboard 
                         teamId={teamId}
                         projectId={projectId}
@@ -795,7 +813,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     />
                 </div>
             ) : activeTab === 'issues' ? (
-                <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl p-4 md:p-8 min-h-[500px]">
+                <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl p-4 md:p-8 min-h-[500px] flex-1 flex flex-col">
                     <IssueListView
                         teamId={teamId}
                         projectId={projectId}
@@ -806,7 +824,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     />
                 </div>
             ) : activeTab === 'notifications' ? (
-                <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl overflow-hidden min-h-[500px]">
+                <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl overflow-hidden min-h-[500px] flex-1 flex flex-col">
                     <ProjectNotificationsPage 
                         teamId={teamId}
                         projectId={projectId}
@@ -814,7 +832,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     />
                 </div>
             ) : activeTab === 'environments' ? (
-                <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl overflow-hidden min-h-[500px]">
+                <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl overflow-hidden min-h-[500px] flex-1 flex flex-col">
                     <ProjectEnvironmentsPage 
                         teamId={teamId}
                         projectId={projectId}

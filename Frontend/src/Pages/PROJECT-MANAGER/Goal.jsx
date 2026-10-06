@@ -5,9 +5,9 @@ import { useSelector, useDispatch } from 'react-redux'
 import BASE_URL from '../../Pages/auth/baseURL'
 import { setGoals, addGoal } from '../../utils/goalSlice'
 import GoalsHeader from './GoalsHeader'
-import GoalsSecondHeader from './GoalsSecondHeader'
 import GoalsThirdHeader from './GoalsThirdHeader'
 import ShowingGoals from './ShowingGoals'
+import AdvancedFilter from '../../components/ui/AdvancedFilter'
 
 const Goal = () => {
     const dispatch = useDispatch();
@@ -106,16 +106,55 @@ const Goal = () => {
                     setPrimaryFilter={setPrimaryFilter}
                 />
                 <div className='w-full h-[1px] bg-gradient-to-r from-transparent via-[#212121] to-transparent my-4'></div>
-                <GoalsSecondHeader
-                    selectedStatus={selectedStatus}
-                    setSelectedStatus={setSelectedStatus}
-                    selectedPriority={selectedPriority}
-                    setSelectedPriority={setSelectedPriority}
-                />
                 <GoalsThirdHeader 
                     count={filteredGoals.length} 
                     viewMode={viewMode}
                     setViewMode={setViewMode}
+                    filterComponent={
+                        <AdvancedFilter
+                            config={[
+                                {
+                                    id: 'view',
+                                    label: 'View',
+                                    options: [
+                                        { value: 'All Goals', label: 'All Goals' },
+                                        { value: 'My Goals', label: 'My Goals' },
+                                        { value: 'Archived', label: 'Archived' }
+                                    ]
+                                },
+                                {
+                                    id: 'status',
+                                    label: 'Status',
+                                    options: [
+                                        { value: 'All', label: 'Any Status' },
+                                        { value: 'Completed', label: 'Completed' },
+                                        { value: 'In Progress', label: 'In Progress' },
+                                        { value: 'On Track', label: 'On Track' },
+                                        { value: 'At Risk', label: 'At Risk' },
+                                        { value: 'Not Started', label: 'Not Started' },
+                                        { value: 'On Hold', label: 'On Hold' }
+                                    ]
+                                },
+                                {
+                                    id: 'priority',
+                                    label: 'Priority',
+                                    options: [
+                                        { value: 'All', label: 'Any Priority' },
+                                        { value: 'Critical', label: 'Critical' },
+                                        { value: 'High', label: 'High' },
+                                        { value: 'Medium', label: 'Medium' },
+                                        { value: 'Low', label: 'Low' }
+                                    ]
+                                }
+                            ]}
+                            value={{ view: primaryFilter, status: selectedStatus, priority: selectedPriority }}
+                            onChange={(val) => {
+                                setPrimaryFilter(val.view);
+                                setSelectedStatus(val.status);
+                                setSelectedPriority(val.priority);
+                            }}
+                        />
+                    }
                 />
                 <ShowingGoals
                     goals={filteredGoals}
