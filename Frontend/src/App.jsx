@@ -53,6 +53,7 @@ import Assignment from "./Pages/Assignment";
 import Notes from "./Pages/Notes";
 import EditProfile from "./personalPages/editProfile";
 import Connections from "./personalPages/Connections";
+import RepoAnalyzer from "./Pages/RepoAnalyzer/RepoAnalyzer";
 
 // import HTML from "./Pages/Toolkit/Htmlw";
 // import Css from "./Pages/Toolkit/Css";
@@ -196,6 +197,7 @@ const App = () => {
               <Route path="study" element={<Study />} />
               <Route path="assignment" element={<Assignment />} />
               <Route path="notes" element={<Notes />} />
+              <Route path="repo-analyzer" element={<RepoAnalyzer />} />
 
 
 
