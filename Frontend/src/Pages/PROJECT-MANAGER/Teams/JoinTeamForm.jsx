@@ -3,6 +3,23 @@ import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import { motion } from 'framer-motion';
 
+const extractInviteCode = (input) => {
+    if (!input) return '';
+    const trimmed = input.trim();
+    const inviteMatch = trimmed.match(/(?:^|\/)invite\/([a-zA-Z0-9_-]+)/i);
+    if (inviteMatch && inviteMatch[1]) {
+        return inviteMatch[1];
+    }
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+        try {
+            const url = new URL(trimmed);
+            const segments = url.pathname.split('/').filter(Boolean);
+            if (segments.length > 0) return segments[segments.length - 1];
+        } catch (e) {}
+    }
+    return trimmed;
+};
+
 const JoinTeamForm = ({ onSuccess }) => {
     const [code, setCode] = useState('');
     const [loading, setLoading] = useState(false);
@@ -10,12 +27,13 @@ const JoinTeamForm = ({ onSuccess }) => {
 
     const handleJoin = async (e) => {
         e.preventDefault();
-        if (!code.trim()) return;
+        const targetCode = extractInviteCode(code);
+        if (!targetCode) return;
 
         setLoading(true);
         setError(null);
         try {
-            const res = await axios.post(`${BASE_URL}/teams/join`, { code: code.trim() }, { withCredentials: true });
+            const res = await axios.post(`${BASE_URL}/teams/join`, { code: targetCode }, { withCredentials: true });
             onSuccess(res.data.team);
             setCode('');
         } catch (err) {
@@ -32,7 +50,7 @@ const JoinTeamForm = ({ onSuccess }) => {
                     type="text"
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
-                    placeholder="Enter invite code"
+                    placeholder="Enter invite code or link"
                     className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-xl pl-5 pr-24 py-3.5 text-theme-text-primary placeholder-zinc-600 focus:outline-none focus:ring-1 focus:ring-white transition-all shadow-2xl"
                 />
                 <button

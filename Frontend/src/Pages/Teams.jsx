@@ -1,14 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useSearchParams, useParams, useNavigate } from "react-router-dom";
 import { getVanityTeamUrl } from "../utils/vanityUrls";
 import axios from "axios";
 import BASE_URL from "./auth/baseURL";
-import { setTeams, addTeam } from "../utils/projectSlice";
+import { setTeams, addTeam, updateTeamInList, removeTeam } from "../utils/projectSlice";
 import CreateTeamModal from "./PROJECT-MANAGER/Teams/CreateTeamModal";
-import JoinTeamForm from "./PROJECT-MANAGER/Teams/JoinTeamForm";
+import JoinTeamModal from "./PROJECT-MANAGER/Teams/JoinTeamModal";
 import TeamDetail from "./PROJECT-MANAGER/Teams/TeamDetail";
-import { Users, Bookmark, AlignLeft, MoreHorizontal, Pin, Settings, Archive } from 'lucide-react';
+import { Users, Bookmark, AlignLeft, MoreHorizontal, Pin, Settings, Archive, Pencil, Plus, UserPlus } from 'lucide-react';
 
 const formatTimeAgo = (dateStr) => {
     if (!dateStr) return '';
@@ -54,23 +54,74 @@ const Teams = () => {
     const selectedTeamId = routeTeamId || null;
     const [searchParams, setSearchParams] = useSearchParams();
     const [activeMenuId, setActiveMenuId] = useState(null);
+    const [joinModalOpen, setJoinModalOpen] = useState(false);
+    const [actionDropdownOpen, setActionDropdownOpen] = useState(false);
+    const actionDropdownRef = useRef(null);
+
+    useEffect(() => {
+        if (!actionDropdownOpen) return;
+        const handleOutsideClick = (e) => {
+            if (actionDropdownRef.current && !actionDropdownRef.current.contains(e.target)) {
+                setActionDropdownOpen(false);
+            }
+        };
+        document.addEventListener("mousedown", handleOutsideClick);
+        return () => {
+            document.removeEventListener("mousedown", handleOutsideClick);
+        };
+    }, [actionDropdownOpen]);
+
+    const sortedTeams = useMemo(() => {
+        return [...teams].sort((a, b) => {
+            const aPinned = Boolean(a.isPinned);
+            const bPinned = Boolean(b.isPinned);
+            if (aPinned === bPinned) return 0;
+            return aPinned ? -1 : 1;
+        });
+    }, [teams]);
+
+    useEffect(() => {
+        if (!activeMenuId) return;
+        const handleClickOutside = (e) => {
+            if (!e.target.closest(`[data-menu-id="${activeMenuId}"]`)) {
+                setActiveMenuId(null);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, [activeMenuId]);
 
     const handlePinTeam = async (teamId) => {
+        const targetTeam = teams.find(t => t._id === teamId);
+        if (!targetTeam) return;
+        const newPinnedStatus = !targetTeam.isPinned;
+
+        // 1. Optimistic update: Update state immediately so UI smoothly updates with zero blink
+        dispatch(updateTeamInList({ _id: teamId, isPinned: newPinnedStatus }));
+
         try {
-            await axios.patch(`${BASE_URL}/teams/${teamId}/pin`, {}, { withCredentials: true });
-            fetchMyTeams();
+            const res = await axios.patch(`${BASE_URL}/teams/${teamId}/pin`, {}, { withCredentials: true });
+            if (res.data?.isPinned !== undefined && res.data.isPinned !== newPinnedStatus) {
+                dispatch(updateTeamInList({ _id: teamId, isPinned: res.data.isPinned }));
+            }
         } catch (err) {
-            console.error(err);
+            console.error("Failed to toggle pin", err);
+            // Rollback on error
+            dispatch(updateTeamInList({ _id: teamId, isPinned: !newPinnedStatus }));
         }
     };
 
     const handleArchiveTeam = async (teamId) => {
         if (!window.confirm("Are you sure you want to archive this team?")) return;
+        // Optimistic removal
+        dispatch(removeTeam(teamId));
         try {
             await axios.patch(`${BASE_URL}/teams/${teamId}/archive`, {}, { withCredentials: true });
-            fetchMyTeams();
         } catch (err) {
-            console.error(err);
+            console.error("Failed to archive team", err);
+            fetchMyTeams(false);
         }
     };
 
@@ -101,21 +152,21 @@ const Teams = () => {
 
     useEffect(() => {
         if (!selectedTeamId && !isTeamsFetched) {
-            fetchMyTeams();
+            fetchMyTeams(true);
         } else if (!selectedTeamId && isTeamsFetched) {
             setLoading(false);
         }
     }, [selectedTeamId, isTeamsFetched]);
 
-    const fetchMyTeams = async () => {
-        setLoading(true);
+    const fetchMyTeams = async (showLoading = false) => {
+        if (showLoading) setLoading(true);
         try {
             const res = await axios.get(`${BASE_URL}/teams/mine`, { withCredentials: true });
             dispatch(setTeams(res.data.teams));
         } catch (err) {
             console.error("Failed to fetch teams", err);
         } finally {
-            setLoading(false);
+            if (showLoading) setLoading(false);
         }
     };
 
@@ -131,17 +182,61 @@ const Teams = () => {
                         <h1 className="text-4xl font-extrabold tracking-tight mb-2">My Teams</h1>
                         <p className="text-theme-text-muted">Collaborate, manage, and build together.</p>
                     </div>
-                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full md:w-auto">
-                        <JoinTeamForm onSuccess={(newTeam) => {
-                            dispatch(addTeam(newTeam));
-                            navigate(getVanityTeamUrl(newTeam));
-                        }} />
+                    {/* Pencil Action Button & Dropdown */}
+                    <div className="relative" ref={actionDropdownRef}>
                         <button
-                            onClick={() => setCreateModalOpen(true)}
-                            className="bg-theme-bg-primary border border-theme-border-primary/10 hover:border-theme-border-primary/20 hover:opacity-90 text-[#FFFFFF] font-semibold py-3.5 px-6 rounded-xl transition-all whitespace-nowrap"
+                            type="button"
+                            onClick={() => setActionDropdownOpen(prev => !prev)}
+                            className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm ${
+                                actionDropdownOpen 
+                                    ? 'bg-white text-black ring-2 ring-black/10 scale-95' 
+                                    : 'bg-theme-bg-primary border border-theme-border-primary/15 hover:border-theme-border-primary/30 text-theme-text-primary hover:bg-theme-bg-secondary'
+                            }`}
+                            title="Team Actions"
+                            aria-label="Team Actions"
                         >
-                            + New Team
+                            <Pencil size={18} />
                         </button>
+
+                        {actionDropdownOpen && (
+                            <div className="absolute right-0 top-full mt-2 w-56 bg-theme-bg-primary border border-theme-border-primary/15 shadow-2xl rounded-2xl overflow-hidden z-50 py-1.5 animate-in fade-in zoom-in-95 duration-150">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setActionDropdownOpen(false);
+                                        setCreateModalOpen(true);
+                                    }}
+                                    className="w-full text-left px-4 py-3 text-sm font-semibold text-theme-text-primary hover:bg-theme-border-primary/10 flex items-center gap-3 transition-colors cursor-pointer group"
+                                >
+                                    <div className="w-8 h-8 rounded-xl bg-theme-border-primary/10 group-hover:bg-theme-text-primary group-hover:text-theme-bg-primary flex items-center justify-center text-theme-text-primary transition-colors shrink-0">
+                                        <Plus size={16} />
+                                    </div>
+                                    <div>
+                                        <div className="font-semibold text-[13px] leading-tight">Create New Team</div>
+                                        <div className="text-[11px] text-theme-text-muted font-normal mt-0.5">Start a new workspace</div>
+                                    </div>
+                                </button>
+
+                                <div className="h-px bg-theme-border-primary/10 my-1 mx-2" />
+
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setActionDropdownOpen(false);
+                                        setJoinModalOpen(true);
+                                    }}
+                                    className="w-full text-left px-4 py-3 text-sm font-semibold text-theme-text-primary hover:bg-theme-border-primary/10 flex items-center gap-3 transition-colors cursor-pointer group"
+                                >
+                                    <div className="w-8 h-8 rounded-xl bg-theme-border-primary/10 group-hover:bg-theme-text-primary group-hover:text-theme-bg-primary flex items-center justify-center text-theme-text-primary transition-colors shrink-0">
+                                        <UserPlus size={16} />
+                                    </div>
+                                    <div>
+                                        <div className="font-semibold text-[13px] leading-tight">Join New Team</div>
+                                        <div className="text-[11px] text-theme-text-muted font-normal mt-0.5">Enter invite code</div>
+                                    </div>
+                                </button>
+                            </div>
+                        )}
                     </div>
                 </div>
 
@@ -151,7 +246,7 @@ const Teams = () => {
                             <div key={i} className="bg-theme-bg-primary border border-theme-border-primary/10 h-48 rounded-2xl animate-pulse"></div>
                         ))}
                     </div>
-                ) : teams.length === 0 ? (
+                ) : sortedTeams.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-20 text-center bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl">
                         <div className="w-20 h-20 bg-theme-border-primary/5 rounded-full flex items-center justify-center mb-6">
                             <svg className="w-10 h-10 text-theme-text-disabled" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
@@ -162,16 +257,16 @@ const Teams = () => {
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {teams.map(team => {
+                        {sortedTeams.map(team => {
                             return (
                                 <div
                                     key={team._id}
                                     onClick={() => navigate(getVanityTeamUrl(team))}
-                                    className="bg-white rounded-[24px] p-5 shadow-sm border border-gray-100 flex flex-col gap-4 group cursor-pointer hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                                    className={`bg-white rounded-[24px] p-5 shadow-sm border ${team.isPinned ? 'border-amber-200/60 ring-1 ring-amber-100' : 'border-gray-100'} flex flex-col gap-4 group cursor-pointer hover:shadow-xl transition-all duration-300 hover:-translate-y-1`}
                                 >
                                     {/* Top Section */}
-                                    <div className="flex items-start justify-between">
-                                        <div className="flex gap-3">
+                                    <div className="flex items-start justify-between gap-3">
+                                        <div className="flex gap-3 min-w-0">
                                             <div className="w-12 h-12 rounded-full flex items-center justify-center overflow-hidden border border-gray-100 shrink-0 bg-white shadow-sm">
                                                 {team.logo ? (
                                                     <img src={team.logo} className="w-full h-full object-cover" alt={team.name} />
@@ -179,25 +274,30 @@ const Teams = () => {
                                                     <Users className="text-black" size={24} />
                                                 )}
                                             </div>
-                                            <div className="pt-0.5">
+                                            <div className="pt-0.5 min-w-0">
                                                 <h3 className="font-bold text-[#1f2937] text-lg leading-tight line-clamp-1">{team.name}</h3>
-                                                <p className="text-theme-text-muted text-[13px] font-medium mt-0.5">
+                                                <p className="text-theme-text-muted text-[13px] font-medium mt-0.5 truncate">
                                                     {team.owner?.firstName ? `Owner: ${team.owner.firstName}` : 'Workspace'}
                                                 </p>
                                             </div>
                                         </div>
 
+                                        {team.isPinned && (
+                                            <button
+                                                type="button"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    handlePinTeam(team._id);
+                                                }}
+                                                className="flex items-center gap-1.5 bg-[#fef3c7] hover:bg-[#fde68a] text-[#b45309] border border-[#fde68a] px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide shrink-0 transition-colors shadow-xs cursor-pointer"
+                                                title="Pinned Team (Click to unpin)"
+                                            >
+                                                <Pin size={12} className="fill-[#b45309] text-[#b45309] -rotate-45" />
+                                                <span>PINNED</span>
+                                            </button>
+                                        )}
                                     </div>
                                     
-                                    {/* Tags under Title */}
-                                    <div className="flex gap-2">
-                                        <span className="bg-[#fcf3e3] text-[#c28e46] font-bold text-[10px] px-3 py-1.5 rounded-lg uppercase tracking-wider">
-                                            {team.status || 'ACTIVE'}
-                                        </span>
-                                        <span className="bg-[#fcf3e3] text-[#c28e46] font-bold text-[10px] px-3 py-1.5 rounded-lg uppercase tracking-wider">
-                                            {team.myRole === 'leader' ? 'LEADER' : team.myRole || 'MEMBER'}
-                                        </span>
-                                    </div>
 
                                     {/* Gray info block */}
                                     <div className="bg-[#f5f6fb] rounded-[20px] p-4 flex flex-col gap-3 mt-1">
@@ -242,24 +342,31 @@ const Teams = () => {
 
                                     {/* Footer (Button) */}
                                     <div className="flex items-center gap-3 mt-2">
-                                        <div className="relative" onMouseLeave={() => setActiveMenuId(null)}>
+                                        <div 
+                                            className="relative"
+                                            data-menu-id={team._id}
+                                            onClick={(e) => e.stopPropagation()}
+                                        >
                                             <button 
                                                 onClick={(e) => {
                                                     e.stopPropagation();
                                                     setActiveMenuId(activeMenuId === team._id ? null : team._id);
                                                 }}
-                                                className="w-12 h-12 flex items-center justify-center rounded-full border border-gray-200 text-[#5a67f8] hover:bg-gray-50 transition-colors shrink-0 shadow-sm"
+                                                className="w-12 h-12 flex items-center justify-center rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors shrink-0 shadow-sm cursor-pointer"
                                             >
-                                                <MoreHorizontal size={20} className="text-theme-text-muted" />
+                                                <MoreHorizontal size={20} className="text-gray-600" />
                                             </button>
                                             
                                             {activeMenuId === team._id && (
-                                                <div className="absolute bottom-full left-0 mb-2 w-48 bg-white border border-gray-100 shadow-xl rounded-2xl overflow-hidden z-50">
+                                                <div 
+                                                    onClick={(e) => e.stopPropagation()}
+                                                    className="absolute bottom-full left-0 mb-2 w-48 bg-white border border-gray-100 shadow-xl rounded-2xl overflow-hidden z-50"
+                                                >
                                                     <button 
                                                         onClick={(e) => { e.stopPropagation(); handlePinTeam(team._id); setActiveMenuId(null); }}
-                                                        className="w-full text-left px-4 py-3 text-[13px] font-semibold text-gray-700 hover:bg-gray-50 flex items-center gap-3 border-b border-gray-50 transition-colors"
+                                                        className="w-full text-left px-4 py-3 text-[13px] font-semibold text-gray-700 hover:bg-gray-50 flex items-center gap-3 border-b border-gray-50 transition-colors cursor-pointer"
                                                     >
-                                                        <Pin size={16} className={team.isPinned ? "fill-current" : ""} /> {team.isPinned ? 'Unpin Team' : 'Pin Team'}
+                                                        <Pin size={16} className={team.isPinned ? "fill-[#b45309] text-[#b45309] -rotate-45" : "text-gray-500 -rotate-45"} /> {team.isPinned ? 'Unpin Team' : 'Pin Team'}
                                                     </button>
                                                     <button 
                                                         onClick={(e) => { 
@@ -267,14 +374,14 @@ const Teams = () => {
                                                             navigate(getVanityTeamUrl(team), { state: { initialTab: 'settings' } }); 
                                                             setActiveMenuId(null); 
                                                         }}
-                                                        className="w-full text-left px-4 py-3 text-[13px] font-semibold text-gray-700 hover:bg-gray-50 flex items-center gap-3 border-b border-gray-50 transition-colors"
+                                                        className="w-full text-left px-4 py-3 text-[13px] font-semibold text-gray-700 hover:bg-gray-50 flex items-center gap-3 border-b border-gray-50 transition-colors cursor-pointer"
                                                     >
                                                         <Settings size={16} /> Open Settings
                                                     </button>
                                                     {team.myRole === 'leader' && (
                                                         <button 
                                                             onClick={(e) => { e.stopPropagation(); handleArchiveTeam(team._id); setActiveMenuId(null); }}
-                                                            className="w-full text-left px-4 py-3 text-[13px] font-semibold text-red-500 hover:bg-red-50 flex items-center gap-3 transition-colors"
+                                                            className="w-full text-left px-4 py-3 text-[13px] font-semibold text-red-500 hover:bg-red-50 flex items-center gap-3 transition-colors cursor-pointer"
                                                         >
                                                             <Archive size={16} /> Archive Team
                                                         </button>
@@ -282,7 +389,13 @@ const Teams = () => {
                                                 </div>
                                             )}
                                         </div>
-                                        <button className="flex-1 bg-[#5a67f8] hover:bg-[#4c57d8] text-theme-text-primary font-semibold py-3.5 rounded-full shadow-sm transition-colors text-[15px]">
+                                        <button 
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                navigate(getVanityTeamUrl(team));
+                                            }}
+                                            className="flex-1 bg-black hover:bg-neutral-800 text-white font-semibold py-3.5 rounded-full shadow-sm transition-colors text-[15px] cursor-pointer"
+                                        >
                                             Open Workspace
                                         </button>
                                     </div>
@@ -300,6 +413,15 @@ const Teams = () => {
                     setCreateModalOpen(false);
                     setInitialTeamName("");
                 }}
+                onSuccess={(newTeam) => {
+                    dispatch(addTeam(newTeam));
+                    navigate(getVanityTeamUrl(newTeam));
+                }}
+            />
+
+            <JoinTeamModal
+                isOpen={joinModalOpen}
+                onClose={() => setJoinModalOpen(false)}
                 onSuccess={(newTeam) => {
                     dispatch(addTeam(newTeam));
                     navigate(getVanityTeamUrl(newTeam));

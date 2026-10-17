@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { useSelector } from 'react-redux';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
 
 const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
+    const currentUser = useSelector(store => store.user?.user?.DATA || store.user);
     const [name, setName] = useState(team.name);
     const [description, setDescription] = useState(team.description || '');
     const [loading, setLoading] = useState(false);
@@ -17,6 +19,7 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
 
     const soccerRef = null;
     const isLeader = myRole === 'leader';
+    const canManageInvite = isLeader || myRole === 'admin';
 
     const handleLogoChange = async (e) => {
         const file = e.target.files[0];
@@ -73,7 +76,8 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
     };
 
     const copyCode = () => {
-        const fullLink = window.location.origin + '/invite/' + inviteCode;
+        const inviterParam = currentUser?._id ? `?by=${currentUser._id}` : '';
+        const fullLink = `${window.location.origin}/invite/${inviteCode}${inviterParam}`;
         navigator.clipboard.writeText(fullLink);
         setAlertData({ type: 'success', title: 'Copied!', message: "Invite link copied to clipboard!" });
     };
@@ -149,25 +153,29 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
                 </form>
             </div>
 
-            {isLeader && (
+            {canManageInvite && (
                 <div className="bg-theme-bg-primary rounded-2xl p-7 shadow-2xl">
                     <h3 className="text-lg font-bold text-theme-text-primary mb-2">Invite Link</h3>
                     <p className="text-sm text-theme-text-muted mb-6">Share this link with others so they can join your team.</p>
 
                     <div className="flex items-center gap-4">
                         <div className="bg-theme-bg-primary rounded-xl px-4 py-3.5 flex-1 flex items-center justify-between shadow-inner overflow-hidden">
-                            <span className="font-mono text-sm text-theme-text-secondary truncate mr-2">{window.location.origin}/invite/{inviteCode}</span>
-                            <button onClick={copyCode} className="text-theme-text-muted hover:text-theme-text-primary transition-colors shrink-0" title="Copy to clipboard">
+                            <span className="font-mono text-sm text-theme-text-secondary truncate mr-2">
+                                {window.location.origin}/invite/{inviteCode}{currentUser?._id ? `?by=${currentUser._id}` : ''}
+                            </span>
+                            <button onClick={copyCode} className="text-theme-text-muted hover:text-theme-text-primary transition-colors shrink-0 cursor-pointer" title="Copy to clipboard">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 8m0 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z" /><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
                             </button>
                         </div>
-                        <button
-                            onClick={() => setIsRegenerateModalOpen(true)}
-                            disabled={generatingCode}
-                            className="bg-theme-bg-secondary hover:bg-white hover:text-black text-theme-text-primary font-bold py-3.5 px-5 rounded-xl transition-all disabled:opacity-50 whitespace-nowrap shadow-sm"
-                        >
-                            Revoke Link
-                        </button>
+                        {isLeader && (
+                            <button
+                                onClick={() => setIsRegenerateModalOpen(true)}
+                                disabled={generatingCode}
+                                className="bg-theme-bg-secondary hover:bg-white hover:text-black text-theme-text-primary font-bold py-3.5 px-5 rounded-xl transition-all disabled:opacity-50 whitespace-nowrap shadow-sm cursor-pointer"
+                            >
+                                Revoke Link
+                            </button>
+                        )}
                     </div>
                 </div>
             )}

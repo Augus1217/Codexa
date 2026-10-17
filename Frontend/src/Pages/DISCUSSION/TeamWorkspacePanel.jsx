@@ -104,7 +104,8 @@ const TeamWorkspacePanel = () => {
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
-                      navigator.clipboard.writeText(window.location.origin + '/invite/' + (team.inviteCode || ''));
+                      const inviterParam = loggedUser?._id ? `?by=${loggedUser._id}` : '';
+                      navigator.clipboard.writeText(window.location.origin + '/invite/' + (team.inviteCode || '') + inviterParam);
                       setCopiedInviteCode(true);
                       setTimeout(() => {
                         setCopiedInviteCode(false);

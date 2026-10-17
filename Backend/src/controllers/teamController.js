@@ -103,9 +103,16 @@ async function listMyTeams(req, res) {
         return {
             ...team.toObject(),
             myRole: membership ? membership.role : 'member',
-            isPinned: membership ? membership.isPinned : false,
+            isPinned: membership ? Boolean(membership.isPinned) : false,
             members: teamMembers
         };
+    });
+
+    teamsWithRole.sort((a, b) => {
+        const aPinned = Boolean(a.isPinned);
+        const bPinned = Boolean(b.isPinned);
+        if (aPinned === bPinned) return 0;
+        return aPinned ? -1 : 1;
     });
 
     res.json({ teams: teamsWithRole });
@@ -159,9 +166,10 @@ async function generateInviteCode(req, res) {
 // Get Invite Details
 async function getInviteDetails(req, res) {
   const { code } = req.params;
+  const { by } = req.query;
   try {
     const team = await Team.findOne({ inviteCode: code, status: 'active' })
-      .select('name description logo ownerId inviteCodeExpiresAt')
+      .select('name description logo ownerId inviteCodeExpiresAt memberCount')
       .populate('ownerId', 'firstName lastName photoUrl username');
 
     if (!team) return res.status(404).json({ error: 'Invalid or expired invite code' });
@@ -170,7 +178,78 @@ async function getInviteDetails(req, res) {
       return res.status(410).json({ error: 'Invite code has expired' });
     }
 
-    res.json({ success: true, team });
+    const activeMemberCount = await TeamMember.countDocuments({ teamId: team._id, status: 'active' });
+
+    let inviter = null;
+
+    // 1. If explicit inviter query parameter ?by=<userId> is passed, check if valid active member
+    if (by && mongoose.Types.ObjectId.isValid(by)) {
+      const inviterMember = await TeamMember.findOne({ teamId: team._id, userId: by, status: 'active' })
+        .populate('userId', 'firstName lastName photoUrl username');
+      if (inviterMember && inviterMember.userId) {
+        inviter = {
+          _id: inviterMember.userId._id,
+          firstName: inviterMember.userId.firstName,
+          lastName: inviterMember.userId.lastName,
+          photoUrl: inviterMember.userId.photoUrl,
+          username: inviterMember.userId.username,
+          role: inviterMember.role
+        };
+      }
+    }
+
+    // 2. If no valid ?by inviter found, look for team's leader
+    if (!inviter) {
+      const leaderMember = await TeamMember.findOne({ teamId: team._id, role: 'leader', status: 'active' })
+        .populate('userId', 'firstName lastName photoUrl username');
+      if (leaderMember && leaderMember.userId) {
+        inviter = {
+          _id: leaderMember.userId._id,
+          firstName: leaderMember.userId.firstName,
+          lastName: leaderMember.userId.lastName,
+          photoUrl: leaderMember.userId.photoUrl,
+          username: leaderMember.userId.username,
+          role: leaderMember.role
+        };
+      }
+    }
+
+    // 3. Fallback to any admin
+    if (!inviter) {
+      const adminMember = await TeamMember.findOne({ teamId: team._id, role: 'admin', status: 'active' })
+        .populate('userId', 'firstName lastName photoUrl username');
+      if (adminMember && adminMember.userId) {
+        inviter = {
+          _id: adminMember.userId._id,
+          firstName: adminMember.userId.firstName,
+          lastName: adminMember.userId.lastName,
+          photoUrl: adminMember.userId.photoUrl,
+          username: adminMember.userId.username,
+          role: adminMember.role
+        };
+      }
+    }
+
+    // 4. Fallback to team.ownerId
+    if (!inviter && team.ownerId) {
+      inviter = {
+        _id: team.ownerId._id,
+        firstName: team.ownerId.firstName,
+        lastName: team.ownerId.lastName,
+        photoUrl: team.ownerId.photoUrl,
+        username: team.ownerId.username,
+        role: 'leader'
+      };
+    }
+
+    res.json({
+      success: true,
+      team: {
+        ...team.toObject(),
+        memberCount: activeMemberCount || team.memberCount || 1,
+        inviter: inviter || (team.ownerId ? { ...team.ownerId.toObject(), role: 'leader' } : null)
+      }
+    });
   } catch (err) {
     return handleRouteError(err, res);
   }
@@ -178,7 +257,7 @@ async function getInviteDetails(req, res) {
 
 // Join team via invite code
 async function joinTeam(req, res) {
-  const { code } = req.body;
+  const { code, by } = req.body;
   try {
     const team = await Team.findOne({ inviteCode: code, status: 'active' });
     if (!team) return res.status(404).json({ error: 'Invalid or expired invite code' });
@@ -186,6 +265,13 @@ async function joinTeam(req, res) {
     if (team.inviteCodeExpiresAt && team.inviteCodeExpiresAt < new Date()) {
       return res.status(410).json({ error: 'Invite code has expired' });
     }
+
+    let inviterId = null;
+    if (by && mongoose.Types.ObjectId.isValid(by)) {
+      const validInviter = await TeamMember.findOne({ teamId: team._id, userId: by, status: 'active' });
+      if (validInviter) inviterId = validInviter.userId;
+    }
+    if (!inviterId) inviterId = team.ownerId;
 
     const existing = await TeamMember.findOne({ teamId: team._id, userId: req.user._id });
     if (existing && existing.status === 'active') {
@@ -198,12 +284,12 @@ async function joinTeam(req, res) {
       if (existing) {
         await TeamMember.updateOne(
           { _id: existing._id },
-          { status: 'active', role: 'member', joinedAt: new Date() },
+          { status: 'active', role: 'member', joinedAt: new Date(), invitedBy: inviterId },
           { session }
         );
       } else {
         await TeamMember.create([{
-          teamId: team._id, userId: req.user._id, role: 'member', invitedBy: team.ownerId
+          teamId: team._id, userId: req.user._id, role: 'member', invitedBy: inviterId
         }], { session });
       }
       await Team.updateOne({ _id: team._id }, { $inc: { memberCount: 1 } }, { session });

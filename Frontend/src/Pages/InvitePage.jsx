@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import BASE_URL from './auth/baseURL';
 import AlertModal from './PROJECT-MANAGER/AlertModal';
 
 const InvitePage = () => {
     const { code } = useParams();
+    const [searchParams] = useSearchParams();
+    const inviterBy = searchParams.get('by');
     const navigate = useNavigate();
     const [inviteData, setInviteData] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -18,6 +20,7 @@ const InvitePage = () => {
             try {
                 setLoading(true);
                 const res = await axios.get(`${BASE_URL}/teams/invite/${code}`, {
+                    params: inviterBy ? { by: inviterBy } : {},
                     withCredentials: true
                 });
                 
@@ -36,13 +39,14 @@ const InvitePage = () => {
         if (code) {
             fetchInviteDetails();
         }
-    }, [code]);
+    }, [code, inviterBy]);
 
     const handleAcceptInvite = async () => {
         try {
             setAccepting(true);
             const res = await axios.post(`${BASE_URL}/teams/join`, {
-                code
+                code,
+                by: inviterBy || undefined
             }, {
                 withCredentials: true
             });
@@ -53,7 +57,7 @@ const InvitePage = () => {
             }
         } catch (err) {
             if (err.response?.status === 401) {
-                navigate('/login', { state: { returnTo: `/invite/${code}` } });
+                navigate('/login', { state: { returnTo: `/invite/${code}${inviterBy ? `?by=${inviterBy}` : ''}` } });
             } else {
                 setAlertData({ type: 'error', message: err.response?.data?.error || 'Failed to join team.' });
                 setAccepting(false);
@@ -89,6 +93,8 @@ const InvitePage = () => {
         );
     }
 
+    const inviter = inviteData?.inviter || inviteData?.ownerId;
+
     return (
         <div className="min-h-screen bg-[#000000] flex items-center justify-center font-poppins p-4">
             <div className="bg-[#0a0a0a] border border-theme-border-primary/10 rounded-2xl max-w-[440px] w-full p-8 flex flex-col items-center text-center shadow-2xl relative overflow-hidden">
@@ -99,19 +105,29 @@ const InvitePage = () => {
 
                 <div className="relative z-10 flex flex-col items-center w-full">
                     {/* Inviter Info */}
-                    {inviteData?.ownerId && (
+                    {inviter && (
                         <div className="flex flex-col items-center mb-6">
-                            <div className="w-12 h-12 rounded-full overflow-hidden border border-theme-border-primary/10 mb-3 shadow-lg">
-                                {inviteData.ownerId.photoUrl?.url ? (
-                                    <img src={inviteData.ownerId.photoUrl.url} alt="Inviter" className="w-full h-full object-cover" />
+                            <div className="w-14 h-14 rounded-full overflow-hidden border border-theme-border-primary/10 mb-3 shadow-lg bg-theme-bg-elevated flex items-center justify-center">
+                                {inviter.photoUrl?.url && inviter.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
+                                    <img src={inviter.photoUrl.url} alt="Inviter" className="w-full h-full object-cover" />
                                 ) : (
-                                    <div className="w-full h-full bg-theme-bg-elevated flex items-center justify-center text-theme-text-disabled font-bold">
-                                        {inviteData.ownerId.firstName?.[0]}
+                                    <div className="w-full h-full bg-zinc-800 flex items-center justify-center text-white text-lg font-bold">
+                                        {inviter.firstName ? inviter.firstName.charAt(0).toUpperCase() : 'U'}
                                     </div>
                                 )}
                             </div>
-                            <p className="text-theme-text-muted text-sm">
-                                <span className="text-theme-text-primary font-medium">{inviteData.ownerId.firstName} {inviteData.ownerId.lastName}</span> invited you to join
+                            <div className="flex items-center gap-2 justify-center">
+                                <span className="text-theme-text-primary font-semibold text-sm sm:text-base">
+                                    {inviter.firstName} {inviter.lastName}
+                                </span>
+                                {inviter.role && (
+                                    <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-300 font-medium">
+                                        {inviter.role.charAt(0).toUpperCase() + inviter.role.slice(1)}
+                                    </span>
+                                )}
+                            </div>
+                            <p className="text-theme-text-muted text-sm mt-1">
+                                invited you to join
                             </p>
                         </div>
                     )}
@@ -128,16 +144,24 @@ const InvitePage = () => {
                     <h1 className="text-3xl font-extrabold text-theme-text-primary mb-2 tracking-tight">{inviteData?.name}</h1>
                     
                     {inviteData?.description && (
-                        <p className="text-theme-text-disabled text-sm mb-8 leading-relaxed max-w-[90%]">
+                        <p className="text-theme-text-disabled text-sm mb-5 leading-relaxed max-w-[90%]">
                             {inviteData.description}
                         </p>
                     )}
+
+                    {/* Total Members Indicator */}
+                    <div className="flex items-center justify-center gap-2 text-zinc-300 text-sm font-medium mb-7">
+                        <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 inline-block shrink-0 shadow-xs"></span>
+                        <span>
+                            {Number(inviteData?.memberCount || 1).toLocaleString()} {inviteData?.memberCount === 1 ? 'Member' : 'Members'}
+                        </span>
+                    </div>
 
                     {/* Accept Button */}
                     <button
                         onClick={handleAcceptInvite}
                         disabled={accepting}
-                        className="w-full bg-theme-text-primary text-theme-bg-primary hover:opacity-90 active:scale-[0.98] font-bold py-3.5 rounded-xl transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] flex items-center justify-center gap-2"
+                        className="w-full bg-theme-text-primary text-theme-bg-primary hover:opacity-90 active:scale-[0.98] font-bold py-3.5 rounded-xl transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] flex items-center justify-center gap-2 cursor-pointer"
                     >
                         {accepting ? (
                             <div className="w-5 h-5 border-2 border-black/20 border-t-black rounded-full animate-spin"></div>
