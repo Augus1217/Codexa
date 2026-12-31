@@ -74,7 +74,7 @@ const Background = () => (
         <div
             className="absolute left-1/2 top-[-10%] h-[520px] w-[900px] -translate-x-1/2 rounded-full blur-3xl"
             style={{
-                background: "radial-gradient(closest-side, rgba(139,92,246,0.12), transparent 70%)",
+                background: "radial-gradient(closest-side, rgba(255, 255, 255,0.12), transparent 70%)",
             }}
         />
         {/* center glow */}
@@ -230,7 +230,7 @@ const Hero = () => {
                 transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
                 className="mt-8 flex flex-col items-center text-center"
             >
-                <h1 className="text-3xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 sm:text-5xl lg:text-6xl pb-2">
+                <h1 className="text-3xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-zinc-300 via-pink-400 to-zinc-300 sm:text-5xl lg:text-6xl pb-2">
                     Hello there, {displayName}.
                 </h1>
                 <h2 className="mt-1 text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-theme-text-secondary">
@@ -263,10 +263,10 @@ const SuggestionCard = ({ label, sub, icon: Icon, onSend }) => (
         className="flex flex-col items-start text-left justify-between h-full w-full rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 transition-all duration-300 hover:bg-white/[0.06] hover:border-white/20 hover:shadow-lg group"
     >
         <div className="flex items-center justify-between w-full mb-2">
-            <span className="text-sm font-semibold text-zinc-200 group-hover:text-purple-300 transition-colors">
+            <span className="text-sm font-semibold text-zinc-200 group-hover:text-zinc-300 transition-colors">
                 {label}
             </span>
-            <div className="p-2 rounded-xl bg-white/[0.04] text-theme-text-muted group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-all">
+            <div className="p-2 rounded-xl bg-white/[0.04] text-theme-text-muted group-hover:text-zinc-300 group-hover:bg-white/10 transition-all">
                 <Icon className="h-4 w-4" />
             </div>
         </div>
@@ -472,7 +472,7 @@ export default function AetherAI() {
                                 className="flex items-center gap-2 rounded-full border border-white/15 bg-[#18181c]/80 px-4 py-2 text-xs sm:text-sm text-zinc-200 backdrop-blur-xl shadow-lg transition-all hover:bg-white/10 hover:border-white/25 hover:text-theme-text-primary"
                                 title="Start a new chat"
                             >
-                                <Plus className="h-4 w-4 text-purple-400" />
+                                <Plus className="h-4 w-4 text-zinc-300" />
                                 <span className="font-semibold tracking-wide hidden sm:inline">New Chat</span>
                             </motion.button>
                         </div>

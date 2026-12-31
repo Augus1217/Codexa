@@ -31,7 +31,7 @@ const SecurityView = ({ security }) => {
               
               <div className="mt-4 flex flex-wrap gap-2">
                 {security.hasJWT && <span className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-green-500/10 text-green-400 border border-green-500/20 font-bold uppercase"><CheckCircle2 className="w-3 h-3" /> JSON Web Tokens</span>}
-                {security.hasOAuth && <span className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold uppercase"><CheckCircle2 className="w-3 h-3" /> OAuth Providers</span>}
+                {security.hasOAuth && <span className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-white/10 text-zinc-300 border border-white/20 font-bold uppercase"><CheckCircle2 className="w-3 h-3" /> OAuth Providers</span>}
                 {security.hasSessions && <span className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold uppercase"><CheckCircle2 className="w-3 h-3" /> Cookie Sessions</span>}
                 {security.hasRBAC && <span className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-orange-500/10 text-orange-400 border border-orange-500/20 font-bold uppercase"><CheckCircle2 className="w-3 h-3" /> Role-Based Access</span>}
               </div>
@@ -61,13 +61,13 @@ const SecurityView = ({ security }) => {
         {security.middlewareFiles && security.middlewareFiles.length > 0 && (
           <div className="p-5 bg-theme-bg-secondary rounded-xl border border-white/[0.05]">
             <div className="flex items-center gap-2 mb-4">
-              <Network className="w-4 h-4 text-purple-400" />
+              <Network className="w-4 h-4 text-zinc-300" />
               <h3 className="text-sm font-bold text-theme-text-primary">Security Middleware</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               {security.middlewareFiles.map((file, i) => (
                 <div key={i} className="flex items-center gap-2 p-3 bg-theme-bg-primary rounded-lg border border-white/[0.05]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-300" />
                   <span className="text-sm text-theme-text-secondary font-mono truncate">{file}</span>
                 </div>
               ))}

@@ -16,7 +16,7 @@ export const PrimaryEdge = memo(function PrimaryEdge({ sourceX, sourceY, targetX
             path={edgePath}
             markerEnd={markerEnd}
             style={{
-                stroke: '#6366F1',
+                stroke: '#d4d4d8',
                 strokeWidth: 2.5,
                 strokeLinecap: 'round',
             }}
@@ -39,7 +39,7 @@ export const SecondaryEdge = memo(function SecondaryEdge({ sourceX, sourceY, tar
             path={edgePath}
             markerEnd={markerEnd}
             style={{
-                stroke: '#6366F1',
+                stroke: '#d4d4d8',
                 strokeWidth: 1.5,
                 strokeDasharray: '6 4',
                 strokeLinecap: 'round',

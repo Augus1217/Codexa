@@ -4,6 +4,7 @@ import axios from "axios";
 import { addConnectionUser } from "../utils/connectionSlice";
 import BASE_URL from "../Pages/auth/baseURL";
 import { useNavigate } from "react-router-dom";
+import { WritingBenchContent, ExpandableMistBlock } from "../components/WritingBench";
 
 
 
@@ -197,13 +198,17 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
 
                         </div>
                         {/* About */}
-                        <div className="w-full mt-2 bg-base-200 border border-base-300 p-5 rounded-2xl">
+                        <div className="w-full mt-2 bg-[#15161a] p-5 rounded-2xl">
                             <h3 className="text-xl font-semibold mb-3 text-secondary-content">
                                 About
                             </h3>
-                            <p className="text-info leading-relaxed">
-                                {user?.about}
-                            </p>
+                            <ExpandableMistBlock collapsedHeight={160} mistColor="#15161a">
+                                <WritingBenchContent
+                                    value={user?.about}
+                                    fallbackMode="markdown"
+                                    emptyText="Complete your profile to share your about section."
+                                />
+                            </ExpandableMistBlock>
                         </div>
                     </div>
 

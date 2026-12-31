@@ -23,17 +23,17 @@ mermaid.initialize({
     themeVariables: {
         darkMode: true,
         background: "#0c0c10",
-        primaryColor: "#7c3aed",
+        primaryColor: "#d4d4d8",
         primaryTextColor: "#f4f4f5",
-        primaryBorderColor: "#a855f7",
-        lineColor: "#c084fc",
+        primaryBorderColor: "#a1a1aa",
+        lineColor: "#e4e4e7",
         secondaryColor: "#1e1b4b",
         tertiaryColor: "#18181b",
         textColor: "#e4e4e7",
         mainBkg: "#181820",
-        nodeBorder: "#a855f7",
+        nodeBorder: "#a1a1aa",
         clusterBkg: "rgba(24, 24, 32, 0.7)",
-        clusterBorder: "rgba(168, 85, 247, 0.4)",
+        clusterBorder: "rgba(255, 255, 255, 0.4)",
         fontFamily: "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
     },
     securityLevel: "loose",
@@ -413,7 +413,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
             {/* Standard Header / Toolbar */}
             <div className="flex items-center justify-between px-4 py-2.5 bg-[#14141d]/80 text-theme-text-muted select-none">
                 <div className="flex items-center gap-2">
-                    <div className="p-1 rounded-lg bg-purple-500/20 text-purple-300">
+                    <div className="p-1 rounded-lg bg-white/20 text-zinc-300">
                         <Network className="w-3.5 h-3.5" />
                     </div>
                     <span className="font-semibold text-zinc-200 tracking-wide text-xs">
@@ -427,7 +427,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                         <button
                             onClick={() => setViewMode("preview")}
                             className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium transition-all ${
-                                viewMode === "preview" ? "bg-purple-600 text-theme-text-primary shadow-sm" : "text-theme-text-muted hover:text-zinc-200"
+                                viewMode === "preview" ? "bg-white text-black shadow-sm" : "text-theme-text-muted hover:text-zinc-200"
                             }`}
                         >
                             <Eye className="w-3 h-3" />
@@ -436,7 +436,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                         <button
                             onClick={() => setViewMode("source")}
                             className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium transition-all ${
-                                viewMode === "source" ? "bg-purple-600 text-theme-text-primary shadow-sm" : "text-theme-text-muted hover:text-zinc-200"
+                                viewMode === "source" ? "bg-white text-black shadow-sm" : "text-theme-text-muted hover:text-zinc-200"
                             }`}
                         >
                             <Code className="w-3 h-3" />
@@ -481,7 +481,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
             {/* Standard Content Display */}
             <div className="p-4 overflow-x-auto min-h-[140px] flex items-center justify-center relative bg-gradient-to-b from-[#0e0e14] to-[#0a0a0e]">
                 {viewMode === "source" ? (
-                    <pre className="w-full text-theme-text-secondary font-mono text-xs leading-relaxed p-3 bg-theme-bg-primary/40 rounded-xl overflow-x-auto selection:bg-purple-500/30">
+                    <pre className="w-full text-theme-text-secondary font-mono text-xs leading-relaxed p-3 bg-theme-bg-primary/40 rounded-xl overflow-x-auto selection:bg-white/30">
                         <code>{cleanCode}</code>
                     </pre>
                 ) : renderError ? (
@@ -496,7 +496,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                         <div className="flex gap-2 pt-2">
                             <button
                                 onClick={() => setViewMode("source")}
-                                className="px-3 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 text-xs font-semibold transition-all cursor-pointer"
+                                className="px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-zinc-300 text-xs font-semibold transition-all cursor-pointer"
                             >
                                 View Source
                             </button>
@@ -510,7 +510,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                     />
                 ) : !isFullscreen ? (
                     <div className="flex items-center gap-2 text-theme-text-disabled text-xs py-8">
-                        <div className="w-4 h-4 border-2 border-purple-400/40 border-t-purple-400 rounded-full animate-spin" />
+                        <div className="w-4 h-4 border-2 border-white/40 border-t-purple-400 rounded-full animate-spin" />
                         <span>Rendering diagram...</span>
                     </div>
                 ) : null}
@@ -546,7 +546,7 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                         >
                             {viewMode === "source" ? (
                                 <div className="absolute inset-0 flex items-center justify-center p-8 sm:p-24 bg-[#0a0a0f] cursor-default" onPointerDown={e => e.stopPropagation()}>
-                                    <pre className="w-full h-full max-w-5xl text-theme-text-secondary font-mono text-sm leading-relaxed p-6 bg-theme-bg-primary/60 rounded-2xl overflow-auto selection:bg-purple-500/30">
+                                    <pre className="w-full h-full max-w-5xl text-theme-text-secondary font-mono text-sm leading-relaxed p-6 bg-theme-bg-primary/60 rounded-2xl overflow-auto selection:bg-white/30">
                                         <code>{cleanCode}</code>
                                     </pre>
                                 </div>

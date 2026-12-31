@@ -7,6 +7,7 @@ import Toast from "@/components/ui/Toast";
 import { AnimatePresence } from "framer-motion";
 import { addNewUser } from "@/utils/userSlice";
 import CustomSelect from '@/components/ui/CustomSelect';
+import { WritingBenchField, WritingBenchContent, ExpandableMistBlock } from '@/components/WritingBench';
 
 
 function parseFlatSkills(input) {
@@ -475,13 +476,17 @@ const EditProfile = () => {
                             </div>
 
                             {/* About Bio */}
-                            <div className="p-4 rounded-2xl bg-[#0a0a0a] space-y-2">
+                            <div className="p-4 rounded-2xl bg-[#15161a] space-y-2">
                                 <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
                                     <FileText className="w-3.5 h-3.5 text-theme-text-primary" /> Bio & About
                                 </span>
-                                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed break-words">
-                                    {user?.about || "Complete your profile to share your journey and background here!"}
-                                </p>
+                                <ExpandableMistBlock collapsedHeight={140} mistColor="#15161a">
+                                    <WritingBenchContent
+                                        value={user?.about}
+                                        fallbackMode="markdown"
+                                        emptyText="Complete your profile to share your journey and background here!"
+                                    />
+                                </ExpandableMistBlock>
                             </div>
 
                             {/* Tech Stack Chips */}
@@ -815,16 +820,16 @@ const EditProfile = () => {
                                         </div>
                                     )}
 
-                                    {/* ABOUT BIO TEXTAREA */}
-                                    <div className="space-y-1.5 pt-2">
-                                        <label htmlFor="about" className="text-xs font-semibold text-gray-300 ml-1">About Me & Professional Bio</label>
-                                        <textarea
-                                            id="about"
-                                            rows={4}
-                                            placeholder="Tell the community about your passions, achievements, and technical goals..."
-                                            className="w-full rounded-2xl bg-theme-bg-primary px-4 py-3 text-theme-text-primary placeholder-gray-600 text-sm leading-relaxed resize-y transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-white/30"
+                                    {/* ABOUT BIO WRITING BENCH */}
+                                    <div className="space-y-2 pt-2">
+                                        <label className="text-xs font-semibold text-gray-300 ml-1 block">About Me & Professional Bio</label>
+                                        <WritingBenchField
+                                            label="About Me & Professional Bio"
                                             value={formData.about}
-                                            onChange={handleChange}
+                                            onChange={(text) => setFormData((prev) => ({ ...prev, about: text }))}
+                                            maxLength={5000}
+                                            size="compact"
+                                            placeholder="Tell the community about your passions, achievements, and technical goals..."
                                         />
                                     </div>
                                 </div>

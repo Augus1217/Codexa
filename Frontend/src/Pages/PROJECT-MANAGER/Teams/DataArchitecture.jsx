@@ -139,7 +139,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
       label: rel.field,
       type: 'smoothstep',
       animated: true,
-      style: { stroke: '#8b5cf6', strokeWidth: 2 },
+      style: { stroke: '#a1a1aa', strokeWidth: 2 },
       labelStyle: { fill: '#a78bfa', fontWeight: 500, fontSize: 10 },
       labelBgStyle: { fill: '#1a1a1a', fillOpacity: 0.8 },
       labelBgPadding: [4, 4],
@@ -302,7 +302,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
                           <span>{model.fields?.length || 0} fields</span>
                         </div>
                         <div className="flex items-center gap-1.5 text-theme-text-secondary">
-                          <Link2 className="w-4 h-4 text-purple-400" />
+                          <Link2 className="w-4 h-4 text-zinc-300" />
                           <span>{relations.length} relationships</span>
                         </div>
                       </div>
@@ -380,7 +380,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
                           {field.name.toLowerCase() === 'id' || field.name.toLowerCase() === '_id' ? (
                             <Key className="w-4 h-4 text-amber-400" />
                           ) : field.ref ? (
-                            <Link2 className="w-4 h-4 text-purple-400" />
+                            <Link2 className="w-4 h-4 text-zinc-300" />
                           ) : null}
                           <span className={`font-mono text-sm ${field.required ? 'text-theme-text-primary font-bold' : 'text-theme-text-secondary'}`}>
                             {field.name}
@@ -393,7 +393,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
                       <div className="flex items-center gap-3 text-xs">
                         <span className="font-mono text-emerald-400/80 bg-emerald-400/10 px-1.5 py-0.5 rounded">{field.type}</span>
                         {field.ref && (
-                          <span className="flex items-center gap-1 text-purple-400 bg-purple-400/10 px-1.5 py-0.5 rounded">
+                          <span className="flex items-center gap-1 text-zinc-300 bg-white/10 px-1.5 py-0.5 rounded">
                             → {field.ref}
                           </span>
                         )}
@@ -417,7 +417,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
               {computedRelationships.filter(r => r.source === selectedEntity.name).length > 0 && (
                 <div>
                   <h4 className="text-sm font-bold text-theme-text-primary mb-4 flex items-center gap-2 uppercase tracking-wider">
-                    <Network className="w-4 h-4 text-purple-400" /> 
+                    <Network className="w-4 h-4 text-zinc-300" /> 
                     Outgoing References
                   </h4>
                   <div className="space-y-2">
@@ -428,8 +428,8 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
                           <span className="text-[10px] text-theme-text-muted font-mono bg-theme-bg-secondary px-2 py-0.5 rounded-full border border-white/[0.05] -mb-2 relative z-10">
                             {rel.field} {rel.isArray ? '([ ])' : ''}
                           </span>
-                          <div className="w-full h-px bg-gradient-to-r from-transparent via-purple-500/50 to-purple-500/50 relative">
-                            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 border-t border-r border-purple-500/50 rotate-45"></div>
+                          <div className="w-full h-px bg-gradient-to-r from-transparent via-white/50 to-white/50 relative">
+                            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 border-t border-r border-white/50 rotate-45"></div>
                           </div>
                         </div>
                         <span className={`font-bold min-w-[100px] ${unresolvedRefs.includes(rel.target) ? 'text-rose-400' : 'text-theme-text-primary'}`}>

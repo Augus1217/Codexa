@@ -79,7 +79,7 @@ const ProcessingView = ({ status }) => {
         <div className="flex flex-col items-center justify-center h-full space-y-8 max-w-xl mx-auto text-center px-4">
             <div className="relative w-24 h-24 flex items-center justify-center">
                 <div className="absolute inset-0 border-t-2 border-r-2 border-blue-200 rounded-full animate-[spin_3s_linear_infinite]" />
-                <div className="absolute inset-2 border-b-2 border-l-2 border-purple-200 rounded-full animate-[spin_2s_linear_infinite_reverse]" />
+                <div className="absolute inset-2 border-b-2 border-l-2 border-zinc-200 rounded-full animate-[spin_2s_linear_infinite_reverse]" />
                 <div className="absolute inset-4 border-t-2 border-l-2 border-emerald-200 rounded-full animate-[spin_4s_linear_infinite]" />
                 <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg border border-gray-200 relative z-10">
                     <Activity className="w-5 h-5 text-gray-700 animate-pulse" />
@@ -274,7 +274,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
             case 'NEEDS_HUMAN_REVIEW':
             case 'NEEDS_REVIEW':
                 return (
-                    <span className="bg-purple-50 text-purple-700 border border-purple-200 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                    <span className="bg-zinc-100 text-zinc-900 border border-zinc-200 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
                         <HelpCircle className="w-4 h-4" />
                         <span>Needs Human Review</span>
                     </span>
@@ -315,7 +315,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
             case 'NOT_ADDRESSED':
                 return <span className="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[12px] font-bold">NOT ADDRESSED</span>;
             case 'NEEDS_HUMAN_REVIEW':
-                return <span className="text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded text-[12px] font-bold">NEEDS REVIEW</span>;
+                return <span className="text-zinc-900 bg-zinc-100 border border-zinc-200 px-2 py-0.5 rounded text-[12px] font-bold">NEEDS REVIEW</span>;
             default:
                 return <span className="text-gray-600 bg-gray-50 border border-gray-200 px-2 py-0.5 rounded text-[12px] font-bold">{status || 'UNVERIFIABLE'}</span>;
         }
@@ -359,7 +359,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
             case 'Not Satisfied':
                 return <span className="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[11px] font-bold">✗ Not Satisfied</span>;
             case 'Uncertain':
-                return <span className="text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded text-[11px] font-bold">? Uncertain</span>;
+                return <span className="text-zinc-900 bg-zinc-100 border border-zinc-200 px-2 py-0.5 rounded text-[11px] font-bold">? Uncertain</span>;
             default:
                 return <span className="text-gray-600 bg-gray-50 border border-gray-200 px-2 py-0.5 rounded text-[11px] font-bold">—</span>;
         }
@@ -410,8 +410,8 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                     <Icon className="w-3.5 h-3.5" /> {label} <span className="text-gray-400">—</span>
                 </div>
             );
-            const borderColor = data.success ? (color === 'emerald' ? 'border-emerald-200' : color === 'rose' ? 'border-rose-200' : color === 'purple' ? 'border-purple-200' : 'border-blue-200') : 'border-red-500/30';
-            const textColor = data.success ? (color === 'emerald' ? 'text-emerald-700' : color === 'rose' ? 'text-rose-700' : color === 'purple' ? 'text-purple-700' : 'text-blue-700') : 'text-red-400';
+            const borderColor = data.success ? (color === 'emerald' ? 'border-emerald-200' : color === 'rose' ? 'border-rose-200' : color === 'purple' ? 'border-zinc-200' : 'border-blue-200') : 'border-red-500/30';
+            const textColor = data.success ? (color === 'emerald' ? 'text-emerald-700' : color === 'rose' ? 'text-rose-700' : color === 'purple' ? 'text-zinc-900' : 'text-blue-700') : 'text-red-400';
             return (
                 <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gray-50 border ${borderColor} text-[12px] font-medium`}>
                     <Icon className={`w-3.5 h-3.5 ${textColor}`} />
@@ -540,7 +540,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                             <div className="flex items-center justify-end gap-2 text-[12px]">
                                                 {result.stats.partialCount > 0 && <span className="text-amber-700">{result.stats.partialCount} partial</span>}
                                                 {result.stats.notAddressedCount > 0 && <span className="text-rose-700">{result.stats.notAddressedCount} unaddressed</span>}
-                                                {result.stats.needsReviewCount > 0 && <span className="text-purple-700">{result.stats.needsReviewCount} review</span>}
+                                                {result.stats.needsReviewCount > 0 && <span className="text-zinc-900">{result.stats.needsReviewCount} review</span>}
                                             </div>
                                         </div>
                                     )}
@@ -779,8 +779,8 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                     {result?.qualityMetrics && (
                                         <div className="mb-16">
                                             <div className="flex items-center gap-3 mb-8 pb-4 border-b border-gray-200">
-                                                <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center justify-center">
-                                                    <BarChart3 className="w-4 h-4 text-indigo-600" />
+                                                <div className="w-8 h-8 rounded-lg bg-zinc-100 border border-zinc-200 flex items-center justify-center">
+                                                    <BarChart3 className="w-4 h-4 text-zinc-700" />
                                                 </div>
                                                 <h3 className="text-lg font-bold text-gray-900 tracking-tight">System Telemetry & Quality</h3>
                                             </div>
@@ -791,7 +791,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                                     { label: 'Skeptic Disputed', value: result.qualityMetrics.skeptic_contract_items_disputed, color: 'text-rose-600' },
                                                     { label: 'Judge Verified', value: result.qualityMetrics.judge_items_verified, color: 'text-blue-600' },
                                                     { label: 'Judge Rejected', value: result.qualityMetrics.judge_items_rejected, color: 'text-rose-600' },
-                                                    { label: 'Judge Uncertain', value: result.qualityMetrics.judge_items_uncertain, color: 'text-purple-600' },
+                                                    { label: 'Judge Uncertain', value: result.qualityMetrics.judge_items_uncertain, color: 'text-zinc-700' },
                                                     { label: 'Agreement Rate', value: `${Math.round((result.qualityMetrics.claimant_skeptic_agreement_rate || 0) * 100)}%`, color: 'text-gray-900' },
                                                     { label: 'Blocking Issues', value: result.qualityMetrics.number_of_blocking_issues, color: 'text-amber-600' },
                                                     { label: 'Agent Failures', value: result.qualityMetrics.agent_failure_count, color: 'text-gray-400' }
@@ -878,15 +878,15 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                         {/* 2.4 FOOTER ACTIONS */}
                         <div className="flex flex-col border-t border-gray-200 bg-white shrink-0">
                             {(submission?.status === 'NEEDS_HUMAN_REVIEW' || submission?.status === 'NEEDS_REVIEW') && (
-                                <div className="p-4 border-b border-gray-200 bg-purple-50">
-                                    <label className="block text-sm font-bold text-purple-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                <div className="p-4 border-b border-gray-200 bg-zinc-100">
+                                    <label className="block text-sm font-bold text-zinc-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                                         <HelpCircle className="w-4 h-4" /> Human Review Required
                                     </label>
                                     <textarea
                                         value={justification}
                                         onChange={(e) => setJustification(e.target.value)}
                                         placeholder="Provide justification for approval or rejection..."
-                                        className="w-full bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 text-gray-800 text-[15px] focus:outline-none focus:border-purple-500/50 transition-colors min-h-[60px] resize-y mb-3"
+                                        className="w-full bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 text-gray-800 text-[15px] focus:outline-none focus:border-white/50 transition-colors min-h-[60px] resize-y mb-3"
                                     />
                                     <div className="flex items-center gap-2">
                                         <button

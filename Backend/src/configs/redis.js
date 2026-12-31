@@ -2,11 +2,11 @@ const { createClient } = require("redis");
 
 const redis = createClient({
     socket: {
-        host: process.env.REDIS_HOST,
-        port: process.env.REDIS_PORT,
+        host: process.env.REDIS_HOST || "127.0.0.1",
+        port: Number(process.env.REDIS_PORT) || 6379,
     },
-    username: process.env.REDIS_USERNAME,
-    password: process.env.REDIS_PASSWORD,
+    ...(process.env.REDIS_USERNAME ? { username: process.env.REDIS_USERNAME } : {}),
+    ...(process.env.REDIS_PASSWORD ? { password: process.env.REDIS_PASSWORD } : {}),
 });
 
 redis.on("connect", () => {

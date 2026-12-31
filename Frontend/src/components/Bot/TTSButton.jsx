@@ -33,12 +33,12 @@ const TTSButton = ({ messageId, text }) => {
         if (status === 'loading') {
             Icon = Loader2;
             tooltip = "Preparing audio...";
-            iconClass = "w-3.5 h-3.5 animate-spin text-purple-400";
+            iconClass = "w-3.5 h-3.5 animate-spin text-zinc-300";
         } else if (status === 'playing') {
             Icon = Pause;
             tooltip = "Pause";
-            buttonClass = "text-purple-400 bg-purple-500/15 border border-purple-500/30 shadow-[0_0_12px_rgba(168,85,247,0.3)] hover:bg-purple-500/25";
-            iconClass = "w-3.5 h-3.5 text-purple-400 fill-purple-400 animate-pulse";
+            buttonClass = "text-zinc-300 bg-white/15 border border-white/30 shadow-[0_0_12px_rgba(255, 255, 255,0.3)] hover:bg-white/25";
+            iconClass = "w-3.5 h-3.5 text-zinc-300 fill-zinc-400 animate-pulse";
         } else if (status === 'paused') {
             Icon = Play;
             tooltip = "Resume";

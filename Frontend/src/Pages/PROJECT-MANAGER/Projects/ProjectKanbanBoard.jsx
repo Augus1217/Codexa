@@ -211,8 +211,8 @@ const ProjectKanbanBoard = ({ issues, teamId, onRefresh }) => {
 
     return (
         <div className="flex gap-4 overflow-x-auto pb-4 pt-2 snap-x custom-scrollbar w-full">
-            <KanbanColumn title="Low Priority" priority="low" issues={columns.low} colorClass="border-t-2 border-t-[#A7A0F8] bg-gradient-to-b from-[#A7A0F8]/5 to-transparent" teamId={teamId} onRefresh={onRefresh} />
-            <KanbanColumn title="Medium Priority" priority="medium" issues={columns.medium} colorClass="border-t-2 border-t-[#534AB7] bg-gradient-to-b from-[#534AB7]/5 to-transparent" teamId={teamId} onRefresh={onRefresh} />
+            <KanbanColumn title="Low Priority" priority="low" issues={columns.low} colorClass="border-t-2 border-t-[#e4e4e7] bg-gradient-to-b from-[#e4e4e7]/5 to-transparent" teamId={teamId} onRefresh={onRefresh} />
+            <KanbanColumn title="Medium Priority" priority="medium" issues={columns.medium} colorClass="border-t-2 border-t-[#ffffff] bg-gradient-to-b from-[#ffffff]/5 to-transparent" teamId={teamId} onRefresh={onRefresh} />
             <KanbanColumn title="High Priority" priority="high" issues={columns.high} colorClass="border-t-2 border-t-emerald-500 bg-gradient-to-b from-emerald-500/5 to-transparent" teamId={teamId} onRefresh={onRefresh} />
             <KanbanColumn title="Urgent" priority="urgent" issues={columns.urgent} colorClass="border-t-2 border-t-[#D9A441] bg-gradient-to-b from-[#D9A441]/5 to-transparent" teamId={teamId} onRefresh={onRefresh} />
         </div>

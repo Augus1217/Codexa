@@ -1,9 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
-import { setTeamDetail, removeTeam } from '../../../utils/projectSlice';
+import { setTeamDetail, removeTeam, updateTeamInList } from '../../../utils/projectSlice';
 import TeamMembersPanel from './TeamMembersPanel';
 import TeamSettingsPanel from './TeamSettingsPanel';
 import ProjectListView from '../Projects/ProjectListView';
@@ -12,7 +14,9 @@ import TeamOnboardingPanel from './TeamOnboardingPanel';
 import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
 import { getVanityProjectUrl } from '../../../utils/vanityUrls';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, ChevronDown, MoreVertical, Pencil, Trash2, X, Users } from 'lucide-react';
+import { WritingBenchContent, ExpandableMistBlock } from '../../../components/WritingBench';
+import GlowTabBar from '@/components/ui/GlowTabBar';
 
 const TeamDetail = ({ teamId, onBack }) => {
     const dispatch = useDispatch();
@@ -23,7 +27,91 @@ const TeamDetail = ({ teamId, onBack }) => {
     const [loading, setLoading] = useState(!cachedDetail?.isFetched);
     const [error, setError] = useState(null);
     const location = useLocation();
-    const [activeTab, setActiveTab] = useState(location.state?.initialTab || 'projects');
+    const [activeTab, setActiveTab] = useState(location.state?.initialTab || 'analytics');
+    const cachedProjects = useSelector(store => store.projects?.teamProjects?.[teamId]?.projects);
+    const [analyticsProjects, setAnalyticsProjects] = useState(cachedProjects || []);
+    const [analyticsProjectId, setAnalyticsProjectId] = useState('all');
+    const [analyticsTimeRange, setAnalyticsTimeRange] = useState('30');
+    const [projectMenuOpen, setProjectMenuOpen] = useState(false);
+    const [uploadingLogo, setUploadingLogo] = useState(false);
+    const [logoMenuOpen, setLogoMenuOpen] = useState(false);
+    const [logoPreviewOpen, setLogoPreviewOpen] = useState(false);
+    const projectMenuRef = useRef(null);
+    const logoMenuRef = useRef(null);
+    const logoInputRef = useRef(null);
+
+    const handleLogoChange = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file || !team) return;
+
+        setLogoMenuOpen(false);
+        setUploadingLogo(true);
+        const uploadForm = new FormData();
+        uploadForm.append("logo", file);
+
+        try {
+            const res = await axios.post(`${BASE_URL}/teams/${team._id}/logo/upload`, uploadForm, {
+                headers: { 'Content-Type': 'multipart/form-data' },
+                withCredentials: true
+            });
+            const updatedTeam = { ...team, logo: res.data.logo };
+            setTeam(updatedTeam);
+            dispatch(setTeamDetail({ teamId, team: updatedTeam, membership }));
+            dispatch(updateTeamInList(updatedTeam));
+            setAlertData({ type: 'success', title: 'Logo Updated', message: 'Team logo updated successfully!' });
+        } catch (err) {
+            setAlertData({ type: 'error', message: err.response?.data?.message || 'Failed to upload logo' });
+        } finally {
+            setUploadingLogo(false);
+            e.target.value = '';
+        }
+    };
+
+    const handleDeleteLogo = async () => {
+        if (!team || !team.logo) return;
+
+        setLogoMenuOpen(false);
+        setUploadingLogo(true);
+        try {
+            const res = await axios.patch(
+                `${BASE_URL}/teams/${team._id}`,
+                { name: team.name, description: team.description, logo: '' },
+                { withCredentials: true }
+            );
+            const updatedTeam = res.data?.team || { ...team, logo: '' };
+            setTeam(updatedTeam);
+            dispatch(setTeamDetail({ teamId, team: updatedTeam, membership }));
+            dispatch(updateTeamInList(updatedTeam));
+            setAlertData({ type: 'success', title: 'Logo Removed', message: 'Team logo reset to default.' });
+        } catch (err) {
+            setAlertData({ type: 'error', message: err.response?.data?.error || 'Failed to remove logo' });
+        } finally {
+            setUploadingLogo(false);
+        }
+    };
+
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (projectMenuRef.current && !projectMenuRef.current.contains(event.target)) {
+                setProjectMenuOpen(false);
+            }
+            if (logoMenuRef.current && !logoMenuRef.current.contains(event.target)) {
+                setLogoMenuOpen(false);
+            }
+        };
+        const handleEsc = (event) => {
+            if (event.key === 'Escape') {
+                setLogoPreviewOpen(false);
+                setLogoMenuOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        window.addEventListener('keydown', handleEsc);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            window.removeEventListener('keydown', handleEsc);
+        };
+    }, []);
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
     const [deleting, setDeleting] = useState(false);
     const [isArchiveModalOpen, setIsArchiveModalOpen] = useState(false);
@@ -98,7 +186,7 @@ const TeamDetail = ({ teamId, onBack }) => {
     if (loading) {
         return (
             <div className="w-full h-full flex items-center justify-center">
-                <div className="w-8 h-8 border-2 border-[#534AB7] border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
             </div>
         );
     }
@@ -107,13 +195,13 @@ const TeamDetail = ({ teamId, onBack }) => {
         return (
             <div className="w-full p-4 md:p-8 text-center">
                 <p className="text-red-400 mb-4">{error}</p>
-                <button onClick={onBack} className="text-[#A7A0F8] hover:underline">Go Back</button>
+                <button onClick={onBack} className="text-white hover:underline">Go Back</button>
             </div>
         );
     }
 
     return (
-        <div className="w-full min-h-screen mx-auto p-5 md:p-10 font-sans animate-in fade-in zoom-in-95 duration-300 bg-theme-bg-primary">
+        <div className="w-full min-h-screen mx-auto p-5 md:p-10 font-sans animate-in fade-in zoom-in-95 duration-300 bg-transparent">
             {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
                 <div>
@@ -123,19 +211,181 @@ const TeamDetail = ({ teamId, onBack }) => {
                     </button>
                     <div className="flex items-center gap-3">
                         <h1 className="text-3xl font-bold text-theme-text-primary tracking-tight">{team.name}</h1>
-                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${team.status === 'active' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-zinc-500/10 text-theme-text-muted border-zinc-500/20'}`}>
+                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${team.status === 'active' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-white/[0.08] text-zinc-300'}`}>
                             {team.status.toUpperCase()}
                         </span>
                     </div>
-                    {team.description && <p className="text-theme-text-muted mt-2 max-w-2xl">{team.description}</p>}
+                    {team.description && (
+                        <div className="mt-2.5 max-w-2xl">
+                            <ExpandableMistBlock collapsedHeight={88} mistColor="#000000">
+                                <WritingBenchContent
+                                    value={team.description}
+                                    fallbackMode="markdown"
+                                    className="wb-inline-compact text-zinc-400"
+                                />
+                            </ExpandableMistBlock>
+                        </div>
+                    )}
                 </div>
 
-                <div className="flex gap-2 items-center">
-                    <button onClick={() => navigate('/app/discussions', { state: { openTeamId: teamId } })} className="text-theme-text-muted hover:text-theme-text-primary transition-colors p-2 hover:bg-white/10 rounded-xl" title="Team Discussion">
-                        <MessageCircle size={20} />
-                    </button>
+                <div className="flex flex-wrap gap-3 items-center">
+                    {activeTab === 'analytics' && (
+                        <>
+                            {analyticsProjects.length > 0 && (
+                                <div className="relative" ref={projectMenuRef}>
+                                    <button
+                                        type="button"
+                                        onClick={() => setProjectMenuOpen(prev => !prev)}
+                                        className="bg-[#15161a] hover:bg-[#1d1f25] text-zinc-100 text-xs font-bold px-4 py-2 rounded-xl flex items-center justify-between gap-2.5 min-w-[155px] transition-colors cursor-pointer"
+                                    >
+                                        <span className="truncate">
+                                            {analyticsProjectId === 'all'
+                                                ? 'All Projects'
+                                                : (analyticsProjects.find(p => String(p._id) === String(analyticsProjectId))?.title || 'All Projects')}
+                                        </span>
+                                        <ChevronDown size={14} className={`text-zinc-400 transition-transform ${projectMenuOpen ? 'rotate-180' : ''}`} />
+                                    </button>
+
+                                    {projectMenuOpen && (
+                                        <div className="absolute right-0 top-full mt-2 w-52 bg-[#1d1f25] rounded-xl shadow-2xl z-50 overflow-hidden py-1">
+                                            <div className="max-h-[240px] overflow-y-auto scrollbar-none">
+                                                {[
+                                                    { value: 'all', label: 'All Projects' },
+                                                    ...analyticsProjects.map(p => ({ value: p._id, label: p.title }))
+                                                ].map(opt => (
+                                                    <button
+                                                        type="button"
+                                                        key={opt.value}
+                                                        onClick={() => {
+                                                            setAnalyticsProjectId(opt.value);
+                                                            setProjectMenuOpen(false);
+                                                        }}
+                                                        className={`w-full text-left px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${String(analyticsProjectId) === String(opt.value)
+                                                            ? 'bg-white/[0.08] text-white'
+                                                            : 'text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100'
+                                                            }`}
+                                                    >
+                                                        {opt.label}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+
+                            <div className="bg-[#15161a] rounded-xl p-1 flex items-center gap-1">
+                                {[
+                                    { label: 'Last 7 Days', value: '7' },
+                                    { label: 'Last 30 Days', value: '30' },
+                                    { label: 'All Time', value: 'all' }
+                                ].map(tab => (
+                                    <button
+                                        type="button"
+                                        key={tab.value}
+                                        onClick={() => setAnalyticsTimeRange(tab.value)}
+                                        className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${analyticsTimeRange === tab.value
+                                            ? 'bg-white text-black shadow-sm'
+                                            : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
+                                            }`}
+                                    >
+                                        {tab.label}
+                                    </button>
+                                ))}
+                            </div>
+                        </>
+                    )}
+
+                    {activeTab === 'settings' ? (
+                        <div className="flex items-start gap-2.5 shrink-0">
+                            <button
+                                type="button"
+                                onClick={() => setLogoPreviewOpen(true)}
+                                className="relative w-28 h-28 md:w-32 md:h-32 rounded-3xl bg-[#15161a] flex items-center justify-center text-white text-3xl font-black shrink-0 overflow-hidden cursor-pointer group shadow-[0_12px_36px_rgba(0,0,0,0.55)] transition-transform duration-200 hover:scale-[1.02]"
+                                title="View team logo"
+                                aria-label="View team logo full screen"
+                            >
+                                {team.logo ? (
+                                    <img src={team.logo} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" alt={team.name} />
+                                ) : (
+                                    <Users size={42} className="text-zinc-300" />
+                                )}
+                                {uploadingLogo && (
+                                    <span className="absolute inset-0 bg-black/65 backdrop-blur-sm flex items-center justify-center">
+                                        <span className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                                    </span>
+                                )}
+                            </button>
+
+                            {membership.role === 'leader' && (
+                                <div className="relative" ref={logoMenuRef}>
+                                    <button
+                                        type="button"
+                                        onClick={() => setLogoMenuOpen((prev) => !prev)}
+                                        disabled={uploadingLogo}
+                                        className="w-9 h-9 rounded-xl bg-[#15161a] hover:bg-[#1f2128] text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 shadow-[0_4px_16px_rgba(0,0,0,0.4)]"
+                                        aria-label="Logo options"
+                                        aria-haspopup="menu"
+                                        aria-expanded={logoMenuOpen}
+                                    >
+                                        <MoreVertical size={17} />
+                                    </button>
+
+                                    <AnimatePresence>
+                                        {logoMenuOpen && (
+                                            <motion.div
+                                                role="menu"
+                                                aria-label="Team logo actions"
+                                                initial={{ opacity: 0, y: -6, scale: 0.96 }}
+                                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                                exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                                                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                                                className="absolute right-0 top-full mt-2 w-44 bg-[#191a20]/95 backdrop-blur-xl rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] p-1.5 z-50 space-y-0.5"
+                                            >
+                                                <button
+                                                    type="button"
+                                                    role="menuitem"
+                                                    onClick={() => {
+                                                        setLogoMenuOpen(false);
+                                                        logoInputRef.current?.click();
+                                                    }}
+                                                    className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-[13px] font-semibold text-zinc-100 hover:bg-white/[0.1] transition-colors cursor-pointer"
+                                                >
+                                                    <Pencil size={14} className="text-zinc-300 shrink-0" />
+                                                    <span>Edit Image</span>
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    role="menuitem"
+                                                    disabled={!team.logo}
+                                                    onClick={handleDeleteLogo}
+                                                    className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-[13px] font-semibold text-red-400 hover:bg-red-500/12 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                                                >
+                                                    <Trash2 size={14} className="shrink-0" />
+                                                    <span>Delete Image</span>
+                                                </button>
+                                            </motion.div>
+                                        )}
+                                    </AnimatePresence>
+
+                                    <input
+                                        ref={logoInputRef}
+                                        type="file"
+                                        accept="image/*"
+                                        className="hidden"
+                                        onChange={handleLogoChange}
+                                        disabled={uploadingLogo}
+                                    />
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        <button onClick={() => navigate('/app/discussions', { state: { openTeamId: teamId } })} className="text-zinc-400 hover:text-white transition-colors p-2.5 bg-[#15161a] hover:bg-[#1f2128] rounded-xl cursor-pointer" title="Team Discussion">
+                            <MessageCircle size={19} />
+                        </button>
+                    )}
                     {membership.role !== 'leader' && (
-                        <button onClick={() => setIsLeaveModalOpen(true)} className="bg-red-500/10 hover:bg-red-500/20 text-red-400 px-4 py-2 rounded-xl text-sm font-medium transition-colors border border-red-500/20">
+                        <button onClick={() => setIsLeaveModalOpen(true)} className="bg-red-500/12 hover:bg-red-500/20 text-red-400 px-4 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer">
                             Leave Team
                         </button>
                     )}
@@ -143,43 +393,19 @@ const TeamDetail = ({ teamId, onBack }) => {
             </div>
 
             {/* Tabs */}
-            <div className="flex gap-6 border-b border-theme-border-primary/10 mb-8">
-                <button
-                    onClick={() => setActiveTab('projects')}
-                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'projects' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
-                >
-                    Projects
-                    {activeTab === 'projects' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
-                </button>
-                <button
-                    onClick={() => setActiveTab('members')}
-                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'members' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
-                >
-                    Members
-                    {activeTab === 'members' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
-                </button>
-                <button
-                    onClick={() => setActiveTab('analytics')}
-                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'analytics' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
-                >
-                    Analytics
-                    {activeTab === 'analytics' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
-                </button>
-                <button
-                    onClick={() => setActiveTab('onboarding')}
-                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'onboarding' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
-                >
-                    Onboarding
-                    {activeTab === 'onboarding' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
-                </button>
-                <button
-                    onClick={() => setActiveTab('settings')}
-                    className={`pb-3 text-sm font-medium transition-colors relative ${activeTab === 'settings' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
-                >
-                    Settings
-                    {activeTab === 'settings' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#534AB7] rounded-t-full" />}
-                </button>
-            </div>
+            <GlowTabBar
+                tabs={[
+                    { id: 'analytics', label: 'Analytics' },
+                    { id: 'projects', label: 'Projects' },
+                    { id: 'members', label: 'Members' },
+                    { id: 'onboarding', label: 'Onboarding' },
+                    { id: 'settings', label: 'Settings' },
+                ]}
+                activeTab={activeTab}
+                onChange={setActiveTab}
+                layoutId="teamDetailActiveTab"
+                className="mb-8"
+            />
 
             {/* Content */}
             <div className="min-h-[400px]">
@@ -214,7 +440,12 @@ const TeamDetail = ({ teamId, onBack }) => {
                     />
                 )}
                 {activeTab === 'analytics' && (
-                    <TeamAnalytics teamId={teamId} />
+                    <TeamAnalytics
+                        teamId={teamId}
+                        selectedProjectId={analyticsProjectId}
+                        timeRange={analyticsTimeRange}
+                        onProjectsLoaded={setAnalyticsProjects}
+                    />
                 )}
             </div>
             <DeleteConfirmModal
@@ -258,6 +489,53 @@ const TeamDetail = ({ teamId, onBack }) => {
                 onClose={() => setAlertData(null)}
                 {...alertData}
             />
+
+            {createPortal(
+                <AnimatePresence>
+                    {logoPreviewOpen && (
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            onClick={() => setLogoPreviewOpen(false)}
+                            className="fixed inset-0 z-[10000] bg-black/70 backdrop-blur-2xl flex items-center justify-center p-6"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-label={`${team?.name} logo preview`}
+                        >
+                            <button
+                                type="button"
+                                onClick={() => setLogoPreviewOpen(false)}
+                                className="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                                aria-label="Close logo preview"
+                            >
+                                <X size={20} />
+                            </button>
+
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.88 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.9 }}
+                                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                                onClick={(e) => e.stopPropagation()}
+                                className="w-[min(420px,80vw)] h-[min(420px,80vw)] rounded-[2.25rem] overflow-hidden bg-[#15161a] shadow-[0_32px_90px_rgba(0,0,0,0.85)] flex items-center justify-center"
+                            >
+                                {team?.logo ? (
+                                    <img
+                                        src={team.logo}
+                                        alt={team.name}
+                                        className="w-full h-full object-cover"
+                                    />
+                                ) : (
+                                    <Users size={112} className="text-zinc-300" />
+                                )}
+                            </motion.div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>,
+                document.body
+            )}
         </div>
     );
 };

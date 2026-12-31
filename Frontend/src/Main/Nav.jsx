@@ -481,7 +481,7 @@ const MegaMenuDropdown = ({ categories }) => {
                     <div key={colIdx} className="flex flex-col gap-10">
                         {col.map((cat, catIdx) => (
                             <div key={catIdx}>
-                                <div className="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-3 py-1 rounded-full w-fit mb-5 uppercase tracking-wider">
+                                <div className="bg-zinc-100 text-zinc-900 text-[10px] font-bold px-3 py-1 rounded-full w-fit mb-5 uppercase tracking-wider">
                                     {cat.title}
                                 </div>
                                 <div className="flex flex-col gap-5">
@@ -491,11 +491,11 @@ const MegaMenuDropdown = ({ categories }) => {
                                             onClick={() => navigate(item.path)}
                                             className="flex items-start gap-3 cursor-pointer group"
                                         >
-                                            <div className="mt-0.5 text-gray-400 group-hover:text-indigo-600 transition-colors">
+                                            <div className="mt-0.5 text-gray-400 group-hover:text-zinc-700 transition-colors">
                                                 {item.icon}
                                             </div>
                                             <div>
-                                                <h3 className="text-sm font-bold text-gray-900 group-hover:text-indigo-600 transition-colors duration-300">{item.name}</h3>
+                                                <h3 className="text-sm font-bold text-gray-900 group-hover:text-zinc-700 transition-colors duration-300">{item.name}</h3>
                                                 {item.desc && (
                                                     <p className="text-xs text-gray-500 mt-1 leading-snug">
                                                         <span className="bg-gradient-to-r from-gray-400 to-gray-400 bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 ease-out group-hover:bg-[length:100%_1px] pb-[1px]">
@@ -514,10 +514,10 @@ const MegaMenuDropdown = ({ categories }) => {
             </div>
 
             {/* Right Side */}
-            <div className="w-full md:w-[320px] p-6 flex flex-col gap-4 bg-indigo-50/30 border-t md:border-t-0 md:border-l border-gray-100">
+            <div className="w-full md:w-[320px] p-6 flex flex-col gap-4 bg-white/30 border-t md:border-t-0 md:border-l border-gray-100">
                 <div 
                     onClick={() => navigate("/platform-overview")}
-                    className="bg-indigo-100 hover:bg-indigo-200 transition-colors rounded-2xl p-6 flex items-center justify-between cursor-pointer group"
+                    className="bg-zinc-100 hover:bg-zinc-200 transition-colors rounded-2xl p-6 flex items-center justify-between cursor-pointer group"
                 >
                     <h3 className="text-lg font-bold text-gray-900">Platform overview</h3>
                     <div className="w-10 h-10 rounded-full border border-gray-900 flex items-center justify-center group-hover:bg-gray-900 group-hover:text-white transition-colors">

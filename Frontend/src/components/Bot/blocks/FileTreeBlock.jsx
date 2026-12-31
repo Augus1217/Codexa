@@ -16,7 +16,7 @@ export default function FileTreeBlock({ rawCode }) {
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-2 bg-[#15151c]/80 select-none">
                 <div className="flex items-center gap-2">
-                    <FolderTree className="w-3.5 h-3.5 text-purple-400" />
+                    <FolderTree className="w-3.5 h-3.5 text-zinc-300" />
                     <span className="font-semibold text-theme-text-secondary text-xs tracking-wide">
                         Project File Structure
                     </span>
@@ -42,7 +42,7 @@ export default function FileTreeBlock({ rawCode }) {
             </div>
 
             {/* Tree Body */}
-            <pre className="p-4 overflow-x-auto text-purple-200/90 leading-relaxed font-mono selection:bg-purple-500/30">
+            <pre className="p-4 overflow-x-auto text-zinc-100/90 leading-relaxed font-mono selection:bg-white/30">
                 <code>{cleanTree}</code>
             </pre>
         </div>

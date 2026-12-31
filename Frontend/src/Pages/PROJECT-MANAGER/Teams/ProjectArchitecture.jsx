@@ -12,6 +12,7 @@ import DependenciesView from './DependenciesView';
 import LanguagesView from './LanguagesView';
 import FilesView from './FilesView';
 import ErrorBoundary from '@/components/ErrorBoundary';
+import GlowTabBar from '@/components/ui/GlowTabBar';
 
 // New views
 import ArchitectureOverview from './ArchitectureOverview';
@@ -272,62 +273,41 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
 
   // COMPLETED STATE
   return (
-    <div className="flex flex-col h-full animate-in fade-in zoom-in-95 duration-300">
+    <div className="flex flex-col h-full animate-in fade-in duration-300">
       
-      {/* Header and Controls */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-        {/* View Switcher - Scrollable horizontally if needed */}
-        <div className="flex-1 overflow-x-auto no-scrollbar mask-edges">
-          <div className="flex items-center gap-1 p-1 bg-theme-bg-tertiary rounded-xl border border-white/[0.05] w-fit">
-            {TABS.map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveView(tab.id)}
-                className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
-                  activeView === tab.id 
-                    ? 'bg-theme-bg-primary text-theme-text-primary shadow-sm border border-white/[0.08]' 
-                    : 'text-theme-text-muted hover:text-theme-text-secondary hover:bg-white/[0.02]'
-                }`}
-              >
-                <tab.icon className="w-3.5 h-3.5" />
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-        
-        <div className="flex items-center gap-2">
-          <div className={`overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] flex items-center justify-end ${showTip ? 'max-w-[250px]' : 'max-w-0'}`}>
-            <div className={`whitespace-nowrap px-3 py-1.5 bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl text-xs font-medium text-theme-text-secondary flex items-center gap-1.5 transition-opacity duration-300 delay-150 ${showTip ? 'opacity-100' : 'opacity-0'}`}>
-              <span className="text-[10px]">💡</span>
-              Always regenerate for best results!
-            </div>
-          </div>
+      {/* Calm Linear-style Sub-navigation */}
+      <GlowTabBar
+        tabs={TABS}
+        activeTab={activeView}
+        onChange={setActiveView}
+        layoutId="archActiveTab"
+        className="mb-2"
+        tabClassName="text-[13px]"
+        rightContent={
           <button
             onClick={handleRegenerate}
             disabled={!generationAllowed}
-            className={`flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-xl border transition-all shrink-0 ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
               generationAllowed 
-                ? 'bg-theme-bg-secondary text-theme-text-primary border-theme-border-primary/20 hover:bg-theme-bg-tertiary' 
-                : 'bg-theme-bg-tertiary text-theme-text-muted border-theme-border-primary/10 cursor-not-allowed opacity-60'
+                ? 'bg-white/[0.07] text-zinc-200 hover:bg-white hover:text-black' 
+                : 'bg-white/[0.03] text-zinc-600 cursor-not-allowed'
             }`}
             title={!generationAllowed ? "Repository must be connected and synced before regeneration." : "Regenerate architecture"}
           >
-            <RefreshCw className="w-4 h-4" />
-            Regenerate
+            <RefreshCw className="w-3.5 h-3.5" />
+            <span>Regenerate</span>
           </button>
-        </div>
-      </div>
+        }
+      />
 
       {/* Disconnected Repository Warning */}
       {architecture && repoState.status !== 'SYNCED' && (
-        <div className="flex items-start gap-3 p-4 mb-6 bg-amber-500/10 border border-amber-500/20 rounded-xl">
-          <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 p-4 mt-4 bg-amber-500/10 rounded-xl">
+          <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
           <div className="flex-1">
-            <h4 className="text-sm font-bold text-amber-500">⚠ Repository disconnected</h4>
-            <p className="text-xs text-amber-500/80 mt-1">
-              This architecture was generated from a repository that is no longer connected or synced to this project. 
-              You can still view this architecture, but regeneration is unavailable until the repository is successfully connected and synced again.
+            <h4 className="text-xs font-semibold text-amber-300">Repository disconnected</h4>
+            <p className="text-xs text-zinc-400 mt-0.5">
+              This architecture was generated from a repository that is no longer synced. You can still browse it, but regeneration requires an active sync.
             </p>
           </div>
         </div>
@@ -335,39 +315,46 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
 
       {/* Error Message if regeneration attempt failed */}
       {error && architecture && (
-        <div className="flex items-start gap-3 p-4 mb-6 bg-red-500/10 border border-red-500/20 rounded-xl">
-          <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 p-4 mt-4 bg-red-500/10 rounded-xl">
+          <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
           <div className="flex-1">
-            <h4 className="text-sm font-bold text-red-500">Action Failed</h4>
-            <p className="text-xs text-red-500/80 mt-1">{error}</p>
+            <h4 className="text-xs font-semibold text-red-300">Action Failed</h4>
+            <p className="text-xs text-zinc-400 mt-0.5">{error}</p>
           </div>
         </div>
       )}
 
       {/* Stale Warning */}
       {isStale && generationAllowed && (
-        <div className="flex items-start gap-3 p-4 mb-6 bg-blue-500/10 border border-blue-500/20 rounded-xl">
-          <AlertCircle className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
-          <div className="flex-1">
-            <h4 className="text-sm font-bold text-blue-500">Architecture may be outdated</h4>
-            <p className="text-xs text-blue-500/80 mt-1">
-              The repository has changed since this architecture was generated. Please regenerate it to get the latest insights.
-            </p>
+        <div className="flex items-center justify-between gap-3 p-4 mt-4 bg-[#111215] rounded-xl">
+          <div className="flex items-start gap-3">
+            <AlertCircle className="w-4 h-4 text-zinc-300 shrink-0 mt-0.5" />
+            <div>
+              <h4 className="text-xs font-semibold text-white">Architecture may be outdated</h4>
+              <p className="text-xs text-zinc-500 mt-0.5">
+                The repository has changed since the last scan.
+              </p>
+            </div>
           </div>
           <button 
             onClick={handleRegenerate}
-            className="px-3 py-1.5 bg-blue-500 text-white text-xs font-bold rounded-lg hover:bg-blue-600 transition-colors"
+            className="px-3 py-1.5 bg-white text-black text-xs font-semibold rounded-lg hover:bg-zinc-200 transition-colors shrink-0 cursor-pointer"
           >
-            Regenerate Now
+            Regenerate
           </button>
         </div>
       )}
 
       {/* Content Area */}
-      <div className="flex-1 bg-theme-bg-primary rounded-2xl border border-theme-border-primary/10 overflow-hidden relative min-h-[600px]">
+      <div className="flex-1 bg-transparent overflow-hidden relative min-h-[600px]">
         <ErrorBoundary>
           {activeView === 'overview' && <ArchitectureOverview architecture={architecture} repositoryMeta={repository} onStartTour={() => setActiveView('codebase')} />}
-          {activeView === 'graph' && <ArchitectureGraph architecture={architecture} />}
+          {activeView === 'graph' && (
+            <ArchitectureGraph
+              architecture={architecture}
+              projectName={repository?.name}
+            />
+          )}
           {activeView === 'codebase' && <CodebaseView architecture={architecture} repository={repository} />}
           {activeView === 'data' && <DataArchitecture dataModels={architecture?.dataModels} databases={architecture?.databases} />}
           {activeView === 'dependencies' && <DependenciesView 

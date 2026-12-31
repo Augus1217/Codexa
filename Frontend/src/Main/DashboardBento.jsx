@@ -11,7 +11,7 @@ const DashboardBento = () => {
   return (
     <section className="w-full bg-black text-white py-24 px-4 md:px-8 font-poppins relative overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-blue-500/10 via-purple-500/5 to-transparent blur-[120px]" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-blue-500/10 via-white/5 to-transparent blur-[120px]" />
 
       <div className="max-w-[1500px] mx-auto relative">
 
@@ -73,7 +73,7 @@ const DashboardBento = () => {
             {/* ================= CARD 2: SIMPLE ANALYTICS (Col Span 1) ================= */}
             <div className="lg:col-span-1 bg-[#090a0d] p-6 sm:p-8 md:p-10 flex flex-col justify-between relative group overflow-hidden">
               {/* Ambient right glow */}
-              <div className="absolute -top-10 -right-10 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl  transition-all duration-700 pointer-events-none" />
+              <div className="absolute -top-10 -right-10 w-64 h-64 bg-white/10 rounded-full blur-3xl  transition-all duration-700 pointer-events-none" />
 
               <div className="w-full flex-1 flex flex-col justify-center relative my-6 min-h-[220px]">
                 {/* Floating Pill Button */}
@@ -102,9 +102,9 @@ const DashboardBento = () => {
                         <stop offset="100%" stopColor="rgba(255,255,255,0.0)" />
                       </linearGradient>
                       <linearGradient id="waveGradHover" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="rgba(168,85,247,0.45)" />
-                        <stop offset="60%" stopColor="rgba(139,92,246,0.1)" />
-                        <stop offset="100%" stopColor="rgba(168,85,247,0.0)" />
+                        <stop offset="0%" stopColor="rgba(255, 255, 255,0.45)" />
+                        <stop offset="60%" stopColor="rgba(255, 255, 255,0.1)" />
+                        <stop offset="100%" stopColor="rgba(255, 255, 255,0.0)" />
                       </linearGradient>
                     </defs>
 
@@ -127,7 +127,7 @@ const DashboardBento = () => {
                         fill="none"
                         stroke="white"
                         strokeWidth="3"
-                        className="drop-shadow-[0_0_12px_rgba(255,255,255,0.8)] group-hover:stroke-purple-300 group-hover:drop-shadow-[0_0_16px_rgba(168,85,247,0.9)] transition-all duration-700"
+                        className="drop-shadow-[0_0_12px_rgba(255,255,255,0.8)] group-hover:stroke-zinc-400 group-hover:drop-shadow-[0_0_16px_rgba(255, 255, 255,0.9)] transition-all duration-700"
                       />
                     </g>
                   </svg>

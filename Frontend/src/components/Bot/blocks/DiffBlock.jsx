@@ -16,7 +16,7 @@ export default function DiffBlock({ rawCode }) {
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-2 bg-[#16161f]/80 select-none">
                 <div className="flex items-center gap-2">
-                    <GitCompare className="w-3.5 h-3.5 text-purple-400" />
+                    <GitCompare className="w-3.5 h-3.5 text-zinc-300" />
                     <span className="font-semibold text-theme-text-secondary text-xs uppercase tracking-wider">
                         Git Diff / Code Changes
                     </span>
@@ -42,7 +42,7 @@ export default function DiffBlock({ rawCode }) {
             </div>
 
             {/* Diff Body */}
-            <div className="p-3 overflow-x-auto text-zinc-200 leading-relaxed font-mono selection:bg-purple-500/30">
+            <div className="p-3 overflow-x-auto text-zinc-200 leading-relaxed font-mono selection:bg-white/30">
                 {cleanDiff.split("\n").map((line, idx) => {
                     const isAddition = line.startsWith("+") && !line.startsWith("+++");
                     const isDeletion = line.startsWith("-") && !line.startsWith("---");
@@ -58,8 +58,8 @@ export default function DiffBlock({ rawCode }) {
                         lineStyle = "text-rose-300 font-medium";
                         bgStyle = "bg-rose-500/10 -mx-3 px-3 rounded";
                     } else if (isHeader) {
-                        lineStyle = "text-purple-400 font-semibold";
-                        bgStyle = "bg-purple-500/5 -mx-3 px-3";
+                        lineStyle = "text-zinc-300 font-semibold";
+                        bgStyle = "bg-white/5 -mx-3 px-3";
                     }
 
                     return (

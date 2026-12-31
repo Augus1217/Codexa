@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import { Users, AlignLeft, MoreHorizontal, FolderGit2, Eye, X } from 'lucide-react';
+import { WritingBenchField, writingToPlainText } from '../../../components/WritingBench';
 
 const CreateTeamModal = ({ isOpen, onClose, onSuccess, initialName = '' }) => {
     const currentUser = useSelector(store => store.user?.user?.DATA || store.user?.user || store.user);
@@ -120,13 +121,13 @@ const CreateTeamModal = ({ isOpen, onClose, onSuccess, initialName = '' }) => {
 
                                     <div>
                                         <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Description</label>
-                                        <textarea
+                                        <WritingBenchField
+                                            label="Team Description"
                                             value={description}
-                                            onChange={(e) => setDescription(e.target.value)}
+                                            onChange={(text) => setDescription(text)}
                                             maxLength={500}
+                                            size="xs"
                                             placeholder="What is this team working on?"
-                                            rows={3}
-                                            className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary placeholder-zinc-600 focus:outline-none focus:ring-1 focus:ring-white transition-all resize-none shadow-inner"
                                         />
                                     </div>
 
@@ -224,7 +225,7 @@ const CreateTeamModal = ({ isOpen, onClose, onSuccess, initialName = '' }) => {
                                         <div className="flex items-start gap-2 text-gray-600 text-[13px] font-medium min-h-[38px]">
                                             <AlignLeft size={15} className="shrink-0 mt-0.5 text-gray-500" />
                                             <span className="line-clamp-2 leading-relaxed text-gray-600 text-[13px]">
-                                                {description.trim() || "What is this team working on?"}
+                                                {writingToPlainText(description) || "What is this team working on?"}
                                             </span>
                                         </div>
 

@@ -381,7 +381,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                             {authorAvatar ? (
                                                 <img src={authorAvatar} alt={authorName} className="w-5 h-5 rounded-full ring-1 ring-white/10" />
                                             ) : (
-                                                <div className="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-300 font-bold flex items-center justify-center text-[10px]">
+                                                <div className="w-5 h-5 rounded-full bg-white/20 text-zinc-300 font-bold flex items-center justify-center text-[10px]">
                                                     <User className="w-3 h-3" />
                                                 </div>
                                             )}

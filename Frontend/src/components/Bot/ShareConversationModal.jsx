@@ -66,7 +66,7 @@ export default function ShareConversationModal({ isOpen, onClose, conversationId
                     <div className="flex items-start justify-between mb-4">
                         <div className="flex flex-col">
                             <h3 className="text-lg font-semibold text-zinc-100 flex items-center gap-2">
-                                <Share2 className="w-5 h-5 text-purple-400" />
+                                <Share2 className="w-5 h-5 text-zinc-300" />
                                 Share Conversation
                             </h3>
                             <p className="text-sm text-theme-text-muted mt-1">
@@ -92,7 +92,7 @@ export default function ShareConversationModal({ isOpen, onClose, conversationId
                             <button
                                 onClick={() => handleShare(true)}
                                 disabled={isLoading}
-                                className="w-full flex items-center justify-center gap-2 py-2.5 bg-purple-500 hover:bg-purple-600 text-theme-text-primary rounded-xl font-medium transition-colors shadow-lg shadow-purple-500/20 disabled:opacity-50"
+                                className="w-full flex items-center justify-center gap-2 py-2.5 bg-white hover:bg-zinc-200 text-black rounded-xl font-medium transition-colors shadow-lg shadow-black/20 disabled:opacity-50"
                             >
                                 {isLoading ? (
                                     <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

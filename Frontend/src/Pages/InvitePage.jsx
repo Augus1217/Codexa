@@ -3,6 +3,7 @@ import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import BASE_URL from './auth/baseURL';
 import AlertModal from './PROJECT-MANAGER/AlertModal';
+import { WritingBenchContent } from '../components/WritingBench';
 
 const InvitePage = () => {
     const { code } = useParams();
@@ -144,9 +145,13 @@ const InvitePage = () => {
                     <h1 className="text-3xl font-extrabold text-theme-text-primary mb-2 tracking-tight">{inviteData?.name}</h1>
                     
                     {inviteData?.description && (
-                        <p className="text-theme-text-disabled text-sm mb-5 leading-relaxed max-w-[90%]">
-                            {inviteData.description}
-                        </p>
+                        <div className="mb-5 max-w-[90%] text-left rounded-2xl bg-[#15161a] px-4 py-3">
+                            <WritingBenchContent
+                                value={inviteData.description}
+                                fallbackMode="markdown"
+                                className="wb-inline-compact"
+                            />
+                        </div>
                     )}
 
                     {/* Total Members Indicator */}

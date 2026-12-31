@@ -4,6 +4,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useTeamChat } from './TeamChatContext';
 import { Crown, Folder, MessageSquare, ArrowLeft, ChevronDown, ChevronRight, Hash, Plus, MoreVertical } from 'lucide-react';
 import CreateIssueModal from '../PROJECT-MANAGER/Issues/CreateIssueModal';
+import { WritingBenchContent } from '../../components/WritingBench';
 
 const TeamWorkspacePanel = () => {
   const { 
@@ -415,9 +416,14 @@ const TeamWorkspacePanel = () => {
             <div className="space-y-4">
               <div>
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-theme-text-disabled mb-1.5">Description / About</span>
-                <p className="text-xs text-theme-text-secondary bg-zinc-950 p-4 rounded-xl border border-white/5 min-h-[60px] whitespace-pre-wrap font-medium leading-relaxed">
-                  {team.description || "No description provided."}
-                </p>
+                <div className="bg-[#15161a] p-4 rounded-xl min-h-[60px]">
+                  <WritingBenchContent
+                    value={team.description}
+                    fallbackMode="markdown"
+                    className="wb-inline-compact"
+                    emptyText="No description provided."
+                  />
+                </div>
               </div>
               
               <div className="grid grid-cols-2 gap-4">

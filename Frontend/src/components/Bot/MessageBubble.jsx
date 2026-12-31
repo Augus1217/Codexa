@@ -156,7 +156,7 @@ const MessageBubble = React.memo(function MessageBubble({
                             <button
                                 onClick={handleEditSubmit}
                                 disabled={!editText.trim() || editText.trim() === message.text || isStreaming}
-                                className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 disabled:opacity-50 disabled:cursor-not-allowed text-theme-text-primary text-xs font-bold transition-all shadow-md"
+                                className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-zinc-700 to-pink-600 hover:from-zinc-700 hover:to-pink-500 disabled:opacity-50 disabled:cursor-not-allowed text-theme-text-primary text-xs font-bold transition-all shadow-md"
                             >
                                 Save & Submit
                             </button>
@@ -182,7 +182,7 @@ const MessageBubble = React.memo(function MessageBubble({
                 <div className="flex flex-col items-end w-full max-w-[85%] sm:max-w-[75%] lg:max-w-4xl xl:max-w-5xl">
                     {/* Main text bubble */}
                     {cleanText && (
-                        <div className="relative rounded-[26px] px-5 py-3.5 text-[15px] sm:text-[16px] leading-relaxed text-zinc-100 bg-[#212126]/90 backdrop-blur-md shadow-lg selection:bg-purple-500/30">
+                        <div className="relative rounded-[26px] px-5 py-3.5 text-[15px] sm:text-[16px] leading-relaxed text-zinc-100 bg-[#212126]/90 backdrop-blur-md shadow-lg selection:bg-white/30">
                             {cleanText.split("\n").map((line, i, arr) => (
                                 <React.Fragment key={i}>
                                     {line}
@@ -203,7 +203,7 @@ const MessageBubble = React.memo(function MessageBubble({
                                 >
                                     <div className="w-8 h-8 rounded-lg bg-white/[0.05] flex items-center justify-center shrink-0">
                                         {block.type === 'code' ? (
-                                            <Code2 className="w-4 h-4 text-purple-400" />
+                                            <Code2 className="w-4 h-4 text-zinc-300" />
                                         ) : (
                                             <AlignLeft className="w-4 h-4 text-blue-400" />
                                         )}
@@ -289,7 +289,7 @@ const MessageBubble = React.memo(function MessageBubble({
                 if (textContent.startsWith("[!CAUTION]")) return <AlertBlock type="error" title="Common Pitfall / Anti-Pattern">{children}</AlertBlock>;
                 if (textContent.startsWith("[!NOTE]")) return <AlertBlock type="info" title="Engineering Note">{children}</AlertBlock>;
 
-                return <blockquote className="border-l-2 border-purple-500/50 pl-4 py-1.5 my-3 bg-purple-500/5 text-theme-text-secondary italic rounded-r-lg">{children}</blockquote>;
+                return <blockquote className="border-l-2 border-white/50 pl-4 py-1.5 my-3 bg-white/5 text-theme-text-secondary italic rounded-r-lg">{children}</blockquote>;
             },
             a: ({ href, children }) => {
                 const isExternal = href && href.startsWith("http");
@@ -312,18 +312,18 @@ const MessageBubble = React.memo(function MessageBubble({
                             if (isExternal) window.open(href, "_blank", "noopener,noreferrer");
                             else navigate(href);
                         }}
-                        className="inline-flex items-center gap-1 font-semibold text-purple-400 hover:text-pink-400 transition-colors border-b border-purple-400/30 hover:border-pink-400 cursor-pointer group/link align-baseline"
+                        className="inline-flex items-center gap-1 font-semibold text-zinc-300 hover:text-pink-400 transition-colors border-b border-white/30 hover:border-pink-400 cursor-pointer group/link align-baseline"
                     >
                         {children}
                         {isExternal ? (
-                            <ExternalLink className="w-3 h-3 text-purple-400/70 group-hover/link:text-pink-400" />
+                            <ExternalLink className="w-3 h-3 text-zinc-300/70 group-hover/link:text-pink-400" />
                         ) : (
                             <ArrowRight className="w-3.5 h-3.5 opacity-70 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 transition-all" />
                         )}
                     </a>
                 );
             },
-            strong: ({ children }) => <strong className="font-semibold text-purple-100 drop-shadow-sm">{children}</strong>,
+            strong: ({ children }) => <strong className="font-semibold text-zinc-100 drop-shadow-sm">{children}</strong>,
             pre: ({ node }) => {
                 if (node.children && node.children.length === 1 && node.children[0].tagName === "code") {
                     const codeNode = node.children[0];
@@ -397,20 +397,20 @@ const MessageBubble = React.memo(function MessageBubble({
         >
             {/* Header / Avatar Row */}
             <div className="flex items-center gap-2.5 mb-3">
-                <div className="flex items-center justify-center w-8 h-8 rounded-[10px] overflow-hidden shadow-[0_4px_15px_rgba(168,85,247,0.25)] bg-theme-bg-primary/60 flex-shrink-0 text-theme-text-primary p-1.5">
+                <div className="flex items-center justify-center w-8 h-8 rounded-[10px] overflow-hidden shadow-[0_4px_15px_rgba(255, 255, 255,0.25)] bg-theme-bg-primary/60 flex-shrink-0 text-theme-text-primary p-1.5">
                     <svg className="-rotate-45" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
                         <path fill="currentColor" d="m77.85 11.848l9.535 70.648l-69.418-11.174l41.508 56.07l-11.127 322.715c-11.712 13.235-20.716 28.85-25.823 47.914c74.198-55.834 152.88-71.602 223.606-101.383l-35.913-35.914c-53.122 25.232-105.774 42.49-142.547 71.347l9.674-280.54l8.06 10.888l2.2 4.47h71.304L358.723 394.03c15.618-13.627 29.605-28.41 42.66-44.645l-229.877-193.78V84.226l-11.86-9.165l273.594-10.66c-29.99 36.36-46.84 89.07-71.39 142.416l36.558 36.56c29.22-70.24 45.014-148.09 100.262-221.507c-18.54 4.97-33.69 13.015-46.604 23.603l-.02-.506l-315.437 12.29zm24.613 42.638l50.355 38.916v54.795H99.236l-.607-.146l-38.357-50.988l49 7.89l-6.81-50.466zm248.103 167.48a369 369 0 0 1-26.586 37.727l30.727 25.903c11.16-8.75 22.568-17.176 34.06-25.432l-38.2-38.2zm100.006 89.74C414.826 368.52 375.184 412.43 315.88 447.67c59.143 20.683 118.488 37.302 178.8 43.98c-8.706-60.66-23.977-120.562-44.108-179.94zm-184.08 5.774c-13.42 10.98-27.58 21.186-42.414 30.674l37.47 37.47c8.748-14.57 18.62-27.954 29.327-40.43z"></path>
                     </svg>
                 </div>
                 <span className="font-semibold text-[15px] text-zinc-100 tracking-wide">Shastra AI</span>
-                <span className="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded-full bg-gradient-to-r from-purple-500/20 to-indigo-500/20 text-purple-300 shadow-sm flex items-center gap-1">
+                <span className="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded-full bg-gradient-to-r from-white/20 to-white/20 text-zinc-300 shadow-sm flex items-center gap-1">
                     <Sparkles className="w-2.5 h-2.5" />
                     Copilot
                 </span>
             </div>
 
             {/* Message Canvas */}
-            <div className={`w-full pl-1 sm:pl-11 font-normal ${isRoadmap ? '' : 'text-[14.5px] sm:text-[15.5px] leading-7 text-zinc-200 selection:bg-purple-500/30'}`}>
+            <div className={`w-full pl-1 sm:pl-11 font-normal ${isRoadmap ? '' : 'text-[14.5px] sm:text-[15.5px] leading-7 text-zinc-200 selection:bg-white/30'}`}>
                 {isThinking ? (
                     <ShastraThinking />
                 ) : isRoadmap ? (
@@ -430,7 +430,7 @@ const MessageBubble = React.memo(function MessageBubble({
                             </ReactMarkdown>
                         </div>
                         {isStreaming && (
-                            <span className="inline-block w-2.5 h-5 ml-1 bg-purple-400 align-middle animate-pulse rounded-full shadow-[0_0_8px_rgba(192,132,252,0.8)]" />
+                            <span className="inline-block w-2.5 h-5 ml-1 bg-zinc-300 align-middle animate-pulse rounded-full shadow-[0_0_8px_rgba(255, 255, 255,0.8)]" />
                         )}
                     </div>
                 )}
@@ -479,7 +479,7 @@ const MessageBubble = React.memo(function MessageBubble({
                     <button
                         onClick={() => handleReactionClick("like")}
                         className={`p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-200 cursor-pointer ${message.reaction === "like"
-                            ? "text-purple-400 bg-purple-500/15"
+                            ? "text-zinc-300 bg-white/15"
                             : "hover:text-zinc-200"
                             }`}
                         title="Good response"

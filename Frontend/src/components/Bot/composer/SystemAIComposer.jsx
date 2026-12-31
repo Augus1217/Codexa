@@ -205,10 +205,10 @@ const SystemAIComposer = ({ onSend, onStop, isStreaming, inChat = false }) => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 10, scale: 0.9 }}
                         onClick={onStop}
-                        className="mb-4 px-4 py-2 rounded-full bg-[#18181f] border border-purple-500/40 text-xs sm:text-sm font-semibold text-zinc-200 hover:bg-white/10 flex items-center gap-2 shadow-[0_4px_20px_rgba(0,0,0,0.6)] transition-all hover:scale-105 cursor-pointer"
+                        className="mb-4 px-4 py-2 rounded-full bg-[#18181f] border border-white/40 text-xs sm:text-sm font-semibold text-zinc-200 hover:bg-white/10 flex items-center gap-2 shadow-[0_4px_20px_rgba(0,0,0,0.6)] transition-all hover:scale-105 cursor-pointer"
                         title="Stop generating response"
                     >
-                        <Square className="w-3.5 h-3.5 fill-current text-purple-400" />
+                        <Square className="w-3.5 h-3.5 fill-current text-zinc-300" />
                         <span>Stop Generating</span>
                     </motion.button>
                 )}
@@ -238,7 +238,7 @@ const SystemAIComposer = ({ onSend, onStop, isStreaming, inChat = false }) => {
                 />
             ) : (
                 <div
-                    className={`relative w-full flex flex-col rounded-[24px] border border-white/15 bg-[#18181c]/90 backdrop-blur-2xl transition-all shadow-[0_8px_32px_rgba(0,0,0,0.5)] focus-within:border-purple-500/50 focus-within:shadow-[0_0_40px_rgba(168,85,247,0.15)] overflow-visible ${inChat ? "p-3 sm:p-4" : "p-4 sm:p-5"}`}
+                    className={`relative w-full flex flex-col rounded-[24px] border border-white/15 bg-[#18181c]/90 backdrop-blur-2xl transition-all shadow-[0_8px_32px_rgba(0,0,0,0.5)] focus-within:border-white/50 focus-within:shadow-[0_0_40px_rgba(255, 255, 255,0.15)] overflow-visible ${inChat ? "p-3 sm:p-4" : "p-4 sm:p-5"}`}
                 >
                     {/* 1. Prompt Attachments (Top) */}
                     {promptBlocks.length > 0 && (
@@ -296,7 +296,7 @@ const SystemAIComposer = ({ onSend, onStop, isStreaming, inChat = false }) => {
                                             className="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-theme-text-secondary hover:bg-white/[0.06] hover:text-theme-text-primary transition-colors"
                                         >
                                             <div className="w-6 h-6 rounded-md bg-white/[0.05] flex items-center justify-center">
-                                                <Code className="w-3.5 h-3.5 text-purple-400" />
+                                                <Code className="w-3.5 h-3.5 text-zinc-300" />
                                             </div>
                                             <span className="font-medium">Code</span>
                                         </button>
@@ -330,7 +330,7 @@ const SystemAIComposer = ({ onSend, onStop, isStreaming, inChat = false }) => {
                                 disabled={!hasText || isStreaming}
                                 className={`flex h-8 w-8 sm:h-9 sm:w-9 flex-shrink-0 items-center justify-center rounded-xl transition-all duration-300 ${
                                     hasText && !isStreaming
-                                    ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.25)] hover:scale-105 cursor-pointer hover:bg-purple-50"
+                                    ? "bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.25)] hover:scale-105 cursor-pointer hover:bg-zinc-100"
                                     : "bg-white/[0.04] text-zinc-600 cursor-not-allowed border border-white/[0.02]"
                                     }`}
                                 aria-label="Send message"

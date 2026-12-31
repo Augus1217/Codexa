@@ -36,7 +36,7 @@ const TimelineStep = ({ label, state, isLast }) => {
         <div className="flex items-center">
             <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-[13px] font-bold transition-all
                 ${state === 'completed' ? 'text-gray-900 bg-gray-100' : 
-                  state === 'active' ? 'text-purple-700 bg-purple-50 ring-1 ring-purple-200' : 
+                  state === 'active' ? 'text-zinc-900 bg-zinc-100 ring-1 ring-zinc-200' : 
                   'text-gray-400'}`}>
                 {state === 'completed' ? <Check className="w-3.5 h-3.5" /> : 
                  state === 'active' ? <Activity className="w-3.5 h-3.5 animate-pulse" /> : 
@@ -439,16 +439,16 @@ export default function DiagnosticianView({ diag, result }) {
                             </div>
                         </div>
 
-                        <div className="bg-indigo-50 border border-indigo-100 rounded-2xl p-8 shadow-sm">
-                            <h4 className="text-xs font-bold text-indigo-500 uppercase tracking-wider mb-6 flex items-center gap-2">
-                                <BookOpen className="w-4 h-4 text-indigo-500" /> Team Learning
+                        <div className="bg-zinc-100 border border-zinc-200 rounded-2xl p-8 shadow-sm">
+                            <h4 className="text-xs font-bold text-zinc-700 uppercase tracking-wider mb-6 flex items-center gap-2">
+                                <BookOpen className="w-4 h-4 text-zinc-700" /> Team Learning
                             </h4>
                             <div className="space-y-6">
                                 <div>
-                                    <h5 className="text-[16px] font-extrabold text-indigo-950 mb-3 leading-snug">
+                                    <h5 className="text-[16px] font-extrabold text-zinc-900 mb-3 leading-snug">
                                         {prevention?.teamLearning || "Treat project context and engineering directives as version-controlled infrastructure."}
                                     </h5>
-                                    <p className="text-[15px] text-indigo-800 leading-relaxed opacity-90">
+                                    <p className="text-[15px] text-zinc-900 leading-relaxed opacity-90">
                                         {prevention?.recommendedEngineeringPractice || "The issue exposed a gap in standardization. Going forward, apply systematic guardrails rather than relying entirely on manual review."}
                                     </p>
                                 </div>

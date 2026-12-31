@@ -39,7 +39,7 @@ export default function WorkflowShell({ workflowData, onBack, onCustomize }) {
                             </button>
                         )}
                         <div>
-                            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-indigo-600 mb-1">
+                            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-zinc-700 mb-1">
                                 <Target className="w-3.5 h-3.5" />
                                 Execution Workflow
                             </div>
@@ -53,7 +53,7 @@ export default function WorkflowShell({ workflowData, onBack, onCustomize }) {
                     {onCustomize && (
                         <button 
                             onClick={onCustomize}
-                            className="flex items-center gap-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-semibold transition-colors border border-indigo-200"
+                            className="flex items-center gap-2 bg-zinc-100 hover:bg-zinc-100 text-zinc-900 px-4 py-2 rounded-lg text-sm font-semibold transition-colors border border-zinc-200"
                         >
                             <Sparkles className="w-4 h-4" />
                             Customize

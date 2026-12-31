@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 
 import { Users } from "lucide-react";
 import { motion } from 'framer-motion';
+import { WritingBenchContent, ExpandableMistBlock } from "../components/WritingBench";
 
 const ReceivedRequests = () => {
     const Navigate = useNavigate();
@@ -239,15 +240,20 @@ text-blue-500
                                     </div>
 
                                     {/* About section */}
-                                    <div className=" rounded-xl  p-4 flex bg-white/10 border border-secondary border-[2px]">
-                                        <div className="w-1.5 mr-2 bg-blue-600 rounded-full"></div>
-                                        <div>
-                                            <div className="flex items-center gap-2 mb-2">
-
+                                    <div className="rounded-xl p-4 flex bg-[#15161a]">
+                                        <div className="w-1 mr-3 bg-[#e4e4e7] rounded-full shrink-0"></div>
+                                        <div className="min-w-0 flex-1">
+                                            <div className="flex items-center gap-2 mb-1.5">
                                                 <h3 className="text-sm font-semibold text-theme-text-primary">About</h3>
                                             </div>
-                                            <p className="text-theme-text-primary text-sm leading-relaxed">{item.about || "No description available"}</p>
-
+                                            <ExpandableMistBlock collapsedHeight={120} mistColor="#15161a">
+                                                <WritingBenchContent
+                                                    value={item.about}
+                                                    fallbackMode="markdown"
+                                                    className="wb-inline-compact"
+                                                    emptyText="No description available"
+                                                />
+                                            </ExpandableMistBlock>
                                         </div>
                                     </div>
 

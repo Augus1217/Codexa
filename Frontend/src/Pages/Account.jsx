@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { removeUser } from "../utils/userSlice";
 import BASE_URL from "./auth/baseURL";
+import { WritingBenchContent, ExpandableMistBlock } from "../components/WritingBench";
 
 // Icons
 import {
@@ -171,9 +172,15 @@ const Account = () => {
                                     <span className="text-[10px] font-bold text-theme-text-muted tracking-[0.2em] uppercase flex items-center gap-2">
                                         <FileText size={14} className="opacity-60" /> Bio
                                     </span>
-                                    <span className="text-sm font-medium text-theme-text-secondary leading-relaxed max-w-md">
-                                        {user.about}
-                                    </span>
+                                    <div className="max-w-md rounded-2xl bg-[#15161a] px-4 py-3">
+                                        <ExpandableMistBlock collapsedHeight={140} mistColor="#15161a">
+                                            <WritingBenchContent
+                                                value={user.about}
+                                                fallbackMode="markdown"
+                                                className="wb-inline-compact"
+                                            />
+                                        </ExpandableMistBlock>
+                                    </div>
                                 </div>
                             )}
                         </div>

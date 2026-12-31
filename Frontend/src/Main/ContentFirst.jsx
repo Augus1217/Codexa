@@ -120,7 +120,7 @@ text-start
 
                         {/* Background */}
 
-                        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,.18),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(168,85,247,.15),transparent_35%)]" />
+                        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,rgba(255, 255, 255,.18),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(255, 255, 255,.15),transparent_35%)]" />
 
                         {/* Illustration */}
                         <div className="relative z-10 w-full sm:w-1/2 lg:w-full flex rounded-3xl bg-white/10 flex items-center justify-center p-6">
@@ -183,7 +183,7 @@ text-start
                     {/* Image */}
                     <div className="relative overflow-hidden w-full sm:w-1/2 min-h-[320px] rounded-2xl bg-base-300 flex items-center justify-center">
                         {/* Background */}
-                        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,.18),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(168,85,247,.15),transparent_35%)]" />
+                        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,rgba(255, 255, 255,.18),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(255, 255, 255,.15),transparent_35%)]" />
 
                         <div className="absolute inset-0 z-0 bg-[linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:40px_40px]" />
 

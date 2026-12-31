@@ -5,6 +5,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { Target, X, Plus, Calendar, Sparkles, AlertTriangle, AlertCircle, Trash2, Camera, Image as ImageIcon, Loader2, ExternalLink } from 'lucide-react';
 import BASE_URL from '../../Pages/auth/baseURL';
 import { setGoals, updateGoal, removeGoal, addGoal } from '../../utils/goalSlice';
+import { WritingBenchField, WritingBenchContent, ExpandableMistBlock, writingToPlainText } from '../../components/WritingBench';
 
 const formatCommentDate = (dateString) => {
     const date = new Date(dateString);
@@ -487,7 +488,7 @@ const GoalDetail = () => {
                                         </div>
                                     </div>
                                     <p className="text-xs text-theme-text-muted line-clamp-1 pl-4">
-                                        {g.description || "No description provided."}
+                                        {writingToPlainText(g.description) || "No description provided."}
                                     </p>
                                     <div className="flex items-center gap-3 pl-4 pt-1">
                                         <div className="flex-1 bg-theme-bg-primary border border-[#212121] rounded-full h-1.5 overflow-hidden">
@@ -572,7 +573,15 @@ const GoalDetail = () => {
                                 )}
                             </div>
                             <h1 className="text-4xl font-bold tracking-tight mb-2">{goal.name}</h1>
-                            <p className="text-theme-text-muted text-lg">{goal.description}</p>
+                            <div className="max-w-3xl rounded-2xl bg-[#15161a] px-5 py-4 mt-3">
+                                <ExpandableMistBlock collapsedHeight={180} mistColor="#15161a">
+                                    <WritingBenchContent
+                                        value={goal.description}
+                                        fallbackMode="markdown"
+                                        emptyText="No description provided."
+                                    />
+                                </ExpandableMistBlock>
+                            </div>
                         </div>
                         <div className="text-right">
                             <div className="text-theme-text-muted text-sm mb-1">Target Date</div>
@@ -855,8 +864,15 @@ const GoalDetail = () => {
 
                             {/* Description */}
                             <div>
-                                <label className="block text-sm font-medium text-theme-text-muted mb-1">Description *</label>
-                                <textarea required rows="5" value={editFormData.description} onChange={e => setEditFormData({ ...editFormData, description: e.target.value })} className="w-full bg-theme-bg-primary border border-[#212121] rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:ring-0 transition-colors resize-none scrollbar-none" placeholder="What does achieving this goal look like?"></textarea>
+                                <label className="block text-sm font-medium text-theme-text-muted mb-1.5">Description *</label>
+                                <WritingBenchField
+                                    label="Goal Description"
+                                    value={editFormData.description}
+                                    onChange={(text) => setEditFormData({ ...editFormData, description: text })}
+                                    maxLength={5000}
+                                    size="compact"
+                                    placeholder="What does achieving this goal look like?"
+                                />
                             </div>
 
                             <hr className="border-[#212121]" />
@@ -1080,8 +1096,15 @@ const GoalDetail = () => {
 
                             {/* Description */}
                             <div>
-                                <label className="block text-sm font-medium text-theme-text-muted mb-1">Description *</label>
-                                <textarea required rows="5" value={createFormData.description} onChange={e => setCreateFormData({ ...createFormData, description: e.target.value })} className="w-full bg-theme-bg-primary border border-[#212121] rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:ring-0 transition-all resize-none scrollbar-none" placeholder="What does achieving this goal look like?"></textarea>
+                                <label className="block text-sm font-medium text-theme-text-muted mb-1.5">Description *</label>
+                                <WritingBenchField
+                                    label="Goal Description"
+                                    value={createFormData.description}
+                                    onChange={(text) => setCreateFormData({ ...createFormData, description: text })}
+                                    maxLength={5000}
+                                    size="compact"
+                                    placeholder="What does achieving this goal look like?"
+                                />
                             </div>
 
                             <div className="h-[1px] bg-theme-bg-primary my-2"></div>

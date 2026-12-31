@@ -129,7 +129,7 @@ const TeamMembersPanel = ({ teamId }) => {
                                 {/* Identity Block */}
                                 <div className="flex items-center gap-4 lg:w-1/3">
                                     <div className="relative">
-                                        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#534AB7] to-[#A7A0F8] p-[2px]">
+                                        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#ffffff] to-[#e4e4e7] p-[2px]">
                                             <div className="w-full h-full rounded-full bg-theme-bg-primary flex items-center justify-center overflow-hidden">
                                                 {user.photoUrl?.url && user.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
                                                     <img src={user.photoUrl.url} alt="Profile" className="w-full h-full object-cover" />
@@ -147,7 +147,7 @@ const TeamMembersPanel = ({ teamId }) => {
                                         <div className="flex items-center gap-2 mb-0.5">
                                             <span className="text-base font-bold text-theme-text-primary">{user.firstName} {user.lastName}</span>
                                             {isLeader && (
-                                                <span className="flex items-center gap-1 text-[9px] uppercase tracking-wider font-bold text-[#A7A0F8] bg-theme-bg-primary px-2 py-0.5 rounded shadow-inner border border-theme-border-primary/10">
+                                                <span className="flex items-center gap-1 text-[9px] uppercase tracking-wider font-bold text-[#e4e4e7] bg-theme-bg-primary px-2 py-0.5 rounded shadow-inner border border-theme-border-primary/10">
                                                     <Shield className="w-3 h-3" /> Leader
                                                 </span>
                                             )}

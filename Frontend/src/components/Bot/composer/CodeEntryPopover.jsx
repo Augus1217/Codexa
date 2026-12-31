@@ -106,7 +106,7 @@ const CodeEntryPopover = ({ onClose, onAdd }) => {
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06] bg-white/[0.02]">
                 <div className="flex items-center gap-2 text-zinc-200 font-medium text-sm">
-                    <Code2 className="w-4 h-4 text-purple-400" />
+                    <Code2 className="w-4 h-4 text-zinc-300" />
                     <span>Add code context</span>
                 </div>
                 <button
@@ -177,7 +177,7 @@ const CodeEntryPopover = ({ onClose, onAdd }) => {
                     <button
                         onClick={submitBlock}
                         disabled={!code.trim()}
-                        className="px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 disabled:opacity-50 disabled:hover:bg-purple-600 text-theme-text-primary text-xs font-semibold shadow-md transition-colors"
+                        className="px-4 py-1.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 disabled:hover:bg-white text-black text-xs font-semibold shadow-md transition-colors"
                     >
                         Add
                     </button>

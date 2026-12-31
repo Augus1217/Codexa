@@ -69,7 +69,7 @@ const ShastraSettings = ({ isOpen, onClose }) => {
                         {/* Header */}
                         <div className="flex items-center justify-between p-5 border-b border-theme-border-primary/10">
                             <div className="flex items-center gap-2">
-                                <Settings className="w-5 h-5 text-purple-400" />
+                                <Settings className="w-5 h-5 text-zinc-300" />
                                 <h2 className="text-lg font-semibold text-zinc-100 font-poppins tracking-wide">Settings</h2>
                             </div>
                             <button
@@ -96,16 +96,16 @@ const ShastraSettings = ({ isOpen, onClose }) => {
                                             key={lang.id}
                                             onClick={() => updatePreference('language', lang.id)}
                                             className={`relative flex flex-col items-start p-3 rounded-xl border transition-all duration-200 ${preferences.language === lang.id
-                                                    ? 'bg-purple-500/10 border-purple-500/50'
+                                                    ? 'bg-white/10 border-white/50'
                                                     : 'bg-white/[0.02] border-white/5 hover:bg-white/[0.06]'
                                                 }`}
                                         >
                                             <div className="flex items-center justify-between w-full">
-                                                <span className={`font-semibold ${preferences.language === lang.id ? 'text-purple-300' : 'text-zinc-200'}`}>
+                                                <span className={`font-semibold ${preferences.language === lang.id ? 'text-zinc-300' : 'text-zinc-200'}`}>
                                                     {lang.label}
                                                 </span>
                                                 {preferences.language === lang.id && (
-                                                    <div className="w-2 h-2 rounded-full bg-purple-400" />
+                                                    <div className="w-2 h-2 rounded-full bg-zinc-300" />
                                                 )}
                                             </div>
                                             <span className="text-[11px] text-theme-text-disabled mt-1">{lang.desc}</span>
@@ -120,13 +120,13 @@ const ShastraSettings = ({ isOpen, onClose }) => {
                                 >
                                     {previewing ? (
                                         <div className="flex gap-1 items-center">
-                                            <div className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-bounce" />
-                                            <div className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-bounce" style={{ animationDelay: '0.1s' }} />
-                                            <div className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-bounce" style={{ animationDelay: '0.2s' }} />
+                                            <div className="w-1.5 h-1.5 rounded-full bg-zinc-300 animate-bounce" />
+                                            <div className="w-1.5 h-1.5 rounded-full bg-zinc-300 animate-bounce" style={{ animationDelay: '0.1s' }} />
+                                            <div className="w-1.5 h-1.5 rounded-full bg-zinc-300 animate-bounce" style={{ animationDelay: '0.2s' }} />
                                         </div>
                                     ) : (
                                         <>
-                                            <PlayCircle className="w-4 h-4 text-purple-400" />
+                                            <PlayCircle className="w-4 h-4 text-zinc-300" />
                                             Preview {preferences.language} Voice
                                         </>
                                     )}
@@ -167,7 +167,7 @@ const ShastraSettings = ({ isOpen, onClose }) => {
                                         <span className="text-sm font-medium text-zinc-200">Auto-play Shastra responses</span>
                                         <span className="text-xs text-theme-text-disabled">Play audio automatically for new messages</span>
                                     </div>
-                                    <div className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 ease-in-out ${preferences.autoPlay ? 'bg-purple-500' : 'bg-zinc-700'}`}>
+                                    <div className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 ease-in-out ${preferences.autoPlay ? 'bg-white' : 'bg-zinc-700'}`}>
                                         <input
                                             type="checkbox"
                                             className="sr-only"

@@ -10,13 +10,14 @@ import {
     ChevronRight, Star, Code, Loader2, UserPlus, 
     UserCheck, Clock, Medal, Info, X, Github
 } from 'lucide-react';
+import { writingToPlainText } from '../components/WritingBench';
 import { getVanityProjectUrl } from '../utils/vanityUrls';
 import DynamicBanner from '../components/DynamicBanner';
 
 const pastelCards = [
     { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
     { topBg: 'bg-[#E0F8EC]', text: 'text-[#111f18]', tagBorder: 'border-[#111f18]/20', tagText: 'text-[#111f18]' }, // Soft Green
-    { topBg: 'bg-[#E9E0FD]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
+    { topBg: 'bg-[#F0F0F2]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
     { topBg: 'bg-[#E0F2FD]', text: 'text-[#11181f]', tagBorder: 'border-[#11181f]/20', tagText: 'text-[#11181f]' }, // Soft Blue
     { topBg: 'bg-[#FDE0EA]', text: 'text-[#1f1116]', tagBorder: 'border-[#1f1116]/20', tagText: 'text-[#1f1116]' }, // Soft Pink
     { topBg: 'bg-[#F0F2F5]', text: 'text-[#1a1a1a]', tagBorder: 'border-[#1a1a1a]/20', tagText: 'text-[#1a1a1a]' }  // Soft Gray
@@ -33,7 +34,7 @@ const getColorTheme = (str) => {
 
 // Components
 const MetricCard = ({ title, value, icon: Icon, colorClass }) => (
-    <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-5 hover:border-theme-border-primary/10 transition-colors">
+    <div className="bg-[#15161a] hover:bg-[#191b21] rounded-2xl p-5 shadow-[0_4px_24px_rgba(0,0,0,0.45)] transition-colors">
         <div className="flex justify-between items-start mb-2">
             <p className="text-theme-text-muted text-sm font-medium">{title}</p>
             <div className={`p-2 rounded-lg bg-theme-border-primary/5 ${colorClass}`}>
@@ -139,7 +140,7 @@ const ProjectCard = ({ project, navigate }) => {
 };
 
 const DeveloperCard = ({ dev, onConnect, pendingAction, isSent, isRemoving }) => (
-    <div className={`bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-6 hover:border-theme-border-primary/10 transition-all duration-500 flex flex-col items-center text-center relative overflow-hidden group ${
+    <div className={`bg-[#15161a] hover:bg-[#191b21] rounded-2xl p-6 shadow-[0_4px_24px_rgba(0,0,0,0.45)] transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden group ${
         isRemoving ? 'opacity-0 scale-90 translate-y-4 pointer-events-none' : ''
     }`}>
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -157,7 +158,7 @@ const DeveloperCard = ({ dev, onConnect, pendingAction, isSent, isRemoving }) =>
         <h3 className="text-theme-text-primary font-bold text-lg mb-0.5">{dev.firstName} {dev.lastName}</h3>
         <p className="text-theme-text-disabled text-xs mb-3">@{dev.username}</p>
         
-        <p className="text-theme-text-muted text-sm mb-4 line-clamp-2 min-h-[40px]">{dev.profession || dev.about || "Developer at Codexa"}</p>
+        <p className="text-theme-text-muted text-sm mb-4 line-clamp-2 min-h-[40px]">{dev.profession || writingToPlainText(dev.about) || "Developer at Codexa"}</p>
 
         {/* Project Counts */}
         <div className="flex items-center gap-4 mb-6 w-full justify-center bg-theme-bg-tertiary py-2 rounded-xl border border-theme-border-primary/10">
@@ -374,7 +375,7 @@ export default function Explore() {
 
     if (loading) {
         return (
-            <div className="w-full min-h-screen bg-theme-bg-secondary flex items-center justify-center flex-col gap-4">
+            <div className="w-full min-h-screen bg-transparent flex items-center justify-center flex-col gap-4">
                 <Loader2 className="w-10 h-10 text-theme-text-primary animate-spin" />
                 <p className="text-theme-text-disabled font-medium">Loading Community Data...</p>
             </div>
@@ -382,7 +383,7 @@ export default function Explore() {
     }
 
     return (
-        <div className="w-full min-h-screen bg-theme-bg-secondary text-theme-text-primary p-4 md:p-10 font-sans selection:bg-theme-text-primary/20 pb-32">
+        <div className="w-full min-h-screen bg-transparent text-theme-text-primary p-4 md:p-10 font-sans selection:bg-theme-text-primary/20 pb-32">
             <div className="max-w-[1600px] mx-auto space-y-16">
                 
                 {/* EXPLORE HEADER & SEARCH */}
@@ -416,7 +417,7 @@ export default function Explore() {
                         >
                             <button 
                                 onClick={() => { setIsExpanded(true); setTimeout(() => searchInputRef.current?.focus(), 100); }} 
-                                className='h-[55px] w-full cursor-pointer flex items-center rounded-full bg-theme-bg-secondary border border-theme-border-primary/20 text-theme-text-primary font-medium shadow-xl px-4 overflow-hidden transition-colors hover:border-theme-border-primary/40'
+                                className='h-[55px] w-full cursor-pointer flex items-center rounded-full bg-[#15161a] hover:bg-[#1b1d23] text-theme-text-primary font-medium shadow-[0_6px_24px_rgba(0,0,0,0.45)] px-4 overflow-hidden transition-colors'
                             >
                                 <AnimatePresence>
                                     {!isExpanded && (
@@ -503,7 +504,7 @@ export default function Explore() {
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
                             <MetricCard title="Developers" value={metrics.totalDevelopers.toLocaleString()} icon={Users} colorClass="text-blue-400" />
                             <MetricCard title="Total Projects" value={metrics.totalProjects.toLocaleString()} icon={FolderRoot} colorClass="text-emerald-400" />
-                            <MetricCard title="Public Projects" value={metrics.publicProjects.toLocaleString()} icon={Globe} colorClass="text-purple-400" />
+                            <MetricCard title="Public Projects" value={metrics.publicProjects.toLocaleString()} icon={Globe} colorClass="text-zinc-300" />
                             <MetricCard title="Active This Month" value={metrics.activeDevelopers.toLocaleString()} icon={Activity} colorClass="text-orange-400" />
                         </div>
 
@@ -573,7 +574,7 @@ export default function Explore() {
 
                             {/* RIGHT COLUMN: LEADERBOARD */}
                             <div className="xl:col-span-1">
-                                <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl overflow-hidden sticky top-24">
+                                <div className="bg-[#15161a] rounded-3xl overflow-hidden sticky top-24 shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
                                     <div className="p-6 border-b border-theme-border-primary/10 relative">
                                         <div className="flex items-center justify-between">
                                             <h2 className="text-2xl font-bold text-theme-text-primary flex items-center gap-2">
@@ -605,7 +606,7 @@ export default function Explore() {
                                                         <span><strong>Completion:</strong> Finished projects carry significantly more weight than abandoned ones.</span>
                                                     </li>
                                                     <li className="flex gap-2 items-start">
-                                                        <span className="text-purple-400 font-bold mt-0.5">•</span>
+                                                        <span className="text-zinc-300 font-bold mt-0.5">•</span>
                                                         <span><strong>Public Showcase:</strong> Publicly visible projects give a bonus over private ones.</span>
                                                     </li>
                                                     <li className="flex gap-2 items-start">

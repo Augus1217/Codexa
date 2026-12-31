@@ -265,7 +265,7 @@ export default function DocPage() {
           {getFlashcardsForTech(tech.id).length > 0 && (
             <button
               onClick={() => navigate(`/app/toolkit/docs/${tech.id}/flashcard`)}
-              className="group relative flex items-center gap-2.5 rounded-xl border border-blue-500/40 bg-gradient-to-r from-blue-600/20 via-indigo-600/20 to-purple-600/20 px-4 py-2 text-xs font-semibold text-theme-text-primary shadow-lg shadow-blue-500/10 backdrop-blur-md transition-all duration-300 hover:scale-[1.03] hover:border-blue-400 hover:from-blue-600/35 hover:to-purple-600/35 hover:shadow-blue-500/25 active:scale-95 shrink-0 self-start sm:self-auto"
+              className="group relative flex items-center gap-2.5 rounded-xl border border-blue-500/40 bg-gradient-to-r from-blue-600/20 via-white/20 to-white/20 px-4 py-2 text-xs font-semibold text-theme-text-primary shadow-lg shadow-blue-500/10 backdrop-blur-md transition-all duration-300 hover:scale-[1.03] hover:border-blue-400 hover:from-blue-600/35 hover:to-white/35 hover:shadow-blue-500/25 active:scale-95 shrink-0 self-start sm:self-auto"
             >
               <span className="flex items-center gap-1.5 text-blue-400 group-hover:text-blue-300 transition-colors">
                 <BookOpen size={15} className="group-hover:rotate-6 transition-transform duration-300" />

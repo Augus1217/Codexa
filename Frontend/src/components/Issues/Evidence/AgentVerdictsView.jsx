@@ -272,7 +272,7 @@ const AgentVerdictsView = ({ result, setActiveTab }) => {
 
                                         <button 
                                             onClick={() => toggleReasoning(origIdx, 'claimant')}
-                                            className="text-[12px] font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 transition-colors"
+                                            className="text-[12px] font-bold text-zinc-700 hover:text-zinc-900 flex items-center gap-1 transition-colors"
                                         >
                                             {expandedReasoning.has(`${origIdx}-claimant`) ? 'Hide reasoning' : 'Read reasoning'} 
                                             <ChevronDown className={`w-3.5 h-3.5 transition-transform ${expandedReasoning.has(`${origIdx}-claimant`) ? 'rotate-180' : ''}`} />
@@ -314,7 +314,7 @@ const AgentVerdictsView = ({ result, setActiveTab }) => {
 
                                         <button 
                                             onClick={() => toggleReasoning(origIdx, 'skeptic')}
-                                            className="text-[12px] font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 transition-colors"
+                                            className="text-[12px] font-bold text-zinc-700 hover:text-zinc-900 flex items-center gap-1 transition-colors"
                                         >
                                             {expandedReasoning.has(`${origIdx}-skeptic`) ? 'Hide reasoning' : 'Read reasoning'} 
                                             <ChevronDown className={`w-3.5 h-3.5 transition-transform ${expandedReasoning.has(`${origIdx}-skeptic`) ? 'rotate-180' : ''}`} />
@@ -372,7 +372,7 @@ const AgentVerdictsView = ({ result, setActiveTab }) => {
                                         {(cv.status === 'NOT_ADDRESSED' || cv.status === 'PARTIALLY_VERIFIED') && result?.diagnosticianAnalysis && (
                                             <button 
                                                 onClick={() => { if (setActiveTab) setActiveTab('diagnostician'); }}
-                                                className="flex items-center gap-1.5 px-3 py-1.5 bg-purple-100 hover:bg-purple-200 text-purple-800 text-[12px] font-bold rounded-md transition-colors shadow-sm"
+                                                className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-900 text-[12px] font-bold rounded-md transition-colors shadow-sm"
                                             >
                                                 Open Diagnosis <ArrowRight className="w-3.5 h-3.5" />
                                             </button>

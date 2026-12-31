@@ -361,7 +361,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             .sort((a, b) => b.pushes - a.pushes);
     }, [commits]);
 
-    const colors = ['#34d399', '#60a5fa', '#fbbf24', '#f87171', '#a78bfa', '#818cf8', '#f472b6', '#38bdf8', '#c084fc', '#4ade80'];
+    const colors = ['#34d399', '#60a5fa', '#fbbf24', '#f87171', '#a78bfa', '#d4d4d8', '#f472b6', '#38bdf8', '#e4e4e7', '#4ade80'];
 
     const prAnalytics = useMemo(() => {
         if (!commitAnalytics) return null;
@@ -372,7 +372,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
         const mergedPRs = totalPRs - openPRs - closedPRs;
 
         const prStatusDistribution = [
-            { name: 'Merged', value: mergedPRs, color: '#a855f7' },
+            { name: 'Merged', value: mergedPRs, color: '#a1a1aa' },
             { name: 'Open', value: openPRs, color: '#22c55e' },
             { name: 'Closed', value: closedPRs, color: '#ef4444' }
         ];
@@ -569,7 +569,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                                 <td className={`py-3 px-4 font-mono text-xs font-bold ${c.netChanges >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
                                                     {c.netChanges > 0 ? '+' : ''}{c.netChanges}
                                                 </td>
-                                                <td className="py-3 px-4 font-mono text-xs"><span className="text-purple-400">{c.prsMerged}</span> / {c.prsCreated}</td>
+                                                <td className="py-3 px-4 font-mono text-xs"><span className="text-zinc-300">{c.prsMerged}</span> / {c.prsCreated}</td>
                                                 <td className="py-3 px-4 font-mono text-xs"><span className="text-blue-400">{c.issuesClosed}</span> / {c.issuesCreated}</td>
                                                 <td className="py-3 px-4 font-mono text-xs">{c.reviews}</td>
                                                 <td className="py-3 px-4 text-xs text-theme-text-disabled whitespace-nowrap">{getRelativeTime(c.lastContribution)}</td>
@@ -636,8 +636,8 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                 <div className="text-xl font-bold text-theme-text-primary mt-1">{prAnalytics.totalPRs}</div>
                             </div>
                             <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
-                                <span className="text-[10px] uppercase font-bold text-purple-400 tracking-wider">Merged PRs</span>
-                                <div className="text-xl font-bold text-purple-400 mt-1">{prAnalytics.mergedPRs}</div>
+                                <span className="text-[10px] uppercase font-bold text-zinc-300 tracking-wider">Merged PRs</span>
+                                <div className="text-xl font-bold text-zinc-300 mt-1">{prAnalytics.mergedPRs}</div>
                             </div>
                             <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                 <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">Open PRs</span>
@@ -690,7 +690,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                         <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} dy={10} />
                                         <YAxis axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} allowDecimals={false} />
                                         <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.02)' }} />
-                                        <Line type="monotone" dataKey="prs" name="Pull Requests" stroke="#a855f7" strokeWidth={3} dot={{ r: 3, fill: '#a855f7', strokeWidth: 0 }} activeDot={{ r: 6, fill: '#c084fc', strokeWidth: 0 }} />
+                                        <Line type="monotone" dataKey="prs" name="Pull Requests" stroke="#a1a1aa" strokeWidth={3} dot={{ r: 3, fill: '#a1a1aa', strokeWidth: 0 }} activeDot={{ r: 6, fill: '#e4e4e7', strokeWidth: 0 }} />
                                     </LineChart>
                                 </ResponsiveContainer>
                             </div>

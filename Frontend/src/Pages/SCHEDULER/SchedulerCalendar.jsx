@@ -471,7 +471,7 @@ const SchedulerCalendar = ({
                                                 </div>
                                                 <div className="flex items-center gap-1 shrink-0">
                                                     {goal.photos && goal.photos.length > 0 && (
-                                                        <span title={`${goal.photos.length} attached photo${goal.photos.length > 1 ? 's' : ''}`} className="flex items-center gap-0.5 text-[9px] font-bold text-purple-300 bg-purple-500/20 px-1 py-0.5 rounded">
+                                                        <span title={`${goal.photos.length} attached photo${goal.photos.length > 1 ? 's' : ''}`} className="flex items-center gap-0.5 text-[9px] font-bold text-zinc-300 bg-white/20 px-1 py-0.5 rounded">
                                                             <Camera className="w-2.5 h-2.5" />
                                                             {goal.photos.length}
                                                         </span>
@@ -823,8 +823,8 @@ const SchedulerCalendar = ({
                                                         {g.name || g.title}
                                                     </span>
                                                     {g.photos && g.photos.length > 0 && (
-                                                        <span title={`${g.photos.length} attached photos`} className="flex items-center gap-1 text-[10px] font-semibold text-purple-300 bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20 shrink-0">
-                                                            <Camera className="w-3 h-3 text-purple-400" />
+                                                        <span title={`${g.photos.length} attached photos`} className="flex items-center gap-1 text-[10px] font-semibold text-zinc-300 bg-white/10 px-2 py-0.5 rounded-md border border-white/20 shrink-0">
+                                                            <Camera className="w-3 h-3 text-zinc-300" />
                                                             {g.photos.length}
                                                         </span>
                                                     )}

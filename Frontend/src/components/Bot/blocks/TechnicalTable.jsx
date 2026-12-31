@@ -33,7 +33,7 @@ export default function TechnicalTable({ rawMarkdownTable }) {
         <div className="my-4 rounded-2xl overflow-hidden bg-[#0e0e13]/90 backdrop-blur-md shadow-xl text-xs sm:text-[13px] font-sans">
             <div className="flex items-center justify-between px-4 py-2 bg-[#16161e]/80 text-theme-text-muted select-none">
                 <div className="flex items-center gap-2">
-                    <Table className="w-3.5 h-3.5 text-purple-400" />
+                    <Table className="w-3.5 h-3.5 text-zinc-300" />
                     <span className="font-semibold text-theme-text-secondary text-xs uppercase tracking-wider">
                         Technical Comparison Table
                     </span>
@@ -63,7 +63,7 @@ export default function TechnicalTable({ rawMarkdownTable }) {
                     <thead>
                         <tr className="border-b border-theme-border-primary/10 bg-white/[0.03]">
                             {headers.map((h, i) => (
-                                <th key={i} className="p-3 text-purple-200 font-bold text-xs uppercase tracking-wider">
+                                <th key={i} className="p-3 text-zinc-100 font-bold text-xs uppercase tracking-wider">
                                     {h}
                                 </th>
                             ))}

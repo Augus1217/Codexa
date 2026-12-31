@@ -59,7 +59,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
     // Distribution categories for pie chart
     const distributionData = [
         { name: 'Optimal (<75%)', value: chartData.filter(d => (d.committed / d.ceiling) < 0.75 && d.committed > 0).length, color: '#10B981' },
-        { name: 'High Load (75-100%)', value: chartData.filter(d => (d.committed / d.ceiling) >= 0.75 && d.committed <= d.ceiling).length, color: '#818CF8' },
+        { name: 'High Load (75-100%)', value: chartData.filter(d => (d.committed / d.ceiling) >= 0.75 && d.committed <= d.ceiling).length, color: '#d4d4d8' },
         { name: 'Overloaded (>100%)', value: chartData.filter(d => d.isOverloaded).length, color: '#F59E0B' },
         { name: 'Idle (0 hrs)', value: chartData.filter(d => d.committed === 0).length, color: '#52525B' }
     ].filter(d => d.value > 0);
@@ -69,7 +69,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
             {/* Header with Switcher */}
             <div className="px-6 py-4 border-b border-theme-border-primary/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-zinc-950 via-zinc-900/60 to-zinc-950">
                 <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+                    <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-zinc-300">
                         <BarChart3 className="w-4 h-4" />
                     </div>
                     <div>
@@ -127,7 +127,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                     <div className="lg:col-span-2 bg-theme-bg-primary/40 border border-theme-border-primary/10 rounded-xl p-4">
                         <div className="flex items-center justify-between mb-4">
                             <span className="text-xs font-bold text-theme-text-secondary uppercase tracking-wider flex items-center gap-1.5">
-                                <Clock className="w-3.5 h-3.5 text-indigo-400" /> Committed Hours per Member
+                                <Clock className="w-3.5 h-3.5 text-zinc-300" /> Committed Hours per Member
                             </span>
                             <span className="text-[11px] text-theme-text-disabled">Benchmark: 40 hrs ceiling</span>
                         </div>
@@ -183,7 +183,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                                         {chartData.map((entry, index) => (
                                             <Cell 
                                                 key={`cell-${index}`} 
-                                                fill={entry.isOverloaded ? '#F59E0B' : entry.committed === 0 ? '#3f3f46' : '#6366F1'} 
+                                                fill={entry.isOverloaded ? '#F59E0B' : entry.committed === 0 ? '#3f3f46' : '#d4d4d8'} 
                                             />
                                         ))}
                                     </Bar>
@@ -195,7 +195,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                     {/* Donut Chart: Workload Distribution */}
                     <div className="bg-theme-bg-primary/40 border border-theme-border-primary/10 rounded-xl p-4 flex flex-col">
                         <span className="text-xs font-bold text-theme-text-secondary uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                            <PieIcon className="w-3.5 h-3.5 text-indigo-400" /> Workload Health
+                            <PieIcon className="w-3.5 h-3.5 text-zinc-300" /> Workload Health
                         </span>
                         <div className="h-44 w-full relative flex items-center justify-center">
                             <ResponsiveContainer width="100%" height="100%">
@@ -298,7 +298,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                                         <div className="w-full h-1.5 bg-theme-bg-elevated rounded-full overflow-hidden">
                                             <div 
                                                 className={`h-full rounded-full transition-all duration-300 ${
-                                                    isOverloaded ? 'bg-amber-400' : isIdle ? 'bg-white/20' : 'bg-indigo-500'
+                                                    isOverloaded ? 'bg-amber-400' : isIdle ? 'bg-white/20' : 'bg-white'
                                                 }`}
                                                 style={{ width: `${Math.min(100, capRatio * 100)}%` }}
                                             />

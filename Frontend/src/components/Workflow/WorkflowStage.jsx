@@ -15,14 +15,14 @@ export default function WorkflowStage({ stage, index, isLeft, onClick }) {
                     onClick={() => onClick(stage)}
                     className={`
                         relative w-[320px] bg-white rounded-xl border p-5 shadow-sm transition-all duration-300 cursor-pointer
-                        ${isActive ? 'border-indigo-400 ring-4 ring-indigo-50 shadow-md transform scale-105' : 'border-gray-200 hover:border-indigo-300 hover:shadow-md hover:-translate-y-1'}
+                        ${isActive ? 'border-zinc-400 ring-4 ring-zinc-200 shadow-md transform scale-105' : 'border-gray-200 hover:border-zinc-400 hover:shadow-md hover:-translate-y-1'}
                         ${isCompleted ? 'bg-gray-50/50' : ''}
                     `}
                 >
                     <div className="flex justify-between items-start mb-3">
                         <span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded ${
                             isCompleted ? 'bg-emerald-100 text-emerald-700' :
-                            isActive ? 'bg-indigo-100 text-indigo-700' :
+                            isActive ? 'bg-zinc-100 text-zinc-900' :
                             'bg-gray-100 text-gray-500'
                         }`}>
                             Stage {index + 1}
@@ -72,12 +72,12 @@ export default function WorkflowStage({ stage, index, isLeft, onClick }) {
             <div className="relative flex justify-center items-center z-20">
                 <div className={`
                     w-12 h-12 rounded-full border-4 flex items-center justify-center bg-white transition-all duration-300
-                    ${isCompleted ? 'border-emerald-400' : isActive ? 'border-indigo-500 workflow-active-pulse' : 'border-gray-200'}
+                    ${isCompleted ? 'border-emerald-400' : isActive ? 'border-zinc-500 workflow-active-pulse' : 'border-gray-200'}
                 `}>
                     {isCompleted ? (
                         <Check className="w-5 h-5 text-emerald-500" strokeWidth={3} />
                     ) : isActive ? (
-                        <Target className="w-5 h-5 text-indigo-500" strokeWidth={2.5} />
+                        <Target className="w-5 h-5 text-zinc-700" strokeWidth={2.5} />
                     ) : (
                         <span className="text-sm font-bold text-gray-400">{index + 1}</span>
                     )}
@@ -87,7 +87,7 @@ export default function WorkflowStage({ stage, index, isLeft, onClick }) {
                 <div className={`
                     absolute top-1/2 -translate-y-1/2 w-12 h-0.5
                     ${isLeft ? 'right-full' : 'left-full'}
-                    ${isCompleted ? 'bg-emerald-200' : isActive ? 'bg-indigo-300' : 'bg-gray-200'}
+                    ${isCompleted ? 'bg-emerald-200' : isActive ? 'bg-zinc-300' : 'bg-gray-200'}
                 `} />
             </div>
             

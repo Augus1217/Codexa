@@ -173,11 +173,11 @@ const MessageArea = ({ newConvoFinded, subLoading, forwardTabOpen, setForwardTab
                         
                         if (isProjectNotification) {
                             const isVerification = projectNotificationData?.type === 'VERIFICATION_COMPLETED';
-                            const bgColor = isVerification ? 'from-emerald-500/10 to-teal-500/10' : 'from-indigo-500/10 to-blue-500/10';
-                            const borderColor = isVerification ? 'border-emerald-500/30' : 'border-indigo-500/30';
-                            const iconBgColor = isVerification ? 'bg-emerald-500/20 border-emerald-500/30 text-emerald-400' : 'bg-indigo-500/20 border-indigo-500/30 text-indigo-400';
-                            const labelBgColor = isVerification ? 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20' : 'text-indigo-400 bg-indigo-400/10 border-indigo-400/20';
-                            const highlightText = isVerification ? 'text-emerald-300' : 'text-indigo-300';
+                            const bgColor = isVerification ? 'from-emerald-500/10 to-teal-500/10' : 'from-white/10 to-blue-500/10';
+                            const borderColor = isVerification ? 'border-emerald-500/30' : 'border-white/30';
+                            const iconBgColor = isVerification ? 'bg-emerald-500/20 border-emerald-500/30 text-emerald-400' : 'bg-white/20 border-white/30 text-zinc-300';
+                            const labelBgColor = isVerification ? 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20' : 'text-zinc-300 bg-white/10 border-white/20';
+                            const highlightText = isVerification ? 'text-emerald-300' : 'text-zinc-300';
                             
                             return (
                                 <div key={items?._id} className="w-full flex justify-center my-4 font-poppins px-4">

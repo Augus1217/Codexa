@@ -5,16 +5,16 @@ import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from 'recharts';
 
 const STATUS_COLORS = {
     planning: '#71717A', // zinc-500
-    active: '#534AB7',    // primary accent
+    active: '#ffffff',    // primary accent
     on_hold: '#F59E0B',   // amber
     completed: '#10B981', // emerald
-    default: '#A7A0F8'
+    default: '#e4e4e7'
 };
 
 const PRIORITY_COLORS = {
     low: '#71717A',       // zinc-500
-    medium: '#534AB7',    // primary accent
-    high: '#A7A0F8',      // secondary accent
+    medium: '#ffffff',    // primary accent
+    high: '#e4e4e7',      // secondary accent
     urgent: '#F43F5E',    // rose/red
     default: '#6358D4'
 };
@@ -65,7 +65,7 @@ const ProjectBreakdownCharts = ({ teamId }) => {
         <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 flex flex-col h-[380px] transition-all hover:border-theme-border-primary/20">
             <div className="mb-4">
                 <h3 className="text-lg font-bold text-theme-text-primary tracking-tight flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#534AB7]"></span>
+                    <span className="w-2 h-2 rounded-full bg-[#ffffff]"></span>
                     Project Portfolio Health
                 </h3>
                 <p className="text-xs text-theme-text-muted mt-0.5">Distribution of active projects by current status and priority level</p>
@@ -74,7 +74,7 @@ const ProjectBreakdownCharts = ({ teamId }) => {
             <div className="flex-1 w-full min-h-0">
                 {loading ? (
                     <div className="w-full h-full flex items-center justify-center">
-                        <div className="w-6 h-6 border-2 border-[#534AB7] border-t-transparent rounded-full animate-spin"></div>
+                        <div className="w-6 h-6 border-2 border-[#ffffff] border-t-transparent rounded-full animate-spin"></div>
                     </div>
                 ) : error ? (
                     <div className="w-full h-full flex items-center justify-center text-xs text-red-400">

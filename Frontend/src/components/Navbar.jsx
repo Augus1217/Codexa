@@ -245,47 +245,22 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                 }}
                             ></div>
                             <nav className="p-1 space-y-1 border-b mb-5 pb-5 border-theme-text-inverted/10">
-                                {Pages.map((item, index) => (
-                                    item.name === "Meeting" ? (
-                                        <div
-                                            key={item.id}
-                                            className={`group relative flex items-center ${isSidebarHovered ? 'justify-between px-4' : 'justify-center'} py-2.5 w-full text-left text-theme-text-inverted-muted cursor-not-allowed`}
-                                        >
-                                            <div className={`flex items-center ${isSidebarHovered ? 'gap-3' : ''}`}>
+                                {Pages.map((item) => (
+                                    <button
+                                        key={item.id}
+                                        onClick={() => {
+                                            setActivePage(item.name); closeSidebar(); navigate(`/app${item.path}`)
+                                        }}
+                                        data-active={activePage === item.name}
+                                        className={`group relative flex items-center py-2.5 w-full text-left ${isSidebarHovered ? 'px-4 gap-3' : 'justify-center'} text-theme-text-inverted ${activePage !== item.name ? "hover:bg-theme-text-inverted/10" : ""} rounded-xl`}
+                                    >
+                                        <span className={`absolute left-1.5 w-1.5 h-6 rounded-full transition-all duration-200 ${activePage === item.name && isSidebarHovered ? "bg-theme-text-inverted " : "bg-transparent opacity-0"}`}></span>
 
-                                                <span className="font-medium font-normal opacity-50">
-                                                    {item.icon}
-                                                </span>
-                                                <span className={`font-medium font-normal opacity-70 whitespace-nowrap ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}>
-                                                    {item.name}
-                                                </span>
-                                            </div>
-                                            <div className={`flex items-center ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}>
-                                                <span className="flex items-center gap-1.5 text-[10px] font-semibold text-orange-500 bg-orange-500/10 px-2 py-0.5 rounded-full whitespace-nowrap">
-                                                    Coming soon
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-80"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
-                                                </span>
-                                            </div>
-                                        </div>
-                                    ) : (
-                                        <button
-                                            key={item.id}
-                                            onClick={() => {
-                                                setActivePage(item.name); closeSidebar(); navigate(`/app${item.path}`)
-                                            }}
-                                            data-active={activePage === item.name}
-                                            className={`group relative flex items-center py-2.5 w-full text-left ${isSidebarHovered ? 'px-4 gap-3' : 'justify-center'} text-theme-text-inverted ${activePage !== item.name ? "hover:bg-theme-text-inverted/10" : ""} rounded-xl`}
-
-                                        >
-
-                                            <span className={`absolute left-1.5 w-1.5 h-6 rounded-full transition-all duration-200 ${activePage === item.name && isSidebarHovered ? "bg-theme-text-inverted " : "bg-transparent opacity-0"}`}></span>
-
-                                            <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
-                                                {item.icon}
-                                            </span>
-                                            <span className={`font-medium transition-all duration-200 whitespace-nowrap ${activePage === item.name ? "font-semibold" : "font-normal"} ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}>{item.name}</span>
-                                        </button>
-                                    )
+                                        <span className={`font-medium transition-all duration-200 ${activePage === item.name ? "font-semibold" : "font-normal"}`}>
+                                            {item.icon}
+                                        </span>
+                                        <span className={`font-medium transition-all duration-200 whitespace-nowrap ${activePage === item.name ? "font-semibold" : "font-normal"} ${isSidebarHovered ? 'opacity-100' : 'opacity-0 hidden w-0'}`}>{item.name}</span>
+                                    </button>
                                 ))}
 
 

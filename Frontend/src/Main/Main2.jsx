@@ -335,7 +335,7 @@ const Main2 = ({ ctaData }) => {
 
                 {/* 🌌 Dashboard Background Preview placed cleanly in the top margin gap */}
                 {/* Ethereal Ambient Backglow */}
-                <div className="absolute top-[65px] sm:top-[85px] left-1/2 -translate-x-1/2 w-[90%] sm:w-[75%] max-w-5xl h-[180px] sm:h-[240px] bg-gradient-to-r from-indigo-600/25 via-purple-600/30 to-blue-600/25 blur-[75px] pointer-events-none rounded-full z-0" />
+                <div className="absolute top-[65px] sm:top-[85px] left-1/2 -translate-x-1/2 w-[90%] sm:w-[75%] max-w-5xl h-[180px] sm:h-[240px] bg-gradient-to-r from-white/25 via-white/30 to-blue-600/25 blur-[75px] pointer-events-none rounded-full z-0" />
 
                 {/* Dashboard Screenshot Window */}
                 <div className="absolute top-[65px] sm:top-[85px] left-1/2 -translate-x-1/2 w-[98%] sm:w-[92%] lg:w-[86%] max-w-7xl h-[360px] min-[450px]:h-[440px] sm:h-[580px] lg:h-[680px] overflow-hidden pointer-events-none select-none z-0 rounded-t-xl sm:rounded-t-2xl border-t border-x border-white/10 shadow-[0_-10px_40px_rgba(255,255,255,0.03)]">

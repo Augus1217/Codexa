@@ -51,7 +51,7 @@ const IdleMembersList = ({ teamId }) => {
                         max="365"
                         value={days}
                         onChange={e => setDays(Math.max(1, Number(e.target.value) || 1))}
-                        className="w-10 bg-transparent text-center text-[#A7A0F8] font-bold focus:outline-none border-b border-theme-border-primary/20 focus:border-[#534AB7]"
+                        className="w-10 bg-transparent text-center text-[#e4e4e7] font-bold focus:outline-none border-b border-theme-border-primary/20 focus:border-[#ffffff]"
                     />
                     <span>days</span>
                 </div>

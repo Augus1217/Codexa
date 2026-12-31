@@ -4,8 +4,8 @@ import { Server, Cloud, Container, Settings, Box, Database, HardDrive, Shield } 
 const TYPE_CONFIG = {
   docker: { icon: Container, color: 'text-blue-400', bg: 'bg-blue-500/10', border: 'border-blue-500/20' },
   docker_compose: { icon: Container, color: 'text-blue-400', bg: 'bg-blue-500/10', border: 'border-blue-500/20' },
-  kubernetes: { icon: Cloud, color: 'text-indigo-400', bg: 'bg-indigo-500/10', border: 'border-indigo-500/20' },
-  terraform: { icon: HardDrive, color: 'text-purple-400', bg: 'bg-purple-500/10', border: 'border-purple-500/20' },
+  kubernetes: { icon: Cloud, color: 'text-zinc-300', bg: 'bg-white/10', border: 'border-white/20' },
+  terraform: { icon: HardDrive, color: 'text-zinc-300', bg: 'bg-white/10', border: 'border-white/20' },
   nginx: { icon: Server, color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' },
   github_actions: { icon: Settings, color: 'text-gray-400', bg: 'bg-gray-500/10', border: 'border-gray-500/20' },
   ci_cd: { icon: Settings, color: 'text-gray-400', bg: 'bg-gray-500/10', border: 'border-gray-500/20' },

@@ -40,11 +40,11 @@ export default function RoadmapLegend() {
 
                 <div className="mt-2 pt-2 border-t border-gray-100">
                     <div className="flex items-center gap-2 mt-1">
-                        <div className="w-5 h-0.5 bg-indigo-500"></div>
+                        <div className="w-5 h-0.5 bg-white"></div>
                         <span className="text-xs text-gray-500">Primary Path</span>
                     </div>
                     <div className="flex items-center gap-2 mt-2">
-                        <div className="w-5 h-0.5 bg-indigo-400 opacity-60" style={{ borderTop: '2px dashed #6366F1' }}></div>
+                        <div className="w-5 h-0.5 bg-zinc-300 opacity-60" style={{ borderTop: '2px dashed #d4d4d8' }}></div>
                         <span className="text-xs text-gray-500">Optional / Alternative</span>
                     </div>
                 </div>

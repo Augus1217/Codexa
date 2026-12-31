@@ -19,7 +19,7 @@ const SchedulerAnalytics = ({ analytics }) => {
         value: parseFloat((item.totalHours || 0).toFixed(1))
     })).filter(item => item.value > 0);
 
-    const COLORS = ['#3b82f6', '#8b5cf6', '#ec4899', '#10b981', '#f59e0b', '#6366f1', '#14b8a6'];
+    const COLORS = ['#3b82f6', '#a1a1aa', '#ec4899', '#10b981', '#f59e0b', '#d4d4d8', '#14b8a6'];
 
     // Overall stats
     const totalScheduledHours = barData.reduce((acc, curr) => acc + curr["Scheduled (hrs)"], 0);

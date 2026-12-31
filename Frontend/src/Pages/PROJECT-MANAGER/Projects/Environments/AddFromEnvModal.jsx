@@ -80,7 +80,7 @@ const AddFromEnvModal = ({ isOpen, onClose, onProcess }) => {
                                     />
                                     <button 
                                         onClick={() => fileInputRef.current?.click()}
-                                        className="flex items-center gap-2 text-[#a78bfa] hover:text-[#c4b5fd] text-sm font-medium transition-colors"
+                                        className="flex items-center gap-2 text-[#a78bfa] hover:text-[#e4e4e7] text-sm font-medium transition-colors"
                                     >
                                         Choose a file <Upload className="w-4 h-4" />
                                     </button>

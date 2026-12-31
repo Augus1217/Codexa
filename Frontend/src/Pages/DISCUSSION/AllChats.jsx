@@ -10,6 +10,7 @@ import { useNavigate, useOutletContext } from "react-router-dom";
 import { setChatUsers } from '@/utils/chat-user-slice';
 import ChatClickedTab from './ChatClickedTab';
 import ChatProfile from './AllChats/ChatProfile';
+import { writingToPlainText } from '../../components/WritingBench';
 import EmptyChats from './AllChats/ChatList/EmptyChats';
 
 const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwardTabOpen, loading, setLoading, addToast, selectedChatUser, setSelectedChatUser, lastMsgStatus }) => {
@@ -289,7 +290,7 @@ const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwar
                                                     </div>
                                                     <div className="flex justify-between items-center ">
                                                         <span className="text-sm pl-1 line-clamp-1 break-words text-theme-text-disabled">
-                                                            {chatUser?.type === "team_general" ? (team.description || "No description") : "Issue thread"}
+                                                            {chatUser?.type === "team_general" ? (writingToPlainText(team.description) || "No description") : "Issue thread"}
                                                         </span>
                                                         <div className="flex items-center gap-1">
                                                             {unreadCount > 0 && (
@@ -499,7 +500,7 @@ const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwar
 
 
                                     }}
-                                    className={`${selectedChatUser?.id === user._id ? "bg-white" : "bg-white/20"} group text-theme-text-primary h-auto w-full  cursor-pointer  rounded-2xl my-2 flex items-center gap-2 p-1.5`}>
+                                    className={`${selectedChatUser?.id === user._id ? "bg-white text-black" : "bg-white/20 text-theme-text-primary"} group h-auto w-full  cursor-pointer  rounded-2xl my-2 flex items-center gap-2 p-1.5`}>
 
 
                                     <div className='w-full flex items-center gap-1 h-full bg-transparent rounded-2xl'>

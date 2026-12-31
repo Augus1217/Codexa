@@ -3,11 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { Plus, Calendar, ChevronRight, X, Sparkles, Folder, AlertCircle, Camera, Image as ImageIcon, Trash2, ExternalLink, Loader2, Target } from 'lucide-react';
 import BASE_URL from '../../Pages/auth/baseURL';
+import { WritingBenchField, writingToPlainText } from '../../components/WritingBench';
 
 const pastelCards = [
     { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
     { topBg: 'bg-[#E0F8EC]', text: 'text-[#111f18]', tagBorder: 'border-[#111f18]/20', tagText: 'text-[#111f18]' }, // Soft Green
-    { topBg: 'bg-[#E9E0FD]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
+    { topBg: 'bg-[#F0F0F2]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
     { topBg: 'bg-[#E0F2FD]', text: 'text-[#11181f]', tagBorder: 'border-[#11181f]/20', tagText: 'text-[#11181f]' }, // Soft Blue
     { topBg: 'bg-[#FDE0EA]', text: 'text-[#1f1116]', tagBorder: 'border-[#1f1116]/20', tagText: 'text-[#1f1116]' }, // Soft Pink
     { topBg: 'bg-[#F0F2F5]', text: 'text-[#1a1a1a]', tagBorder: 'border-[#1a1a1a]/20', tagText: 'text-[#1a1a1a]' }  // Soft Gray
@@ -383,7 +384,7 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
                                             {/* Goal Description block */}
                                             <div className="mt-auto">
                                                 <p className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-3 rounded-2xl text-[13px] font-medium leading-relaxed bg-transparent line-clamp-2`}>
-                                                    {goal.description || "No description provided."}
+                                                    {writingToPlainText(goal.description) || "No description provided."}
                                                 </p>
                                             </div>
                                         </div>
@@ -458,7 +459,7 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
 
                                         <div className="px-5 py-4 flex-1 flex flex-col justify-between bg-white rounded-r-[24px]">
                                             <p className="text-gray-600 text-[14px] line-clamp-2 mb-4 font-medium leading-relaxed">
-                                                {goal.description || "No description provided."}
+                                                {writingToPlainText(goal.description) || "No description provided."}
                                             </p>
                                             
                                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-auto">
@@ -522,8 +523,15 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
 
                             {/* Description */}
                             <div>
-                                <label className="block text-sm font-medium text-theme-text-muted mb-1">Description *</label>
-                                <textarea required rows="5" value={formData.description} onChange={e => setFormData({ ...formData, description: e.target.value })} className="w-full bg-theme-bg-primary border border-[#212121] rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:ring-0 transition-colors resize-none scrollbar-none" placeholder="What does achieving this goal look like?"></textarea>
+                                <label className="block text-sm font-medium text-theme-text-muted mb-1.5">Description *</label>
+                                <WritingBenchField
+                                    label="Goal Description"
+                                    value={formData.description}
+                                    onChange={(text) => setFormData({ ...formData, description: text })}
+                                    maxLength={5000}
+                                    size="compact"
+                                    placeholder="What does achieving this goal look like?"
+                                />
                             </div>
 
                             <hr className="border-[#212121]" />

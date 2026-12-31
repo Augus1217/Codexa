@@ -11,7 +11,7 @@ export default function WorkflowDetailPanel({ isOpen, stage, onClose }) {
             <div className="detail-panel-header">
                 <div>
                     <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-2 inline-block ${
-                        isCompleted ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700'
+                        isCompleted ? 'bg-emerald-100 text-emerald-700' : 'bg-zinc-100 text-zinc-900'
                     }`}>
                         {isCompleted ? 'Completed' : 'In Progress'}
                     </span>
@@ -48,7 +48,7 @@ export default function WorkflowDetailPanel({ isOpen, stage, onClose }) {
                                 const taskCompleted = task.status === 'completed';
                                 return (
                                     <div key={idx} className={`p-3 rounded-lg border transition-all ${
-                                        taskCompleted ? 'bg-gray-50 border-gray-200' : 'bg-white border-gray-200 hover:border-indigo-300 shadow-sm cursor-pointer'
+                                        taskCompleted ? 'bg-gray-50 border-gray-200' : 'bg-white border-gray-200 hover:border-zinc-400 shadow-sm cursor-pointer'
                                     }`}>
                                         <div className="flex items-start gap-3">
                                             <div className="mt-0.5">
@@ -86,10 +86,10 @@ export default function WorkflowDetailPanel({ isOpen, stage, onClose }) {
                                     href={res.url || '#'} 
                                     target="_blank" 
                                     rel="noopener noreferrer"
-                                    className="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50/50 transition-all group"
+                                    className="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:border-zinc-400 hover:bg-white/50 transition-all group"
                                 >
-                                    <span className="text-sm font-medium text-gray-700 group-hover:text-indigo-700">{res.name}</span>
-                                    <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-indigo-500" />
+                                    <span className="text-sm font-medium text-gray-700 group-hover:text-zinc-900">{res.name}</span>
+                                    <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-zinc-700" />
                                 </a>
                             ))}
                         </div>

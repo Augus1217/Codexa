@@ -41,7 +41,7 @@ const featureTabs = [
   {
     id: 'Shastra Ai',
     label: 'Shastra Ai by Codexa',
-    bgColor: '#e9c0ff', // purple
+    bgColor: '#F0F0F2', // purple
     icon: <LayoutGrid className="w-6 h-6 text-black" />,
     title: 'Shastra Ai by Codexa',
     description: 'Drag and drop to create powerful Agentic Workflows connected to any app, with enterprise-level governance.',
@@ -53,7 +53,7 @@ const ProjectManagerBento = () => {
   return (
     <section className="w-full bg-black text-white py-24 px-4 md:px-8 font-poppins relative overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute top-0 left-1/4 w-[800px] h-[600px] bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-transparent blur-[120px]" />
+      <div className="pointer-events-none absolute top-0 left-1/4 w-[800px] h-[600px] bg-gradient-to-br from-white/10 via-white/5 to-transparent blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 right-0 w-[600px] h-[500px] bg-gradient-to-tl from-blue-500/10 via-transparent to-transparent blur-[100px]" />
 
 
@@ -183,7 +183,7 @@ const ProjectManagerBento = () => {
         {/* Section Header */}
         <div className="mb-16 text-center md:text-start flex flex-col md:items-start items-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#0a0a0a] border border-white/10 text-xs font-semibold uppercase tracking-widest text-gray-400 mb-6 rounded-full shadow-lg">
-            <Briefcase className="w-3.5 h-3.5 text-indigo-400" />
+            <Briefcase className="w-3.5 h-3.5 text-zinc-300" />
             <span>Project Management Engine</span>
           </div>
           <h2 className="font-semibold text-3xl sm:text-4xl lg:text-5xl leading-tight text-white mb-4">

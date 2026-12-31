@@ -63,8 +63,8 @@ const CustomDropdown = ({ options, value, onChange, placeholder = "Select...", m
 
 // Semantic Color Palette as mandated by build brief
 const COLORS = {
-    primary: '#534AB7',    // Primary series & core metrics
-    secondary: '#A7A0F8',  // Secondary series & highlights
+    primary: '#ffffff',    // Primary series & core metrics
+    secondary: '#e4e4e7',  // Secondary series & highlights
     amber: '#D9A441',      // Warning, urgent, & idle indicators
     green: '#10B981',      // Completed, done, & success states
 };
@@ -134,7 +134,7 @@ const CustomCountTooltip = ({ active, payload, label, valueSuffix = '' }) => {
 
 // Reusable empty state wrapper
 const ChartEmptyState = ({ message = "No analytics data available for this period" }) => (
-    <div className="w-full h-full flex flex-col items-center justify-center min-h-[220px] bg-theme-bg-primary border border-theme-border-primary/10 rounded-xl p-4 md:p-6 text-center">
+    <div className="w-full h-full flex flex-col items-center justify-center min-h-[220px] bg-[#1b1d23] rounded-xl p-4 md:p-6 text-center">
         <svg className="w-8 h-8 text-zinc-600 mb-2 stroke-current" fill="none" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
@@ -148,7 +148,7 @@ const ChartCard = ({ title, category, snapshot = false, children, extraHeader, i
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, delay: index * 0.05 }}
-        className="bg-theme-bg-primary border border-theme-border-primary/10 hover:border-theme-border-primary/20 rounded-2xl p-4 md:p-6 shadow-2xl flex flex-col h-full relative overflow-hidden transition-colors"
+        className="bg-[#15161a] hover:bg-[#191b21] rounded-2xl p-4 md:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.45)] flex flex-col h-full relative overflow-hidden transition-colors"
     >
         <div className="flex items-start justify-between gap-2 mb-5 pb-2">
             <div>
@@ -170,14 +170,20 @@ const ChartCard = ({ title, category, snapshot = false, children, extraHeader, i
     </motion.div>
 );
 
-const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
+const TeamAnalytics = ({
+    teamId: propTeamId,
+    projectId = null,
+    selectedProjectId: propSelectedProjectId,
+    timeRange: propTimeRange,
+    onProjectsLoaded,
+}) => {
     const [activeTeamId, setActiveTeamId] = useState(propTeamId || null);
     const [teamProjects, setTeamProjects] = useState([]);
-    const [selectedProjectId, setSelectedProjectId] = useState(projectId || 'all');
+    const [selectedProjectId, setSelectedProjectId] = useState(propSelectedProjectId ?? projectId ?? 'all');
     const [loading, setLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
     const [error, setError] = useState(null);
-    const [timeRange, setTimeRange] = useState('30'); // '7', '30', 'all'
+    const [timeRange, setTimeRange] = useState(propTimeRange ?? '30'); // '7', '30', 'all'
 
     // API Data state
     const [teamInfo, setTeamInfo] = useState(null);
@@ -194,6 +200,18 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
             setActiveTeamId(propTeamId);
         }
     }, [propTeamId]);
+
+    useEffect(() => {
+        if (propSelectedProjectId !== undefined) {
+            setSelectedProjectId(propSelectedProjectId);
+        }
+    }, [propSelectedProjectId]);
+
+    useEffect(() => {
+        if (propTimeRange !== undefined) {
+            setTimeRange(propTimeRange);
+        }
+    }, [propTimeRange]);
 
     useEffect(() => {
         if (activeTeamId) {
@@ -241,6 +259,7 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
             let issuesList = [];
             const projectList = projectsRes.data.projects || [];
             setTeamProjects(projectList);
+            onProjectsLoaded?.(projectList);
 
             if (selectedProjectId && selectedProjectId !== 'all') {
                 const pRes = await axios.get(`${BASE_URL}/teams/${activeTeamId}/projects/${selectedProjectId}/issues`, { withCredentials: true }).catch(() => null);
@@ -387,7 +406,7 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
                 label: "Total Issues Raised",
                 value: totalIssues,
                 subText: `${projectId ? "Project scoped" : "Across team projects"}`,
-                icon: <svg className="w-5 h-5 text-[#534AB7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>,
+                icon: <svg className="w-5 h-5 text-[#ffffff]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>,
                 color: "from-white/5 to-transparent border-theme-border-primary/10"
             },
             {
@@ -433,7 +452,7 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
     }
 
     return (
-        <div className="min-h-screen w-full bg-theme-bg-primary text-theme-text-primary space-y-8 py-5 md:py-10 px-2 sm:px-4 md:px-6 selection:bg-white/20 relative">
+        <div className="min-h-screen w-full bg-transparent text-theme-text-primary space-y-8 pt-2 pb-10 selection:bg-white/20 relative">
             {/* SUBTLE OVERLAY WHEN REFETCHING ON FILTER CHANGE */}
             {refreshing && (
                 <div className="fixed top-6 right-6 z-50 bg-theme-bg-primary text-theme-text-primary text-xs px-5 py-2.5 rounded-full shadow-2xl flex items-center gap-2.5 font-mono animate-bounce">
@@ -441,66 +460,6 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
                     Synthesizing Analytics...
                 </div>
             )}
-
-            {/* 1. HEADER BAR */}
-            <header className="bg-theme-bg-primary border-b border-theme-border-primary/10 rounded-2xl p-3 md:p-5 sm:p-4 md:p-6 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <div className="flex items-center gap-2.5">
-                        <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                        <span className="text-[10px] font-mono font-black tracking-[0.25em] text-theme-text-muted uppercase">
-                            Deep-Analysis Dashboard
-                        </span>
-                    </div>
-                    <h1 className="text-xl sm:text-2xl font-black tracking-tight text-theme-text-primary mt-1 flex flex-wrap items-center gap-3">
-                        <span>{teamInfo?.name || "Workspace Team"}</span>
-
-                        {teamProjects.length > 0 && (
-                            <>
-                                <svg className="w-4 h-4 text-zinc-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                                <CustomDropdown
-                                    value={selectedProjectId}
-                                    onChange={(val) => setSelectedProjectId(val)}
-                                    options={[
-                                        { value: 'all', label: 'All Projects' },
-                                        ...teamProjects.map(p => ({ value: p._id, label: p.title }))
-                                    ]}
-                                    minWidth="min-w-[180px]"
-                                />
-                            </>
-                        )}
-                    </h1>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                    <div className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-1.5 flex items-center shadow-inner gap-1">
-                        {[
-                            { label: 'Last 7 Days', value: '7' },
-                            { label: 'Last 30 Days', value: '30' },
-                            { label: 'All Time', value: 'all' }
-                        ].map(tab => (
-                            <button
-                                key={tab.value}
-                                onClick={() => setTimeRange(tab.value)}
-                                className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${timeRange === tab.value
-                                    ? 'bg-theme-text-primary text-theme-bg-primary font-black shadow-md'
-                                    : 'text-theme-text-muted hover:text-theme-text-primary hover:bg-white/10'
-                                    }`}
-                            >
-                                {tab.label}
-                            </button>
-                        ))}
-                    </div>
-
-                    <button
-                        onClick={() => fetchAllData(true)}
-                        disabled={refreshing}
-                        title="Refresh Intelligence Data"
-                        className="bg-theme-bg-primary border border-theme-border-primary/10 hover:border-theme-border-primary/20 hover:text-[#FFFFFF] text-theme-text-secondary p-3 rounded-xl transition-all hover:scale-105 active:scale-95 flex items-center justify-center shrink-0 disabled:opacity-50 shadow-sm"
-                    >
-                        <svg className={`w-4 h-4 stroke-current ${refreshing ? 'animate-spin' : ''}`} fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-                    </button>
-                </div>
-            </header>
 
             {error && (
                 <div className="bg-red-500/10 text-red-400 p-4 rounded-xl text-xs font-medium">
@@ -516,11 +475,11 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3, delay: idx * 0.05 }}
-                        className="bg-theme-bg-primary border border-theme-border-primary/10 hover:border-theme-border-primary/20 rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden transition-all"
+                        className="bg-[#15161a] hover:bg-[#191b21] rounded-2xl p-4 md:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.45)] relative overflow-hidden transition-all"
                     >
                         <div className="flex items-center justify-between mb-4">
                             <span className="text-xs font-bold text-theme-text-muted uppercase tracking-wider">{stat.label}</span>
-                            <div className="p-2.5 rounded-xl bg-theme-bg-secondary border border-theme-border-primary/10 shadow-inner transition-transform">
+                            <div className="p-2.5 rounded-xl bg-white/[0.06] transition-transform">
                                 {stat.icon}
                             </div>
                         </div>
@@ -533,7 +492,7 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
             {selectedProjectId !== 'all' ? (
                 <div className="w-screen relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw] bg-theme-bg-primary border-t border-theme-border-primary/10 mt-6 pt-8 pb-12">
                     <div className="w-full mx-auto px-4 sm:px-4 md:px-6 lg:px-4 md:px-8 space-y-6">
-                        <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-[#A7A0F8] font-mono pl-1 border-l-2 border-[#534AB7]">
+                        <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-[#e4e4e7] font-mono pl-1 border-l-2 border-[#ffffff]">
                             Project Kanban Tracking
                         </div>
                         <div className="w-full">
@@ -548,7 +507,7 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3, delay: 0.1 }}
-                        className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden"
+                        className="bg-[#15161a] rounded-2xl p-4 md:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.45)] relative overflow-hidden"
                     >
                         <div className="flex items-center justify-between mb-5 pb-2">
                             <div>
@@ -568,7 +527,7 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
                                     return (
                                         <div
                                             key={member.userId || idx}
-                                            className="bg-theme-bg-secondary hover:bg-theme-bg-primary border border-theme-border-primary/10 hover:border-theme-border-primary/10 p-3 md:p-5 rounded-xl flex items-center justify-between gap-3 transition-colors shadow-sm"
+                                            className="bg-[#1d1f25] hover:bg-[#23262e] p-3 md:p-5 rounded-xl flex items-center justify-between gap-3 transition-colors"
                                         >
                                             <div className="min-w-0">
                                                 <div className="text-sm font-bold text-theme-text-primary truncate">{member.name || 'Member'}</div>
@@ -595,7 +554,7 @@ const TeamAnalytics = ({ teamId: propTeamId, projectId = null }) => {
 
                     {/* 4. CHARTS GRID — SECTION B: ISSUE ANALYSIS */}
                     <div className="space-y-4 pt-4">
-                        <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-[#A7A0F8] font-mono pl-1 border-l-2 border-[#A7A0F8]">
+                        <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-[#e4e4e7] font-mono pl-1 border-l-2 border-[#e4e4e7]">
                             Section B — Issue Flow & Execution Analysis
                         </div>
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

@@ -20,7 +20,7 @@ export default function BlogPostList({ category, onBack, onSelectPost, bookmarke
   };
 
   return (
-    <div className="w-full bg-[#000000] text-theme-text-primary py-8 px-4 sm:px-6 max-w-[1700px] mx-auto space-y-10 selection:bg-[#534AB7]/30 font-sans">
+    <div className="w-full bg-[#000000] text-theme-text-primary py-8 px-4 sm:px-6 max-w-[1700px] mx-auto space-y-10 selection:bg-[#ffffff]/30 font-sans">
 
       {/* ── Header & Navigation ──────────────────────────────────────────────── */}
       <div className="space-y-6">

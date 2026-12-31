@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { WritingBenchContent } from "../../../components/WritingBench";
 
 const SEVERITY_CONFIG = {
   critical: {
@@ -197,18 +198,22 @@ const FindingDetail = ({ finding, onClose, onUpdate }) => {
               <h4 className="text-xs font-semibold text-theme-text-secondary uppercase tracking-wider text-[10px]">
                 Description & Vulnerability Details
               </h4>
-              <p className="text-xs text-theme-text-secondary leading-relaxed bg-theme-bg-secondary p-4 rounded-xl border border-theme-border-primary/40 whitespace-pre-wrap">
-                {finding.description}
-              </p>
+              <div className="bg-[#15161a] p-4 rounded-xl">
+                <WritingBenchContent
+                  value={finding.description}
+                  fallbackMode="markdown"
+                  className="wb-inline-compact"
+                />
+              </div>
             </div>
           )}
 
           {/* AI Triage Card (if enabled / generated) */}
           {finding.aiTriage?.assessment && (
-            <div className="p-4 rounded-xl bg-purple-500/5 border border-purple-500/20 space-y-3">
+            <div className="p-4 rounded-xl bg-white/5 border border-white/20 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-5 h-5 rounded-md bg-purple-500/20 text-purple-400 flex items-center justify-center">
+                  <div className="w-5 h-5 rounded-md bg-white/20 text-zinc-300 flex items-center justify-center">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="12"
@@ -221,11 +226,11 @@ const FindingDetail = ({ finding, onClose, onUpdate }) => {
                       <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" />
                     </svg>
                   </div>
-                  <span className="text-xs font-semibold text-purple-300">
+                  <span className="text-xs font-semibold text-zinc-300">
                     AI Triage Analysis
                   </span>
                 </div>
-                <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-zinc-300 border border-white/20">
                   Assessment: {finding.aiTriage.assessment.toUpperCase()}
                 </span>
               </div>
@@ -238,10 +243,10 @@ const FindingDetail = ({ finding, onClose, onUpdate }) => {
 
               {finding.aiTriage.suggestedFix && (
                 <div className="space-y-1.5 pt-2">
-                  <span className="text-[11px] font-semibold text-purple-300">
+                  <span className="text-[11px] font-semibold text-zinc-300">
                     Suggested Code Fix:
                   </span>
-                  <div className="p-3 rounded-lg bg-[#0d1117] font-mono text-xs text-emerald-300 border border-purple-500/20 overflow-x-auto">
+                  <div className="p-3 rounded-lg bg-[#0d1117] font-mono text-xs text-emerald-300 border border-white/20 overflow-x-auto">
                     <pre>
                       <code>{finding.aiTriage.suggestedFix}</code>
                     </pre>

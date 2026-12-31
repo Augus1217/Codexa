@@ -88,7 +88,7 @@ const DoneVsActuallyDoneSection = () => {
         </div>
 
         {/* Major Quote Callout */}
-        <div className="p-8 rounded-3xl bg-gradient-to-r from-blue-900/20 via-purple-900/20 to-emerald-900/20 border border-white/15 text-center relative overflow-hidden">
+        <div className="p-8 rounded-3xl bg-gradient-to-r from-blue-900/20 via-white/20 to-emerald-900/20 border border-white/15 text-center relative overflow-hidden">
           <Quote className="w-8 h-8 text-theme-text-primary/10 mx-auto mb-2" />
           <p className="text-2xl sm:text-3xl font-black text-theme-text-primary leading-snug">
             “Engineering status should be backed by engineering evidence.”

@@ -133,14 +133,14 @@ export default function RoadmapDetailPanel({ isOpen, nodeData, onClose }) {
 
                 {/* Shastra AI Insight */}
                 {data.estimatedImpact === 'high' && (
-                    <div className="mt-8 p-4 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl border border-indigo-100 relative overflow-hidden">
+                    <div className="mt-8 p-4 bg-gradient-to-br from-zinc-200 to-zinc-200 rounded-xl border border-zinc-200 relative overflow-hidden">
                         <div className="absolute top-0 right-0 p-3 opacity-10">
-                            <SparklesIcon className="w-16 h-16 text-indigo-500" />
+                            <SparklesIcon className="w-16 h-16 text-zinc-700" />
                         </div>
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-2 relative z-10 flex items-center gap-1.5">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-900 mb-2 relative z-10 flex items-center gap-1.5">
                             <SparklesIcon className="w-4 h-4" /> Shastra AI Insight
                         </h4>
-                        <p className="text-sm text-indigo-900 relative z-10 leading-relaxed">
+                        <p className="text-sm text-zinc-900 relative z-10 leading-relaxed">
                             This topic has a high estimated impact on your readiness for interviews. Prioritizing this will give you the highest ROI for your target roles.
                         </p>
                     </div>

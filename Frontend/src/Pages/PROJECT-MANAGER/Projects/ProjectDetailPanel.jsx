@@ -18,6 +18,8 @@ import { MessageCircle, Users } from 'lucide-react';
 import { getVanityTeamUrl, getVanityProjectUrl } from '../../../utils/vanityUrls';
 import CustomSelect from '@/components/ui/CustomSelect';
 import ProjectArchitecture from '../Teams/ProjectArchitecture';
+import GlowTabBar from '@/components/ui/GlowTabBar';
+import { WritingBenchField, WritingBenchContent, ExpandableMistBlock } from '../../../components/WritingBench';
 
 
 const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId }) => {
@@ -662,11 +664,13 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                             onChange={e => setEditData({ ...editData, title: e.target.value })}
                             className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-2.5 text-theme-text-primary font-bold text-xl focus:outline-none focus:border-white/[0.2]"
                         />
-                        <textarea
+                        <WritingBenchField
+                            label="Project Description"
                             value={editData.description}
-                            onChange={e => setEditData({ ...editData, description: e.target.value })}
-                            rows={3}
-                            className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-2.5 text-theme-text-primary text-sm focus:outline-none focus:border-white/[0.2] resize-none"
+                            onChange={(text) => setEditData({ ...editData, description: text })}
+                            maxLength={1000}
+                            size="compact"
+                            placeholder="What are the goals of this project?"
                         />
                         <div className="flex gap-4">
                             <CustomSelect
@@ -726,79 +730,35 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                                 {project.visibility || 'private'}
                             </span>
                         </div>
-                        <p className="text-sm text-theme-text-muted max-w-3xl whitespace-pre-wrap font-normal">
-                            {project.description || "No description provided."}
-                        </p>
+                        <div className="max-w-3xl rounded-2xl bg-[#15161a] px-5 py-4 mt-1">
+                            <ExpandableMistBlock collapsedHeight={160} mistColor="#15161a">
+                                <WritingBenchContent
+                                    value={project.description}
+                                    fallbackMode="markdown"
+                                    emptyText="No description provided."
+                                />
+                            </ExpandableMistBlock>
+                        </div>
                     </div>
                 )}
             </div>
 
             {/* Tab Navigation */}
-            <div className="flex border-b border-theme-border-primary/10 gap-6 mt-8 mb-6 relative">
-                <button
-                    onClick={() => handleTabClick('dashboard')}
-                    className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'dashboard' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
-                >
-                    Dashboard
-                    {activeTab === 'dashboard' && (
-                        <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
-                    )}
-                </button>
-                <button
-                    onClick={() => handleTabClick('issues')}
-                    className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'issues' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
-                >
-                    Issues
-                    {activeTab === 'issues' && (
-                        <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
-                    )}
-                </button>
-                <button
-                    onClick={() => handleTabClick('notifications')}
-                    className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'notifications' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
-                >
-                    Notifications
-                    {activeTab === 'notifications' && (
-                        <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
-                    )}
-                </button>
-                <button
-                    onClick={() => handleTabClick('environments')}
-                    className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'environments' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
-                >
-                    Environments
-                    {activeTab === 'environments' && (
-                        <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
-                    )}
-                </button>
-                <button
-                    onClick={() => handleTabClick('settings')}
-                    className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'settings' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
-                >
-                    Settings
-                    {activeTab === 'settings' && (
-                        <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
-                    )}
-                </button>
-                <button
-                    onClick={() => handleTabClick('architecture')}
-                    className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'architecture' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
-                >
-                    Architecture
-                    {activeTab === 'architecture' && (
-                        <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
-                    )}
-                </button>
-                <button
-                    onClick={() => handleTabClick('documentation')}
-                    className={`pb-3 text-sm font-bold transition-all relative ${activeTab === 'documentation' ? 'text-theme-text-primary' : 'text-theme-text-disabled hover:text-theme-text-secondary'}`}
-                >
-                    Documentation
-                    {activeTab === 'documentation' && (
-                        <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-white" />
-                    )}
-                </button>
-            </div>
+            <GlowTabBar
+                tabs={[
+                    { id: 'dashboard', label: 'Dashboard' },
+                    { id: 'issues', label: 'Issues' },
+                    { id: 'notifications', label: 'Notifications' },
+                    { id: 'environments', label: 'Environments' },
+                    { id: 'architecture', label: 'Architecture' },
+                    { id: 'documentation', label: 'Documentation' },
+                    { id: 'settings', label: 'Settings' },
+                ]}
+                activeTab={activeTab}
+                onChange={handleTabClick}
+                layoutId="projectDetailActiveTab"
+                className="mt-8 mb-6"
+            />
 
             {/* Tab Contents */}
             {activeTab === 'dashboard' ? (

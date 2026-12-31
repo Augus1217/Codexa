@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
 import Fuse from "fuse.js";
 import Editor from "@monaco-editor/react";
+import { WritingBenchField } from "../components/WritingBench";
 import {
   Plus,
   Search,
@@ -2785,13 +2786,15 @@ const Notes = () => {
                   </CustomSelect>
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <label className="text-[10px] uppercase tracking-wider text-theme-text-disabled font-semibold">Issue Description</label>
-                  <textarea
+                  <WritingBenchField
+                    label="Issue Description"
                     value={issueDescription}
-                    onChange={(e) => setIssueDescription(e.target.value)}
-                    className="w-full h-32 bg-theme-bg-secondary border border-theme-border-primary/10 rounded-lg p-3 text-xs text-theme-text-primary placeholder-zinc-700 focus:outline-none resize-none font-mono"
-                    placeholder="Write detailed logs/explanation..."
+                    onChange={(text) => setIssueDescription(text)}
+                    maxLength={10000}
+                    size="xs"
+                    placeholder="Write detailed logs or explanation..."
                   />
                 </div>
                 

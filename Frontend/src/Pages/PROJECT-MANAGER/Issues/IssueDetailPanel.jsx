@@ -17,6 +17,7 @@ import VerificationContractView from '../../../components/Issues/VerificationCon
 import EvidenceSubmissionSection from '../../../components/Issues/Evidence/EvidenceSubmissionSection';
 import ProjectMarkdownRenderer from '../../../components/ProjectMarkdown/ProjectMarkdownRenderer';
 import ProjectMarkdownEditor from '../../../components/ProjectMarkdown/ProjectMarkdownEditor';
+import { ExpandableMistBlock } from '../../../components/WritingBench';
 import CustomSelect from '@/components/ui/CustomSelect';
 
 const getDeadlineSlang = (deadline, status) => {
@@ -277,7 +278,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
             case 'VERIFIED': return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
             case 'PARTIALLY_VERIFIED': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
             case 'NOT_ADDRESSED': return 'bg-rose-500/10 text-rose-400 border-rose-500/20';
-            case 'NEEDS_HUMAN_REVIEW': return 'bg-purple-500/10 text-purple-300 border-purple-500/20';
+            case 'NEEDS_HUMAN_REVIEW': return 'bg-white/10 text-zinc-300 border-white/20';
             default: return 'bg-zinc-500/10 text-theme-text-muted border-zinc-500/20';
         }
     };
@@ -475,8 +476,10 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h7" /></svg>
                                 Issue Description
                             </h3>
-                            <div className="flex-1 bg-[#09090b]/80 backdrop-blur-xl border border-theme-border-primary/10/80 rounded-2xl p-6 shadow-[0_0_40px_rgba(0,0,0,0.5)] overflow-x-auto overflow-y-auto scrollbar-none max-h-[85vh] xl:max-h-none xl:h-full custom-scrollbar transition-all duration-300 group-hover:border-theme-border-primary/10/80">
-                                <ProjectMarkdownRenderer content={issue.description} />
+                            <div className="flex-1 bg-[#15161a] rounded-2xl p-6 shadow-[0_6px_28px_rgba(0,0,0,0.45)] overflow-x-auto overflow-y-auto scrollbar-none max-h-[85vh] xl:max-h-none xl:h-full custom-scrollbar transition-all duration-300">
+                                <ExpandableMistBlock collapsedHeight={340} mistColor="#15161a">
+                                    <ProjectMarkdownRenderer content={issue.description} />
+                                </ExpandableMistBlock>
                             </div>
                         </div>
                         

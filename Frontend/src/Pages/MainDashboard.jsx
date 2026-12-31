@@ -398,7 +398,7 @@ const MainDashboard = () => {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="bg-theme-bg-secondary min-h-screen lg:h-screen lg:overflow-hidden p-4 lg:p-6 flex flex-col gap-6 text-theme-text-primary font-sans"
+            className="bg-transparent min-h-screen lg:h-screen lg:overflow-hidden p-4 lg:p-6 flex flex-col gap-6 text-theme-text-primary font-sans"
         >
             <div className="shrink-0 grid grid-cols-1 lg:grid-cols-3 gap-6">
 

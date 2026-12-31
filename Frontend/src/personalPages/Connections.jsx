@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Users } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { WritingBenchContent, ExpandableMistBlock } from "../components/WritingBench";
 
 
 const Connections = () => {
@@ -174,7 +175,7 @@ text-blue-500
                             {connectionsARR.map((item, index) => (
                                 <div
                                     key={item.connectionId}
-                                    className=" relative group bg-[#212121]   rounded-3xl border border-base-300 border-[3px] transition-all duration-500 hover:-translate-y-1 overflow-hidden before:absolute before:inset-0 before:rounded-3xl before:bg-gradient-to-br before:from-blue-500/[0.05] before:to-purple-500/[0.05] before:opacity-0 group-hover:before:opacity-100 before:transition-opacity">
+                                    className=" relative group bg-[#212121]   rounded-3xl border border-base-300 border-[3px] transition-all duration-500 hover:-translate-y-1 overflow-hidden before:absolute before:inset-0 before:rounded-3xl before:bg-gradient-to-br before:from-blue-500/[0.05] before:to-zinc-700/[0.05] before:opacity-0 group-hover:before:opacity-100 before:transition-opacity">
 
 
 
@@ -244,15 +245,20 @@ text-blue-500
                                             </div>
 
                                             {/* About section */}
-                                            <div className=" rounded-xl  p-4 flex bg-white/10 border border-secondary border-[2px]">
-                                                <div className="w-1.5 mr-2 bg-blue-600 rounded-full"></div>
-                                                <div>
-                                                    <div className="flex items-center gap-2 mb-2">
-
+                                            <div className="rounded-xl p-4 flex bg-[#15161a]">
+                                                <div className="w-1 mr-3 bg-[#e4e4e7] rounded-full shrink-0"></div>
+                                                <div className="min-w-0 flex-1">
+                                                    <div className="flex items-center gap-2 mb-1.5">
                                                         <h3 className="text-sm font-semibold text-theme-text-primary">About</h3>
                                                     </div>
-                                                    <p className="text-theme-text-primary text-sm leading-relaxed">{item.about || "No description available"}</p>
-
+                                                    <ExpandableMistBlock collapsedHeight={120} mistColor="#15161a">
+                                                        <WritingBenchContent
+                                                            value={item.about}
+                                                            fallbackMode="markdown"
+                                                            className="wb-inline-compact"
+                                                            emptyText="No description available"
+                                                        />
+                                                    </ExpandableMistBlock>
                                                 </div>
                                             </div>
 

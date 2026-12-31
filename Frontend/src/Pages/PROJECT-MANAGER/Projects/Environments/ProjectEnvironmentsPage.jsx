@@ -81,7 +81,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
     if (loading) {
         return (
             <div className="flex items-center justify-center h-[500px]">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#a78bfa]" />
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white" />
             </div>
         );
     }

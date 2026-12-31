@@ -35,7 +35,7 @@ const AssignmentSplitChart = ({ teamId }) => {
         <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 flex flex-col h-[380px] transition-all hover:border-theme-border-primary/20">
             <div className="mb-6">
                 <h3 className="text-lg font-bold text-theme-text-primary tracking-tight flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#534AB7]"></span>
+                    <span className="w-2 h-2 rounded-full bg-[#ffffff]"></span>
                     Initiative vs. Delegation Split
                 </h3>
                 <p className="text-xs text-theme-text-muted mt-0.5">Comparison of self-claimed tasks versus leader-assigned tasks</p>
@@ -44,7 +44,7 @@ const AssignmentSplitChart = ({ teamId }) => {
             <div className="flex-1 w-full min-h-0">
                 {loading ? (
                     <div className="w-full h-full flex items-center justify-center">
-                        <div className="w-6 h-6 border-2 border-[#534AB7] border-t-transparent rounded-full animate-spin"></div>
+                        <div className="w-6 h-6 border-2 border-[#ffffff] border-t-transparent rounded-full animate-spin"></div>
                     </div>
                 ) : error ? (
                     <div className="w-full h-full flex items-center justify-center text-xs text-red-400">
@@ -77,8 +77,8 @@ const AssignmentSplitChart = ({ teamId }) => {
                                 }}
                             />
                             <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }} />
-                            <Bar dataKey="self_claimed" name="Self-Claimed" stackId="a" fill="#534AB7" radius={[0, 0, 0, 0]} maxBarSize={36} />
-                            <Bar dataKey="leader_assigned" name="Leader Assigned" stackId="a" fill="#A7A0F8" radius={[6, 6, 0, 0]} maxBarSize={36} />
+                            <Bar dataKey="self_claimed" name="Self-Claimed" stackId="a" fill="#ffffff" radius={[0, 0, 0, 0]} maxBarSize={36} />
+                            <Bar dataKey="leader_assigned" name="Leader Assigned" stackId="a" fill="#e4e4e7" radius={[6, 6, 0, 0]} maxBarSize={36} />
                         </BarChart>
                     </ResponsiveContainer>
                 )}

@@ -10,7 +10,7 @@ const ShastraIntelligenceSection = () => {
       </div>
 
       {/* Atmospheric Focus Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-purple-900/15 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-white/15 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="text-xs font-mono text-cyan-400 uppercase tracking-[0.3em] mb-6">
         INTELLIGENCE LAYER

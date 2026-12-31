@@ -57,7 +57,7 @@ const CustomSelect = ({ value, onChange, children, className, required, id, disa
                 type="button"
                 onClick={() => !disabled && setIsOpen(!isOpen)}
                 disabled={disabled}
-                className={`flex items-center justify-between text-left ${className || 'w-full bg-theme-bg-primary border border-white/[0.1] rounded-xl px-4 py-2.5 text-sm text-theme-text-primary'} ${disabled ? 'opacity-50 cursor-not-allowed' : ''} focus:outline-none`}
+                className={`flex items-center justify-between text-left ${className || 'w-full bg-[#15161a] hover:bg-[#1c1e24] rounded-xl px-4 py-2.5 text-sm text-theme-text-primary transition-colors'} ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'} focus:outline-none`}
             >
                 <span className={selectedOption?.disabled ? "text-theme-text-disabled truncate" : "truncate"}>
                     {selectedOption?.label || '-- Select --'}
@@ -73,7 +73,7 @@ const CustomSelect = ({ value, onChange, children, className, required, id, disa
                         exit={{ opacity: 0, y: -5 }}
                         transition={{ duration: 0.15 }}
                         style={{ width: menuWidth }}
-                        className="absolute z-50 mt-1 bg-[#0a0a0a] border border-white/[0.1] rounded-xl shadow-2xl overflow-hidden left-0"
+                        className="absolute z-50 mt-1.5 bg-[#15161a] rounded-xl shadow-[0_18px_40px_rgba(0,0,0,0.72)] overflow-hidden left-0 py-1"
                     >
                         {/* Custom thin scrollbar */}
                         <div className="max-h-60 overflow-y-auto scrollbar-none custom-scrollbar" style={{ scrollbarWidth: 'thin', scrollbarColor: '#333 transparent' }}>

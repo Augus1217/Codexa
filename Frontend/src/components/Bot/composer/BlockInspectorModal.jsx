@@ -49,7 +49,7 @@ const BlockInspectorModal = ({ isOpen, onClose, block }) => {
                         <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06] bg-white/[0.02]">
                             <div className="flex items-center gap-3 text-zinc-200">
                                 {block.type === "code" ? (
-                                    <Code2 className="w-5 h-5 text-purple-400" />
+                                    <Code2 className="w-5 h-5 text-zinc-300" />
                                 ) : (
                                     <AlignLeft className="w-5 h-5 text-blue-400" />
                                 )}

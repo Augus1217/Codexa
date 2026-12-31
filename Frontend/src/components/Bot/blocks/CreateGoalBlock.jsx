@@ -55,14 +55,14 @@ const CreateGoalBlock = ({ urlParams }) => {
     };
 
     return (
-        <div className="w-full max-w-sm my-4 bg-gradient-to-br from-[#1c1c21] to-[#121216] border border-purple-500/20 rounded-2xl p-4 shadow-[0_0_20px_rgba(168,85,247,0.05)]">
+        <div className="w-full max-w-sm my-4 bg-gradient-to-br from-[#1c1c21] to-[#121216] border border-white/20 rounded-2xl p-4 shadow-[0_0_20px_rgba(255, 255, 255,0.05)]">
             <div className="flex items-start gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20">
-                    <Target className="w-5 h-5 text-purple-400" />
+                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 border border-white/20">
+                    <Target className="w-5 h-5 text-zinc-300" />
                 </div>
                 <div className="flex flex-col flex-1 min-w-0">
                     <h4 className="text-zinc-100 font-bold text-[15px] truncate">{title}</h4>
-                    <span className="text-xs font-medium text-purple-400 mt-0.5">{priority} Priority • {category}</span>
+                    <span className="text-xs font-medium text-zinc-300 mt-0.5">{priority} Priority • {category}</span>
                 </div>
             </div>
             
@@ -78,7 +78,7 @@ const CreateGoalBlock = ({ urlParams }) => {
                         ? 'bg-green-500/10 text-green-400 border border-green-500/20 shadow-[0_0_15px_rgba(34,197,94,0.15)]'
                         : status === 'error'
                         ? 'bg-red-500/10 text-red-400 border border-red-500/20'
-                        : 'bg-purple-600 hover:bg-purple-500 text-theme-text-primary shadow-md hover:shadow-lg'
+                        : 'bg-white hover:bg-zinc-200 text-black shadow-md hover:shadow-lg'
                 }`}
             >
                 {status === 'idle' && (

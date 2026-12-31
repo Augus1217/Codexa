@@ -5,11 +5,12 @@ import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import CustomSelect from '@/components/ui/CustomSelect';
 import { Github, Eye, X } from 'lucide-react';
+import { WritingBenchField } from '../../../components/WritingBench';
 
 const pastelCards = [
     { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
     { topBg: 'bg-[#E0F8EC]', text: 'text-[#111f18]', tagBorder: 'border-[#111f18]/20', tagText: 'text-[#111f18]' }, // Soft Green
-    { topBg: 'bg-[#E9E0FD]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
+    { topBg: 'bg-[#F0F0F2]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
     { topBg: 'bg-[#E0F2FD]', text: 'text-[#11181f]', tagBorder: 'border-[#11181f]/20', tagText: 'text-[#11181f]' }, // Soft Blue
     { topBg: 'bg-[#FDE0EA]', text: 'text-[#1f1116]', tagBorder: 'border-[#1f1116]/20', tagText: 'text-[#1f1116]' }, // Soft Pink
     { topBg: 'bg-[#F0F2F5]', text: 'text-[#1a1a1a]', tagBorder: 'border-[#1a1a1a]/20', tagText: 'text-[#1a1a1a]' }  // Soft Gray
@@ -279,13 +280,13 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
 
                                         <div>
                                             <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Description</label>
-                                            <textarea
+                                            <WritingBenchField
+                                                label="Project Description"
                                                 value={description}
-                                                onChange={(e) => setDescription(e.target.value)}
+                                                onChange={(text) => setDescription(text)}
                                                 maxLength={1000}
+                                                size="xs"
                                                 placeholder="What are the goals of this project?"
-                                                rows={3}
-                                                className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-all resize-none"
                                             />
                                         </div>
 

@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const getFileIcon = (file) => {
     if (file.type.startsWith('image/')) return <ImageIcon size={20} className="text-blue-400" />;
-    if (file.type.startsWith('video/')) return <Film size={20} className="text-purple-400" />;
+    if (file.type.startsWith('video/')) return <Film size={20} className="text-zinc-300" />;
     if (file.type.startsWith('audio/')) return <Music size={20} className="text-yellow-400" />;
     if (file.type.includes('pdf') || file.type.includes('document') || file.type.includes('text')) 
         return <FileText size={20} className="text-emerald-400" />;

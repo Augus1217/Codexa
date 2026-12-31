@@ -358,7 +358,7 @@ export default function BlockRenderer({ blocks = [] }) {
             const id = slugify(block.text);
             const TagName = `h${block.level || 2}`;
             const styles = block.level === 3
-              ? "text-xl sm:text-2xl font-bold text-indigo-300 mt-2 tracking-tight"
+              ? "text-xl sm:text-2xl font-bold text-zinc-300 mt-2 tracking-tight"
               : "text-2xl sm:text-3xl font-black text-theme-text-primary mt-6 pt-6 border-t border-white/[0.08] tracking-tight scroll-mt-28 first:mt-0 first:pt-0 first:border-none";
             return (
               <TagName key={index} id={id} className={styles}>
@@ -403,14 +403,14 @@ export default function BlockRenderer({ blocks = [] }) {
 
                   if (item.type === "github" || (item.displayUrl && item.displayUrl.includes("github"))) {
                     IconComponent = Github;
-                    badgeColor = "bg-purple-500/15 text-purple-300 border-purple-500/30";
-                    glowGradient = "from-purple-500/10 via-indigo-500/5 to-transparent";
-                    linkStyle = "from-purple-500/20 to-indigo-500/20 hover:from-purple-500/30 hover:to-indigo-500/30 text-purple-300 hover:text-purple-200 border-purple-500/40 hover:border-purple-400";
+                    badgeColor = "bg-white/15 text-zinc-300 border-white/30";
+                    glowGradient = "from-white/10 via-white/5 to-transparent";
+                    linkStyle = "from-white/20 to-white/20 hover:from-white/30 hover:to-white/30 text-zinc-300 hover:text-zinc-100 border-white/40 hover:border-zinc-400";
                   } else if (item.type === "guide" || (item.displayUrl && (item.displayUrl.includes("linkedin") || item.displayUrl.includes("lets-code")))) {
                     IconComponent = BookOpen;
-                    badgeColor = "bg-indigo-500/15 text-indigo-300 border-indigo-500/30";
-                    glowGradient = "from-indigo-500/10 via-blue-500/5 to-transparent";
-                    linkStyle = "from-indigo-500/20 to-blue-500/20 hover:from-indigo-500/30 hover:to-blue-500/30 text-indigo-300 hover:text-indigo-200 border-indigo-500/40 hover:border-indigo-400";
+                    badgeColor = "bg-white/15 text-zinc-300 border-white/30";
+                    glowGradient = "from-white/10 via-blue-500/5 to-transparent";
+                    linkStyle = "from-white/20 to-blue-500/20 hover:from-white/30 hover:to-blue-500/30 text-zinc-300 hover:text-zinc-100 border-white/40 hover:border-zinc-400";
                   } else if (item.type === "slides" || (item.displayUrl && (item.displayUrl.includes("scribd") || item.displayUrl.includes("slideshare")))) {
                     IconComponent = Presentation;
                     badgeColor = "bg-amber-500/15 text-amber-300 border-amber-500/30";
@@ -535,7 +535,7 @@ export default function BlockRenderer({ blocks = [] }) {
             } else if (variant === "tip") {
               IconComp = Sparkles;
               bgStyle = "bg-[#0C0A12] text-theme-text-primary/90";
-              iconStyle = "text-indigo-300 bg-indigo-500/15";
+              iconStyle = "text-zinc-300 bg-white/15";
               label = "Pro Tip";
             }
 

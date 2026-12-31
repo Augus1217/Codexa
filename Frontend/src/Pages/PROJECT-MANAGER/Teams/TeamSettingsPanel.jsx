@@ -1,58 +1,81 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useSelector } from 'react-redux';
+import { AnimatePresence, motion } from 'framer-motion';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
+import { WritingBenchField, WritingBenchContent } from '../../../components/WritingBench';
 
 const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
     const currentUser = useSelector(store => store.user?.user?.DATA || store.user);
-    const [name, setName] = useState(team.name);
-    const [description, setDescription] = useState(team.description || '');
+    const savedName = team.name || '';
+    const savedDescription = team.description || '';
+
+    const [name, setName] = useState(savedName);
+    const [description, setDescription] = useState(savedDescription);
     const [loading, setLoading] = useState(false);
     const [inviteCode, setInviteCode] = useState(team.inviteCode);
-    const [generatingCode, setGeneratingCode] = useState(false);
+    const [pendingRegenerateInvite, setPendingRegenerateInvite] = useState(false);
     const [isRegenerateModalOpen, setIsRegenerateModalOpen] = useState(false);
     const [alertData, setAlertData] = useState(null);
-    const [logoPreview, setLogoPreview] = useState(team.logo || '');
-    const [uploadingLogo, setUploadingLogo] = useState(false);
 
-    const soccerRef = null;
     const isLeader = myRole === 'leader';
     const canManageInvite = isLeader || myRole === 'admin';
 
-    const handleLogoChange = async (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
+    useEffect(() => {
+        setName(team.name || '');
+        setDescription(team.description || '');
+        setInviteCode(team.inviteCode);
+        setPendingRegenerateInvite(false);
+    }, [team._id, team.name, team.description, team.inviteCode]);
 
-        setUploadingLogo(true);
-        const uploadForm = new FormData();
-        uploadForm.append("logo", file);
+    const nameChanged = name !== savedName;
+    const descriptionChanged = description !== savedDescription;
+    const hasChanges = isLeader && (nameChanged || descriptionChanged || pendingRegenerateInvite);
 
-        try {
-            const res = await axios.post(`${BASE_URL}/teams/${team._id}/logo/upload`, uploadForm, {
-                headers: { 'Content-Type': 'multipart/form-data' },
-                withCredentials: true
-            });
-            setLogoPreview(res.data.logo);
-            onUpdate({ ...team, logo: res.data.logo });
-            setAlertData({ type: 'success', title: 'Logo Uploaded', message: 'Team logo updated successfully!' });
-        } catch (err) {
-            setAlertData({ type: 'error', message: err.response?.data?.message || 'Failed to upload logo' });
-        } finally {
-            setUploadingLogo(false);
-        }
+    const changedLabels = [
+        nameChanged && 'Name',
+        descriptionChanged && 'Description',
+        pendingRegenerateInvite && 'Invite link',
+    ].filter(Boolean);
+
+    const handleCancel = () => {
+        setName(savedName);
+        setDescription(savedDescription);
+        setPendingRegenerateInvite(false);
     };
 
     const handleSave = async (e) => {
-        e.preventDefault();
-        if (!isLeader) return;
+        if (e?.preventDefault) e.preventDefault();
+        if (!isLeader || !hasChanges) return;
 
         setLoading(true);
         try {
-            const res = await axios.patch(`${BASE_URL}/teams/${team._id}`, { name, description }, { withCredentials: true });
-            onUpdate(res.data.team);
-            setAlertData({ type: 'success', title: 'Settings Saved', message: "Settings saved successfully" });
+            let latestTeam = team;
+            if (nameChanged || descriptionChanged) {
+                const res = await axios.patch(
+                    `${BASE_URL}/teams/${team._id}`,
+                    { name, description, logo: team.logo },
+                    { withCredentials: true }
+                );
+                latestTeam = res.data?.team || { ...latestTeam, name, description };
+            }
+            if (pendingRegenerateInvite) {
+                const inviteRes = await axios.post(`${BASE_URL}/teams/${team._id}/invite`, {}, { withCredentials: true });
+                setInviteCode(inviteRes.data.inviteCode);
+                latestTeam = { ...latestTeam, inviteCode: inviteRes.data.inviteCode };
+            }
+            setPendingRegenerateInvite(false);
+            onUpdate(latestTeam);
+            setAlertData({
+                type: 'success',
+                title: 'Changes Saved',
+                message: pendingRegenerateInvite
+                    ? 'Team settings updated and a new invite link has been generated.'
+                    : 'Settings saved successfully.',
+            });
         } catch (err) {
             setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to save settings" });
         } finally {
@@ -60,19 +83,10 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
         }
     };
 
-    const handleRegenerateCode = async () => {
+    const handleQueueRegenerateCode = () => {
         if (!isLeader) return;
-        setGeneratingCode(true);
-        try {
-            const res = await axios.post(`${BASE_URL}/teams/${team._id}/invite`, {}, { withCredentials: true });
-            setInviteCode(res.data.inviteCode);
-            setIsRegenerateModalOpen(false);
-            setAlertData({ type: 'success', title: 'Link Revoked', message: "Old invite link revoked. A new link has been generated." });
-        } catch (err) {
-            setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to regenerate invite code" });
-        } finally {
-            setGeneratingCode(false);
-        }
+        setPendingRegenerateInvite(true);
+        setIsRegenerateModalOpen(false);
     };
 
     const copyCode = () => {
@@ -83,42 +97,11 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
     };
 
     return (
-        <div className="space-y-6">
-            <div className="bg-theme-bg-primary rounded-2xl p-7 shadow-2xl">
-                <h3 className="text-lg font-bold text-theme-text-primary mb-6">General Settings</h3>
+        <div className={`space-y-6 transition-[padding] duration-300 ${hasChanges ? 'pb-24' : ''}`}>
+            <div className="bg-transparent rounded-2xl py-2 space-y-6">
+                <h3 className="text-lg font-bold text-theme-text-primary">General Settings</h3>
 
-                {/* Logo picker */}
-                <div className="flex items-center gap-4 mb-6">
-                    <div className="w-[80px] h-[80px] rounded-2xl bg-theme-bg-primary border border-theme-border-primary/10 flex items-center justify-center text-theme-text-primary text-2xl font-black shrink-0 overflow-hidden relative group">
-                        {logoPreview ? (
-                            <img src={logoPreview} className="w-full h-full object-cover" alt="" />
-                        ) : (
-                            name?.[0]?.toUpperCase() || 'T'
-                        )}
-                        {uploadingLogo && (
-                            <div className="absolute inset-0 bg-theme-bg-primary/70 flex items-center justify-center">
-                                <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                            </div>
-                        )}
-                    </div>
-                    {isLeader && (
-                        <div>
-                            <label className="cursor-pointer bg-theme-bg-secondary hover:bg-white hover:text-black text-theme-text-primary text-xs font-bold py-2 px-4 rounded-xl border border-theme-border-primary/10 transition-all select-none">
-                                {uploadingLogo ? 'Uploading...' : 'Change Logo'}
-                                <input
-                                    type="file"
-                                    accept="image/*"
-                                    className="hidden"
-                                    onChange={handleLogoChange}
-                                    disabled={uploadingLogo}
-                                />
-                            </label>
-                            <span className="block text-[10px] text-theme-text-disabled mt-1.5 font-medium">Recommended: Square image, max 2MB.</span>
-                        </div>
-                    )}
-                </div>
-
-                <form onSubmit={handleSave} className="space-y-4">
+                <form onSubmit={handleSave} className="space-y-5">
                     <div>
                         <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Team Name</label>
                         <input
@@ -126,41 +109,48 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             disabled={!isLeader}
-                            className="w-full bg-theme-bg-primary rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:ring-1 focus:ring-white transition-all shadow-inner disabled:opacity-50"
+                            className="w-full bg-[#15161a] hover:bg-[#191b20] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:ring-1 focus:ring-white/25 transition-all disabled:opacity-50"
                         />
                     </div>
                     <div>
                         <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Description</label>
-                        <textarea
-                            value={description}
-                            onChange={(e) => setDescription(e.target.value)}
-                            disabled={!isLeader}
-                            rows={3}
-                            className="w-full bg-theme-bg-primary rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:ring-1 focus:ring-white transition-all resize-none shadow-inner disabled:opacity-50"
-                        />
+                        {isLeader ? (
+                            <WritingBenchField
+                                label="Team Description"
+                                value={description}
+                                onChange={(text) => setDescription(text)}
+                                maxLength={500}
+                                size="xs"
+                                placeholder="Describe what this team is building..."
+                            />
+                        ) : (
+                            <div className="rounded-2xl bg-[#15161a] px-4 py-3.5 min-h-[84px]">
+                                <WritingBenchContent
+                                    value={description}
+                                    fallbackMode="markdown"
+                                    emptyText="No description provided."
+                                />
+                            </div>
+                        )}
                     </div>
-                    {isLeader && (
-                        <div className="pt-2">
-                            <button
-                                type="submit"
-                                disabled={loading}
-                                className="bg-theme-text-primary hover:opacity-90 text-theme-bg-primary font-extrabold py-3 px-4 md:px-6 rounded-xl transition-all shadow-lg disabled:opacity-50"
-                            >
-                                {loading ? 'Saving...' : 'Save Changes'}
-                            </button>
-                        </div>
-                    )}
                 </form>
             </div>
 
             {canManageInvite && (
-                <div className="bg-theme-bg-primary rounded-2xl p-7 shadow-2xl">
-                    <h3 className="text-lg font-bold text-theme-text-primary mb-2">Invite Link</h3>
+                <div className="bg-[#15161a] rounded-2xl p-7 shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h3 className="text-lg font-bold text-theme-text-primary">Invite Link</h3>
+                        {pendingRegenerateInvite && (
+                            <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-semibold">
+                                Pending new link — save to apply
+                            </span>
+                        )}
+                    </div>
                     <p className="text-sm text-theme-text-muted mb-6">Share this link with others so they can join your team.</p>
 
                     <div className="flex items-center gap-4">
-                        <div className="bg-theme-bg-primary rounded-xl px-4 py-3.5 flex-1 flex items-center justify-between shadow-inner overflow-hidden">
-                            <span className="font-mono text-sm text-theme-text-secondary truncate mr-2">
+                        <div className={`bg-[#1d1f25] rounded-xl px-4 py-3.5 flex-1 flex items-center justify-between overflow-hidden transition-opacity ${pendingRegenerateInvite ? 'opacity-55' : ''}`}>
+                            <span className={`font-mono text-sm text-theme-text-secondary truncate mr-2 ${pendingRegenerateInvite ? 'line-through' : ''}`}>
                                 {window.location.origin}/invite/{inviteCode}{currentUser?._id ? `?by=${currentUser._id}` : ''}
                             </span>
                             <button onClick={copyCode} className="text-theme-text-muted hover:text-theme-text-primary transition-colors shrink-0 cursor-pointer" title="Copy to clipboard">
@@ -169,11 +159,12 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
                         </div>
                         {isLeader && (
                             <button
+                                type="button"
                                 onClick={() => setIsRegenerateModalOpen(true)}
-                                disabled={generatingCode}
-                                className="bg-theme-bg-secondary hover:bg-white hover:text-black text-theme-text-primary font-bold py-3.5 px-5 rounded-xl transition-all disabled:opacity-50 whitespace-nowrap shadow-sm cursor-pointer"
+                                disabled={loading || pendingRegenerateInvite}
+                                className="bg-theme-bg-secondary hover:bg-white hover:text-black text-theme-text-primary font-bold py-3.5 px-5 rounded-xl transition-all disabled:opacity-45 disabled:hover:bg-theme-bg-secondary disabled:hover:text-theme-text-primary whitespace-nowrap shadow-sm cursor-pointer disabled:cursor-not-allowed"
                             >
-                                Revoke Link
+                                {pendingRegenerateInvite ? 'Revoke Queued' : 'Revoke Link'}
                             </button>
                         )}
                     </div>
@@ -218,22 +209,73 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
             <DeleteConfirmModal
                 isOpen={isRegenerateModalOpen}
                 onClose={() => setIsRegenerateModalOpen(false)}
-                onConfirm={handleRegenerateCode}
+                onConfirm={handleQueueRegenerateCode}
                 title="Revoke Invite Link"
                 itemType="Link"
                 itemName={team?.name}
                 requiredText="REVOKE"
-                description="You are about to revoke the current invitation link."
-                warning="This will immediately invalidate the existing link. Anyone with the old link will not be able to join."
-                buttonText="Revoke Link"
+                description="This will queue a new invite link. Click Save Changes in the bottom bar to apply it."
+                warning="Once saved, anyone with the old link will no longer be able to join."
+                buttonText="Stage Revoke"
                 theme="amber"
-                loading={generatingCode}
+                loading={false}
             />
             <AlertModal
                 isOpen={!!alertData}
                 onClose={() => setAlertData(null)}
                 {...alertData}
             />
+
+            {createPortal(
+                <AnimatePresence>
+                    {hasChanges && (
+                        <motion.div
+                            role="region"
+                            aria-label="Unsaved team settings changes"
+                            initial={{ opacity: 0, y: 36, scale: 0.94 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: 24, scale: 0.95 }}
+                            transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.8 }}
+                            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9000] w-[min(560px,calc(100vw-2rem))]"
+                        >
+                            <div className="bg-[#191a20]/95 backdrop-blur-2xl rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.85)] px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                                <div className="flex items-center gap-3 min-w-0">
+                                    <span className="w-2 h-2 rounded-full bg-white shrink-0 animate-pulse" aria-hidden="true" />
+                                    <div className="min-w-0">
+                                        <p className="text-sm font-bold text-white leading-tight">Unsaved changes</p>
+                                        <p className="text-[11px] text-zinc-400 truncate mt-0.5">
+                                            Modified: {changedLabels.join(', ')}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-center gap-2 shrink-0 ml-auto">
+                                    <button
+                                        type="button"
+                                        onClick={handleCancel}
+                                        disabled={loading}
+                                        className="px-4 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.14] text-zinc-200 hover:text-white text-xs font-bold transition-colors disabled:opacity-40 cursor-pointer"
+                                    >
+                                        Cancel
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={handleSave}
+                                        disabled={loading}
+                                        className="px-5 py-2 rounded-xl bg-white hover:bg-zinc-200 text-black text-xs font-bold transition-colors shadow-md disabled:opacity-50 cursor-pointer flex items-center gap-2"
+                                    >
+                                        {loading && (
+                                            <span className="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                                        )}
+                                        <span>{loading ? 'Saving...' : 'Save Changes'}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>,
+                document.body
+            )}
         </div>
     );
 };

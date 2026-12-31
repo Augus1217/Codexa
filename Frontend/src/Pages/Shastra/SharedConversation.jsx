@@ -12,7 +12,7 @@ const Background = () => (
         <div
             className="absolute left-1/2 top-[-10%] h-[520px] w-[900px] -translate-x-1/2 rounded-full blur-3xl"
             style={{
-                background: "radial-gradient(closest-side, rgba(139,92,246,0.12), transparent 70%)",
+                background: "radial-gradient(closest-side, rgba(255, 255, 255,0.12), transparent 70%)",
             }}
         />
         {/* center glow */}
@@ -79,7 +79,7 @@ export default function SharedConversation() {
                 {/* Top Read-Only Bar */}
                 <div className="flex items-center justify-between p-3 sm:p-4 absolute top-0 inset-x-0 z-30 pointer-events-auto bg-[#0d0d0f]/80 border-b border-white/5 backdrop-blur-md">
                     <div className="flex items-center gap-3">
-                        <div className="bg-purple-500/20 text-purple-400 p-2 rounded-xl">
+                        <div className="bg-white/20 text-zinc-300 p-2 rounded-xl">
                             <Bot className="h-5 w-5" />
                         </div>
                         <div className="flex flex-col">
@@ -94,7 +94,7 @@ export default function SharedConversation() {
                     
                     <button
                         onClick={() => navigate("/app/shastraAI")}
-                        className="flex items-center gap-2 rounded-xl bg-purple-600 hover:bg-purple-700 px-4 py-2 text-xs sm:text-sm text-theme-text-primary font-medium transition-colors shadow-lg shadow-purple-600/20"
+                        className="flex items-center gap-2 rounded-xl bg-white hover:bg-zinc-200 px-4 py-2 text-xs sm:text-sm text-black font-medium transition-colors shadow-lg shadow-black/20"
                     >
                         <Sparkles className="h-4 w-4" />
                         <span className="hidden sm:inline">Try Shastra AI</span>
@@ -105,7 +105,7 @@ export default function SharedConversation() {
                 <div className="flex-1 overflow-y-auto scrollbar-none w-full pb-20 pt-20">
                     {isLoading ? (
                         <div className="flex flex-col items-center justify-center h-full">
-                            <div className="w-8 h-8 border-2 border-purple-500/30 border-t-purple-500 rounded-full animate-spin"></div>
+                            <div className="w-8 h-8 border-2 border-white/30 border-t-purple-500 rounded-full animate-spin"></div>
                             <span className="mt-4 text-theme-text-disabled text-sm">Loading shared conversation...</span>
                         </div>
                     ) : error ? (

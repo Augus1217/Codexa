@@ -15,7 +15,7 @@ import CustomSelect from '@/components/ui/CustomSelect';
 const pastelCards = [
     { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
     { topBg: 'bg-[#E0F8EC]', text: 'text-[#111f18]', tagBorder: 'border-[#111f18]/20', tagText: 'text-[#111f18]' }, // Soft Green
-    { topBg: 'bg-[#E9E0FD]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
+    { topBg: 'bg-[#F0F0F2]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
     { topBg: 'bg-[#E0F2FD]', text: 'text-[#11181f]', tagBorder: 'border-[#11181f]/20', tagText: 'text-[#11181f]' }, // Soft Blue
     { topBg: 'bg-[#FDE0EA]', text: 'text-[#1f1116]', tagBorder: 'border-[#1f1116]/20', tagText: 'text-[#1f1116]' }, // Soft Pink
     { topBg: 'bg-[#F0F2F5]', text: 'text-[#1a1a1a]', tagBorder: 'border-[#1a1a1a]/20', tagText: 'text-[#1a1a1a]' }  // Soft Gray
@@ -260,7 +260,7 @@ const Projects = () => {
     // Render detail panel if a project is selected (No Team front-end displayed!)
     if (selectedProject) {
         return (
-            <div className="flex flex-col w-full min-h-screen bg-theme-bg-secondary text-theme-text-primary p-4 md:p-12 font-sans">
+            <div className="flex flex-col w-full min-h-screen bg-transparent text-theme-text-primary p-4 md:p-12 font-sans">
                 <div className="flex-1 flex flex-col">
                     <ProjectDetailPanel
                         teamId={selectedProject.teamId}
@@ -278,7 +278,7 @@ const Projects = () => {
     }
 
     return (
-        <div className="w-full min-h-screen bg-theme-bg-secondary text-theme-text-primary p-4 md:p-12 overflow-y-auto scrollbar-none font-sans selection:bg-theme-text-primary/20">
+        <div className="w-full min-h-screen bg-transparent text-theme-text-primary p-4 md:p-12 overflow-y-auto scrollbar-none font-sans selection:bg-theme-text-primary/20">
             <div className="w-full mx-auto space-y-8">
                 {/* Header */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-theme-border-primary/10 pb-6">

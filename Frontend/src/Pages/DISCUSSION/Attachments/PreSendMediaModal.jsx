@@ -158,7 +158,7 @@ const PreSendMediaModal = ({ files: initialFiles = [], onClose, onSend }) => {
                                         <div className="absolute left-0 top-0 bottom-0 w-2 bg-white flex items-center justify-center rounded-l-sm cursor-col-resize z-10">
                                             <div className="w-0.5 h-4 bg-theme-bg-primary/50 rounded-full" />
                                         </div>
-                                        <div className="w-full h-full flex overflow-hidden opacity-50 bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20" />
+                                        <div className="w-full h-full flex overflow-hidden opacity-50 bg-gradient-to-r from-blue-500/20 via-white/20 to-pink-500/20" />
                                         <div className="absolute right-0 top-0 bottom-0 w-2 bg-white flex items-center justify-center rounded-r-sm cursor-col-resize z-10">
                                             <div className="w-0.5 h-4 bg-theme-bg-primary/50 rounded-full" />
                                         </div>

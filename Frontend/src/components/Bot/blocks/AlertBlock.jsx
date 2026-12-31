@@ -13,10 +13,10 @@ export default function AlertBlock({ type = "info", title, children }) {
         },
         tip: {
             icon: Lightbulb,
-            borderColor: "border-purple-500/35",
-            bgColor: "bg-purple-500/[0.08]",
-            textColor: "text-purple-200",
-            iconColor: "text-purple-400",
+            borderColor: "border-white/35",
+            bgColor: "bg-white/[0.08]",
+            textColor: "text-zinc-100",
+            iconColor: "text-zinc-300",
             defaultTitle: "Performance & Architecture Tip",
         },
         success: {

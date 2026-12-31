@@ -9,6 +9,7 @@ import CreateTeamModal from "./PROJECT-MANAGER/Teams/CreateTeamModal";
 import JoinTeamModal from "./PROJECT-MANAGER/Teams/JoinTeamModal";
 import TeamDetail from "./PROJECT-MANAGER/Teams/TeamDetail";
 import { Users, Bookmark, AlignLeft, MoreHorizontal, Pin, Settings, Archive, Pencil, Plus, UserPlus } from 'lucide-react';
+import { writingToPlainText } from "../components/WritingBench";
 
 const formatTimeAgo = (dateStr) => {
     if (!dateStr) return '';
@@ -27,7 +28,7 @@ const formatTimeAgo = (dateStr) => {
 const pastelCards = [
     { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
     { topBg: 'bg-[#E0F8EC]', text: 'text-[#111f18]', tagBorder: 'border-[#111f18]/20', tagText: 'text-[#111f18]' }, // Soft Green
-    { topBg: 'bg-[#E9E0FD]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
+    { topBg: 'bg-[#F0F0F2]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
     { topBg: 'bg-[#E0F2FD]', text: 'text-[#11181f]', tagBorder: 'border-[#11181f]/20', tagText: 'text-[#11181f]' }, // Soft Blue
     { topBg: 'bg-[#FDE0EA]', text: 'text-[#1f1116]', tagBorder: 'border-[#1f1116]/20', tagText: 'text-[#1f1116]' }, // Soft Pink
     { topBg: 'bg-[#F0F2F5]', text: 'text-[#1a1a1a]', tagBorder: 'border-[#1a1a1a]/20', tagText: 'text-[#1a1a1a]' }  // Soft Gray
@@ -175,7 +176,7 @@ const Teams = () => {
     }
 
     return (
-        <div className="w-full min-h-screen bg-theme-bg-secondary font-sans text-theme-text-primary p-6 md:p-12 overflow-y-auto scrollbar-none">
+        <div className="w-full min-h-screen bg-transparent font-sans text-theme-text-primary p-6 md:p-12 overflow-y-auto scrollbar-none">
             <div className=" mx-auto">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 border-b border-theme-border-primary/10 pb-6">
                     <div>
@@ -253,7 +254,7 @@ const Teams = () => {
                         </div>
                         <h3 className="text-xl font-bold mb-2">No teams yet</h3>
                         <p className="text-theme-text-disabled max-w-sm mb-6">Create a new team or join an existing one using an invite code to get started.</p>
-                        <button onClick={() => setCreateModalOpen(true)} className="text-[#A7A0F8] hover:text-theme-text-primary font-medium hover:underline">Create your first team</button>
+                        <button onClick={() => setCreateModalOpen(true)} className="text-[#e4e4e7] hover:text-theme-text-primary font-medium hover:underline">Create your first team</button>
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -262,21 +263,21 @@ const Teams = () => {
                                 <div
                                     key={team._id}
                                     onClick={() => navigate(getVanityTeamUrl(team))}
-                                    className={`bg-white rounded-[24px] p-5 shadow-sm border ${team.isPinned ? 'border-amber-200/60 ring-1 ring-amber-100' : 'border-gray-100'} flex flex-col gap-4 group cursor-pointer hover:shadow-xl transition-all duration-300 hover:-translate-y-1`}
+                                    className="bg-[#15161a] hover:bg-[#1b1c21] rounded-[26px] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.65)] flex flex-col gap-4 group cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1"
                                 >
                                     {/* Top Section */}
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="flex gap-3 min-w-0">
-                                            <div className="w-12 h-12 rounded-full flex items-center justify-center overflow-hidden border border-gray-100 shrink-0 bg-white shadow-sm">
+                                            <div className="w-12 h-12 rounded-full flex items-center justify-center overflow-hidden shrink-0 bg-[#22242b] shadow-sm">
                                                 {team.logo ? (
                                                     <img src={team.logo} className="w-full h-full object-cover" alt={team.name} />
                                                 ) : (
-                                                    <Users className="text-black" size={24} />
+                                                    <Users className="text-zinc-200" size={24} />
                                                 )}
                                             </div>
                                             <div className="pt-0.5 min-w-0">
-                                                <h3 className="font-bold text-[#1f2937] text-lg leading-tight line-clamp-1">{team.name}</h3>
-                                                <p className="text-theme-text-muted text-[13px] font-medium mt-0.5 truncate">
+                                                <h3 className="font-bold text-zinc-100 text-lg leading-tight line-clamp-1">{team.name}</h3>
+                                                <p className="text-zinc-400 text-[13px] font-medium mt-0.5 truncate">
                                                     {team.owner?.firstName ? `Owner: ${team.owner.firstName}` : 'Workspace'}
                                                 </p>
                                             </div>
@@ -289,10 +290,10 @@ const Teams = () => {
                                                     e.stopPropagation();
                                                     handlePinTeam(team._id);
                                                 }}
-                                                className="flex items-center gap-1.5 bg-[#fef3c7] hover:bg-[#fde68a] text-[#b45309] border border-[#fde68a] px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide shrink-0 transition-colors shadow-xs cursor-pointer"
+                                                className="flex items-center gap-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide shrink-0 transition-colors cursor-pointer"
                                                 title="Pinned Team (Click to unpin)"
                                             >
-                                                <Pin size={12} className="fill-[#b45309] text-[#b45309] -rotate-45" />
+                                                <Pin size={12} className="fill-amber-400 text-amber-400 -rotate-45" />
                                                 <span>PINNED</span>
                                             </button>
                                         )}
@@ -300,14 +301,14 @@ const Teams = () => {
                                     
 
                                     {/* Gray info block */}
-                                    <div className="bg-[#f5f6fb] rounded-[20px] p-4 flex flex-col gap-3 mt-1">
-                                        <div className="flex items-center gap-2 text-gray-600 text-[13px] font-semibold">
-                                            <Users size={15} className="text-theme-text-muted" />
+                                    <div className="bg-[#1d1f25] rounded-[20px] p-4 flex flex-col gap-3 mt-1 transition-colors duration-300 group-hover:bg-[#21232a]">
+                                        <div className="flex items-center gap-2 text-zinc-300 text-[13px] font-semibold">
+                                            <Users size={15} className="text-zinc-400" />
                                             <span>{team.memberCount} Team {team.memberCount === 1 ? 'Member' : 'Members'}</span>
                                         </div>
-                                        <div className="flex items-start gap-2 text-gray-600 text-[13px] font-medium">
-                                            <AlignLeft size={15} className="shrink-0 mt-0.5 text-theme-text-muted" />
-                                            <span className="line-clamp-2 leading-relaxed text-theme-text-muted">{team.description || "No description provided."}</span>
+                                        <div className="flex items-start gap-2 text-zinc-400 text-[13px] font-medium">
+                                            <AlignLeft size={15} className="shrink-0 mt-0.5 text-zinc-400" />
+                                            <span className="line-clamp-2 leading-relaxed text-zinc-400">{writingToPlainText(team.description) || "No description provided."}</span>
                                         </div>
                                         
                                         {/* Member Avatars */}
@@ -317,7 +318,7 @@ const Teams = () => {
                                                 return (
                                                     <div 
                                                         key={member._id}
-                                                        className="w-8 h-8 rounded-full border-2 border-[#f5f6fb] flex items-center justify-center overflow-hidden shrink-0 bg-white shadow-sm"
+                                                        className="w-8 h-8 rounded-full border-2 border-[#1d1f25] flex items-center justify-center overflow-hidden shrink-0 bg-[#2a2c34] shadow-sm"
                                                         title={`${member.firstName} ${member.lastName}`}
                                                     >
                                                         {hasPhoto ? (
@@ -331,8 +332,8 @@ const Teams = () => {
                                                 );
                                             })}
                                             {team.memberCount > 5 && (
-                                                <div className="w-8 h-8 rounded-full border-2 border-[#f5f6fb] flex items-center justify-center shrink-0 bg-white shadow-sm">
-                                                    <span className="text-[10px] font-extrabold tracking-tight text-theme-text-muted">
+                                                <div className="w-8 h-8 rounded-full border-2 border-[#1d1f25] flex items-center justify-center shrink-0 bg-[#2a2c34] shadow-sm">
+                                                    <span className="text-[10px] font-extrabold tracking-tight text-zinc-300">
                                                         +{team.memberCount - 5}
                                                     </span>
                                                 </div>
@@ -352,21 +353,21 @@ const Teams = () => {
                                                     e.stopPropagation();
                                                     setActiveMenuId(activeMenuId === team._id ? null : team._id);
                                                 }}
-                                                className="w-12 h-12 flex items-center justify-center rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors shrink-0 shadow-sm cursor-pointer"
+                                                className="w-12 h-12 flex items-center justify-center rounded-full bg-[#22242b] text-zinc-300 hover:bg-[#2c2f38] hover:text-white transition-colors duration-200 shrink-0 cursor-pointer"
                                             >
-                                                <MoreHorizontal size={20} className="text-gray-600" />
+                                                <MoreHorizontal size={20} className="text-zinc-300" />
                                             </button>
                                             
                                             {activeMenuId === team._id && (
                                                 <div 
                                                     onClick={(e) => e.stopPropagation()}
-                                                    className="absolute bottom-full left-0 mb-2 w-48 bg-white border border-gray-100 shadow-xl rounded-2xl overflow-hidden z-50"
+                                                    className="absolute bottom-full left-0 mb-2 w-48 bg-[#1d1f25] shadow-2xl rounded-2xl overflow-hidden z-50 py-1"
                                                 >
                                                     <button 
                                                         onClick={(e) => { e.stopPropagation(); handlePinTeam(team._id); setActiveMenuId(null); }}
-                                                        className="w-full text-left px-4 py-3 text-[13px] font-semibold text-gray-700 hover:bg-gray-50 flex items-center gap-3 border-b border-gray-50 transition-colors cursor-pointer"
+                                                        className="w-full text-left px-4 py-3 text-[13px] font-semibold text-zinc-200 hover:bg-white/[0.06] flex items-center gap-3 transition-colors cursor-pointer"
                                                     >
-                                                        <Pin size={16} className={team.isPinned ? "fill-[#b45309] text-[#b45309] -rotate-45" : "text-gray-500 -rotate-45"} /> {team.isPinned ? 'Unpin Team' : 'Pin Team'}
+                                                        <Pin size={16} className={team.isPinned ? "fill-amber-400 text-amber-400 -rotate-45" : "text-zinc-400 -rotate-45"} /> {team.isPinned ? 'Unpin Team' : 'Pin Team'}
                                                     </button>
                                                     <button 
                                                         onClick={(e) => { 
@@ -374,14 +375,14 @@ const Teams = () => {
                                                             navigate(getVanityTeamUrl(team), { state: { initialTab: 'settings' } }); 
                                                             setActiveMenuId(null); 
                                                         }}
-                                                        className="w-full text-left px-4 py-3 text-[13px] font-semibold text-gray-700 hover:bg-gray-50 flex items-center gap-3 border-b border-gray-50 transition-colors cursor-pointer"
+                                                        className="w-full text-left px-4 py-3 text-[13px] font-semibold text-zinc-200 hover:bg-white/[0.06] flex items-center gap-3 transition-colors cursor-pointer"
                                                     >
                                                         <Settings size={16} /> Open Settings
                                                     </button>
                                                     {team.myRole === 'leader' && (
                                                         <button 
                                                             onClick={(e) => { e.stopPropagation(); handleArchiveTeam(team._id); setActiveMenuId(null); }}
-                                                            className="w-full text-left px-4 py-3 text-[13px] font-semibold text-red-500 hover:bg-red-50 flex items-center gap-3 transition-colors cursor-pointer"
+                                                            className="w-full text-left px-4 py-3 text-[13px] font-semibold text-red-400 hover:bg-red-500/10 flex items-center gap-3 transition-colors cursor-pointer"
                                                         >
                                                             <Archive size={16} /> Archive Team
                                                         </button>
@@ -394,7 +395,7 @@ const Teams = () => {
                                                 e.stopPropagation();
                                                 navigate(getVanityTeamUrl(team));
                                             }}
-                                            className="flex-1 bg-black hover:bg-neutral-800 text-white font-semibold py-3.5 rounded-full shadow-sm transition-colors text-[15px] cursor-pointer"
+                                            className="flex-1 bg-white hover:bg-zinc-200 text-black font-semibold py-3.5 rounded-full shadow-sm transition-colors duration-200 text-[15px] cursor-pointer"
                                         >
                                             Open Workspace
                                         </button>

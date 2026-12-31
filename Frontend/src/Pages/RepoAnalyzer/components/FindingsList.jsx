@@ -224,7 +224,7 @@ const FindingsList = ({ findings = [], onSelect, selectedId }) => {
                             finding.aiTriage.assessment === "confirmed"
                               ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/25"
                               : finding.aiTriage.assessment === "disputed"
-                              ? "bg-purple-500/10 text-purple-400 border-purple-500/25"
+                              ? "bg-white/10 text-zinc-300 border-white/25"
                               : "bg-zinc-500/10 text-zinc-400 border-zinc-500/25"
                           }`}
                         >

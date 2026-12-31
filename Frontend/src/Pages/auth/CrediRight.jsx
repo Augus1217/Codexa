@@ -122,7 +122,7 @@ const CrediRight = () => {
                             <span className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 text-white/70 text-2xl font-light leading-none select-none z-20 pointer-events-none group-hover/hero:text-white transition-colors duration-300">+</span>
 
                             {/* Background */}
-                            <div className="absolute inset-0 rounded-2xl z-0 overflow-hidden pointer-events-none bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,.18),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(168,85,247,.15),transparent_35%)]" />
+                            <div className="absolute inset-0 rounded-2xl z-0 overflow-hidden pointer-events-none bg-[radial-gradient(circle_at_top_right,rgba(255, 255, 255,.18),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(255, 255, 255,.15),transparent_35%)]" />
 
                             {/* Illustration */}
                             <div className="relative z-10 w-full flex rounded-xl bg-white/10 items-center justify-center p-6 border border-white/5">
@@ -139,14 +139,14 @@ const CrediRight = () => {
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
 
                                     <div className="flex items-center gap-2.5">
-                                        <span className="text-indigo-400 text-xs">●</span>
+                                        <span className="text-zinc-300 text-xs">●</span>
                                         <span className="text-sm text-white/80 font-medium">
                                             Build. Collaborate. Get Hired.
                                         </span>
                                     </div>
 
                                     <div className="flex items-center gap-2.5">
-                                        <span className="text-purple-400 text-xs">●</span>
+                                        <span className="text-zinc-300 text-xs">●</span>
                                         <span className="text-sm text-white/80 font-medium">
                                             An ecosystem that empowers developers.
                                         </span>

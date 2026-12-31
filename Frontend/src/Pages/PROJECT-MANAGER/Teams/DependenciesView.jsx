@@ -21,7 +21,7 @@ const DependenciesList = ({ dependencies = [], applications = [] }) => {
     const colors = {
       framework: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
       database: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
-      auth: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
+      auth: 'text-zinc-300 bg-white/10 border-white/20',
       ui: 'text-pink-400 bg-pink-500/10 border-pink-500/20',
       testing: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
       build: 'text-slate-400 bg-slate-500/10 border-slate-500/20',
@@ -260,17 +260,17 @@ const DependenciesView = ({ dependencies = [], applications = [], infrastructure
           {/* Option 4: Security */}
           <div 
             onClick={() => setActiveSection('security')}
-            className="group flex flex-col items-center text-center p-6 bg-theme-bg-secondary hover:bg-theme-bg-tertiary rounded-2xl border border-theme-border-primary/10 hover:border-purple-500/30 cursor-pointer transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10"
+            className="group flex flex-col items-center text-center p-6 bg-theme-bg-secondary hover:bg-theme-bg-tertiary rounded-2xl border border-theme-border-primary/10 hover:border-white/30 cursor-pointer transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-black/10"
           >
-            <div className="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-              <Shield className="w-7 h-7 text-purple-400" />
+            <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <Shield className="w-7 h-7 text-zinc-300" />
             </div>
             <h3 className="text-lg font-bold text-theme-text-primary mb-2">Security</h3>
             <p className="text-xs text-theme-text-muted mb-6 flex-1">
               Inspect authentication mechanisms and data protection strategies.
             </p>
             <div className="mt-auto">
-              <span className="text-xs font-bold text-purple-400 bg-purple-500/10 px-3 py-1.5 rounded-lg border border-purple-500/20">
+              <span className="text-xs font-bold text-zinc-300 bg-white/10 px-3 py-1.5 rounded-lg border border-white/20">
                 View Mechanisms
               </span>
             </div>

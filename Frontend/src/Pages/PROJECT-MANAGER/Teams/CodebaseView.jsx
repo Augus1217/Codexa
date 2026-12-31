@@ -133,7 +133,7 @@ const CodebaseView = ({ architecture, repository }) => {
                         <span className={`text-[10px] px-2 py-0.5 rounded uppercase font-bold border ${
                           mod.type === 'backend' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
                           mod.type === 'frontend' ? 'bg-blue-500/10 text-blue-400 border-blue-500/20' :
-                          'bg-purple-500/10 text-purple-400 border-purple-500/20'
+                          'bg-white/10 text-zinc-300 border-white/20'
                         }`}>
                           {mod.type}
                         </span>
@@ -196,7 +196,7 @@ const CodebaseView = ({ architecture, repository }) => {
                       <span className={`text-xs px-2.5 py-1 uppercase font-bold rounded-lg border ${
                         selectedModule.type === 'backend' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
                         selectedModule.type === 'frontend' ? 'bg-blue-500/10 text-blue-400 border-blue-500/20' :
-                        'bg-purple-500/10 text-purple-400 border-purple-500/20'
+                        'bg-white/10 text-zinc-300 border-white/20'
                       }`}>
                         {selectedModule.type} Module
                       </span>

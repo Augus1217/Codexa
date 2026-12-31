@@ -144,7 +144,7 @@ const ContractVerdictsView = ({ result, setActiveTab }) => {
                         placeholder="Search contracts, files, or commits..." 
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-[13px] text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+                        className="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-[13px] text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-zinc-500 transition-all"
                     />
                 </div>
                 <div className="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1 sm:pb-0">
@@ -324,12 +324,12 @@ const ContractVerdictsView = ({ result, setActiveTab }) => {
                                                 
                                                 {/* Link to Diagnostician for actionable issues */}
                                                 {(cv.status === 'NOT_ADDRESSED' || cv.status === 'PARTIALLY_VERIFIED') && result?.diagnosticianAnalysis && (
-                                                    <div className="bg-purple-50 border-t border-purple-100 px-6 md:px-14 py-4 flex items-center justify-between">
+                                                    <div className="bg-zinc-100 border-t border-zinc-200 px-6 md:px-14 py-4 flex items-center justify-between">
                                                         <div className="flex items-center gap-3">
-                                                            <Stethoscope className="w-4 h-4 text-purple-700" />
+                                                            <Stethoscope className="w-4 h-4 text-zinc-900" />
                                                             <div className="flex flex-col">
-                                                                <span className="text-[13px] font-bold text-purple-900">Engineering Diagnosis Available</span>
-                                                                <span className="text-[12px] text-purple-700/80">The Diagnostician has analyzed this failure and generated an actionable fix plan.</span>
+                                                                <span className="text-[13px] font-bold text-zinc-900">Engineering Diagnosis Available</span>
+                                                                <span className="text-[12px] text-zinc-900/80">The Diagnostician has analyzed this failure and generated an actionable fix plan.</span>
                                                             </div>
                                                         </div>
                                                         <button 
@@ -337,7 +337,7 @@ const ContractVerdictsView = ({ result, setActiveTab }) => {
                                                                 e.stopPropagation();
                                                                 if (setActiveTab) setActiveTab('diagnostician');
                                                             }}
-                                                            className="flex items-center gap-1.5 px-4 py-2 bg-purple-100 hover:bg-purple-200 text-purple-800 text-[12px] font-bold rounded-lg transition-colors"
+                                                            className="flex items-center gap-1.5 px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-900 text-[12px] font-bold rounded-lg transition-colors"
                                                         >
                                                             View Diagnosis <ArrowRight className="w-3.5 h-3.5" />
                                                         </button>

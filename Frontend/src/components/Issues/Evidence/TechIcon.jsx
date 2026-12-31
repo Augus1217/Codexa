@@ -217,7 +217,7 @@ export const TechIcon = ({ filename, className = "w-4 h-4" }) => {
         case 'gif':
         case 'webp':
         case 'ico':
-            return <ImageIcon className={`${className} text-purple-400`} />;
+            return <ImageIcon className={`${className} text-zinc-300`} />;
 
         // Video
         case 'mp4':

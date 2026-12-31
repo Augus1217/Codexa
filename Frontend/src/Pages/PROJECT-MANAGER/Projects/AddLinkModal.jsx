@@ -7,13 +7,13 @@ const categories = [
         name: 'Version Control System',
         description: 'GitHub, GitLab, Bitbucket, etc.',
         icon: (
-            <svg className="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 text-zinc-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
             </svg>
         ),
-        borderColor: 'border-purple-500/30',
-        bgColor: 'bg-purple-500/10',
-        activeColor: 'ring-2 ring-purple-500 bg-purple-500/20'
+        borderColor: 'border-white/30',
+        bgColor: 'bg-white/10',
+        activeColor: 'ring-2 ring-white/40 bg-white/20'
     },
     {
         id: 'website',

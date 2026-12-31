@@ -43,7 +43,6 @@ import InvitePage from "./Pages/InvitePage";
 import Account from "./Pages/Account";
 import Dashboard from "./Pages/MainDashboard";
 import Discussions from "./Pages/DISCUSSION/Discussion";
-import Meeting from "./Pages/Meeting";
 import Explore from "./Pages/Explore";
 import Shastra from "./Pages/Shastra/Shastra";
 import Teams from "./Pages/Teams";
@@ -173,7 +172,6 @@ const App = () => {
               <Route path="dashboard" element={<Dashboard />} />
               <Route path="account" element={<Account />} />
               <Route path="discussions" element={<Discussions />} />
-              <Route path="meeting" element={<Meeting />} />
               <Route path="explore" element={<Explore />} />
 
               <Route path="shastraAI" element={<Shastra />} />

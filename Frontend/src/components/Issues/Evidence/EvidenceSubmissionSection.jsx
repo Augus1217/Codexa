@@ -90,14 +90,14 @@ const EvidenceSubmissionSection = ({
                 );
             case 'COLLECTING_EVIDENCE':
                 return (
-                    <span className="text-purple-400 bg-purple-400/10 border border-purple-400/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 animate-pulse">
+                    <span className="text-zinc-300 bg-white/10 border border-white/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 animate-pulse">
                         <RefreshCw className="w-3 h-3 animate-spin" />
                         <span>Collecting Evidence</span>
                     </span>
                 );
             case 'ANALYZING':
                 return (
-                    <span className="text-indigo-400 bg-indigo-400/10 border border-indigo-400/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 animate-pulse">
+                    <span className="text-zinc-300 bg-white/10 border border-white/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 animate-pulse">
                         <Sparkles className="w-3 h-3 animate-spin" />
                         <span>Analyzing Checkpoints...</span>
                     </span>
@@ -119,7 +119,7 @@ const EvidenceSubmissionSection = ({
             case 'NEEDS_HUMAN_REVIEW':
             case 'NEEDS_REVIEW':
                 return (
-                    <span className="text-purple-300 bg-purple-500/10 border border-purple-500/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="text-zinc-300 bg-white/10 border border-white/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
                         <span>Needs Review</span>
                     </span>
                 );

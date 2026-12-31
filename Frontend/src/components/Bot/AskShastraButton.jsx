@@ -75,7 +75,7 @@ export default function AskShastraButton() {
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsOpen(true)}
-                className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 text-theme-text-primary font-bold text-sm shadow-[0_0_30px_rgba(168,85,247,0.5)] border border-white/30 hover:shadow-[0_0_40px_rgba(236,72,153,0.7)] transition-all duration-300 group cursor-pointer"
+                className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-zinc-700 via-pink-600 to-zinc-700 text-theme-text-primary font-bold text-sm shadow-[0_0_30px_rgba(255, 255, 255,0.5)] border border-white/30 hover:shadow-[0_0_40px_rgba(236,72,153,0.7)] transition-all duration-300 group cursor-pointer"
             >
                 <div className="w-6 h-6 rounded-full overflow-hidden border border-white/40 shadow-inner bg-theme-bg-primary/40">
                     <img
@@ -113,7 +113,7 @@ export default function AskShastraButton() {
                             {/* Drawer Header */}
                             <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] bg-white/[0.02]">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-9 h-9 rounded-xl overflow-hidden border border-purple-500/40 shadow-[0_0_15px_rgba(168,85,247,0.3)] bg-theme-bg-primary/50">
+                                    <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/40 shadow-[0_0_15px_rgba(255, 255, 255,0.3)] bg-theme-bg-primary/50">
                                         <img
                                             src="https://res.cloudinary.com/dj0ivep44/image/upload/v1785554092/ChatGPT_Image_Aug_1_2026_08_44_21_AM_d8tjso.webp"
                                             alt="Shastra AI"
@@ -123,7 +123,7 @@ export default function AskShastraButton() {
                                     <div>
                                         <div className="flex items-center gap-1.5">
                                             <span className="font-bold text-sm tracking-wide text-zinc-100">Quick Shastra</span>
-                                            <span className="px-1.5 py-0.5 text-[9px] font-bold uppercase rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-300">
+                                            <span className="px-1.5 py-0.5 text-[9px] font-bold uppercase rounded-full bg-white/20 border border-white/30 text-zinc-300">
                                                 AI Pro
                                             </span>
                                         </div>
@@ -141,7 +141,7 @@ export default function AskShastraButton() {
                                     </button>
                                     <button
                                         onClick={navigateToFullShastra}
-                                        className="p-2 rounded-xl hover:bg-white/10 text-theme-text-muted hover:text-purple-300 transition-colors flex items-center gap-1 text-xs"
+                                        className="p-2 rounded-xl hover:bg-white/10 text-theme-text-muted hover:text-zinc-300 transition-colors flex items-center gap-1 text-xs"
                                         title="Open full Shastra studio"
                                     >
                                         <ExternalLink className="w-4 h-4" />
@@ -160,8 +160,8 @@ export default function AskShastraButton() {
                             <div className="flex-1 overflow-y-auto scrollbar-none p-3 space-y-4">
                                 {messages.length === 0 ? (
                                     <div className="flex flex-col items-center justify-center h-full text-center px-6 py-12 text-theme-text-disabled">
-                                        <div className="p-4 rounded-2xl bg-gradient-to-tr from-purple-500/15 to-pink-500/15 border border-purple-500/20 mb-4 shadow-[0_0_30px_rgba(168,85,247,0.15)]">
-                                            <Sparkles className="w-8 h-8 text-purple-400 animate-bounce" />
+                                        <div className="p-4 rounded-2xl bg-gradient-to-tr from-white/15 to-pink-500/15 border border-white/20 mb-4 shadow-[0_0_30px_rgba(255, 255, 255,0.15)]">
+                                            <Sparkles className="w-8 h-8 text-zinc-300 animate-bounce" />
                                         </div>
                                         <h3 className="font-bold text-base text-zinc-200">Hello! I am Shastra AI.</h3>
                                         <p className="mt-2 text-xs text-theme-text-muted leading-relaxed">
@@ -205,9 +205,9 @@ export default function AskShastraButton() {
                                     >
                                         <button
                                             onClick={stopStreaming}
-                                            className="px-4 py-1.5 rounded-full bg-[#1e1e26] border border-purple-500/40 text-xs font-bold text-zinc-200 hover:bg-white/10 flex items-center gap-2 shadow-lg transition-all"
+                                            className="px-4 py-1.5 rounded-full bg-[#1e1e26] border border-white/40 text-xs font-bold text-zinc-200 hover:bg-white/10 flex items-center gap-2 shadow-lg transition-all"
                                         >
-                                            <Square className="w-3 h-3 fill-current text-purple-400" />
+                                            <Square className="w-3 h-3 fill-current text-zinc-300" />
                                             <span>Stop Generating</span>
                                         </button>
                                     </motion.div>
@@ -216,7 +216,7 @@ export default function AskShastraButton() {
 
                             {/* Docked Input Capsule */}
                             <div className="p-4 border-t border-white/[0.08] bg-[#0c0c10]/90">
-                                <div className="relative flex items-center gap-2 rounded-2xl border border-white/15 bg-[#18181e] px-4 py-2 shadow-inner focus-within:border-purple-500/50 transition-all">
+                                <div className="relative flex items-center gap-2 rounded-2xl border border-white/15 bg-[#18181e] px-4 py-2 shadow-inner focus-within:border-white/50 transition-all">
                                     <input
                                         type="text"
                                         value={promptText}
@@ -232,7 +232,7 @@ export default function AskShastraButton() {
                                         disabled={!promptText.trim() || isStreaming}
                                         className={`p-2 rounded-xl transition-all ${
                                             promptText.trim() && !isStreaming
-                                                ? "bg-purple-600 hover:bg-purple-500 text-theme-text-primary shadow-md cursor-pointer"
+                                                ? "bg-white hover:bg-zinc-200 text-black shadow-md cursor-pointer"
                                                 : "bg-white/[0.05] text-zinc-600 cursor-not-allowed"
                                         }`}
                                     >
@@ -243,7 +243,7 @@ export default function AskShastraButton() {
                                     <span>Want deep project workflows?</span>
                                     <button
                                         onClick={navigateToFullShastra}
-                                        className="text-purple-400 hover:underline font-bold inline-flex items-center gap-0.5"
+                                        className="text-zinc-300 hover:underline font-bold inline-flex items-center gap-0.5"
                                     >
                                         Open Studio &rarr;
                                     </button>

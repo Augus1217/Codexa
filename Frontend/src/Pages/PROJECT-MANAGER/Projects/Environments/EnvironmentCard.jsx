@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Server, Users, Key, ArrowRight, Shield, Database, Lock } from 'lucide-react';
+import { writingToPlainText } from '../../../../components/WritingBench';
 
 const formatDistanceToNow = (date) => {
     const seconds = Math.floor((new Date() - date) / 1000);
@@ -85,7 +86,7 @@ const EnvironmentCard = ({ environment, onClick }) => {
                 </h3>
                 
                 <p className="text-sm text-theme-text-disabled line-clamp-2 h-10 mb-6">
-                    {environment.description || 'No description provided.'}
+                    {writingToPlainText(environment.description) || 'No description provided.'}
                 </p>
                 
                 <div className="grid grid-cols-2 gap-4 mb-6">

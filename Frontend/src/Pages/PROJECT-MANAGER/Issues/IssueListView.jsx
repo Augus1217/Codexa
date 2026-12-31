@@ -19,7 +19,7 @@ import AdvancedFilter from '@/components/ui/AdvancedFilter';
 const pastelCards = [
     { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
     { topBg: 'bg-[#E0F8EC]', text: 'text-[#111f18]', tagBorder: 'border-[#111f18]/20', tagText: 'text-[#111f18]' }, // Soft Green
-    { topBg: 'bg-[#E9E0FD]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
+    { topBg: 'bg-[#F0F0F2]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
     { topBg: 'bg-[#E0F2FD]', text: 'text-[#11181f]', tagBorder: 'border-[#11181f]/20', tagText: 'text-[#11181f]' }, // Soft Blue
     { topBg: 'bg-[#FDE0EA]', text: 'text-[#1f1116]', tagBorder: 'border-[#1f1116]/20', tagText: 'text-[#1f1116]' }, // Soft Pink
     { topBg: 'bg-[#F0F2F5]', text: 'text-[#1a1a1a]', tagBorder: 'border-[#1a1a1a]/20', tagText: 'text-[#1a1a1a]' }  // Soft Gray
@@ -434,7 +434,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                                         issueAllocatedHours={issue.allocatedTime || (issue.estimatedTimeMinutes ? issue.estimatedTimeMinutes / 60 : 0)}
                                                         currentAssigneeId={issue.assignedTo?._id || issue.assignedTo}
                                                         onAssign={handleAssign}
-                                                        triggerClassName="text-[11px] font-bold text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded flex items-center gap-1 transition-colors"
+                                                        triggerClassName="text-[11px] font-bold text-zinc-700 hover:text-zinc-900 bg-zinc-100 px-2 py-0.5 rounded flex items-center gap-1 transition-colors"
                                                     />
                                                 </div>
                                             )}

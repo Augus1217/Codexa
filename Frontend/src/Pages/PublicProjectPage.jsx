@@ -7,6 +7,7 @@ import { LayoutDashboard, FileText, Loader2, ChevronLeft } from 'lucide-react';
 import PublicProjectDashboard from './PublicProjectDashboard';
 import PublicIssueListView from './PublicIssueListView';
 import DynamicBanner from '../components/DynamicBanner';
+import { WritingBenchContent, ExpandableMistBlock, writingToPlainText } from '../components/WritingBench';
 
 const PublicProjectPage = () => {
     const { slug } = useParams();
@@ -120,7 +121,7 @@ const PublicProjectPage = () => {
         <div className="min-h-screen bg-theme-bg-primary text-theme-text-primary selection:bg-emerald-500/30">
             <Helmet>
                 <title>{project.title} | Codexa Public Project</title>
-                <meta name="description" content={project.description || 'A public project on Codexa'} />
+                <meta name="description" content={writingToPlainText(project.description) || 'A public project on Codexa'} />
                 {project.banner?.url && <meta property="og:image" content={project.banner.url} />}
             </Helmet>
 
@@ -177,9 +178,15 @@ const PublicProjectPage = () => {
                                 {project.priority}
                             </span>
                         </div>
-                        <p className="text-lg text-theme-text-muted max-w-3xl leading-relaxed whitespace-pre-wrap">
-                            {project.description || "No description provided for this project."}
-                        </p>
+                        <div className="max-w-3xl rounded-2xl bg-[#15161a] px-5 py-4">
+                            <ExpandableMistBlock collapsedHeight={180} mistColor="#15161a">
+                                <WritingBenchContent
+                                    value={project.description}
+                                    fallbackMode="markdown"
+                                    emptyText="No description provided for this project."
+                                />
+                            </ExpandableMistBlock>
+                        </div>
                     </div>
                 </header>
 

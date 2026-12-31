@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import React from "react";
 
 const ACCENTS = {
-  blue: { icon: "text-[#4F46E5]", soft: "bg-[#4F46E5]/10", glow: "bg-[#4F46E5]" },
-  purple: { icon: "text-[#8B5CF6]", soft: "bg-[#8B5CF6]/10", glow: "bg-[#8B5CF6]" },
+  blue: { icon: "text-[#e4e4e7]", soft: "bg-[#e4e4e7]/10", glow: "bg-[#e4e4e7]" },
+  purple: { icon: "text-[#a1a1aa]", soft: "bg-[#a1a1aa]/10", glow: "bg-[#a1a1aa]" },
   orange: { icon: "text-[#F59E0B]", soft: "bg-[#F59E0B]/10", glow: "bg-[#F59E0B]" },
 };
 
@@ -79,12 +79,12 @@ const SectionTitle = () => (
 const DashboardMockup = () => (
   <div className="relative h-full w-full overflow-hidden rounded-[28px] bg-gradient-to-br from-[#F6F5FF] via-[#FAFAFC] to-white p-4 shadow-[0_1px_2px_rgba(15,15,35,0.04),0_24px_48px_-16px_rgba(67,56,202,0.18)] ring-1 ring-black/[0.04]">
     {/* ambient glow */}
-    <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gradient-to-br from-indigo-300/30 to-violet-300/10 blur-3xl" />
+    <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gradient-to-br from-white/30 to-white/10 blur-3xl" />
     <div className="pointer-events-none absolute -left-8 bottom-0 h-32 w-32 rounded-full bg-amber-200/20 blur-3xl" />
 
     {/* top bar */}
     <div className="relative flex items-center gap-2.5 rounded-2xl bg-white/90 px-3.5 py-2.5 shadow-[0_1px_2px_rgba(15,15,35,0.04),0_8px_20px_-8px_rgba(15,15,35,0.08)] ring-1 ring-black/[0.04] backdrop-blur">
-      <div className="h-5 w-5 shrink-0 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 shadow-[0_2px_6px_rgba(99,102,241,0.4)]" />
+      <div className="h-5 w-5 shrink-0 rounded-full bg-gradient-to-br from-zinc-700 to-zinc-700 shadow-[0_2px_6px_rgba(255, 255, 255,0.4)]" />
       <div className="h-2 flex-1 rounded-full bg-gradient-to-r from-gray-100 to-gray-50" />
       <div className="h-4 w-4 shrink-0 rounded-md bg-gray-100" />
     </div>
@@ -95,7 +95,7 @@ const DashboardMockup = () => (
         <span
           key={label}
           className={`rounded-full px-3 py-1 text-[9px] font-medium tracking-wide transition-all ${i === 0
-            ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-[0_4px_12px_-2px_rgba(99,102,241,0.5)]"
+            ? "bg-gradient-to-r from-zinc-700 to-zinc-700 text-white shadow-[0_4px_12px_-2px_rgba(255, 255, 255,0.5)]"
             : "bg-white/80 text-gray-400 ring-1 ring-black/[0.04]"
             }`}
         >
@@ -107,8 +107,8 @@ const DashboardMockup = () => (
     {/* list card */}
     <div className="relative mt-3.5 space-y-2.5 rounded-2xl bg-white p-3.5 shadow-[0_1px_2px_rgba(15,15,35,0.04),0_12px_28px_-10px_rgba(15,15,35,0.1)] ring-1 ring-black/[0.04]">
       {[
-        { tint: "from-indigo-100 to-indigo-50", w: "w-[85%]" },
-        { tint: "from-violet-100 to-violet-50", w: "w-[65%]" },
+        { tint: "from-zinc-200 to-zinc-200", w: "w-[85%]" },
+        { tint: "from-zinc-200 to-zinc-200", w: "w-[65%]" },
         { tint: "from-amber-100 to-amber-50", w: "w-[75%]" },
       ].map((row, i) => (
         <div key={i} className="flex items-center gap-2.5">
@@ -117,8 +117,8 @@ const DashboardMockup = () => (
             <div className={`h-2 ${row.w} rounded-full bg-gray-100`} />
           </div>
           <div className="flex -space-x-1.5">
-            <div className="h-4 w-4 rounded-full bg-gradient-to-br from-indigo-400 to-indigo-500 ring-2 ring-white" />
-            <div className="h-4 w-4 rounded-full bg-gradient-to-br from-violet-400 to-violet-500 ring-2 ring-white" />
+            <div className="h-4 w-4 rounded-full bg-gradient-to-br from-zinc-300 to-zinc-700 ring-2 ring-white" />
+            <div className="h-4 w-4 rounded-full bg-gradient-to-br from-zinc-300 to-zinc-700 ring-2 ring-white" />
           </div>
         </div>
       ))}
@@ -126,8 +126,8 @@ const DashboardMockup = () => (
 
     {/* floating avatar cluster */}
     <div className="absolute bottom-4 right-4 flex items-center gap-1 rounded-full bg-white/95 px-2 py-1.5 shadow-[0_8px_20px_-6px_rgba(15,15,35,0.18)] ring-1 ring-black/[0.04] backdrop-blur">
-      <div className="h-5 w-5 rounded-full bg-gradient-to-br from-indigo-500 to-indigo-600 ring-2 ring-white" />
-      <div className="h-5 w-5 rounded-full bg-gradient-to-br from-violet-400 to-violet-600 ring-2 ring-white" />
+      <div className="h-5 w-5 rounded-full bg-gradient-to-br from-zinc-700 to-zinc-700 ring-2 ring-white" />
+      <div className="h-5 w-5 rounded-full bg-gradient-to-br from-zinc-300 to-zinc-700 ring-2 ring-white" />
       <div className="h-5 w-5 rounded-full bg-gradient-to-br from-amber-400 to-amber-500 ring-2 ring-white" />
     </div>
   </div>
@@ -135,7 +135,7 @@ const DashboardMockup = () => (
 
 const ChatMockup = () => (
   <div className="relative h-full w-full overflow-hidden rounded-[28px] bg-white p-4 shadow-[0_1px_2px_rgba(15,15,35,0.04),0_24px_48px_-16px_rgba(15,15,35,0.14)] ring-1 ring-black/[0.05]">
-    <div className="pointer-events-none absolute -left-10 -top-10 h-32 w-32 rounded-full bg-violet-200/25 blur-3xl" />
+    <div className="pointer-events-none absolute -left-10 -top-10 h-32 w-32 rounded-full bg-white/25 blur-3xl" />
 
     {/* window chrome */}
     <div className="relative flex items-center justify-between border-b border-black/[0.05] pb-3">
@@ -146,15 +146,15 @@ const ChatMockup = () => (
       </div>
       <div className="h-5 w-24 rounded-full bg-gray-50 ring-1 ring-black/[0.04]" />
       <div className="flex -space-x-1.5">
-        <div className="h-5 w-5 rounded-full bg-gradient-to-br from-violet-400 to-violet-500 ring-2 ring-white" />
-        <div className="h-5 w-5 rounded-full bg-gradient-to-br from-indigo-400 to-indigo-500 ring-2 ring-white" />
+        <div className="h-5 w-5 rounded-full bg-gradient-to-br from-zinc-300 to-zinc-700 ring-2 ring-white" />
+        <div className="h-5 w-5 rounded-full bg-gradient-to-br from-zinc-300 to-zinc-700 ring-2 ring-white" />
       </div>
     </div>
 
     {/* thread */}
     <div className="relative mt-3.5 space-y-3 overflow-hidden">
       <div className="flex items-start gap-2">
-        <div className="h-6 w-6 shrink-0 rounded-full bg-gradient-to-br from-violet-300 to-violet-400 shadow-sm" />
+        <div className="h-6 w-6 shrink-0 rounded-full bg-gradient-to-br from-zinc-300 to-zinc-300 shadow-sm" />
         <div className="max-w-[72%] rounded-2xl rounded-tl-sm bg-gray-50 px-3.5 py-2.5 ring-1 ring-black/[0.03]">
           <div className="h-2 w-20 rounded-full bg-gray-200" />
           <div className="mt-1.5 h-2 w-14 rounded-full bg-gray-200" />
@@ -162,16 +162,16 @@ const ChatMockup = () => (
       </div>
 
       <div className="flex items-start justify-end gap-2">
-        <div className="max-w-[72%] rounded-2xl rounded-tr-sm bg-gradient-to-br from-violet-500 to-indigo-600 px-3.5 py-2.5 shadow-[0_6px_16px_-6px_rgba(124,58,237,0.5)]">
+        <div className="max-w-[72%] rounded-2xl rounded-tr-sm bg-gradient-to-br from-zinc-700 to-zinc-700 px-3.5 py-2.5 shadow-[0_6px_16px_-6px_rgba(255, 255, 255,0.5)]">
           <div className="h-2 w-16 rounded-full bg-white/75" />
         </div>
-        <div className="h-6 w-6 shrink-0 rounded-full bg-gradient-to-br from-indigo-300 to-indigo-400 shadow-sm" />
+        <div className="h-6 w-6 shrink-0 rounded-full bg-gradient-to-br from-zinc-300 to-zinc-300 shadow-sm" />
       </div>
 
       <div className="flex items-start gap-2">
-        <div className="h-6 w-6 shrink-0 rounded-full bg-gradient-to-br from-violet-300 to-violet-400 shadow-sm" />
+        <div className="h-6 w-6 shrink-0 rounded-full bg-gradient-to-br from-zinc-300 to-zinc-300 shadow-sm" />
         <div className="flex items-center gap-2 rounded-2xl rounded-tl-sm bg-white px-3 py-2 shadow-[0_1px_2px_rgba(15,15,35,0.04),0_8px_16px_-8px_rgba(15,15,35,0.12)] ring-1 ring-black/[0.04]">
-          <div className="h-6 w-6 shrink-0 rounded-lg bg-gradient-to-br from-violet-100 to-indigo-50" />
+          <div className="h-6 w-6 shrink-0 rounded-lg bg-gradient-to-br from-zinc-200 to-zinc-200" />
           <div className="h-2 w-12 rounded-full bg-gray-200" />
         </div>
       </div>
@@ -190,7 +190,7 @@ const ChatMockup = () => (
     {/* composer */}
     <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2 rounded-full bg-white px-3.5 py-2.5 shadow-[0_1px_2px_rgba(15,15,35,0.04),0_10px_24px_-10px_rgba(15,15,35,0.14)] ring-1 ring-black/[0.06]">
       <div className="h-2 flex-1 rounded-full bg-gray-100" />
-      <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 shadow-[0_4px_10px_-2px_rgba(99,102,241,0.5)]">
+      <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-zinc-700 to-zinc-700 shadow-[0_4px_10px_-2px_rgba(255, 255, 255,0.5)]">
         <svg viewBox="0 0 24 24" className="h-3 w-3 fill-white">
           <path d="M2 21l21-9L2 3v7l15 2-15 2z" />
         </svg>
@@ -200,15 +200,15 @@ const ChatMockup = () => (
 );
 
 const PHONE_ROWS = [
-  { grad: "from-indigo-400 to-indigo-500", unread: true, time: "9:41" },
-  { grad: "from-violet-400 to-violet-500", unread: false, time: "9:24" },
+  { grad: "from-zinc-300 to-zinc-700", unread: true, time: "9:41" },
+  { grad: "from-zinc-300 to-zinc-700", unread: false, time: "9:24" },
   { grad: "from-amber-400 to-amber-500", unread: true, time: "Mon" },
   { grad: "from-emerald-400 to-emerald-500", unread: false, time: "Sun" },
 ];
 
 const PhoneMockup = () => (
   <div className="relative flex h-full w-full items-center justify-center">
-    <div className="pointer-events-none absolute h-64 w-64 rounded-full bg-gradient-to-br from-indigo-200/40 to-violet-200/20 blur-3xl" />
+    <div className="pointer-events-none absolute h-64 w-64 rounded-full bg-gradient-to-br from-white/40 to-white/20 blur-3xl" />
 
     <div className="relative w-[196px]">
       <div className="rounded-[42px] bg-gradient-to-b from-gray-800 to-gray-900 p-[6px] shadow-[0_30px_60px_-20px_rgba(15,15,35,0.45)]">
@@ -241,7 +241,7 @@ const PhoneMockup = () => (
                 <div className="flex shrink-0 flex-col items-end gap-1.5">
                   <span className="text-[7px] text-gray-300">{row.time}</span>
                   {row.unread && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-zinc-700 to-zinc-700" />
                   )}
                 </div>
               </div>
@@ -252,7 +252,7 @@ const PhoneMockup = () => (
             {[0, 1, 2, 3].map((i) => (
               <span
                 key={i}
-                className={`h-1.5 w-5 rounded-full ${i === 0 ? "bg-gradient-to-r from-indigo-600 to-violet-600" : "bg-gray-200"
+                className={`h-1.5 w-5 rounded-full ${i === 0 ? "bg-gradient-to-r from-zinc-700 to-zinc-700" : "bg-gray-200"
                   }`}
               />
             ))}
@@ -308,8 +308,8 @@ const CollaborationSection = () => {
   return (
     <section className="relative overflow-hidden bg-white">
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[8%] top-[52%] h-[420px] w-[420px] rounded-full bg-indigo-500/10 blur-3xl" />
-        <div className="absolute right-[10%] top-[38%] h-[380px] w-[380px] rounded-full bg-violet-500/10 blur-3xl" />
+        <div className="absolute left-[8%] top-[52%] h-[420px] w-[420px] rounded-full bg-white/10 blur-3xl" />
+        <div className="absolute right-[10%] top-[38%] h-[380px] w-[380px] rounded-full bg-white/10 blur-3xl" />
         <div className="absolute bottom-0 left-1/2 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-amber-500/10 blur-3xl" />
       </div>
 

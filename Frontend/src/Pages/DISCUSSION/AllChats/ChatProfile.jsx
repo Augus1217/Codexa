@@ -6,6 +6,7 @@ import {
     University,
     BarChart3
 } from "lucide-react";
+import { WritingBenchContent, ExpandableMistBlock } from "../../../components/WritingBench";
 
 const ChatProfile = ({ selectedChatUser, setSelectedChatUser }) => {
     return (
@@ -102,13 +103,18 @@ const ChatProfile = ({ selectedChatUser, setSelectedChatUser }) => {
                 </div>
                 {/* About */}
                 {selectedChatUser?.info?._id && (
-                    <div className="my-2 bg-base-100 border border-base-300  py-2 px-3 rounded-2xl m-1">
-                        <h3 className="text-lg font-semibold mb-1 text-theme-text-primary">
+                    <div className="my-2 bg-[#15161a] py-3 px-4 rounded-2xl m-1 w-[calc(100%-0.5rem)]">
+                        <h3 className="text-sm font-semibold mb-1.5 text-theme-text-primary">
                             About
                         </h3>
-                        <p className="text-info text-sm leading-relaxed">
-                            {selectedChatUser?.info?.about}
-                        </p>
+                        <ExpandableMistBlock collapsedHeight={120} mistColor="#15161a">
+                            <WritingBenchContent
+                                value={selectedChatUser?.info?.about}
+                                fallbackMode="markdown"
+                                className="wb-inline-compact"
+                                emptyText="No about info added yet."
+                            />
+                        </ExpandableMistBlock>
                     </div>
                 )}
                 {selectedChatUser?.info?._id && (

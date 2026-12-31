@@ -76,7 +76,7 @@ const AttachmentMenu = ({ isOpen, onClose, onSelectType }) => {
                     onClick={() => onSelectType('all')}
                     className="flex items-center gap-3 px-4 py-3 hover:bg-theme-border-primary/5 transition-colors text-left"
                 >
-                    <div className="bg-purple-500/20 p-2 rounded-xl text-purple-400">
+                    <div className="bg-white/20 p-2 rounded-xl text-zinc-300">
                         <Paperclip size={20} />
                     </div>
                     <div>

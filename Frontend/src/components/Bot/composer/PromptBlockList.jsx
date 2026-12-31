@@ -29,7 +29,7 @@ const PromptBlockList = ({ blocks, onRemove }) => {
                         <div className="flex items-center justify-between px-3 py-2 bg-white/[0.03] border-b border-white/[0.05]">
                             <div className="flex items-center gap-2 overflow-hidden pr-2">
                                 {block.type === "code" ? (
-                                    <Code2 className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                                    <Code2 className="w-3.5 h-3.5 text-zinc-300 shrink-0" />
                                 ) : (
                                     <AlignLeft className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                                 )}

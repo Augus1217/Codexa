@@ -27,7 +27,7 @@ export default function TerminalBlock({ rawCode }) {
                         <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]/90 inline-block shadow-sm" />
                     </div>
                     <div className="flex items-center gap-1.5 text-theme-text-muted font-sans text-xs font-semibold">
-                        <Terminal className="w-3.5 h-3.5 text-purple-400" />
+                        <Terminal className="w-3.5 h-3.5 text-zinc-300" />
                         <span>Terminal</span>
                     </div>
                 </div>
@@ -52,7 +52,7 @@ export default function TerminalBlock({ rawCode }) {
             </div>
 
             {/* Terminal Body */}
-            <div className="p-4 overflow-x-auto text-zinc-200 leading-relaxed font-mono selection:bg-purple-500/30">
+            <div className="p-4 overflow-x-auto text-zinc-200 leading-relaxed font-mono selection:bg-white/30">
                 {cleanCommands.split("\n").map((line, idx) => {
                     const isComment = line.trim().startsWith("#");
                     const hasPrompt = line.trim().startsWith("$") || line.trim().startsWith(">");
@@ -62,7 +62,7 @@ export default function TerminalBlock({ rawCode }) {
                                 <span className="text-theme-text-disabled italic">{line}</span>
                             ) : (
                                 <>
-                                    <span className="text-purple-400/80 select-none font-bold">
+                                    <span className="text-zinc-300/80 select-none font-bold">
                                         {hasPrompt ? "" : "$"}
                                     </span>
                                     <span className="text-emerald-300/90 font-medium">{line}</span>
