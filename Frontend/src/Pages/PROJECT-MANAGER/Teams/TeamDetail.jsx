@@ -13,8 +13,8 @@ import TeamAnalytics from './TeamAnalytics';
 import TeamOnboardingPanel from './TeamOnboardingPanel';
 import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
-import { getVanityProjectUrl } from '../../../utils/vanityUrls';
-import { MessageCircle, ChevronDown, MoreVertical, Pencil, Trash2, X, Users } from 'lucide-react';
+import { getVanityProjectUrl, getVanityTeamUrl } from '../../../utils/vanityUrls';
+import { MessageCircle, ChevronDown, MoreVertical, Pencil, Trash2, X, Users, SlidersHorizontal, Check } from 'lucide-react';
 import { WritingBenchContent, ExpandableMistBlock } from '../../../components/WritingBench';
 import GlowTabBar from '@/components/ui/GlowTabBar';
 
@@ -27,16 +27,16 @@ const TeamDetail = ({ teamId, onBack }) => {
     const [loading, setLoading] = useState(!cachedDetail?.isFetched);
     const [error, setError] = useState(null);
     const location = useLocation();
-    const [activeTab, setActiveTab] = useState(location.state?.initialTab || 'analytics');
+    const [activeTab, setActiveTab] = useState(location.state?.initialTab || 'projects');
     const cachedProjects = useSelector(store => store.projects?.teamProjects?.[teamId]?.projects);
     const [analyticsProjects, setAnalyticsProjects] = useState(cachedProjects || []);
     const [analyticsProjectId, setAnalyticsProjectId] = useState('all');
     const [analyticsTimeRange, setAnalyticsTimeRange] = useState('30');
-    const [projectMenuOpen, setProjectMenuOpen] = useState(false);
+    const [analyticsFilterOpen, setAnalyticsFilterOpen] = useState(false);
     const [uploadingLogo, setUploadingLogo] = useState(false);
     const [logoMenuOpen, setLogoMenuOpen] = useState(false);
     const [logoPreviewOpen, setLogoPreviewOpen] = useState(false);
-    const projectMenuRef = useRef(null);
+    const analyticsFilterRef = useRef(null);
     const logoMenuRef = useRef(null);
     const logoInputRef = useRef(null);
 
@@ -92,8 +92,8 @@ const TeamDetail = ({ teamId, onBack }) => {
 
     useEffect(() => {
         const handleClickOutside = (event) => {
-            if (projectMenuRef.current && !projectMenuRef.current.contains(event.target)) {
-                setProjectMenuOpen(false);
+            if (analyticsFilterRef.current && !analyticsFilterRef.current.contains(event.target)) {
+                setAnalyticsFilterOpen(false);
             }
             if (logoMenuRef.current && !logoMenuRef.current.contains(event.target)) {
                 setLogoMenuOpen(false);
@@ -101,6 +101,7 @@ const TeamDetail = ({ teamId, onBack }) => {
         };
         const handleEsc = (event) => {
             if (event.key === 'Escape') {
+                setAnalyticsFilterOpen(false);
                 setLogoPreviewOpen(false);
                 setLogoMenuOpen(false);
             }
@@ -229,72 +230,149 @@ const TeamDetail = ({ teamId, onBack }) => {
                 </div>
 
                 <div className="flex flex-wrap gap-3 items-center">
-                    {activeTab === 'analytics' && (
-                        <>
-                            {analyticsProjects.length > 0 && (
-                                <div className="relative" ref={projectMenuRef}>
-                                    <button
-                                        type="button"
-                                        onClick={() => setProjectMenuOpen(prev => !prev)}
-                                        className="bg-[#15161a] hover:bg-[#1d1f25] text-zinc-100 text-xs font-bold px-4 py-2 rounded-xl flex items-center justify-between gap-2.5 min-w-[155px] transition-colors cursor-pointer"
-                                    >
-                                        <span className="truncate">
-                                            {analyticsProjectId === 'all'
-                                                ? 'All Projects'
-                                                : (analyticsProjects.find(p => String(p._id) === String(analyticsProjectId))?.title || 'All Projects')}
-                                        </span>
-                                        <ChevronDown size={14} className={`text-zinc-400 transition-transform ${projectMenuOpen ? 'rotate-180' : ''}`} />
-                                    </button>
+                    {activeTab === 'analytics' && (() => {
+                        const timeOptions = [
+                            { label: 'Last 7 Days', short: '7 Days', value: '7' },
+                            { label: 'Last 30 Days', short: '30 Days', value: '30' },
+                            { label: 'All Time', short: 'All Time', value: 'all' }
+                        ];
+                        const selectedProject = analyticsProjects.find(p => String(p._id) === String(analyticsProjectId));
+                        const selectedTime = timeOptions.find(t => t.value === analyticsTimeRange) || timeOptions[1];
+                        const summaryText = analyticsProjectId === 'all' && analyticsTimeRange === 'all'
+                            ? 'Filters'
+                            : analyticsProjectId === 'all'
+                                ? selectedTime.short
+                                : analyticsTimeRange === 'all'
+                                    ? (selectedProject?.title || 'Project')
+                                    : `${selectedProject?.title || 'Project'} · ${selectedTime.short}`;
+                        const activeCount = (analyticsProjectId !== 'all' ? 1 : 0) + (analyticsTimeRange !== 'all' ? 1 : 0);
+                        const canReset = analyticsProjectId !== 'all' || analyticsTimeRange !== '30';
 
-                                    {projectMenuOpen && (
-                                        <div className="absolute right-0 top-full mt-2 w-52 bg-[#1d1f25] rounded-xl shadow-2xl z-50 overflow-hidden py-1">
-                                            <div className="max-h-[240px] overflow-y-auto scrollbar-none">
-                                                {[
-                                                    { value: 'all', label: 'All Projects' },
-                                                    ...analyticsProjects.map(p => ({ value: p._id, label: p.title }))
-                                                ].map(opt => (
+                        return (
+                            <div className="relative" ref={analyticsFilterRef}>
+                                <button
+                                    type="button"
+                                    onClick={() => setAnalyticsFilterOpen(prev => !prev)}
+                                    aria-haspopup="menu"
+                                    aria-expanded={analyticsFilterOpen}
+                                    className="h-11 px-4 rounded-2xl bg-[#15161a] hover:bg-[#1c1e24] text-sm font-semibold text-zinc-200 hover:text-white inline-flex items-center justify-between gap-2.5 transition-colors cursor-pointer max-w-[260px] sm:max-w-[300px]"
+                                >
+                                    <span className="inline-flex items-center gap-2 min-w-0">
+                                        <SlidersHorizontal size={15} className="shrink-0 text-zinc-400" />
+                                        <span className="truncate">{summaryText}</span>
+                                    </span>
+                                    <span className="inline-flex items-center gap-1.5 shrink-0">
+                                        {activeCount > 0 && (
+                                            <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-white text-black text-[10px] font-bold inline-flex items-center justify-center leading-none">
+                                                {activeCount}
+                                            </span>
+                                        )}
+                                        <ChevronDown
+                                            size={15}
+                                            className={`text-zinc-400 transition-transform duration-200 ${analyticsFilterOpen ? 'rotate-180' : ''}`}
+                                        />
+                                    </span>
+                                </button>
+
+                                <AnimatePresence>
+                                    {analyticsFilterOpen && (
+                                        <motion.div
+                                            role="menu"
+                                            aria-label="Analytics filters"
+                                            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                                            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                                            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                                            className={`absolute right-0 top-full mt-2 z-50 ${analyticsProjects.length > 0 ? 'w-[min(460px,calc(100vw-2rem))] sm:max-w-[calc(100vw-7.5rem)]' : 'w-[min(280px,calc(100vw-2rem))]'} rounded-2xl bg-[#15161a] shadow-[0_20px_56px_rgba(0,0,0,0.78)] p-2.5 overflow-hidden`}
+                                        >
+                                            <div className="flex items-center justify-between px-2 py-1.5 mb-1.5">
+                                                <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                                                    Filter Analytics
+                                                </span>
+                                                {canReset && (
                                                     <button
                                                         type="button"
-                                                        key={opt.value}
                                                         onClick={() => {
-                                                            setAnalyticsProjectId(opt.value);
-                                                            setProjectMenuOpen(false);
+                                                            setAnalyticsProjectId('all');
+                                                            setAnalyticsTimeRange('30');
                                                         }}
-                                                        className={`w-full text-left px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${String(analyticsProjectId) === String(opt.value)
-                                                            ? 'bg-white/[0.08] text-white'
-                                                            : 'text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100'
-                                                            }`}
+                                                        className="text-[11px] font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer"
                                                     >
-                                                        {opt.label}
+                                                        Reset
                                                     </button>
-                                                ))}
+                                                )}
                                             </div>
-                                        </div>
-                                    )}
-                                </div>
-                            )}
 
-                            <div className="bg-[#15161a] rounded-xl p-1 flex items-center gap-1">
-                                {[
-                                    { label: 'Last 7 Days', value: '7' },
-                                    { label: 'Last 30 Days', value: '30' },
-                                    { label: 'All Time', value: 'all' }
-                                ].map(tab => (
-                                    <button
-                                        type="button"
-                                        key={tab.value}
-                                        onClick={() => setAnalyticsTimeRange(tab.value)}
-                                        className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${analyticsTimeRange === tab.value
-                                            ? 'bg-white text-black shadow-sm'
-                                            : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
-                                            }`}
-                                    >
-                                        {tab.label}
-                                    </button>
-                                ))}
+                                            <div className={`max-h-[70vh] overflow-y-auto scrollbar-none custom-scrollbar grid grid-cols-1 gap-2 ${analyticsProjects.length > 0 ? 'sm:grid-cols-2' : ''}`}>
+                                                {/* Time Range Section */}
+                                                <div className="min-w-0 rounded-xl bg-white/[0.025] p-1.5">
+                                                    <div className="px-2.5 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+                                                        Time Range
+                                                    </div>
+                                                    <div className="space-y-0.5 max-h-[260px] overflow-y-auto scrollbar-none custom-scrollbar">
+                                                        {timeOptions.map(tab => {
+                                                            const selected = analyticsTimeRange === tab.value;
+                                                            return (
+                                                                <button
+                                                                    type="button"
+                                                                    role="menuitemradio"
+                                                                    aria-checked={selected}
+                                                                    key={`time-${tab.value}`}
+                                                                    onClick={() => setAnalyticsTimeRange(tab.value)}
+                                                                    className={`w-full text-left px-3 py-2 rounded-lg text-[13px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                                                        selected
+                                                                            ? 'bg-white/[0.1] text-white font-semibold'
+                                                                            : 'text-zinc-300 hover:text-white hover:bg-white/[0.05] font-medium'
+                                                                    }`}
+                                                                >
+                                                                    <span className="truncate">{tab.label}</span>
+                                                                    {selected && <Check size={14} className="shrink-0 text-white" />}
+                                                                </button>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                </div>
+
+                                                {/* Project Section */}
+                                                {analyticsProjects.length > 0 && (
+                                                    <div className="min-w-0 rounded-xl bg-white/[0.025] p-1.5">
+                                                        <div className="px-2.5 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+                                                            Project
+                                                        </div>
+                                                        <div className="space-y-0.5 max-h-[260px] overflow-y-auto scrollbar-none custom-scrollbar">
+                                                            {[
+                                                                { value: 'all', label: 'All Projects' },
+                                                                ...analyticsProjects.map(p => ({ value: p._id, label: p.title }))
+                                                            ].map(opt => {
+                                                                const selected = String(analyticsProjectId) === String(opt.value);
+                                                                return (
+                                                                    <button
+                                                                        type="button"
+                                                                        role="menuitemradio"
+                                                                        aria-checked={selected}
+                                                                        key={`project-${opt.value}`}
+                                                                        onClick={() => setAnalyticsProjectId(opt.value)}
+                                                                        className={`w-full text-left px-3 py-2 rounded-lg text-[13px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                                                            selected
+                                                                                ? 'bg-white/[0.1] text-white font-semibold'
+                                                                                : 'text-zinc-300 hover:text-white hover:bg-white/[0.05] font-medium'
+                                                                        }`}
+                                                                    >
+                                                                        <span className="truncate">{opt.label}</span>
+                                                                        {selected && <Check size={14} className="shrink-0 text-white" />}
+                                                                    </button>
+                                                                );
+                                                            })}
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
                             </div>
-                        </>
-                    )}
+                        );
+                    })()}
 
                     {activeTab === 'settings' ? (
                         <div className="flex items-start gap-2.5 shrink-0">
@@ -414,7 +492,13 @@ const TeamDetail = ({ teamId, onBack }) => {
                         teamId={teamId} 
                         onProjectSelect={(project) => {
                             const enrichedProject = { ...project, teamName: team.name };
-                            navigate(getVanityProjectUrl(enrichedProject));
+                            navigate(getVanityProjectUrl(enrichedProject), {
+                                state: {
+                                    returnTo: getVanityTeamUrl(team),
+                                    returnTab: 'projects',
+                                    returnLabel: `Back to ${team.name} Projects`,
+                                },
+                            });
                         }} 
                     />
                 )}

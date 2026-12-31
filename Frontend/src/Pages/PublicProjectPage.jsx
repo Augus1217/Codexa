@@ -8,6 +8,7 @@ import PublicProjectDashboard from './PublicProjectDashboard';
 import PublicIssueListView from './PublicIssueListView';
 import DynamicBanner from '../components/DynamicBanner';
 import { WritingBenchContent, ExpandableMistBlock, writingToPlainText } from '../components/WritingBench';
+import { CodexaWordmark } from '../components/CodexaBrand';
 
 const PublicProjectPage = () => {
     const { slug } = useParams();
@@ -133,9 +134,11 @@ const PublicProjectPage = () => {
                             <ChevronLeft className="w-4 h-4" />
                             <span className="font-semibold hidden sm:inline">Back</span>
                         </button>
-                        <a href="https://codexa.in" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 relative z-30 text-2xl font-extrabold cursor-pointer group">
-                            <img className="h-9 w-9 md:h-10 md:w-10 object-contain text-theme-text-primary" src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1779801993/Untitled_design_3_-Photoroom_hkidic.webp" alt="Codexa Logo" />
-                            <span className="text-xl font-black tracking-tighter text-theme-text-primary hidden sm:block">Codexa</span>
+                        <a href="https://codexa.in" target="_blank" rel="noopener noreferrer" aria-label="Codexa" className="flex items-center relative z-30 text-theme-text-primary cursor-pointer group">
+                            <CodexaWordmark
+                                markClassName="h-[21px] sm:h-[23px]"
+                                textClassName="text-[24px] sm:text-[26px]"
+                            />
                         </a>
                     </div>
                     <div className="flex items-center gap-4">

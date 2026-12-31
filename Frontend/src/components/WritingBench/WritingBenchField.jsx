@@ -21,7 +21,7 @@ const SIZE_CLASSES = {
 };
 
 /**
- * CodeSarthi WritingBench editor shell with a smooth borderless dark-graphite UI,
+ * Codexa WritingBench editor shell with a smooth borderless dark-graphite UI,
  * integrated Write / Preview segmented control, slash-command hint, and live character counter.
  */
 export function WritingBenchField({
@@ -65,6 +65,7 @@ export function WritingBenchField({
     const hasContent = hasEffectiveWritingValue(safeValue, content);
     const ratio = maxLength > 0 ? Math.min(1, stats.chars / maxLength) : 0;
     const nearLimit = ratio >= 0.9;
+    const atLimit = maxLength > 0 && stats.chars >= maxLength;
 
     return (
         <div className={`wb-field ${className}`}>
@@ -113,9 +114,11 @@ export function WritingBenchField({
                 {showCounter && (
                     <span
                         className={`font-mono text-[10px] font-semibold shrink-0 px-2 py-0.5 rounded-md ${
-                            nearLimit
-                                ? "bg-amber-500/15 text-amber-300"
-                                : "bg-white/[0.05] text-zinc-400"
+                            atLimit
+                                ? "bg-red-500/15 text-red-300"
+                                : nearLimit
+                                  ? "bg-amber-500/15 text-amber-300"
+                                  : "bg-white/[0.05] text-zinc-400"
                         }`}
                     >
                         {stats.words}w · {stats.chars}

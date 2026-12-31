@@ -1,5 +1,5 @@
 /* =====================================================================
-   CodeSarthi WritingBench — Smooth Borderless Monochrome B&W Design
+   Codexa WritingBench — Smooth Borderless Monochrome B&W Design
    ===================================================================== */
 
 .wb-field {
@@ -159,6 +159,146 @@
 
 .writing-bench-copy.wb-inline-compact :is(p, ul, ol) {
     margin-block: 0.12em;
+}
+
+/* Compact formatted preview inside Team & Project cards */
+.writing-bench-copy.wb-card-preview {
+    color: #a1a1aa;
+    font-size: 0.8125rem;
+    line-height: 1.48;
+}
+
+.writing-bench-copy.wb-card-preview :is(h1, h2, h3) {
+    font-size: 0.94em;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #f4f4f5;
+    margin-block: 0.16em 0.08em;
+}
+
+.writing-bench-copy.wb-card-preview :is(p, ul, ol) {
+    margin-block: 0.14em;
+}
+
+.writing-bench-copy.wb-card-preview :is(ul, ol) {
+    padding-inline-start: 1.25em;
+}
+
+.writing-bench-copy.wb-card-preview strong {
+    color: #f4f4f5;
+}
+
+.writing-bench-copy.wb-card-preview blockquote {
+    margin-block: 0.2em;
+    padding: 0.12em 0.6em;
+    font-size: 0.96em;
+}
+
+.writing-bench-copy.wb-card-preview [data-callout] {
+    margin-block: 0.2em;
+    padding-block: 0.28rem;
+    padding-inline: 1.75rem 0.6rem;
+    border-radius: 0.55rem;
+}
+
+.writing-bench-copy.wb-card-preview [data-callout]::before {
+    inset-block-start: 0.42rem;
+    inset-inline-start: 0.55rem;
+    width: 0.78rem;
+    height: 0.78rem;
+}
+
+.writing-bench-copy.wb-card-preview [data-disclosure] {
+    margin-block: 0.2em;
+    padding: 0.28rem 0.55rem;
+    border-radius: 0.55rem;
+}
+
+.writing-bench-copy.wb-card-preview [data-check-item] {
+    gap: 0.42em;
+    margin-block: 0.12em;
+}
+
+.writing-bench-copy.wb-card-preview [data-check-item] > input {
+    margin-top: 0.22em;
+    width: 0.8rem;
+    height: 0.8rem;
+}
+
+.writing-bench-copy.wb-card-preview :not(pre) > code {
+    font-size: 0.84em;
+    padding: 0.05em 0.3em;
+}
+
+.writing-bench-copy.wb-card-preview hr {
+    margin-block: 0.35em;
+}
+
+/* Force crisp dark text on light live-preview cards even in dark theme */
+.writing-bench-copy.wb-card-preview-light {
+    color: #4b5563;
+}
+
+.writing-bench-copy.wb-card-preview-light :is(h1, h2, h3, strong, summary, .writing-disclosure-trigger) {
+    color: #111827;
+}
+
+.writing-bench-copy.wb-card-preview-light li::marker {
+    color: #6b7280;
+}
+
+.writing-bench-copy.wb-card-preview-light blockquote {
+    background: rgba(0, 0, 0, 0.045);
+    border-inline-start-color: #111827;
+    color: #374151;
+}
+
+.writing-bench-copy.wb-card-preview-light [data-callout] {
+    --callout-icon: #111827;
+    background: rgba(0, 0, 0, 0.05);
+    color: #111827;
+}
+
+.writing-bench-copy.wb-card-preview-light [data-disclosure] {
+    background: rgba(0, 0, 0, 0.05);
+    color: #1f2937;
+}
+
+.writing-bench-copy.wb-card-preview-light [data-check-item] > input {
+    accent-color: #111827;
+}
+
+.writing-bench-copy.wb-card-preview-light [data-check-item][data-checked="true"] > div,
+.writing-bench-copy.wb-card-preview-light [data-check-item]:has(> input:checked) > div {
+    color: #9ca3af;
+}
+
+.writing-bench-copy.wb-card-preview-light :not(pre) > code,
+.writing-bench-copy.wb-card-preview-light [data-date-stamp] {
+    background: rgba(0, 0, 0, 0.07);
+    color: #111827;
+}
+
+.writing-bench-copy.wb-card-preview-light hr {
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.16), transparent);
+}
+
+.writing-bench-copy.wb-card-preview-light th {
+    background: rgba(0, 0, 0, 0.06);
+    color: #111827;
+}
+
+.writing-bench-copy.wb-card-preview-light td {
+    background: rgba(255, 255, 255, 0.65);
+    color: #374151;
+}
+
+.writing-bench-copy.wb-card-preview-light :is(.writing-table-viewport, .writing-table-preview) {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.writing-bench-copy.wb-card-preview-light :is(td, th) {
+    border-color: rgba(0, 0, 0, 0.08);
 }
 
 .writing-bench-copy .tiptap {

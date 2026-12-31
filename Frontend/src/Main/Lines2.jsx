@@ -213,19 +213,21 @@ export default function Lines() {
                     <img className='mb-3 sm:mr-5 w-15 h-15' src="https://neon.com/_next/static/media/auth.0rhscsge1_ukb.svg?dpl=dpl_2krqjZKb71veXn3xx7f5ScK8b3Aj" alt="" />
                     <h2
                         className="
-                    font-poppins
-                    font-semibold
+                    font-display
+                    font-bold
                     text-2xl
                     sm:text-3xl
                     lg:text-5xl
-                    leading-tight
+                    leading-[1.06]
+                    tracking-[-0.035em]
                     text-white
-mt-10
-
-                  
+                    mt-10
                 "
                     >
-                        Loved by thousands of people
+                        Loved by thousands of{" "}
+                        <span className="font-editorial italic font-normal tracking-[-0.01em] text-zinc-300">
+                            people.
+                        </span>
                     </h2>
 
                     <p className='text-md mt-3 text-gray-300 text-left w-full '  >Here's what some of our users have to say about Codexa</p>
@@ -237,7 +239,7 @@ mt-10
 
                     {/* Right */}
                     <div className="pointer-events-none absolute right-0 top-0 h-full w-[200px] sm:w-[300px] bg-gradient-to-l from-black to-transparent z-30" />
-                    <section className="py-20 w-full overflow-hidden font-poppins flex flex-col gap-5">
+                    <section className="py-20 w-full overflow-hidden font-display flex flex-col gap-5">
 
 
                         <ParallaxText baseVelocity={-1} isHovered={isHovered}>

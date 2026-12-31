@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext, useRef } from 'react';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import { SocketContext } from '../../../socket/SocketContext';
@@ -7,22 +7,21 @@ import IssueDetailPanel from './IssueDetailPanel';
 import AssignmentBadge from './AssignmentBadge';
 import AssignIssueDropdown from './AssignIssueDropdown';
 import { useSelector, useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import AlertModal from '../AlertModal';
 import { getVanityIssueUrl, getVanityProjectUrl } from '../../../utils/vanityUrls';
 import { setProjectIssues, updateIssueInProject, addIssueToProject } from '../../../utils/projectSlice';
-import { AlertTriangle } from 'lucide-react';
-import CustomSelect from '@/components/ui/CustomSelect';
+import { AlertTriangle, Plus } from 'lucide-react';
 import AdvancedFilter from '@/components/ui/AdvancedFilter';
 
 
 const pastelCards = [
-    { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
-    { topBg: 'bg-[#E0F8EC]', text: 'text-[#111f18]', tagBorder: 'border-[#111f18]/20', tagText: 'text-[#111f18]' }, // Soft Green
-    { topBg: 'bg-[#F0F0F2]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
-    { topBg: 'bg-[#E0F2FD]', text: 'text-[#11181f]', tagBorder: 'border-[#11181f]/20', tagText: 'text-[#11181f]' }, // Soft Blue
-    { topBg: 'bg-[#FDE0EA]', text: 'text-[#1f1116]', tagBorder: 'border-[#1f1116]/20', tagText: 'text-[#1f1116]' }, // Soft Pink
-    { topBg: 'bg-[#F0F2F5]', text: 'text-[#1a1a1a]', tagBorder: 'border-[#1a1a1a]/20', tagText: 'text-[#1a1a1a]' }  // Soft Gray
+    { topBg: 'bg-[#211e1d]', text: 'text-zinc-100', tagBg: 'bg-white/[0.06]', tagText: 'text-zinc-300' }, // Subtle Warm Charcoal
+    { topBg: 'bg-[#1a221f]', text: 'text-zinc-100', tagBg: 'bg-emerald-400/10', tagText: 'text-emerald-200/90' }, // Subtle Sage Charcoal
+    { topBg: 'bg-[#1c1d22]', text: 'text-zinc-100', tagBg: 'bg-white/[0.08]', tagText: 'text-zinc-200' }, // Subtle Charcoal
+    { topBg: 'bg-[#1a2026]', text: 'text-zinc-100', tagBg: 'bg-sky-400/10', tagText: 'text-sky-200/90' }, // Subtle Slate Blue
+    { topBg: 'bg-[#231c20]', text: 'text-zinc-100', tagBg: 'bg-rose-400/10', tagText: 'text-rose-200/90' }, // Subtle Rose Charcoal
+    { topBg: 'bg-[#1d1f25]', text: 'text-zinc-100', tagBg: 'bg-white/[0.06]', tagText: 'text-zinc-300' }  // Neutral Graphite
 ];
 
 const getColorTheme = (str) => {
@@ -90,6 +89,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
     const user = useSelector(store => store.user);
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const location = useLocation();
     
     const cachedIssues = useSelector(store => store.projects?.issuesByProject?.[projectId]);
     const [issues, setIssues] = useState(cachedIssues?.issues || []);
@@ -98,6 +98,73 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
     const [selectedIssueId, setSelectedIssueId] = useState(initialIssueId || null);
     const [alertData, setAlertData] = useState(null);
     const { socket } = useContext(SocketContext);
+    const createButtonRef = useRef(null);
+
+    // Trigger the + Issue button on N+I (simultaneous chord or quick N → I sequence)
+    useEffect(() => {
+        if (selectedIssueId || createModalOpen) return;
+
+        const pressedKeys = new Set();
+        let nPressedAt = 0;
+        const SEQUENCE_WINDOW_MS = 800;
+
+        const isEditableTarget = (target) => {
+            if (!(target instanceof Element)) return false;
+            const tag = target.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+            if (target.isContentEditable) return true;
+            return Boolean(target.closest('[contenteditable="true"], .ProseMirror'));
+        };
+
+        const clearKeys = () => {
+            pressedKeys.clear();
+            nPressedAt = 0;
+        };
+
+        const handleKeyDown = (e) => {
+            if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+            if (isEditableTarget(e.target)) return;
+
+            const key = e.key?.toLowerCase();
+            if (key !== 'n' && key !== 'i') return;
+
+            const now = Date.now();
+            pressedKeys.add(key);
+
+            if (key === 'n') {
+                if (pressedKeys.has('i')) {
+                    e.preventDefault();
+                    clearKeys();
+                    createButtonRef.current?.click();
+                } else {
+                    nPressedAt = now;
+                }
+                return;
+            }
+
+            if (key === 'i' && (pressedKeys.has('n') || now - nPressedAt <= SEQUENCE_WINDOW_MS)) {
+                e.preventDefault();
+                clearKeys();
+                createButtonRef.current?.click();
+            }
+        };
+
+        const handleKeyUp = (e) => {
+            const key = e.key?.toLowerCase();
+            if (key === 'n' || key === 'i') {
+                pressedKeys.delete(key);
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        window.addEventListener('keyup', handleKeyUp);
+        window.addEventListener('blur', clearKeys);
+        return () => {
+            window.removeEventListener('keydown', handleKeyDown);
+            window.removeEventListener('keyup', handleKeyUp);
+            window.removeEventListener('blur', clearKeys);
+        };
+    }, [selectedIssueId, createModalOpen]);
 
     useEffect(() => {
         if (!socket) return;
@@ -234,7 +301,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                 myRole={myRole}
                 onBack={() => {
                     setSelectedIssueId(null);
-                    navigate(`${getVanityProjectUrl({ _id: projectId, title: projectTitle, teamName: teamName })}/issues`, { replace: true });
+                    navigate(`${getVanityProjectUrl({ _id: projectId, title: projectTitle, teamName: teamName })}/issues`, { replace: true, state: location.state });
                     fetchIssues();
                 }}
             />
@@ -243,9 +310,10 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
 
     return (
         <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div className="flex flex-row justify-between items-center gap-3">
                 <div className="flex flex-wrap gap-2">
                     <AdvancedFilter
+                        title="Filter Issues"
                         config={[
                             {
                                 id: 'type',
@@ -284,25 +352,42 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                     />
                 </div>
 
+                {/* Solid White + Issue Action Button with N + I Keycap Hint */}
                 <button
+                    ref={createButtonRef}
+                    type="button"
                     onClick={() => setCreateModalOpen(true)}
-                    className="bg-theme-text-primary hover:opacity-90 text-theme-bg-primary font-bold py-2 px-4 rounded-xl transition-all duration-200 shadow-[0_0_15px_rgba(255,255,255,0.1)] text-sm whitespace-nowrap active:scale-95 flex items-center gap-1.5"
+                    className="h-11 px-4 shrink-0 rounded-2xl bg-white hover:bg-zinc-200 active:scale-95 text-black inline-flex items-center justify-center gap-2 sm:gap-2.5 transition-all duration-200 cursor-pointer shadow-[0_6px_20px_rgba(255,255,255,0.12)] focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black whitespace-nowrap"
+                    title="New Issue (N + I)"
+                    aria-label="New Issue (N + I)"
+                    aria-keyshortcuts="n i"
                 >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4" /></svg>
-                    New Issue
+                    <Plus size={18} className="text-black shrink-0" strokeWidth={2.5} />
+                    <span className="text-[14px] font-bold tracking-tight text-black leading-none">
+                        Issue
+                    </span>
+                    <span className="hidden sm:inline-flex items-center gap-1 select-none pl-0.5" aria-hidden="true">
+                        <kbd className="min-w-[20px] h-5 px-1.5 rounded-md bg-black/[0.08] text-black/80 font-mono text-[10px] font-bold inline-flex items-center justify-center leading-none">
+                            N
+                        </kbd>
+                        <span className="text-[10px] font-semibold text-black/45 leading-none">+</span>
+                        <kbd className="min-w-[20px] h-5 px-1.5 rounded-md bg-black/[0.08] text-black/80 font-mono text-[10px] font-bold inline-flex items-center justify-center leading-none">
+                            I
+                        </kbd>
+                    </span>
                 </button>
             </div>
 
             {loading ? (
-                <div className="space-y-3">
-                    {[1, 2, 3].map(i => <div key={i} className="h-16 bg-theme-bg-primary border border-theme-border-primary/10 rounded-xl animate-pulse"></div>)}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {[1, 2, 3].map(i => <div key={i} className="h-56 bg-[#15161a] rounded-[32px] animate-pulse"></div>)}
                 </div>
             ) : issues.length === 0 ? (
-                <div className="text-center py-12 bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl">
-                    <p className="text-theme-text-muted font-medium">No issues found. Create one to get started.</p>
+                <div className="text-center py-12 bg-[#15161a] rounded-2xl">
+                    <p className="text-zinc-400 font-medium">No issues found. Create one to get started.</p>
                 </div>
             ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {issues.map(issue => {
                         const now = new Date();
                         const lastActivity = new Date(issue.updatedAt || issue.createdAt);
@@ -328,82 +413,93 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                 key={issue._id}
                                 onClick={() => {
                                     setSelectedIssueId(issue._id);
-                                    navigate(getVanityIssueUrl({ _id: projectId, title: projectTitle, teamName: teamName }, issue), { replace: true });
+                                    navigate(getVanityIssueUrl({ _id: projectId, title: projectTitle, teamName: teamName }, issue), { replace: true, state: location.state });
                                 }}
-                                className="flex flex-col bg-white rounded-[32px] cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl border border-gray-200 p-2 group"
+                                className="flex flex-col bg-[#15161a] hover:bg-[#1b1c21] rounded-[32px] cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1 shadow-[0_4px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.65)] p-2 group"
                             >
-                                {/* Inner Colored Top Section */}
+                                {/* Inner Subtle Charcoal Top Section */}
                                 <div className={`${theme.topBg} p-6 flex-1 flex flex-col rounded-[24px]`}>
-                                    {/* Date & Bookmark / Alert */}
+                                    {/* Deadline & Alert / Open Arrow */}
                                     <div className="flex justify-between items-start mb-8 relative">
-                                        <div className="bg-theme-text-primary text-theme-bg-primary text-[14px] font-bold px-4 py-2 rounded-full shadow-sm z-10">
+                                        <div className="bg-[#121317]/80 backdrop-blur-sm text-zinc-100 text-[13px] font-bold px-4 py-2 rounded-full z-10">
                                             {issue.deadline ? new Date(issue.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'No deadline'}
                                         </div>
                                         {alertReasons.length > 0 ? (
                                             <div 
-                                                className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-500 shadow-sm shrink-0 relative group z-10"
+                                                className="w-10 h-10 rounded-full bg-red-500/15 flex items-center justify-center text-red-400 shrink-0 relative group/alert z-10"
                                             >
                                                 <AlertTriangle className="w-5 h-5" />
-                                                <div className="absolute right-0 top-12 w-52 bg-theme-bg-primary text-theme-text-primary text-xs rounded-xl p-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-[60] shadow-2xl border border-theme-border-primary/10 pointer-events-none">
+                                                <div className="absolute right-0 top-12 w-52 bg-[#191a20] text-zinc-100 text-xs rounded-xl p-3 opacity-0 invisible group-hover/alert:opacity-100 group-hover/alert:visible transition-all z-[60] shadow-2xl pointer-events-none">
                                                     <div className="font-bold mb-2 text-red-400 uppercase tracking-wider text-[10px]">Action Required</div>
                                                     <ul className="list-disc pl-4 space-y-1">
                                                         {alertReasons.map((reason, idx) => (
-                                                            <li key={idx} className="text-theme-text-secondary leading-snug">{reason}</li>
+                                                            <li key={idx} className="text-zinc-300 leading-snug">{reason}</li>
                                                         ))}
                                                     </ul>
                                                 </div>
                                             </div>
                                         ) : (
-                                            <button className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-black hover:bg-gray-50 transition-colors shadow-sm shrink-0 z-10">
-                                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>
+                                            <button
+                                                type="button"
+                                                className="w-10 h-10 rounded-full bg-[#121317]/80 backdrop-blur-sm flex items-center justify-center text-zinc-200 hover:bg-[#272930] hover:text-white transition-colors shrink-0 z-10"
+                                                aria-label="Open issue"
+                                            >
+                                                <svg className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>
                                             </button>
                                         )}
                                     </div>
 
-                                    {/* Type, Title & Logo */}
+                                    {/* Type, Title & Assignee Avatar */}
                                     <div className="flex justify-between items-start gap-4 mb-8">
                                         <div className="flex-1 min-w-0 pt-1">
-                                            <p className={`${theme.text} text-[15px] font-semibold mb-2 capitalize`}>{issue.type}</p>
-                                            <h3 className={`${theme.text} text-[26px] font-bold leading-[1.2] line-clamp-3 pr-2`}>{issue.title}</h3>
-        {isIdleIssue && <span className="inline-block mt-2 bg-theme-bg-primary text-theme-text-primary border border-black text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wider" title={`Idle for ${diffDays} days`}>Idle ${diffDays}d</span>}
+                                            <p className="text-zinc-400 text-[13px] font-semibold mb-1.5 uppercase tracking-wide">{issue.type}</p>
+                                            <h3 className={`${theme.text} text-[22px] sm:text-[24px] font-bold leading-[1.2] line-clamp-3 pr-2`}>{issue.title}</h3>
+                                            {isIdleIssue && (
+                                                <span
+                                                    className="inline-block mt-2.5 bg-amber-500/15 text-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider"
+                                                    title={`Idle for ${diffDays} days`}
+                                                >
+                                                    Idle {diffDays}d
+                                                </span>
+                                            )}
                                         </div>
-                                        <div className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-white shadow-sm border border-black/5 mt-1 relative">
+                                        <div className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-[#262830] shadow-sm mt-1 relative">
                                             {issue.assignedTo ? (
                                                 issue.assignedTo.photoUrl?.url && issue.assignedTo.photoUrl.url !== "https://geographyandyou.com/images/user-profile.png" ? (
                                                     <img src={issue.assignedTo.photoUrl.url} alt={issue.assignedTo.firstName} className="w-full h-full object-cover" />
                                                 ) : (
-                                                    <span className="text-lg font-bold text-black">{issue.assignedTo.firstName?.charAt(0)}{issue.assignedTo.lastName?.charAt(0)}</span>
+                                                    <span className="text-lg font-bold text-zinc-100">{issue.assignedTo.firstName?.charAt(0)}{issue.assignedTo.lastName?.charAt(0)}</span>
                                                 )
                                             ) : (
-                                                <span className="text-lg text-black/40 font-bold">?</span>
+                                                <span className="text-lg text-zinc-400 font-bold">?</span>
                                             )}
-                                            {issue.assignedTo && <div className="absolute inset-0 bg-theme-bg-primary opacity-10"></div> /* Overlay to match Amazon logo darkness slightly if it was an image */}
+                                            {issue.assignedTo && <div className="absolute inset-0 bg-black/10"></div>}
                                         </div>
                                     </div>
 
                                     {/* Tags */}
                                     <div className="flex flex-wrap gap-2 mt-auto">
-                                        <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide bg-transparent`}>
+                                        <span className={`${theme.tagBg} ${theme.tagText} px-3.5 py-1.5 rounded-full text-[12px] font-medium tracking-wide uppercase`}>
                                             {issue.status.replace('_', ' ')}
                                         </span>
-                                        <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide bg-transparent`}>
+                                        <span className={`${theme.tagBg} ${theme.tagText} px-3.5 py-1.5 rounded-full text-[12px] font-medium tracking-wide uppercase`}>
                                             {issue.priority}
                                         </span>
-                                        <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium bg-transparent`}>
+                                        <span className={`${theme.tagBg} ${theme.tagText} px-3.5 py-1.5 rounded-full text-[12px] font-medium`}>
                                             {getDeadlineSlang(issue.deadline, issue.status).text}
                                         </span>
                                     </div>
                                 </div>
 
                                 {/* Bottom Section */}
-                                <div className="bg-white px-5 py-4 pt-5 pb-5 flex justify-between items-center rounded-b-[24px]">
+                                <div className="bg-transparent px-5 py-4 pt-5 pb-5 flex justify-between items-center gap-3 rounded-b-[24px]">
                                     <div className="flex flex-col min-w-0">
-                                        <span className="text-[#1a1a1a] font-bold text-[22px] mb-1">
+                                        <span className="text-zinc-100 font-bold text-[20px] mb-1">
                                             {issue.estimatedTimeMinutes > 0 ? `${(issue.estimatedTimeMinutes / 60).toFixed(1)}h` : 'No est.'}
                                         </span>
-                                        <div className="flex flex-wrap items-center gap-1.5 text-theme-text-muted text-[14px] font-medium">
+                                        <div className="flex flex-wrap items-center gap-1.5 text-zinc-400 text-[13px] font-medium">
                                             {issue.assignedTo ? (
-                                                <span className="truncate">{issue.assignedTo.firstName} {issue.assignedTo.lastName}</span>
+                                                <span className="truncate max-w-[140px]">{issue.assignedTo.firstName} {issue.assignedTo.lastName}</span>
                                             ) : (
                                                 <span>Unassigned</span>
                                             )}
@@ -411,22 +507,24 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                             {/* Action Buttons within Bottom Left */}
                                             {issue.assignedTo && String(issue.assignedTo._id) === String(user._id) && (
                                                 <button 
+                                                    type="button"
                                                     onClick={(e) => { e.stopPropagation(); handleUnclaim(e, issue._id); }}
-                                                    className="ml-1 text-[11px] font-bold text-red-500 hover:text-red-600 transition-colors bg-red-50 px-2 py-0.5 rounded"
+                                                    className="ml-0.5 text-[11px] font-bold text-red-300 hover:text-red-200 transition-colors bg-red-500/15 hover:bg-red-500/25 px-2.5 py-0.5 rounded-lg cursor-pointer"
                                                 >
                                                     Unclaim
                                                 </button>
                                             )}
                                             {!issue.assignedTo && (
                                                 <button 
+                                                    type="button"
                                                     onClick={(e) => { e.stopPropagation(); handleClaim(e, issue._id); }}
-                                                    className="ml-1 text-[11px] font-bold text-blue-600 hover:text-blue-700 transition-colors bg-blue-50 px-2 py-0.5 rounded"
+                                                    className="ml-0.5 text-[11px] font-bold text-zinc-100 hover:text-white transition-colors bg-white/[0.1] hover:bg-white/[0.18] px-2.5 py-0.5 rounded-lg cursor-pointer"
                                                 >
                                                     Claim
                                                 </button>
                                             )}
                                             {(myRole === 'leader' || myRole === 'admin') && (
-                                                <div className="ml-1" onClick={e => e.stopPropagation()}>
+                                                <div className="ml-0.5" onClick={e => e.stopPropagation()}>
                                                     <AssignIssueDropdown 
                                                         teamId={teamId} 
                                                         issueId={issue._id} 
@@ -434,14 +532,17 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                                         issueAllocatedHours={issue.allocatedTime || (issue.estimatedTimeMinutes ? issue.estimatedTimeMinutes / 60 : 0)}
                                                         currentAssigneeId={issue.assignedTo?._id || issue.assignedTo}
                                                         onAssign={handleAssign}
-                                                        triggerClassName="text-[11px] font-bold text-zinc-700 hover:text-zinc-900 bg-zinc-100 px-2 py-0.5 rounded flex items-center gap-1 transition-colors"
+                                                        triggerClassName="text-[11px] font-bold text-zinc-200 hover:text-white bg-white/[0.08] hover:bg-white/[0.14] px-2.5 py-0.5 rounded-lg flex items-center gap-1 transition-colors cursor-pointer"
                                                     />
                                                 </div>
                                             )}
                                         </div>
                                     </div>
                                     
-                                    <button className="bg-theme-bg-primary text-theme-text-primary font-bold px-7 py-3 rounded-full text-[15px] hover:bg-theme-bg-primary transition-colors shrink-0">
+                                    <button
+                                        type="button"
+                                        className="bg-white hover:bg-zinc-200 text-black font-bold px-6 py-2.5 rounded-full text-[14px] transition-colors shrink-0 cursor-pointer"
+                                    >
                                         Details
                                     </button>
                                 </div>

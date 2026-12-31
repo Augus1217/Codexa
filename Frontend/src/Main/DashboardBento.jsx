@@ -9,7 +9,7 @@ import {
 
 const DashboardBento = () => {
   return (
-    <section className="w-full bg-black text-white py-24 px-4 md:px-8 font-poppins relative overflow-hidden">
+    <section className="w-full bg-black text-white py-24 px-4 md:px-8 font-display relative overflow-hidden">
       {/* Background ambient lighting */}
       <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-blue-500/10 via-white/5 to-transparent blur-[120px]" />
 
@@ -17,12 +17,15 @@ const DashboardBento = () => {
 
         {/* Section Header */}
         <div className="mb-14 text-center md:text-start">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5  bg-white/5 border border-white/10 text-xs font-semibold uppercase tracking-widest text-gray-400 mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/5 border border-white/10 text-[11px] font-tech font-medium uppercase tracking-[0.16em] text-zinc-400 mb-6">
+            <Sparkles className="w-3.5 h-3.5 text-zinc-300" />
             <span>Core Workspace Ecosystem</span>
           </div>
-          <h2 className="font-semibold text-3xl sm:text-4xl lg:text-5xl leading-tight text-white mb-4">
-            Built for velocity. Designed for precision.
+          <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-[1.06] tracking-[-0.035em] text-white mb-4">
+            Built for velocity. Designed for{" "}
+            <span className="font-editorial italic font-normal tracking-[-0.01em] text-zinc-300">
+              precision.
+            </span>
           </h2>
           <p className="text-gray-400 text-base md:text-lg max-w-2xl leading-relaxed">
             Experience an integrated developer platform where project management, intelligent analytics, keyboard acceleration, and rock-solid security meet in one interactive dashboard.
@@ -102,9 +105,9 @@ const DashboardBento = () => {
                         <stop offset="100%" stopColor="rgba(255,255,255,0.0)" />
                       </linearGradient>
                       <linearGradient id="waveGradHover" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="rgba(255, 255, 255,0.45)" />
-                        <stop offset="60%" stopColor="rgba(255, 255, 255,0.1)" />
-                        <stop offset="100%" stopColor="rgba(255, 255, 255,0.0)" />
+                        <stop offset="0%" stopColor="rgba(255,255,255,0.45)" />
+                        <stop offset="60%" stopColor="rgba(255,255,255,0.1)" />
+                        <stop offset="100%" stopColor="rgba(255,255,255,0.0)" />
                       </linearGradient>
                     </defs>
 
@@ -127,7 +130,7 @@ const DashboardBento = () => {
                         fill="none"
                         stroke="white"
                         strokeWidth="3"
-                        className="drop-shadow-[0_0_12px_rgba(255,255,255,0.8)] group-hover:stroke-zinc-400 group-hover:drop-shadow-[0_0_16px_rgba(255, 255, 255,0.9)] transition-all duration-700"
+                        className="drop-shadow-[0_0_12px_rgba(255,255,255,0.8)] group-hover:stroke-zinc-300 group-hover:drop-shadow-[0_0_16px_rgba(255,255,255,0.9)] transition-all duration-700"
                       />
                     </g>
                   </svg>

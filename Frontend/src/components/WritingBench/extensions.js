@@ -4,6 +4,8 @@ import { columnResizing, goToNextCell, tableEditing } from "@tiptap/pm/tables";
 import StarterKit from "@tiptap/starter-kit";
 import { WritingCodeEditor } from "./codeBlockEditor";
 import { moveWritingRow, TABLE_CELL_WIDTH, writingTableView } from "./tableEditor";
+import { writingDocumentToMarkdown } from "./writingToMarkdown";
+
 import { continueWritingList, insertDefaultParagraph } from "./paragraphBreak";
 
 export function writingDocument(text) {
@@ -27,7 +29,10 @@ export function hasWritingContent(content) {
     );
 }
 
-function writingLength(doc) {
+function writingLength(doc, fallbackMode = "markdown") {
+    if (fallbackMode === "markdown") {
+        return writingDocumentToMarkdown(doc.toJSON()).length;
+    }
     const text = getTextBetween(doc, { from: 0, to: doc.content.size }, {
         blockSeparator: "\n",
         textSerializers: getTextSerializersFromSchema(doc.type.schema),
@@ -210,7 +215,7 @@ const ParagraphBreak = Extension.create({
     },
 });
 
-export function writingBenchExtensions(maxLength) {
+export function writingBenchExtensions(maxLength, fallbackMode = "markdown") {
     return [
         StarterKit.configure({ link: false, heading: { levels: [1, 2, 3] } }),
         ParagraphBreak,
@@ -232,8 +237,8 @@ export function writingBenchExtensions(maxLength) {
                 new Plugin({
                     filterTransaction: (transaction, state) => {
                         if (!transaction.docChanged) return true;
-                        const length = writingLength(transaction.doc);
-                        return length <= maxLength || length <= writingLength(state.doc);
+                        const length = writingLength(transaction.doc, fallbackMode);
+                        return length <= maxLength || length <= writingLength(state.doc, fallbackMode);
                     },
                 }),
             ],

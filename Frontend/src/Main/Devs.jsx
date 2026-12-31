@@ -52,12 +52,11 @@ bg-black flex lg:flex-row flex-col items-center gap-8 py-10
 
         <div className='w-full lg:w-1/2  flex items-center justify-center  '>
           <div className='w-full  flex flex-col items-center justify-center'>
-            <div className='w-full p-4 lg:pl-10 lg:pt-4 text-[#f9f9f9] font-poppins font-extrabold text-4xl
-text-3xl
-sm:text-5xl
-leading-tight
-tracking-tight  justify-start'>
-              The Founder's  Desk
+            <div className='w-full p-4 lg:pl-10 lg:pt-4 text-[#f9f9f9] font-display font-bold text-3xl sm:text-5xl leading-[1.06] tracking-[-0.035em] justify-start'>
+              The Founder&apos;s{" "}
+              <span className='font-editorial italic font-normal tracking-[-0.01em] text-zinc-300'>
+                Desk.
+              </span>
             </div>
 
             <motion.div
@@ -87,17 +86,10 @@ bg-black
 
         <div className='w-full p-4 lg:w-1/2  flex flex-col gap-8
 justify-center items-center justify-center'>
-          <p className='text-[#f9f9f9] font-poppins font-extralight text-lg
-sm:text-xl
-text-white
-  justify-start'>
+          <p className='text-[#f9f9f9] font-display font-normal text-lg sm:text-xl leading-relaxed justify-start'>
             "I built Codexa alone, from scratch, while managing everything else in life. Every server, every domain, every tool you see here was paid out of pocket."
           </p>
-          <p className='text-white/50 font-poppins font-extralight text-sm
-sm:text-md
-
-
-  justify-start'>
+          <p className="text-zinc-400 font-display font-normal text-sm sm:text-base leading-relaxed">
             No funding. No team. No company backing. Just a developer who wanted to create something genuinely useful for engineers in India, Ecosystem that actually helps you grow.
 
             <br /><br />
@@ -118,14 +110,14 @@ sm:text-md
 
             <div className='flex flex-col min-[450px]:flex-row gap-2 justify-between items-start mt-5'>
               <div className='flex flex-col sm:flex-row lg:flex-col xl:flex-row  gap-2 min-[450px]:gap-5 items-center w-full min-[450px]:w-1/2 sm:w-auto lg:w-1/2 justify-start'>
-                <div onClick={() => Navigate("/book-session")} className='text-white/45 flex items-center gap-2 border px-5 py-2 rounded-full border-white/30 hover:border-white/70 hover:text-white/70 transition-all xl:w-auto w-full sm:w-auto lg:w-full duration-300 cursor-pointer relative z-20'>
+                <div onClick={() => Navigate("/book-session")} className='text-zinc-300 flex items-center gap-2 border px-5 py-2 rounded-full border-white/25 hover:border-white/60 hover:text-white transition-all xl:w-auto w-full sm:w-auto lg:w-full duration-300 cursor-pointer relative z-20'>
                   <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
                     <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}>
                       <path d="m16 13l5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path>
                       <rect width={14} height={12} x={2} y={6} rx={2}></rect>
                     </g>
                   </svg> Book a Session</div>
-                <div onClick={() => Navigate("/fuel-my-next-commit")} className='text-white/45 flex items-center gap-2 border px-5 py-2 rounded-full border-white/30 hover:border-white/70 hover:text-white/70 transition-all duration-300 cursor-pointer relative z-20 xl:w-auto w-full sm:w-auto lg:w-full'>
+                <div onClick={() => Navigate("/fuel-my-next-commit")} className='text-zinc-300 flex items-center gap-2 border px-5 py-2 rounded-full border-white/25 hover:border-white/60 hover:text-white transition-all duration-300 cursor-pointer relative z-20 xl:w-auto w-full sm:w-auto lg:w-full'>
                   <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
                     <path fill="currentColor" d="M11 18q-2.925 0-4.962-2.037T4 11V5q0-.825.588-1.412T6 3h12.5q1.45 0 2.475 1.025T22 6.5t-1.025 2.475T18.5 10H18v1q0 2.925-2.037 4.963T11 18M6 8h10V5H6zm5 8q2.075 0 3.538-1.463T16 11v-1H6v1q0 2.075 1.463 3.538T11 16m7-8h.5q.625 0 1.063-.437T20 6.5t-.437-1.062T18.5 5H18zM4 21v-2h16v2zm7-11"></path>
                   </svg>
@@ -135,11 +127,11 @@ sm:text-md
 
 
               <div className='flex flex-col w-full   min-[450px]:w-1/2 justify-end items-end'>
-                <div onClick={() => window.open("/", "_blank")} className='relative group z-20 flex gap-2 items-center bg-white  rounded-full px-5 py-3 cursor-pointer hover:bg-white transition-all duration-300 w-full sm:w-fit' >
+                <button type="button" onClick={() => window.open("/", "_blank")} className='relative group z-20 flex gap-2 items-center bg-white text-zinc-950 font-semibold rounded-full px-5 py-3 cursor-pointer hover:bg-zinc-200 transition-all duration-300 w-full sm:w-fit' >
                   Get Started Now <svg className='group-hover:translate-x-1 transition-all duration-300' xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 15 15">
-                    <path fill="#000" d="M8.293 2.293a1 1 0 0 1 1.414 0l4.5 4.5a1 1 0 0 1 0 1.414l-4.5 4.5a1 1 0 0 1-1.414-1.414L11 8.5H1.5a1 1 0 0 1 0-2H11L8.293 3.707a1 1 0 0 1 0-1.414"></path>
+                    <path fill="currentColor" d="M8.293 2.293a1 1 0 0 1 1.414 0l4.5 4.5a1 1 0 0 1 0 1.414l-4.5 4.5a1 1 0 0 1-1.414-1.414L11 8.5H1.5a1 1 0 0 1 0-2H11L8.293 3.707a1 1 0 0 1 0-1.414"></path>
                   </svg>
-                </div>
+                </button>
               </div>
 
             </div>

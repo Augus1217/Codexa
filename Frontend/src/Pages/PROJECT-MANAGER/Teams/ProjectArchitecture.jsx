@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import { Loader2, Server, Database, Code, Shield, Network, RefreshCw, AlertCircle, LayoutDashboard, Play, Globe, Box, ServerCrash, Table } from 'lucide-react';
@@ -18,6 +18,7 @@ import GlowTabBar from '@/components/ui/GlowTabBar';
 import ArchitectureOverview from './ArchitectureOverview';
 import CodebaseView from './CodebaseView';
 import DataArchitecture from './DataArchitecture';
+import ArchitectureRegenerateTip from './ArchitectureRegenerateTip';
 
 const ProjectArchitecture = ({ teamId, projectId, repository }) => {
   const [architecture, setArchitecture] = useState(null);
@@ -30,7 +31,7 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
   const [meta, setMeta] = useState(null);
   const [activeView, setActiveView] = useState('overview');
   const [loadingTime, setLoadingTime] = useState(0);
-  const [showTip, setShowTip] = useState(false);
+  const regenerateBtnRef = useRef(null);
 
   const dispatch = useDispatch();
   const cachedArchitecture = useSelector(store => store.projects?.architectureByProject?.[projectId]);
@@ -87,16 +88,71 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
     fetchArchitecture();
   }, [teamId, projectId]);
 
-  // Tip timer
+  // Trigger Regenerate on N+R (simultaneous chord or quick N → R sequence)
   useEffect(() => {
-    if (architecture) {
-      setShowTip(true);
-      const timer = setTimeout(() => {
-        setShowTip(false);
-      }, 7000);
-      return () => clearTimeout(timer);
+    if (!architecture || !generationAllowed || status === 'loading' || status === 'queued' || status === 'running') {
+      return undefined;
     }
-  }, [architecture]);
+
+    const pressedKeys = new Set();
+    let nPressedAt = 0;
+    const SEQUENCE_WINDOW_MS = 800;
+
+    const isEditableTarget = (target) => {
+      if (!target) return false;
+      const tag = target.tagName?.toLowerCase();
+      return tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable;
+    };
+
+    const clearKeys = () => {
+      pressedKeys.clear();
+      nPressedAt = 0;
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (isEditableTarget(e.target)) return;
+
+      const key = e.key?.toLowerCase();
+      if (key !== 'n' && key !== 'r') return;
+
+      const now = Date.now();
+      pressedKeys.add(key);
+
+      if (key === 'n') {
+        if (pressedKeys.has('r')) {
+          e.preventDefault();
+          clearKeys();
+          regenerateBtnRef.current?.click();
+        } else {
+          nPressedAt = now;
+        }
+        return;
+      }
+
+      if (key === 'r' && (pressedKeys.has('n') || now - nPressedAt <= SEQUENCE_WINDOW_MS)) {
+        e.preventDefault();
+        clearKeys();
+        regenerateBtnRef.current?.click();
+      }
+    };
+
+    const handleKeyUp = (e) => {
+      const key = e.key?.toLowerCase();
+      if (key === 'n' || key === 'r') {
+        pressedKeys.delete(key);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keyup', handleKeyUp);
+    window.addEventListener('blur', clearKeys);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keyup', handleKeyUp);
+      window.removeEventListener('blur', clearKeys);
+    };
+  }, [architecture, generationAllowed, status]);
 
   // Polling for progress
   useEffect(() => {
@@ -284,19 +340,55 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
         className="mb-2"
         tabClassName="text-[13px]"
         rightContent={
-          <button
-            onClick={handleRegenerate}
-            disabled={!generationAllowed}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
-              generationAllowed 
-                ? 'bg-white/[0.07] text-zinc-200 hover:bg-white hover:text-black' 
-                : 'bg-white/[0.03] text-zinc-600 cursor-not-allowed'
-            }`}
-            title={!generationAllowed ? "Repository must be connected and synced before regeneration." : "Regenerate architecture"}
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            <span>Regenerate</span>
-          </button>
+          <div className="flex items-center gap-2.5 min-w-0">
+            {generationAllowed && (
+              <ArchitectureRegenerateTip
+                key={`${projectId}-${meta?.commitSha || meta?.analyzedAt || 'tip'}`}
+                architecture={architecture}
+                meta={meta}
+                isStale={isStale}
+              />
+            )}
+            <button
+              ref={regenerateBtnRef}
+              type="button"
+              onClick={handleRegenerate}
+              disabled={!generationAllowed}
+              aria-label="Regenerate architecture (N + R)"
+              aria-keyshortcuts="n r"
+              className={`h-11 px-4 rounded-xl inline-flex items-center justify-center gap-2 text-[13px] font-bold tracking-tight transition-all duration-200 shrink-0 ${
+                generationAllowed
+                  ? 'bg-white hover:bg-zinc-200 active:scale-95 text-black cursor-pointer shadow-[0_6px_20px_rgba(255,255,255,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black'
+                  : 'bg-white/[0.05] text-zinc-500 cursor-not-allowed'
+              }`}
+              title={!generationAllowed ? "Repository must be connected and synced before regeneration." : "Regenerate architecture (N + R)"}
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 shrink-0 ${generationAllowed ? 'text-black' : 'text-zinc-500'}`}
+                strokeWidth={2.3}
+              />
+              <span>Regenerate</span>
+              <span className="hidden sm:inline-flex items-center gap-1 select-none pl-0.5" aria-hidden="true">
+                <kbd
+                  className={`min-w-[20px] h-5 px-1.5 rounded-md font-mono text-[10px] font-bold inline-flex items-center justify-center leading-none ${
+                    generationAllowed ? 'bg-black/[0.08] text-black/80' : 'bg-white/[0.05] text-zinc-600'
+                  }`}
+                >
+                  N
+                </kbd>
+                <span className={`text-[10px] font-semibold leading-none ${generationAllowed ? 'text-black/45' : 'text-zinc-600'}`}>
+                  +
+                </span>
+                <kbd
+                  className={`min-w-[20px] h-5 px-1.5 rounded-md font-mono text-[10px] font-bold inline-flex items-center justify-center leading-none ${
+                    generationAllowed ? 'bg-black/[0.08] text-black/80' : 'bg-white/[0.05] text-zinc-600'
+                  }`}
+                >
+                  R
+                </kbd>
+              </span>
+            </button>
+          </div>
         }
       />
 

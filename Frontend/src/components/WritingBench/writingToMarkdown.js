@@ -151,7 +151,7 @@ function serializeBlock(node, indent = "") {
 
 /**
  * Serializes a TipTap/WritingBench JSON document to lossless Markdown compatible with
- * CodeSarthi's string-based MongoDB description/about fields.
+ * Codexa's string-based MongoDB description/about fields.
  */
 export function writingDocumentToMarkdown(doc) {
     if (!doc || doc.type !== "doc" || !Array.isArray(doc.content)) return "";

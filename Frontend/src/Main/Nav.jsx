@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import OpenCodexaButton from "./OpenCodexaButton";
+import { CodexaWordmark } from "@/components/CodexaBrand";
 
 const socials = [
     {
@@ -134,53 +137,96 @@ const supportCategories = [
     ]
 ];
 
-const Nav = ({ ctaData }) => {
+const findScrollContainer = (el) => {
+    let node = el?.parentElement;
+    while (node && node !== document.body && node !== document.documentElement) {
+        const style = window.getComputedStyle(node);
+        const overflowY = style.overflowY;
+        if (
+            (overflowY === "auto" || overflowY === "scroll" || overflowY === "overlay") &&
+            node.scrollHeight > node.clientHeight + 2
+        ) {
+            return node;
+        }
+        node = node.parentElement;
+    }
+    return window;
+};
+
+const Nav = ({ ctaData, user, withSpacer = false }) => {
     const navigate = useNavigate();
+    const rootRef = useRef(null);
     const [hoveredItem, setHoveredItem] = useState(null);
+    const [isScrolled, setIsScrolled] = useState(false);
 
     const hoverTimeout = useRef(null);
-    const dropdownRefs = useRef({});
-    const [openHam, setOpenHam] = useState(false)
+    const dropdownRef = useRef(null);
+    const [openHam, setOpenHam] = useState(false);
     const [openDropdownId, setOpenDropdownId] = useState(null);
 
     const handleClickHamburger = () => {
-        if (openHam) {
-            setOpenHam(false);
-        } else {
-            setOpenHam(true)
+        setOpenHam((prev) => !prev);
+    };
+
+    /* ================= SCROLL CONTRACTING PILL ================= */
+    useEffect(() => {
+        const scrollTarget = findScrollContainer(rootRef.current);
+        let rafId = 0;
+
+        const readScrollTop = () => {
+            if (scrollTarget === window) {
+                return window.scrollY || document.documentElement.scrollTop || 0;
+            }
+            return scrollTarget.scrollTop || 0;
+        };
+
+        const update = () => {
+            rafId = 0;
+            const y = Math.max(
+                readScrollTop(),
+                window.scrollY || document.documentElement.scrollTop || 0
+            );
+            setIsScrolled((prev) => (prev ? y > 16 : y > 48));
+        };
+
+        const onScroll = () => {
+            if (!rafId) rafId = window.requestAnimationFrame(update);
+        };
+
+        update();
+        scrollTarget.addEventListener("scroll", onScroll, { passive: true });
+        if (scrollTarget !== window) {
+            window.addEventListener("scroll", onScroll, { passive: true });
         }
-    }
-    const MainCTAbutton = ({ ClassName = "", ctaData }) => {
-        return (
 
+        return () => {
+            if (rafId) window.cancelAnimationFrame(rafId);
+            scrollTarget.removeEventListener("scroll", onScroll);
+            if (scrollTarget !== window) {
+                window.removeEventListener("scroll", onScroll);
+            }
+        };
+    }, []);
 
-            <div onClick={() => {
-                if (ctaData === "Open Codexa") {
-                    navigate("/app/dashboard")
-                } else {
-                    navigate("/login")
-                }
-            }} className={` flex items-center justify-between cursor-pointer text-black  font-bold ${ClassName}`}>
+    useEffect(() => {
+        const onKeyDown = (e) => {
+            if (e.key === "Escape") {
+                setHoveredItem(null);
+                setOpenHam(false);
+            }
+        };
+        document.addEventListener("keydown", onKeyDown);
+        return () => document.removeEventListener("keydown", onKeyDown);
+    }, []);
 
-                <span className="text-white relative -right-[1px]" >
-                    <svg height="40" viewBox="0 0 15 40" width="15" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlnsXlink="http://www.w3.org/1999/xlink" transform="matrix(-1,0,0,1,0,0)">
-                        <path d="M0 .5h11A3.5 3.5 0 0 1 14.5 4v20.523a5.5 5.5 0 0 1-1.416 3.684l-8.547 9.477A5.5 5.5 0 0 1 .453 39.5H0" data-stroke="true"
-                            fill="#fff"
-                        ></path>
-                    </svg>
-                </span>
-                <button className="bg-white  px-4 py-[7.5px] ">{ctaData ? ctaData : "Log in"}</button>
-                <span className="text-white relative -left-[1px]">
-                    <svg height="40" viewBox="0 0 15 40" width="15" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M0 .5h11A3.5 3.5 0 0 1 14.5 4v20.523a5.5 5.5 0 0 1-1.416 3.684l-8.547 9.477A5.5 5.5 0 0 1 .453 39.5H0"
-                            fill="#fff"
-                        />
-                    </svg>
-                </span>
-            </div>
-        )
-    }
+    useEffect(() => {
+        if (!openHam) return;
+        const prev = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        return () => {
+            document.body.style.overflow = prev;
+        };
+    }, [openHam]);
 
     const navItems = [
         {
@@ -227,236 +273,300 @@ const Nav = ({ ctaData }) => {
 
     /* ================= GSAP ================= */
     useGSAP(() => {
-        Object.values(dropdownRefs.current).forEach((el) => {
-            if (!el) return;
-            gsap.set(el, {
-                opacity: 0,
-                y: 12,
-                scale: 0.95,
-                pointerEvents: "none",
-            });
+        if (!dropdownRef.current) return;
+        gsap.set(dropdownRef.current, {
+            opacity: 0,
+            y: 10,
+            scale: 0.97,
+            pointerEvents: "none",
         });
     }, []);
 
     useEffect(() => {
-        Object.entries(dropdownRefs.current).forEach(([id, el]) => {
-            if (!el) return;
-            if (hoveredItem === id) {
-                gsap.to(el, {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    pointerEvents: "auto",
-                    duration: 0.35,
-                    ease: "power3.out",
-                });
-            } else {
-                gsap.to(el, {
-                    opacity: 0,
-                    y: 12,
-                    scale: 0.95,
-                    pointerEvents: "none",
-                    duration: 0.25,
-                    ease: "power2.in",
-                });
-            }
-        });
+        const el = dropdownRef.current;
+        if (!el) return;
+        if (hoveredItem) {
+            gsap.to(el, {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                pointerEvents: "auto",
+                duration: 0.28,
+                ease: "power3.out",
+            });
+        } else {
+            gsap.to(el, {
+                opacity: 0,
+                y: 10,
+                scale: 0.97,
+                pointerEvents: "none",
+                duration: 0.2,
+                ease: "power2.in",
+            });
+        }
     }, [hoveredItem]);
 
     const hamRef = useRef(null);
 
-
     useEffect(() => {
         if (!hamRef.current) return;
         if (openHam) {
-
             gsap.fromTo(
                 hamRef.current,
-                { x: 400 },
-                { x: 0, duration: 0.4, ease: "power3.out" }
+                { x: 400, opacity: 0.8 },
+                { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }
             );
-        } else {
-            gsap.to(hamRef.current, {
-                x: 400,
-                duration: 0.3,
-                ease: "power3.in",
-            });
         }
     }, [openHam]);
+
+    const activeNavItem = navItems.find((item) => item.id === hoveredItem);
+
     return (
-        <div className="w-full relative">
-            {/* NAVBAR */}
-            <div className="w-full relative z-30 px-3 sm:px-6 lg:px-10 pt-2 text-white">
-                <div className="w-full max-w-[1600px] mx-auto flex items-center justify-between">
+        <div ref={rootRef} className="w-full relative">
+            {withSpacer && (
+                <div aria-hidden="true" className="h-[54px] sm:h-[60px] w-full shrink-0" />
+            )}
 
+            {/* STICKY / FLOATING CONTRACTING NAVBAR */}
+            <header
+                className={`fixed top-0 inset-x-0 z-40 pointer-events-none flex justify-center transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    isScrolled
+                        ? "pt-3 sm:pt-4 px-3 sm:px-6"
+                        : "pt-5 sm:pt-7 px-4 sm:px-8 lg:px-12"
+                }`}
+            >
+                <nav
+                    aria-label="Primary"
+                    onMouseLeave={onLeave}
+                    onBlur={(e) => {
+                        if (!e.currentTarget.contains(e.relatedTarget)) {
+                            setHoveredItem(null);
+                        }
+                    }}
+                    className={`pointer-events-auto relative w-full flex items-center justify-between text-white rounded-full transition-[max-width,padding,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                        isScrolled
+                            ? "max-w-[900px] lg:max-w-[980px] pl-4 sm:pl-5 pr-2 sm:pr-2.5 py-1.5 sm:py-2 bg-[#0c0d10]/85 backdrop-blur-xl backdrop-saturate-150 border border-white/[0.12] shadow-[0_14px_40px_-10px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)]"
+                            : "max-w-[1560px] px-1 sm:px-2 py-1.5 bg-transparent border border-transparent shadow-none"
+                    }`}
+                >
                     {/* LOGO */}
-                    <div
-                        onClick={() => navigate("/")}
-                        className="flex items-center gap-2 relative z-30 text-2xl font-extrabold cursor-pointer group">
-
-
-                        <img onClick={() => navigate("/")}
-                            className="h-9 w-9  md:h-12 md:w-12  text-white" src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1779801993/Untitled_design_3_-Photoroom_hkidic.webp" alt="" />
-
-                    </div>
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setHoveredItem(null);
+                            navigate("/");
+                        }}
+                        aria-label="Codexa Home"
+                        className="flex items-center relative z-30 text-white cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-full py-0.5 pr-1"
+                    >
+                        <CodexaWordmark
+                            markClassName={`transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                                isScrolled
+                                    ? "h-[20px] sm:h-[22px]"
+                                    : "h-[24px] sm:h-[26px] md:h-[28px]"
+                            }`}
+                            textClassName={`transition-[font-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                                isScrolled
+                                    ? "text-[23px] sm:text-[25px]"
+                                    : "text-[27px] sm:text-[30px] md:text-[33px]"
+                            }`}
+                        />
+                    </button>
 
                     {/* MENU */}
-                    <div className="relative z-30 lg:flex hidden gap-4 lg:gap-6 2xl:gap-8  text-lg font-semibold">
-                        {navItems.map((item) => (
-                            <div
-                                key={item.id}
-                                className="relative"
-                                onMouseEnter={() => onEnter(item.id)}
-                                onMouseLeave={onLeave}
-                                onFocus={() => onEnter(item.id)}
-                                onBlur={onLeave}
-                                tabIndex={0}
-                            >
-                                <div
-                                    onClick={() => navigate(item.path)}
-                                    className="flex items-center gap-1 px-3 py-1 rounded-lg cursor-pointer
-                                               transition-all duration-300
-                                               hover:bg-white hover:text-black group"
+                    <div
+                        className={`relative z-30 lg:flex hidden items-center font-display font-medium transition-[gap,font-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                            isScrolled
+                                ? "gap-1 lg:gap-1.5 text-[14px]"
+                                : "gap-2 lg:gap-4 2xl:gap-6 text-[15px]"
+                        }`}
+                    >
+                        {navItems.map((item) => {
+                            const isActive = hoveredItem === item.id;
+                            return (
+                                <button
+                                    key={item.id}
+                                    type="button"
+                                    onMouseEnter={() => onEnter(item.id)}
+                                    onFocus={() => onEnter(item.id)}
+                                    onClick={() => {
+                                        setHoveredItem(null);
+                                        navigate(item.path);
+                                    }}
+                                    aria-expanded={item.hasDropdown ? isActive : undefined}
+                                    className={`flex items-center gap-1 rounded-full cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                                        isScrolled ? "px-3.5 py-1.5" : "px-3.5 py-1.5"
+                                    } ${
+                                        isActive
+                                            ? "bg-white/[0.12] text-white"
+                                            : isScrolled
+                                              ? "text-zinc-300 hover:text-white hover:bg-white/[0.08]"
+                                              : "text-white/90 hover:text-white hover:bg-white/10"
+                                    } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50`}
                                 >
-                                    {item.label}
-                                    {item.hasDropdown && (
-                                        <Arrow active={hoveredItem === item.id} />
-                                    )}
-                                </div>
-
-                                {item.hasDropdown && (
-                                    <div
-                                        ref={(el) =>
-                                            (dropdownRefs.current[item.id] = el)
-                                        }
-                                        className={`absolute left-1/2 top-[3.8rem] -translate-x-1/2`}
-                                    >
-                                        {item.dropdown}
-                                    </div>
-                                )}
-                            </div>
-                        ))}
+                                    <span>{item.label}</span>
+                                    {item.hasDropdown && <Arrow active={isActive} />}
+                                </button>
+                            );
+                        })}
                     </div>
 
                     {/* CTA */}
-                    <div className="relarive z-30  flex justify-center items-center gap-3 ">
-
-
+                    <div className="relative z-30 flex justify-center items-center gap-2.5">
                         <div className="hidden lg:flex">
-                            <MainCTAbutton ctaData={ctaData} />
+                            <OpenCodexaButton
+                                ctaData={ctaData}
+                                user={user}
+                                pill={isScrolled}
+                            />
                         </div>
 
-                        <div className="lg:hidden bg-white/30 p-1 border border-transparent rounded-lg" onClick={handleClickHamburger}>
-                            <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24"><path fill="currentColor" d="M2 8a1 1 0 0 1 1-1h18a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1m0 4a1 1 0 0 1 1-1h18a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1m1 3a1 1 0 1 0 0 2h12a1 1 0 1 0 0-2z"></path></svg>
-                        </div>
-
-                        {openHam && (
-                            <div ref={hamRef} className=" fixed inset-0  z-50 w-full px-4 text-white bg-[#000000] min-h-screen overflow-y-scroll justify-self-end ">
-                                <div className="flex items-center  justify-between mt-6">
-                                    <div className="h-9 w-9  md:h-12 md:w-12 cursor-pointer object-contain " onClick={() => navigate("/")}> <img src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1779801993/Untitled_design_3_-Photoroom_hkidic.webp" alt="" /></div>
-
-
-                                    <div className="flex items-center justify-center gap-2">
-
-                                        <div className="flex justify-center ">
-                                            <MainCTAbutton ctaData={ctaData} />
-                                        </div>
-
-                                        <div className="bg-gray-600/30 p-1 border border-gray-600 rounded-lg w-[40px] flex  justify-center items-center justify-self-end  h-10 w-10 border border-white " onClick={handleClickHamburger}>
-
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="#ffffff" d="m12 10.587l4.95-4.95l1.414 1.414l-4.95 4.95l4.95 4.95l-1.415 1.414l-4.95-4.95l-4.949 4.95l-1.414-1.415l4.95-4.95l-4.95-4.95L7.05 5.638z"></path></svg>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                <div className="mt-10">
-                                    {navItems.map((items) => {
-                                        return (<ul key={items.id}>
-                                            <div>
-                                                <div className="flex justify-between flex-col    items-center  " onClick={() => items.hasDropdown ? setOpenDropdownId(openDropdownId === items.id ? null : items.id) : navigate(items.path)}>
-
-                                                    <div className="flex items-center justify-between w-full gap-2 cursor-pointer">
-                                                        <li className="text-[#ffffff] text-2xl mb-1 mt-2 " >{items.label}</li>
-                                                        {items.hasDropdown && (
-                                                            <span >
-                                                                <svg className={`${openDropdownId === items.id ? "rotate-180  transition-all duration-200" : "animate-bounce"}`} width={24} height={24} viewBox="0 0 24 24">
-                                                                    <path fill="#fff" d="m7 10l5 5l5-5z" />
-                                                                </svg>
-                                                            </span>
-                                                        )}
-                                                    </div>
-
-
-                                                    {
-                                                        items.hasDropdown && (
-                                                            <div
-
-                                                            >
-                                                                <div
-                                                                    className={`transition-transform duration-300 flex flex-col justify-center items-center mb-3`}
-                                                                >
-
-                                                                    {openDropdownId === items.id && (<div className="text-black ">{items.dropdown}</div>)}
-
-                                                                </div>
-
-
-                                                            </div>
-                                                        )
-                                                    }
-                                                </div>
-
-                                                <hr className="border w-full justify-self-center border-white/20" />
-
-                                            </div>
-
-                                        </ul>)
-                                    })}
-
-
-
-                                </div>
-
-
-
-
-
-
-
-                                <span className="flex justify-around items-center w-full gap-2 my-10 ">
-                                    {socials.map((s, i) => (
-                                        <a
-                                            key={i}
-                                            href={s.href}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="dv-social bg-gray-600/30 p-3  rounded-xl"
-                                            title={s.label}
-                                        >
-                                            {s.icon}
-                                        </a>
-                                    ))}
-                                </span>
-
-
-
-
-
-                            </div>
-                        )}
+                        <button
+                            type="button"
+                            aria-label="Open navigation menu"
+                            aria-expanded={openHam}
+                            onClick={handleClickHamburger}
+                            className={`lg:hidden flex items-center justify-center rounded-full cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
+                                isScrolled
+                                    ? "h-9 w-9 bg-white/[0.10] hover:bg-white/[0.18] text-white"
+                                    : "h-10 w-10 bg-white/15 hover:bg-white/25 text-white"
+                            }`}
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75Zm0 5.25a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm.75 4.5a.75.75 0 0 0 0 1.5h11.5a.75.75 0 0 0 0-1.5H3.75Z" />
+                            </svg>
+                        </button>
                     </div>
 
-                </div>
-            </div>
+                    {/* CENTERED MEGA MENU DROPDOWN (desktop) */}
+                    <div
+                        className="hidden lg:block absolute left-1/2 top-full -translate-x-1/2 z-40 pt-3"
+                        style={{ pointerEvents: hoveredItem ? "auto" : "none" }}
+                        onMouseEnter={() => {
+                            if (hoveredItem) onEnter(hoveredItem);
+                        }}
+                        onMouseLeave={onLeave}
+                    >
+                        <div ref={dropdownRef}>
+                            {activeNavItem?.dropdown}
+                        </div>
+                    </div>
+                </nav>
+            </header>
+
+            {/* MOBILE DRAWER (portaled above stacking context) */}
+            {openHam &&
+                createPortal(
+                    <div
+                        ref={hamRef}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Navigation Menu"
+                        className="fixed inset-0 z-[120] w-full px-4 sm:px-6 text-white bg-black min-h-screen overflow-y-auto"
+                    >
+                        <div className="flex items-center justify-between pt-6 pb-2">
+                            <button
+                                type="button"
+                                aria-label="Codexa Home"
+                                className="flex items-center text-white cursor-pointer group focus-visible:outline-none"
+                                onClick={() => {
+                                    setOpenHam(false);
+                                    navigate("/");
+                                }}
+                            >
+                                <CodexaWordmark
+                                    markClassName="h-[22px] sm:h-[24px]"
+                                    textClassName="text-[26px] sm:text-[28px]"
+                                />
+                            </button>
+
+                            <div className="flex items-center justify-center gap-2.5">
+                                <OpenCodexaButton ctaData={ctaData} user={user} pill />
+                                <button
+                                    type="button"
+                                    aria-label="Close navigation menu"
+                                    onClick={handleClickHamburger}
+                                    className="bg-white/10 hover:bg-white/20 rounded-full flex justify-center items-center h-10 w-10 text-white transition-colors cursor-pointer"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path fill="currentColor" d="m12 10.587l4.95-4.95l1.414 1.414l-4.95 4.95l4.95 4.95l-1.415 1.414l-4.95-4.95l-4.949 4.95l-1.414-1.415l4.95-4.95l-4.95-4.95L7.05 5.638z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="mt-8">
+                            {navItems.map((items) => (
+                                <ul key={items.id}>
+                                    <div>
+                                        <div
+                                            className="flex justify-between flex-col items-center"
+                                            onClick={() =>
+                                                items.hasDropdown
+                                                    ? setOpenDropdownId(
+                                                          openDropdownId === items.id ? null : items.id
+                                                      )
+                                                    : (setOpenHam(false), navigate(items.path))
+                                            }
+                                        >
+                                            <div className="flex items-center justify-between w-full gap-2 cursor-pointer py-2">
+                                                <li className="text-white font-display text-2xl font-medium">
+                                                    {items.label}
+                                                </li>
+                                                {items.hasDropdown && (
+                                                    <span>
+                                                        <svg
+                                                            className={`transition-transform duration-200 ${
+                                                                openDropdownId === items.id ? "rotate-180" : ""
+                                                            }`}
+                                                            width={24}
+                                                            height={24}
+                                                            viewBox="0 0 24 24"
+                                                        >
+                                                            <path fill="#fff" d="m7 10l5 5l5-5z" />
+                                                        </svg>
+                                                    </span>
+                                                )}
+                                            </div>
+
+                                            {items.hasDropdown && openDropdownId === items.id && (
+                                                <div className="w-full flex flex-col justify-center items-center mb-3 text-black">
+                                                    {items.dropdown}
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        <hr className="border w-full border-white/15" />
+                                    </div>
+                                </ul>
+                            ))}
+                        </div>
+
+                        <div className="flex justify-around items-center w-full gap-2 my-10">
+                            {socials.map((s, i) => (
+                                <a
+                                    key={i}
+                                    href={s.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="bg-white/10 hover:bg-white/20 transition-colors p-3 rounded-full"
+                                    title={s.label}
+                                >
+                                    {s.icon}
+                                </a>
+                            ))}
+                        </div>
+                    </div>,
+                    document.body
+                )}
 
             {/* OVERLAY */}
             <div
-                className={`fixed inset-0 z-10 bg-black/70  transition-all duration-300
-                ${hoveredItem ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+                onClick={() => setHoveredItem(null)}
+                className={`hidden lg:block fixed inset-0 z-30 bg-black/60 backdrop-blur-[2px] transition-opacity duration-300 ${
+                    hoveredItem ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+                }`}
             />
-
-
         </div>
     );
 };

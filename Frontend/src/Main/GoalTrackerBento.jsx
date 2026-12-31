@@ -3,7 +3,7 @@ import { Target, Flame, ChevronRight, CheckCircle2, Layers } from "lucide-react"
 
 const GoalTrackerBento = () => {
   return (
-    <section className="w-full bg-black text-white py-24 px-4 md:px-8 font-poppins relative overflow-hidden">
+    <section className="w-full bg-black text-white py-24 px-4 md:px-8 font-display relative overflow-hidden">
       {/* Background ambient lighting */}
       <div className="pointer-events-none absolute -bottom-40 right-1/4 w-[800px] h-[600px] bg-gradient-to-tl from-emerald-500/10 via-teal-500/5 to-transparent blur-[120px]" />
 
@@ -11,12 +11,15 @@ const GoalTrackerBento = () => {
 
         {/* Section Header */}
         <div className="mb-16 text-center md:text-start flex flex-col md:items-start items-center relative z-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#0a0a0a] border border-white/10 text-xs font-semibold uppercase tracking-widest text-gray-400 mb-6 rounded-full shadow-lg">
-            <Target className="w-3.5 h-3.5 text-emerald-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#0a0a0a] border border-white/10 text-[11px] font-tech font-medium uppercase tracking-[0.16em] text-zinc-400 mb-6 rounded-full shadow-lg">
+            <Target className="w-3.5 h-3.5 text-zinc-300" />
             <span>Goal Tracking System</span>
           </div>
-          <h2 className="font-semibold text-3xl sm:text-4xl lg:text-5xl leading-tight text-white mb-4">
-            Turn ambitions into <span className="text-white/70 italic">achievements.</span>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-[1.06] tracking-[-0.035em] text-white mb-4">
+            Turn ambitions into{" "}
+            <span className="font-editorial italic font-normal tracking-[-0.01em] text-zinc-300">
+              achievements.
+            </span>
           </h2>
           <p className="text-gray-400 text-base md:text-lg max-w-2xl leading-relaxed">
             A high-performance tracker built for absolute focus. Set precise targets, monitor progress, and crush your milestones with real-time analytics.

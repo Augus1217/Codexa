@@ -7,6 +7,7 @@ import BASE_URL from '../../../../Pages/auth/baseURL';
 import SEO from '@/seo/SEO';
 import seoConfig from '@/seo/seoConfig';
 import CustomSelect from '@/components/ui/CustomSelect';
+import { CodexaMark } from '@/components/CodexaBrand';
 
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
@@ -420,8 +421,8 @@ function Scenery() {
 
             <div className="absolute bottom-12 left-12 z-20">
                 <div className="flex items-center gap-4 mb-4">
-                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-2xl overflow-hidden backdrop-blur-sm p-1">
-                        <img src="https://res.cloudinary.com/dggoaxqxl/image/upload/q_auto/f_auto/v1779801993/Untitled_design_3_-Photoroom_hkidic.webp" alt="Codexa Logo" className="w-full h-full object-contain" />
+                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-2xl overflow-hidden backdrop-blur-sm p-2 text-white">
+                        <CodexaMark className="w-full h-full" />
                     </div>
                     <h2 className="text-[36px] font-bold text-white tracking-tight leading-none">Codexa</h2>
                 </div>

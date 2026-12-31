@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import { Users, AlignLeft, MoreHorizontal, FolderGit2, Eye, X } from 'lucide-react';
-import { WritingBenchField, writingToPlainText } from '../../../components/WritingBench';
+import { WritingBenchField, WritingBenchContent } from '../../../components/WritingBench';
 
 const CreateTeamModal = ({ isOpen, onClose, onSuccess, initialName = '' }) => {
     const currentUser = useSelector(store => store.user?.user?.DATA || store.user?.user || store.user);
@@ -224,9 +224,14 @@ const CreateTeamModal = ({ isOpen, onClose, onSuccess, initialName = '' }) => {
 
                                         <div className="flex items-start gap-2 text-gray-600 text-[13px] font-medium min-h-[38px]">
                                             <AlignLeft size={15} className="shrink-0 mt-0.5 text-gray-500" />
-                                            <span className="line-clamp-2 leading-relaxed text-gray-600 text-[13px]">
-                                                {writingToPlainText(description) || "What is this team working on?"}
-                                            </span>
+                                            <div className="min-w-0 flex-1 max-h-[96px] overflow-hidden">
+                                                <WritingBenchContent
+                                                    value={description}
+                                                    fallbackMode="markdown"
+                                                    emptyText="What is this team working on?"
+                                                    className="wb-card-preview wb-card-preview-light"
+                                                />
+                                            </div>
                                         </div>
 
                                         {/* Member Avatar */}

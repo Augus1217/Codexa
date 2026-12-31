@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import { setProjectDetail, updateProjectInTeam, removeProjectFromTeam } from '../../../utils/projectSlice';
@@ -13,7 +14,7 @@ import ProjectNotificationsPage from './Notifications/ProjectNotificationsPage';
 import ProjectEnvironmentsPage from './Environments/ProjectEnvironmentsPage';
 import ProjectEnvironmentSettings from './ProjectEnvironmentSettings';
 import ProjectDocumentationPage from './Documentation/ProjectDocumentationPage';
-import { useNavigate, useSearchParams, useParams } from 'react-router-dom';
+import { useNavigate, useSearchParams, useParams, useLocation } from 'react-router-dom';
 import { MessageCircle, Users } from 'lucide-react';
 import { getVanityTeamUrl, getVanityProjectUrl } from '../../../utils/vanityUrls';
 import CustomSelect from '@/components/ui/CustomSelect';
@@ -22,8 +23,9 @@ import GlowTabBar from '@/components/ui/GlowTabBar';
 import { WritingBenchField, WritingBenchContent, ExpandableMistBlock } from '../../../components/WritingBench';
 
 
-const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId }) => {
+const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId, backLabel = 'Back to Projects' }) => {
     const navigate = useNavigate();
+    const location = useLocation();
     const dispatch = useDispatch();
     const cachedDetail = useSelector(store => store.projects?.projectDetails?.[projectId]);
     const [project, setProject] = useState(cachedDetail?.project || null);
@@ -68,7 +70,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
     const handleTabClick = (newTab) => {
         setActiveTab(newTab);
         if (project) {
-            navigate(`${getVanityProjectUrl(project)}/${newTab}`);
+            navigate(`${getVanityProjectUrl(project)}/${newTab}`, { state: location.state });
         }
     };
 
@@ -108,13 +110,12 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
-    // Inline edit state
-    const [isEditing, setIsEditing] = useState(false);
+    // Project settings form state (edited exclusively in the Settings tab)
     const [editData, setEditData] = useState({
         title: cachedDetail?.project?.title || '',
         description: cachedDetail?.project?.description || '',
-        status: cachedDetail?.project?.status || '',
-        priority: cachedDetail?.project?.priority || '',
+        status: cachedDetail?.project?.status || 'planning',
+        priority: cachedDetail?.project?.priority || 'medium',
         visibility: cachedDetail?.project?.visibility || 'private'
     });
     const [saving, setSaving] = useState(false);
@@ -126,15 +127,27 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
             setProject(cachedDetail.project);
             setRepository(cachedDetail.repository || null);
             setEditData({
-                title: cachedDetail.project.title,
-                description: cachedDetail.project.description,
-                status: cachedDetail.project.status,
-                priority: cachedDetail.project.priority,
+                title: cachedDetail.project.title || '',
+                description: cachedDetail.project.description || '',
+                status: cachedDetail.project.status || 'planning',
+                priority: cachedDetail.project.priority || 'medium',
                 visibility: cachedDetail.project.visibility || 'private'
             });
             setLoading(false);
         }
     }, [projectId, cachedDetail?.isFetched]);
+
+    // Keep settings draft synced whenever saved project metadata changes
+    useEffect(() => {
+        if (!project) return;
+        setEditData({
+            title: project.title || '',
+            description: project.description || '',
+            status: project.status || 'planning',
+            priority: project.priority || 'medium',
+            visibility: project.visibility || 'private'
+        });
+    }, [project?._id, project?.title, project?.description, project?.status, project?.priority, project?.visibility]);
 
     // Polling sync status
     useEffect(() => {
@@ -199,15 +212,57 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
         }
     };
 
-    const handleSave = async () => {
+    const savedTitle = project?.title || '';
+    const savedDescription = project?.description || '';
+    const savedStatus = project?.status || 'planning';
+    const savedPriority = project?.priority || 'medium';
+
+    const titleChanged = editData.title !== savedTitle;
+    const descriptionChanged = editData.description !== savedDescription;
+    const statusChanged = editData.status !== savedStatus;
+    const priorityChanged = editData.priority !== savedPriority;
+    const hasSettingsChanges = Boolean(
+        activeTab === 'settings' && (titleChanged || descriptionChanged || statusChanged || priorityChanged)
+    );
+    const changedLabels = [
+        titleChanged && 'Name',
+        descriptionChanged && 'Description',
+        statusChanged && 'Status',
+        priorityChanged && 'Priority',
+    ].filter(Boolean);
+
+    const handleCancelSettings = () => {
+        setEditData({
+            title: savedTitle,
+            description: savedDescription,
+            status: savedStatus,
+            priority: savedPriority,
+            visibility: project?.visibility || 'private'
+        });
+    };
+
+    const handleSave = async (e) => {
+        if (e?.preventDefault) e.preventDefault();
+        if (!hasSettingsChanges) return;
         setSaving(true);
         try {
+            const payload = {
+                title: editData.title,
+                description: editData.description,
+                status: editData.status,
+                priority: editData.priority,
+            };
             const endpoint = teamId && teamId !== 'null' ? `${BASE_URL}/teams/${teamId}/projects/${projectId}` : `${BASE_URL}/personal-projects/${projectId}`;
-            const res = await axios.patch(endpoint, editData, { withCredentials: true });
-            setProject(res.data.project);
-            setIsEditing(false);
-            dispatch(setProjectDetail({ projectId, project: res.data.project }));
-            dispatch(updateProjectInTeam({ teamId, project: res.data.project }));
+            const res = await axios.patch(endpoint, payload, { withCredentials: true });
+            const updatedProject = res.data.project;
+            setProject(updatedProject);
+            dispatch(setProjectDetail({ projectId, project: updatedProject, repository }));
+            dispatch(updateProjectInTeam({ teamId, project: updatedProject }));
+            setAlertData({
+                type: 'success',
+                title: 'Changes Saved',
+                message: 'Project settings saved successfully.'
+            });
         } catch (err) {
             setAlertData({ type: 'error', message: err.response?.data?.error || "Failed to update project" });
         } finally {
@@ -603,7 +658,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
         <div className="space-y-6 flex-1 flex flex-col">
             <button onClick={onBack} className="text-theme-text-muted hover:text-theme-text-primary flex items-center gap-2 text-sm font-semibold transition-colors">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m15 18l-6-6l6-6" /></svg>
-                Back to Projects
+                {backLabel}
             </button>
 
             <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 relative shadow-lg">
@@ -656,91 +711,39 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     </div>
                 </div>
 
-                {isEditing ? (
-                    <div className="space-y-4 max-w-2xl">
-                        <input
-                            type="text"
-                            value={editData.title}
-                            onChange={e => setEditData({ ...editData, title: e.target.value })}
-                            className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-2.5 text-theme-text-primary font-bold text-xl focus:outline-none focus:border-white/[0.2]"
-                        />
-                        <WritingBenchField
-                            label="Project Description"
-                            value={editData.description}
-                            onChange={(text) => setEditData({ ...editData, description: text })}
-                            maxLength={1000}
-                            size="compact"
-                            placeholder="What are the goals of this project?"
-                        />
-                        <div className="flex gap-4">
-                            <CustomSelect
-                                value={editData.status}
-                                onChange={e => setEditData({ ...editData, status: e.target.value })}
-                                className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-3 py-2 text-theme-text-primary text-sm focus:outline-none focus:border-white/[0.2]"
-                            >
-                                <option value="planning">Planning</option>
-                                <option value="active">Active</option>
-                                <option value="on_hold">On Hold</option>
-                                <option value="completed">Completed</option>
-                            </CustomSelect>
-                            <CustomSelect
-                                value={editData.priority}
-                                onChange={e => setEditData({ ...editData, priority: e.target.value })}
-                                className="bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-3 py-2 text-theme-text-primary text-sm focus:outline-none focus:border-white/[0.2]"
-                            >
-                                <option value="low">Low</option>
-                                <option value="medium">Medium</option>
-                                <option value="high">High</option>
-                                <option value="urgent">Urgent</option>
-                            </CustomSelect>
-                        </div>
-                        <div className="flex gap-3 pt-2">
-                            <button onClick={handleSave} disabled={saving} className="bg-theme-text-primary hover:opacity-90 text-theme-bg-primary font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-[0_0_15px_rgba(255,255,255,0.1)] active:scale-95">
-                                {saving ? 'Saving...' : 'Save'}
-                            </button>
-                            <button onClick={() => setIsEditing(false)} className="bg-theme-bg-secondary hover:bg-theme-bg-tertiary border border-theme-border-primary/10 text-theme-text-secondary font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors">
-                                Cancel
-                            </button>
-                        </div>
+                <div>
+                    <div className="flex items-center gap-3 mb-2">
+                        <h2 className="text-2xl font-black text-theme-text-primary tracking-tight">{project.title}</h2>
                     </div>
-                ) : (
-                    <div>
-                        <div className="flex items-center gap-3 mb-2">
-                            <h2 className="text-2xl font-black text-theme-text-primary tracking-tight">{project.title}</h2>
-                            <button onClick={() => setIsEditing(true)} className="text-theme-text-disabled hover:text-theme-text-primary transition-colors p-1 rounded-lg hover:bg-theme-bg-tertiary">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83l3.75 3.75z" /></svg>
-                            </button>
-                        </div>
-                        <div className="flex items-center gap-2 mb-4">
-                            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border bg-theme-bg-tertiary text-theme-text-secondary border-white/[0.08]">
-                                {project.teamName || (teamId && teamId !== 'null' ? 'Team Project' : 'Personal')}
-                            </span>
-                            <span className={`text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border ${getStatusColor(project.status)}`}>
-                                {project.status.replace('_', ' ')}
-                            </span>
-                            <span className={`text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border ${getPriorityColor(project.priority)}`}>
-                                {project.priority}
-                            </span>
-                            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border bg-theme-bg-overlay/50 text-theme-text-secondary border-theme-border-primary/10/50 flex items-center gap-1.5">
-                                {project.visibility === 'public' ? (
-                                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-                                ) : (
-                                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-                                )}
-                                {project.visibility || 'private'}
-                            </span>
-                        </div>
-                        <div className="max-w-3xl rounded-2xl bg-[#15161a] px-5 py-4 mt-1">
-                            <ExpandableMistBlock collapsedHeight={160} mistColor="#15161a">
-                                <WritingBenchContent
-                                    value={project.description}
-                                    fallbackMode="markdown"
-                                    emptyText="No description provided."
-                                />
-                            </ExpandableMistBlock>
-                        </div>
+                    <div className="flex flex-wrap items-center gap-2 mb-4">
+                        <span className="text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border bg-theme-bg-tertiary text-theme-text-secondary border-white/[0.08]">
+                            {project.teamName || (teamId && teamId !== 'null' ? 'Team Project' : 'Personal')}
+                        </span>
+                        <span className={`text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border ${getStatusColor(project.status)}`}>
+                            {project.status.replace('_', ' ')}
+                        </span>
+                        <span className={`text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border ${getPriorityColor(project.priority)}`}>
+                            {project.priority}
+                        </span>
+                        <span className="text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-1 rounded-lg border bg-theme-bg-overlay/50 text-theme-text-secondary border-theme-border-primary/10/50 flex items-center gap-1.5">
+                            {project.visibility === 'public' ? (
+                                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                            ) : (
+                                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                            )}
+                            {project.visibility || 'private'}
+                        </span>
                     </div>
-                )}
+                    <div className="max-w-3xl rounded-2xl bg-[#15161a] px-5 py-4 mt-1">
+                        <ExpandableMistBlock collapsedHeight={160} mistColor="#15161a">
+                            <WritingBenchContent
+                                value={project.description}
+                                fallbackMode="markdown"
+                                emptyText="No description provided."
+                            />
+                        </ExpandableMistBlock>
+                    </div>
+                </div>
             </div>
 
             {/* Tab Navigation */}
@@ -800,8 +803,65 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                     />
                 </div>
             ) : (
-                <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                <div className={`grid grid-cols-1 xl:grid-cols-3 gap-6 transition-[padding] duration-300 ${hasSettingsChanges ? 'pb-24' : ''}`}>
                     <div className="xl:col-span-2 space-y-6">
+                    {/* General Settings (Name, Description, Status & Priority) */}
+                    <div className="bg-transparent rounded-2xl py-2 space-y-6">
+                        <h3 className="text-lg font-bold text-theme-text-primary">General Settings</h3>
+
+                        <form onSubmit={handleSave} className="space-y-5">
+                            <div>
+                                <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Project Name</label>
+                                <input
+                                    type="text"
+                                    value={editData.title}
+                                    maxLength={100}
+                                    onChange={(e) => setEditData({ ...editData, title: e.target.value })}
+                                    className="w-full bg-[#15161a] hover:bg-[#191b20] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:ring-1 focus:ring-white/25 transition-all"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Description</label>
+                                <WritingBenchField
+                                    label="Project Description"
+                                    value={editData.description}
+                                    onChange={(text) => setEditData({ ...editData, description: text })}
+                                    maxLength={1000}
+                                    size="xs"
+                                    placeholder="Describe what this project is building..."
+                                />
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Status</label>
+                                    <CustomSelect
+                                        value={editData.status}
+                                        onChange={(e) => setEditData({ ...editData, status: e.target.value })}
+                                        className="w-full bg-[#15161a] hover:bg-[#191b20] rounded-xl px-4 py-3 text-sm font-semibold text-theme-text-primary transition-colors"
+                                    >
+                                        <option value="planning">Planning</option>
+                                        <option value="active">Active</option>
+                                        <option value="on_hold">On Hold</option>
+                                        <option value="completed">Completed</option>
+                                    </CustomSelect>
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Priority</label>
+                                    <CustomSelect
+                                        value={editData.priority}
+                                        onChange={(e) => setEditData({ ...editData, priority: e.target.value })}
+                                        className="w-full bg-[#15161a] hover:bg-[#191b20] rounded-xl px-4 py-3 text-sm font-semibold text-theme-text-primary transition-colors"
+                                    >
+                                        <option value="low">Low</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="high">High</option>
+                                        <option value="urgent">Urgent</option>
+                                    </CustomSelect>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
                     {/* GitHub Connection Settings */}
                     <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 space-y-4 shadow-lg relative">
                         <div className="absolute top-0 left-0 right-0 h-px bg-white/10" />
@@ -1286,6 +1346,57 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId 
                 onEditLink={handleEditLink}
                 loading={addingLink}
             />
+
+            {typeof document !== 'undefined' && createPortal(
+                <AnimatePresence>
+                    {hasSettingsChanges && (
+                        <motion.div
+                            role="region"
+                            aria-label="Unsaved project settings changes"
+                            initial={{ opacity: 0, y: 36, scale: 0.94 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: 24, scale: 0.95 }}
+                            transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.8 }}
+                            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9000] w-[min(560px,calc(100vw-2rem))]"
+                        >
+                            <div className="bg-[#191a20]/95 backdrop-blur-2xl rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.85)] px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                                <div className="flex items-center gap-3 min-w-0">
+                                    <span className="w-2 h-2 rounded-full bg-white shrink-0 animate-pulse" aria-hidden="true" />
+                                    <div className="min-w-0">
+                                        <p className="text-sm font-bold text-white leading-tight">Unsaved changes</p>
+                                        <p className="text-[11px] text-zinc-400 truncate mt-0.5">
+                                            Modified: {changedLabels.join(', ')}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-center gap-2 shrink-0 ml-auto">
+                                    <button
+                                        type="button"
+                                        onClick={handleCancelSettings}
+                                        disabled={saving}
+                                        className="px-4 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.14] text-zinc-200 hover:text-white text-xs font-bold transition-colors disabled:opacity-40 cursor-pointer"
+                                    >
+                                        Cancel
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={handleSave}
+                                        disabled={saving || !editData.title.trim()}
+                                        className="px-5 py-2 rounded-xl bg-white hover:bg-zinc-200 text-black text-xs font-bold transition-colors shadow-md disabled:opacity-50 cursor-pointer flex items-center gap-2"
+                                    >
+                                        {saving && (
+                                            <span className="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                                        )}
+                                        <span>{saving ? 'Saving...' : 'Save Changes'}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>,
+                document.body
+            )}
         </div>
     );
 };

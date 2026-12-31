@@ -180,13 +180,31 @@ const ArchitectureAnalysisSchema = new Schema({
     dataModels: [{
       id: String,
       name: String,
+      kind: { type: String, default: 'collection' }, // 'collection' | 'table' | 'subschema'
+      collectionName: String,
+      aliases: [String],
+      timestamps: { type: Boolean, default: false },
       file: String,
+      databaseId: String,
       database: String,             // which database this belongs to
+      status: { type: String, default: 'complete' },
       fields: [{
         name: String,
         type: { type: String },
+        isArray: { type: Boolean, default: false },
         required: { type: Boolean, default: false },
-        ref: String                  // foreign key / reference
+        primaryKey: { type: Boolean, default: false },
+        unique: { type: Boolean, default: false },
+        index: { type: Boolean, default: false },
+        default: String,
+        enum: [String],
+        ref: String,                 // foreign key / raw reference
+        refPath: String,             // polymorphic reference field
+        resolvedRef: String          // resolved target model name
+      }],
+      indexes: [{
+        fields: [String],
+        unique: { type: Boolean, default: false }
       }],
       evidence: [String],
       confidence: { type: Number, default: 0.5 }

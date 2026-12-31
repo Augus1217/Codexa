@@ -1,22 +1,31 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Filter } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { SlidersHorizontal, ChevronDown, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const AdvancedFilter = ({ config, value, onChange }) => {
+const AdvancedFilter = ({ config = [], value = {}, onChange, title = 'Filters', align = 'left' }) => {
     const [isOpen, setIsOpen] = useState(false);
     const popoverRef = useRef(null);
 
-    // Close on outside click
+    // Close on outside click or Escape
     useEffect(() => {
+        if (!isOpen) return;
         const handleClickOutside = (e) => {
             if (popoverRef.current && !popoverRef.current.contains(e.target)) {
                 setIsOpen(false);
             }
         };
-        if (isOpen) {
-            document.addEventListener('mousedown', handleClickOutside);
-        }
-        return () => document.removeEventListener('mousedown', handleClickOutside);
+        const handleEsc = (e) => {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                setIsOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        window.addEventListener('keydown', handleEsc);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            window.removeEventListener('keydown', handleEsc);
+        };
     }, [isOpen]);
 
     const handleSelect = (categoryId, optionValue) => {
@@ -24,95 +33,120 @@ const AdvancedFilter = ({ config, value, onChange }) => {
     };
 
     const handleReset = () => {
-        const resetVal = {};
+        const resetVal = { ...value };
         config.forEach(c => {
-            resetVal[c.id] = c.options.length > 0 ? c.options[0].value : '';
+            resetVal[c.id] = c.options?.length > 0 ? c.options[0].value : '';
         });
         onChange(resetVal);
     };
 
-    // Count how many filters are active (ignoring the default/first option for each category)
-    const activeFilterCount = Object.values(value).filter((val, index) => {
-        const categoryId = Object.keys(value)[index];
-        const categoryConfig = config.find(c => c.id === categoryId);
-        const defaultValue = categoryConfig?.options?.length > 0 ? categoryConfig.options[0].value : '';
-        return val !== defaultValue && val !== '';
-    }).length;
+    const activeLabels = config
+        .map(category => {
+            const currentVal = value[category.id];
+            const defaultVal = category.options?.length > 0 ? category.options[0].value : '';
+            if (currentVal === defaultVal || currentVal === '' || currentVal === undefined) return null;
+            return category.options.find(opt => opt.value === currentVal)?.label || null;
+        })
+        .filter(Boolean);
+
+    const activeFilterCount = activeLabels.length;
+    const summaryText = activeFilterCount > 0 ? activeLabels.join(' · ') : 'Filters';
+    const colCount = config.length;
+    const panelWidthClass = colCount >= 3
+        ? 'w-[min(640px,calc(100vw-2rem))] sm:max-w-[calc(100vw-7.5rem)]'
+        : colCount === 2
+            ? 'w-[min(460px,calc(100vw-2rem))] sm:max-w-[calc(100vw-7.5rem)]'
+            : 'w-[min(280px,calc(100vw-2rem))]';
+    const gridClass = colCount >= 3
+        ? 'grid grid-cols-1 sm:grid-cols-3 gap-2'
+        : colCount === 2
+            ? 'grid grid-cols-1 sm:grid-cols-2 gap-2'
+            : 'grid grid-cols-1 gap-2';
 
     return (
         <div className="relative" ref={popoverRef}>
             <button
-                onClick={() => setIsOpen(!isOpen)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-[15px] font-semibold transition-all border ${
-                    activeFilterCount > 0 
-                    ? 'bg-theme-text-primary text-theme-bg-primary border-theme-text-primary' 
-                    : 'bg-transparent text-theme-text-primary border-theme-border-primary/20 hover:border-theme-text-primary'
-                }`}
+                type="button"
+                onClick={() => setIsOpen(prev => !prev)}
+                aria-haspopup="menu"
+                aria-expanded={isOpen}
+                className="h-11 px-4 rounded-2xl bg-[#15161a] hover:bg-[#1c1e24] text-sm font-semibold text-zinc-200 hover:text-white inline-flex items-center justify-between gap-2.5 transition-colors cursor-pointer max-w-[260px] sm:max-w-[300px]"
             >
-                <Filter className="w-4 h-4" />
-                Filter
-                {activeFilterCount > 0 && (
-                    <span className="flex items-center justify-center w-5 h-5 rounded-full bg-theme-bg-primary text-theme-text-primary text-[11px] ml-1">
-                        {activeFilterCount}
-                    </span>
-                )}
+                <span className="inline-flex items-center gap-2 min-w-0">
+                    <SlidersHorizontal size={15} className="shrink-0 text-zinc-400" />
+                    <span className="truncate">{summaryText}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 shrink-0">
+                    {activeFilterCount > 0 && (
+                        <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-white text-black text-[10px] font-bold inline-flex items-center justify-center leading-none">
+                            {activeFilterCount}
+                        </span>
+                    )}
+                    <ChevronDown
+                        size={15}
+                        className={`text-zinc-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                    />
+                </span>
             </button>
 
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                        role="menu"
+                        aria-label={title}
+                        initial={{ opacity: 0, y: -6, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 10, scale: 0.98 }}
-                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }} // smooth apple-like spring
-                        className="absolute left-0 top-full mt-3 w-[calc(100vw-40px)] sm:w-[480px] bg-theme-bg-primary border border-theme-border-primary/10 shadow-[0_24px_60px_rgba(0,0,0,0.12)] rounded-[24px] z-[100] overflow-hidden flex flex-col"
+                        exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                        transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                        className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} top-full mt-2 z-50 ${panelWidthClass} rounded-2xl bg-[#15161a] shadow-[0_20px_56px_rgba(0,0,0,0.78)] p-2.5 overflow-hidden`}
                     >
                         {/* Header */}
-                        <div className="flex items-center justify-between px-6 py-5 border-b border-theme-border-primary/10">
-                            <h3 className="text-2xl font-bold text-theme-text-primary tracking-tight">Filters</h3>
-                            <button 
-                                onClick={handleReset}
-                                className="text-[15px] font-medium text-theme-text-muted hover:text-theme-text-primary transition-colors underline decoration-transparent hover:decoration-theme-text-primary underline-offset-4"
-                            >
-                                Reset filters
-                            </button>
+                        <div className="flex items-center justify-between px-2 py-1.5 mb-1.5">
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                                {title}
+                            </span>
+                            {activeFilterCount > 0 && (
+                                <button
+                                    type="button"
+                                    onClick={handleReset}
+                                    className="text-[11px] font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                                >
+                                    Clear all
+                                </button>
+                            )}
                         </div>
 
-                        {/* Body */}
-                        <div className="px-6 py-6 space-y-8 max-h-[65vh] overflow-y-auto custom-scrollbar">
-                            {config.map(category => (
-                                <div key={category.id} className="space-y-4">
-                                    <h4 className="text-[14px] font-semibold text-theme-text-muted uppercase tracking-wider">{category.label}</h4>
-                                    <div className="flex flex-wrap gap-2.5">
+                        {/* Body — Parallel Category Columns */}
+                        <div className={`max-h-[70vh] overflow-y-auto scrollbar-none custom-scrollbar ${gridClass}`}>
+                            {config.map((category) => (
+                                <div key={category.id} className="min-w-0 rounded-xl bg-white/[0.025] p-1.5">
+                                    <div className="px-2.5 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+                                        {category.label}
+                                    </div>
+                                    <div className="space-y-0.5 max-h-[260px] overflow-y-auto scrollbar-none custom-scrollbar">
                                         {category.options.map(opt => {
                                             const isSelected = value[category.id] === opt.value;
                                             return (
                                                 <button
-                                                    key={opt.value}
+                                                    key={String(opt.value || 'all')}
+                                                    type="button"
+                                                    role="menuitemradio"
+                                                    aria-checked={isSelected}
                                                     onClick={() => handleSelect(category.id, opt.value)}
-                                                    className={`px-5 py-2.5 rounded-full text-[15px] font-medium transition-all duration-200 ${
-                                                        isSelected 
-                                                        ? 'bg-theme-text-primary text-theme-bg-primary border-transparent shadow-sm' 
-                                                        : 'bg-transparent text-theme-text-secondary border border-theme-border-primary/20 hover:border-theme-text-primary hover:text-theme-text-primary'
+                                                    className={`w-full text-left px-3 py-2 rounded-lg text-[13px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                                        isSelected
+                                                            ? 'bg-white/[0.1] text-white font-semibold'
+                                                            : 'text-zinc-300 hover:text-white hover:bg-white/[0.05] font-medium'
                                                     }`}
                                                 >
-                                                    {opt.label}
+                                                    <span className="truncate">{opt.label}</span>
+                                                    {isSelected && <Check size={14} className="shrink-0 text-white" />}
                                                 </button>
                                             );
                                         })}
                                     </div>
                                 </div>
                             ))}
-                        </div>
-
-                        {/* Footer */}
-                        <div className="px-6 py-4 border-t border-theme-border-primary/10 bg-theme-bg-primary flex items-center justify-end">
-                            <button
-                                onClick={() => setIsOpen(false)}
-                                className="px-8 py-3 rounded-xl text-[16px] font-bold bg-theme-text-primary text-theme-bg-primary shadow-sm hover:opacity-90 transition-all active:scale-[0.98]"
-                            >
-                                Done
-                            </button>
                         </div>
                     </motion.div>
                 )}

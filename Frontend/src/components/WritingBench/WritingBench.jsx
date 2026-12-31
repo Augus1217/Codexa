@@ -62,7 +62,10 @@ export function WritingBench({
         () => formatWritingBenchPlaceholder(placeholder),
         [placeholder],
     );
-    const extensions = useMemo(() => writingBenchExtensions(maxLength), [maxLength]);
+    const extensions = useMemo(
+        () => writingBenchExtensions(maxLength, fallbackMode),
+        [maxLength, fallbackMode],
+    );
 
     const syncMenu = useCallback((editor) => {
         if (!wrapper.current) return;

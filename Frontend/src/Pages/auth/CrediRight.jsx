@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { CodexaMark } from "@/components/CodexaBrand";
 
 const socialLinks = [
     {
@@ -125,8 +126,8 @@ const CrediRight = () => {
                             <div className="absolute inset-0 rounded-2xl z-0 overflow-hidden pointer-events-none bg-[radial-gradient(circle_at_top_right,rgba(255, 255, 255,.18),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(255, 255, 255,.15),transparent_35%)]" />
 
                             {/* Illustration */}
-                            <div className="relative z-10 w-full flex rounded-xl bg-white/10 items-center justify-center p-6 border border-white/5">
-                                <img className="w-32 h-32 sm:w-40 sm:h-40 lg:w-52 lg:h-52 text-white object-contain drop-shadow-md" src="https://res.cloudinary.com/dggoaxqxl/image/upload/v1779801993/Untitled_design_3_-Photoroom_hkidic.webp" alt="Codexa Logo" />
+                            <div className="relative z-10 w-full flex rounded-xl bg-white/10 items-center justify-center p-8 border border-white/5 text-white">
+                                <CodexaMark className="w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44 drop-shadow-md" />
                             </div>
 
                             {/* Content */}

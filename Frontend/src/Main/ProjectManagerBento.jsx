@@ -51,7 +51,7 @@ const featureTabs = [
 const ProjectManagerBento = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   return (
-    <section className="w-full bg-black text-white py-24 px-4 md:px-8 font-poppins relative overflow-hidden">
+    <section className="w-full bg-black text-white py-24 px-4 md:px-8 font-display relative overflow-hidden">
       {/* Background ambient lighting */}
       <div className="pointer-events-none absolute top-0 left-1/4 w-[800px] h-[600px] bg-gradient-to-br from-white/10 via-white/5 to-transparent blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 right-0 w-[600px] h-[500px] bg-gradient-to-tl from-blue-500/10 via-transparent to-transparent blur-[100px]" />
@@ -60,8 +60,12 @@ const ProjectManagerBento = () => {
       <div className="max-w-[1500px] mx-auto relative z-10 flex flex-col mb-[100px]">
         {/* Section Header */}
         <div className="mb-10 text-center md:text-left px-4 md:px-8">
-          <h2 className="text-4xl md:text-5xl font-medium text-white tracking-tight mb-2">
-            Deliver real productivity for<br className="hidden md:block" /> every team
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-white tracking-[-0.035em] leading-[1.06] mb-2">
+            Deliver real productivity for
+            <br className="hidden md:block" />{" "}
+            <span className="font-editorial italic font-normal tracking-[-0.01em] text-zinc-300">
+              every team.
+            </span>
           </h2>
         </div>
 
@@ -182,12 +186,15 @@ const ProjectManagerBento = () => {
 
         {/* Section Header */}
         <div className="mb-16 text-center md:text-start flex flex-col md:items-start items-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#0a0a0a] border border-white/10 text-xs font-semibold uppercase tracking-widest text-gray-400 mb-6 rounded-full shadow-lg">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#0a0a0a] border border-white/10 text-[11px] font-tech font-medium uppercase tracking-[0.16em] text-zinc-400 mb-6 rounded-full shadow-lg">
             <Briefcase className="w-3.5 h-3.5 text-zinc-300" />
             <span>Project Management Engine</span>
           </div>
-          <h2 className="font-semibold text-3xl sm:text-4xl lg:text-5xl leading-tight text-white mb-4">
-            Orchestrate your workflow with <span className="text-white/70 italic">precision.</span>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-[1.06] tracking-[-0.035em] text-white mb-4">
+            Orchestrate your workflow with{" "}
+            <span className="font-editorial italic font-normal tracking-[-0.01em] text-zinc-300">
+              precision.
+            </span>
           </h2>
           <p className="text-gray-400 text-base md:text-lg max-w-2xl leading-relaxed">
             A comprehensive hub to initialize projects, manage issues, track feature requests, and analyze team contributions in real-time.

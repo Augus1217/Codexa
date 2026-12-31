@@ -15,8 +15,11 @@ import Lines2 from "./Lines2";
 import FullScreenImage from "./FullScreenImage";
 import SecondLanding from "./SecondLanding";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import BASE_URL from "@/Pages/auth/baseURL";
 import axios from "axios";
+import { addUser, removeUser } from "@/utils/userSlice";
+import { extractProfileUser } from "./OpenCodexaButton";
 import ContentSecond2 from "./ContentSecond2";
 import Third from "./Third";
 import Ropes from "./Ropes";
@@ -28,8 +31,12 @@ import seoConfig from "@/seo/seoConfig";
 import { organizationSchema, websiteSchema, softwareApplicationSchema, webPageSchema } from "@/seo/structuredData";
 
 const Hero = () => {
+    const dispatch = useDispatch();
+    const reduxUser = useSelector((state) => state.user?.user);
+    const initialUser = extractProfileUser(reduxUser);
 
-    const [ctaData, setCtaData] = useState("Sign Up");
+    const [ctaData, setCtaData] = useState(initialUser ? "Open Codexa" : "Sign Up");
+    const [currentUser, setCurrentUser] = useState(initialUser);
     useEffect(() => {
         const controller = new AbortController();
 
@@ -43,16 +50,29 @@ const Hero = () => {
                     }
                 );
 
-                if (res.data.success) {
+                if (res.data?.success) {
+                    const profile = extractProfileUser(res.data);
                     setCtaData("Open Codexa");
+                    setCurrentUser(profile);
+                    dispatch(addUser(res.data));
+                } else {
+                    setCtaData("Sign Up");
+                    setCurrentUser(null);
                 }
-            } catch (err) { }
+            } catch (err) {
+                if (axios.isCancel(err) || err.code === "ERR_CANCELED") return;
+                if (err.response?.status === 401) {
+                    setCtaData("Sign Up");
+                    setCurrentUser(null);
+                    dispatch(removeUser());
+                }
+            }
         };
 
         checkAuth();
 
         return () => controller.abort();
-    }, []);
+    }, [dispatch]);
     const [loading, setLoading] = useState(true);
 
     // ✅ Run once
@@ -81,7 +101,7 @@ const Hero = () => {
     }, [loading]);
 
     return (
-        <div className="h-screen bg-gray-200 overflow-y-auto scrollbar-none">
+        <div className="h-screen bg-black text-white font-display overflow-y-auto scrollbar-none">
             <SEO
                 {...seoConfig.home}
                 structuredData={[
@@ -98,7 +118,7 @@ const Hero = () => {
             {loading && <Preloader />}
 
 
-            <Main2 ctaData={ctaData} />
+            <Main2 ctaData={ctaData} user={currentUser} />
 
             <ContentFirst />
 
@@ -132,7 +152,7 @@ bg-[size:90px_90px]
                 <Ropes />
 
                 <ContentThird />
-                <Footer />
+                <Footer user={currentUser} />
             </div>
 
 

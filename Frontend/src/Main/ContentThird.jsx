@@ -102,7 +102,7 @@ const ContentThird = () => {
                 whileTap={{ scale: 0.98 }}
                 type="submit"
                 disabled={isStartSubmitting}
-                className="bg-[#fff] border-[3px] border-[#fff] text-black font-black uppercase tracking-wider px-10 py-4 flex items-center justify-center gap-2 hover:bg-[#d441a3] transition-colors whitespace-nowrap"
+                className="bg-[#fff] border-[3px] border-[#fff] text-black font-black uppercase tracking-wider px-10 py-4 flex items-center justify-center gap-2 hover:bg-zinc-200 transition-colors whitespace-nowrap"
               >
                 {isStartSubmitting ? (
                   <Loader2 className="animate-spin w-6 h-6" />

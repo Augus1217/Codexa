@@ -1018,8 +1018,16 @@ function buildOverview(applications, modules, languages, dependencies, apis, dat
   }
 
   if (databases.length > 0) {
-    const dbNames = databases.map(d => `${d.name}${d.orm ? ` (via ${d.orm})` : ''}`);
-    summaryParts.push(`Data is stored in ${dbNames.join(' and ')}.`);
+    const dbNames = databases
+      .map(d => {
+        const label = d.name || d.type || d.orm;
+        if (!label) return null;
+        return `${label}${d.orm && d.orm.toLowerCase() !== label.toLowerCase() ? ` (via ${d.orm})` : ''}`;
+      })
+      .filter(Boolean);
+    if (dbNames.length > 0) {
+      summaryParts.push(`Data is stored in ${dbNames.join(' and ')}.`);
+    }
   }
 
   if (externalServices.length > 0) {

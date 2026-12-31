@@ -49,7 +49,10 @@ async function runDataAnalysis(installationId, owner, name, branch, filteredTree
 
     // Update Diagnostics
     diagnostics.entitiesDetected = entities.length;
+    diagnostics.collectionsDetected = entities.filter(e => e.kind !== 'subschema').length;
+    diagnostics.subschemasDetected = entities.filter(e => e.kind === 'subschema').length;
     diagnostics.relationshipsDetected = relationships.length;
+    diagnostics.indexesDetected = entities.reduce((sum, e) => sum + (Array.isArray(e.indexes) ? e.indexes.length : 0), 0);
     diagnostics.partialEntities = entities.filter(e => e.status === 'partial').length;
     diagnostics.unresolvedReferences = relationships.filter(r => !r.resolved).length;
 
@@ -57,7 +60,7 @@ async function runDataAnalysis(installationId, owner, name, branch, filteredTree
       databases: technologies,
       entities,
       relationships,
-      indexes: [], // Optional: extract indexes if possible
+      indexes: entities.flatMap(e => (e.indexes || []).map(idx => ({ entity: e.name, ...idx }))),
       diagnostics
     };
   } catch (error) {

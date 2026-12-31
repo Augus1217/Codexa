@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import BASE_URL from './auth/baseURL';
 import { setTeams, setAllProjects } from '../utils/projectSlice';
@@ -8,17 +8,18 @@ import CreateProjectModal from './PROJECT-MANAGER/Projects/CreateProjectModal';
 import ProjectDetailPanel from './PROJECT-MANAGER/Projects/ProjectDetailPanel';
 
 import { getVanityProjectUrl } from '../utils/vanityUrls';
-import { Github } from 'lucide-react';
-import CustomSelect from '@/components/ui/CustomSelect';
+import { Github, Plus } from 'lucide-react';
+import AdvancedFilter from '@/components/ui/AdvancedFilter';
+import { WritingBenchContent } from '../components/WritingBench';
 
 
 const pastelCards = [
-    { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
-    { topBg: 'bg-[#E0F8EC]', text: 'text-[#111f18]', tagBorder: 'border-[#111f18]/20', tagText: 'text-[#111f18]' }, // Soft Green
-    { topBg: 'bg-[#F0F0F2]', text: 'text-[#18111f]', tagBorder: 'border-[#18111f]/20', tagText: 'text-[#18111f]' }, // Soft Purple
-    { topBg: 'bg-[#E0F2FD]', text: 'text-[#11181f]', tagBorder: 'border-[#11181f]/20', tagText: 'text-[#11181f]' }, // Soft Blue
-    { topBg: 'bg-[#FDE0EA]', text: 'text-[#1f1116]', tagBorder: 'border-[#1f1116]/20', tagText: 'text-[#1f1116]' }, // Soft Pink
-    { topBg: 'bg-[#F0F2F5]', text: 'text-[#1a1a1a]', tagBorder: 'border-[#1a1a1a]/20', tagText: 'text-[#1a1a1a]' }  // Soft Gray
+    { topBg: 'bg-[#211e1d]', text: 'text-zinc-100', tagBg: 'bg-white/[0.06]', tagText: 'text-zinc-300' }, // Subtle Warm Charcoal
+    { topBg: 'bg-[#1a221f]', text: 'text-zinc-100', tagBg: 'bg-emerald-400/10', tagText: 'text-emerald-200/90' }, // Subtle Sage Charcoal
+    { topBg: 'bg-[#1c1d22]', text: 'text-zinc-100', tagBg: 'bg-white/[0.08]', tagText: 'text-zinc-200' }, // Subtle Charcoal
+    { topBg: 'bg-[#1a2026]', text: 'text-zinc-100', tagBg: 'bg-sky-400/10', tagText: 'text-sky-200/90' }, // Subtle Slate Blue
+    { topBg: 'bg-[#231c20]', text: 'text-zinc-100', tagBg: 'bg-rose-400/10', tagText: 'text-rose-200/90' }, // Subtle Rose Charcoal
+    { topBg: 'bg-[#1d1f25]', text: 'text-zinc-100', tagBg: 'bg-white/[0.06]', tagText: 'text-zinc-300' }  // Neutral Graphite
 ];
 
 const getColorTheme = (str) => {
@@ -33,6 +34,7 @@ const getColorTheme = (str) => {
 const Projects = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const location = useLocation();
     const params = useParams();
     const issueId = params.issueId;
     // Because of route ambiguity with vanity URLs, React Router might assign the actual projectId to `tab` or `projectName`.
@@ -56,6 +58,73 @@ const Projects = () => {
     const [selectedTeamFilter, setSelectedTeamFilter] = useState('');
     const [statusFilter, setStatusFilter] = useState('');
     const [priorityFilter, setPriorityFilter] = useState('');
+    const createButtonRef = useRef(null);
+
+    // Trigger the + Project button on N+P (simultaneous chord or quick N → P sequence)
+    useEffect(() => {
+        if (selectedProject || createModalOpen) return;
+
+        const pressedKeys = new Set();
+        let nPressedAt = 0;
+        const SEQUENCE_WINDOW_MS = 800;
+
+        const isEditableTarget = (target) => {
+            if (!(target instanceof Element)) return false;
+            const tag = target.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+            if (target.isContentEditable) return true;
+            return Boolean(target.closest('[contenteditable="true"], .ProseMirror'));
+        };
+
+        const clearKeys = () => {
+            pressedKeys.clear();
+            nPressedAt = 0;
+        };
+
+        const handleKeyDown = (e) => {
+            if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+            if (isEditableTarget(e.target)) return;
+
+            const key = e.key?.toLowerCase();
+            if (key !== 'n' && key !== 'p') return;
+
+            const now = Date.now();
+            pressedKeys.add(key);
+
+            if (key === 'n') {
+                if (pressedKeys.has('p')) {
+                    e.preventDefault();
+                    clearKeys();
+                    createButtonRef.current?.click();
+                } else {
+                    nPressedAt = now;
+                }
+                return;
+            }
+
+            if (key === 'p' && (pressedKeys.has('n') || now - nPressedAt <= SEQUENCE_WINDOW_MS)) {
+                e.preventDefault();
+                clearKeys();
+                createButtonRef.current?.click();
+            }
+        };
+
+        const handleKeyUp = (e) => {
+            const key = e.key?.toLowerCase();
+            if (key === 'n' || key === 'p') {
+                pressedKeys.delete(key);
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        window.addEventListener('keyup', handleKeyUp);
+        window.addEventListener('blur', clearKeys);
+        return () => {
+            window.removeEventListener('keydown', handleKeyDown);
+            window.removeEventListener('keyup', handleKeyUp);
+            window.removeEventListener('blur', clearKeys);
+        };
+    }, [selectedProject, createModalOpen]);
 
     useEffect(() => {
         if (!isAllProjectsFetched) {
@@ -242,7 +311,8 @@ const Projects = () => {
         const matchesSearch = !searchQuery.trim() ||
             (project.title && project.title.toLowerCase().includes(searchQuery.toLowerCase())) ||
             (project.description && project.description.toLowerCase().includes(searchQuery.toLowerCase()));
-        const matchesTeam = !selectedTeamFilter || project.teamId === selectedTeamFilter;
+        const matchesTeam = !selectedTeamFilter ||
+            (selectedTeamFilter === 'personal' ? !project.teamId : project.teamId === selectedTeamFilter);
         const matchesStatus = !statusFilter || project.status === statusFilter;
         const matchesPriority = !priorityFilter || project.priority === priorityFilter;
         return matchesSearch && matchesTeam && matchesStatus && matchesPriority;
@@ -267,9 +337,22 @@ const Projects = () => {
                         projectId={selectedProject._id}
                         myRole={selectedProject.myRole}
                         initialIssueId={issueId}
+                        backLabel={
+                            typeof location.state?.returnTo === 'string' && location.state.returnTo.startsWith('/app/')
+                                ? (location.state?.returnLabel || 'Back to Team Projects')
+                                : 'Back to Projects'
+                        }
                         onBack={() => {
+                            const returnTo = location.state?.returnTo;
+                            const returnTab = location.state?.returnTab;
                             setSelectedProject(null);
-                            navigate('/app/projects');
+                            if (typeof returnTo === 'string' && returnTo.startsWith('/app/')) {
+                                navigate(returnTo, {
+                                    state: returnTab ? { initialTab: returnTab } : undefined,
+                                });
+                            } else {
+                                navigate('/app/projects');
+                            }
                         }}
                     />
                 </div>
@@ -297,14 +380,30 @@ const Projects = () => {
                             Collaborate, oversee tasks, and drive your initiatives forward across all your teams in a single command dashboard.
                         </p>
                     </div>
-                    <div className="flex items-center gap-4 w-full md:w-auto">
+                    <div className="flex items-center gap-4 shrink-0">
+                        {/* Solid White + Project Action Button with N + P Keycap Hint */}
                         <button
+                            ref={createButtonRef}
+                            type="button"
                             onClick={() => setCreateModalOpen(true)}
-                            title="Create a new project"
-                            className="w-full sm:w-auto bg-theme-text-primary hover:opacity-90 text-theme-bg-primary font-bold py-2.5 px-5 rounded-xl transition-all duration-200 shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_25px_rgba(255,255,255,0.25)] active:scale-95 disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-2 text-sm"
+                            title="New Project (N + P)"
+                            aria-label="New Project (N + P)"
+                            aria-keyshortcuts="n p"
+                            className="h-11 px-4 shrink-0 rounded-2xl bg-white hover:bg-zinc-200 active:scale-95 text-black inline-flex items-center justify-center gap-2 sm:gap-2.5 transition-all duration-200 cursor-pointer shadow-[0_6px_20px_rgba(255,255,255,0.12)] focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black whitespace-nowrap"
                         >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4" /></svg>
-                            New Project
+                            <Plus size={18} className="text-black shrink-0" strokeWidth={2.5} />
+                            <span className="text-[14px] font-bold tracking-tight text-black leading-none">
+                                Project
+                            </span>
+                            <span className="hidden sm:inline-flex items-center gap-1 select-none pl-0.5" aria-hidden="true">
+                                <kbd className="min-w-[20px] h-5 px-1.5 rounded-md bg-black/[0.08] text-black/80 font-mono text-[10px] font-bold inline-flex items-center justify-center leading-none">
+                                    N
+                                </kbd>
+                                <span className="text-[10px] font-semibold text-black/45 leading-none">+</span>
+                                <kbd className="min-w-[20px] h-5 px-1.5 rounded-md bg-black/[0.08] text-black/80 font-mono text-[10px] font-bold inline-flex items-center justify-center leading-none">
+                                    P
+                                </kbd>
+                            </span>
                         </button>
                     </div>
                 </div>
@@ -314,26 +413,26 @@ const Projects = () => {
                     {/* Total Projects Card */}
                     <div
                         onClick={() => { resetFilters(); navigate('/app/projects'); }}
-                        className="group relative bg-theme-bg-primary border border-theme-border-primary/10 hover:border-white/[0.12] rounded-2xl p-4 md:p-6 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 overflow-hidden flex items-center justify-between"
+                        className="group relative bg-[#15161a] hover:bg-[#1b1c21] rounded-2xl p-4 md:p-6 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 shadow-[0_4px_24px_rgba(0,0,0,0.45)] overflow-hidden flex items-center justify-between"
                     >
                         <div className="relative z-10">
                             <div className="flex items-center gap-2.5 mb-3">
-                                <div className="w-9 h-9 rounded-xl bg-theme-bg-secondary border border-white/[0.08] flex items-center justify-center text-theme-text-primary">
+                                <div className="w-9 h-9 rounded-xl bg-white/[0.06] flex items-center justify-center text-zinc-100">
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                                     </svg>
                                 </div>
-                                <span className="text-xs font-semibold uppercase tracking-wider text-theme-text-muted group-hover:text-theme-text-secondary transition-colors">
+                                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400 group-hover:text-zinc-200 transition-colors">
                                     Total Projects
                                 </span>
                             </div>
-                            <div className="text-3xl md:text-4xl font-black text-theme-text-primary tracking-tight flex items-baseline gap-2">
+                            <div className="text-3xl md:text-4xl font-black text-zinc-100 tracking-tight flex items-baseline gap-2">
                                 {loading ? <span className="text-2xl text-zinc-600 animate-pulse">---</span> : allProjects.length}
-                                <span className="text-xs text-theme-text-disabled font-normal">Across all teams</span>
+                                <span className="text-xs text-zinc-500 font-normal">Across all teams</span>
                             </div>
                         </div>
                         <div className="relative z-10 flex flex-col items-end justify-between h-full">
-                            <span className="text-xs font-semibold text-theme-text-muted group-hover:text-theme-text-primary flex items-center gap-1 mt-2 transition-colors">
+                            <span className="text-xs font-semibold text-zinc-400 group-hover:text-white flex items-center gap-1 mt-2 transition-colors">
                                 View Initiatives
                                 <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
                             </span>
@@ -343,26 +442,26 @@ const Projects = () => {
                     {/* Total Teams Card */}
                     <div
                         onClick={() => navigate('/app/teams')}
-                        className="group relative bg-theme-bg-primary border border-theme-border-primary/10 hover:border-white/[0.12] rounded-2xl p-4 md:p-6 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 overflow-hidden flex items-center justify-between"
+                        className="group relative bg-[#15161a] hover:bg-[#1b1c21] rounded-2xl p-4 md:p-6 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 shadow-[0_4px_24px_rgba(0,0,0,0.45)] overflow-hidden flex items-center justify-between"
                     >
                         <div className="relative z-10">
                             <div className="flex items-center gap-2.5 mb-3">
-                                <div className="w-9 h-9 rounded-xl bg-theme-bg-secondary border border-white/[0.08] flex items-center justify-center text-theme-text-primary">
+                                <div className="w-9 h-9 rounded-xl bg-white/[0.06] flex items-center justify-center text-zinc-100">
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                                     </svg>
                                 </div>
-                                <span className="text-xs font-semibold uppercase tracking-wider text-theme-text-muted group-hover:text-theme-text-secondary transition-colors">
+                                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400 group-hover:text-zinc-200 transition-colors">
                                     Total Teams
                                 </span>
                             </div>
-                            <div className="text-3xl md:text-4xl font-black text-theme-text-primary tracking-tight flex items-baseline gap-2">
+                            <div className="text-3xl md:text-4xl font-black text-zinc-100 tracking-tight flex items-baseline gap-2">
                                 {!isTeamsFetched && teams.length === 0 ? <span className="text-2xl text-zinc-600 animate-pulse">---</span> : teams.length}
-                                <span className="text-xs text-theme-text-disabled font-normal">Active workspaces</span>
+                                <span className="text-xs text-zinc-500 font-normal">Active workspaces</span>
                             </div>
                         </div>
                         <div className="relative z-10 flex flex-col items-end justify-between h-full">
-                            <span className="text-xs font-semibold text-theme-text-muted group-hover:text-theme-text-primary flex items-center gap-1 mt-2 transition-colors">
+                            <span className="text-xs font-semibold text-zinc-400 group-hover:text-white flex items-center gap-1 mt-2 transition-colors">
                                 Manage Teams
                                 <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
                             </span>
@@ -370,73 +469,71 @@ const Projects = () => {
                     </div>
                 </div>
 
-                {/* Filter and Search Bar */}
-                <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-4 md:p-3 md:p-5 shadow-lg">
-                    <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
-                        {/* Search Input */}
-                        <div className="relative flex-1">
-                            <svg className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-theme-text-disabled" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
-                            <input
-                                type="text"
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                placeholder="Search project titles or descriptions..."
-                                className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-theme-text-primary placeholder-zinc-500 focus:outline-none focus:border-white/[0.2] transition-all"
-                            />
-                        </div>
+                {/* Search & Combined Filter Bar */}
+                <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                    {/* Search Input */}
+                    <div className="relative flex-1">
+                        <svg className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input
+                            type="text"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            placeholder="Search project titles or descriptions..."
+                            className="w-full h-11 bg-[#15161a] hover:bg-[#191b20] rounded-2xl pl-10 pr-4 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/25 transition-all"
+                        />
+                    </div>
 
-                        {/* Filter Dropdowns */}
-                        <div className="flex flex-wrap sm:flex-nowrap gap-2.5 items-center">
-                            <CustomSelect
-                                value={selectedTeamFilter}
-                                onChange={(e) => setSelectedTeamFilter(e.target.value)}
-                                aria-label="Filter by Team"
-                                className="bg-theme-bg-secondary border border-theme-border-primary/10 text-xs font-medium text-theme-text-secondary rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer min-w-[130px]"
-                            >
-                                <option value="">All Teams</option>
-                                {teams.map(t => (
-                                    <option key={t._id} value={t._id}>{t.name}</option>
-                                ))}
-                            </CustomSelect>
-
-                            <CustomSelect
-                                value={statusFilter}
-                                onChange={(e) => setStatusFilter(e.target.value)}
-                                aria-label="Filter by Status"
-                                className="bg-theme-bg-secondary border border-theme-border-primary/10 text-xs font-medium text-theme-text-secondary rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer min-w-[130px]"
-                            >
-                                <option value="">All Statuses</option>
-                                <option value="planning">Planning</option>
-                                <option value="active">Active</option>
-                                <option value="on_hold">On Hold</option>
-                                <option value="completed">Completed</option>
-                            </CustomSelect>
-
-                            <CustomSelect
-                                value={priorityFilter}
-                                onChange={(e) => setPriorityFilter(e.target.value)}
-                                aria-label="Filter by Priority"
-                                className="bg-theme-bg-secondary border border-theme-border-primary/10 text-xs font-medium text-theme-text-secondary rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-white/[0.2] transition-colors cursor-pointer min-w-[130px]"
-                            >
-                                <option value="">All Priorities</option>
-                                <option value="urgent">Urgent</option>
-                                <option value="high">High</option>
-                                <option value="medium">Medium</option>
-                                <option value="low">Low</option>
-                            </CustomSelect>
-
-                            {isFiltered && (
-                                <button
-                                    onClick={resetFilters}
-                                    className="text-xs text-theme-text-secondary hover:text-theme-text-primary px-3.5 py-2.5 rounded-xl border border-theme-border-primary/10 bg-theme-bg-secondary hover:bg-theme-bg-tertiary font-semibold transition-all shrink-0 flex items-center gap-1.5"
-                                >
-                                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
-                                    Reset
-                                </button>
-                            )}
-                        </div>
+                    {/* Combined Team, Status & Priority Filter Dropdown */}
+                    <div className="flex items-center gap-2 shrink-0">
+                        <AdvancedFilter
+                            title="Filter Projects"
+                            align="right"
+                            config={[
+                                {
+                                    id: 'team',
+                                    label: 'Team',
+                                    options: [
+                                        { value: '', label: 'All Teams' },
+                                        ...teams.map(t => ({ value: t._id, label: t.name })),
+                                        ...(allProjects.some(p => !p.teamId) ? [{ value: 'personal', label: 'Personal' }] : [])
+                                    ]
+                                },
+                                {
+                                    id: 'status',
+                                    label: 'Status',
+                                    options: [
+                                        { value: '', label: 'All Statuses' },
+                                        { value: 'planning', label: 'Planning' },
+                                        { value: 'active', label: 'Active' },
+                                        { value: 'on_hold', label: 'On Hold' },
+                                        { value: 'completed', label: 'Completed' }
+                                    ]
+                                },
+                                {
+                                    id: 'priority',
+                                    label: 'Priority',
+                                    options: [
+                                        { value: '', label: 'All Priorities' },
+                                        { value: 'urgent', label: 'Urgent' },
+                                        { value: 'high', label: 'High' },
+                                        { value: 'medium', label: 'Medium' },
+                                        { value: 'low', label: 'Low' }
+                                    ]
+                                }
+                            ]}
+                            value={{
+                                team: selectedTeamFilter,
+                                status: statusFilter,
+                                priority: priorityFilter
+                            }}
+                            onChange={(next) => {
+                                setSelectedTeamFilter(next.team);
+                                setStatusFilter(next.status);
+                                setPriorityFilter(next.priority);
+                            }}
+                        />
                     </div>
                 </div>
 
@@ -499,14 +596,14 @@ const Projects = () => {
                                         onClick={() => {
                                             navigate(getVanityProjectUrl(project));
                                         }}
-                                        className="flex flex-col bg-theme-text-primary rounded-[32px] cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl border border-gray-200 p-2 group"
+                                        className="flex flex-col bg-[#15161a] hover:bg-[#1b1c21] rounded-[32px] cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1 shadow-[0_4px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.65)] p-2 group"
                                     >
-                                        {/* Inner Colored Top Section */}
+                                        {/* Inner Subtle Charcoal Top Section */}
                                         <div className={`${theme.topBg} p-6 flex-1 flex flex-col rounded-[24px]`}>
                                             {/* Team Name & Github */}
                                             <div className="flex justify-between items-start mb-8">
-                                                <div className="bg-theme-text-primary text-theme-bg-primary text-[14px] font-bold px-4 py-2 rounded-full shadow-sm flex items-center gap-2">
-                                                    <span className="w-2 h-2 rounded-full bg-theme-bg-primary/80" />
+                                                <div className="bg-[#121317]/80 backdrop-blur-sm text-zinc-100 text-[13px] font-bold px-4 py-2 rounded-full flex items-center gap-2">
+                                                    <span className="w-2 h-2 rounded-full bg-zinc-200" />
                                                     {project.teamName}
                                                 </div>
                                                 {project.githubRepo ? (
@@ -515,44 +612,57 @@ const Projects = () => {
                                                         target="_blank"
                                                         rel="noopener noreferrer"
                                                         onClick={(e) => e.stopPropagation()}
-                                                        className="w-10 h-10 rounded-full bg-theme-text-primary flex items-center justify-center text-theme-bg-primary hover:bg-gray-50 transition-colors shadow-sm shrink-0"
+                                                        className="w-10 h-10 rounded-full bg-[#121317]/80 backdrop-blur-sm flex items-center justify-center text-zinc-200 hover:bg-[#272930] hover:text-white transition-colors shrink-0"
                                                         title="View on GitHub"
                                                     >
                                                         <Github size={18} />
                                                     </a>
                                                 ) : (
-                                                    <button className="w-10 h-10 rounded-full bg-theme-text-primary flex items-center justify-center text-theme-bg-primary hover:bg-gray-50 transition-colors shadow-sm shrink-0">
+                                                    <button
+                                                        type="button"
+                                                        className="w-10 h-10 rounded-full bg-[#121317]/80 backdrop-blur-sm flex items-center justify-center text-zinc-200 hover:bg-[#272930] hover:text-white transition-colors shrink-0"
+                                                        aria-label="Open project"
+                                                    >
                                                         <svg className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" /></svg>
                                                     </button>
                                                 )}
                                             </div>
 
-                                            {/* Role, Title & Logo */}
+                                            {/* Role, Title, Description & Avatar */}
                                             <div className="flex justify-between items-start gap-4 mb-8">
                                                 <div className="flex-1 min-w-0 pt-1">
-                                                    <p className={`${theme.text} text-[15px] font-semibold mb-2 uppercase tracking-wide`}>{project.myRole}</p>
-                                                    <h3 className={`${theme.text} text-[26px] font-bold leading-[1.2] line-clamp-3 pr-2`}>{project.title}</h3>
+                                                    <p className="text-zinc-400 text-[13px] font-semibold mb-1.5 uppercase tracking-wide">{project.myRole}</p>
+                                                    <h3 className={`${theme.text} text-[24px] font-bold leading-[1.2] line-clamp-3 pr-2`}>{project.title}</h3>
+                                                    {project.description?.trim() && (
+                                                        <div className="mt-2 max-h-[72px] overflow-hidden">
+                                                            <WritingBenchContent
+                                                                value={project.description}
+                                                                fallbackMode="markdown"
+                                                                className="wb-card-preview"
+                                                            />
+                                                        </div>
+                                                    )}
                                                 </div>
-                                                <div className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-theme-text-primary shadow-sm border border-black/5 mt-1 relative">
+                                                <div className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-[#262830] shadow-sm mt-1 relative">
                                                     {hasPhoto ? (
                                                         <img src={creatorPhoto} alt={creatorName} className="w-full h-full object-cover" />
                                                     ) : (
-                                                        <span className="text-lg font-bold text-theme-bg-primary">{creatorInitials}</span>
+                                                        <span className="text-lg font-bold text-zinc-100">{creatorInitials}</span>
                                                     )}
-                                                    <div className="absolute inset-0 bg-theme-bg-primary opacity-10"></div>
+                                                    <div className="absolute inset-0 bg-black/10"></div>
                                                 </div>
                                             </div>
 
                                             {/* Tags */}
                                             <div className="flex flex-wrap gap-2 mt-auto">
-                                                <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide bg-transparent uppercase`}>
+                                                <span className={`${theme.tagBg} ${theme.tagText} px-3.5 py-1.5 rounded-full text-[12px] font-medium tracking-wide uppercase`}>
                                                     {project.status ? project.status.replace('_', ' ') : 'PLANNING'}
                                                 </span>
-                                                <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide bg-transparent uppercase`}>
+                                                <span className={`${theme.tagBg} ${theme.tagText} px-3.5 py-1.5 rounded-full text-[12px] font-medium tracking-wide uppercase`}>
                                                     {project.priority || 'MEDIUM'}
                                                 </span>
                                                 {(project.links && project.links.length > 0) && (
-                                                    <span className={`border ${theme.tagBorder} ${theme.tagText} px-4 py-1.5 rounded-full text-[13px] font-medium bg-transparent flex items-center gap-1`}>
+                                                    <span className={`${theme.tagBg} ${theme.tagText} px-3.5 py-1.5 rounded-full text-[12px] font-medium flex items-center gap-1`}>
                                                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
                                                         {project.links.length} Links
                                                     </span>
@@ -561,18 +671,21 @@ const Projects = () => {
                                         </div>
 
                                         {/* Bottom Section */}
-                                        <div className="bg-theme-text-primary px-5 py-4 pt-5 pb-5 flex justify-between items-center rounded-b-[24px]">
+                                        <div className="bg-transparent px-5 py-4 pt-5 pb-5 flex justify-between items-center gap-3 rounded-b-[24px]">
                                             <div className="flex flex-col min-w-0">
-                                                <span className="text-[#1a1a1a] font-bold text-[20px] mb-1 truncate max-w-[150px]">
+                                                <span className="text-zinc-100 font-bold text-[20px] mb-1 truncate max-w-[150px]">
                                                     {creatorName}
                                                 </span>
-                                                <div className="flex flex-wrap items-center gap-1.5 text-theme-text-muted text-[14px] font-medium">
+                                                <div className="flex flex-wrap items-center gap-1.5 text-zinc-400 text-[13px] font-medium">
                                                     <span>Created</span>
                                                     <span>{project.createdAt ? new Date(project.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recently'}</span>
                                                 </div>
                                             </div>
                                             
-                                            <button className="bg-theme-bg-primary text-theme-text-primary font-bold px-7 py-3 rounded-full text-[15px] hover:bg-theme-bg-primary transition-colors shrink-0">
+                                            <button
+                                                type="button"
+                                                className="bg-white hover:bg-zinc-200 text-black font-bold px-6 py-2.5 rounded-full text-[14px] transition-colors shrink-0 cursor-pointer"
+                                            >
                                                 Details
                                             </button>
                                         </div>

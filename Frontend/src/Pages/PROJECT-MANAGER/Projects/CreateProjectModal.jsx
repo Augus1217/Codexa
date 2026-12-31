@@ -5,7 +5,7 @@ import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import CustomSelect from '@/components/ui/CustomSelect';
 import { Github, Eye, X } from 'lucide-react';
-import { WritingBenchField } from '../../../components/WritingBench';
+import { WritingBenchField, WritingBenchContent } from '../../../components/WritingBench';
 
 const pastelCards = [
     { topBg: 'bg-[#FDECE0]', text: 'text-[#1f1611]', tagBorder: 'border-[#1f1611]/20', tagText: 'text-[#1f1611]' }, // Soft Orange
@@ -377,9 +377,13 @@ const CreateProjectModal = ({ isOpen, onClose, teamId, availableTeams = [], onSu
                                                         {title.trim() || 'Untitled Project'}
                                                     </h3>
                                                     {description.trim() && (
-                                                        <p className={`${theme.text} text-[12px] opacity-75 mt-1.5 line-clamp-2 leading-relaxed`}>
-                                                            {description.trim()}
-                                                        </p>
+                                                        <div className="mt-1.5 max-h-[76px] overflow-hidden">
+                                                            <WritingBenchContent
+                                                                value={description}
+                                                                fallbackMode="markdown"
+                                                                className="wb-card-preview wb-card-preview-light"
+                                                            />
+                                                        </div>
                                                     )}
                                                 </div>
                                                 <div className="w-12 h-12 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-white shadow-sm border border-black/5 mt-0.5 relative">

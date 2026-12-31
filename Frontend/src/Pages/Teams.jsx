@@ -1,4 +1,6 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef, useId } from "react";
+import { createPortal } from "react-dom";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useSelector, useDispatch } from "react-redux";
 import { useSearchParams, useParams, useNavigate } from "react-router-dom";
 import { getVanityTeamUrl } from "../utils/vanityUrls";
@@ -8,8 +10,8 @@ import { setTeams, addTeam, updateTeamInList, removeTeam } from "../utils/projec
 import CreateTeamModal from "./PROJECT-MANAGER/Teams/CreateTeamModal";
 import JoinTeamModal from "./PROJECT-MANAGER/Teams/JoinTeamModal";
 import TeamDetail from "./PROJECT-MANAGER/Teams/TeamDetail";
-import { Users, Bookmark, AlignLeft, MoreHorizontal, Pin, Settings, Archive, Pencil, Plus, UserPlus } from 'lucide-react';
-import { writingToPlainText } from "../components/WritingBench";
+import { Users, Bookmark, AlignLeft, MoreHorizontal, Pin, Settings, Archive, Plus, UserPlus, X, ArrowUpRight } from 'lucide-react';
+import { WritingBenchContent } from "../components/WritingBench";
 
 const formatTimeAgo = (dateStr) => {
     if (!dateStr) return '';
@@ -56,21 +58,127 @@ const Teams = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const [activeMenuId, setActiveMenuId] = useState(null);
     const [joinModalOpen, setJoinModalOpen] = useState(false);
-    const [actionDropdownOpen, setActionDropdownOpen] = useState(false);
-    const actionDropdownRef = useRef(null);
+    const [actionModalOpen, setActionModalOpen] = useState(false);
+    const actionButtonRef = useRef(null);
+    const modalContainerRef = useRef(null);
+    const createOptionRef = useRef(null);
+    const modalTitleId = useId();
+    const shouldReduceMotion = useReducedMotion();
+    const wasModalOpenRef = useRef(false);
 
+    // Trigger the pencil button on N+T (simultaneous chord or quick N → T sequence)
     useEffect(() => {
-        if (!actionDropdownOpen) return;
-        const handleOutsideClick = (e) => {
-            if (actionDropdownRef.current && !actionDropdownRef.current.contains(e.target)) {
-                setActionDropdownOpen(false);
+        if (selectedTeamId || createModalOpen || joinModalOpen) return;
+
+        const pressedKeys = new Set();
+        let nPressedAt = 0;
+        const SEQUENCE_WINDOW_MS = 800;
+
+        const isEditableTarget = (target) => {
+            if (!(target instanceof Element)) return false;
+            const tag = target.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+            if (target.isContentEditable) return true;
+            return Boolean(target.closest('[contenteditable="true"], .ProseMirror'));
+        };
+
+        const clearKeys = () => {
+            pressedKeys.clear();
+            nPressedAt = 0;
+        };
+
+        const handleKeyDown = (e) => {
+            if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+            if (isEditableTarget(e.target)) return;
+
+            const key = e.key?.toLowerCase();
+            if (key !== 'n' && key !== 't') return;
+
+            const now = Date.now();
+            pressedKeys.add(key);
+
+            if (key === 'n') {
+                if (pressedKeys.has('t')) {
+                    e.preventDefault();
+                    clearKeys();
+                    actionButtonRef.current?.click();
+                } else {
+                    nPressedAt = now;
+                }
+                return;
+            }
+
+            if (key === 't' && (pressedKeys.has('n') || now - nPressedAt <= SEQUENCE_WINDOW_MS)) {
+                e.preventDefault();
+                clearKeys();
+                actionButtonRef.current?.click();
             }
         };
-        document.addEventListener("mousedown", handleOutsideClick);
-        return () => {
-            document.removeEventListener("mousedown", handleOutsideClick);
+
+        const handleKeyUp = (e) => {
+            const key = e.key?.toLowerCase();
+            if (key === 'n' || key === 't') {
+                pressedKeys.delete(key);
+            }
         };
-    }, [actionDropdownOpen]);
+
+        window.addEventListener("keydown", handleKeyDown);
+        window.addEventListener("keyup", handleKeyUp);
+        window.addEventListener("blur", clearKeys);
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+            window.removeEventListener("keyup", handleKeyUp);
+            window.removeEventListener("blur", clearKeys);
+        };
+    }, [selectedTeamId, createModalOpen, joinModalOpen]);
+
+    // Scroll lock, Escape close, focus trap, and focus restoration for the action modal
+    useEffect(() => {
+        if (!actionModalOpen) {
+            if (wasModalOpenRef.current) {
+                wasModalOpenRef.current = false;
+                actionButtonRef.current?.focus();
+            }
+            return;
+        }
+
+        wasModalOpenRef.current = true;
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        const focusTimer = requestAnimationFrame(() => {
+            createOptionRef.current?.focus();
+        });
+
+        const handleModalKeyDown = (e) => {
+            if (e.key === "Escape") {
+                e.preventDefault();
+                setActionModalOpen(false);
+                return;
+            }
+            if (e.key !== "Tab" || !modalContainerRef.current) return;
+            const focusable = Array.from(
+                modalContainerRef.current.querySelectorAll('button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+            );
+            if (focusable.length === 0) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        };
+
+        window.addEventListener("keydown", handleModalKeyDown);
+        return () => {
+            cancelAnimationFrame(focusTimer);
+            document.body.style.overflow = prevOverflow;
+            window.removeEventListener("keydown", handleModalKeyDown);
+        };
+    }, [actionModalOpen]);
 
     const sortedTeams = useMemo(() => {
         return [...teams].sort((a, b) => {
@@ -178,67 +286,37 @@ const Teams = () => {
     return (
         <div className="w-full min-h-screen bg-transparent font-sans text-theme-text-primary p-6 md:p-12 overflow-y-auto scrollbar-none">
             <div className=" mx-auto">
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 border-b border-theme-border-primary/10 pb-6">
-                    <div>
-                        <h1 className="text-4xl font-extrabold tracking-tight mb-2">My Teams</h1>
-                        <p className="text-theme-text-muted">Collaborate, manage, and build together.</p>
+                <div className="flex flex-row justify-between items-start sm:items-end gap-4 mb-10 sm:mb-12 border-b border-theme-border-primary/10 pb-6">
+                    <div className="min-w-0">
+                        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">My Teams</h1>
+                        <p className="text-sm sm:text-base text-theme-text-muted">Collaborate, manage, and build together.</p>
                     </div>
-                    {/* Pencil Action Button & Dropdown */}
-                    <div className="relative" ref={actionDropdownRef}>
-                        <button
-                            type="button"
-                            onClick={() => setActionDropdownOpen(prev => !prev)}
-                            className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm ${
-                                actionDropdownOpen 
-                                    ? 'bg-white text-black ring-2 ring-black/10 scale-95' 
-                                    : 'bg-theme-bg-primary border border-theme-border-primary/15 hover:border-theme-border-primary/30 text-theme-text-primary hover:bg-theme-bg-secondary'
-                            }`}
-                            title="Team Actions"
-                            aria-label="Team Actions"
-                        >
-                            <Pencil size={18} />
-                        </button>
-
-                        {actionDropdownOpen && (
-                            <div className="absolute right-0 top-full mt-2 w-56 bg-theme-bg-primary border border-theme-border-primary/15 shadow-2xl rounded-2xl overflow-hidden z-50 py-1.5 animate-in fade-in zoom-in-95 duration-150">
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setActionDropdownOpen(false);
-                                        setCreateModalOpen(true);
-                                    }}
-                                    className="w-full text-left px-4 py-3 text-sm font-semibold text-theme-text-primary hover:bg-theme-border-primary/10 flex items-center gap-3 transition-colors cursor-pointer group"
-                                >
-                                    <div className="w-8 h-8 rounded-xl bg-theme-border-primary/10 group-hover:bg-theme-text-primary group-hover:text-theme-bg-primary flex items-center justify-center text-theme-text-primary transition-colors shrink-0">
-                                        <Plus size={16} />
-                                    </div>
-                                    <div>
-                                        <div className="font-semibold text-[13px] leading-tight">Create New Team</div>
-                                        <div className="text-[11px] text-theme-text-muted font-normal mt-0.5">Start a new workspace</div>
-                                    </div>
-                                </button>
-
-                                <div className="h-px bg-theme-border-primary/10 my-1 mx-2" />
-
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setActionDropdownOpen(false);
-                                        setJoinModalOpen(true);
-                                    }}
-                                    className="w-full text-left px-4 py-3 text-sm font-semibold text-theme-text-primary hover:bg-theme-border-primary/10 flex items-center gap-3 transition-colors cursor-pointer group"
-                                >
-                                    <div className="w-8 h-8 rounded-xl bg-theme-border-primary/10 group-hover:bg-theme-text-primary group-hover:text-theme-bg-primary flex items-center justify-center text-theme-text-primary transition-colors shrink-0">
-                                        <UserPlus size={16} />
-                                    </div>
-                                    <div>
-                                        <div className="font-semibold text-[13px] leading-tight">Join New Team</div>
-                                        <div className="text-[11px] text-theme-text-muted font-normal mt-0.5">Enter invite code</div>
-                                    </div>
-                                </button>
-                            </div>
-                        )}
-                    </div>
+                    {/* Solid White + Team Action Button with N + T Keycap Hint */}
+                    <button
+                        ref={actionButtonRef}
+                        type="button"
+                        onClick={() => setActionModalOpen(prev => !prev)}
+                        className="h-11 px-4 shrink-0 rounded-2xl bg-white hover:bg-zinc-200 active:scale-95 text-black inline-flex items-center justify-center gap-2 sm:gap-2.5 transition-all duration-200 cursor-pointer shadow-[0_6px_20px_rgba(255,255,255,0.12)] focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                        title="Add Team (N + T)"
+                        aria-label="Add Team (N + T)"
+                        aria-keyshortcuts="n t"
+                        aria-haspopup="dialog"
+                        aria-expanded={actionModalOpen}
+                    >
+                        <Plus size={18} className="text-black shrink-0" strokeWidth={2.5} />
+                        <span className="text-[14px] font-bold tracking-tight text-black leading-none">
+                            Team
+                        </span>
+                        <span className="hidden sm:inline-flex items-center gap-1 select-none pl-0.5" aria-hidden="true">
+                            <kbd className="min-w-[20px] h-5 px-1.5 rounded-md bg-black/[0.08] text-black/80 font-mono text-[10px] font-bold inline-flex items-center justify-center leading-none">
+                                N
+                            </kbd>
+                            <span className="text-[10px] font-semibold text-black/45 leading-none">+</span>
+                            <kbd className="min-w-[20px] h-5 px-1.5 rounded-md bg-black/[0.08] text-black/80 font-mono text-[10px] font-bold inline-flex items-center justify-center leading-none">
+                                T
+                            </kbd>
+                        </span>
+                    </button>
                 </div>
 
                 {loading ? (
@@ -308,7 +386,14 @@ const Teams = () => {
                                         </div>
                                         <div className="flex items-start gap-2 text-zinc-400 text-[13px] font-medium">
                                             <AlignLeft size={15} className="shrink-0 mt-0.5 text-zinc-400" />
-                                            <span className="line-clamp-2 leading-relaxed text-zinc-400">{writingToPlainText(team.description) || "No description provided."}</span>
+                                            <div className="min-w-0 flex-1 max-h-[84px] overflow-hidden">
+                                                <WritingBenchContent
+                                                    value={team.description}
+                                                    fallbackMode="markdown"
+                                                    emptyText="No description provided."
+                                                    className="wb-card-preview"
+                                                />
+                                            </div>
                                         </div>
                                         
                                         {/* Member Avatars */}
@@ -406,6 +491,131 @@ const Teams = () => {
                     </div>
                 )}
             </div>
+
+            {typeof document !== "undefined" && createPortal(
+                <AnimatePresence>
+                    {actionModalOpen && (
+                        <motion.div
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby={modalTitleId}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: "easeOut" }}
+                            onClick={() => setActionModalOpen(false)}
+                            className="fixed inset-0 z-[220] flex items-center justify-center overflow-y-auto bg-black/65 backdrop-blur-2xl p-3 sm:p-6"
+                        >
+                            <motion.div
+                                ref={modalContainerRef}
+                                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.94, y: 12 }}
+                                animate={{ opacity: 1, scale: 1, y: 0 }}
+                                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
+                                transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+                                onClick={(e) => e.stopPropagation()}
+                                className="w-full max-w-[460px] sm:max-w-[520px] my-auto rounded-[28px] bg-[#141519]/95 p-4 min-[400px]:p-5 sm:p-7 shadow-[0_28px_90px_rgba(0,0,0,0.8)]"
+                            >
+                                <div className="flex items-start justify-between gap-3 mb-4 sm:mb-6">
+                                    <div className="min-w-0">
+                                        <h2
+                                            id={modalTitleId}
+                                            className="text-lg sm:text-xl font-bold text-white tracking-tight"
+                                        >
+                                            Add a Team
+                                        </h2>
+                                        <p className="text-xs sm:text-[13px] text-zinc-400 mt-1">
+                                            Choose how you want to get started.
+                                        </p>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => setActionModalOpen(false)}
+                                        aria-label="Close modal"
+                                        className="w-9 h-9 shrink-0 rounded-full bg-white/[0.06] hover:bg-white/[0.14] text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                                    >
+                                        <X size={16} />
+                                    </button>
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                                    {/* Create Team Option (Square on mobile, vertical rectangle on >= sm) */}
+                                    <button
+                                        ref={createOptionRef}
+                                        type="button"
+                                        onClick={() => {
+                                            wasModalOpenRef.current = false;
+                                            setActionModalOpen(false);
+                                            setCreateModalOpen(true);
+                                        }}
+                                        className="group relative aspect-square sm:aspect-[4/5] w-full min-w-0 rounded-[22px] bg-[#1d1f25] hover:bg-[#252830] active:scale-[0.98] p-3 min-[400px]:p-4 sm:p-6 flex flex-col items-center sm:items-start justify-center sm:justify-between text-center sm:text-left transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_28px_rgba(0,0,0,0.35)] cursor-pointer overflow-hidden"
+                                    >
+                                        <div className="w-full flex items-center justify-center sm:justify-between mb-2.5 sm:mb-0">
+                                            <div className="w-10 h-10 min-[400px]:w-11 min-[400px]:h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/[0.08] group-hover:bg-white text-white group-hover:text-black flex items-center justify-center transition-colors duration-200 shrink-0">
+                                                <Plus size={20} strokeWidth={2.2} className="sm:w-[22px] sm:h-[22px]" />
+                                            </div>
+                                            <ArrowUpRight
+                                                size={18}
+                                                className="hidden sm:block text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"
+                                            />
+                                        </div>
+                                        <div className="w-full min-w-0">
+                                            <div className="text-[13px] min-[400px]:text-[15px] sm:text-lg font-bold text-white leading-tight">
+                                                Create Team
+                                            </div>
+                                            <div className="hidden min-[360px]:block text-[11px] sm:text-[13px] text-zinc-400 group-hover:text-zinc-300 mt-1 sm:mt-1.5 leading-snug transition-colors">
+                                                Start a new workspace
+                                            </div>
+                                        </div>
+                                    </button>
+
+                                    {/* Join Team Option (Square on mobile, vertical rectangle on >= sm) */}
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            wasModalOpenRef.current = false;
+                                            setActionModalOpen(false);
+                                            setJoinModalOpen(true);
+                                        }}
+                                        className="group relative aspect-square sm:aspect-[4/5] w-full min-w-0 rounded-[22px] bg-[#1d1f25] hover:bg-[#252830] active:scale-[0.98] p-3 min-[400px]:p-4 sm:p-6 flex flex-col items-center sm:items-start justify-center sm:justify-between text-center sm:text-left transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_28px_rgba(0,0,0,0.35)] cursor-pointer overflow-hidden"
+                                    >
+                                        <div className="w-full flex items-center justify-center sm:justify-between mb-2.5 sm:mb-0">
+                                            <div className="w-10 h-10 min-[400px]:w-11 min-[400px]:h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/[0.08] group-hover:bg-white text-white group-hover:text-black flex items-center justify-center transition-colors duration-200 shrink-0">
+                                                <UserPlus size={20} strokeWidth={2.2} className="sm:w-[22px] sm:h-[22px]" />
+                                            </div>
+                                            <ArrowUpRight
+                                                size={18}
+                                                className="hidden sm:block text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"
+                                            />
+                                        </div>
+                                        <div className="w-full min-w-0">
+                                            <div className="text-[13px] min-[400px]:text-[15px] sm:text-lg font-bold text-white leading-tight">
+                                                Join Team
+                                            </div>
+                                            <div className="hidden min-[360px]:block text-[11px] sm:text-[13px] text-zinc-400 group-hover:text-zinc-300 mt-1 sm:mt-1.5 leading-snug transition-colors">
+                                                Enter an invite code
+                                            </div>
+                                        </div>
+                                    </button>
+                                </div>
+
+                                <div className="hidden sm:flex items-center justify-center gap-4 mt-5 text-[11px] text-zinc-500">
+                                    <span className="inline-flex items-center gap-1.5">
+                                        <kbd className="px-1.5 py-0.5 rounded-md bg-white/[0.07] text-zinc-300 font-mono text-[10px]">N</kbd>
+                                        <span>+</span>
+                                        <kbd className="px-1.5 py-0.5 rounded-md bg-white/[0.07] text-zinc-300 font-mono text-[10px]">T</kbd>
+                                        <span>to toggle</span>
+                                    </span>
+                                    <span className="inline-flex items-center gap-1.5">
+                                        <kbd className="px-1.5 py-0.5 rounded-md bg-white/[0.07] text-zinc-300 font-mono text-[10px]">Esc</kbd>
+                                        <span>to close</span>
+                                    </span>
+                                </div>
+                            </motion.div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>,
+                document.body
+            )}
 
             <CreateTeamModal
                 isOpen={createModalOpen}

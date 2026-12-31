@@ -198,14 +198,16 @@ const ContentSecond2 = () => {
     return (
         <div
 
-            className="w-full bg-black flex flex-col items-center py-20 px-4 md:px-8 font-poppins h-auto">
+            className="w-full bg-black flex flex-col items-center py-20 px-4 md:px-8 font-display h-auto">
             {/* --- GUARDIANS DISPLAY SECTION --- */}
             <div className="w-full max-w-[1500px] border-t border-white/10 pt-20">
                 <div className="text-center md:text-start mb-12">
                     <img className='mb-10 sm:mr-5 w-15 h-15' src="https://neon.com/_next/static/media/features.0m~9f17vyqjh5.svg?dpl=dpl_2krqjZKb71veXn3xx7f5ScK8b3Aj" alt="" />
-                    <h2 className="font-semibold text-3xl sm:text-4xl lg:text-5xl text-white mb-3">
-
-                        Platform Guardians
+                    <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.06] text-3xl sm:text-4xl lg:text-5xl text-white mb-3">
+                        Platform{" "}
+                        <span className="font-editorial italic font-normal tracking-[-0.01em] text-zinc-300">
+                            Guardians.
+                        </span>
                     </h2>
                     <p className="text-gray-400 text-base">Meet the Codexa Guardians driving the core integrity of Codexa.</p>
                 </div>
@@ -259,8 +261,12 @@ const ContentSecond2 = () => {
             {/* FAQ Header */}
             <div className="w-full max-w-[1500px] mb-14 mt-[70px] text-center md:text-start">
 
-                <h2 className="font-semibold text-3xl sm:text-4xl lg:text-5xl leading-tight text-white mb-4">
-                    <img className='mb-10 sm:mr-5 w-15 h-15' src="https://neon.com/_next/static/media/branching.0s3o1zhuulh70.svg?dpl=dpl_2krqjZKb71veXn3xx7f5ScK8b3Aj" alt="" /> Frequently asked questions
+                <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.06] text-3xl sm:text-4xl lg:text-5xl text-white mb-4">
+                    <img className='mb-10 sm:mr-5 w-15 h-15' src="https://neon.com/_next/static/media/branching.0s3o1zhuulh70.svg?dpl=dpl_2krqjZKb71veXn3xx7f5ScK8b3Aj" alt="" />{" "}
+                    Frequently asked{" "}
+                    <span className="font-editorial italic font-normal tracking-[-0.01em] text-zinc-300">
+                        questions.
+                    </span>
                 </h2>
                 <p className="text-gray-400 text-base md:text-lg max-w-xl leading-relaxed">
                     We are here to help you with any questions you may have. If you don't find what you need, please contact us at{' '}
