@@ -87,7 +87,7 @@ function formatSummary(ov, architecture) {
 }
 
 const MetricCard = ({ label, value, icon: Icon }) => (
-  <div className="bg-[#111215] hover:bg-[#16171c] rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors duration-200 group">
+  <div className="bg-[#090a0d] hover:bg-[#0e1014] rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors duration-200 group">
     <div className="flex items-center justify-between gap-2">
       <span className="text-xs font-medium text-zinc-400 tracking-wide">{label}</span>
       <Icon className="w-4 h-4 text-zinc-600 group-hover:text-zinc-300 transition-colors shrink-0" strokeWidth={1.75} />
@@ -161,7 +161,7 @@ const ArchitectureOverview = ({ architecture, repositoryMeta }) => {
 
       {/* Summary */}
       {summaryText && (
-        <section className="bg-[#111215] rounded-2xl p-6 md:p-7 space-y-2.5">
+        <section className="bg-[#090a0d] rounded-2xl p-6 md:p-7 space-y-2.5">
           <h3 className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">
             Summary
           </h3>
@@ -184,7 +184,7 @@ const ArchitectureOverview = ({ architecture, repositoryMeta }) => {
             {techList.map((tech) => (
               <span
                 key={tech}
-                className="px-3 py-1.5 bg-[#111215] hover:bg-[#1a1b21] text-zinc-300 hover:text-white text-xs font-medium rounded-lg transition-colors"
+                className="px-3 py-1.5 bg-[#090a0d] hover:bg-[#1a1b21] text-zinc-300 hover:text-white text-xs font-medium rounded-lg transition-colors"
               >
                 {tech}
               </span>
@@ -208,7 +208,7 @@ const ArchitectureOverview = ({ architecture, repositoryMeta }) => {
               return (
                 <div
                   key={`${app.name}-${i}`}
-                  className="bg-[#111215] hover:bg-[#16171c] rounded-2xl p-5 flex flex-col gap-3.5 transition-colors duration-200 group"
+                  className="bg-[#090a0d] hover:bg-[#0e1014] rounded-2xl p-5 flex flex-col gap-3.5 transition-colors duration-200 group"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -249,7 +249,7 @@ const ArchitectureOverview = ({ architecture, repositoryMeta }) => {
           <h3 className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">
             Security
           </h3>
-          <div className="bg-[#111215] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-[#090a0d] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <Shield className="w-4 h-4 text-zinc-400 shrink-0" strokeWidth={1.75} />
               <div>
@@ -282,7 +282,7 @@ const ArchitectureOverview = ({ architecture, repositoryMeta }) => {
             </h3>
             <span className="text-xs text-zinc-600 tabular-nums">{ov.entryPoints.length}</span>
           </div>
-          <div className="bg-[#111215] rounded-2xl p-2 space-y-0.5">
+          <div className="bg-[#090a0d] rounded-2xl p-2 space-y-0.5">
             {ov.entryPoints.map((entry, i) => (
               <div
                 key={`${entry}-${i}`}

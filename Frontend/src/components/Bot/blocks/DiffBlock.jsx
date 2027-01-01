@@ -29,8 +29,8 @@ export default function DiffBlock({ rawCode }) {
                 >
                     {copied ? (
                         <>
-                            <Check className="w-3.5 h-3.5 text-emerald-400" />
-                            <span className="text-emerald-400 font-semibold">Copied</span>
+                            <Check className="w-3.5 h-3.5 text-[#3291FF]" />
+                            <span className="text-[#3291FF] font-semibold">Copied</span>
                         </>
                     ) : (
                         <>
@@ -52,8 +52,8 @@ export default function DiffBlock({ rawCode }) {
                     let bgStyle = "";
 
                     if (isAddition) {
-                        lineStyle = "text-emerald-300 font-medium";
-                        bgStyle = "bg-emerald-500/10 -mx-3 px-3 rounded";
+                        lineStyle = "text-[#3291FF] font-medium";
+                        bgStyle = "bg-[#0070F3]/10 -mx-3 px-3 rounded";
                     } else if (isDeletion) {
                         lineStyle = "text-rose-300 font-medium";
                         bgStyle = "bg-rose-500/10 -mx-3 px-3 rounded";

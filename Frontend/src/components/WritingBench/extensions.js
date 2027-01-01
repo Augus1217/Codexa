@@ -1,5 +1,6 @@
 import { Extension, getTextBetween, getTextSerializersFromSchema, Node } from "@tiptap/react";
-import { Plugin } from "@tiptap/pm/state";
+import { Plugin, PluginKey } from "@tiptap/pm/state";
+import { Decoration, DecorationSet } from "@tiptap/pm/view";
 import { columnResizing, goToNextCell, tableEditing } from "@tiptap/pm/tables";
 import StarterKit from "@tiptap/starter-kit";
 import { WritingCodeEditor } from "./codeBlockEditor";
@@ -215,7 +216,106 @@ const ParagraphBreak = Extension.create({
     },
 });
 
-export function writingBenchExtensions(maxLength, fallbackMode = "markdown") {
+export const activeLineHintPluginKey = new PluginKey("writingActiveLineHint");
+
+const SLASH_HINT_CONTAINERS = new Set(["doc", "blockquote", "callout", "disclosure"]);
+
+function createActiveLineHintExtension(getHints) {
+    return Extension.create({
+        name: "writingActiveLineHint",
+        addProseMirrorPlugins: () => [
+            new Plugin({
+                key: activeLineHintPluginKey,
+                state: {
+                    init: () => ({ focused: false }),
+                    apply: (tr, prev) => {
+                        const meta = tr.getMeta(activeLineHintPluginKey);
+                        if (meta && typeof meta.focused === "boolean") {
+                            return { focused: meta.focused };
+                        }
+                        return prev;
+                    },
+                },
+                view(editorView) {
+                    queueMicrotask(() => {
+                        if (!editorView.isDestroyed && editorView.hasFocus()) {
+                            editorView.dispatch(
+                                editorView.state.tr.setMeta(activeLineHintPluginKey, { focused: true }),
+                            );
+                        }
+                    });
+                    return {};
+                },
+                props: {
+                    handleDOMEvents: {
+                        focus(view) {
+                            view.dispatch(view.state.tr.setMeta(activeLineHintPluginKey, { focused: true }));
+                            return false;
+                        },
+                        blur(view) {
+                            view.dispatch(view.state.tr.setMeta(activeLineHintPluginKey, { focused: false }));
+                            return false;
+                        },
+                    },
+                    decorations(state) {
+                        const { doc, selection } = state;
+                        const { emptyPlaceholder, lineHint } = getHints?.() || {};
+                        if (!emptyPlaceholder && !lineHint) return DecorationSet.empty;
+
+                        const firstChild = doc.firstChild;
+                        const isDocEmpty =
+                            doc.childCount === 1 &&
+                            firstChild?.type.name === "paragraph" &&
+                            firstChild.content.size === 0;
+
+                        if (isDocEmpty) {
+                            return DecorationSet.create(doc, [
+                                Decoration.node(0, firstChild.nodeSize, {
+                                    class: "wb-empty-line",
+                                    "data-wb-placeholder": emptyPlaceholder || lineHint,
+                                }),
+                            ]);
+                        }
+
+                        const pluginState = activeLineHintPluginKey.getState(state);
+                        if (!pluginState?.focused || !selection.empty) {
+                            return DecorationSet.empty;
+                        }
+
+                        const { $from } = selection;
+                        const parent = $from.parent;
+                        if (!parent.isTextblock || parent.content.size > 0) {
+                            return DecorationSet.empty;
+                        }
+
+                        let hint = "";
+                        if (parent.type.name === "heading") {
+                            hint = `Heading ${parent.attrs?.level || 1}`;
+                        } else if (parent.type.name === "paragraph") {
+                            const containerType =
+                                $from.depth > 1 ? $from.node($from.depth - 1).type.name : "doc";
+                            if (SLASH_HINT_CONTAINERS.has(containerType)) {
+                                hint = lineHint;
+                            }
+                        }
+
+                        if (!hint) return DecorationSet.empty;
+
+                        const pos = $from.before($from.depth);
+                        return DecorationSet.create(doc, [
+                            Decoration.node(pos, pos + parent.nodeSize, {
+                                class: "wb-empty-line",
+                                "data-wb-placeholder": hint,
+                            }),
+                        ]);
+                    },
+                },
+            }),
+        ],
+    });
+}
+
+export function writingBenchExtensions(maxLength, fallbackMode = "markdown", getHints = null) {
     return [
         StarterKit.configure({ link: false, heading: { levels: [1, 2, 3] } }),
         ParagraphBreak,
@@ -231,6 +331,7 @@ export function writingBenchExtensions(maxLength, fallbackMode = "markdown") {
         TableRow,
         TableCell,
         TableCell.extend({ name: "tableHeader" }).configure({ header: true }),
+        ...(getHints ? [createActiveLineHintExtension(getHints)] : []),
         Extension.create({
             name: "writingLengthLimit",
             addProseMirrorPlugins: () => [

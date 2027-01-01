@@ -127,11 +127,11 @@ export default function DiagnosticianView({ diag, result }) {
                         <div className="flex items-center gap-4 text-sm font-medium text-gray-800">
                             <span className="font-extrabold text-gray-900 truncate max-w-md">{issueClassification?.primaryCategory?.replace(/_/g, ' ') || 'Issue'}</span>
                             <span className="text-gray-300">•</span>
-                            <span className={implementation?.status === 'IMPLEMENTED' ? 'text-emerald-700' : 'text-gray-500'}>
+                            <span className={implementation?.status === 'IMPLEMENTED' ? 'text-[#0060DF]' : 'text-gray-500'}>
                                 {implementation?.status === 'IMPLEMENTED' ? 'Fix Implemented' : 'Analysis Complete'}
                             </span>
                             <span className="text-gray-300">•</span>
-                            <span className={validation?.result === 'PASSED' ? 'text-emerald-700' : 'text-gray-500'}>
+                            <span className={validation?.result === 'PASSED' ? 'text-[#0060DF]' : 'text-gray-500'}>
                                 {validation?.result === 'PASSED' ? 'Validation Passed' : 'Pending Validation'}
                             </span>
                         </div>
@@ -169,7 +169,7 @@ export default function DiagnosticianView({ diag, result }) {
                         </div>
                         <div className="flex justify-between items-center text-[13px] pt-3 border-t border-gray-200 mt-1 cursor-pointer hover:opacity-80" onClick={() => setConfidenceOpen(!confidenceOpen)}>
                             <span className="text-gray-500 font-bold uppercase tracking-wider flex items-center gap-1">Confidence <Info className="w-3 h-3"/></span>
-                            <span className="font-mono font-bold text-emerald-600">{confidence?.score || 0}%</span>
+                            <span className="font-mono font-bold text-[#0060DF]">{confidence?.score || 0}%</span>
                         </div>
                     </div>
                 </div>
@@ -182,10 +182,10 @@ export default function DiagnosticianView({ diag, result }) {
                                 <p className="text-sm text-gray-700 leading-relaxed mb-3">{confidence?.confidenceRationale || "Based on automated structural and code-level inspection."}</p>
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-2 text-[13px] text-gray-600 font-medium">
-                                        <Check className="w-3.5 h-3.5 text-emerald-500" /> Repository structure inspected
+                                        <Check className="w-3.5 h-3.5 text-[#0070F3]" /> Repository structure inspected
                                     </div>
                                     <div className="flex items-center gap-2 text-[13px] text-gray-600 font-medium">
-                                        <Check className="w-3.5 h-3.5 text-emerald-500" /> Code modifications analyzed
+                                        <Check className="w-3.5 h-3.5 text-[#0070F3]" /> Code modifications analyzed
                                     </div>
                                 </div>
                             </div>
@@ -275,7 +275,7 @@ export default function DiagnosticianView({ diag, result }) {
                             <div className="w-[1px] h-4 bg-gray-200 my-1" />
                             <span className="text-[13px] font-extrabold text-gray-800">{issueClassification?.primaryCategory?.replace(/_/g, ' ') || 'Codebase'}</span>
                             <div className="w-[1px] h-4 bg-gray-200 my-1" />
-                            <span className="text-[12px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">{impactAssessment?.severity || 'LOW'} SEVERITY</span>
+                            <span className="text-[12px] font-bold text-[#0060DF] bg-[#0070F3]/10 border border-[#3291FF] px-3 py-1 rounded-full">{impactAssessment?.severity || 'LOW'} SEVERITY</span>
                         </div>
                     </div>
                 </section>
@@ -292,8 +292,8 @@ export default function DiagnosticianView({ diag, result }) {
                                 <span className="font-extrabold text-gray-900 text-[14px]">Engineering Action</span>
                             </div>
                             <div className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border
-                                ${implementation?.status === 'IMPLEMENTED' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 
-                                  implementation?.status === 'PARTIALLY_IMPLEMENTED' ? 'bg-amber-50 text-amber-700 border-amber-200' : 
+                                ${implementation?.status === 'IMPLEMENTED' ? 'bg-[#0070F3]/10 text-[#0060DF] border-[#3291FF]' : 
+                                  implementation?.status === 'PARTIALLY_IMPLEMENTED' ? 'bg-[#0070F3]/10 text-[#0060DF] border-[#3291FF]' : 
                                   'bg-gray-100 text-gray-600 border-gray-200'}`}>
                                 {implementation?.status?.replace(/_/g, ' ') || 'RECOMMENDATION ONLY'}
                             </div>
@@ -367,7 +367,7 @@ export default function DiagnosticianView({ diag, result }) {
                                         <div className="flex items-center justify-between border-b border-gray-100 pb-4">
                                             <h4 className="text-[15px] font-extrabold text-gray-900">Build & Tests</h4>
                                             <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border
-                                                ${validation?.result === 'PASSED' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 
+                                                ${validation?.result === 'PASSED' ? 'bg-[#0070F3]/10 text-[#0060DF] border-[#3291FF]' : 
                                                   validation?.result === 'FAILED' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-gray-50 text-gray-600 border-gray-200'}`}>
                                                 {validation?.result || 'NOT VERIFIED'}
                                             </span>
@@ -379,7 +379,7 @@ export default function DiagnosticianView({ diag, result }) {
                                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                                     {validation.testsRun.map((test, i) => (
                                                         <div key={i} className="flex items-center gap-3 bg-gray-50 border border-gray-200 p-3 rounded-lg shadow-sm">
-                                                            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                                                            <CheckCircle2 className="w-4 h-4 text-[#0070F3] shrink-0" />
                                                             <span className="font-mono text-[12px] text-gray-700 truncate font-medium">{test}</span>
                                                         </div>
                                                     ))}
@@ -409,7 +409,7 @@ export default function DiagnosticianView({ diag, result }) {
                         
                         <div className="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
                             <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-6 flex items-center gap-2">
-                                <Lightbulb className="w-4 h-4 text-amber-500" /> Actionable Prevention
+                                <Lightbulb className="w-4 h-4 text-[#0070F3]" /> Actionable Prevention
                             </h4>
                             <div className="space-y-6">
                                 {prevention?.automatedChecks?.length > 0 && (

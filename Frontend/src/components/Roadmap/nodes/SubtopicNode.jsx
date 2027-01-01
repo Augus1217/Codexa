@@ -9,8 +9,8 @@ const SubtopicNode = memo(function SubtopicNode({ data, selected }) {
     const status = data.status || 'not-started';
     
     const bg = status === 'completed' 
-        ? 'bg-emerald-50 border-emerald-200' 
-        : 'bg-amber-50/60 border-amber-200/60';
+        ? 'bg-[#0070F3]/10 border-[#3291FF]' 
+        : 'bg-[#0070F3]/60 border-[#3291FF]/60';
 
     return (
         <div
@@ -27,7 +27,7 @@ const SubtopicNode = memo(function SubtopicNode({ data, selected }) {
             
             <div className="flex items-center gap-1.5">
                 {status === 'completed' ? (
-                    <svg className="w-3 h-3 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <svg className="w-3 h-3 text-[#0070F3] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                 ) : data.isRecommended ? (

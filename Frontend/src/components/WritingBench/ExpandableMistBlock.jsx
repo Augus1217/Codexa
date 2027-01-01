@@ -26,7 +26,7 @@ export function ExpandableMistBlock({
     children,
     collapsedHeight = 180,
     overflowTolerance = 36,
-    mistColor = "#15161a",
+    mistColor = "#0b0c0f",
     className = "",
     defaultExpanded = false,
 }) {

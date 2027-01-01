@@ -355,8 +355,8 @@ const TermsAndConditions = () => {
                             <span className="text-xl font-bold text-white tracking-tight block">
                                 April 20, 2026
                             </span>
-                            <span className="text-xs text-emerald-400 font-mono flex items-center gap-1.5 mt-1">
-                                <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse" />
+                            <span className="text-xs text-[#3291FF] font-mono flex items-center gap-1.5 mt-1">
+                                <span className="w-2 h-2 rounded-full bg-[#0070F3] inline-block animate-pulse" />
                                 Effective Immediately
                             </span>
                         </div>
@@ -377,7 +377,7 @@ const TermsAndConditions = () => {
 
                 {/* Legal Advisory Notice Banner */}
                 <div className="mt-10 p-5 sm:p-6 rounded-2xl bg-[#0a0a0a] border border-[#1f1f1f] flex flex-col sm:flex-row items-start gap-4 shadow-lg">
-                    <div className="p-2.5 rounded-xl bg-black text-amber-400 shrink-0 border border-[#262626]">
+                    <div className="p-2.5 rounded-xl bg-black text-[#3291FF] shrink-0 border border-[#262626]">
                         <AlertTriangle className="w-6 h-6" />
                     </div>
                     <div>

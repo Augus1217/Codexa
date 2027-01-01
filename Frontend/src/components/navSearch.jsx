@@ -268,7 +268,7 @@ const Search = ({ height, displayType }) => {
 
                             </div>
                             <div className="flex items-center gap-2 px-3 py-1.5 bg-[#242424] rounded-full border border-secondary-content border-[2px]">
-                                <div className="w-2 h-2 bg-green-700 rounded-full animate-pulse"></div>
+                                <div className="w-2 h-2 bg-[#0060DF] rounded-full animate-pulse"></div>
                                 <span className="text-md text-secondary">{data?.college}</span>
                             </div>
                         </div>
@@ -284,7 +284,7 @@ const Search = ({ height, displayType }) => {
                                             {data?.firstName} {data?.middleName} {data?.lastName}
                                         </h1>
                                         {data?.isVerified && (
-                                            <span className="text-green-400 text-sm">✔</span>
+                                            <span className="text-[#3291FF] text-sm">✔</span>
                                         )}
                                     </div>
 

@@ -15,6 +15,7 @@ const {
     isOnline,
     debug
 } = require("./Services/OnlineUserManager");
+const PresenceService = require("./Services/PresenceService");
 
 //connection event
 
@@ -39,6 +40,7 @@ module.exports = (server) => {
 
         });
     }, 30000);
+    const presenceSweep = PresenceService.startPresenceSweep();
 
     wss.on('connection', async (socket, req) => {
         // req contains the header , cookies, ip addresses from the upgrade requesrt  
@@ -61,7 +63,7 @@ module.exports = (server) => {
         }
 
         // If no cookie, try query parameter
-        if (token === null) {
+        if (!token) {
             token = url.searchParams.get("token");
         }
 
@@ -77,6 +79,7 @@ module.exports = (server) => {
 
 
         addSocket(socket.userId, socket);
+        PresenceService.markConnected(socket.userId, socket).catch(() => {});
 
         debug();
 
@@ -108,7 +111,15 @@ module.exports = (server) => {
                     await messageHandler(clientMessageId, conversationId, socket, content, messageType, members, type, replyTo, localChatKey, attachments)
                     break;
 
-                } default: {
+                }
+                case "presence_activity": {
+                    await PresenceService.markActivity(socket.userId, socket, {
+                        visible: data.visible !== false,
+                        active: data.state !== "idle",
+                    });
+                    break;
+                }
+                default: {
                     console.log("Unknown websocket event");
 
                     break;
@@ -127,11 +138,13 @@ module.exports = (server) => {
         socket.on("close", () => {
 
             removeSocket(socket.userId, socket);
+            PresenceService.markDisconnected(socket.userId);
 
         });
     })
     wss.on("close", () => {
         clearInterval(interval);
+        clearInterval(presenceSweep);
     });
 }
 

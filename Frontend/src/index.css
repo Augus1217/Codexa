@@ -9,10 +9,10 @@
   :root {
     /* Base Backgrounds */
     --bg-primary: 0 0% 0%;       /* black */
-    --bg-secondary: 0 0% 4%;     /* #0a0a0a */
-    --bg-tertiary: 0 0% 7%;      /* #121212 */
-    --bg-elevated: 240 4% 9%;    /* zinc-900 */
-    --bg-overlay: 240 5% 26%;    /* white/5 roughly or zinc-800 */
+    --bg-secondary: 0 0% 3%;     /* #080808 */
+    --bg-tertiary: 0 0% 5%;      /* #0d0d0d */
+    --bg-elevated: 240 6% 6%;    /* #0f0f11 */
+    --bg-overlay: 240 5% 18%;    /* subtle dark overlay */
     
     /* Text Colors */
     --text-primary: 0 0% 100%;   /* white */
@@ -30,7 +30,7 @@
     --text-inverted-muted: 0 0% 40%; /* dark grey in dark mode */
     
     /* Accents */
-    --accent-blue: 217 91% 60%;  /* blue-500 */
+    --accent-blue: 212 100% 48%; /* Vercel Blue #0070F3 */
     --accent-red: 0 84% 60%;     /* rose-500 / red-500 */
   }
 
@@ -369,7 +369,7 @@ input:-webkit-autofill:active {
 
 /* Monochrome ReactFlow Controls & Attribution for Architecture Graph */
 .arch-flow .react-flow__controls {
-    background: #14151a;
+    background: #0c0d11;
     border: 0;
     border-radius: 0.85rem;
     overflow: hidden;
@@ -427,7 +427,7 @@ input:-webkit-autofill:active {
 }
 
 .arch-flow .react-flow__minimap {
-    background: #111215 !important;
+    background: #090a0d !important;
     border: 0 !important;
     border-radius: 0.85rem !important;
     overflow: hidden !important;
@@ -435,7 +435,7 @@ input:-webkit-autofill:active {
 }
 
 .arch-flow .react-flow__edge-textbg {
-    fill: #14151a !important;
+    fill: #0c0d11 !important;
 }
 
 .arch-flow .react-flow__edge-text {
@@ -922,28 +922,16 @@ input:-webkit-autofill:active {
 }
 
 /* =====================================================================
-   Landing Page Project & Team Analytics Showcase (Zero Blur)
-   Strictly GPU-composited (transform, opacity, stroke-dashoffset).
+   Landing Page Project & Team Analytics Telemetry Showcase
+   GPU-composited only (transform, opacity, stroke-dashoffset).
    Opt-in motion via @media (prefers-reduced-motion: no-preference).
    ===================================================================== */
 
-.pta-paused .pta-stage,
 .pta-paused .pta-live-dot,
-.pta-paused .pta-progress,
-.pta-paused .pta-line-draw,
-.pta-paused .pta-ring-draw,
-.pta-paused .pta-bar-rise,
-.pta-paused .pta-bar-grow,
-.pta-paused .pta-fade-in,
-.pta-paused .pta-fade-delay,
-.pta-paused .pta-pop-in,
-.pta-paused .pta-slide-row {
+.pta-paused .pta-node-pulse,
+.pta-paused .pta-bar-shimmer,
+.pta-paused .pta-sankey-packet {
     animation-play-state: paused;
-}
-
-@keyframes ptaStageIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes ptaLineDraw {
@@ -951,84 +939,64 @@ input:-webkit-autofill:active {
     to { stroke-dashoffset: 0; }
 }
 
-@keyframes ptaRingDraw {
-    from { opacity: 0.15; transform: scale(0.92); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes ptaBarRise {
-    from { transform: scaleY(0); opacity: 0.35; }
-    to { transform: scaleY(1); opacity: 1; }
-}
-
-@keyframes ptaBarGrow {
-    from { transform: scaleX(0); opacity: 0.4; }
-    to { transform: scaleX(1); opacity: 1; }
-}
-
-@keyframes ptaFadeIn {
+@keyframes ptaAreaIn {
     from { opacity: 0; }
     to { opacity: 1; }
 }
 
-@keyframes ptaPopIn {
-    from { opacity: 0; transform: scale(0.86); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes ptaSlideRow {
-    from { opacity: 0; transform: translateX(-8px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
 @keyframes ptaLiveDot {
-    0%, 100% { opacity: 0.4; transform: scale(0.88); }
-    50% { opacity: 1; transform: scale(1.12); }
+    0%, 100% { opacity: 0.35; transform: scale(0.86); }
+    50% { opacity: 1; transform: scale(1.16); }
 }
 
-@keyframes ptaProgress {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+@keyframes ptaNodePulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.9); }
+    50% { opacity: 0.12; transform: scale(1.45); }
 }
 
-.pta-bar-rise { transform-origin: bottom; }
-.pta-bar-grow { transform-origin: left; }
+@keyframes ptaBarShimmer {
+    0% { transform: translateX(-48px); opacity: 0; }
+    20% { opacity: 0.75; }
+    80% { opacity: 0.75; }
+    100% { transform: translateX(260px); opacity: 0; }
+}
+
+@keyframes ptaStackGrow {
+    from { transform: scaleX(0); opacity: 0.35; }
+    to { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes ptaSankeyPacket {
+    0% { stroke-dashoffset: 18; opacity: 0; }
+    14% { opacity: 1; }
+    82% { opacity: 1; }
+    100% { stroke-dashoffset: -104; opacity: 0; }
+}
+
 .pta-line-draw { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.pta-stack-grow { transform-origin: left; }
 
 @media (prefers-reduced-motion: no-preference) {
-    .pta-stage {
-        animation: ptaStageIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
     .pta-line-draw {
-        animation: ptaLineDraw 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: ptaLineDraw 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .pta-ring-draw {
-        transform-origin: 50% 50%;
-        animation: ptaRingDraw 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .pta-bar-rise {
-        animation: ptaBarRise 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .pta-bar-grow {
-        animation: ptaBarGrow 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .pta-fade-in {
-        animation: ptaFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .pta-fade-delay {
-        animation: ptaFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
-    }
-    .pta-pop-in {
-        transform-origin: center;
-        animation: ptaPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
-    }
-    .pta-slide-row {
-        animation: ptaSlideRow 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .pta-area-in {
+        animation: ptaAreaIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .pta-live-dot {
         animation: ptaLiveDot 2.1s ease-in-out infinite;
     }
-    .pta-progress {
-        animation: ptaProgress 4.2s linear both;
+    .pta-node-pulse {
+        transform-origin: center;
+        animation: ptaNodePulse 2.2s ease-in-out infinite;
+    }
+    .pta-bar-shimmer {
+        animation: ptaBarShimmer 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .pta-stack-grow {
+        animation: ptaStackGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .pta-sankey-packet {
+        animation: ptaSankeyPacket 1.55s cubic-bezier(0.35, 0.05, 0.45, 0.95) infinite;
     }
 }

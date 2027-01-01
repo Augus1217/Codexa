@@ -11,7 +11,7 @@ export default function WorkflowDetailPanel({ isOpen, stage, onClose }) {
             <div className="detail-panel-header">
                 <div>
                     <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-2 inline-block ${
-                        isCompleted ? 'bg-emerald-100 text-emerald-700' : 'bg-zinc-100 text-zinc-900'
+                        isCompleted ? 'bg-[#0070F3]/10 text-[#0060DF]' : 'bg-zinc-100 text-zinc-900'
                     }`}>
                         {isCompleted ? 'Completed' : 'In Progress'}
                     </span>
@@ -53,7 +53,7 @@ export default function WorkflowDetailPanel({ isOpen, stage, onClose }) {
                                         <div className="flex items-start gap-3">
                                             <div className="mt-0.5">
                                                 {taskCompleted ? (
-                                                    <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                                                    <CheckCircle2 className="w-5 h-5 text-[#0070F3]" />
                                                 ) : (
                                                     <Circle className="w-5 h-5 text-gray-300" />
                                                 )}

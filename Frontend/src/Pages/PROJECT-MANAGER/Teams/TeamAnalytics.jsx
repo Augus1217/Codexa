@@ -61,12 +61,12 @@ const CustomDropdown = ({ options, value, onChange, placeholder = "Select...", m
     );
 };
 
-// Semantic Color Palette as mandated by build brief
+// Unified Monochrome + Vercel Blue Palette
 const COLORS = {
     primary: '#ffffff',    // Primary series & core metrics
-    secondary: '#e4e4e7',  // Secondary series & highlights
-    amber: '#D9A441',      // Warning, urgent, & idle indicators
-    green: '#10B981',      // Completed, done, & success states
+    secondary: '#d4d4d8',  // Secondary series & highlights
+    amber: '#3291FF',      // Attention, priority & idle indicators (Vercel Blue tint)
+    green: '#0070F3',      // Completed, done & active highlights (Vercel Blue)
 };
 
 // Array helper for pie/donut charts
@@ -134,7 +134,7 @@ const CustomCountTooltip = ({ active, payload, label, valueSuffix = '' }) => {
 
 // Reusable empty state wrapper
 const ChartEmptyState = ({ message = "No analytics data available for this period" }) => (
-    <div className="w-full h-full flex flex-col items-center justify-center min-h-[220px] bg-[#1b1d23] rounded-xl p-4 md:p-6 text-center">
+    <div className="w-full h-full flex flex-col items-center justify-center min-h-[220px] bg-[#0e1015] rounded-xl p-4 md:p-6 text-center">
         <svg className="w-8 h-8 text-zinc-600 mb-2 stroke-current" fill="none" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
@@ -148,7 +148,7 @@ const ChartCard = ({ title, category, snapshot = false, children, extraHeader, i
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, delay: index * 0.05 }}
-        className="bg-[#15161a] hover:bg-[#191b21] rounded-2xl p-4 md:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.45)] flex flex-col h-full relative overflow-hidden transition-colors"
+        className="bg-[#0b0c0f] hover:bg-[#101217] rounded-2xl p-4 md:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.45)] flex flex-col h-full relative overflow-hidden transition-colors"
     >
         <div className="flex items-start justify-between gap-2 mb-5 pb-2">
             <div>
@@ -413,8 +413,8 @@ const TeamAnalytics = ({
                 label: "Issues Completed",
                 value: completedIssues,
                 subText: `${totalIssues > 0 ? ((completedIssues / totalIssues) * 100).toFixed(1) : 0}% success rate`,
-                icon: <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>,
-                color: "from-emerald-500/10 to-transparent border-emerald-500/30"
+                icon: <svg className="w-5 h-5 text-[#3291FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>,
+                color: "from-[#0070F3]/10 to-transparent border-[#0070F3]/30"
             }
         ];
     }, [allIssues, projectId]);
@@ -475,7 +475,7 @@ const TeamAnalytics = ({
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3, delay: idx * 0.05 }}
-                        className="bg-[#15161a] hover:bg-[#191b21] rounded-2xl p-4 md:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.45)] relative overflow-hidden transition-all"
+                        className="bg-[#0b0c0f] hover:bg-[#101217] rounded-2xl p-4 md:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.45)] relative overflow-hidden transition-all"
                     >
                         <div className="flex items-center justify-between mb-4">
                             <span className="text-xs font-bold text-theme-text-muted uppercase tracking-wider">{stat.label}</span>
@@ -507,14 +507,14 @@ const TeamAnalytics = ({
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3, delay: 0.1 }}
-                        className="bg-[#15161a] rounded-2xl p-4 md:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.45)] relative overflow-hidden"
+                        className="bg-[#0b0c0f] rounded-2xl p-4 md:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.45)] relative overflow-hidden"
                     >
                         <div className="flex items-center justify-between mb-5 pb-2">
                             <div>
-                                <span className="text-[10px] uppercase tracking-widest font-extrabold text-[#D9A441] font-mono">Risk & Engagement</span>
+                                <span className="text-[10px] uppercase tracking-widest font-extrabold text-[#0070F3] font-mono">Risk & Engagement</span>
                                 <h3 className="text-base font-bold text-theme-text-primary mt-1">Idle Member Watchlist</h3>
                             </div>
-                            <span className="px-3 py-1.5 rounded-lg bg-theme-bg-primary text-[#D9A441] text-xs font-mono font-bold shadow-inner">
+                            <span className="px-3 py-1.5 rounded-lg bg-theme-bg-primary text-[#0070F3] text-xs font-mono font-bold shadow-inner">
                                 Threshold: {timeRange === 'all' ? '30+ Days Inactive' : `${timeRange} Days Inactive`}
                             </span>
                         </div>
@@ -527,14 +527,14 @@ const TeamAnalytics = ({
                                     return (
                                         <div
                                             key={member.userId || idx}
-                                            className="bg-[#1d1f25] hover:bg-[#23262e] p-3 md:p-5 rounded-xl flex items-center justify-between gap-3 transition-colors"
+                                            className="bg-[#111318] hover:bg-[#151820] p-3 md:p-5 rounded-xl flex items-center justify-between gap-3 transition-colors"
                                         >
                                             <div className="min-w-0">
                                                 <div className="text-sm font-bold text-theme-text-primary truncate">{member.name || 'Member'}</div>
                                                 <div className="text-xs text-theme-text-disabled capitalize font-medium mt-0.5">{member.role || 'Contributor'} • {member.email}</div>
                                             </div>
                                             <div className="text-right shrink-0">
-                                                <div className="text-xs font-black font-mono text-[#D9A441]">
+                                                <div className="text-xs font-black font-mono text-[#0070F3]">
                                                     {daysIdle !== null ? `Idle ${daysIdle}d` : 'No history'}
                                                 </div>
                                                 <div className="text-[10px] text-zinc-600 mt-0.5">
@@ -546,7 +546,7 @@ const TeamAnalytics = ({
                                 })}
                             </div>
                         ) : (
-                            <div className="w-full py-4 md:py-8 text-center bg-theme-bg-primary rounded-xl text-emerald-400 font-medium text-xs shadow-inner">
+                            <div className="w-full py-4 md:py-8 text-center bg-theme-bg-primary rounded-xl text-[#3291FF] font-medium text-xs shadow-inner">
                                 ✓ All active team members have recorded contributions within this operational window. Zero idle anomalies detected.
                             </div>
                         )}
@@ -706,7 +706,7 @@ const TeamAnalytics = ({
 
                     {/* 5. CHARTS GRID — SECTION C: PROJECT HEALTH */}
                     <div className="space-y-4 pt-4">
-                        <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-emerald-400 font-mono pl-1 border-l-2 border-emerald-500">
+                        <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-[#3291FF] font-mono pl-1 border-l-2 border-[#0070F3]">
                             Section C — Portfolio & Project Health
                         </div>
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

@@ -43,7 +43,7 @@ const AudioRecordingBar = ({ isListening, isPaused, onCancel, onSend, onTogglePa
                                 key={i}
                                 animate={{ height }}
                                 transition={{ type: "spring", bounce: 0, duration: 0.1 }}
-                                className="w-[3px] rounded-full bg-gradient-to-t from-zinc-700 to-pink-400"
+                                className="w-[3px] rounded-full bg-gradient-to-t from-zinc-700 to-[#0070F3]"
                             />
                         );
                     })}

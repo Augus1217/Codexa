@@ -56,14 +56,14 @@ export default function RoadmapSidebar({ stages }) {
                             <div key={idx} className="flex gap-3">
                                 <div className="flex flex-col items-center mt-0.5">
                                     {isCompleted ? (
-                                        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                                        <CheckCircle2 className="w-4 h-4 text-[#0070F3]" />
                                     ) : inProgress ? (
-                                        <div className="w-4 h-4 rounded-full border-2 border-amber-500 bg-amber-100 animate-pulse-subtle"></div>
+                                        <div className="w-4 h-4 rounded-full border-2 border-[#0070F3] bg-[#0070F3]/10 animate-pulse-subtle"></div>
                                     ) : (
                                         <Circle className="w-4 h-4 text-gray-300" />
                                     )}
                                     {idx < stages.length - 1 && (
-                                        <div className={`w-0.5 h-full my-1 ${isCompleted ? 'bg-emerald-200' : 'bg-gray-100'}`}></div>
+                                        <div className={`w-0.5 h-full my-1 ${isCompleted ? 'bg-[#0070F3]' : 'bg-gray-100'}`}></div>
                                     )}
                                 </div>
                                 <div className="pb-4">

@@ -130,6 +130,15 @@ const userSchema = new Schema(
             type: String,
             enum: ["Saarthi Free", "Saarthi Pro", "Saarthi Team"],
             default: "Saarthi Free"
+        },
+        lastActiveAt: {
+            type: Date,
+            default: null,
+            index: true
+        },
+        lastSeenAt: {
+            type: Date,
+            default: null
         }
     },
     {

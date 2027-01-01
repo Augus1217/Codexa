@@ -177,7 +177,7 @@ const AssignIssueDropdown = ({
                                         <span className="font-semibold text-theme-text-secondary">Issue:</span> {issueTitle}
                                     </p>
                                     {issueAllocatedHours > 0 && (
-                                        <div className="flex items-center gap-1.5 mt-2 text-[11px] font-medium text-emerald-400/90 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full w-fit">
+                                        <div className="flex items-center gap-1.5 mt-2 text-[11px] font-medium text-[#3291FF]/90 bg-[#0070F3]/10 border border-[#0070F3]/20 px-2.5 py-0.5 rounded-full w-fit">
                                             <Clock className="w-3 h-3" />
                                             <span>Allocated: {issueAllocatedHours.toFixed(1)} hrs</span>
                                         </div>
@@ -208,11 +208,11 @@ const AssignIssueDropdown = ({
                             {/* Reassign Reason Prompt View */}
                             {reassignTarget ? (
                                 <div className="p-6 space-y-4">
-                                    <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 flex gap-3 items-start">
-                                        <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                                    <div className="bg-[#0070F3]/10 border border-[#0070F3]/20 rounded-xl p-4 flex gap-3 items-start">
+                                        <AlertTriangle className="w-5 h-5 text-[#3291FF] shrink-0 mt-0.5" />
                                         <div className="text-xs">
-                                            <p className="font-bold text-amber-300">Reassignment Notice</p>
-                                            <p className="text-amber-200/80 mt-1 leading-relaxed">
+                                            <p className="font-bold text-[#3291FF]">Reassignment Notice</p>
+                                            <p className="text-[#3291FF]/80 mt-1 leading-relaxed">
                                                 This issue is currently claimed or assigned to another developer. Reassigning will automatically re-allocate hours and transfer goals.
                                             </p>
                                         </div>
@@ -314,7 +314,7 @@ const AssignIssueDropdown = ({
                                                         isCurrentAssignee
                                                             ? "bg-theme-bg-elevated/60 border-white/40 cursor-default"
                                                             : willOverload
-                                                            ? "bg-amber-500/[0.03] border-amber-500/20 hover:border-amber-500/50 hover:bg-amber-500/[0.06]"
+                                                            ? "bg-[#0070F3]/[0.03] border-[#0070F3]/20 hover:border-[#0070F3]/50 hover:bg-[#0070F3]/[0.06]"
                                                             : "bg-theme-bg-elevated/40 border-theme-border-primary/10/80 hover:border-theme-border-primary/10 hover:bg-theme-bg-elevated"
                                                     }`}
                                                 >
@@ -336,7 +336,7 @@ const AssignIssueDropdown = ({
                                                                         {user.firstName} {user.lastName}
                                                                     </span>
                                                                     {isRecommended && (
-                                                                        <span className="inline-flex items-center gap-1 text-[9px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 rounded-full">
+                                                                        <span className="inline-flex items-center gap-1 text-[9px] font-bold text-[#3291FF] bg-[#0070F3]/10 border border-[#0070F3]/20 px-1.5 py-0.5 rounded-full">
                                                                             <Sparkles className="w-2.5 h-2.5" /> Best Match
                                                                         </span>
                                                                     )}
@@ -363,7 +363,7 @@ const AssignIssueDropdown = ({
                                                                     type="button"
                                                                     className={`text-[11px] font-bold px-3 py-1.5 rounded-lg border transition-all ${
                                                                         willOverload 
-                                                                            ? "text-amber-400 border-amber-500/30 group-hover:bg-amber-500 group-hover:text-black" 
+                                                                            ? "text-[#3291FF] border-[#0070F3]/30 group-hover:bg-[#0070F3] group-hover:text-black" 
                                                                             : "text-theme-text-secondary border-theme-border-primary/10 group-hover:bg-white group-hover:text-black group-hover:border-white"
                                                                     }`}
                                                                 >
@@ -380,13 +380,13 @@ const AssignIssueDropdown = ({
                                                                 <span>Current: <strong className="text-theme-text-primary">{currentLoad.toFixed(1)}h</strong> / {ceiling}h</span>
                                                                 {issueAllocatedHours > 0 && !isCurrentAssignee && (
                                                                     <span className="text-theme-text-disabled">
-                                                                        ➔ <strong className={willOverload ? "text-amber-400 font-bold" : "text-theme-text-primary"}>{nextLoad.toFixed(1)}h</strong>
+                                                                        ➔ <strong className={willOverload ? "text-[#3291FF] font-bold" : "text-theme-text-primary"}>{nextLoad.toFixed(1)}h</strong>
                                                                     </span>
                                                                 )}
                                                             </div>
                                                             <div className="flex items-center gap-1">
                                                                 {willOverload ? (
-                                                                    <span className="text-amber-400 font-bold flex items-center gap-1 text-[10px]">
+                                                                    <span className="text-[#3291FF] font-bold flex items-center gap-1 text-[10px]">
                                                                         <ShieldAlert className="w-3 h-3" /> Over Capacity ({nextPercent}%)
                                                                     </span>
                                                                 ) : (
@@ -401,14 +401,14 @@ const AssignIssueDropdown = ({
                                                         <div className="w-full h-1.5 bg-theme-bg-primary rounded-full overflow-hidden flex">
                                                             <div 
                                                                 className={`h-full transition-all duration-300 ${
-                                                                    currentLoad > ceiling ? "bg-amber-500" : "bg-white/70"
+                                                                    currentLoad > ceiling ? "bg-[#0070F3]" : "bg-white/70"
                                                                 }`}
                                                                 style={{ width: `${currentPercent}%` }}
                                                             />
                                                             {issueAllocatedHours > 0 && !isCurrentAssignee && (
                                                                 <div 
                                                                     className={`h-full transition-all duration-300 ${
-                                                                        willOverload ? "bg-amber-400 animate-pulse" : "bg-emerald-400"
+                                                                        willOverload ? "bg-[#0070F3] animate-pulse" : "bg-[#0070F3]"
                                                                     }`}
                                                                     style={{ width: `${Math.min(100 - currentPercent, Math.round((issueAllocatedHours / ceiling) * 100))}%` }}
                                                                 />
@@ -427,10 +427,10 @@ const AssignIssueDropdown = ({
                                 <div className="px-6 py-3.5 border-t border-theme-border-primary/10/80 bg-theme-bg-elevated/30 flex items-center justify-between text-[11px] text-theme-text-disabled">
                                     <div className="flex items-center gap-3">
                                         <span className="flex items-center gap-1.5">
-                                            <span className="w-2 h-2 rounded-full bg-emerald-400" /> Safe Capacity
+                                            <span className="w-2 h-2 rounded-full bg-[#0070F3]" /> Safe Capacity
                                         </span>
                                         <span className="flex items-center gap-1.5">
-                                            <span className="w-2 h-2 rounded-full bg-amber-400" /> Exceeds 40h Cap
+                                            <span className="w-2 h-2 rounded-full bg-[#0070F3]" /> Exceeds 40h Cap
                                         </span>
                                     </div>
                                     <button 

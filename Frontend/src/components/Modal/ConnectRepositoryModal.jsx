@@ -17,7 +17,7 @@ const ConnectRepositoryModal = ({ isOpen, onClose, teamId, projectId, title = "R
       <div className="p-6 md:p-8 flex flex-col items-center text-center">
         <div className="w-16 h-16 rounded-full bg-theme-bg-secondary border border-theme-border-primary/10 flex items-center justify-center mb-6 shadow-inner relative">
           <Github className="w-8 h-8 text-theme-text-primary" />
-          <div className="absolute -bottom-1 -right-1 bg-amber-500/20 text-amber-500 p-1 rounded-full border border-amber-500/20">
+          <div className="absolute -bottom-1 -right-1 bg-[#0070F3]/20 text-[#0070F3] p-1 rounded-full border border-[#0070F3]/20">
             <AlertTriangle className="w-3.5 h-3.5" />
           </div>
         </div>

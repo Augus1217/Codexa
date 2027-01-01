@@ -110,8 +110,8 @@ export default function CodeBlock({ code, language = "javascript" }) {
         >
           {copied ? (
             <>
-              <Check size={13} className="text-green-500" />
-              <span className="text-green-500">Copied</span>
+              <Check size={13} className="text-[#0070F3]" />
+              <span className="text-[#0070F3]">Copied</span>
             </>
           ) : (
             <>

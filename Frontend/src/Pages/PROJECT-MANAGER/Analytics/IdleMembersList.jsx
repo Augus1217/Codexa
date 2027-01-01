@@ -37,7 +37,7 @@ const IdleMembersList = ({ teamId }) => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
                 <div>
                     <h3 className="text-lg font-bold text-theme-text-primary tracking-tight flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        <span className="w-2 h-2 rounded-full bg-[#0070F3] animate-pulse"></span>
                         Idle Member Detection
                     </h3>
                     <p className="text-xs text-theme-text-muted mt-0.5">Active team members with zero recorded contributions recently</p>
@@ -60,7 +60,7 @@ const IdleMembersList = ({ teamId }) => {
             <div className="flex-1 w-full overflow-y-auto scrollbar-none pr-1 space-y-3">
                 {loading ? (
                     <div className="w-full h-40 flex items-center justify-center">
-                        <div className="w-6 h-6 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+                        <div className="w-6 h-6 border-2 border-[#0070F3] border-t-transparent rounded-full animate-spin"></div>
                     </div>
                 ) : error ? (
                     <div className="w-full h-40 flex items-center justify-center text-xs text-red-400">
@@ -68,20 +68,20 @@ const IdleMembersList = ({ teamId }) => {
                     </div>
                 ) : idleMembers.length === 0 ? (
                     <div className="w-full h-48 flex flex-col items-center justify-center text-center p-4">
-                        <div className="w-10 h-10 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-2 shadow-sm shadow-emerald-500/20">
+                        <div className="w-10 h-10 rounded-full bg-[#0070F3]/10 border border-[#0070F3]/20 flex items-center justify-center text-[#3291FF] mb-2 shadow-sm shadow-[#0070F3]/20">
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" /></svg>
                         </div>
-                        <p className="text-sm font-semibold text-emerald-300">No idle members detected</p>
+                        <p className="text-sm font-semibold text-[#3291FF]">No idle members detected</p>
                         <p className="text-xs text-theme-text-disabled mt-1">All active team members have logged contribution time in the last {days} days!</p>
                     </div>
                 ) : (
                     idleMembers.map((member) => (
                         <div
                             key={member.userId}
-                            className="bg-amber-500/[0.03] hover:bg-amber-500/[0.06] border border-theme-border-primary/10 border-l-4 border-l-amber-500/80 rounded-r-xl p-3.5 flex items-center justify-between gap-4 transition-all"
+                            className="bg-[#0070F3]/[0.03] hover:bg-[#0070F3]/[0.06] border border-theme-border-primary/10 border-l-4 border-l-amber-500/80 rounded-r-xl p-3.5 flex items-center justify-between gap-4 transition-all"
                         >
                             <div className="flex items-center gap-3 min-w-0">
-                                <div className="w-8 h-8 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-300 text-xs font-bold shrink-0">
+                                <div className="w-8 h-8 rounded-full bg-[#0070F3]/10 border border-[#0070F3]/20 flex items-center justify-center text-[#3291FF] text-xs font-bold shrink-0">
                                     {member.name ? member.name.charAt(0).toUpperCase() : '?'}
                                 </div>
                                 <div className="min-w-0">
@@ -96,7 +96,7 @@ const IdleMembersList = ({ teamId }) => {
                             </div>
 
                             <div className="text-right shrink-0">
-                                <div className="text-[10px] uppercase font-bold tracking-wider text-amber-400/90">
+                                <div className="text-[10px] uppercase font-bold tracking-wider text-[#3291FF]/90">
                                     Last Active
                                 </div>
                                 <div className="text-xs font-medium text-theme-text-secondary mt-0.5">

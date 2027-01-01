@@ -7,9 +7,9 @@ import { Handle, Position } from '@xyflow/react';
  */
 const StageNode = memo(function StageNode({ data, selected }) {
     const statusStyles = {
-        'completed': 'bg-emerald-100 border-emerald-400 text-emerald-900',
-        'in-progress': 'bg-amber-50 border-amber-400 text-amber-900',
-        'not-started': 'bg-amber-100 border-amber-300 text-amber-900',
+        'completed': 'bg-[#0070F3]/10 border-[#0070F3] text-[#0060DF]',
+        'in-progress': 'bg-[#0070F3]/10 border-[#0070F3] text-[#0060DF]',
+        'not-started': 'bg-[#0070F3]/10 border-[#3291FF] text-[#0060DF]',
         'locked': 'bg-gray-100 border-gray-300 text-gray-500',
     };
 
@@ -42,7 +42,7 @@ const StageNode = memo(function StageNode({ data, selected }) {
 
             {/* Status indicators */}
             {status === 'completed' && (
-                <div className="absolute -top-2 -right-2 w-5 h-5 bg-emerald-500 rounded-full flex items-center justify-center shadow-sm">
+                <div className="absolute -top-2 -right-2 w-5 h-5 bg-[#0070F3] rounded-full flex items-center justify-center shadow-sm">
                     <svg className="w-3 h-3 text-theme-text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>

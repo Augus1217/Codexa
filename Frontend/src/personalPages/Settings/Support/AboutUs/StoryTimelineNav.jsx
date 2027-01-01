@@ -32,7 +32,7 @@ const StoryTimelineNav = ({ activeSection, onSelectSection }) => {
               <span
                 className={`text-xs font-mono transition-all duration-300 ${
                   isActive
-                    ? 'text-cyan-400 font-bold scale-125 translate-x-[-2px]'
+                    ? 'text-[#3291FF] font-bold scale-125 translate-x-[-2px]'
                     : 'text-zinc-600 group-hover:text-theme-text-muted'
                 }`}
               >
@@ -42,7 +42,7 @@ const StoryTimelineNav = ({ activeSection, onSelectSection }) => {
                 <div
                   className={`h-[1px] transition-all duration-300 ${
                     isActive
-                      ? 'w-6 bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]'
+                      ? 'w-6 bg-[#0070F3] shadow-[0_0_8px_rgba(6,182,212,0.8)]'
                       : 'w-2 bg-theme-bg-overlay group-hover:w-4 group-hover:bg-zinc-600'
                   }`}
                 />
@@ -68,7 +68,7 @@ const StoryTimelineNav = ({ activeSection, onSelectSection }) => {
               key={sec.id}
               onClick={() => onSelectSection(sec.id)}
               className={`shrink-0 text-[11px] font-mono tracking-wider uppercase transition-colors ${
-                isActive ? 'text-cyan-300 font-bold' : 'text-zinc-600 hover:text-theme-text-muted'
+                isActive ? 'text-[#3291FF] font-bold' : 'text-zinc-600 hover:text-theme-text-muted'
               }`}
             >
               {sec.number} {sec.label}

@@ -105,7 +105,6 @@
 | DELETE | `/api/teams/:teamId/issues/:issueId/comments/:commentId` | userAuth + membership | Project mgmt | Delete comment |
 | **Issue descriptions (AI-generated)** | | | | |
 | POST | `/api/issues/generate-description` | userAuth + rate limit | Project mgmt | AI-generate issue description |
-| POST | `/api/issues/improve-title` | userAuth + rate limit | Project mgmt | AI-improve issue title |
 | **Verification contracts (TeamOS — Pramana pipeline)** | | | | |
 | POST | `/api/issues/:issueId/contracts/` | userAuth | Project mgmt | Generate AI contract |
 | POST | `/api/issues/:issueId/contracts/manual` | userAuth | Project mgmt | Create manual contract |

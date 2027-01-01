@@ -300,7 +300,7 @@ const DataModelsGraphPreview = () => {
 
       {/* Top HUD mirroring DataArchitecture.jsx floating navigation pill */}
       <div className="absolute top-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between gap-2 pointer-events-none">
-        <div className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl bg-[#14151a] border border-white/10 px-1.5 py-1 max-w-[74%]">
+        <div className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl bg-[#0c0d11] border border-white/10 px-1.5 py-1 max-w-[74%]">
           <button
             type="button"
             onClick={() => selectModel("EvidenceSubmission")}
@@ -468,7 +468,7 @@ const DataModelsGraphPreview = () => {
               type={clickable ? "button" : undefined}
               onClick={clickable ? () => selectModel(node.targetModel) : undefined}
               style={{ left: node.x, top: node.y, width: SIDE_W, height: SIDE_H }}
-              className={`dm-node absolute rounded-xl px-2.5 flex items-center justify-between gap-1.5 text-left bg-[#111215] border border-white/[0.08] shadow-[0_6px_18px_rgba(0,0,0,0.5)] ${
+              className={`dm-node absolute rounded-xl px-2.5 flex items-center justify-between gap-1.5 text-left bg-[#090a0d] border border-white/[0.08] shadow-[0_6px_18px_rgba(0,0,0,0.5)] ${
                 clickable
                   ? "cursor-pointer hover:bg-[#191b22] hover:border-white/25 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/60"
                   : "cursor-default"
@@ -498,7 +498,7 @@ const DataModelsGraphPreview = () => {
             width: CENTER_W,
             minHeight: CENTER_H,
           }}
-          className="absolute rounded-xl bg-[#1a1b22] text-white border border-white/45 shadow-[0_0_38px_rgba(255,255,255,0.08),0_20px_50px_rgba(0,0,0,0.82)] px-3 py-2.5 flex flex-col"
+          className="absolute rounded-xl bg-[#0f1116] text-white border border-white/45 shadow-[0_0_38px_rgba(255,255,255,0.08),0_20px_50px_rgba(0,0,0,0.82)] px-3 py-2.5 flex flex-col"
         >
           <div className="flex items-center gap-1.5 min-w-0">
             <Table className="w-3.5 h-3.5 text-white shrink-0" strokeWidth={1.85} />
@@ -563,7 +563,7 @@ const DataModelsGraphPreview = () => {
               className={`dm-node absolute rounded-xl px-2.5 flex items-center justify-between gap-1.5 text-left ${
                 isActive
                   ? "bg-[#1f212a] text-white border border-white/45 shadow-[0_0_24px_rgba(255,255,255,0.09),0_10px_24px_rgba(0,0,0,0.68)]"
-                  : "bg-[#111215] text-zinc-200 border border-white/[0.09] shadow-[0_6px_18px_rgba(0,0,0,0.48)] opacity-75"
+                  : "bg-[#090a0d] text-zinc-200 border border-white/[0.09] shadow-[0_6px_18px_rgba(0,0,0,0.48)] opacity-75"
               } ${
                 clickable
                   ? "cursor-pointer hover:border-white/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/60"

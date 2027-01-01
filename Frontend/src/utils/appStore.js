@@ -12,6 +12,7 @@ import chatsReducer from "./chat-user-slice";
 import messageReducer from "./messageSlice";
 import goalReducer from "./goalSlice";
 import projectReducer from "./projectSlice";
+import presenceReducer from "./presenceSlice";
 
 const appStore = configureStore({
     reducer: {
@@ -24,7 +25,8 @@ const appStore = configureStore({
         chats: chatsReducer,
         messages: messageReducer,
         goals: goalReducer,
-        projects: projectReducer
+        projects: projectReducer,
+        presence: presenceReducer
     }
 });
 

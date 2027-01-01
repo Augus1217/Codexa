@@ -5,21 +5,21 @@ const GoalsSecondHeader = ({ selectedStatus, setSelectedStatus, selectedPriority
     const priorities = ["All", "Critical", "High", "Medium", "Low"];
 
     const statusColors = {
-        "Completed": "bg-green-500/20 text-green-400",
+        "Completed": "bg-[#0070F3]/20 text-[#3291FF]",
         "In Progress": "bg-blue-500/20 text-blue-400",
-        "On Track": "bg-teal-500/20 text-teal-400",
+        "On Track": "bg-[#0070F3]/20 text-[#3291FF]",
         "At Risk": "bg-red-500/20 text-red-400",
         "Not Started": "bg-gray-500/20 text-theme-text-secondary",
-        "On Hold": "bg-yellow-500/20 text-yellow-400"
+        "On Hold": "bg-[#0070F3]/20 text-[#3291FF]"
     };
 
     const dotColors = {
-        "Completed": "bg-green-400",
+        "Completed": "bg-[#0070F3]",
         "In Progress": "bg-blue-400",
-        "On Track": "bg-teal-400",
+        "On Track": "bg-[#0070F3]",
         "At Risk": "bg-red-500 animate-pulse",
         "Not Started": "bg-gray-400",
-        "On Hold": "bg-yellow-400"
+        "On Hold": "bg-[#0070F3]"
     };
 
     return (

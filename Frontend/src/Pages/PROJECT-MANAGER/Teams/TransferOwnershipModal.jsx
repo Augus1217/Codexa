@@ -48,14 +48,14 @@ const TransferOwnershipModal = ({ isOpen, onClose, teamId, targetUserId, members
                         className="relative w-full max-w-sm bg-theme-bg-primary rounded-2xl p-7 shadow-2xl overflow-hidden"
                     >
                         <h2 className="text-xl font-bold text-theme-text-primary mb-2 tracking-tight flex items-center gap-2">
-                            <svg className="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                            <svg className="w-5 h-5 text-[#0070F3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                             Transfer Ownership
                         </h2>
 
                         <p className="text-sm text-theme-text-muted mb-4 leading-relaxed">
                             You are about to transfer ownership of this team to <strong className="text-theme-text-primary">{targetUser.firstName} {targetUser.lastName}</strong>.
                         </p>
-                        <p className="text-sm text-amber-400 mb-6 bg-amber-500/10 p-3 rounded-xl">
+                        <p className="text-sm text-[#3291FF] mb-6 bg-[#0070F3]/10 p-3 rounded-xl">
                             This action cannot be undone. You will immediately lose leader privileges and become a standard member.
                         </p>
 
@@ -76,7 +76,7 @@ const TransferOwnershipModal = ({ isOpen, onClose, teamId, targetUserId, members
                                 placeholder="Type TRANSFER to confirm"
                                 disabled={loading}
                                 autoFocus
-                                className="w-full bg-theme-bg-primary rounded-xl px-4 py-3 text-theme-text-primary font-mono text-sm tracking-widest uppercase placeholder:text-zinc-600 placeholder:tracking-normal placeholder:font-sans transition-all shadow-inner focus:outline-none focus:ring-1 focus:ring-amber-500"
+                                className="w-full bg-theme-bg-primary rounded-xl px-4 py-3 text-theme-text-primary font-mono text-sm tracking-widest uppercase placeholder:text-zinc-600 placeholder:tracking-normal placeholder:font-sans transition-all shadow-inner focus:outline-none focus:ring-1 focus:ring-[#0070F3]"
                             />
                         </div>
 
@@ -92,7 +92,7 @@ const TransferOwnershipModal = ({ isOpen, onClose, teamId, targetUserId, members
                                 type="button"
                                 onClick={handleTransfer}
                                 disabled={!isConfirmed || loading}
-                                className="flex-1 bg-amber-500 hover:bg-amber-400 text-black font-extrabold py-3 px-4 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-lg text-sm flex items-center justify-center gap-2"
+                                className="flex-1 bg-[#0070F3] hover:bg-[#0070F3] text-black font-extrabold py-3 px-4 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-lg text-sm flex items-center justify-center gap-2"
                             >
                                 {loading ? 'Transferring...' : 'Yes, Transfer'}
                             </button>

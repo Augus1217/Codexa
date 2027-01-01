@@ -32,19 +32,19 @@ const EnvironmentCard = ({ environment, onClick }) => {
                 };
             case 'staging':
                 return {
-                    color: 'text-amber-400',
-                    bg: 'bg-amber-500/10',
-                    border: 'border-amber-500/20',
+                    color: 'text-[#3291FF]',
+                    bg: 'bg-[#0070F3]/10',
+                    border: 'border-[#0070F3]/20',
                     glow: 'shadow-[0_0_30px_rgba(245,158,11,0.05)] hover:shadow-[0_0_40px_rgba(245,158,11,0.1)]',
-                    gradient: 'from-amber-500/5 to-transparent'
+                    gradient: 'from-[#0070F3]/5 to-transparent'
                 };
             default:
                 return {
-                    color: 'text-emerald-400',
-                    bg: 'bg-emerald-500/10',
-                    border: 'border-emerald-500/20',
+                    color: 'text-[#3291FF]',
+                    bg: 'bg-[#0070F3]/10',
+                    border: 'border-[#0070F3]/20',
                     glow: 'shadow-[0_0_30px_rgba(16,185,129,0.05)] hover:shadow-[0_0_40px_rgba(16,185,129,0.1)]',
-                    gradient: 'from-emerald-500/5 to-transparent'
+                    gradient: 'from-[#0070F3]/5 to-transparent'
                 };
         }
     };

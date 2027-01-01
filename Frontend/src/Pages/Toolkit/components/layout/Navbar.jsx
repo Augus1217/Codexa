@@ -84,11 +84,11 @@ export default function Navbar({
               onClick={() => onToggleSaved(!showSavedOnly)}
               className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-200 shadow-sm border cursor-pointer ${
                 showSavedOnly
-                  ? "bg-amber-400 text-black border-amber-400 font-bold scale-[1.02]"
+                  ? "bg-[#0070F3] text-black border-[#0070F3] font-bold scale-[1.02]"
                   : "bg-white/[0.04] text-theme-text-primary/70 border-theme-border-primary/10 hover:border-white/25 hover:bg-white/[0.08] hover:text-theme-text-primary"
               }`}
             >
-              <Bookmark size={15} className={showSavedOnly ? "fill-black text-black" : "text-amber-400"} />
+              <Bookmark size={15} className={showSavedOnly ? "fill-black text-black" : "text-[#3291FF]"} />
               <span className="hidden sm:inline">Saved</span>
               <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${showSavedOnly ? "bg-theme-bg-primary/20 text-black font-extrabold" : "bg-white/10 text-theme-text-primary/70"}`}>
                 {savedCount}

@@ -11,7 +11,7 @@ const SecurityView = ({ security }) => {
         {/* Main Banner */}
         <div className="flex items-center gap-4 p-5 bg-gradient-to-r from-theme-bg-secondary to-theme-bg-primary rounded-2xl border border-white/[0.05]">
           <div className="p-3 bg-theme-bg-primary rounded-xl shadow-lg border border-white/[0.05]">
-            <Shield className="w-8 h-8 text-green-400" />
+            <Shield className="w-8 h-8 text-[#3291FF]" />
           </div>
           <div>
             <h2 className="text-xl font-black text-theme-text-primary">Security Architecture</h2>
@@ -24,16 +24,16 @@ const SecurityView = ({ security }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-5 bg-theme-bg-secondary rounded-xl border border-white/[0.05]">
               <div className="flex items-center gap-2 mb-4">
-                <Key className="w-4 h-4 text-amber-400" />
+                <Key className="w-4 h-4 text-[#3291FF]" />
                 <h3 className="text-sm font-bold text-theme-text-primary">Primary Mechanism</h3>
               </div>
               <p className="text-2xl font-black text-theme-text-primary">{security.authMechanism}</p>
               
               <div className="mt-4 flex flex-wrap gap-2">
-                {security.hasJWT && <span className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-green-500/10 text-green-400 border border-green-500/20 font-bold uppercase"><CheckCircle2 className="w-3 h-3" /> JSON Web Tokens</span>}
+                {security.hasJWT && <span className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-[#0070F3]/10 text-[#3291FF] border border-[#0070F3]/20 font-bold uppercase"><CheckCircle2 className="w-3 h-3" /> JSON Web Tokens</span>}
                 {security.hasOAuth && <span className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-white/10 text-zinc-300 border border-white/20 font-bold uppercase"><CheckCircle2 className="w-3 h-3" /> OAuth Providers</span>}
                 {security.hasSessions && <span className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold uppercase"><CheckCircle2 className="w-3 h-3" /> Cookie Sessions</span>}
-                {security.hasRBAC && <span className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-orange-500/10 text-orange-400 border border-orange-500/20 font-bold uppercase"><CheckCircle2 className="w-3 h-3" /> Role-Based Access</span>}
+                {security.hasRBAC && <span className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-[#0070F3]/10 text-[#3291FF] border border-[#0070F3]/20 font-bold uppercase"><CheckCircle2 className="w-3 h-3" /> Role-Based Access</span>}
               </div>
             </div>
 

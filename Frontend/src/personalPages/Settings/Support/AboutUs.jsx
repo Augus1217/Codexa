@@ -73,7 +73,7 @@ const AboutUs = () => {
   };
 
   return (
-    <div className="relative min-h-screen w-[95%] mx-auto bg-theme-bg-primary text-theme-text-primary font-sans overflow-x-hidden selection:bg-cyan-500/20 selection:text-cyan-300">
+    <div className="relative min-h-screen w-[95%] mx-auto bg-theme-bg-primary text-theme-text-primary font-sans overflow-x-hidden selection:bg-[#0070F3]/20 selection:text-[#3291FF]">
       {/* Film Chapter Milestone Navigator */}
       <StoryTimelineNav activeSection={activeSection} onSelectSection={handleSelectSection} />
 

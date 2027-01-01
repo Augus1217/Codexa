@@ -264,7 +264,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
         const parts = text.split(new RegExp(`(${escaped})`, 'gi'));
         return parts.map((part, i) =>
             part.toLowerCase() === query.toLowerCase() ? (
-                <mark key={i} className="bg-amber-400/30 text-amber-200 font-semibold px-0.5 rounded">
+                <mark key={i} className="bg-[#0070F3]/30 text-[#3291FF] font-semibold px-0.5 rounded">
                     {part}
                 </mark>
             ) : (
@@ -402,12 +402,12 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                 <span>•</span>
                                                 <div className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
                                                     isVerified 
-                                                        ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
+                                                        ? 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20' 
                                                         : 'bg-theme-bg-overlay text-theme-text-muted border-white/5'
                                                 }`}>
                                                     {isVerified ? (
                                                         <>
-                                                            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                                                            <ShieldCheck className="w-3.5 h-3.5 text-[#3291FF]" />
                                                             <span>Verified commit</span>
                                                         </>
                                                     ) : (
@@ -433,7 +433,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                         >
                                             <span>{sha.substring(0, 7)}</span>
                                             {copiedSha ? (
-                                                <span className="text-emerald-400 font-sans font-bold text-[10px] flex items-center gap-1">
+                                                <span className="text-[#3291FF] font-sans font-bold text-[10px] flex items-center gap-1">
                                                     <Check className="w-3 h-3" /> Copied
                                                 </span>
                                             ) : (
@@ -483,7 +483,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                         <span>{totalFiles === 1 ? 'file' : 'files'} changed</span>
                                     </div>
                                     <div className="flex items-center gap-2 font-mono font-bold">
-                                        <span className="text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-md border border-emerald-400/20">
+                                        <span className="text-[#3291FF] bg-[#0070F3]/10 px-2 py-0.5 rounded-md border border-[#0070F3]/20">
                                             +{totalAdditions}
                                         </span>
                                         <span className="text-rose-400 bg-rose-400/10 px-2 py-0.5 rounded-md border border-rose-400/20">
@@ -503,7 +503,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                         </span>
                                     )}
                                     {addedCount > 0 && (
-                                        <span className="text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-md border border-emerald-400/20">
+                                        <span className="text-[#3291FF] bg-[#0070F3]/10 px-2 py-0.5 rounded-md border border-[#0070F3]/20">
                                             {addedCount} added
                                         </span>
                                     )}
@@ -513,7 +513,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                         </span>
                                     )}
                                     {renamedCount > 0 && (
-                                        <span className="text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded-md border border-amber-400/20">
+                                        <span className="text-[#3291FF] bg-[#0070F3]/10 px-2 py-0.5 rounded-md border border-[#0070F3]/20">
                                             {renamedCount} renamed
                                         </span>
                                     )}
@@ -563,14 +563,14 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                     <div className="flex items-center gap-2 mt-1 font-mono text-[10px]">
                                                         {file.status && (
                                                             <span className={`uppercase font-bold text-[9px] ${
-                                                                file.status === 'added' ? 'text-emerald-400' :
+                                                                file.status === 'added' ? 'text-[#3291FF]' :
                                                                 file.status === 'removed' ? 'text-rose-400' :
-                                                                file.status === 'renamed' ? 'text-amber-400' : 'text-blue-400'
+                                                                file.status === 'renamed' ? 'text-[#3291FF]' : 'text-blue-400'
                                                             }`}>
                                                                 {file.status}
                                                             </span>
                                                         )}
-                                                        <span className="text-emerald-400 font-bold">+{file.additions || 0}</span>
+                                                        <span className="text-[#3291FF] font-bold">+{file.additions || 0}</span>
                                                         <span className="text-rose-400 font-bold">-{file.deletions || 0}</span>
                                                     </div>
                                                 </div>
@@ -647,8 +647,8 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                 <div ref={diffContainerRef} className="flex-1 overflow-y-auto scrollbar-none p-4 sm:p-6 space-y-6 custom-scrollbar">
                                     
                                     {commitDetails?.diffError && (
-                                        <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs flex items-start gap-3">
-                                            <AlertTriangle className="w-5 h-5 shrink-0 text-amber-400 mt-0.5" />
+                                        <div className="p-4 rounded-xl bg-[#0070F3]/10 border border-[#0070F3]/20 text-[#3291FF] text-xs flex items-start gap-3">
+                                            <AlertTriangle className="w-5 h-5 shrink-0 text-[#3291FF] mt-0.5" />
                                             <div>
                                                 <span className="font-bold block mb-1">Git Provider Notice</span>
                                                 <span>{commitDetails.diffError}</span>
@@ -710,9 +710,9 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                             {/* Status Badge */}
                                                             {file.status && (
                                                                 <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider shrink-0 ${
-                                                                    file.status === 'added' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
+                                                                    file.status === 'added' ? 'bg-[#0070F3]/10 text-[#3291FF] border border-[#0070F3]/20' :
                                                                     file.status === 'removed' ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' :
-                                                                    file.status === 'renamed' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' :
+                                                                    file.status === 'renamed' ? 'bg-[#0070F3]/10 text-[#3291FF] border border-[#0070F3]/20' :
                                                                     'bg-blue-500/10 text-blue-400 border border-blue-500/20'
                                                                 }`}>
                                                                     {file.status === 'removed' ? 'DELETED' : file.status === 'added' ? 'NEW FILE' : file.status}
@@ -723,7 +723,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                         {/* File Stats & Quick Actions */}
                                                         <div className="flex items-center gap-3 shrink-0" onClick={e => e.stopPropagation()}>
                                                             <div className="flex items-center gap-2 font-mono text-xs font-bold">
-                                                                <span className="text-emerald-400">+{file.additions || 0}</span>
+                                                                <span className="text-[#3291FF]">+{file.additions || 0}</span>
                                                                 <span className="text-rose-400">-{file.deletions || 0}</span>
                                                             </div>
                                                             
@@ -733,7 +733,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                                 title="Copy file path"
                                                             >
                                                                 {copiedPath === file.filename ? (
-                                                                    <span className="text-emerald-400 text-[10px] font-sans font-bold flex items-center gap-1">
+                                                                    <span className="text-[#3291FF] text-[10px] font-sans font-bold flex items-center gap-1">
                                                                         <Check className="w-3 h-3" /> Copied
                                                                     </span>
                                                                 ) : (
@@ -791,8 +791,8 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
                                                                                     let marker = ' ';
 
                                                                                     if (isAdd) {
-                                                                                        rowBg = 'bg-emerald-500/10 hover:bg-emerald-500/15';
-                                                                                        textCol = 'text-emerald-300';
+                                                                                        rowBg = 'bg-[#0070F3]/10 hover:bg-[#0070F3]/15';
+                                                                                        textCol = 'text-[#3291FF]';
                                                                                         marker = '+';
                                                                                     } else if (isDel) {
                                                                                         rowBg = 'bg-rose-500/10 hover:bg-rose-500/15';
@@ -820,7 +820,7 @@ const CommitDiffDrawer = ({ sha, projectId, onClose }) => {
 
                                                                                             {/* Marker: + / - */}
                                                                                             <span className={`w-6 text-center select-none font-bold shrink-0 py-0.5 ${
-                                                                                                isAdd ? 'text-emerald-400 font-bold' : isDel ? 'text-rose-400 font-bold' : 'text-zinc-600'
+                                                                                                isAdd ? 'text-[#3291FF] font-bold' : isDel ? 'text-rose-400 font-bold' : 'text-zinc-600'
                                                                                             }`}>
                                                                                                 {marker}
                                                                                             </span>

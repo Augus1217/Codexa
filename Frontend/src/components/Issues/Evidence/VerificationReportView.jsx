@@ -80,7 +80,7 @@ const ProcessingView = ({ status }) => {
             <div className="relative w-24 h-24 flex items-center justify-center">
                 <div className="absolute inset-0 border-t-2 border-r-2 border-blue-200 rounded-full animate-[spin_3s_linear_infinite]" />
                 <div className="absolute inset-2 border-b-2 border-l-2 border-zinc-200 rounded-full animate-[spin_2s_linear_infinite_reverse]" />
-                <div className="absolute inset-4 border-t-2 border-l-2 border-emerald-200 rounded-full animate-[spin_4s_linear_infinite]" />
+                <div className="absolute inset-4 border-t-2 border-l-2 border-[#3291FF] rounded-full animate-[spin_4s_linear_infinite]" />
                 <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg border border-gray-200 relative z-10">
                     <Activity className="w-5 h-5 text-gray-700 animate-pulse" />
                 </div>
@@ -258,14 +258,14 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
             case 'Verified':
             case 'VERIFIED':
                 return (
-                    <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                    <span className="bg-[#0070F3]/10 text-[#0060DF] border border-[#3291FF] px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
                         <CheckCircle2 className="w-4 h-4" />
                         <span>Verified</span>
                     </span>
                 );
             case 'PARTIALLY_VERIFIED':
                 return (
-                    <span className="bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                    <span className="bg-[#0070F3]/10 text-[#0060DF] border border-[#3291FF] px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
                         <AlertTriangle className="w-4 h-4" />
                         <span>Partially Verified</span>
                     </span>
@@ -309,9 +309,9 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
     const getCheckpointStatusBadge = (status) => {
         switch (status) {
             case 'VERIFIED':
-                return <span className="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded text-[12px] font-bold">VERIFIED</span>;
+                return <span className="text-[#0060DF] bg-[#0070F3]/10 border border-[#3291FF] px-2 py-0.5 rounded text-[12px] font-bold">VERIFIED</span>;
             case 'PARTIALLY_VERIFIED':
-                return <span className="text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded text-[12px] font-bold">PARTIAL</span>;
+                return <span className="text-[#0060DF] bg-[#0070F3]/10 border border-[#3291FF] px-2 py-0.5 rounded text-[12px] font-bold">PARTIAL</span>;
             case 'NOT_ADDRESSED':
                 return <span className="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[12px] font-bold">NOT ADDRESSED</span>;
             case 'NEEDS_HUMAN_REVIEW':
@@ -328,12 +328,12 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
         
         if (agentType === 'claimant') {
             if (status === 'all_satisfied') {
-                return <span className="px-3 py-1 rounded-full text-[12px] font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 shadow-sm flex items-center gap-1.5 shrink-0"><CheckCircle2 className="w-3.5 h-3.5" /> {formattedStatus}</span>;
+                return <span className="px-3 py-1 rounded-full text-[12px] font-extrabold text-[#0060DF] bg-[#0070F3]/10 border border-[#3291FF] shadow-sm flex items-center gap-1.5 shrink-0"><CheckCircle2 className="w-3.5 h-3.5" /> {formattedStatus}</span>;
             }
-            return <span className="px-3 py-1 rounded-full text-[12px] font-extrabold text-amber-800 bg-amber-100 border border-amber-300 shadow-sm flex items-center gap-1.5 shrink-0"><AlertCircle className="w-3.5 h-3.5" /> {formattedStatus}</span>;
+            return <span className="px-3 py-1 rounded-full text-[12px] font-extrabold text-[#0060DF] bg-[#0070F3]/10 border border-[#3291FF] shadow-sm flex items-center gap-1.5 shrink-0"><AlertCircle className="w-3.5 h-3.5" /> {formattedStatus}</span>;
         } else {
             if (status === 'no_disputes') {
-                return <span className="px-3 py-1 rounded-full text-[12px] font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 shadow-sm flex items-center gap-1.5 shrink-0"><CheckCircle2 className="w-3.5 h-3.5" /> {formattedStatus}</span>;
+                return <span className="px-3 py-1 rounded-full text-[12px] font-extrabold text-[#0060DF] bg-[#0070F3]/10 border border-[#3291FF] shadow-sm flex items-center gap-1.5 shrink-0"><CheckCircle2 className="w-3.5 h-3.5" /> {formattedStatus}</span>;
             }
             return <span className="px-3 py-1 rounded-full text-[12px] font-extrabold text-rose-800 bg-rose-100 border border-rose-300 shadow-sm flex items-center gap-1.5 shrink-0"><AlertCircle className="w-3.5 h-3.5" /> {formattedStatus}</span>;
         }
@@ -344,7 +344,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
             case 'CRITICAL': case 'Required':
                 return <span className="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[11px] font-bold uppercase">Critical</span>;
             case 'HIGH':
-                return <span className="text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded text-[11px] font-bold uppercase">High</span>;
+                return <span className="text-[#0060DF] bg-[#0070F3]/10 border border-[#3291FF] px-2 py-0.5 rounded text-[11px] font-bold uppercase">High</span>;
             case 'Suggested': case 'OPTIONAL':
                 return <span className="text-gray-600 bg-gray-50 border border-gray-200 px-2 py-0.5 rounded text-[11px] font-bold uppercase">Optional</span>;
             default:
@@ -355,7 +355,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
     const getJudgeDecisionBadge = (decision) => {
         switch (decision) {
             case 'Satisfied':
-                return <span className="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded text-[11px] font-bold">✓ Satisfied</span>;
+                return <span className="text-[#0060DF] bg-[#0070F3]/10 border border-[#3291FF] px-2 py-0.5 rounded text-[11px] font-bold">✓ Satisfied</span>;
             case 'Not Satisfied':
                 return <span className="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[11px] font-bold">✗ Not Satisfied</span>;
             case 'Uncertain':
@@ -370,7 +370,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
     const renderEvidenceRefs = (refs, color = 'zinc') => {
         if (!refs || refs.length === 0) return null;
         const colorClasses = {
-            emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            emerald: 'bg-[#0070F3]/10 text-[#0060DF] border-[#3291FF]',
             rose: 'bg-rose-50 text-rose-700 border-rose-200',
             blue: 'bg-blue-50 text-blue-700 border-blue-200',
             zinc: 'bg-gray-50 text-gray-700 border-gray-200'
@@ -410,14 +410,14 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                     <Icon className="w-3.5 h-3.5" /> {label} <span className="text-gray-400">—</span>
                 </div>
             );
-            const borderColor = data.success ? (color === 'emerald' ? 'border-emerald-200' : color === 'rose' ? 'border-rose-200' : color === 'purple' ? 'border-zinc-200' : 'border-blue-200') : 'border-red-500/30';
-            const textColor = data.success ? (color === 'emerald' ? 'text-emerald-700' : color === 'rose' ? 'text-rose-700' : color === 'purple' ? 'text-zinc-900' : 'text-blue-700') : 'text-red-400';
+            const borderColor = data.success ? (color === 'emerald' ? 'border-[#3291FF]' : color === 'rose' ? 'border-rose-200' : color === 'purple' ? 'border-zinc-200' : 'border-blue-200') : 'border-red-500/30';
+            const textColor = data.success ? (color === 'emerald' ? 'text-[#0060DF]' : color === 'rose' ? 'text-rose-700' : color === 'purple' ? 'text-zinc-900' : 'text-blue-700') : 'text-red-400';
             return (
                 <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gray-50 border ${borderColor} text-[12px] font-medium`}>
                     <Icon className={`w-3.5 h-3.5 ${textColor}`} />
                     <span className={textColor}>{label}</span>
                     {data.success ? (
-                        <Check className="w-3 h-3 text-emerald-700" />
+                        <Check className="w-3 h-3 text-[#0060DF]" />
                     ) : (
                         <AlertCircle className="w-3 h-3 text-red-400" />
                     )}
@@ -538,7 +538,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                                 {result.stats.verifiedCount} / {result.stats.totalCheckpoints} Verified
                                             </div>
                                             <div className="flex items-center justify-end gap-2 text-[12px]">
-                                                {result.stats.partialCount > 0 && <span className="text-amber-700">{result.stats.partialCount} partial</span>}
+                                                {result.stats.partialCount > 0 && <span className="text-[#0060DF]">{result.stats.partialCount} partial</span>}
                                                 {result.stats.notAddressedCount > 0 && <span className="text-rose-700">{result.stats.notAddressedCount} unaddressed</span>}
                                                 {result.stats.needsReviewCount > 0 && <span className="text-zinc-900">{result.stats.needsReviewCount} review</span>}
                                             </div>
@@ -686,14 +686,14 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                                                         <div className="flex items-center justify-between px-3 py-1.5 bg-gray-50 border-b border-gray-200">
                                                                             <span className="font-mono text-[11px] text-gray-700 truncate">{file.filename}</span>
                                                                             <div className="flex items-center gap-2 text-[11px] font-mono shrink-0">
-                                                                                <span className="text-emerald-700">+{file.additions}</span>
+                                                                                <span className="text-[#0060DF]">+{file.additions}</span>
                                                                                 <span className="text-rose-700">-{file.deletions}</span>
                                                                             </div>
                                                                         </div>
                                                                         <div className="p-2 overflow-x-auto custom-scrollbar">
                                                                             <pre className="text-[11px] font-mono leading-relaxed">
                                                                                 {file.patch ? file.patch.split('\n').map((line, lIdx) => (
-                                                                                    <div key={lIdx} className={`${line.startsWith('+') ? 'text-emerald-700 bg-emerald-50' : line.startsWith('-') ? 'text-rose-700 bg-rose-50' : 'text-gray-500'}`}>
+                                                                                    <div key={lIdx} className={`${line.startsWith('+') ? 'text-[#0060DF] bg-[#0070F3]/10' : line.startsWith('-') ? 'text-rose-700 bg-rose-50' : 'text-gray-500'}`}>
                                                                                         {line}
                                                                                     </div>
                                                                                 )) : <span className="text-gray-400 italic">Diff not available</span>}
@@ -713,7 +713,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                     <div className="flex-1 bg-white border border-gray-200 rounded-xl overflow-hidden flex flex-col h-[500px]">
                                         <div className="px-4 py-3 border-b border-gray-200 bg-gray-50 shrink-0">
                                             <h3 className="text-[15px] font-bold text-gray-900 flex items-center gap-2">
-                                                <Activity className="w-4 h-4 text-emerald-700" />
+                                                <Activity className="w-4 h-4 text-[#0060DF]" />
                                                 Pane B: What the Pipeline Received
                                             </h3>
                                             <p className="text-[11px] text-gray-500 mt-0.5">The exact context facts passed to the LLM agents</p>
@@ -728,7 +728,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                                     {result.rawAgentPayload && (
                                                         <div className="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden">
                                                             <div className="px-3 py-2 bg-gray-50 border-b border-gray-200">
-                                                                <h4 className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">Exact LLM Payload (Raw Evidence)</h4>
+                                                                <h4 className="text-[11px] font-bold text-[#0060DF] uppercase tracking-wider">Exact LLM Payload (Raw Evidence)</h4>
                                                             </div>
                                                             <div className="p-3">
                                                                 <pre className="text-[11px] text-gray-700 font-mono whitespace-pre-wrap break-all custom-scrollbar overflow-x-auto max-h-[300px]">
@@ -787,13 +787,13 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                             
                                             <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10">
                                                 {[
-                                                    { label: 'Claimant Satisfied', value: result.qualityMetrics.claimant_contract_items_satisfied, color: 'text-emerald-600' },
+                                                    { label: 'Claimant Satisfied', value: result.qualityMetrics.claimant_contract_items_satisfied, color: 'text-[#0060DF]' },
                                                     { label: 'Skeptic Disputed', value: result.qualityMetrics.skeptic_contract_items_disputed, color: 'text-rose-600' },
                                                     { label: 'Judge Verified', value: result.qualityMetrics.judge_items_verified, color: 'text-blue-600' },
                                                     { label: 'Judge Rejected', value: result.qualityMetrics.judge_items_rejected, color: 'text-rose-600' },
                                                     { label: 'Judge Uncertain', value: result.qualityMetrics.judge_items_uncertain, color: 'text-zinc-700' },
                                                     { label: 'Agreement Rate', value: `${Math.round((result.qualityMetrics.claimant_skeptic_agreement_rate || 0) * 100)}%`, color: 'text-gray-900' },
-                                                    { label: 'Blocking Issues', value: result.qualityMetrics.number_of_blocking_issues, color: 'text-amber-600' },
+                                                    { label: 'Blocking Issues', value: result.qualityMetrics.number_of_blocking_issues, color: 'text-[#0060DF]' },
                                                     { label: 'Agent Failures', value: result.qualityMetrics.agent_failure_count, color: 'text-gray-400' }
                                                 ].map((metric, idx) => (
                                                     <div key={idx} className="flex flex-col">
@@ -847,7 +847,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                                     <div className="sm:w-48 shrink-0 py-1 flex items-center sm:items-start sm:flex-col justify-between sm:justify-start">
                                                         <span className="text-[13px] font-bold text-gray-900 block sm:mb-1.5">{pass.title}</span>
                                                         <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${
-                                                            pass.isGood ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-gray-50 text-gray-600 border-gray-200'
+                                                            pass.isGood ? 'bg-[#0070F3]/10 text-[#0060DF] border-[#3291FF]' : 'bg-gray-50 text-gray-600 border-gray-200'
                                                         }`}>
                                                             {pass.status}
                                                         </span>
@@ -899,7 +899,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                         <button
                                             onClick={() => handleManualResolve('VERIFIED')}
                                             disabled={!justification.trim()}
-                                            className="bg-emerald-50 hover:bg-emerald-500/20 text-emerald-700 font-bold px-4 py-2 rounded-xl text-sm transition-colors border border-emerald-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                                            className="bg-[#0070F3]/10 hover:bg-[#0070F3]/20 text-[#0060DF] font-bold px-4 py-2 rounded-xl text-sm transition-colors border border-[#3291FF] disabled:opacity-50 disabled:cursor-not-allowed"
                                         >
                                             Approve Submission
                                         </button>
@@ -943,7 +943,7 @@ const VerificationReportView = ({ submissionId, issueId, projectId, onClose, onR
                                                                     <>
                                                                         <button
                                                                             onClick={() => { handleManualResolve('VERIFIED'); setIsMenuOpen(false); }}
-                                                                            className="w-full text-left px-4 py-2.5 text-sm font-medium text-emerald-700 hover:bg-emerald-50 transition-colors flex items-center gap-2"
+                                                                            className="w-full text-left px-4 py-2.5 text-sm font-medium text-[#0060DF] hover:bg-[#0070F3]/10 transition-colors flex items-center gap-2"
                                                                         >
                                                                             <CheckCircle2 className="w-4 h-4" /> Force Verify
                                                                         </button>

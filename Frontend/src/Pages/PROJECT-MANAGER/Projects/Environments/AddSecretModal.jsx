@@ -57,7 +57,7 @@ const AddSecretModal = ({ isOpen, onClose, environmentId, teamId, projectId, onS
                 className="relative w-full max-w-lg bg-theme-bg-primary border border-theme-border-primary/10 rounded-3xl p-8 shadow-2xl"
             >
                 <div className="flex items-center gap-3 mb-6">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                    <div className="w-10 h-10 rounded-xl bg-[#0070F3]/10 flex items-center justify-center text-[#3291FF]">
                         <Key className="w-5 h-5" />
                     </div>
                     <h3 className="text-xl font-bold text-theme-text-primary">Add Variable</h3>
@@ -78,7 +78,7 @@ const AddSecretModal = ({ isOpen, onClose, environmentId, teamId, projectId, onS
                             placeholder="e.g., DATABASE_URL"
                             value={formData.key}
                             onChange={(e) => setFormData({...formData, key: e.target.value.toUpperCase()})}
-                            className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary font-mono placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all"
+                            className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary font-mono placeholder:text-zinc-600 focus:outline-none focus:border-[#0070F3]/50 focus:ring-1 focus:ring-[#0070F3]/50 transition-all"
                         />
                     </div>
                     
@@ -90,7 +90,7 @@ const AddSecretModal = ({ isOpen, onClose, environmentId, teamId, projectId, onS
                             placeholder="Secret value..."
                             value={formData.value}
                             onChange={(e) => setFormData({...formData, value: e.target.value})}
-                            className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary font-mono placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all resize-none"
+                            className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary font-mono placeholder:text-zinc-600 focus:outline-none focus:border-[#0070F3]/50 focus:ring-1 focus:ring-[#0070F3]/50 transition-all resize-none"
                         />
                     </div>
                     
@@ -101,7 +101,7 @@ const AddSecretModal = ({ isOpen, onClose, environmentId, teamId, projectId, onS
                             placeholder="What is this used for?"
                             value={formData.description}
                             onChange={(e) => setFormData({...formData, description: e.target.value})}
-                            className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all"
+                            className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#0070F3]/50 focus:ring-1 focus:ring-[#0070F3]/50 transition-all"
                         />
                     </div>
                     
@@ -116,7 +116,7 @@ const AddSecretModal = ({ isOpen, onClose, environmentId, teamId, projectId, onS
                         <button 
                             type="submit"
                             disabled={loading}
-                            className="flex-1 px-4 py-3 bg-emerald-500 hover:bg-emerald-400 text-theme-text-primary rounded-xl font-bold transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)] disabled:opacity-50"
+                            className="flex-1 px-4 py-3 bg-[#0070F3] hover:bg-[#0070F3] text-theme-text-primary rounded-xl font-bold transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)] disabled:opacity-50"
                         >
                             {loading ? 'Encrypting...' : 'Save Variable'}
                         </button>

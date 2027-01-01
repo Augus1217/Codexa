@@ -51,14 +51,14 @@ const SecretTable = ({ environment, teamId, projectId, hasWriteAccess, userPermi
                         placeholder="Search variables by name..." 
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl pl-11 pr-4 py-3 text-sm text-theme-text-primary placeholder:text-theme-text-disabled focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all"
+                        className="w-full bg-theme-border-primary/5 border border-theme-border-primary/10 rounded-xl pl-11 pr-4 py-3 text-sm text-theme-text-primary placeholder:text-theme-text-disabled focus:outline-none focus:border-[#0070F3]/50 focus:ring-1 focus:ring-[#0070F3]/50 transition-all"
                     />
                 </div>
                 
                 {hasWriteAccess && (
                     <button 
                         onClick={() => setIsAddModalOpen(true)}
-                        className="flex items-center justify-center gap-2 px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-theme-text-primary rounded-xl text-sm font-bold transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)] whitespace-nowrap"
+                        className="flex items-center justify-center gap-2 px-6 py-3 bg-[#0070F3] hover:bg-[#0070F3] text-theme-text-primary rounded-xl text-sm font-bold transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)] whitespace-nowrap"
                     >
                         <Plus className="w-4 h-4" /> Add Variable
                     </button>

@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/user");
+const { touchUserFromHttp } = require("../Socket/Services/PresenceService");
 
 
 // main task of this middleware to check the user's cookies setting and mangment
@@ -28,6 +29,7 @@ const userAuth = async (req, res, next) => {
 
         // saving user object in req.user (now we can access user from any middleware or controller)
         req.user = user;
+        touchUserFromHttp(user._id);
         next();
     } catch (err) {
         res.status(401).json({ error: err.message });

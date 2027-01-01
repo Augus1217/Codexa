@@ -4,12 +4,13 @@ import { EditorContent, useEditor } from "@tiptap/react";
 import { motion, useReducedMotion } from "framer-motion";
 import { AnchoredPopover } from "./AnchoredPopover";
 import {
+    WRITING_BENCH_SLASH_HINT,
     WRITING_COMMAND_GROUPS,
     findWritingCommandAtSelection,
     formatWritingBenchPlaceholder,
     writingCommandsFor,
 } from "./commands";
-import { writingBenchExtensions, writingDocument } from "./extensions";
+import { activeLineHintPluginKey, writingBenchExtensions, writingDocument } from "./extensions";
 import { markdownToWritingDocument } from "./markdownToWriting";
 import { writingDocumentToMarkdown } from "./writingToMarkdown";
 
@@ -62,8 +63,16 @@ export function WritingBench({
         () => formatWritingBenchPlaceholder(placeholder),
         [placeholder],
     );
+    const hintsRef = useRef({
+        emptyPlaceholder: effectivePlaceholder,
+        lineHint: WRITING_BENCH_SLASH_HINT,
+    });
+    hintsRef.current = {
+        emptyPlaceholder: effectivePlaceholder,
+        lineHint: WRITING_BENCH_SLASH_HINT,
+    };
     const extensions = useMemo(
-        () => writingBenchExtensions(maxLength, fallbackMode),
+        () => writingBenchExtensions(maxLength, fallbackMode, () => hintsRef.current),
         [maxLength, fallbackMode],
     );
 
@@ -115,7 +124,6 @@ export function WritingBench({
                 role: "textbox",
                 "aria-multiline": "true",
                 "aria-label": label,
-                "data-placeholder": effectivePlaceholder,
             },
             handlePaste: (_view, event) => {
                 const files = Array.from(event.clipboardData?.files ?? []);
@@ -140,6 +148,14 @@ export function WritingBench({
             onChange?.(serialized, json);
         },
     });
+
+    // Refresh active-line placeholder decorations whenever placeholder prop changes
+    useEffect(() => {
+        if (!editor || editor.isDestroyed) return;
+        editor.view.dispatch(
+            editor.state.tr.setMeta(activeLineHintPluginKey, { refresh: true }),
+        );
+    }, [editor, effectivePlaceholder]);
 
     // Keep TipTap synced only when external value changes (AI generator, modal reset, record switch)
     useEffect(() => {
@@ -300,7 +316,6 @@ export function WritingBench({
         <div
             ref={wrapper}
             className={`writing-bench relative ${className}`}
-            style={{ "--writing-placeholder": JSON.stringify(effectivePlaceholder) }}
             onKeyDownCapture={handleKey}
             onBlur={
                 onBlur &&

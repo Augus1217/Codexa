@@ -6,10 +6,10 @@ const TYPE_CONFIG = {
   docker_compose: { icon: Container, color: 'text-blue-400', bg: 'bg-blue-500/10', border: 'border-blue-500/20' },
   kubernetes: { icon: Cloud, color: 'text-zinc-300', bg: 'bg-white/10', border: 'border-white/20' },
   terraform: { icon: HardDrive, color: 'text-zinc-300', bg: 'bg-white/10', border: 'border-white/20' },
-  nginx: { icon: Server, color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' },
+  nginx: { icon: Server, color: 'text-[#3291FF]', bg: 'bg-[#0070F3]/10', border: 'border-[#0070F3]/20' },
   github_actions: { icon: Settings, color: 'text-gray-400', bg: 'bg-gray-500/10', border: 'border-gray-500/20' },
   ci_cd: { icon: Settings, color: 'text-gray-400', bg: 'bg-gray-500/10', border: 'border-gray-500/20' },
-  serverless: { icon: Cloud, color: 'text-orange-400', bg: 'bg-orange-500/10', border: 'border-orange-500/20' },
+  serverless: { icon: Cloud, color: 'text-[#3291FF]', bg: 'bg-[#0070F3]/10', border: 'border-[#0070F3]/20' },
   other: { icon: Box, color: 'text-theme-text-secondary', bg: 'bg-theme-bg-secondary', border: 'border-white/[0.05]' }
 };
 

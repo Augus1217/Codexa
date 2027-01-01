@@ -42,7 +42,7 @@ export default function PromptBlock({ label = "The Prompt", text, copyable = tru
               onClick={handleCopyPrompt}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-md ${
                 copiedPrompt
-                  ? "bg-emerald-500/20 text-emerald-300"
+                  ? "bg-[#0070F3]/20 text-[#3291FF]"
                   : "bg-white/[0.07] hover:bg-white/[0.12] text-theme-text-primary"
               }`}
             >
@@ -103,7 +103,7 @@ export default function PromptBlock({ label = "The Prompt", text, copyable = tru
                 !pastedPS.trim()
                   ? "bg-white/[0.03] text-theme-text-primary/30 cursor-not-allowed"
                   : copiedCombined
-                  ? "bg-emerald-600 text-theme-text-primary shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                  ? "bg-[#0060DF] text-theme-text-primary shadow-[0_0_20px_rgba(16,185,129,0.3)]"
                   : "bg-white/10 hover:bg-white/20 text-theme-text-primary hover:scale-[1.01] active:scale-95"
               }`}
             >

@@ -7,6 +7,7 @@ const User = require("../models/user");
 const blockConnection = require("../models/blockConnection")
 const connections = require("../models/connections");
 const { validateEditProfileData } = require("../utils/validation");
+const PresenceService = require("../Socket/Services/PresenceService");
 
 
 // GET all accepted connections
@@ -24,9 +25,21 @@ userPreference.get("/user/connections", userAuth, async (req, res) => {
             })
             .populate(
                 "requesterId receiverId",
-                "firstName lastName username skills about profession college photoUrl isVerified age gender gmail"
+                "firstName lastName username skills about profession college photoUrl isVerified age gender gmail lastActiveAt lastSeenAt"
             )
 
+        const otherUsers = connectionDocs
+            .map((row) => {
+                const isFromMe = row.requesterId?._id.toString() === loggedInUser._id.toString();
+                return isFromMe ? row.receiverId : row.requesterId;
+            })
+            .filter(Boolean);
+
+        const dbUsersMap = new Map(otherUsers.map((u) => [u._id.toString(), u]));
+        const presenceMap = PresenceService.getPresenceForUsers(
+            otherUsers.map((u) => u._id.toString()),
+            dbUsersMap
+        );
 
         // format response
         const formattedConnections = connectionDocs
@@ -44,6 +57,13 @@ userPreference.get("/user/connections", userAuth, async (req, res) => {
                 // safety check (user might be deleted)
                 if (!otherUser) return null;
 
+                const pres = presenceMap[otherUser._id.toString()] || {
+                    status: "offline",
+                    isOnline: false,
+                    lastActiveAt: otherUser.lastActiveAt || null,
+                    lastSeenAt: otherUser.lastSeenAt || null
+                };
+
                 return {
                     connectionId: row._id,
                     _id: otherUser._id,
@@ -59,7 +79,11 @@ userPreference.get("/user/connections", userAuth, async (req, res) => {
                     isVerified: otherUser.isVerified,
                     age: otherUser.age,
                     gmail: otherUser.gmail,
-                    gender: otherUser.gender
+                    gender: otherUser.gender,
+                    isOnline: pres.isOnline,
+                    lastActiveAt: pres.lastActiveAt,
+                    lastSeenAt: pres.lastSeenAt,
+                    presence: pres
                 };
             })
             .filter(Boolean); // remove null users
@@ -67,6 +91,7 @@ userPreference.get("/user/connections", userAuth, async (req, res) => {
         return res.status(200).json({
             success: true,
             totalConnections: formattedConnections.length,
+            liveSummary: PresenceService.summarizePresence(presenceMap),
             data: formattedConnections
         });
 
@@ -444,6 +469,30 @@ userPreference.patch("/profile/me/edit", userAuth, async (req, res) => {
     }
 });
 
+
+// GET live presence snapshot for current user, teammates, and accepted connections
+userPreference.get("/presence/snapshot", userAuth, async (req, res) => {
+    try {
+        const loggedInUser = req.user;
+        const networkIds = await PresenceService.getAudienceUserIds(loggedInUser._id);
+        const users = await User.find({ _id: { $in: networkIds } })
+            .select("_id lastActiveAt lastSeenAt")
+            .lean();
+        const dbUsersMap = new Map(users.map((u) => [String(u._id), u]));
+        const presence = PresenceService.getPresenceForUsers(networkIds, dbUsersMap);
+
+        return res.status(200).json({
+            success: true,
+            presence,
+            liveSummary: PresenceService.summarizePresence(presence),
+        });
+    } catch (err) {
+        return res.status(500).json({
+            success: false,
+            message: err.message,
+        });
+    }
+});
 
 module.exports = userPreference;
 

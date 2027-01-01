@@ -8,7 +8,7 @@ const DoneVsActuallyDoneSection = () => {
   return (
     <section id="done-vs-actually-done" className="py-20 px-4 max-w-5xl mx-auto">
       <div className="border-t border-white/[0.08] pt-16">
-        <div className="text-xs font-mono text-cyan-400 tracking-widest uppercase mb-3">
+        <div className="text-xs font-mono text-[#3291FF] tracking-widest uppercase mb-3">
           06 — "DONE" VS "ACTUALLY DONE"
         </div>
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-theme-text-primary mb-6 leading-tight max-w-3xl">
@@ -45,28 +45,28 @@ const DoneVsActuallyDoneSection = () => {
           </div>
 
           {/* Right: Actually Done with Evidence */}
-          <div className="p-7 rounded-3xl bg-gradient-to-br from-emerald-950/30 to-black border border-emerald-500/30 shadow-2xl flex flex-col justify-between">
+          <div className="p-7 rounded-3xl bg-gradient-to-br from-[#0060DF]/30 to-black border border-[#0070F3]/30 shadow-2xl flex flex-col justify-between">
             <div>
-              <div className="text-xs font-mono text-emerald-400 uppercase tracking-widest mb-3 flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <div className="text-xs font-mono text-[#3291FF] uppercase tracking-widest mb-3 flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#3291FF]" />
                 CODEXA GROUND TRUTH
               </div>
               <div className="text-xl font-bold text-theme-text-primary mb-1">Issue #142: Verification Contract</div>
               <p className="text-xs text-theme-text-secondary mb-6">Matched against repository commits.</p>
 
-              <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
-                <div className="text-xs text-emerald-400 font-mono mb-1">ENGINEERING VERIFICATION</div>
-                <div className="text-2xl font-black text-emerald-300 flex items-center justify-center gap-2">
-                  <ShieldCheck className="w-6 h-6 text-emerald-400" />
+              <div className="p-4 rounded-2xl bg-[#0070F3]/10 border border-[#0070F3]/30 text-center">
+                <div className="text-xs text-[#3291FF] font-mono mb-1">ENGINEERING VERIFICATION</div>
+                <div className="text-2xl font-black text-[#3291FF] flex items-center justify-center gap-2">
+                  <ShieldCheck className="w-6 h-6 text-[#3291FF]" />
                   {stage}
                 </div>
-                <div className="text-[11px] text-emerald-400/80 mt-2 font-mono">
+                <div className="text-[11px] text-[#3291FF]/80 mt-2 font-mono">
                   3 Commits • 17 Files • +421 / -182 • Shastra Approved
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between mt-6 pt-4 border-t border-emerald-500/20">
+            <div className="flex items-center justify-between mt-6 pt-4 border-t border-[#0070F3]/20">
               <span className="text-xs font-mono text-theme-text-muted">Interactive Simulator:</span>
               <div className="flex gap-2">
                 {["DONE", "VERIFYING...", "ACTUALLY DONE"].map((s) => (
@@ -75,7 +75,7 @@ const DoneVsActuallyDoneSection = () => {
                     onClick={() => setStage(s)}
                     className={`px-2.5 py-1 rounded-lg text-[10px] font-mono transition-all ${
                       stage === s
-                        ? 'bg-emerald-400 text-black font-bold'
+                        ? 'bg-[#0070F3] text-black font-bold'
                         : 'bg-theme-border-primary/5 text-theme-text-muted hover:text-theme-text-primary'
                     }`}
                   >
@@ -88,7 +88,7 @@ const DoneVsActuallyDoneSection = () => {
         </div>
 
         {/* Major Quote Callout */}
-        <div className="p-8 rounded-3xl bg-gradient-to-r from-blue-900/20 via-white/20 to-emerald-900/20 border border-white/15 text-center relative overflow-hidden">
+        <div className="p-8 rounded-3xl bg-gradient-to-r from-blue-900/20 via-white/20 to-[#0060DF]/20 border border-white/15 text-center relative overflow-hidden">
           <Quote className="w-8 h-8 text-theme-text-primary/10 mx-auto mb-2" />
           <p className="text-2xl sm:text-3xl font-black text-theme-text-primary leading-snug">
             “Engineering status should be backed by engineering evidence.”

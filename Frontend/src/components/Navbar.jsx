@@ -14,6 +14,7 @@ import {
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { removeUser } from "../utils/userSlice";
+import { computeDisplayPresence, resolveUserPresence } from "../utils/presenceFormat";
 import axios from "axios";
 import BASE_URL from "../Pages/auth/baseURL";
 import Search from "./navSearch";
@@ -83,6 +84,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
     const profileRef = useRef(null);
     const profileOverlayRef = useRef(null);
     const user = useSelector((store) => store?.user?.user?.DATA);
+    const livePresenceMap = useSelector((store) => store?.presence?.byUserId || {});
     const navigate = useNavigate();
 
     // Sidebar functions
@@ -366,7 +368,15 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                 <div className={`bg-theme-text-inverted/10 flex rounded-full p-1 ${isSidebarHovered ? "flex-row items-center gap-1 h-12" : "flex-col items-center gap-2 w-12 mx-auto"}`}>
                                     <button
                                         onClick={() => setSelectedChatUser({ ...selectedChatUser, isOpenTab: true })}
-                                        className={`shrink-0 h-10 w-10 rounded-full overflow-hidden bg-theme-text-inverted/10 cursor-pointer transition-all duration-300 border-2  ${selectedChatUser?.info?.type === 'saved_messages' ? "border-zinc-500" : selectedChatUser?.info?.isOnline ? "border-green-500" : "border-red-500"} relative group`}
+                                        className={`shrink-0 h-10 w-10 rounded-full overflow-hidden bg-theme-text-inverted/10 cursor-pointer transition-all duration-300 border-2 ${
+                                            selectedChatUser?.info?.type === 'saved_messages'
+                                                ? "border-zinc-500"
+                                                : (() => {
+                                                    const cid = selectedChatUser?.info?._id || selectedChatUser?.info?.userId || selectedChatUser?.info?.id;
+                                                    const merged = resolveUserPresence(cid ? livePresenceMap[String(cid)] : null, selectedChatUser?.info);
+                                                    return computeDisplayPresence(merged).ringClass;
+                                                })()
+                                        } relative group`}
                                         aria-label="Open profile menu"
                                     >
                                         <div className="h-full w-full rounded-full overflow-hidden  ">
@@ -397,7 +407,7 @@ const NavBar = ({ setSelectedChatUser, selectedChatUser }) => {
                                             ? "border-2 border-[#d4af37] shadow-[0_0_10px_rgba(212,175,55,0.4)]"
                                             : user?.tier === "Saarthi Team"
                                                 ? "border-2 border-[#3b82f6] shadow-[0_0_10px_rgba(59,130,246,0.4)]"
-                                                : "border-2 border-green-500"
+                                                : "border-2 border-[#0070F3]"
                                             }`}
                                         aria-label="Open profile menu"
                                     >

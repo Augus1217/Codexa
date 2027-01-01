@@ -3,7 +3,7 @@
    ===================================================================== */
 
 .wb-field {
-    --wb-surface: #15161a;
+    --wb-surface: #0b0c0f;
     --wb-surface-hover: #18191e;
     --wb-surface-bar: rgba(25, 26, 31, 0.9);
     --wb-surface-preview: #121316;
@@ -306,11 +306,21 @@
     outline: 0;
 }
 
-.writing-bench-copy .tiptap > p:first-child:last-child:has(> br.ProseMirror-trailingBreak)::before {
-    content: var(--writing-placeholder, "");
+.writing-bench-copy .tiptap .wb-empty-line {
+    position: relative;
+}
+
+.writing-bench-copy .tiptap .wb-empty-line::before {
+    content: attr(data-wb-placeholder);
+    position: absolute;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    inset-block-start: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     pointer-events: none;
-    float: left;
-    height: 0;
+    user-select: none;
     color: #71717a;
 }
 
@@ -875,6 +885,7 @@
 }
 
 [data-theme="light"] .writing-bench-copy { color: #27272a; }
+[data-theme="light"] .writing-bench-copy .tiptap .wb-empty-line::before { color: #71717a; }
 [data-theme="light"] .writing-bench-copy :is(h1, h2, h3, strong, summary, .writing-disclosure-trigger) { color: #000000; }
 [data-theme="light"] .writing-bench-copy blockquote { background: rgba(0, 0, 0, 0.04); border-inline-start-color: #000000; color: #3f3f46; }
 [data-theme="light"] .writing-bench-copy [data-callout] { --callout-icon: #000000; background: #f4f4f5; color: #09090b; }

@@ -5,14 +5,14 @@ const AboutHero = () => {
   return (
     <section id="hero" className="relative min-h-[92vh] flex flex-col justify-center items-center text-center px-4 py-20 overflow-hidden">
       {/* Background Code Fragments */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden select-none opacity-[0.04] font-mono text-xs text-cyan-200">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden select-none opacity-[0.04] font-mono text-xs text-[#3291FF]">
         <div className="absolute top-12 left-10">const issue = project.getActiveIssue(#142);</div>
         <div className="absolute top-1/3 right-16">const commits = await repository.fetchDiffs(branch);</div>
         <div className="absolute bottom-24 left-1/4">const evidence = Shastra.verifySemanticContract(commits, issue);</div>
       </div>
 
       {/* Atmospheric Soft Light */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-gradient-to-tr from-cyan-900/10 via-blue-900/10 to-transparent rounded-full blur-[160px] pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-gradient-to-tr from-[#0060DF]/10 via-blue-900/10 to-transparent rounded-full blur-[160px] pointer-events-none -z-10" />
 
       {/* Subtle Eyebrow */}
       <motion.div
@@ -44,7 +44,7 @@ const AboutHero = () => {
         transition={{ duration: 0.9, delay: 0.3 }}
         className="text-xl sm:text-2xl lg:text-3xl font-medium text-theme-text-secondary max-w-3xl leading-relaxed mb-6"
       >
-        What if your project management could actually <span className="text-cyan-300 font-semibold">understand your code</span>?
+        What if your project management could actually <span className="text-[#3291FF] font-semibold">understand your code</span>?
       </motion.p>
 
       {/* Narrative Intro */}
@@ -70,13 +70,13 @@ const AboutHero = () => {
           <span className="text-theme-text-disabled">───●───</span>
           <span className="text-theme-text-secondary font-bold">ISSUE</span>
           <span className="text-theme-text-disabled">───●───</span>
-          <span className="text-cyan-400 font-bold">GIT COMMIT</span>
+          <span className="text-[#3291FF] font-bold">GIT COMMIT</span>
           <span className="text-theme-text-disabled">───●───</span>
-          <span className="text-emerald-400 font-bold">GROUND TRUTH</span>
+          <span className="text-[#3291FF] font-bold">GROUND TRUTH</span>
         </div>
 
         {/* Central Luminous Ray downward */}
-        <div className="w-[1px] h-20 bg-gradient-to-b from-cyan-500/60 via-cyan-500/20 to-transparent my-6" />
+        <div className="w-[1px] h-20 bg-gradient-to-b from-[#0070F3]/60 via-[#0070F3]/20 to-transparent my-6" />
       </motion.div>
 
       {/* Scroll indicator */}
@@ -87,7 +87,7 @@ const AboutHero = () => {
         className="text-[11px] font-mono tracking-widest text-zinc-600 uppercase flex items-center gap-2"
       >
         <span>SCROLL TO UNRAVEL THE STORY</span>
-        <span className="animate-pulse text-cyan-400">↓</span>
+        <span className="animate-pulse text-[#3291FF]">↓</span>
       </motion.div>
     </section>
   );

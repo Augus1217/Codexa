@@ -50,12 +50,12 @@ const ShowingGoals = ({ goals, loading, onGoalAdded, viewMode = 'grid', initialO
     }, [initialOpenModal, initialGoalName]);
 
     const statusIndicators = {
-        "Completed": "bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.8)]",
+        "Completed": "bg-[#0070F3] shadow-[0_0_8px_rgba(74,222,128,0.8)]",
         "In Progress": "bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)]",
-        "On Track": "bg-teal-400 shadow-[0_0_8px_rgba(45,212,191,0.8)]",
+        "On Track": "bg-[#0070F3] shadow-[0_0_8px_rgba(45,212,191,0.8)]",
         "At Risk": "bg-red-400 shadow-[0_0_8px_rgba(248,113,113,0.8)]",
         "Not Started": "bg-gray-400 shadow-[0_0_6px_rgba(156,163,175,0.5)]",
-        "On Hold": "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]"
+        "On Hold": "bg-[#0070F3] shadow-[0_0_8px_rgba(251,191,36,0.8)]"
     };
 
     const priorities = ["Low", "Medium", "High", "Critical"];

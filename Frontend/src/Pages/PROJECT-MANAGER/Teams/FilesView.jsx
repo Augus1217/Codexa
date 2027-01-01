@@ -6,8 +6,8 @@ const getFileIcon = (file) => {
   if (file.type === 'dir') return <Folder className="w-4 h-4 text-blue-400" />;
   if (file.category === 'config') return <Settings className="w-4 h-4 text-gray-400" />;
   if (file.category === 'documentation') return <FileText className="w-4 h-4 text-blue-300" />;
-  if (file.category === 'infrastructure') return <Cpu className="w-4 h-4 text-amber-400" />;
-  if (file.category === 'dependency') return <FileJson className="w-4 h-4 text-green-400" />;
+  if (file.category === 'infrastructure') return <Cpu className="w-4 h-4 text-[#3291FF]" />;
+  if (file.category === 'dependency') return <FileJson className="w-4 h-4 text-[#3291FF]" />;
   if (file.category === 'test') return <ShieldAlert className="w-4 h-4 text-red-400" />;
   return <FileCode className="w-4 h-4 text-theme-text-secondary" />;
 };

@@ -20,6 +20,7 @@ import { getVanityTeamUrl, getVanityProjectUrl } from '../../../utils/vanityUrls
 import CustomSelect from '@/components/ui/CustomSelect';
 import ProjectArchitecture from '../Teams/ProjectArchitecture';
 import GlowTabBar from '@/components/ui/GlowTabBar';
+import TeamPresenceBadge from '@/components/TeamPresenceBadge';
 import { WritingBenchField, WritingBenchContent, ExpandableMistBlock } from '../../../components/WritingBench';
 
 
@@ -587,8 +588,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
     const getStatusColor = (status) => {
         switch (status) {
             case 'planning': return 'bg-theme-bg-secondary text-theme-text-secondary border-white/[0.08]';
-            case 'active': return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
-            case 'on_hold': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+            case 'active': return 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20';
+            case 'on_hold': return 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20';
             case 'completed': return 'bg-white/[0.08] text-theme-text-primary border-white/[0.12]';
             default: return 'bg-theme-bg-secondary text-theme-text-muted border-theme-border-primary/10';
         }
@@ -597,7 +598,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
     const getPriorityColor = (priority) => {
         switch (priority) {
             case 'urgent': return 'bg-red-500/10 text-red-400 border-red-500/20';
-            case 'high': return 'bg-orange-500/10 text-orange-400 border-orange-500/20';
+            case 'high': return 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20';
             case 'medium': return 'bg-theme-bg-tertiary text-theme-text-secondary border-white/[0.08]';
             case 'low': return 'bg-theme-bg-secondary text-theme-text-muted border-theme-border-primary/10';
             default: return 'bg-theme-bg-secondary text-theme-text-muted border-theme-border-primary/10';
@@ -623,6 +624,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                 <div className="flex-1 overflow-hidden relative p-4 bg-theme-bg-primary">
                     <ProjectArchitecture teamId={teamId} projectId={projectId} repository={repository} />
                 </div>
+                <TeamPresenceBadge teamId={teamId} floating />
             </div>
         );
     }
@@ -650,6 +652,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                         myRole={myRole}
                     />
                 </div>
+                <TeamPresenceBadge teamId={teamId} floating />
             </div>
         );
     }
@@ -734,8 +737,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                             {project.visibility || 'private'}
                         </span>
                     </div>
-                    <div className="max-w-3xl rounded-2xl bg-[#15161a] px-5 py-4 mt-1">
-                        <ExpandableMistBlock collapsedHeight={160} mistColor="#15161a">
+                    <div className="max-w-3xl rounded-2xl bg-[#0b0c0f] px-5 py-4 mt-1">
+                        <ExpandableMistBlock collapsedHeight={160} mistColor="#0b0c0f">
                             <WritingBenchContent
                                 value={project.description}
                                 fallbackMode="markdown"
@@ -817,7 +820,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                                     value={editData.title}
                                     maxLength={100}
                                     onChange={(e) => setEditData({ ...editData, title: e.target.value })}
-                                    className="w-full bg-[#15161a] hover:bg-[#191b20] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:ring-1 focus:ring-white/25 transition-all"
+                                    className="w-full bg-[#0b0c0f] hover:bg-[#191b20] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:ring-1 focus:ring-white/25 transition-all"
                                 />
                             </div>
                             <div>
@@ -837,7 +840,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                                     <CustomSelect
                                         value={editData.status}
                                         onChange={(e) => setEditData({ ...editData, status: e.target.value })}
-                                        className="w-full bg-[#15161a] hover:bg-[#191b20] rounded-xl px-4 py-3 text-sm font-semibold text-theme-text-primary transition-colors"
+                                        className="w-full bg-[#0b0c0f] hover:bg-[#191b20] rounded-xl px-4 py-3 text-sm font-semibold text-theme-text-primary transition-colors"
                                     >
                                         <option value="planning">Planning</option>
                                         <option value="active">Active</option>
@@ -850,7 +853,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                                     <CustomSelect
                                         value={editData.priority}
                                         onChange={(e) => setEditData({ ...editData, priority: e.target.value })}
-                                        className="w-full bg-[#15161a] hover:bg-[#191b20] rounded-xl px-4 py-3 text-sm font-semibold text-theme-text-primary transition-colors"
+                                        className="w-full bg-[#0b0c0f] hover:bg-[#191b20] rounded-xl px-4 py-3 text-sm font-semibold text-theme-text-primary transition-colors"
                                     >
                                         <option value="low">Low</option>
                                         <option value="medium">Medium</option>
@@ -872,9 +875,9 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
 
                         {project.githubRepo ? (
                             <div className="space-y-4">
-                                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-4">
+                                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 bg-[#0070F3]/5 border border-[#0070F3]/20 rounded-xl p-4">
                                     <div className="flex items-start gap-3">
-                                        <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 mt-1">
+                                        <div className="w-8 h-8 rounded-lg bg-[#0070F3]/10 flex items-center justify-center text-[#3291FF] mt-1">
                                             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                                                 <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
                                             </svg>
@@ -886,7 +889,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                                                     {repository?.owner || (project.githubRepo.replace('https://github.com/', '').split('/')[0] || '')}
                                                 </span>
                                                 <span className="text-zinc-600">/</span>
-                                                <a href={project.githubRepo} target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:underline">
+                                                <a href={project.githubRepo} target="_blank" rel="noopener noreferrer" className="text-[#3291FF] hover:underline">
                                                     {repository?.name || (project.githubRepo.replace('https://github.com/', '').split('/')[1] || '')}
                                                 </a>
                                             </div>
@@ -913,8 +916,8 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                                         <span className="text-xs font-bold text-theme-text-muted block">Repository Synchronization</span>
                                         <div className="flex items-center gap-2">
                                             <span className="text-sm font-semibold text-theme-text-secondary">Status:</span>
-                                            <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${repository?.syncStatus === 'COMPLETED' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
-                                                repository?.syncStatus === 'SYNCING' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20 animate-pulse' :
+                                            <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${repository?.syncStatus === 'COMPLETED' ? 'bg-[#0070F3]/10 text-[#3291FF] border border-[#0070F3]/20' :
+                                                repository?.syncStatus === 'SYNCING' ? 'bg-[#0070F3]/10 text-[#3291FF] border border-[#0070F3]/20 animate-pulse' :
                                                     repository?.syncStatus === 'QUEUED' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20 animate-pulse' :
                                                         repository?.syncStatus === 'FAILED' ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
                                                             'bg-zinc-500/10 text-theme-text-muted border border-zinc-500/20'
@@ -962,7 +965,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                                     </div>
                                 ) : repositories.length === 0 ? (
                                     <div className="space-y-3">
-                                        <p className="text-xs text-amber-400/90 bg-amber-500/5 border border-amber-500/20 p-3 rounded-lg leading-normal">
+                                        <p className="text-xs text-[#3291FF]/90 bg-[#0070F3]/5 border border-[#0070F3]/20 p-3 rounded-lg leading-normal">
                                             No repositories found. Ensure the GitHub App has been granted access to at least one repository.
                                         </p>
                                         {myRole === 'leader' && (
@@ -1076,7 +1079,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                                 </div>
                             </label>
                             
-                            <label className={`relative flex items-start p-4 cursor-pointer rounded-xl border transition-all ${project.visibility === 'public' ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-theme-bg-secondary border-theme-border-primary/10 hover:border-theme-border-primary/10'}`}>
+                            <label className={`relative flex items-start p-4 cursor-pointer rounded-xl border transition-all ${project.visibility === 'public' ? 'bg-[#0070F3]/10 border-[#0070F3]/30' : 'bg-theme-bg-secondary border-theme-border-primary/10 hover:border-theme-border-primary/10'}`}>
                                 <input 
                                     type="radio" 
                                     name="visibility" 
@@ -1089,22 +1092,22 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                                         }
                                     }}
                                 />
-                                <div className={`flex items-center justify-center w-5 h-5 rounded-full border-2 mr-3 mt-0.5 ${project.visibility === 'public' ? 'border-emerald-400 bg-emerald-500' : 'border-zinc-600 bg-transparent'}`}>
+                                <div className={`flex items-center justify-center w-5 h-5 rounded-full border-2 mr-3 mt-0.5 ${project.visibility === 'public' ? 'border-[#0070F3] bg-[#0070F3]' : 'border-zinc-600 bg-transparent'}`}>
                                     {project.visibility === 'public' && <div className="w-2 h-2 rounded-full bg-theme-bg-primary" />}
                                 </div>
                                 <div className="flex-1">
-                                    <span className={`block text-sm font-bold ${project.visibility === 'public' ? 'text-emerald-400' : 'text-theme-text-secondary'}`}>Public</span>
+                                    <span className={`block text-sm font-bold ${project.visibility === 'public' ? 'text-[#3291FF]' : 'text-theme-text-secondary'}`}>Public</span>
                                     <span className="block text-xs text-theme-text-disabled mt-1">Other Codexa developers can view the project's public dashboard.</span>
                                     
                                     {project.visibility === 'public' && project.publicSlug && (
-                                        <div className="mt-4 p-3 bg-theme-bg-primary border border-emerald-500/20 rounded-lg">
-                                            <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block mb-2">Public Project Link</span>
+                                        <div className="mt-4 p-3 bg-theme-bg-primary border border-[#0070F3]/20 rounded-lg">
+                                            <span className="text-[10px] font-bold text-[#3291FF] uppercase tracking-wider block mb-2">Public Project Link</span>
                                             <div className="flex flex-col sm:flex-row gap-2">
                                                 <input 
                                                     type="text" 
                                                     readOnly 
                                                     value={`${window.location.origin}/p/${project.publicSlug}`}
-                                                    className="flex-1 bg-theme-bg-elevated border border-theme-border-primary/10 rounded-lg px-3 py-2 text-xs text-theme-text-secondary focus:outline-none focus:border-emerald-500/50"
+                                                    className="flex-1 bg-theme-bg-elevated border border-theme-border-primary/10 rounded-lg px-3 py-2 text-xs text-theme-text-secondary focus:outline-none focus:border-[#0070F3]/50"
                                                 />
                                                 <div className="flex gap-2">
                                                     <button 
@@ -1121,7 +1124,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                                                         href={`/p/${project.publicSlug}`} 
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="px-3 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 rounded-lg text-xs font-semibold text-emerald-400 transition-colors whitespace-nowrap"
+                                                        className="px-3 py-2 bg-[#0070F3]/20 hover:bg-[#0070F3]/30 border border-[#0070F3]/30 rounded-lg text-xs font-semibold text-[#3291FF] transition-colors whitespace-nowrap"
                                                     >
                                                         Open
                                                     </a>
@@ -1157,7 +1160,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                             <div className="flex flex-col sm:flex-row gap-4">
                                 <button
                                     onClick={() => setIsArchiveModalOpen(true)}
-                                    className="flex-1 border border-amber-500/20 bg-amber-500/5 hover:bg-amber-500/10 text-amber-400 font-bold py-3 px-4 rounded-xl text-xs transition-colors flex items-center justify-center gap-2"
+                                    className="flex-1 border border-[#0070F3]/20 bg-[#0070F3]/5 hover:bg-[#0070F3]/10 text-[#3291FF] font-bold py-3 px-4 rounded-xl text-xs transition-colors flex items-center justify-center gap-2"
                                 >
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
                                     Archive Project
@@ -1197,7 +1200,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                                             <span>Images must be at least <strong>640×320px</strong>.</span>
                                         </li>
                                         <li className="flex items-start gap-1">
-                                            <span className="text-green-400 mt-0.5">•</span>
+                                            <span className="text-[#3291FF] mt-0.5">•</span>
                                             <span>Recommended size: <strong>1280×640px</strong> (2:1 ratio) for best display.</span>
                                         </li>
                                         <li className="flex items-start gap-1">
@@ -1359,7 +1362,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                             transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.8 }}
                             className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9000] w-[min(560px,calc(100vw-2rem))]"
                         >
-                            <div className="bg-[#191a20]/95 backdrop-blur-2xl rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.85)] px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                            <div className="bg-[#0e1015]/95 backdrop-blur-2xl rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.85)] px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
                                 <div className="flex items-center gap-3 min-w-0">
                                     <span className="w-2 h-2 rounded-full bg-white shrink-0 animate-pulse" aria-hidden="true" />
                                     <div className="min-w-0">
@@ -1397,6 +1400,7 @@ const ProjectDetailPanel = ({ teamId, projectId, onBack, myRole, initialIssueId,
                 </AnimatePresence>,
                 document.body
             )}
+            <TeamPresenceBadge teamId={teamId} floating />
         </div>
     );
 };

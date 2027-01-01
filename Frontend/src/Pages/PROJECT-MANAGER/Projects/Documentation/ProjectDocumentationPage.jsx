@@ -294,7 +294,7 @@ const ProjectDocumentationPage = ({ teamId, projectId, myRole }) => {
                                 ) : (
                                     <span className="w-4" /> // Spacing for alignment
                                 )}
-                                {node.type === 'folder' ? <Folder size={14} className="text-blue-400 shrink-0" /> : <FileText size={14} className="text-emerald-400 shrink-0" />}
+                                {node.type === 'folder' ? <Folder size={14} className="text-blue-400 shrink-0" /> : <FileText size={14} className="text-[#3291FF] shrink-0" />}
                                 <span className="text-sm font-medium truncate">{node.name}</span>
                             </div>
 
@@ -373,7 +373,7 @@ const ProjectDocumentationPage = ({ teamId, projectId, myRole }) => {
                                 <div key={s._id} className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg p-2 text-xs">
                                     <div className="font-semibold text-theme-text-primary truncate mb-1" title={s.path}>{s.path}</div>
                                     <div className="flex gap-1 flex-wrap">
-                                        <button onClick={() => handleActionSuggestion(s._id, 'import')} className="px-2 py-1 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 rounded transition-colors" title="Import as new document">
+                                        <button onClick={() => handleActionSuggestion(s._id, 'import')} className="px-2 py-1 bg-[#0070F3]/10 text-[#3291FF] hover:bg-[#0070F3]/20 rounded transition-colors" title="Import as new document">
                                             Import
                                         </button>
                                         <button onClick={() => handleActionSuggestion(s._id, 'ignore')} className="px-2 py-1 bg-theme-bg-secondary text-theme-text-secondary hover:text-white rounded transition-colors">
@@ -389,7 +389,7 @@ const ProjectDocumentationPage = ({ teamId, projectId, myRole }) => {
                 {/* Syncing Loader */}
                 {isSyncing && (
                     <div className="border-t border-theme-border-primary/10 bg-theme-bg-secondary/20 p-4 shrink-0 flex items-center justify-center gap-2 text-xs text-theme-text-muted">
-                        <Loader className="w-4 h-4 animate-spin text-emerald-400" />
+                        <Loader className="w-4 h-4 animate-spin text-[#3291FF]" />
                         Analyzing Repository...
                     </div>
                 )}
@@ -402,7 +402,7 @@ const ProjectDocumentationPage = ({ teamId, projectId, myRole }) => {
                         {/* Toolbar */}
                         <div className="h-14 border-b border-theme-border-primary/10 flex items-center justify-between px-6 shrink-0 bg-theme-bg-primary z-10">
                             <div className="flex items-center gap-3 min-w-0">
-                                <FileText size={18} className="text-emerald-400 shrink-0" />
+                                <FileText size={18} className="text-[#3291FF] shrink-0" />
                                 <h2 className="font-bold text-theme-text-primary truncate">{activeNode.name}</h2>
                                 {activeNode.currentRevision > 1 && (
                                     <span className="text-[10px] bg-theme-bg-secondary px-2 py-0.5 rounded-full text-theme-text-muted border border-white/[0.05]">
@@ -425,7 +425,7 @@ const ProjectDocumentationPage = ({ teamId, projectId, myRole }) => {
                                             <button onClick={() => { setIsEditing(false); setEditContent(documentContent); }} className="px-3 py-1.5 text-xs font-bold text-theme-text-secondary hover:text-theme-text-primary transition-colors">
                                                 Cancel
                                             </button>
-                                            <button onClick={handleSaveDocument} disabled={documentSaving} className="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 transition-colors">
+                                            <button onClick={handleSaveDocument} disabled={documentSaving} className="px-3 py-1.5 bg-[#0070F3] hover:bg-[#0060DF] text-white text-xs font-bold rounded-lg flex items-center gap-1.5 transition-colors">
                                                 <Save size={14} /> {documentSaving ? 'Saving...' : 'Save'}
                                             </button>
                                         </>

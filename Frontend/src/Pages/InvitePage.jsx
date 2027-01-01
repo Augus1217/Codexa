@@ -145,7 +145,7 @@ const InvitePage = () => {
                     <h1 className="text-3xl font-extrabold text-theme-text-primary mb-2 tracking-tight">{inviteData?.name}</h1>
                     
                     {inviteData?.description && (
-                        <div className="mb-5 max-w-[90%] text-left rounded-2xl bg-[#15161a] px-4 py-3">
+                        <div className="mb-5 max-w-[90%] text-left rounded-2xl bg-[#0b0c0f] px-4 py-3">
                             <WritingBenchContent
                                 value={inviteData.description}
                                 fallbackMode="markdown"

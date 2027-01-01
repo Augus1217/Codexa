@@ -110,7 +110,7 @@ const AgentVerdictsView = ({ result, setActiveTab }) => {
                         <span key={idx} className="px-2 py-1 rounded font-mono text-[11px] border border-gray-200 bg-gray-50 text-gray-700 inline-flex items-center gap-1.5 hover:bg-gray-100 transition-colors cursor-pointer group" onClick={(e) => handleCopy(label, e)}>
                             <FileCode2 className="w-3 h-3 text-gray-400" />
                             <span className="truncate max-w-[200px]">{label}</span>
-                            {copiedText === label ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3 text-gray-400 opacity-0 group-hover:opacity-100" />}
+                            {copiedText === label ? <Check className="w-3 h-3 text-[#0060DF]" /> : <Copy className="w-3 h-3 text-gray-400 opacity-0 group-hover:opacity-100" />}
                         </span>
                     );
                 })}
@@ -151,8 +151,8 @@ const AgentVerdictsView = ({ result, setActiveTab }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0 mb-8 border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm">
                 <div className="p-4 md:p-5 border-b md:border-b-0 md:border-r border-gray-200 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center">
-                            <Shield className="w-4 h-4 text-emerald-600" />
+                        <div className="w-8 h-8 rounded-lg bg-[#0070F3]/10 flex items-center justify-center">
+                            <Shield className="w-4 h-4 text-[#0060DF]" />
                         </div>
                         <div>
                             <h3 className="text-[13px] font-bold text-gray-900">Claimant Perspective</h3>
@@ -160,7 +160,7 @@ const AgentVerdictsView = ({ result, setActiveTab }) => {
                         </div>
                     </div>
                     <div className="flex flex-col items-end">
-                        <span className="text-[13px] font-bold text-emerald-700">{stats.claimantSupported} supported</span>
+                        <span className="text-[13px] font-bold text-[#0060DF]">{stats.claimantSupported} supported</span>
                         {stats.claimantChallenged > 0 && <span className="text-[12px] text-gray-500">{stats.claimantChallenged} challenged</span>}
                     </div>
                 </div>
@@ -175,7 +175,7 @@ const AgentVerdictsView = ({ result, setActiveTab }) => {
                         </div>
                     </div>
                     <div className="flex flex-col items-end">
-                        <span className="text-[13px] font-bold text-emerald-700">{stats.skepticNoDisputes} no disputes</span>
+                        <span className="text-[13px] font-bold text-[#0060DF]">{stats.skepticNoDisputes} no disputes</span>
                         {stats.skepticDisputes > 0 && <span className="text-[13px] font-bold text-rose-600">{stats.skepticDisputes} objections</span>}
                     </div>
                 </div>
@@ -230,16 +230,16 @@ const AgentVerdictsView = ({ result, setActiveTab }) => {
                             <div key={idx} className="flex flex-col bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
                                 
                                 {/* 1. Shared Contract Context (Header) */}
-                                <div className={`px-6 py-4 border-b border-gray-200 ${!isAligned ? 'bg-amber-50/30' : 'bg-gray-50'}`}>
+                                <div className={`px-6 py-4 border-b border-gray-200 ${!isAligned ? 'bg-[#0070F3]/30' : 'bg-gray-50'}`}>
                                     <div className="flex items-center justify-between mb-2">
                                         <span className="text-[11px] font-mono font-bold text-gray-500 border border-gray-200 rounded px-1.5 py-0.5 bg-white">CV-{(origIdx+1).toString().padStart(3, '0')}</span>
                                         {!isAligned && (
-                                            <span className="flex items-center gap-1.5 text-[11px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                                            <span className="flex items-center gap-1.5 text-[11px] font-bold text-[#0060DF] bg-[#0070F3]/10 px-2 py-0.5 rounded-full uppercase tracking-wider">
                                                 <AlertTriangle className="w-3 h-3" /> Disagreement
                                             </span>
                                         )}
                                         {isAligned && (
-                                            <span className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 uppercase tracking-wider">
+                                            <span className="flex items-center gap-1.5 text-[11px] font-bold text-[#0060DF] uppercase tracking-wider">
                                                 <CheckCircle2 className="w-3 h-3" /> Aligned
                                             </span>
                                         )}
@@ -254,13 +254,13 @@ const AgentVerdictsView = ({ result, setActiveTab }) => {
                                     <div className="flex-1 p-6">
                                         <div className="flex items-center justify-between mb-4">
                                             <div className="flex items-center gap-2">
-                                                <Shield className="w-4 h-4 text-emerald-600" />
+                                                <Shield className="w-4 h-4 text-[#0060DF]" />
                                                 <span className="text-[13px] font-bold text-gray-900 uppercase tracking-wider">Claimant</span>
                                             </div>
                                             {cSat ? (
-                                                <span className="flex items-center gap-1 text-[12px] font-bold text-emerald-700"><Check className="w-3.5 h-3.5"/> Supported</span>
+                                                <span className="flex items-center gap-1 text-[12px] font-bold text-[#0060DF]"><Check className="w-3.5 h-3.5"/> Supported</span>
                                             ) : (
-                                                <span className="flex items-center gap-1 text-[12px] font-bold text-amber-600"><AlertTriangle className="w-3.5 h-3.5"/> Challenged</span>
+                                                <span className="flex items-center gap-1 text-[12px] font-bold text-[#0060DF]"><AlertTriangle className="w-3.5 h-3.5"/> Challenged</span>
                                             )}
                                         </div>
                                         
@@ -300,7 +300,7 @@ const AgentVerdictsView = ({ result, setActiveTab }) => {
                                                 <span className="text-[13px] font-bold text-gray-900 uppercase tracking-wider">Skeptic</span>
                                             </div>
                                             {!sDisp ? (
-                                                <span className="flex items-center gap-1 text-[12px] font-bold text-emerald-700"><Check className="w-3.5 h-3.5"/> No dispute</span>
+                                                <span className="flex items-center gap-1 text-[12px] font-bold text-[#0060DF]"><Check className="w-3.5 h-3.5"/> No dispute</span>
                                             ) : (
                                                 <span className="flex items-center gap-1 text-[12px] font-bold text-rose-600"><AlertTriangle className="w-3.5 h-3.5"/> Objection</span>
                                             )}
@@ -347,11 +347,11 @@ const AgentVerdictsView = ({ result, setActiveTab }) => {
                                                 <div className="flex items-center gap-2 text-[12px] mb-2">
                                                     <span className="font-bold text-gray-600">Final Verdict:</span>
                                                     {cv.status === 'VERIFIED' ? (
-                                                        <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded">Verified</span>
+                                                        <span className="text-[#0060DF] font-bold bg-[#0070F3]/10 px-2 py-0.5 rounded">Verified</span>
                                                     ) : cv.status === 'NOT_ADDRESSED' ? (
                                                         <span className="text-rose-700 font-bold bg-rose-50 px-2 py-0.5 rounded">Failed</span>
                                                     ) : (
-                                                        <span className="text-amber-700 font-bold bg-amber-50 px-2 py-0.5 rounded">Review Needed</span>
+                                                        <span className="text-[#0060DF] font-bold bg-[#0070F3]/10 px-2 py-0.5 rounded">Review Needed</span>
                                                     )}
                                                 </div>
                                                 <p className="text-[13px] text-gray-700 leading-relaxed max-w-4xl">

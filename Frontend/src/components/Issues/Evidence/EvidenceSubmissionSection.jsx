@@ -104,14 +104,14 @@ const EvidenceSubmissionSection = ({
                 );
             case 'VERIFIED':
                 return (
-                    <span className="text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="text-[#3291FF] bg-[#0070F3]/10 border border-[#0070F3]/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>Verified</span>
                     </span>
                 );
             case 'PARTIALLY_VERIFIED':
                 return (
-                    <span className="text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="text-[#3291FF] bg-[#0070F3]/10 border border-[#0070F3]/20 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
                         <AlertTriangle className="w-3 h-3" />
                         <span>Partially Verified</span>
                     </span>
@@ -319,7 +319,7 @@ const EvidenceSubmissionSection = ({
             {showMissingContractModal && (
                 <div className="fixed inset-0 z-[120] flex items-center justify-center bg-theme-bg-primary/70 backdrop-blur-sm p-4 font-sans" onClick={() => setShowMissingContractModal(false)}>
                     <div className="bg-[#09090b] border border-white/[0.1] w-full max-w-md rounded-2xl shadow-2xl p-6 space-y-4" onClick={e => e.stopPropagation()}>
-                        <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-xl bg-[#0070F3]/10 border border-[#0070F3]/20 text-[#3291FF] flex items-center justify-center">
                             <AlertTriangle className="w-6 h-6" />
                         </div>
                         <div>

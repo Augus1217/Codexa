@@ -1647,7 +1647,7 @@ const Notes = () => {
                     </h3>
                     <div className="flex items-center gap-1.5 flex-shrink-0 relative">
                       {note.pinned && <Pin size={12} className="text-theme-text-disabled rotate-45" />}
-                      {note.favorite && <Star size={12} className="text-yellow-500 fill-yellow-500" />}
+                      {note.favorite && <Star size={12} className="text-[#0070F3] fill-[#0070F3]" />}
                       
                       <button
                         onClick={(e) => {
@@ -1686,7 +1686,7 @@ const Notes = () => {
                                     if (activeNote && activeNote._id === note._id) setActiveNote(res.data.note);
                                   } catch (err) { console.error(err); }
                                 }}
-                                className="w-full text-left px-3 py-1.5 hover:bg-theme-bg-elevated transition text-green-500 font-medium"
+                                className="w-full text-left px-3 py-1.5 hover:bg-theme-bg-elevated transition text-[#0070F3] font-medium"
                               >
                                 Restore
                               </button>
@@ -1886,7 +1886,7 @@ const Notes = () => {
                   )}
                   {saveStatus === "Saved" && (
                     <>
-                      <Cloud size={14} className="text-green-500" />
+                      <Cloud size={14} className="text-[#0070F3]" />
                       <span className="text-theme-text-disabled">Saved</span>
                     </>
                   )}
@@ -1965,10 +1965,10 @@ const Notes = () => {
 
                 <button
                   onClick={handleToggleFavorite}
-                  className={`p-1.5 rounded-lg hover:bg-theme-bg-elevated border transition duration-150 ${activeNote.favorite ? "border-theme-border-primary/10 bg-theme-bg-elevated/60 text-yellow-500" : "border-transparent text-theme-text-muted"}`}
+                  className={`p-1.5 rounded-lg hover:bg-theme-bg-elevated border transition duration-150 ${activeNote.favorite ? "border-theme-border-primary/10 bg-theme-bg-elevated/60 text-[#0070F3]" : "border-transparent text-theme-text-muted"}`}
                   title="Favorite Note"
                 >
-                  <Star size={15} className={activeNote.favorite ? "fill-yellow-500 text-yellow-500" : ""} />
+                  <Star size={15} className={activeNote.favorite ? "fill-[#0070F3] text-[#0070F3]" : ""} />
                 </button>
 
                 <button
@@ -2382,7 +2382,7 @@ const Notes = () => {
                               className="mt-1 text-theme-text-disabled hover:text-theme-text-primary transition flex-shrink-0"
                             >
                               {block.properties?.checked ? (
-                                <CheckSquare size={16} className="text-green-500" />
+                                <CheckSquare size={16} className="text-[#0070F3]" />
                               ) : (
                                 <Square size={16} />
                               )}
@@ -2475,7 +2475,7 @@ const Notes = () => {
                                 >
                                   {block.properties?.copied ? (
                                     <>
-                                      <Check size={12} className="text-green-500" /> Copied
+                                      <Check size={12} className="text-[#0070F3]" /> Copied
                                     </>
                                   ) : (
                                     <>

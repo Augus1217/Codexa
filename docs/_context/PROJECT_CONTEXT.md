@@ -259,7 +259,6 @@ Backend/src/
 │   ├── githubService.js              # GitHub API interactions
 │   ├── conflictService.js            # PR conflict detection
 │   ├── description.service.js        # AI issue description generation
-│   ├── title.service.js              # AI issue title improvement
 │   └── elevenLabs.service.js         # ElevenLabs TTS integration
 ├── workers/
 │   ├── evidenceCollectorWorker.js    # BullMQ: evidence → verification pipeline
@@ -452,7 +451,6 @@ Frontend/src/
 | Method | Path | Auth | Description |
 |--------|------|------|-------------|
 | POST | `/issues/generate-description` | ua+rl | AI-generate issue description (Groq) |
-| POST | `/issues/improve-title` | ua+rl | AI-improve issue title (Groq) |
 
 ### Verification contracts (Pramana)
 

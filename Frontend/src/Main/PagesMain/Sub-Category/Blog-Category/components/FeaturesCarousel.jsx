@@ -160,7 +160,7 @@ const FeaturesCarousel = () => {
                             className={`absolute transition-all duration-500 ease-in-out cursor-pointer
                                 w-[260px] h-[320px] rounded-3xl p-6 flex flex-col items-center justify-center text-center
                                 ${isActive
-                                    ? 'bg-gradient-to-br from-neutral-700 to-neutral-800 shadow-2xl shadow-yellow-400/10 border border-yellow-400/20 bg-black'
+                                    ? 'bg-gradient-to-br from-neutral-700 to-neutral-800 shadow-2xl shadow-[#0070F3]/10 border border-[#0070F3]/20 bg-black'
                                     : 'bg-neutral-800/50  border border-gray-700/30 bg-black/80'
                                 }`}
                             style={{
@@ -229,9 +229,9 @@ const FeaturesCarousel = () => {
                     <button
                         key={i}
                         onClick={() => goToSlide(i)}
-                        className={`w-2 h-2 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-yellow-400
+                        className={`w-2 h-2 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#0070F3]
                             ${i === currentIndex
-                                ? 'bg-yellow-400 w-6'
+                                ? 'bg-[#0070F3] w-6'
                                 : 'bg-gray-600 hover:bg-gray-400'
                             }`}
                         aria-label={`Go to feature ${i + 1}`}

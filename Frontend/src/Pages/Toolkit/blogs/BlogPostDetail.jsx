@@ -118,7 +118,7 @@ export default function BlogPostDetail({ post, category, onBack, onSelectPost, i
               onClick={handleShare}
               title="Copy shareable link"
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${copiedLink
-                ? "bg-emerald-500/20 text-emerald-300"
+                ? "bg-[#0070F3]/20 text-[#3291FF]"
                 : "bg-white/[0.06] text-theme-text-primary/80 hover:bg-white/15 hover:text-theme-text-primary"
                 }`}
             >
@@ -184,7 +184,7 @@ export default function BlogPostDetail({ post, category, onBack, onSelectPost, i
                 </span>
                 {post.author?.credential && (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.06] text-theme-text-primary/90 text-[11px] font-mono font-black tracking-wide w-fit">
-                    <Award size={13} className="text-amber-400 shrink-0" />
+                    <Award size={13} className="text-[#3291FF] shrink-0" />
                     <span>{post.author.credential}</span>
                   </span>
                 )}

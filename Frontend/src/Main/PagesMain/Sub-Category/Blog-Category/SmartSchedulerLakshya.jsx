@@ -51,7 +51,7 @@ const SmartSchedulerLakshya = () => {
             {/* Skip to content link for accessibility */}
             < a
                 href="#main-content"
-                className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-yellow-400 text-black px-4 py-2 rounded-lg z-50"
+                className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-[#0070F3] text-black px-4 py-2 rounded-lg z-50"
             >
                 Skip to main content
             </a >
@@ -74,9 +74,9 @@ const SmartSchedulerLakshya = () => {
                         >
                             {heroContent.title}
                             <br />
-                            <span className="text-yellow-400 relative inline-block mt-2">
+                            <span className="text-[#3291FF] relative inline-block mt-2">
                                 {heroContent.subtitle}
-                                <span className="absolute -bottom-2 left-0 w-full h-1 bg-yellow-400/30 rounded-full"></span>
+                                <span className="absolute -bottom-2 left-0 w-full h-1 bg-[#0070F3]/30 rounded-full"></span>
                             </span>
                             <span className="block text-2xl sm:text-3xl lg:text-4xl text-gray-300 mt-4">
                                 year ever
@@ -85,9 +85,9 @@ const SmartSchedulerLakshya = () => {
 
                         <p className="text-gray-300 text-lg sm:text-xl max-w-xl text-center lg:text-left mb-8 leading-relaxed">
                             {heroContent.description}
-                            <span className="text-green-400 font-semibold relative group">
+                            <span className="text-[#3291FF] font-semibold relative group">
                                 {heroContent.highlight}
-                                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-green-400 transition-all duration-300 group-hover:w-full"></span>
+                                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0070F3] transition-all duration-300 group-hover:w-full"></span>
                             </span>
                             {heroContent.fullDescription}
                         </p>
@@ -95,7 +95,7 @@ const SmartSchedulerLakshya = () => {
                         {/* CTA Buttons */}
                         <div className="flex flex-col sm:flex-row gap-4">
                             <button
-                                className="bg-yellow-400 text-black px-8 sm:px-10 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg hover:scale-105 hover:bg-yellow-300 hover:shadow-xl hover:shadow-yellow-400/20 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-yellow-400 focus:ring-offset-2 focus:ring-offset-transparent"
+                                className="bg-[#0070F3] text-black px-8 sm:px-10 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg hover:scale-105 hover:bg-[#0070F3] hover:shadow-xl hover:shadow-[#0070F3]/20 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-[#0070F3] focus:ring-offset-2 focus:ring-offset-transparent"
                                 onClick={scrollToFeatures}
                                 aria-label="Get started with Lakshya"
                             >
@@ -104,7 +104,7 @@ const SmartSchedulerLakshya = () => {
 
                             {!user?.name && (
                                 <button
-                                    className="border-2 border-gray-600 text-white px-8 sm:px-10 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg hover:border-yellow-400 hover:text-yellow-400 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-gray-400"
+                                    className="border-2 border-gray-600 text-white px-8 sm:px-10 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg hover:border-[#0070F3] hover:text-[#3291FF] transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-gray-400"
                                     aria-label="Learn more about Lakshya"
                                 >
                                     Learn more
@@ -123,7 +123,7 @@ const SmartSchedulerLakshya = () => {
                                     />
                                 ))}
                             </div>
-                            <span>Join <span className="text-yellow-400 font-semibold">10,000+</span> happy users</span>
+                            <span>Join <span className="text-[#3291FF] font-semibold">10,000+</span> happy users</span>
                         </div>
                     </div>
 
@@ -147,8 +147,8 @@ const SmartSchedulerLakshya = () => {
                         />
 
                         {/* Decorative elements */}
-                        <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-yellow-400/10 rounded-full blur-3xl"></div>
-                        <div className="absolute -top-10 -left-10 w-40 h-40 bg-green-400/10 rounded-full blur-3xl"></div>
+                        <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-[#0070F3]/10 rounded-full blur-3xl"></div>
+                        <div className="absolute -top-10 -left-10 w-40 h-40 bg-[#0070F3]/10 rounded-full blur-3xl"></div>
                     </div>
                 </section>
 
@@ -162,7 +162,7 @@ const SmartSchedulerLakshya = () => {
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gray-900/20 to-transparent pointer-events-none"></div>
 
                     <div className="flex items-center gap-3 relative">
-                        <div className="w-12 h-12 bg-black rounded-xl flex items-center justify-center overflow-hidden ring-2 ring-yellow-400/20">
+                        <div className="w-12 h-12 bg-black rounded-xl flex items-center justify-center overflow-hidden ring-2 ring-[#0070F3]/20">
                             <img
                                 src="/img/logotodo.png"
                                 className="w-full h-full object-cover"
@@ -181,10 +181,10 @@ const SmartSchedulerLakshya = () => {
                         className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl mt-6 text-center max-w-5xl leading-tight px-4"
                     >
                         Things you can do with
-                        <span className="text-green-400 relative inline-block ml-2">
+                        <span className="text-[#3291FF] relative inline-block ml-2">
                             Lakshya
                             <svg className="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 100 8" preserveAspectRatio="none">
-                                <path d="M0,5 Q25,0 50,5 T100,5" stroke="currentColor" strokeWidth="2" fill="none" className="text-green-400/30" />
+                                <path d="M0,5 Q25,0 50,5 T100,5" stroke="currentColor" strokeWidth="2" fill="none" className="text-[#3291FF]/30" />
                             </svg>
                         </span>
                     </h2>
@@ -211,9 +211,9 @@ const SmartSchedulerLakshya = () => {
                 <div className="w-[85%] mx-auto flex flex-col sm:flex-row justify-between items-center text-sm text-gray-500">
                     <p>© {currentYear} Lakshya. All rights reserved.</p>
                     <div className="flex gap-6 mt-4 sm:mt-0">
-                        <a href="#" className="hover:text-yellow-400 transition-colors">Privacy</a>
-                        <a href="#" className="hover:text-yellow-400 transition-colors">Terms</a>
-                        <a href="#" className="hover:text-yellow-400 transition-colors">Contact</a>
+                        <a href="#" className="hover:text-[#3291FF] transition-colors">Privacy</a>
+                        <a href="#" className="hover:text-[#3291FF] transition-colors">Terms</a>
+                        <a href="#" className="hover:text-[#3291FF] transition-colors">Contact</a>
                     </div>
                 </div>
             </footer>

@@ -10,9 +10,9 @@ const GroundTruthEngineSection = () => {
       </div>
 
       {/* Atmospheric Soft Light */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-emerald-950/20 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#0070F3]/20 rounded-full blur-[160px] pointer-events-none" />
 
-      <div className="text-xs font-mono text-emerald-400 uppercase tracking-[0.3em] mb-6">
+      <div className="text-xs font-mono text-[#3291FF] uppercase tracking-[0.3em] mb-6">
         ENGINEERING SOURCE OF TRUTH
       </div>
 
@@ -41,10 +41,10 @@ const GroundTruthEngineSection = () => {
           <p className="text-theme-text-disabled text-[11px]">Git commits & pushed diffs</p>
         </div>
 
-        <div className="p-4 bg-gradient-to-b from-emerald-500/[0.08] to-transparent rounded-xl">
-          <div className="text-emerald-400 mb-1">04 — VERIFIED</div>
-          <div className="text-emerald-300 font-bold text-sm mb-1">Actually completed</div>
-          <p className="text-emerald-400/70 text-[11px]">Shastra semantic proof</p>
+        <div className="p-4 bg-gradient-to-b from-[#0070F3]/[0.08] to-transparent rounded-xl">
+          <div className="text-[#3291FF] mb-1">04 — VERIFIED</div>
+          <div className="text-[#3291FF] font-bold text-sm mb-1">Actually completed</div>
+          <p className="text-[#3291FF]/70 text-[11px]">Shastra semantic proof</p>
         </div>
       </div>
 

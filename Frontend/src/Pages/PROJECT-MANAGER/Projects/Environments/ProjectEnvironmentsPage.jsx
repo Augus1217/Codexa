@@ -127,7 +127,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
                                             required
                                             value={newEnvData.name}
                                             onChange={e => setNewEnvData({ ...newEnvData, name: e.target.value })}
-                                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#a78bfa] transition-colors"
+                                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#3291FF] transition-colors"
                                             placeholder="e.g., Production, Staging"
                                         />
                                     </div>
@@ -136,7 +136,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
                                         <CustomSelect
                                             value={newEnvData.type}
                                             onChange={e => setNewEnvData({ ...newEnvData, type: e.target.value })}
-                                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#a78bfa] transition-colors appearance-none"
+                                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#3291FF] transition-colors appearance-none"
                                         >
                                             <option value="development">Development</option>
                                             <option value="staging">Staging</option>
@@ -205,7 +205,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
                                         required
                                         value={newEnvData.name}
                                         onChange={e => setNewEnvData({ ...newEnvData, name: e.target.value })}
-                                        className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#a78bfa] transition-colors"
+                                        className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#3291FF] transition-colors"
                                         placeholder="e.g., Production, Staging"
                                     />
                                 </div>
@@ -214,7 +214,7 @@ const ProjectEnvironmentsPage = ({ teamId, projectId, myRole }) => {
                                     <CustomSelect
                                         value={newEnvData.type}
                                         onChange={e => setNewEnvData({ ...newEnvData, type: e.target.value })}
-                                        className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#a78bfa] transition-colors appearance-none"
+                                        className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg px-4 py-2.5 text-theme-text-primary focus:outline-none focus:border-[#3291FF] transition-colors appearance-none"
                                     >
                                         <option value="development">Development</option>
                                         <option value="staging">Staging</option>

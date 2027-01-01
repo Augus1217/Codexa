@@ -209,8 +209,8 @@ const CreateTeamModal = ({ isOpen, onClose, onSuccess, initialName = '' }) => {
                                             </div>
                                         </div>
 
-                                        <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide shrink-0">
-                                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                        <div className="flex items-center gap-1.5 bg-[#0070F3]/10 text-[#0060DF] border border-[#3291FF]/80 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide shrink-0">
+                                            <span className="w-1.5 h-1.5 rounded-full bg-[#0070F3]"></span>
                                             <span>LEADER</span>
                                         </div>
                                     </div>

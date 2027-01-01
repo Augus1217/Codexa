@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
-  ArrowRight,
   Box,
   Clock,
   Code2,
@@ -13,12 +12,12 @@ import {
   RefreshCw,
   Server,
   Sparkles,
-  X,
   Zap,
 } from 'lucide-react';
 
 const STORAGE_KEY = 'codexa_arch_regen_last_tip_id';
-const SLIDE_INTERVAL_MS = 4800;
+const ENTER_DELAY_MS = 350;
+const VISIBLE_DURATION_MS = 4800;
 
 function formatRelativeAge(isoDate) {
   if (!isoDate) return null;
@@ -42,38 +41,36 @@ function buildTipPool({ architecture, meta, isStale }) {
   const langs = ov.languageCount ?? 0;
   const files = ov.fileCount ?? 0;
   const models = architecture?.dataModels?.length ?? 0;
-  const sha = typeof meta?.commitSha === 'string' && meta.commitSha.length >= 7 ? meta.commitSha.slice(0, 7) : null;
+  const sha =
+    typeof meta?.commitSha === 'string' && meta.commitSha.length >= 7
+      ? meta.commitSha.slice(0, 7)
+      : null;
   const age = formatRelativeAge(meta?.analyzedAt);
 
   const tips = [
     {
       id: 'evergreen-best-result',
-      tag: 'BEST RESULT',
-      text: 'Always regenerate for the most accurate architecture',
+      text: 'Regenerate anytime for accurate maps',
       icon: Sparkles,
     },
     {
       id: 'evergreen-shortcut',
-      tag: 'SHORTCUT',
-      text: 'Hit N + R anytime to refresh every view together',
+      text: 'Press N + R to refresh all views',
       icon: Zap,
     },
     {
       id: 'evergreen-branch',
-      tag: 'WORKFLOW',
-      text: 'Re-run after merging branches to catch new flows',
+      text: 'Re-run after merging new branches',
       icon: Compass,
     },
     {
       id: 'evergreen-precision',
-      tag: 'PRO TIP',
-      text: 'Fresh scans keep graphs, models & deps honest',
+      text: 'Fresh scans keep your graphs honest',
       icon: RefreshCw,
     },
     {
       id: 'evergreen-drift',
-      tag: 'KEEP SHARP',
-      text: 'Code evolves fast — regenerate before deep reviews',
+      text: 'Regenerate before deep code reviews',
       icon: Sparkles,
     },
   ];
@@ -81,80 +78,70 @@ function buildTipPool({ architecture, meta, isStale }) {
   if (isStale) {
     tips.push({
       id: 'dynamic-stale',
-      tag: 'OUTDATED',
-      text: 'New commits landed — regenerate for fresh insights',
+      text: 'New commits found — regenerate now',
       icon: RefreshCw,
     });
   }
   if (sha) {
     tips.push({
       id: `dynamic-sha-${sha}`,
-      tag: 'COMMIT',
-      text: `Pinned to ${sha} · press N+R to sync HEAD`,
+      text: `Pinned at ${sha} · press N + R`,
       icon: GitBranch,
     });
   }
   if (age && age !== 'just now') {
     tips.push({
       id: 'dynamic-age',
-      tag: 'SNAPSHOT',
-      text: `Last scanned ${age} — regenerate for latest code`,
+      text: `Scanned ${age} · refresh anytime`,
       icon: Clock,
     });
   }
   if (files > 0) {
     tips.push({
       id: 'dynamic-files',
-      tag: 'CODEBASE',
-      text: `${files} files mapped · regenerate to spot new code`,
+      text: `${files} files mapped · keep synced`,
       icon: FileCode2,
     });
   }
   if (apps > 0) {
     tips.push({
       id: 'dynamic-apps',
-      tag: 'APPS',
-      text: `${apps} ${apps === 1 ? 'app' : 'apps'} linked · keep routes fresh with N+R`,
+      text: `${apps} ${apps === 1 ? 'app' : 'apps'} linked · press N + R`,
       icon: Layers,
     });
   }
   if (models > 0) {
     tips.push({
       id: 'dynamic-models',
-      tag: 'DATA',
-      text: `${models} models indexed · re-scan after schema edits`,
+      text: `${models} models indexed · re-scan soon`,
       icon: Database,
     });
   }
   if (dbs > 0) {
     tips.push({
       id: 'dynamic-dbs',
-      tag: 'STORAGE',
-      text: `${dbs} ${dbs === 1 ? 'database' : 'databases'} tracked · verify post-migration`,
+      text: `${dbs} ${dbs === 1 ? 'database' : 'databases'} tracked · stay fresh`,
       icon: Database,
     });
   }
   if (deps > 0) {
     tips.push({
       id: 'dynamic-deps',
-      tag: 'DEPS',
-      text: `${deps} packages scanned · refresh after installs`,
+      text: `${deps} packages · refresh post-install`,
       icon: Box,
     });
   }
   if (langs > 0) {
     tips.push({
       id: 'dynamic-langs',
-      tag: 'STACK',
-      text: `${langs} languages detected · re-run for best accuracy`,
+      text: `${langs} languages · re-run for accuracy`,
       icon: Code2,
     });
   }
   if (ext > 0) {
     tips.push({
       id: 'dynamic-ext',
-      tag: 'SERVICES',
-      text: `${ext} external services found · check for drift`,
+      text: `${ext} services mapped · check drift`,
       icon: Server,
     });
   }
@@ -171,167 +158,133 @@ function cryptoRandomInt(max) {
   return Math.floor(Math.random() * max);
 }
 
-function shuffleDeck(items, avoidFirstId = null) {
-  const deck = [...items];
-  for (let i = deck.length - 1; i > 0; i -= 1) {
-    const j = cryptoRandomInt(i + 1);
-    [deck[i], deck[j]] = [deck[j], deck[i]];
-  }
-  if (avoidFirstId && deck.length > 1 && deck[0].id === avoidFirstId) {
-    const swapIdx = 1 + cryptoRandomInt(deck.length - 1);
-    [deck[0], deck[swapIdx]] = [deck[swapIdx], deck[0]];
-  }
-  return deck;
-}
-
-function readLastTipId() {
+function pickNextTip(items) {
+  if (!items.length) return null;
+  let lastId = null;
   try {
-    return window.sessionStorage.getItem(STORAGE_KEY);
+    lastId = window.sessionStorage.getItem(STORAGE_KEY);
   } catch {
-    return null;
+    lastId = null;
   }
-}
 
-function writeLastTipId(id) {
+  const candidates = items.length > 1 ? items.filter((t) => t.id !== lastId) : items;
+  const chosen = candidates[cryptoRandomInt(candidates.length)] || items[0];
+
   try {
-    window.sessionStorage.setItem(STORAGE_KEY, id);
+    window.sessionStorage.setItem(STORAGE_KEY, chosen.id);
   } catch {
     // ignore storage failures (private browsing / quota)
   }
+
+  return chosen;
 }
 
+// Single-shot drawer tip: slides out from behind Regenerate once per open, holds briefly, tucks back in, and stays hidden.
 const ArchitectureRegenerateTip = ({ architecture, meta, isStale }) => {
   const prefersReducedMotion = useReducedMotion();
-  const [dismissed, setDismissed] = useState(false);
+  const [phase, setPhase] = useState('waiting'); // 'waiting' | 'visible' | 'exiting' | 'done'
   const [isHovered, setIsHovered] = useState(false);
-  const [cursor, setCursor] = useState(0);
+  const remainingRef = useRef(VISIBLE_DURATION_MS);
+  const visibleSinceRef = useRef(null);
 
   const pool = useMemo(
     () => buildTipPool({ architecture, meta, isStale }),
-    [architecture, meta, isStale],
+    // Captured once when the architecture view opens so it never swaps mid-display
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
   );
 
-  const [deck, setDeck] = useState(() => shuffleDeck(pool, readLastTipId()));
-  const hasMountedRef = useRef(false);
+  const [tip] = useState(() => pickNextTip(pool));
 
-  // Persist initial tip once; re-deal only when the architecture pool updates afterward
+  // Initial delay before sliding out of the Regenerate button
   useEffect(() => {
-    if (!hasMountedRef.current) {
-      hasMountedRef.current = true;
-      if (deck[0]) writeLastTipId(deck[0].id);
-      return;
-    }
-    const fresh = shuffleDeck(pool, readLastTipId());
-    setDeck(fresh);
-    setCursor(0);
-    if (fresh[0]) writeLastTipId(fresh[0].id);
-  }, [pool]);
-
-  // Cycle cleanly, reshuffling once a pass completes without repeating back-to-back
-  useEffect(() => {
-    if (dismissed || isHovered || prefersReducedMotion || deck.length <= 1) return undefined;
+    if (!tip || phase !== 'waiting') return undefined;
     const id = window.setTimeout(() => {
-      if (cursor + 1 < deck.length) {
-        const nextIdx = cursor + 1;
-        setCursor(nextIdx);
-        if (deck[nextIdx]) writeLastTipId(deck[nextIdx].id);
-      } else {
-        const lastShownId = deck[cursor]?.id || null;
-        const reshuffled = shuffleDeck(pool, lastShownId);
-        setDeck(reshuffled);
-        setCursor(0);
-        if (reshuffled[0]) writeLastTipId(reshuffled[0].id);
-      }
-    }, SLIDE_INTERVAL_MS);
+      setPhase('visible');
+    }, ENTER_DELAY_MS);
     return () => window.clearTimeout(id);
-  }, [dismissed, isHovered, prefersReducedMotion, deck, cursor, pool]);
+  }, [tip, phase]);
 
-  const currentTip = deck[cursor] || pool[0];
-  if (!currentTip) return null;
+  // Hold once visible, pausing countdown while hovered
+  useEffect(() => {
+    if (!tip || phase !== 'visible') return undefined;
+    if (isHovered) {
+      if (visibleSinceRef.current !== null) {
+        const elapsed = Date.now() - visibleSinceRef.current;
+        remainingRef.current = Math.max(400, remainingRef.current - elapsed);
+        visibleSinceRef.current = null;
+      }
+      return undefined;
+    }
 
-  const Icon = currentTip.icon;
+    visibleSinceRef.current = Date.now();
+    const id = window.setTimeout(() => {
+      setPhase('exiting');
+    }, remainingRef.current);
+
+    return () => window.clearTimeout(id);
+  }, [tip, phase, isHovered]);
+
+  if (!tip || phase === 'done' || phase === 'waiting') return null;
+
+  const Icon = tip.icon;
+  const isExiting = phase === 'exiting';
 
   return (
-    <AnimatePresence>
-      {!dismissed && (
-        <motion.div
-          key="arch-regen-slider"
-          role="status"
-          aria-live="polite"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: 24, scale: 0.96 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 18, scale: 0.96 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden lg:flex relative h-11 max-w-[230px] xl:max-w-[340px] 2xl:max-w-[400px] rounded-xl bg-[#121317] border border-white/[0.1] px-3 items-center gap-2.5 overflow-hidden shrink min-w-0"
-        >
-          {/* Subtle top highlight hairline */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-3 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent)]"
-          />
+    <div
+      className="hidden lg:flex items-center overflow-hidden pr-2.5 -mr-2.5 h-11 shrink-0 pointer-events-none"
+      aria-live="polite"
+      role="status"
+    >
+      <motion.div
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        initial={
+          prefersReducedMotion
+            ? { opacity: 0 }
+            : { x: 'calc(100% + 12px)', opacity: 0, scale: 0.96 }
+        }
+        animate={
+          prefersReducedMotion
+            ? { opacity: isExiting ? 0 : 1 }
+            : isExiting
+              ? { x: 'calc(100% + 12px)', opacity: 0, scale: 0.96 }
+              : { x: 0, opacity: 1, scale: 1 }
+        }
+        transition={
+          isExiting
+            ? { duration: 0.45, ease: [0.4, 0, 0.2, 1] }
+            : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
+        }
+        onAnimationComplete={() => {
+          if (isExiting) setPhase('done');
+        }}
+        className="pointer-events-auto relative h-11 rounded-xl bg-[#121317] border border-white/[0.1] px-3 inline-flex items-center gap-2 overflow-hidden whitespace-nowrap"
+      >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-3 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent)]"
+        />
 
-          {/* Leading Icon + Live Dot */}
-          <span className="relative flex h-6 w-6 items-center justify-center rounded-lg bg-white/[0.07] text-white shrink-0">
-            <Icon className="w-3.5 h-3.5" strokeWidth={1.85} />
-          </span>
+        <span className="flex h-5 w-5 items-center justify-center rounded-md bg-white/[0.07] text-white shrink-0">
+          <Icon className="w-3 h-3" strokeWidth={1.9} />
+        </span>
 
-          {/* Sliding Dynamic Content */}
-          <div className="relative flex-1 min-w-0 overflow-hidden h-full flex items-center">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={currentTip.id}
-                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
-                transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-                className="flex items-center gap-2 min-w-0 w-full"
-              >
-                <span className="hidden xl:inline-flex shrink-0 text-[9px] font-mono font-bold uppercase tracking-[0.14em] px-1.5 py-0.5 rounded bg-white/[0.07] text-zinc-300 leading-none">
-                  {currentTip.tag}
-                </span>
-                <span className="text-[12px] font-medium text-zinc-200 truncate tracking-tight">
-                  {currentTip.text}
-                </span>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+        <span className="text-[11px] font-medium text-zinc-200 tracking-tight whitespace-nowrap">
+          {tip.text}
+        </span>
 
-          {/* Directional cue nudging softly toward Regenerate */}
+        {!prefersReducedMotion && phase === 'visible' && !isHovered && (
           <motion.span
             aria-hidden="true"
-            className="text-zinc-500 shrink-0 flex items-center"
-            animate={prefersReducedMotion || isHovered ? { x: 0 } : { x: [0, 3, 0] }}
-            transition={{ duration: 1.9, ease: 'easeInOut', repeat: Infinity }}
-          >
-            <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
-          </motion.span>
-
-          {/* Dismiss Button */}
-          <button
-            type="button"
-            onClick={() => setDismissed(true)}
-            aria-label="Dismiss regenerate suggestion"
-            className="w-5 h-5 rounded-md flex items-center justify-center text-zinc-500 hover:text-white hover:bg-white/[0.08] transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/50"
-          >
-            <X className="w-3 h-3" strokeWidth={2.2} />
-          </button>
-
-          {/* Bottom Hairline Progress Indicator (GPU scaleX only) */}
-          {!prefersReducedMotion && !isHovered && deck.length > 1 && (
-            <motion.span
-              key={`progress-${currentTip.id}-${cursor}`}
-              aria-hidden="true"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: SLIDE_INTERVAL_MS / 1000, ease: 'linear' }}
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-white/35"
-            />
-          )}
-        </motion.div>
-      )}
-    </AnimatePresence>
+            initial={{ scaleX: 1 - remainingRef.current / VISIBLE_DURATION_MS }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: remainingRef.current / 1000, ease: 'linear' }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-white/30"
+          />
+        )}
+      </motion.div>
+    </div>
   );
 };
 

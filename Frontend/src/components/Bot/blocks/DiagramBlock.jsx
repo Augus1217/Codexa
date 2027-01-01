@@ -451,8 +451,8 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                     >
                         {copied ? (
                             <>
-                                <Check className="w-3 h-3 text-emerald-400" />
-                                <span className="text-emerald-400 font-medium hidden sm:inline">Copied</span>
+                                <Check className="w-3 h-3 text-[#3291FF]" />
+                                <span className="text-[#3291FF] font-medium hidden sm:inline">Copied</span>
                             </>
                         ) : (
                             <>
@@ -605,8 +605,8 @@ export default function DiagramBlock({ rawCode, isStreaming = false }) {
                                     className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-white/10 text-theme-text-secondary transition-colors"
                                     aria-label="Copy Mermaid code"
                                 >
-                                    {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-                                    <span className="text-[11px] font-semibold text-emerald-400">{copied ? "Copied" : "Copy"}</span>
+                                    {copied ? <Check className="w-4 h-4 text-[#3291FF]" /> : <Copy className="w-4 h-4" />}
+                                    <span className="text-[11px] font-semibold text-[#3291FF]">{copied ? "Copied" : "Copy"}</span>
                                 </button>
                             </div>
 

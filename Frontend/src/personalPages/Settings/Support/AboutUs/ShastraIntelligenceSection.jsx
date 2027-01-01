@@ -12,7 +12,7 @@ const ShastraIntelligenceSection = () => {
       {/* Atmospheric Focus Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-white/15 rounded-full blur-[160px] pointer-events-none" />
 
-      <div className="text-xs font-mono text-cyan-400 uppercase tracking-[0.3em] mb-6">
+      <div className="text-xs font-mono text-[#3291FF] uppercase tracking-[0.3em] mb-6">
         INTELLIGENCE LAYER
       </div>
 
@@ -31,7 +31,7 @@ const ShastraIntelligenceSection = () => {
         <span>•</span>
         <span>DIFFS</span>
         <span>•</span>
-        <span className="px-3 py-1 bg-cyan-500/10 text-cyan-300 rounded-full font-bold">SHASTRA AI</span>
+        <span className="px-3 py-1 bg-[#0070F3]/10 text-[#3291FF] rounded-full font-bold">SHASTRA AI</span>
         <span>•</span>
         <span>ISSUES</span>
         <span>•</span>
@@ -41,7 +41,7 @@ const ShastraIntelligenceSection = () => {
       {/* Meaning > Count Typographic Moment */}
       <div className="my-20 max-w-3xl mx-auto">
         <h3 className="text-4xl sm:text-6xl lg:text-7xl font-black text-theme-text-primary tracking-tight mb-6">
-          Meaning <span className="text-cyan-400">&gt;</span> Count
+          Meaning <span className="text-[#3291FF]">&gt;</span> Count
         </h3>
         <p className="text-base sm:text-lg text-theme-text-muted font-light leading-relaxed max-w-2xl mx-auto">
           A developer can make ten commits without solving the problem. Another developer can solve it in one meaningful change. Codexa measures the difference.

@@ -51,7 +51,7 @@ const AttachmentMenu = ({ isOpen, onClose, onSelectType }) => {
                     onClick={() => onSelectType('document')}
                     className="flex items-center gap-3 px-4 py-3 hover:bg-theme-border-primary/5 transition-colors text-left"
                 >
-                    <div className="bg-emerald-500/20 p-2 rounded-xl text-emerald-400">
+                    <div className="bg-[#0070F3]/20 p-2 rounded-xl text-[#3291FF]">
                         <FileText size={20} />
                     </div>
                     <div>
@@ -64,7 +64,7 @@ const AttachmentMenu = ({ isOpen, onClose, onSelectType }) => {
                     onClick={() => onSelectType('code')}
                     className="flex items-center gap-3 px-4 py-3 hover:bg-theme-border-primary/5 transition-colors text-left"
                 >
-                    <div className="bg-amber-500/20 p-2 rounded-xl text-amber-400">
+                    <div className="bg-[#0070F3]/20 p-2 rounded-xl text-[#3291FF]">
                         <FileCode2 size={20} />
                     </div>
                     <div>

@@ -42,7 +42,7 @@ export const TechIcon = ({ filename, className = "w-4 h-4" }) => {
 
     if (basename.includes('tailwind.config')) {
         return (
-            <svg className={className} viewBox="0 0 24 24" fill="#06B6D4">
+            <svg className={className} viewBox="0 0 24 24" fill="#0070F3">
                 <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.336 6.182 14.975 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.336 13.382 8.975 12 6.001 12z" />
             </svg>
         );
@@ -207,7 +207,7 @@ export const TechIcon = ({ filename, className = "w-4 h-4" }) => {
         case 'sh':
         case 'bash':
         case 'zsh':
-            return <Terminal className={`${className} text-emerald-400`} />;
+            return <Terminal className={`${className} text-[#3291FF]`} />;
 
         // Images
         case 'png':
@@ -229,14 +229,14 @@ export const TechIcon = ({ filename, className = "w-4 h-4" }) => {
         case 'mp3':
         case 'wav':
         case 'ogg':
-            return <Music className={`${className} text-amber-400`} />;
+            return <Music className={`${className} text-[#3291FF]`} />;
 
         // Archives
         case 'zip':
         case 'tar':
         case 'gz':
         case 'rar':
-            return <FileArchive className={`${className} text-amber-500`} />;
+            return <FileArchive className={`${className} text-[#0070F3]`} />;
 
         default:
             return <FileCode2 className={`${className} text-theme-text-muted`} />;

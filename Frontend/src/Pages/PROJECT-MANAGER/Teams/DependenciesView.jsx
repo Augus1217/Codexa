@@ -20,12 +20,12 @@ const DependenciesList = ({ dependencies = [], applications = [] }) => {
   const getCategoryColor = (category) => {
     const colors = {
       framework: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
-      database: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+      database: 'text-[#3291FF] bg-[#0070F3]/10 border-[#0070F3]/20',
       auth: 'text-zinc-300 bg-white/10 border-white/20',
-      ui: 'text-pink-400 bg-pink-500/10 border-pink-500/20',
-      testing: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
+      ui: 'text-[#3291FF] bg-[#0070F3]/10 border-[#0070F3]/20',
+      testing: 'text-[#3291FF] bg-[#0070F3]/10 border-[#0070F3]/20',
       build: 'text-slate-400 bg-slate-500/10 border-slate-500/20',
-      cloud: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
+      cloud: 'text-[#3291FF] bg-[#0070F3]/10 border-[#0070F3]/20',
       other: 'text-gray-400 bg-gray-500/10 border-gray-500/20'
     };
     return colors[category] || colors.other;
@@ -95,7 +95,7 @@ const DependenciesList = ({ dependencies = [], applications = [] }) => {
                   <span className={`text-[10px] uppercase font-bold px-2 py-1 rounded-md border ${getCategoryColor(dep.category)}`}>
                     {dep.category}
                   </span>
-                  <span className={`text-[10px] uppercase font-bold px-2 py-1 rounded-md border ${dep.type === 'runtime' ? 'bg-blue-500/10 text-blue-400 border-blue-500/20' : 'bg-orange-500/10 text-orange-400 border-orange-500/20'}`}>
+                  <span className={`text-[10px] uppercase font-bold px-2 py-1 rounded-md border ${dep.type === 'runtime' ? 'bg-blue-500/10 text-blue-400 border-blue-500/20' : 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20'}`}>
                     {dep.type === 'runtime' ? 'Dep' : 'Dev'}
                   </span>
                   {applications.length > 1 && (
@@ -222,17 +222,17 @@ const DependenciesView = ({ dependencies = [], applications = [], infrastructure
           {/* Option 2: Languages */}
           <div 
             onClick={() => setActiveSection('languages')}
-            className="group flex flex-col items-center text-center p-6 bg-theme-bg-secondary hover:bg-theme-bg-tertiary rounded-2xl border border-theme-border-primary/10 hover:border-orange-500/30 cursor-pointer transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/10"
+            className="group flex flex-col items-center text-center p-6 bg-theme-bg-secondary hover:bg-theme-bg-tertiary rounded-2xl border border-theme-border-primary/10 hover:border-[#0070F3]/30 cursor-pointer transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-[#0070F3]/10"
           >
-            <div className="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-              <Code className="w-7 h-7 text-orange-400" />
+            <div className="w-14 h-14 rounded-2xl bg-[#0070F3]/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <Code className="w-7 h-7 text-[#3291FF]" />
             </div>
             <h3 className="text-lg font-bold text-theme-text-primary mb-2">Languages</h3>
             <p className="text-xs text-theme-text-muted mb-6 flex-1">
               Analyze primary programming languages and their usage statistics.
             </p>
             <div className="mt-auto">
-              <span className="text-xs font-bold text-orange-400 bg-orange-500/10 px-3 py-1.5 rounded-lg border border-orange-500/20">
+              <span className="text-xs font-bold text-[#3291FF] bg-[#0070F3]/10 px-3 py-1.5 rounded-lg border border-[#0070F3]/20">
                 {languages?.length || 0} Languages
               </span>
             </div>
@@ -241,17 +241,17 @@ const DependenciesView = ({ dependencies = [], applications = [], infrastructure
           {/* Option 3: Infrastructure */}
           <div 
             onClick={() => setActiveSection('infra')}
-            className="group flex flex-col items-center text-center p-6 bg-theme-bg-secondary hover:bg-theme-bg-tertiary rounded-2xl border border-theme-border-primary/10 hover:border-emerald-500/30 cursor-pointer transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/10"
+            className="group flex flex-col items-center text-center p-6 bg-theme-bg-secondary hover:bg-theme-bg-tertiary rounded-2xl border border-theme-border-primary/10 hover:border-[#0070F3]/30 cursor-pointer transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-[#0070F3]/10"
           >
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-              <ServerCrash className="w-7 h-7 text-emerald-400" />
+            <div className="w-14 h-14 rounded-2xl bg-[#0070F3]/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <ServerCrash className="w-7 h-7 text-[#3291FF]" />
             </div>
             <h3 className="text-lg font-bold text-theme-text-primary mb-2">Infrastructure</h3>
             <p className="text-xs text-theme-text-muted mb-6 flex-1">
               Explore docker containers, cloud services, and external APIs.
             </p>
             <div className="mt-auto">
-              <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-lg border border-emerald-500/20">
+              <span className="text-xs font-bold text-[#3291FF] bg-[#0070F3]/10 px-3 py-1.5 rounded-lg border border-[#0070F3]/20">
                 {(infrastructure?.length || 0) + (externalServices?.length || 0)} Components
               </span>
             </div>

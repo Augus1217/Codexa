@@ -17,6 +17,7 @@ import { getVanityProjectUrl, getVanityTeamUrl } from '../../../utils/vanityUrls
 import { MessageCircle, ChevronDown, MoreVertical, Pencil, Trash2, X, Users, SlidersHorizontal, Check } from 'lucide-react';
 import { WritingBenchContent, ExpandableMistBlock } from '../../../components/WritingBench';
 import GlowTabBar from '@/components/ui/GlowTabBar';
+import TeamPresenceBadge from '@/components/TeamPresenceBadge';
 
 const TeamDetail = ({ teamId, onBack }) => {
     const dispatch = useDispatch();
@@ -210,9 +211,9 @@ const TeamDetail = ({ teamId, onBack }) => {
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m15 18l-6-6l6-6" /></svg>
                         Back to Teams
                     </button>
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
                         <h1 className="text-3xl font-bold text-theme-text-primary tracking-tight">{team.name}</h1>
-                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${team.status === 'active' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-white/[0.08] text-zinc-300'}`}>
+                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${team.status === 'active' ? 'bg-[#0070F3]/15 text-[#3291FF]' : 'bg-white/[0.08] text-zinc-300'}`}>
                             {team.status.toUpperCase()}
                         </span>
                     </div>
@@ -255,7 +256,7 @@ const TeamDetail = ({ teamId, onBack }) => {
                                     onClick={() => setAnalyticsFilterOpen(prev => !prev)}
                                     aria-haspopup="menu"
                                     aria-expanded={analyticsFilterOpen}
-                                    className="h-11 px-4 rounded-2xl bg-[#15161a] hover:bg-[#1c1e24] text-sm font-semibold text-zinc-200 hover:text-white inline-flex items-center justify-between gap-2.5 transition-colors cursor-pointer max-w-[260px] sm:max-w-[300px]"
+                                    className="h-11 px-4 rounded-2xl bg-[#0b0c0f] hover:bg-[#12141a] text-sm font-semibold text-zinc-200 hover:text-white inline-flex items-center justify-between gap-2.5 transition-colors cursor-pointer max-w-[260px] sm:max-w-[300px]"
                                 >
                                     <span className="inline-flex items-center gap-2 min-w-0">
                                         <SlidersHorizontal size={15} className="shrink-0 text-zinc-400" />
@@ -283,7 +284,7 @@ const TeamDetail = ({ teamId, onBack }) => {
                                             animate={{ opacity: 1, y: 0, scale: 1 }}
                                             exit={{ opacity: 0, y: -6, scale: 0.98 }}
                                             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                                            className={`absolute right-0 top-full mt-2 z-50 ${analyticsProjects.length > 0 ? 'w-[min(460px,calc(100vw-2rem))] sm:max-w-[calc(100vw-7.5rem)]' : 'w-[min(280px,calc(100vw-2rem))]'} rounded-2xl bg-[#15161a] shadow-[0_20px_56px_rgba(0,0,0,0.78)] p-2.5 overflow-hidden`}
+                                            className={`absolute right-0 top-full mt-2 z-50 ${analyticsProjects.length > 0 ? 'w-[min(460px,calc(100vw-2rem))] sm:max-w-[calc(100vw-7.5rem)]' : 'w-[min(280px,calc(100vw-2rem))]'} rounded-2xl bg-[#0b0c0f] shadow-[0_20px_56px_rgba(0,0,0,0.78)] p-2.5 overflow-hidden`}
                                         >
                                             <div className="flex items-center justify-between px-2 py-1.5 mb-1.5">
                                                 <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
@@ -379,7 +380,7 @@ const TeamDetail = ({ teamId, onBack }) => {
                             <button
                                 type="button"
                                 onClick={() => setLogoPreviewOpen(true)}
-                                className="relative w-28 h-28 md:w-32 md:h-32 rounded-3xl bg-[#15161a] flex items-center justify-center text-white text-3xl font-black shrink-0 overflow-hidden cursor-pointer group shadow-[0_12px_36px_rgba(0,0,0,0.55)] transition-transform duration-200 hover:scale-[1.02]"
+                                className="relative w-28 h-28 md:w-32 md:h-32 rounded-3xl bg-[#0b0c0f] flex items-center justify-center text-white text-3xl font-black shrink-0 overflow-hidden cursor-pointer group shadow-[0_12px_36px_rgba(0,0,0,0.55)] transition-transform duration-200 hover:scale-[1.02]"
                                 title="View team logo"
                                 aria-label="View team logo full screen"
                             >
@@ -401,7 +402,7 @@ const TeamDetail = ({ teamId, onBack }) => {
                                         type="button"
                                         onClick={() => setLogoMenuOpen((prev) => !prev)}
                                         disabled={uploadingLogo}
-                                        className="w-9 h-9 rounded-xl bg-[#15161a] hover:bg-[#1f2128] text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 shadow-[0_4px_16px_rgba(0,0,0,0.4)]"
+                                        className="w-9 h-9 rounded-xl bg-[#0b0c0f] hover:bg-[#14171f] text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 shadow-[0_4px_16px_rgba(0,0,0,0.4)]"
                                         aria-label="Logo options"
                                         aria-haspopup="menu"
                                         aria-expanded={logoMenuOpen}
@@ -418,7 +419,7 @@ const TeamDetail = ({ teamId, onBack }) => {
                                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                                 exit={{ opacity: 0, y: -6, scale: 0.96 }}
                                                 transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                                                className="absolute right-0 top-full mt-2 w-44 bg-[#191a20]/95 backdrop-blur-xl rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] p-1.5 z-50 space-y-0.5"
+                                                className="absolute right-0 top-full mt-2 w-44 bg-[#0e1015]/95 backdrop-blur-xl rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] p-1.5 z-50 space-y-0.5"
                                             >
                                                 <button
                                                     type="button"
@@ -458,7 +459,7 @@ const TeamDetail = ({ teamId, onBack }) => {
                             )}
                         </div>
                     ) : (
-                        <button onClick={() => navigate('/app/discussions', { state: { openTeamId: teamId } })} className="text-zinc-400 hover:text-white transition-colors p-2.5 bg-[#15161a] hover:bg-[#1f2128] rounded-xl cursor-pointer" title="Team Discussion">
+                        <button onClick={() => navigate('/app/discussions', { state: { openTeamId: teamId } })} className="text-zinc-400 hover:text-white transition-colors p-2.5 bg-[#0b0c0f] hover:bg-[#14171f] rounded-xl cursor-pointer" title="Team Discussion">
                             <MessageCircle size={19} />
                         </button>
                     )}
@@ -603,7 +604,7 @@ const TeamDetail = ({ teamId, onBack }) => {
                                 exit={{ opacity: 0, scale: 0.9 }}
                                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                                 onClick={(e) => e.stopPropagation()}
-                                className="w-[min(420px,80vw)] h-[min(420px,80vw)] rounded-[2.25rem] overflow-hidden bg-[#15161a] shadow-[0_32px_90px_rgba(0,0,0,0.85)] flex items-center justify-center"
+                                className="w-[min(420px,80vw)] h-[min(420px,80vw)] rounded-[2.25rem] overflow-hidden bg-[#0b0c0f] shadow-[0_32px_90px_rgba(0,0,0,0.85)] flex items-center justify-center"
                             >
                                 {team?.logo ? (
                                     <img
@@ -620,6 +621,7 @@ const TeamDetail = ({ teamId, onBack }) => {
                 </AnimatePresence>,
                 document.body
             )}
+            <TeamPresenceBadge teamId={teamId} floating />
         </div>
     );
 };

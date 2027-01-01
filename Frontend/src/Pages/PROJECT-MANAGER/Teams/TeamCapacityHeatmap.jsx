@@ -58,9 +58,9 @@ const TeamCapacityHeatmap = ({ teamId }) => {
 
     // Distribution categories for pie chart
     const distributionData = [
-        { name: 'Optimal (<75%)', value: chartData.filter(d => (d.committed / d.ceiling) < 0.75 && d.committed > 0).length, color: '#10B981' },
+        { name: 'Optimal (<75%)', value: chartData.filter(d => (d.committed / d.ceiling) < 0.75 && d.committed > 0).length, color: '#0070F3' },
         { name: 'High Load (75-100%)', value: chartData.filter(d => (d.committed / d.ceiling) >= 0.75 && d.committed <= d.ceiling).length, color: '#d4d4d8' },
-        { name: 'Overloaded (>100%)', value: chartData.filter(d => d.isOverloaded).length, color: '#F59E0B' },
+        { name: 'Overloaded (>100%)', value: chartData.filter(d => d.isOverloaded).length, color: '#0070F3' },
         { name: 'Idle (0 hrs)', value: chartData.filter(d => d.committed === 0).length, color: '#52525B' }
     ].filter(d => d.value > 0);
 
@@ -86,7 +86,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                 {/* View switcher and stats */}
                 <div className="flex items-center gap-3">
                     {overloadedCount > 0 && (
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-lg">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#3291FF] bg-[#0070F3]/10 border border-[#0070F3]/20 px-2.5 py-1 rounded-lg">
                             <AlertTriangle className="w-3.5 h-3.5" />
                             <span>{overloadedCount} Overloaded</span>
                         </div>
@@ -160,7 +160,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                                                         <div className="space-y-1 text-[11px]">
                                                             <div className="flex justify-between gap-4">
                                                                 <span className="text-theme-text-muted">Committed Load:</span>
-                                                                <span className={`font-bold ${data.isOverloaded ? 'text-amber-400' : 'text-theme-text-primary'}`}>
+                                                                <span className={`font-bold ${data.isOverloaded ? 'text-[#3291FF]' : 'text-theme-text-primary'}`}>
                                                                     {data.committed}h / {data.ceiling}h
                                                                 </span>
                                                             </div>
@@ -170,7 +170,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                                                             </div>
                                                             <div className="flex justify-between gap-4">
                                                                 <span className="text-theme-text-muted">Verified Output:</span>
-                                                                <span className="font-semibold text-emerald-400">{data.verified}h</span>
+                                                                <span className="font-semibold text-[#3291FF]">{data.verified}h</span>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -183,7 +183,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                                         {chartData.map((entry, index) => (
                                             <Cell 
                                                 key={`cell-${index}`} 
-                                                fill={entry.isOverloaded ? '#F59E0B' : entry.committed === 0 ? '#3f3f46' : '#d4d4d8'} 
+                                                fill={entry.isOverloaded ? '#0070F3' : entry.committed === 0 ? '#3f3f46' : '#d4d4d8'} 
                                             />
                                         ))}
                                     </Bar>
@@ -256,7 +256,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                                     key={developer._id}
                                     className={`min-w-[210px] shrink-0 rounded-xl border p-4 flex flex-col transition-all ${
                                         isOverloaded 
-                                            ? 'bg-amber-500/[0.04] border-amber-500/30 shadow-lg shadow-amber-500/5' 
+                                            ? 'bg-[#0070F3]/[0.04] border-[#0070F3]/30 shadow-lg shadow-[#0070F3]/5' 
                                             : isIdle 
                                             ? 'bg-theme-bg-tertiary border-theme-border-primary/10 opacity-70 hover:opacity-100' 
                                             : 'bg-theme-bg-secondary border-white/[0.08] hover:border-theme-border-primary/10'
@@ -275,7 +275,7 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                                             <div className="text-[10px] text-theme-text-disabled flex items-center gap-1.5 mt-0.5">
                                                 <span>{capacity.activeIssueCount} active</span>
                                                 {isOverloaded && (
-                                                    <span className="text-amber-400 font-bold px-1.5 py-0.2 bg-amber-500/10 rounded text-[9px]">
+                                                    <span className="text-[#3291FF] font-bold px-1.5 py-0.2 bg-[#0070F3]/10 rounded text-[9px]">
                                                         OVERLOADED
                                                     </span>
                                                 )}
@@ -298,16 +298,16 @@ const TeamCapacityHeatmap = ({ teamId }) => {
                                         <div className="w-full h-1.5 bg-theme-bg-elevated rounded-full overflow-hidden">
                                             <div 
                                                 className={`h-full rounded-full transition-all duration-300 ${
-                                                    isOverloaded ? 'bg-amber-400' : isIdle ? 'bg-white/20' : 'bg-white'
+                                                    isOverloaded ? 'bg-[#0070F3]' : isIdle ? 'bg-white/20' : 'bg-white'
                                                 }`}
                                                 style={{ width: `${Math.min(100, capRatio * 100)}%` }}
                                             />
                                         </div>
                                         <div className="flex justify-between items-center mt-3 pt-3 border-t border-theme-border-primary/10">
                                             <span className="text-[10px] text-theme-text-disabled flex items-center gap-1">
-                                                <ShieldCheck className="w-3 h-3 text-emerald-400" /> Output
+                                                <ShieldCheck className="w-3 h-3 text-[#3291FF]" /> Output
                                             </span>
-                                            <span className="text-xs font-semibold text-emerald-400">{capacity.verifiedHoursTotal.toFixed(1)}h</span>
+                                            <span className="text-xs font-semibold text-[#3291FF]">{capacity.verifiedHoursTotal.toFixed(1)}h</span>
                                         </div>
                                     </div>
                                 </Motion.div>

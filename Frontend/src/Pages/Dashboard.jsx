@@ -198,11 +198,11 @@ md:text-3xl font-bold tracking-wide text-secondary-content">
 
                         </div>
                         {/* About */}
-                        <div className="w-full mt-2 bg-[#15161a] p-5 rounded-2xl">
+                        <div className="w-full mt-2 bg-[#0b0c0f] p-5 rounded-2xl">
                             <h3 className="text-xl font-semibold mb-3 text-secondary-content">
                                 About
                             </h3>
-                            <ExpandableMistBlock collapsedHeight={160} mistColor="#15161a">
+                            <ExpandableMistBlock collapsedHeight={160} mistColor="#0b0c0f">
                                 <WritingBenchContent
                                     value={user?.about}
                                     fallbackMode="markdown"

@@ -16,7 +16,7 @@ const DocumentAttachment = ({ attachment, onClick }) => {
             onClick={onClick}
             className="flex items-center gap-3 bg-[#242424] p-3 rounded-xl border border-theme-border-primary/10 hover:bg-[#2a2a2a] transition-colors cursor-pointer"
         >
-            <div className="bg-emerald-500/20 p-3 rounded-lg text-emerald-400">
+            <div className="bg-[#0070F3]/20 p-3 rounded-lg text-[#3291FF]">
                 <FileText size={24} />
             </div>
             

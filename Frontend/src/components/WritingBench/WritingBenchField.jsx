@@ -36,7 +36,6 @@ export function WritingBenchField({
     showModeSwitch = true,
     previewBadgeText = "Live Preview",
     emptyPreviewText = "Nothing written yet. Switch to Write and type / to insert headings, lists, checklists, tables, callouts, or code.",
-    headerHint = "Type / for headings, lists, tables & code",
     autoFocus = false,
     className = "",
 }) {
@@ -105,10 +104,12 @@ export function WritingBenchField({
                         </div>
                     )}
 
-                    <span className="hidden sm:inline-flex items-center gap-1.5 truncate text-[11px] font-medium text-zinc-400">
-                        <Sparkles size={11} className="text-zinc-400 shrink-0" aria-hidden="true" />
-                        <span className="truncate">{mode === "write" ? headerHint : previewBadgeText}</span>
-                    </span>
+                    {mode === "preview" && (
+                        <span className="hidden sm:inline-flex items-center gap-1.5 truncate text-[11px] font-medium text-zinc-400">
+                            <Sparkles size={11} className="text-zinc-400 shrink-0" aria-hidden="true" />
+                            <span className="truncate">{previewBadgeText}</span>
+                        </span>
+                    )}
                 </div>
 
                 {showCounter && (
@@ -117,7 +118,7 @@ export function WritingBenchField({
                             atLimit
                                 ? "bg-red-500/15 text-red-300"
                                 : nearLimit
-                                  ? "bg-amber-500/15 text-amber-300"
+                                  ? "bg-[#0070F3]/15 text-[#3291FF]"
                                   : "bg-white/[0.05] text-zinc-400"
                         }`}
                     >

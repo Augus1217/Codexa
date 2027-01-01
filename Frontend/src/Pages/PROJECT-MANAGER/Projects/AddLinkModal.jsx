@@ -20,13 +20,13 @@ const categories = [
         name: 'Website Link',
         description: 'Live demo, documentation, or staging server.',
         icon: (
-            <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 text-[#3291FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
             </svg>
         ),
-        borderColor: 'border-emerald-500/30',
-        bgColor: 'bg-emerald-500/10',
-        activeColor: 'ring-2 ring-emerald-500 bg-emerald-500/20'
+        borderColor: 'border-[#0070F3]/30',
+        bgColor: 'bg-[#0070F3]/10',
+        activeColor: 'ring-2 ring-[#0070F3] bg-[#0070F3]/20'
     },
     {
         id: 'social',

@@ -103,11 +103,11 @@ const ChatProfile = ({ selectedChatUser, setSelectedChatUser }) => {
                 </div>
                 {/* About */}
                 {selectedChatUser?.info?._id && (
-                    <div className="my-2 bg-[#15161a] py-3 px-4 rounded-2xl m-1 w-[calc(100%-0.5rem)]">
+                    <div className="my-2 bg-[#0b0c0f] py-3 px-4 rounded-2xl m-1 w-[calc(100%-0.5rem)]">
                         <h3 className="text-sm font-semibold mb-1.5 text-theme-text-primary">
                             About
                         </h3>
-                        <ExpandableMistBlock collapsedHeight={120} mistColor="#15161a">
+                        <ExpandableMistBlock collapsedHeight={120} mistColor="#0b0c0f">
                             <WritingBenchContent
                                 value={selectedChatUser?.info?.about}
                                 fallbackMode="markdown"

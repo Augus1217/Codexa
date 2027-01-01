@@ -15,11 +15,11 @@ import { WritingBenchContent } from '../components/WritingBench';
 
 const pastelCards = [
     { topBg: 'bg-[#211e1d]', text: 'text-zinc-100', tagBg: 'bg-white/[0.06]', tagText: 'text-zinc-300' }, // Subtle Warm Charcoal
-    { topBg: 'bg-[#1a221f]', text: 'text-zinc-100', tagBg: 'bg-emerald-400/10', tagText: 'text-emerald-200/90' }, // Subtle Sage Charcoal
+    { topBg: 'bg-[#1a221f]', text: 'text-zinc-100', tagBg: 'bg-[#0070F3]/10', tagText: 'text-[#3291FF]/90' }, // Subtle Sage Charcoal
     { topBg: 'bg-[#1c1d22]', text: 'text-zinc-100', tagBg: 'bg-white/[0.08]', tagText: 'text-zinc-200' }, // Subtle Charcoal
     { topBg: 'bg-[#1a2026]', text: 'text-zinc-100', tagBg: 'bg-sky-400/10', tagText: 'text-sky-200/90' }, // Subtle Slate Blue
     { topBg: 'bg-[#231c20]', text: 'text-zinc-100', tagBg: 'bg-rose-400/10', tagText: 'text-rose-200/90' }, // Subtle Rose Charcoal
-    { topBg: 'bg-[#1d1f25]', text: 'text-zinc-100', tagBg: 'bg-white/[0.06]', tagText: 'text-zinc-300' }  // Neutral Graphite
+    { topBg: 'bg-[#111318]', text: 'text-zinc-100', tagBg: 'bg-white/[0.06]', tagText: 'text-zinc-300' }  // Neutral Graphite
 ];
 
 const getColorTheme = (str) => {
@@ -278,8 +278,8 @@ const Projects = () => {
     const getStatusColor = (status = '') => {
         switch (status.toLowerCase()) {
             case 'planning': return 'bg-theme-bg-secondary text-theme-text-secondary border-white/[0.08]';
-            case 'active': return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
-            case 'on_hold': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+            case 'active': return 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20';
+            case 'on_hold': return 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20';
             case 'completed': return 'bg-theme-text-primary/[0.08] text-theme-text-primary border-white/[0.12]';
             default: return 'bg-theme-bg-secondary text-theme-text-muted border-theme-border-primary/10';
         }
@@ -288,7 +288,7 @@ const Projects = () => {
     const getPriorityColor = (priority = '') => {
         switch (priority.toLowerCase()) {
             case 'urgent': return 'bg-red-500/10 text-red-400 border-red-500/20';
-            case 'high': return 'bg-orange-500/10 text-orange-400 border-orange-500/20';
+            case 'high': return 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20';
             case 'medium': return 'bg-theme-bg-tertiary text-theme-text-secondary border-white/[0.08]';
             case 'low': return 'bg-theme-bg-secondary text-theme-text-muted border-theme-border-primary/10';
             default: return 'bg-theme-bg-secondary text-theme-text-muted border-theme-border-primary/10';
@@ -413,7 +413,7 @@ const Projects = () => {
                     {/* Total Projects Card */}
                     <div
                         onClick={() => { resetFilters(); navigate('/app/projects'); }}
-                        className="group relative bg-[#15161a] hover:bg-[#1b1c21] rounded-2xl p-4 md:p-6 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 shadow-[0_4px_24px_rgba(0,0,0,0.45)] overflow-hidden flex items-center justify-between"
+                        className="group relative bg-[#0b0c0f] hover:bg-[#1b1c21] rounded-2xl p-4 md:p-6 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 shadow-[0_4px_24px_rgba(0,0,0,0.45)] overflow-hidden flex items-center justify-between"
                     >
                         <div className="relative z-10">
                             <div className="flex items-center gap-2.5 mb-3">
@@ -442,7 +442,7 @@ const Projects = () => {
                     {/* Total Teams Card */}
                     <div
                         onClick={() => navigate('/app/teams')}
-                        className="group relative bg-[#15161a] hover:bg-[#1b1c21] rounded-2xl p-4 md:p-6 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 shadow-[0_4px_24px_rgba(0,0,0,0.45)] overflow-hidden flex items-center justify-between"
+                        className="group relative bg-[#0b0c0f] hover:bg-[#1b1c21] rounded-2xl p-4 md:p-6 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 shadow-[0_4px_24px_rgba(0,0,0,0.45)] overflow-hidden flex items-center justify-between"
                     >
                         <div className="relative z-10">
                             <div className="flex items-center gap-2.5 mb-3">
@@ -481,7 +481,7 @@ const Projects = () => {
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search project titles or descriptions..."
-                            className="w-full h-11 bg-[#15161a] hover:bg-[#191b20] rounded-2xl pl-10 pr-4 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/25 transition-all"
+                            className="w-full h-11 bg-[#0b0c0f] hover:bg-[#191b20] rounded-2xl pl-10 pr-4 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/25 transition-all"
                         />
                     </div>
 
@@ -596,7 +596,7 @@ const Projects = () => {
                                         onClick={() => {
                                             navigate(getVanityProjectUrl(project));
                                         }}
-                                        className="flex flex-col bg-[#15161a] hover:bg-[#1b1c21] rounded-[32px] cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1 shadow-[0_4px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.65)] p-2 group"
+                                        className="flex flex-col bg-[#0b0c0f] hover:bg-[#1b1c21] rounded-[32px] cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1 shadow-[0_4px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.65)] p-2 group"
                                     >
                                         {/* Inner Subtle Charcoal Top Section */}
                                         <div className={`${theme.topBg} p-6 flex-1 flex flex-col rounded-[24px]`}>

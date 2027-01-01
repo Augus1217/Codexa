@@ -82,7 +82,7 @@ export default function RoadmapCanvas({ initialNodes, initialEdges, onNodeClick 
             <Controls showInteractive={false} className="bg-white border-gray-200 shadow-sm" />
             <MiniMap 
                 nodeStrokeColor={(n) => {
-                    if (n.type === 'stage') return '#F59E0B';
+                    if (n.type === 'stage') return '#0070F3';
                     if (n.type === 'topic') return '#3B82F6';
                     return '#9CA3AF';
                 }}

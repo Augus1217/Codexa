@@ -1,9 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSelector } from 'react-redux';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
-import TitleImprover from './TitleImprover';
 import DescriptionGenerator from './DescriptionGenerator';
 import ProjectMarkdownEditor from '../../../components/ProjectMarkdown/ProjectMarkdownEditor';
 import CustomSelect from '@/components/ui/CustomSelect';
@@ -22,6 +21,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
     // State for project details and GitHub link verification
     const [project, setProject] = useState(null);
     const [checkingGitHub, setCheckingGitHub] = useState(false);
+    const titleInputId = useId();
 
     const loggedUser = useSelector(store => store.user?.user?.DATA);
 
@@ -111,113 +111,142 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full md:w-3/4 bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-4 md:p-6 shadow-2xl max-h-[90vh] overflow-y-auto scrollbar-none"
+                        className="relative w-full max-w-5xl bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl p-5 md:p-7 shadow-2xl max-h-[90vh] overflow-y-auto scrollbar-none"
                     >
-                        <div className="absolute top-0 left-0 right-0 h-px bg-white/20" />
-
-                        <h2 className="text-2xl font-bold text-theme-text-primary mb-2 font-sans tracking-tight">Create Issue</h2>
+                        <h2 className="text-2xl font-bold text-theme-text-primary mb-1 font-sans tracking-tight">Create Issue</h2>
                         <p className="text-sm text-theme-text-muted mb-6">Log a bug, propose a feature, or track a task.</p>
 
-                        <form onSubmit={handleSubmit} className="space-y-4">
-
-                            {/* Segmented Control for Type */}
-                            <div>
-                                <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Type *</label>
-                                <div className="flex bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-1 gap-1">
-                                    {['issue', 'feature', 'problem'].map(t => (
-                                        <button
-                                            key={t}
-                                            type="button"
-                                            onClick={() => setType(t)}
-                                            className={`flex-1 py-2 text-sm rounded-lg transition-all capitalize font-semibold ${type === t
-                                                    ? 'bg-white/[0.12] text-theme-text-primary shadow-sm'
-                                                    : 'text-theme-text-disabled hover:text-theme-text-secondary hover:bg-theme-bg-tertiary'
-                                                }`}
-                                        >
-                                            {t}
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-
-                            {!projectId && projects.length > 0 && (
-                                <div>
-                                    <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5 font-semibold">Select Project *</label>
-                                    <CustomSelect
-                                        value={localProjectId}
-                                        onChange={(e) => setLocalProjectId(e.target.value)}
-                                        className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all font-semibold"
-                                    >
-                                        {projects.map(p => (
-                                            <option key={p._id} value={p._id}>{p.title}</option>
-                                        ))}
-                                    </CustomSelect>
-                                </div>
-                            )}
-
-                            {checkingGitHub && (
-                                <div className="text-xs text-theme-text-disabled animate-pulse flex items-center gap-1.5 py-1">
-                                    <svg className="animate-spin h-3.5 w-3.5 text-theme-text-disabled" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                    </svg>
-                                    <span>Verifying GitHub link...</span>
-                                </div>
-                            )}
-
-                            {isBlocked && !checkingGitHub && (
-                                <div className="text-amber-400 text-xs bg-amber-400/10 border border-amber-400/20 rounded-xl p-3.5 space-y-1">
-                                    <div className="font-bold flex items-center gap-1">
-                                        <span>⚠️ GitHub Link Required</span>
+                        <form onSubmit={handleSubmit} className="space-y-5">
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+                                {/* Left Column — Type, Title, Priority, Deadline */}
+                                <div className="lg:col-span-5 flex flex-col gap-4">
+                                    {/* Segmented Control for Type */}
+                                    <div>
+                                        <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Type *</label>
+                                        <div className="flex bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl p-1 gap-1">
+                                            {['issue', 'feature', 'problem'].map(t => (
+                                                <button
+                                                    key={t}
+                                                    type="button"
+                                                    onClick={() => setType(t)}
+                                                    className={`flex-1 py-2 text-sm rounded-lg transition-all capitalize font-semibold ${type === t
+                                                            ? 'bg-white/[0.12] text-theme-text-primary shadow-sm'
+                                                            : 'text-theme-text-disabled hover:text-theme-text-secondary hover:bg-theme-bg-tertiary'
+                                                        }`}
+                                                >
+                                                    {t}
+                                                </button>
+                                            ))}
+                                        </div>
                                     </div>
-                                    <p className="text-theme-text-muted leading-normal font-medium">
-                                        {isCreator 
-                                            ? "This project is not linked to GitHub. You must connect the project to a GitHub repository before you can create issues, features, or problems."
-                                            : "This project is not linked to GitHub. Only the project creator has rights to link the project to a GitHub repository."
-                                        }
-                                    </p>
+
+                                    {!projectId && projects.length > 0 && (
+                                        <div>
+                                            <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5 font-semibold">Select Project *</label>
+                                            <CustomSelect
+                                                value={localProjectId}
+                                                onChange={(e) => setLocalProjectId(e.target.value)}
+                                                className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all font-semibold"
+                                            >
+                                                {projects.map(p => (
+                                                    <option key={p._id} value={p._id}>{p.title}</option>
+                                                ))}
+                                            </CustomSelect>
+                                        </div>
+                                    )}
+
+                                    {checkingGitHub && (
+                                        <div className="text-xs text-theme-text-disabled animate-pulse flex items-center gap-1.5 py-1">
+                                            <svg className="animate-spin h-3.5 w-3.5 text-theme-text-disabled" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                            </svg>
+                                            <span>Verifying GitHub link...</span>
+                                        </div>
+                                    )}
+
+                                    {isBlocked && !checkingGitHub && (
+                                        <div className="text-[#3291FF] text-xs bg-[#0070F3]/10 border border-[#0070F3]/20 rounded-xl p-3.5 space-y-1">
+                                            <div className="font-bold flex items-center gap-1">
+                                                <span>⚠️ GitHub Link Required</span>
+                                            </div>
+                                            <p className="text-theme-text-muted leading-normal font-medium">
+                                                {isCreator 
+                                                    ? "This project is not linked to GitHub. You must connect the project to a GitHub repository before you can create issues, features, or problems."
+                                                    : "This project is not linked to GitHub. Only the project creator has rights to link the project to a GitHub repository."
+                                                }
+                                            </p>
+                                        </div>
+                                    )}
+
+                                    <div>
+                                        <label htmlFor={titleInputId} className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Title *</label>
+                                        <input
+                                            id={titleInputId}
+                                            type="text"
+                                            required
+                                            value={title}
+                                            onChange={(e) => setTitle(e.target.value)}
+                                            maxLength={200}
+                                            placeholder="Brief summary..."
+                                            className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-all"
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Priority</label>
+                                        <CustomSelect
+                                            value={priority}
+                                            onChange={(e) => setPriority(e.target.value)}
+                                            className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all"
+                                        >
+                                            <option value="low">Low</option>
+                                            <option value="medium">Medium</option>
+                                            <option value="high">High</option>
+                                            <option value="urgent">Urgent</option>
+                                        </CustomSelect>
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Deadline</label>
+                                        <input
+                                            type="date"
+                                            value={deadline}
+                                            onChange={(e) => setDeadline(e.target.value)}
+                                            className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all"
+                                        />
+                                    </div>
                                 </div>
-                            )}
 
-                            <TitleImprover title={title} setTitle={setTitle} />
-
-                            <DescriptionGenerator 
-                                title={title} 
-                                currentDescription={description} 
-                                onGenerated={(newDesc) => setDescription(newDesc)} 
-                            />
-
-                            <div>
-                                <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Description</label>
-                                <ProjectMarkdownEditor
-                                    value={description}
-                                    onChange={setDescription}
-                                    placeholder="Provide more details or generate one automatically..."
-                                />
-                            </div>
-
-                            <div>
-                                <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Priority</label>
-                                <CustomSelect
-                                    value={priority}
-                                    onChange={(e) => setPriority(e.target.value)}
-                                    className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all"
-                                >
-                                    <option value="low">Low</option>
-                                    <option value="medium">Medium</option>
-                                    <option value="high">High</option>
-                                    <option value="urgent">Urgent</option>
-                                </CustomSelect>
-                            </div>
-
-                            <div>
-                                <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Deadline</label>
-                                <input
-                                    type="date"
-                                    value={deadline}
-                                    onChange={(e) => setDeadline(e.target.value)}
-                                    className="w-full bg-theme-bg-secondary border border-theme-border-primary/10 rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:border-white/[0.2] transition-all"
-                                />
+                                {/* Right Column — Description */}
+                                <div className="lg:col-span-7 flex flex-col gap-2 min-h-[280px] lg:min-h-[360px]">
+                                    <DescriptionGenerator
+                                        headerLeft={
+                                            <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider">
+                                                Description
+                                            </label>
+                                        }
+                                        title={title}
+                                        currentDescription={description}
+                                        projectContext={
+                                            project
+                                                ? {
+                                                      name: project.title || '',
+                                                      description: project.description || '',
+                                                      type,
+                                                  }
+                                                : { type }
+                                        }
+                                        onGenerated={(newDesc) => setDescription(newDesc)}
+                                    />
+                                    <div className="flex-1 flex flex-col">
+                                        <ProjectMarkdownEditor
+                                            value={description}
+                                            onChange={setDescription}
+                                            placeholder="Provide more details or generate one automatically..."
+                                        />
+                                    </div>
+                                </div>
                             </div>
 
                             {error && (
@@ -226,7 +255,7 @@ const CreateIssueModal = ({ isOpen, onClose, teamId, projectId, projects = [], o
                                 </div>
                             )}
 
-                            <div className="flex gap-3 pt-4">
+                            <div className="flex gap-3 pt-2">
                                 <button
                                     type="button"
                                     onClick={onClose}

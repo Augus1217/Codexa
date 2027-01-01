@@ -27,18 +27,18 @@ const StartHero = () => {
 
             {/* Card */}
             <div
-                className="relative bg-[#1e2127]/95 backdrop-blur-md p-8 sm:p-10 rounded-2xl w-full sm:w-[380px] shadow-2xl text-center border border-gray-700/50 hover:border-yellow-400/30 transition-all duration-500 animate-fadeIn"
+                className="relative bg-[#1e2127]/95 backdrop-blur-md p-8 sm:p-10 rounded-2xl w-full sm:w-[380px] shadow-2xl text-center border border-gray-700/50 hover:border-[#0070F3]/30 transition-all duration-500 animate-fadeIn"
                 role="article"
             >
                 {/* Decorative accent line */}
-                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-yellow-400 rounded-full"></div>
+                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-[#0070F3] rounded-full"></div>
 
                 <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
                     The best time to start
                     <br />
-                    <span className="text-yellow-400 relative inline-block mt-1">
+                    <span className="text-[#3291FF] relative inline-block mt-1">
                         is now!
-                        <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-yellow-400/30 rounded-full"></span>
+                        <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-[#0070F3]/30 rounded-full"></span>
                     </span>
                 </h2>
 
@@ -50,7 +50,7 @@ const StartHero = () => {
                 {/* Feature highlights */}
                 <div className="flex justify-center gap-4 mt-6 text-xs text-gray-400">
                     <span className="flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 bg-green-400 rounded-full"></span>
+                        <span className="w-1.5 h-1.5 bg-[#0070F3] rounded-full"></span>
                         Free trial
                     </span>
                     <span className="flex items-center gap-1">
@@ -58,13 +58,13 @@ const StartHero = () => {
                         No credit card
                     </span>
                     <span className="flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 bg-yellow-400 rounded-full"></span>
+                        <span className="w-1.5 h-1.5 bg-[#0070F3] rounded-full"></span>
                         Cancel anytime
                     </span>
                 </div>
 
                 <button
-                    className="mt-8 w-full py-3.5 rounded-full bg-gradient-to-r from-yellow-400 to-yellow-500 text-black font-semibold text-base sm:text-lg hover:scale-105 hover:shadow-xl hover:shadow-yellow-400/20 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-yellow-400 focus:ring-offset-2 focus:ring-offset-[#1e2127]"
+                    className="mt-8 w-full py-3.5 rounded-full bg-gradient-to-r from-[#0070F3] to-[#0070F3] text-black font-semibold text-base sm:text-lg hover:scale-105 hover:shadow-xl hover:shadow-[#0070F3]/20 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-[#0070F3] focus:ring-offset-2 focus:ring-offset-[#1e2127]"
                     onClick={handleGetStarted}
                     aria-label="Get started with Lakshya"
                 >

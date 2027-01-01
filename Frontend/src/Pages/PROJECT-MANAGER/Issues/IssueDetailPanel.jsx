@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
 import axios from 'axios';
 import BASE_URL from '../../auth/baseURL';
 import { useSelector, useDispatch } from 'react-redux';
@@ -11,7 +11,6 @@ import AlertModal from "../AlertModal";
 import IssueLedgerHistory from "../../../components/Issues/IssueLedgerHistory";
 import IssueLinksModal from './IssueLinksModal';
 import IssueComments from './IssueComments';
-import TitleImprover from './TitleImprover';
 import DescriptionGenerator from './DescriptionGenerator';
 import VerificationContractView from '../../../components/Issues/VerificationContract/VerificationContractView';
 import EvidenceSubmissionSection from '../../../components/Issues/Evidence/EvidenceSubmissionSection';
@@ -22,7 +21,7 @@ import CustomSelect from '@/components/ui/CustomSelect';
 
 const getDeadlineSlang = (deadline, status) => {
     if (!deadline) return { text: "No rush... for now 👀", color: "text-theme-text-disabled bg-zinc-500/10 border-zinc-500/20" };
-    if (status === 'done') return { text: "Done & dusted! ✅", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20" };
+    if (status === 'done') return { text: "Done & dusted! ✅", color: "text-[#3291FF] bg-[#0070F3]/10 border-[#0070F3]/20" };
 
     const now = new Date();
     now.setHours(0, 0, 0, 0);
@@ -53,7 +52,7 @@ const getDeadlineSlang = (deadline, status) => {
             "Tick tock! ⏰"
         ];
         const idx = Math.abs(target.getTime()) % slangs.length;
-        return { text: slangs[idx], color: "text-amber-500 bg-amber-500/10 border-amber-500/20 font-bold" };
+        return { text: slangs[idx], color: "text-[#0070F3] bg-[#0070F3]/10 border-[#0070F3]/20 font-bold" };
     }
 
     if (diffDays === 1) {
@@ -63,11 +62,11 @@ const getDeadlineSlang = (deadline, status) => {
             "Panic mode: active! 😱"
         ];
         const idx = Math.abs(target.getTime()) % slangs.length;
-        return { text: slangs[idx], color: "text-orange-400 bg-orange-400/10 border-orange-400/20 font-semibold" };
+        return { text: slangs[idx], color: "text-[#3291FF] bg-[#0070F3]/10 border-[#0070F3]/20 font-semibold" };
     }
 
     if (diffDays <= 3) {
-        return { text: `${diffDays} days left! Hurry! 🏃‍♂️`, color: "text-yellow-400 bg-yellow-400/10 border-yellow-400/20 font-medium" };
+        return { text: `${diffDays} days left! Hurry! 🏃‍♂️`, color: "text-[#3291FF] bg-[#0070F3]/10 border-[#0070F3]/20 font-medium" };
     }
 
     return { text: `${diffDays} days left. Cool 😎`, color: "text-theme-text-muted bg-zinc-400/10 border-zinc-400/20" };
@@ -92,6 +91,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
     const [addingLink, setAddingLink] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const menuRef = useRef(null);
+    const editTitleInputId = useId();
 
     useEffect(() => {
         const handleClickOutside = (event) => {
@@ -258,7 +258,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
 
     const getTypeIcon = (type) => {
         switch (type) {
-            case 'feature': return <span className="flex items-center gap-1.5 text-emerald-400 text-xs font-bold uppercase tracking-wider bg-emerald-400/10 px-2 py-1 rounded border border-emerald-400/20"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg> Feature</span>;
+            case 'feature': return <span className="flex items-center gap-1.5 text-[#3291FF] text-xs font-bold uppercase tracking-wider bg-[#0070F3]/10 px-2 py-1 rounded border border-[#0070F3]/20"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg> Feature</span>;
             case 'problem': return <span className="flex items-center gap-1.5 text-rose-400 text-xs font-bold uppercase tracking-wider bg-rose-400/10 px-2 py-1 rounded border border-rose-400/20"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg> Problem</span>;
             default: return <span className="flex items-center gap-1.5 text-blue-400 text-xs font-bold uppercase tracking-wider bg-blue-400/10 px-2 py-1 rounded border border-blue-400/20"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg> Issue</span>;
         }
@@ -267,7 +267,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
     const getStatusColor = (status) => {
         switch (status) {
             case 'open': return 'bg-theme-bg-secondary text-theme-text-secondary border-white/[0.08]';
-            case 'in_progress': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+            case 'in_progress': return 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20';
             case 'done': return 'bg-white/[0.08] text-theme-text-primary border-white/[0.12]';
             default: return 'bg-theme-bg-secondary text-theme-text-muted border-theme-border-primary/10';
         }
@@ -275,8 +275,8 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
 
     const getVerificationStatusColor = (status) => {
         switch (status) {
-            case 'VERIFIED': return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
-            case 'PARTIALLY_VERIFIED': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+            case 'VERIFIED': return 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20';
+            case 'PARTIALLY_VERIFIED': return 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20';
             case 'NOT_ADDRESSED': return 'bg-rose-500/10 text-rose-400 border-rose-500/20';
             case 'NEEDS_HUMAN_REVIEW': return 'bg-white/10 text-zinc-300 border-white/20';
             default: return 'bg-zinc-500/10 text-theme-text-muted border-zinc-500/20';
@@ -286,7 +286,7 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
     const getPriorityColor = (priority) => {
         switch (priority) {
             case 'urgent': return 'bg-red-500/10 text-red-400 border-red-500/20';
-            case 'high': return 'bg-orange-500/10 text-orange-400 border-orange-500/20';
+            case 'high': return 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20';
             case 'medium': return 'bg-theme-bg-tertiary text-theme-text-secondary border-white/[0.08]';
             case 'low': return 'bg-theme-bg-secondary text-theme-text-muted border-theme-border-primary/10';
             default: return 'bg-theme-bg-secondary text-theme-text-muted border-theme-border-primary/10';
@@ -345,9 +345,9 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                             {canArchive && (
                                 <button
                                     onClick={() => { setIsMenuOpen(false); setIsArchiveModalOpen(true); }}
-                                    className="w-full text-left px-4 py-2.5 text-xs font-semibold text-amber-400 hover:bg-amber-500/10 flex items-center gap-2.5 transition-colors"
+                                    className="w-full text-left px-4 py-2.5 text-xs font-semibold text-[#3291FF] hover:bg-[#0070F3]/10 flex items-center gap-2.5 transition-colors"
                                 >
-                                    <svg className="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
+                                    <svg className="w-4 h-4 text-[#3291FF] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
                                     Archive Issue
                                 </button>
                             )}
@@ -366,21 +366,33 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
             </div>
 
             {isEditing ? (
-                <div className="space-y-4 ">
-                    <TitleImprover
-                        title={editData.title}
-                        setTitle={val => setEditData({ ...editData, title: val })}
-                        inputClassName="w-full bg-theme-bg-secondary border border-white/[0.08] rounded-xl px-4 py-2.5 text-theme-text-primary font-bold text-xl focus:outline-none focus:border-white/[0.2] transition-colors"
-                    />
-
-                    <DescriptionGenerator
-                        title={editData.title}
-                        currentDescription={editData.description}
-                        onGenerated={(newDesc) => setEditData({ ...editData, description: newDesc })}
-                    />
-
+                <div className="space-y-4">
                     <div>
-                        <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Description</label>
+                        <label htmlFor={editTitleInputId} className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider mb-1.5">Title *</label>
+                        <input
+                            id={editTitleInputId}
+                            type="text"
+                            required
+                            value={editData.title}
+                            onChange={(e) => setEditData({ ...editData, title: e.target.value })}
+                            maxLength={200}
+                            placeholder="Brief summary..."
+                            className="w-full bg-theme-bg-secondary border border-white/[0.08] rounded-xl px-4 py-2.5 text-theme-text-primary font-bold text-xl placeholder-zinc-600 focus:outline-none focus:border-white/[0.2] transition-colors"
+                        />
+                    </div>
+
+                    <div className="space-y-2">
+                        <DescriptionGenerator
+                            headerLeft={
+                                <label className="block text-xs font-medium text-theme-text-muted uppercase tracking-wider">
+                                    Description
+                                </label>
+                            }
+                            title={editData.title}
+                            currentDescription={editData.description}
+                            projectContext={{ type: issue.type }}
+                            onGenerated={(newDesc) => setEditData({ ...editData, description: newDesc })}
+                        />
                         <ProjectMarkdownEditor
                             value={editData.description}
                             onChange={(val) => setEditData({ ...editData, description: val })}
@@ -476,8 +488,8 @@ const IssueDetailPanel = ({ teamId, issueId, onBack, myRole }) => {
                                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h7" /></svg>
                                 Issue Description
                             </h3>
-                            <div className="flex-1 bg-[#15161a] rounded-2xl p-6 shadow-[0_6px_28px_rgba(0,0,0,0.45)] overflow-x-auto overflow-y-auto scrollbar-none max-h-[85vh] xl:max-h-none xl:h-full custom-scrollbar transition-all duration-300">
-                                <ExpandableMistBlock collapsedHeight={340} mistColor="#15161a">
+                            <div className="flex-1 bg-[#0b0c0f] rounded-2xl p-6 shadow-[0_6px_28px_rgba(0,0,0,0.45)] overflow-x-auto overflow-y-auto scrollbar-none max-h-[85vh] xl:max-h-none xl:h-full custom-scrollbar transition-all duration-300">
+                                <ExpandableMistBlock collapsedHeight={340} mistColor="#0b0c0f">
                                     <ProjectMarkdownRenderer content={issue.description} />
                                 </ExpandableMistBlock>
                             </div>

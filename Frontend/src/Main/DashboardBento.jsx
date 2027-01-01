@@ -48,7 +48,7 @@ const DashboardBento = () => {
             {/* ================= CARD 1: DASHBOARD (Col Span 2) ================= */}
             <div className="lg:col-span-2 bg-[#090a0d] p-6 sm:p-8 md:p-10 flex flex-col justify-between relative group overflow-hidden">
               {/* Top decorative gradient glow */}
-              <div className="absolute -top-24 left-1/4 w-96 h-48 bg-cyan-500/10 rounded-full blur-3xl  transition-all duration-700 pointer-events-none" />
+              <div className="absolute -top-24 left-1/4 w-96 h-48 bg-[#0070F3]/10 rounded-full blur-3xl  transition-all duration-700 pointer-events-none" />
 
               {/* Dashboard Image Frame */}
               <div className="w-full bg-[#0d0f12]  rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.9)] relative overflow-hidden mb-8 transition-all duration-500  ">
@@ -159,15 +159,15 @@ const DashboardBento = () => {
               <div className="w-full flex flex-col items-center justify-center relative my-10 min-h-[180px] z-10">
                 <div className="flex items-center gap-4">
                   {/* Command Key */}
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-b from-[#22242b] to-[#111215] border border-white/20 text-white flex items-center justify-center shadow-[0_8px_30px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.25)]  group-hover:border-white/40 transition-all duration-300 cursor-pointer">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-b from-[#22242b] to-[#090a0d] border border-white/20 text-white flex items-center justify-center shadow-[0_8px_30px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.25)]  group-hover:border-white/40 transition-all duration-300 cursor-pointer">
                     <CommandIcon className="w-7 h-7 sm:w-8 sm:h-8 text-gray-200 group-hover:text-white transition-colors" />
                   </div>
                   {/* K Key */}
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-b from-[#22242b] to-[#111215] border border-white/20 text-white font-semibold text-2xl sm:text-3xl flex items-center justify-center shadow-[0_8px_30px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.25)]  group-hover:border-white/40 transition-all duration-300 cursor-pointer">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-b from-[#22242b] to-[#090a0d] border border-white/20 text-white font-semibold text-2xl sm:text-3xl flex items-center justify-center shadow-[0_8px_30px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.25)]  group-hover:border-white/40 transition-all duration-300 cursor-pointer">
                     K
                   </div>
                 </div>
-                <span className="mt-5 px-3 py-1 rounded-full bg-[#111215]/90 border border-white/10 text-xs font-mono text-gray-400 tracking-wider">
+                <span className="mt-5 px-3 py-1 rounded-full bg-[#090a0d]/90 border border-white/10 text-xs font-mono text-gray-400 tracking-wider">
                   Command Menu
                 </span>
               </div>
@@ -186,7 +186,7 @@ const DashboardBento = () => {
             {/* ================= CARD 4: FULLY SECURE ================= */}
             <div className="lg:col-span-1 bg-[#090a0d] p-6 sm:p-8 md:p-10 flex flex-col justify-between relative group overflow-hidden">
               {/* Center glow */}
-              <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 bg-emerald-500/10 rounded-full blur-3xl  transition-all duration-700 pointer-events-none" />
+              <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 bg-[#0070F3]/10 rounded-full blur-3xl  transition-all duration-700 pointer-events-none" />
 
               <div className="w-full flex items-center justify-center relative my-10 min-h-[180px]">
                 {/* Concentric rings */}
@@ -195,7 +195,7 @@ const DashboardBento = () => {
                 <div className="absolute w-64 h-64 rounded-full border border-white/[0.03] group-hover:border-white/10 transition-colors duration-500" />
 
                 {/* Center fingerprint container */}
-                <div className="relative z-10 p-5 rounded-full bg-[#121419]/90 border border-white/10 group-hover:border-emerald-500/30 shadow-[0_0_30px_rgba(0,0,0,0.8)] transition-all duration-500">
+                <div className="relative z-10 p-5 rounded-full bg-[#121419]/90 border border-white/10 group-hover:border-[#0070F3]/30 shadow-[0_0_30px_rgba(0,0,0,0.8)] transition-all duration-500">
                   <div className="relative w-14 h-14 sm:w-16 sm:h-16">
                     {/* Base Layer: Un-scanned Fingerprint (Dims to low opacity on hover) */}
                     <Fingerprint className="w-14 h-14 sm:w-16 sm:h-16 text-gray-300 group-hover:text-gray-500 group-hover:opacity-25 transition-all duration-500" />
@@ -203,14 +203,14 @@ const DashboardBento = () => {
                     {/* Top Layer: Scanned Glowing Emerald Fingerprint (Revealing from top to bottom on hover) */}
                     <div className="absolute top-0 left-0 w-full h-0 group-hover:h-full overflow-hidden transition-[height] duration-1000 ease-in-out">
                       <div className="w-14 h-14 sm:w-16 sm:h-16">
-                        <Fingerprint className="w-full h-full text-emerald-400 " />
+                        <Fingerprint className="w-full h-full text-[#3291FF] " />
                       </div>
                     </div>
 
                     {/* Laser Scanner Line that slides across the fingerprint */}
-                    <div className="absolute left-1/2 -translate-x-1/2 top-0 group-hover:top-full w-52 h-[2px] bg-gradient-to-r from-transparent via-white to-transparent shadow-[0_0_15px_rgba(255,255,255,0.9)] group-hover:via-emerald-400  transition-all duration-1000 ease-in-out z-30 pointer-events-none">
+                    <div className="absolute left-1/2 -translate-x-1/2 top-0 group-hover:top-full w-52 h-[2px] bg-gradient-to-r from-transparent via-white to-transparent shadow-[0_0_15px_rgba(255,255,255,0.9)] group-hover:via-[#0070F3]  transition-all duration-1000 ease-in-out z-30 pointer-events-none">
                       {/* Laser light beam trail */}
-                      <div className="absolute bottom-full left-0 right-0 h-4 bg-gradient-to-t from-emerald-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      <div className="absolute bottom-full left-0 right-0 h-4 bg-gradient-to-t from-[#0070F3]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     </div>
                   </div>
                 </div>
@@ -230,7 +230,7 @@ const DashboardBento = () => {
             {/* ================= CARD 5: GLOBAL SEARCH ================= */}
             <div className="lg:col-span-1 bg-[#090a0d] p-6 sm:p-8 md:p-10 flex flex-col justify-between relative group overflow-hidden">
               {/* Ambient glow */}
-              <div className="absolute top-1/4 right-1/4 w-56 h-56 bg-amber-500/10 rounded-full blur-3xl group-hover:bg-amber-500/20 transition-all duration-700 pointer-events-none" />
+              <div className="absolute top-1/4 right-1/4 w-56 h-56 bg-[#0070F3]/10 rounded-full blur-3xl group-hover:bg-[#0070F3]/20 transition-all duration-700 pointer-events-none" />
 
               {/* Search Modal Mock */}
               <div className="w-[95%] sm:w-[90%] ml-auto mt-6 bg-[#111317] border border-white/15 rounded-2xl p-4 sm:p-5 shadow-[0_15px_50px_rgba(0,0,0,0.95)] relative z-10 transition-transform duration-500  ">
@@ -238,7 +238,7 @@ const DashboardBento = () => {
                 {/* Search Bar */}
                 <div className="flex items-center justify-between bg-white/[0.04] border border-white/10 px-3.5 py-2.5 rounded-xl mb-4 text-xs text-gray-400">
                   <div className="flex items-center gap-2.5">
-                    <Search className="w-4 h-4 text-gray-400 group-hover:text-amber-400 transition-colors" />
+                    <Search className="w-4 h-4 text-gray-400 group-hover:text-[#3291FF] transition-colors" />
                     <div className="w-24 h-2 rounded-full bg-white/20" />
                   </div>
                   <span className="text-[10px] bg-white/10 px-1.5 py-0.5 rounded font-mono text-gray-500">ESC</span>
@@ -251,8 +251,8 @@ const DashboardBento = () => {
                     <div className="h-2 rounded-full bg-white/15 w-32" />
                   </div>
                   <div className="flex items-center gap-3 px-2.5 py-2 rounded-lg bg-white/[0.06] border border-white/5 text-white">
-                    <span className="w-3.5 h-3.5 rounded-full border border-amber-400 shrink-0 bg-amber-400/20" />
-                    <div className="h-2 rounded-full bg-amber-400/60 w-44" />
+                    <span className="w-3.5 h-3.5 rounded-full border border-[#0070F3] shrink-0 bg-[#0070F3]/20" />
+                    <div className="h-2 rounded-full bg-[#0070F3]/60 w-44" />
                   </div>
                   <div className="flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-white/5 transition cursor-pointer">
                     <span className="w-3.5 h-3.5 rounded-full border border-gray-600 shrink-0" />

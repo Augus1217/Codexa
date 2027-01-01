@@ -361,7 +361,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
             .sort((a, b) => b.pushes - a.pushes);
     }, [commits]);
 
-    const colors = ['#34d399', '#60a5fa', '#fbbf24', '#f87171', '#a78bfa', '#d4d4d8', '#f472b6', '#38bdf8', '#e4e4e7', '#4ade80'];
+    const colors = ['#0070F3', '#60a5fa', '#3291FF', '#f87171', '#3291FF', '#d4d4d8', '#3291FF', '#38bdf8', '#e4e4e7', '#3291FF'];
 
     const prAnalytics = useMemo(() => {
         if (!commitAnalytics) return null;
@@ -373,7 +373,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
 
         const prStatusDistribution = [
             { name: 'Merged', value: mergedPRs, color: '#a1a1aa' },
-            { name: 'Open', value: openPRs, color: '#22c55e' },
+            { name: 'Open', value: openPRs, color: '#0070F3' },
             { name: 'Closed', value: closedPRs, color: '#ef4444' }
         ];
 
@@ -466,7 +466,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                 </div>
                                 <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                     <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Most Active Day</span>
-                                    <div className="text-xl font-bold text-emerald-400 mt-1">{commitAnalytics.mostActiveDay.date} <span className="text-xs text-theme-text-disabled font-normal">({commitAnalytics.mostActiveDay.commits})</span></div>
+                                    <div className="text-xl font-bold text-[#3291FF] mt-1">{commitAnalytics.mostActiveDay.date} <span className="text-xs text-theme-text-disabled font-normal">({commitAnalytics.mostActiveDay.commits})</span></div>
                                 </div>
                                 <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                     <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">First Commit</span>
@@ -510,7 +510,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                                 <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} dy={10} />
                                                 <YAxis axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} allowDecimals={false} />
                                                 <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
-                                                <Bar dataKey="commits" name="Commits" fill="#34d399" radius={[4, 4, 0, 0]} barSize={30} />
+                                                <Bar dataKey="commits" name="Commits" fill="#0070F3" radius={[4, 4, 0, 0]} barSize={30} />
                                             </BarChart>
                                         </ResponsiveContainer>
                                     </div>
@@ -546,7 +546,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                             <th className="py-3 px-4 font-bold">Contributor</th>
                                             <th className="py-3 px-4 font-bold">Commits</th>
                                             <th className="py-3 px-4 font-bold">% of Total</th>
-                                            <th className="py-3 px-4 font-bold"><span className="text-emerald-400">++</span> Additions</th>
+                                            <th className="py-3 px-4 font-bold"><span className="text-[#3291FF]">++</span> Additions</th>
                                             <th className="py-3 px-4 font-bold"><span className="text-red-400">--</span> Deletions</th>
                                             <th className="py-3 px-4 font-bold">Net</th>
                                             <th className="py-3 px-4 font-bold">PRs (M/C)</th>
@@ -564,9 +564,9 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                                 </td>
                                                 <td className="py-3 px-4 font-bold">{c.pushes}</td>
                                                 <td className="py-3 px-4 text-theme-text-muted">{c.percentage}%</td>
-                                                <td className="py-3 px-4 text-emerald-400 font-mono text-xs">+{c.additions}</td>
+                                                <td className="py-3 px-4 text-[#3291FF] font-mono text-xs">+{c.additions}</td>
                                                 <td className="py-3 px-4 text-red-400 font-mono text-xs">-{c.deletions}</td>
-                                                <td className={`py-3 px-4 font-mono text-xs font-bold ${c.netChanges >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                                                <td className={`py-3 px-4 font-mono text-xs font-bold ${c.netChanges >= 0 ? 'text-[#3291FF]' : 'text-red-400'}`}>
                                                     {c.netChanges > 0 ? '+' : ''}{c.netChanges}
                                                 </td>
                                                 <td className="py-3 px-4 font-mono text-xs"><span className="text-zinc-300">{c.prsMerged}</span> / {c.prsCreated}</td>
@@ -603,7 +603,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                             <XAxis dataKey="author" axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} dy={10} />
                                             <YAxis axisLine={false} tickLine={false} tick={{ fill: '#ffffff', fontSize: 11 }} />
                                             <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
-                                            <Bar dataKey="additions" name="Additions" stackId="a" fill="#34d399" radius={[0, 0, 4, 4]} barSize={30} />
+                                            <Bar dataKey="additions" name="Additions" stackId="a" fill="#0070F3" radius={[0, 0, 4, 4]} barSize={30} />
                                             <Bar dataKey="deletions" name="Deletions" stackId="a" fill="#f87171" radius={[4, 4, 0, 0]} barSize={30} />
                                         </BarChart>
                                     </ResponsiveContainer>
@@ -640,8 +640,8 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                 <div className="text-xl font-bold text-zinc-300 mt-1">{prAnalytics.mergedPRs}</div>
                             </div>
                             <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
-                                <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">Open PRs</span>
-                                <div className="text-xl font-bold text-emerald-400 mt-1">{prAnalytics.openPRs}</div>
+                                <span className="text-[10px] uppercase font-bold text-[#3291FF] tracking-wider">Open PRs</span>
+                                <div className="text-xl font-bold text-[#3291FF] mt-1">{prAnalytics.openPRs}</div>
                             </div>
                             <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                 <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Avg Time to Merge</span>
@@ -650,7 +650,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                             <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 p-3 rounded-xl">
                                 <span className="text-[10px] uppercase font-bold text-theme-text-disabled tracking-wider">Avg PR Size (+/-)</span>
                                 <div className="text-lg font-bold text-theme-text-primary mt-1 flex gap-2">
-                                    <span className="text-emerald-400">+{prAnalytics.avgAdditionsPerPR}</span>
+                                    <span className="text-[#3291FF]">+{prAnalytics.avgAdditionsPerPR}</span>
                                     <span className="text-red-400">-{prAnalytics.avgDeletionsPerPR}</span>
                                 </div>
                             </div>
@@ -807,7 +807,7 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                                             <div className="flex items-center gap-3 text-xs text-theme-text-disabled">
                                                 <span className={`px-1.5 py-0.5 rounded uppercase font-bold text-[9px] tracking-wider
                                                     ${issue.status === 'open' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20' :
-                                                        issue.status === 'in_progress' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' :
+                                                        issue.status === 'in_progress' ? 'bg-[#0070F3]/10 text-[#3291FF] border border-[#0070F3]/20' :
                                                             'bg-theme-bg-tertiary text-theme-text-muted border border-white/[0.1]'}`}
                                                 >
                                                     {issue.status.replace('_', ' ')}
@@ -823,10 +823,10 @@ export default function ProjectDashboard({ teamId, projectId, repository, setAct
                             </AnimatePresence>
                         </div>
                     ) : (
-                        <div className="flex flex-col items-center justify-center py-4 md:py-8 text-center bg-emerald-500/5 border border-emerald-500/10 rounded-xl">
-                            <CheckCircle2 className="w-6 h-6 text-emerald-400 mb-2" />
-                            <span className="text-sm font-semibold text-emerald-400">All clear</span>
-                            <span className="text-xs text-emerald-500/70 mt-1">There are no unresolved issues right now.</span>
+                        <div className="flex flex-col items-center justify-center py-4 md:py-8 text-center bg-[#0070F3]/5 border border-[#0070F3]/10 rounded-xl">
+                            <CheckCircle2 className="w-6 h-6 text-[#3291FF] mb-2" />
+                            <span className="text-sm font-semibold text-[#3291FF]">All clear</span>
+                            <span className="text-xs text-[#0070F3]/70 mt-1">There are no unresolved issues right now.</span>
                         </div>
                     )}
                 </div>

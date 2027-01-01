@@ -32,7 +32,7 @@ const TheBeginningSection = () => {
             whileHover={{ opacity: 1, scale: 1.05 }}
             className="flex items-center gap-3 font-mono text-xs sm:text-sm tracking-widest text-theme-text-muted hover:text-theme-text-primary transition-all cursor-default"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_rgba(6,182,212,0.6)]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0070F3] shadow-[0_0_6px_rgba(6,182,212,0.6)]" />
             <span>{item}</span>
           </motion.div>
         ))}

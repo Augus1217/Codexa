@@ -179,7 +179,7 @@ export default function FlashcardsPage() {
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex flex-col w-64 bg-[#0a0a0a] shrink-0 overflow-y-auto scrollbar-none">
         <div className="p-5 flex items-center gap-2">
-          <Zap size={14} className="text-amber-400 fill-amber-400" />
+          <Zap size={14} className="text-[#3291FF] fill-[#0070F3]" />
           <h2 className="text-xs font-bold text-theme-text-primary/70 uppercase tracking-widest">Available Flash</h2>
         </div>
         <nav className="flex-1 p-4 flex flex-col gap-1">
@@ -212,7 +212,7 @@ export default function FlashcardsPage() {
           >
             <div className="p-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Zap size={14} className="text-amber-400 fill-amber-400" />
+                <Zap size={14} className="text-[#3291FF] fill-[#0070F3]" />
                 <h2 className="text-xs font-bold text-theme-text-primary/70 uppercase tracking-widest">Available Flash</h2>
               </div>
               <button onClick={() => setSidebarOpen(false)} className="text-theme-text-primary/60 hover:text-theme-text-primary p-2 bg-theme-border-primary/5 rounded-full">

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { CodexaMark } from "@/components/CodexaBrand";
+import { CodexaWordmark } from "@/components/CodexaBrand";
 
 const socialLinks = [
     {
@@ -126,8 +126,12 @@ const CrediRight = () => {
                             <div className="absolute inset-0 rounded-2xl z-0 overflow-hidden pointer-events-none bg-[radial-gradient(circle_at_top_right,rgba(255, 255, 255,.18),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(255, 255, 255,.15),transparent_35%)]" />
 
                             {/* Illustration */}
-                            <div className="relative z-10 w-full flex rounded-xl bg-white/10 items-center justify-center p-8 border border-white/5 text-white">
-                                <CodexaMark className="w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44 drop-shadow-md" />
+                            <div className="relative z-10 w-full flex rounded-xl bg-white/10 items-center justify-center px-6 py-10 sm:py-12 border border-white/5 text-white">
+                                <CodexaWordmark
+                                    className="drop-shadow-md"
+                                    markClassName="h-[46px] sm:h-[60px] lg:h-[74px]"
+                                    textClassName="text-[54px] sm:text-[70px] lg:text-[86px]"
+                                />
                             </div>
 
                             {/* Content */}
@@ -154,14 +158,14 @@ const CrediRight = () => {
                                     </div>
 
                                     <div className="flex items-center gap-2.5">
-                                        <span className="text-cyan-400 text-xs">●</span>
+                                        <span className="text-[#3291FF] text-xs">●</span>
                                         <span className="text-sm text-white/80 font-medium">
                                             Where developers build & collaborate.
                                         </span>
                                     </div>
 
                                     <div className="flex items-center gap-2.5">
-                                        <span className="text-emerald-400 text-xs">●</span>
+                                        <span className="text-[#3291FF] text-xs">●</span>
                                         <span className="text-sm text-white/80 font-medium">
                                             Built by developers, for developers.
                                         </span>

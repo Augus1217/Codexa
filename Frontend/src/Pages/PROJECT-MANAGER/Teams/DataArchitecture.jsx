@@ -155,7 +155,7 @@ const ClusterHubNode = ({ data }) => {
       className={`relative px-4 py-3 rounded-2xl flex items-center justify-between gap-3 cursor-pointer select-none transition-all duration-200 ${
         active
           ? 'bg-white text-black shadow-[0_12px_36px_rgba(255,255,255,0.16)] scale-[1.03]'
-          : 'bg-[#191a20] hover:bg-[#22242c] text-white shadow-[0_10px_28px_rgba(0,0,0,0.65)]'
+          : 'bg-[#0e1015] hover:bg-[#171a23] text-white shadow-[0_10px_28px_rgba(0,0,0,0.65)]'
       }`}
     >
       <div className="flex items-center gap-2.5 min-w-0">
@@ -196,12 +196,12 @@ const EntityNode = ({ data }) => {
       style={{ width, minHeight: isFocusCenter ? 148 : LEAF_H }}
       className={`relative px-3.5 py-3 rounded-xl cursor-pointer select-none transition-all duration-200 ${
         isFocusCenter
-          ? 'bg-[#1a1b22] text-white shadow-[0_0_0_1.5px_rgba(255,255,255,0.45),0_20px_54px_rgba(0,0,0,0.8)]'
+          ? 'bg-[#0f1116] text-white shadow-[0_0_0_1.5px_rgba(255,255,255,0.45),0_20px_54px_rgba(0,0,0,0.8)]'
           : isHighlighted
-            ? 'bg-[#1f2128] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.28),0_10px_28px_rgba(0,0,0,0.65)]'
+            ? 'bg-[#14171f] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.28),0_10px_28px_rgba(0,0,0,0.65)]'
             : hasUnresolved
               ? 'bg-[#171214] hover:bg-[#1f1619] text-zinc-100 shadow-[0_0_0_1px_rgba(244,63,94,0.32),0_6px_20px_rgba(0,0,0,0.5)]'
-              : 'bg-[#111215] hover:bg-[#18191f] text-zinc-200 shadow-[0_6px_20px_rgba(0,0,0,0.5)]'
+              : 'bg-[#090a0d] hover:bg-[#111318] text-zinc-200 shadow-[0_6px_20px_rgba(0,0,0,0.5)]'
       }`}
     >
       <div className="flex items-start justify-between gap-2">
@@ -797,7 +797,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
       <div className="shrink-0 px-2 sm:px-4 pt-5 pb-4 border-b border-white/[0.06] space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#15161a] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#0b0c0f] flex items-center justify-center shrink-0">
               <Database className="w-[18px] h-[18px] text-white" strokeWidth={1.75} />
             </div>
             <div className="min-w-0">
@@ -839,7 +839,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
         {/* Toolbar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="inline-flex items-center gap-1 bg-[#15161a] p-1 rounded-xl">
+            <div className="inline-flex items-center gap-1 bg-[#0b0c0f] p-1 rounded-xl">
               <button
                 type="button"
                 onClick={() => {
@@ -865,7 +865,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
               </button>
             </div>
 
-            <div className="inline-flex items-center gap-1 bg-[#15161a] p-1 rounded-xl">
+            <div className="inline-flex items-center gap-1 bg-[#0b0c0f] p-1 rounded-xl">
               {scopeTabs.map((tab) => (
                 <button
                   key={tab.id}
@@ -895,7 +895,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
               placeholder="Search models, fields, refs..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-[#15161a] hover:bg-[#191b20] rounded-xl pl-9 pr-8 py-2 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/25 transition-all"
+              className="w-full bg-[#0b0c0f] hover:bg-[#191b20] rounded-xl pl-9 pr-8 py-2 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/25 transition-all"
             />
             {searchTerm && (
               <button
@@ -918,7 +918,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
             {/* Floating Graph Mode / Focus Navigation Pill */}
             <div className="absolute top-3 left-3 z-20 flex items-center gap-2">
               {focusedEntity ? (
-                <div className="flex items-center gap-2 bg-[#14151a]/95 backdrop-blur-xl rounded-xl px-2 py-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.65)]">
+                <div className="flex items-center gap-2 bg-[#0c0d11]/95 backdrop-blur-xl rounded-xl px-2 py-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.65)]">
                   <button
                     type="button"
                     onClick={() => {
@@ -938,7 +938,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
                   </span>
                 </div>
               ) : (
-                <div className="bg-[#14151a]/90 backdrop-blur-xl rounded-xl px-3 py-1.5 text-[11px] font-medium text-zinc-400 shadow-[0_8px_24px_rgba(0,0,0,0.5)]">
+                <div className="bg-[#0c0d11]/90 backdrop-blur-xl rounded-xl px-3 py-1.5 text-[11px] font-medium text-zinc-400 shadow-[0_8px_24px_rgba(0,0,0,0.5)]">
                   Click any model to inspect its incoming & outgoing relations
                 </div>
               )}
@@ -1011,7 +1011,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
                         ? 'bg-[#1b1d24] shadow-[0_0_0_1px_rgba(255,255,255,0.32),0_12px_32px_rgba(0,0,0,0.6)]'
                         : st.unresolvedOut > 0
                           ? 'bg-[#171214] hover:bg-[#1e1619] shadow-[0_0_0_1px_rgba(244,63,94,0.28)]'
-                          : 'bg-[#111215] hover:bg-[#18191f] shadow-[0_4px_20px_rgba(0,0,0,0.4)]'
+                          : 'bg-[#090a0d] hover:bg-[#111318] shadow-[0_4px_20px_rgba(0,0,0,0.4)]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2.5 w-full">
@@ -1096,7 +1096,7 @@ const DataArchitecture = ({ dataModels = [], databases = [] }) => {
 
         {/* Borderless Slide-Over Inspector Drawer */}
         {selectedEntity && (
-          <div className="w-full max-w-[440px] shrink-0 bg-[#111215]/95 backdrop-blur-2xl flex flex-col h-full absolute right-0 top-0 shadow-[-24px_0_64px_rgba(0,0,0,0.75)] z-30 animate-in slide-in-from-right-8 duration-200">
+          <div className="w-full max-w-[440px] shrink-0 bg-[#090a0d]/95 backdrop-blur-2xl flex flex-col h-full absolute right-0 top-0 shadow-[-24px_0_64px_rgba(0,0,0,0.75)] z-30 animate-in slide-in-from-right-8 duration-200">
             <div className="px-5 py-4 border-b border-white/[0.07] flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 min-w-0">

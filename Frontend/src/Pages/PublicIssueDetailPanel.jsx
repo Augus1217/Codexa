@@ -5,7 +5,7 @@ import ProjectMarkdownRenderer from '../components/ProjectMarkdown/ProjectMarkdo
 const getStatusColor = (status) => {
     switch (status) {
         case 'open': return 'bg-[#000000] text-theme-text-secondary border-white/[0.08]';
-        case 'in_progress': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+        case 'in_progress': return 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20';
         case 'done': return 'bg-white/[0.08] text-theme-text-primary border-white/[0.12]';
         default: return 'bg-[#000000] text-theme-text-muted border-white/[0.06]';
     }
@@ -14,7 +14,7 @@ const getStatusColor = (status) => {
 const getPriorityColor = (priority) => {
     switch (priority) {
         case 'urgent': return 'bg-red-500/10 text-red-400 border-red-500/20';
-        case 'high': return 'bg-orange-500/10 text-orange-400 border-orange-500/20';
+        case 'high': return 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20';
         case 'medium': return 'bg-white/[0.06] text-theme-text-secondary border-white/[0.08]';
         case 'low': return 'bg-[#000000] text-theme-text-muted border-white/[0.06]';
         default: return 'bg-[#000000] text-theme-text-muted border-white/[0.06]';
@@ -89,7 +89,7 @@ const PublicIssueDetailPanel = ({ issue, onBack }) => {
             </div>
 
             {/* Content */}
-            <div className="flex-1 p-4 md:p-6 bg-[#15161a] rounded-b-2xl overflow-y-auto scrollbar-none">
+            <div className="flex-1 p-4 md:p-6 bg-[#0b0c0f] rounded-b-2xl overflow-y-auto scrollbar-none">
                 <div className="max-w-none">
                     {issue.description ? (
                         <ProjectMarkdownRenderer content={issue.description} />

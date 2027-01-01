@@ -51,7 +51,7 @@ const AddFromEnvModal = ({ isOpen, onClose, onProcess }) => {
                             <div>
                                 <h3 className="text-[22px] font-medium text-[#f1f1f1]">Add from .env</h3>
                                 <p className="text-[15px] text-[#888] mt-2">
-                                    Paste your .env contents to add multiple environment variables at once. Read the <a href="#" className="text-[#a78bfa] hover:underline">docs</a> for correct syntax.
+                                    Paste your .env contents to add multiple environment variables at once. Read the <a href="#" className="text-[#3291FF] hover:underline">docs</a> for correct syntax.
                                 </p>
                             </div>
                             <button
@@ -80,7 +80,7 @@ const AddFromEnvModal = ({ isOpen, onClose, onProcess }) => {
                                     />
                                     <button 
                                         onClick={() => fileInputRef.current?.click()}
-                                        className="flex items-center gap-2 text-[#a78bfa] hover:text-[#e4e4e7] text-sm font-medium transition-colors"
+                                        className="flex items-center gap-2 text-[#3291FF] hover:text-[#e4e4e7] text-sm font-medium transition-colors"
                                     >
                                         Choose a file <Upload className="w-4 h-4" />
                                     </button>

@@ -4,6 +4,7 @@ const Project = require("../models/project");
 const TeamMember = require("../models/teamMember");
 const AssignmentEvent = require("../models/assignmentEvent");
 const EvidenceSubmission = require("../models/evidenceSubmission");
+const PresenceService = require("../Socket/Services/PresenceService");
 const { handleRouteError } = require("../utils/handleRouteError");
 
 async function getCompletionRate(req, res) {
@@ -82,7 +83,7 @@ async function getIdleMembers(req, res) {
     const { days = 7 } = req.query;
     const since = new Date(Date.now() - Number(days) * 24 * 60 * 60 * 1000);
 
-    const activeMembers = await TeamMember.find({ teamId, status: 'active' }).populate('userId', 'firstName lastName gmail photoUrl');
+    const activeMembers = await TeamMember.find({ teamId, status: 'active' }).populate('userId', 'firstName lastName gmail photoUrl lastActiveAt lastSeenAt');
 
     const recentContributors = await Issue.distinct('assignedTo', {
       teamId,
@@ -90,13 +91,33 @@ async function getIdleMembers(req, res) {
     });
     const recentContributorIds = new Set(recentContributors.map(String));
 
+    const dbUsersMap = new Map();
+    const memberIds = [];
+    activeMembers.forEach(m => {
+      if (m.userId) {
+        const uid = String(m.userId._id);
+        dbUsersMap.set(uid, m.userId);
+        memberIds.push(uid);
+      }
+    });
+    const presenceMap = PresenceService.getPresenceForUsers(memberIds, dbUsersMap);
+
     const idleRaw = activeMembers
-      .filter(m => m.userId && !recentContributorIds.has(String(m.userId._id)))
+      .filter(m => {
+        if (!m.userId) return false;
+        const uid = String(m.userId._id);
+        const pres = presenceMap[uid];
+        // Live online/idle users or recently active users on platform are NOT idle
+        if (pres?.status === 'online' || pres?.status === 'idle') return false;
+        if (pres?.lastActiveAt && new Date(pres.lastActiveAt) >= since) return false;
+        return !recentContributorIds.has(uid);
+      })
       .map(m => ({
         userId: m.userId._id,
         name: `${m.userId.firstName || ''} ${m.userId.lastName || ''}`.trim(),
         email: m.userId.gmail,
-        role: m.role
+        role: m.role,
+        presence: presenceMap[String(m.userId._id)] || null
       }));
 
     const idleMembers = await Promise.all(idleRaw.map(async (member) => {
@@ -115,7 +136,9 @@ async function getIdleMembers(req, res) {
       const dates = [
         lastEvent?.timestamp,
         lastIssue?.updatedAt,
-        lastEvidence?.createdAt
+        lastEvidence?.createdAt,
+        member.presence?.lastActiveAt,
+        member.presence?.lastSeenAt
       ].filter(Boolean);
 
       const lastActive = dates.length > 0
@@ -128,7 +151,7 @@ async function getIdleMembers(req, res) {
       };
     }));
 
-    res.json({ idleMembers, thresholdDays: Number(days) });
+    res.json({ idleMembers, thresholdDays: Number(days), liveSummary: PresenceService.summarizePresence(presenceMap) });
   } catch (err) {
     return handleRouteError(err, res);
   }

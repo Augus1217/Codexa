@@ -36,7 +36,7 @@ const DynamicBanner = ({ project }) => {
         (
             <div className="w-full h-full bg-[#fce04b] flex items-center p-8 relative overflow-hidden text-black">
                 <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-blue-500 rounded-full mix-blend-multiply opacity-50 blur-2xl" />
-                <div className="absolute -right-10 -top-10 w-48 h-48 bg-pink-500 rounded-full mix-blend-multiply opacity-40 blur-2xl" />
+                <div className="absolute -right-10 -top-10 w-48 h-48 bg-[#0070F3] rounded-full mix-blend-multiply opacity-40 blur-2xl" />
                 <div className="relative z-10 w-full flex justify-between items-center">
                     <div className="max-w-[70%]">
                         <h2 className="text-3xl md:text-4xl font-black leading-tight tracking-tight mb-2">{title}</h2>
@@ -54,10 +54,10 @@ const DynamicBanner = ({ project }) => {
         (
             <div className="w-full h-full bg-[#09090b] flex items-center p-8 relative overflow-hidden text-theme-text-primary">
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-900/40 via-[#09090b] to-[#09090b]" />
-                <div className="absolute bottom-0 left-1/4 w-96 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent blur-[2px] opacity-70" />
+                <div className="absolute bottom-0 left-1/4 w-96 h-1 bg-gradient-to-r from-transparent via-[#0070F3] to-transparent blur-[2px] opacity-70" />
                 <div className="relative z-10 w-full flex gap-6 items-center">
                     <div className="shrink-0 bg-theme-border-primary/5 p-3 rounded-2xl border border-theme-border-primary/10 shadow-[0_0_15px_rgba(34,211,238,0.15)]">
-                        <Cpu className="w-8 h-8 text-cyan-400" />
+                        <Cpu className="w-8 h-8 text-[#3291FF]" />
                     </div>
                     <div>
                         <h2 className="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60 mb-1">{title}</h2>
@@ -71,7 +71,7 @@ const DynamicBanner = ({ project }) => {
         (
             <div className="w-full h-full bg-slate-900 flex flex-col justify-center p-8 relative overflow-hidden text-theme-text-primary">
                 <div className="absolute top-1/4 -left-12 w-40 h-40 bg-white rounded-full blur-[60px] opacity-60" />
-                <div className="absolute bottom-1/4 -right-12 w-48 h-48 bg-emerald-500 rounded-full blur-[70px] opacity-40" />
+                <div className="absolute bottom-1/4 -right-12 w-48 h-48 bg-[#0070F3] rounded-full blur-[70px] opacity-40" />
                 <div className="relative z-10 glass-panel bg-theme-border-primary/5 backdrop-blur-md border border-theme-border-primary/10 rounded-2xl p-6 w-full shadow-2xl flex justify-between items-center">
                     <div className="max-w-[70%]">
                         <h2 className="text-2xl font-bold text-theme-text-primary mb-1">{title}</h2>
@@ -84,7 +84,7 @@ const DynamicBanner = ({ project }) => {
 
         // 4. Bold Typographic (White background, stark)
         (
-            <div className="w-full h-full bg-zinc-50 flex flex-col justify-between p-8 relative overflow-hidden text-zinc-900 border-b-8 border-orange-500">
+            <div className="w-full h-full bg-zinc-50 flex flex-col justify-between p-8 relative overflow-hidden text-zinc-900 border-b-8 border-[#0070F3]">
                 <div className="absolute top-0 right-8 w-px h-24 bg-zinc-200" />
                 <div className="absolute top-0 right-16 w-px h-16 bg-zinc-200" />
                 <div className="flex items-center gap-3 relative z-10">
@@ -100,14 +100,14 @@ const DynamicBanner = ({ project }) => {
 
         // 5. Code Matrix (Monospace, techy)
         (
-            <div className="w-full h-full bg-[#0D1117] flex items-center justify-center p-8 relative overflow-hidden text-green-400 font-mono">
+            <div className="w-full h-full bg-[#0D1117] flex items-center justify-center p-8 relative overflow-hidden text-[#3291FF] font-mono">
                 <div className="absolute inset-0 opacity-10 text-[8px] leading-tight break-all overflow-hidden select-none">
                     {Array(50).fill('01001000 01100101 01101100 01101100 01111001 ').join('')}
                 </div>
-                <div className="relative z-10 text-center flex flex-col items-center bg-[#0D1117]/80 p-6 rounded border border-green-500/30 w-full max-w-[90%] backdrop-blur-sm shadow-[0_0_20px_rgba(74,222,128,0.1)]">
+                <div className="relative z-10 text-center flex flex-col items-center bg-[#0D1117]/80 p-6 rounded border border-[#0070F3]/30 w-full max-w-[90%] backdrop-blur-sm shadow-[0_0_20px_rgba(74,222,128,0.1)]">
                     <Terminal className="w-8 h-8 mb-3 opacity-80" />
                     <h2 className="text-2xl font-bold mb-2">&gt; {title}_</h2>
-                    {shortDesc && <p className="text-green-400/60 text-xs max-w-sm mx-auto">{shortDesc}</p>}
+                    {shortDesc && <p className="text-[#3291FF]/60 text-xs max-w-sm mx-auto">{shortDesc}</p>}
                 </div>
             </div>
         ),
@@ -147,14 +147,14 @@ const DynamicBanner = ({ project }) => {
 
         // 8. Abstract Fluid (SVG-like shapes via border radius)
         (
-            <div className="w-full h-full bg-emerald-950 flex flex-col justify-center p-8 relative overflow-hidden text-emerald-50">
-                <div className="absolute -top-20 -right-20 w-64 h-64 bg-emerald-500 opacity-20" style={{ borderRadius: '40% 60% 70% 30% / 40% 50% 60% 50%' }} />
-                <div className="absolute -bottom-32 -left-10 w-80 h-80 bg-teal-400 opacity-10" style={{ borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' }} />
+            <div className="w-full h-full bg-[#0070F3]/15 flex flex-col justify-center p-8 relative overflow-hidden text-[#3291FF]">
+                <div className="absolute -top-20 -right-20 w-64 h-64 bg-[#0070F3] opacity-20" style={{ borderRadius: '40% 60% 70% 30% / 40% 50% 60% 50%' }} />
+                <div className="absolute -bottom-32 -left-10 w-80 h-80 bg-[#0070F3] opacity-10" style={{ borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' }} />
                 
                 <div className="relative z-10 max-w-[80%]">
-                    <Sparkles className="w-6 h-6 text-emerald-400 mb-4" />
+                    <Sparkles className="w-6 h-6 text-[#3291FF] mb-4" />
                     <h2 className="text-3xl md:text-4xl font-bold mb-3">{title}</h2>
-                    {shortDesc && <p className="text-emerald-200/80 text-sm leading-relaxed">{shortDesc}</p>}
+                    {shortDesc && <p className="text-[#3291FF]/80 text-sm leading-relaxed">{shortDesc}</p>}
                 </div>
             </div>
         ),
@@ -163,7 +163,7 @@ const DynamicBanner = ({ project }) => {
         (
             <div className="w-full h-full bg-white flex items-center justify-center p-8 relative overflow-hidden border-8 border-black">
                 <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(black 15%, transparent 16%)', backgroundSize: '10px 10px', backgroundPosition: '0 0, 5px 5px' }} />
-                <div className="relative z-10 bg-yellow-400 border-4 border-black p-6 rotate-[-2deg] shadow-[8px_8px_0px_rgba(0,0,0,1)] max-w-full">
+                <div className="relative z-10 bg-[#0070F3] border-4 border-black p-6 rotate-[-2deg] shadow-[8px_8px_0px_rgba(0,0,0,1)] max-w-full">
                     <h2 className="text-2xl md:text-3xl font-black text-black uppercase tracking-tight line-clamp-2">{title}</h2>
                     {shortDesc && <p className="text-black font-bold mt-2 text-sm border-t-2 border-black pt-2 line-clamp-1">{shortDesc}</p>}
                 </div>

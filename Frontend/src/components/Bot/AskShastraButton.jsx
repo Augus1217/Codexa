@@ -75,7 +75,7 @@ export default function AskShastraButton() {
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsOpen(true)}
-                className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-zinc-700 via-pink-600 to-zinc-700 text-theme-text-primary font-bold text-sm shadow-[0_0_30px_rgba(255, 255, 255,0.5)] border border-white/30 hover:shadow-[0_0_40px_rgba(236,72,153,0.7)] transition-all duration-300 group cursor-pointer"
+                className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-zinc-700 via-[#0060DF] to-zinc-700 text-theme-text-primary font-bold text-sm shadow-[0_0_30px_rgba(255, 255, 255,0.5)] border border-white/30 hover:shadow-[0_0_40px_rgba(236,72,153,0.7)] transition-all duration-300 group cursor-pointer"
             >
                 <div className="w-6 h-6 rounded-full overflow-hidden border border-white/40 shadow-inner bg-theme-bg-primary/40">
                     <img
@@ -85,7 +85,7 @@ export default function AskShastraButton() {
                     />
                 </div>
                 <span className="tracking-wide">Ask Shastra</span>
-                <Sparkles className="w-4 h-4 text-pink-300 animate-pulse" />
+                <Sparkles className="w-4 h-4 text-[#3291FF] animate-pulse" />
             </motion.button>
 
             {/* Slide-over Drawer Backdrop & Content */}
@@ -160,7 +160,7 @@ export default function AskShastraButton() {
                             <div className="flex-1 overflow-y-auto scrollbar-none p-3 space-y-4">
                                 {messages.length === 0 ? (
                                     <div className="flex flex-col items-center justify-center h-full text-center px-6 py-12 text-theme-text-disabled">
-                                        <div className="p-4 rounded-2xl bg-gradient-to-tr from-white/15 to-pink-500/15 border border-white/20 mb-4 shadow-[0_0_30px_rgba(255, 255, 255,0.15)]">
+                                        <div className="p-4 rounded-2xl bg-gradient-to-tr from-white/15 to-[#0070F3]/15 border border-white/20 mb-4 shadow-[0_0_30px_rgba(255, 255, 255,0.15)]">
                                             <Sparkles className="w-8 h-8 text-zinc-300 animate-bounce" />
                                         </div>
                                         <h3 className="font-bold text-base text-zinc-200">Hello! I am Shastra AI.</h3>

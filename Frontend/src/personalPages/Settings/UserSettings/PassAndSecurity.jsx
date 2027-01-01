@@ -553,7 +553,7 @@ const PasswordSecuritySettings = () => {
                                                         value={digit}
                                                         onChange={(e) => handleChange(e.target.value, index)}
                                                         onKeyDown={(e) => handleKeyDown(e, index)}
-                                                        className="w-12 h-14 sm:w-14 sm:h-16 rounded-xl border border-white/20 bg-base-100 text-center text-xl font-semibold text-theme-text-primary outline-none transition-all duration-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"
+                                                        className="w-12 h-14 sm:w-14 sm:h-16 rounded-xl border border-white/20 bg-base-100 text-center text-xl font-semibold text-theme-text-primary outline-none transition-all duration-300 focus:border-[#0070F3] focus:ring-2 focus:ring-[#0070F3]/20"
                                                     />
                                                 ))}
                                             </div>

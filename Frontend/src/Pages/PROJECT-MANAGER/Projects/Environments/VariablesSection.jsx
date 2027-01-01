@@ -364,10 +364,10 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
 
     const getStatusConfig = (status) => {
         switch(status) {
-            case 'working': return { icon: <CheckCircle2 className="w-4 h-4" />, color: 'text-emerald-600 dark:text-emerald-500', bg: 'bg-emerald-500/10 hover:bg-emerald-500/20', label: 'Working' };
+            case 'working': return { icon: <CheckCircle2 className="w-4 h-4" />, color: 'text-[#0060DF] dark:text-[#0070F3]', bg: 'bg-[#0070F3]/10 hover:bg-[#0070F3]/20', label: 'Working' };
             case 'not working': return { icon: <XCircle className="w-4 h-4" />, color: 'text-red-600 dark:text-red-500', bg: 'bg-red-500/10 hover:bg-red-500/20', label: 'Not Working' };
-            case 'needs a change': return { icon: <AlertTriangle className="w-4 h-4" />, color: 'text-amber-600 dark:text-amber-500', bg: 'bg-amber-500/10 hover:bg-amber-500/20', label: 'Needs Change' };
-            default: return { icon: <CheckCircle2 className="w-4 h-4" />, color: 'text-emerald-600 dark:text-emerald-500', bg: 'bg-emerald-500/10 hover:bg-emerald-500/20', label: 'Working' };
+            case 'needs a change': return { icon: <AlertTriangle className="w-4 h-4" />, color: 'text-[#0060DF] dark:text-[#0070F3]', bg: 'bg-[#0070F3]/10 hover:bg-[#0070F3]/20', label: 'Needs Change' };
+            default: return { icon: <CheckCircle2 className="w-4 h-4" />, color: 'text-[#0060DF] dark:text-[#0070F3]', bg: 'bg-[#0070F3]/10 hover:bg-[#0070F3]/20', label: 'Working' };
         }
     };
 
@@ -467,7 +467,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                             placeholder="Search by variable name..." 
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg pl-9 pr-4 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa]"
+                            className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded-lg pl-9 pr-4 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#3291FF]"
                         />
                     </div>
                 </div>
@@ -563,7 +563,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                                         value={currentKey}
                                                         onChange={(e) => handleExistingChange(secret._id, 'key', e.target.value.toUpperCase())}
                                                         readOnly={!hasWriteAccess}
-                                                        className={`w-full bg-theme-bg-primary border rounded px-3 py-1.5 text-sm font-mono text-theme-text-secondary focus:outline-none ${keyError ? 'border-red-500/50 focus:border-red-500' : 'border-theme-border-primary/10 focus:border-[#a78bfa]'}`}
+                                                        className={`w-full bg-theme-bg-primary border rounded px-3 py-1.5 text-sm font-mono text-theme-text-secondary focus:outline-none ${keyError ? 'border-red-500/50 focus:border-red-500' : 'border-theme-border-primary/10 focus:border-[#3291FF]'}`}
                                                     />
                                                 </div>
                                             </div>
@@ -575,7 +575,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                                 onChange={(e) => handleExistingChange(secret._id, 'value', e.target.value)}
                                                 readOnly={!hasWriteAccess}
                                                 rows={revealedValues[secret._id] ? revealedValues[secret._id].replace(/\\n/g, '\n').split('\n').length : (editing?.value ? editing.value.replace(/\\n/g, '\n').split('\n').length : 1)}
-                                                className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-muted focus:outline-none focus:border-[#a78bfa] resize-none break-all"
+                                                className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-muted focus:outline-none focus:border-[#3291FF] resize-none break-all"
                                             />
                                         </div>
                                         <div className="flex items-center justify-end gap-3 w-28 pt-1.5">
@@ -715,7 +715,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                                             value={row.key}
                                                             onChange={(e) => updateNewRow(row.id, 'key', e.target.value.toUpperCase())}
                                                             onPaste={handlePaste}
-                                                            className={`w-full bg-theme-bg-primary border rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none ${keyError ? 'border-red-500/50 focus:border-red-500' : 'border-theme-border-primary/10 focus:border-[#a78bfa]'}`}
+                                                            className={`w-full bg-theme-bg-primary border rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none ${keyError ? 'border-red-500/50 focus:border-red-500' : 'border-theme-border-primary/10 focus:border-[#3291FF]'}`}
                                                         />
                                                     </div>
                                                 </div>
@@ -728,7 +728,7 @@ const VariablesSection = ({ environment, teamId, projectId, hasWriteAccess, hasR
                                                     onChange={(e) => updateNewRow(row.id, 'value', e.target.value)}
                                                     onPaste={handlePaste}
                                                     rows={row.value ? row.value.replace(/\\n/g, '\n').split('\n').length : 1}
-                                                    className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#a78bfa] resize-none break-all"
+                                                    className="w-full bg-theme-bg-primary border border-theme-border-primary/10 rounded px-3 py-1.5 text-sm font-mono text-theme-text-primary placeholder:text-zinc-600 focus:outline-none focus:border-[#3291FF] resize-none break-all"
                                                 />
                                             </div>
                                             <div className="flex items-center justify-end gap-3 w-28 pt-1.5">

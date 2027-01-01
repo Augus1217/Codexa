@@ -175,7 +175,7 @@ const QuickCaptureModal = ({ open, onClose }) => {
         {/* Header */}
         <div className="px-4 py-3 border-b border-theme-border-subtle/60 bg-theme-bg-primary flex items-center justify-between">
           <div className="flex items-center gap-2 text-theme-text-primary">
-            <Sparkles size={14} className="text-yellow-500 animate-pulse" />
+            <Sparkles size={14} className="text-[#0070F3] animate-pulse" />
             <span className="text-sm font-semibold tracking-tight">Quick Capture Note</span>
           </div>
           <button
@@ -189,7 +189,7 @@ const QuickCaptureModal = ({ open, onClose }) => {
         {/* Form Body */}
         <div className="p-4 space-y-4">
           {successMsg ? (
-            <div className="py-8 text-center text-green-400 font-medium text-sm animate-pulse">
+            <div className="py-8 text-center text-[#3291FF] font-medium text-sm animate-pulse">
               {successMsg}
             </div>
           ) : (

@@ -17,11 +17,11 @@ import AdvancedFilter from '@/components/ui/AdvancedFilter';
 
 const pastelCards = [
     { topBg: 'bg-[#211e1d]', text: 'text-zinc-100', tagBg: 'bg-white/[0.06]', tagText: 'text-zinc-300' }, // Subtle Warm Charcoal
-    { topBg: 'bg-[#1a221f]', text: 'text-zinc-100', tagBg: 'bg-emerald-400/10', tagText: 'text-emerald-200/90' }, // Subtle Sage Charcoal
+    { topBg: 'bg-[#1a221f]', text: 'text-zinc-100', tagBg: 'bg-[#0070F3]/10', tagText: 'text-[#3291FF]/90' }, // Subtle Sage Charcoal
     { topBg: 'bg-[#1c1d22]', text: 'text-zinc-100', tagBg: 'bg-white/[0.08]', tagText: 'text-zinc-200' }, // Subtle Charcoal
     { topBg: 'bg-[#1a2026]', text: 'text-zinc-100', tagBg: 'bg-sky-400/10', tagText: 'text-sky-200/90' }, // Subtle Slate Blue
     { topBg: 'bg-[#231c20]', text: 'text-zinc-100', tagBg: 'bg-rose-400/10', tagText: 'text-rose-200/90' }, // Subtle Rose Charcoal
-    { topBg: 'bg-[#1d1f25]', text: 'text-zinc-100', tagBg: 'bg-white/[0.06]', tagText: 'text-zinc-300' }  // Neutral Graphite
+    { topBg: 'bg-[#111318]', text: 'text-zinc-100', tagBg: 'bg-white/[0.06]', tagText: 'text-zinc-300' }  // Neutral Graphite
 ];
 
 const getColorTheme = (str) => {
@@ -34,7 +34,7 @@ const getColorTheme = (str) => {
 
 const getDeadlineSlang = (deadline, status) => {
     if (!deadline) return { text: "No rush... for now 👀", color: "text-theme-text-disabled bg-zinc-500/10 border-zinc-500/20" };
-    if (status === 'done') return { text: "Done & dusted! ✅", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20" };
+    if (status === 'done') return { text: "Done & dusted! ✅", color: "text-[#3291FF] bg-[#0070F3]/10 border-[#0070F3]/20" };
 
     const now = new Date();
     now.setHours(0, 0, 0, 0);
@@ -65,7 +65,7 @@ const getDeadlineSlang = (deadline, status) => {
             "Tick tock! ⏰"
         ];
         const idx = Math.abs(target.getTime()) % slangs.length;
-        return { text: slangs[idx], color: "text-amber-500 bg-amber-500/10 border-amber-500/20 font-bold" };
+        return { text: slangs[idx], color: "text-[#0070F3] bg-[#0070F3]/10 border-[#0070F3]/20 font-bold" };
     }
 
     if (diffDays === 1) {
@@ -75,11 +75,11 @@ const getDeadlineSlang = (deadline, status) => {
             "Panic mode: active! 😱"
         ];
         const idx = Math.abs(target.getTime()) % slangs.length;
-        return { text: slangs[idx], color: "text-orange-400 bg-orange-400/10 border-orange-400/20 font-semibold" };
+        return { text: slangs[idx], color: "text-[#3291FF] bg-[#0070F3]/10 border-[#0070F3]/20 font-semibold" };
     }
 
     if (diffDays <= 3) {
-        return { text: `${diffDays} days left! Hurry! 🏃‍♂️`, color: "text-yellow-400 bg-yellow-400/10 border-yellow-400/20 font-medium" };
+        return { text: `${diffDays} days left! Hurry! 🏃‍♂️`, color: "text-[#3291FF] bg-[#0070F3]/10 border-[#0070F3]/20 font-medium" };
     }
 
     return { text: `${diffDays} days left. Cool 😎`, color: "text-theme-text-muted bg-zinc-400/10 border-zinc-400/20" };
@@ -380,10 +380,10 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
 
             {loading ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {[1, 2, 3].map(i => <div key={i} className="h-56 bg-[#15161a] rounded-[32px] animate-pulse"></div>)}
+                    {[1, 2, 3].map(i => <div key={i} className="h-56 bg-[#0b0c0f] rounded-[32px] animate-pulse"></div>)}
                 </div>
             ) : issues.length === 0 ? (
-                <div className="text-center py-12 bg-[#15161a] rounded-2xl">
+                <div className="text-center py-12 bg-[#0b0c0f] rounded-2xl">
                     <p className="text-zinc-400 font-medium">No issues found. Create one to get started.</p>
                 </div>
             ) : (
@@ -415,7 +415,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                     setSelectedIssueId(issue._id);
                                     navigate(getVanityIssueUrl({ _id: projectId, title: projectTitle, teamName: teamName }, issue), { replace: true, state: location.state });
                                 }}
-                                className="flex flex-col bg-[#15161a] hover:bg-[#1b1c21] rounded-[32px] cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1 shadow-[0_4px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.65)] p-2 group"
+                                className="flex flex-col bg-[#0b0c0f] hover:bg-[#1b1c21] rounded-[32px] cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1 shadow-[0_4px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.65)] p-2 group"
                             >
                                 {/* Inner Subtle Charcoal Top Section */}
                                 <div className={`${theme.topBg} p-6 flex-1 flex flex-col rounded-[24px]`}>
@@ -429,7 +429,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                                 className="w-10 h-10 rounded-full bg-red-500/15 flex items-center justify-center text-red-400 shrink-0 relative group/alert z-10"
                                             >
                                                 <AlertTriangle className="w-5 h-5" />
-                                                <div className="absolute right-0 top-12 w-52 bg-[#191a20] text-zinc-100 text-xs rounded-xl p-3 opacity-0 invisible group-hover/alert:opacity-100 group-hover/alert:visible transition-all z-[60] shadow-2xl pointer-events-none">
+                                                <div className="absolute right-0 top-12 w-52 bg-[#0e1015] text-zinc-100 text-xs rounded-xl p-3 opacity-0 invisible group-hover/alert:opacity-100 group-hover/alert:visible transition-all z-[60] shadow-2xl pointer-events-none">
                                                     <div className="font-bold mb-2 text-red-400 uppercase tracking-wider text-[10px]">Action Required</div>
                                                     <ul className="list-disc pl-4 space-y-1">
                                                         {alertReasons.map((reason, idx) => (
@@ -456,7 +456,7 @@ const IssueListView = ({ teamId, projectId, myRole, initialIssueId, projectTitle
                                             <h3 className={`${theme.text} text-[22px] sm:text-[24px] font-bold leading-[1.2] line-clamp-3 pr-2`}>{issue.title}</h3>
                                             {isIdleIssue && (
                                                 <span
-                                                    className="inline-block mt-2.5 bg-amber-500/15 text-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider"
+                                                    className="inline-block mt-2.5 bg-[#0070F3]/15 text-[#3291FF] text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider"
                                                     title={`Idle for ${diffDays} days`}
                                                 >
                                                     Idle {diffDays}d

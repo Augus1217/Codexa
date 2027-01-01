@@ -7,6 +7,8 @@ import { getVanityTeamUrl } from "../utils/vanityUrls";
 import axios from "axios";
 import BASE_URL from "./auth/baseURL";
 import { setTeams, addTeam, updateTeamInList, removeTeam } from "../utils/projectSlice";
+import { setPresenceBatch } from "../utils/presenceSlice";
+import { resolveUserPresence } from "../utils/presenceFormat";
 import CreateTeamModal from "./PROJECT-MANAGER/Teams/CreateTeamModal";
 import JoinTeamModal from "./PROJECT-MANAGER/Teams/JoinTeamModal";
 import TeamDetail from "./PROJECT-MANAGER/Teams/TeamDetail";
@@ -50,6 +52,7 @@ const Teams = () => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const { teams, isTeamsFetched } = useSelector((store) => store.projects || { teams: [], isTeamsFetched: false });
+    const livePresenceMap = useSelector((store) => store.presence?.byUserId || {});
     const [loading, setLoading] = useState(!isTeamsFetched);
     const [createModalOpen, setCreateModalOpen] = useState(false);
     const [initialTeamName, setInitialTeamName] = useState("");
@@ -189,6 +192,37 @@ const Teams = () => {
         });
     }, [teams]);
 
+    // Deduplicate unique users across ALL joined teams so someone in multiple teams counts ONCE
+    const uniqueTeamPresence = useMemo(() => {
+        const uniqueUsers = new Map();
+        sortedTeams.forEach((team) => {
+            (team.members || []).forEach((member) => {
+                if (!member?._id) return;
+                const uid = String(member._id);
+                if (!uniqueUsers.has(uid)) {
+                    uniqueUsers.set(uid, member);
+                }
+            });
+        });
+
+        let activeCount = 0;
+        const activeNames = [];
+        uniqueUsers.forEach((member, uid) => {
+            const resolved = resolveUserPresence(livePresenceMap[uid], member.presence);
+            if (resolved.status === "online") {
+                activeCount += 1;
+                const name = `${member.firstName || ""} ${member.lastName || ""}`.trim() || member.email || "Member";
+                activeNames.push(name);
+            }
+        });
+
+        return {
+            activeCount,
+            uniqueTotal: uniqueUsers.size,
+            activeNames,
+        };
+    }, [sortedTeams, livePresenceMap]);
+
     useEffect(() => {
         if (!activeMenuId) return;
         const handleClickOutside = (e) => {
@@ -272,6 +306,9 @@ const Teams = () => {
         try {
             const res = await axios.get(`${BASE_URL}/teams/mine`, { withCredentials: true });
             dispatch(setTeams(res.data.teams));
+            if (res.data?.uniquePresence) {
+                dispatch(setPresenceBatch(res.data.uniquePresence));
+            }
         } catch (err) {
             console.error("Failed to fetch teams", err);
         } finally {
@@ -341,7 +378,7 @@ const Teams = () => {
                                 <div
                                     key={team._id}
                                     onClick={() => navigate(getVanityTeamUrl(team))}
-                                    className="bg-[#15161a] hover:bg-[#1b1c21] rounded-[26px] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.65)] flex flex-col gap-4 group cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1"
+                                    className="bg-[#0b0c0f] hover:bg-[#1b1c21] rounded-[26px] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.65)] flex flex-col gap-4 group cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1"
                                 >
                                     {/* Top Section */}
                                     <div className="flex items-start justify-between gap-3">
@@ -368,10 +405,10 @@ const Teams = () => {
                                                     e.stopPropagation();
                                                     handlePinTeam(team._id);
                                                 }}
-                                                className="flex items-center gap-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide shrink-0 transition-colors cursor-pointer"
+                                                className="flex items-center gap-1.5 bg-[#0070F3]/15 hover:bg-[#0070F3]/25 text-[#3291FF] px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide shrink-0 transition-colors cursor-pointer"
                                                 title="Pinned Team (Click to unpin)"
                                             >
-                                                <Pin size={12} className="fill-amber-400 text-amber-400 -rotate-45" />
+                                                <Pin size={12} className="fill-[#0070F3] text-[#3291FF] -rotate-45" />
                                                 <span>PINNED</span>
                                             </button>
                                         )}
@@ -379,7 +416,7 @@ const Teams = () => {
                                     
 
                                     {/* Gray info block */}
-                                    <div className="bg-[#1d1f25] rounded-[20px] p-4 flex flex-col gap-3 mt-1 transition-colors duration-300 group-hover:bg-[#21232a]">
+                                    <div className="bg-[#111318] rounded-[20px] p-4 flex flex-col gap-3 mt-1 transition-colors duration-300 group-hover:bg-[#21232a]">
                                         <div className="flex items-center gap-2 text-zinc-300 text-[13px] font-semibold">
                                             <Users size={15} className="text-zinc-400" />
                                             <span>{team.memberCount} Team {team.memberCount === 1 ? 'Member' : 'Members'}</span>
@@ -403,7 +440,7 @@ const Teams = () => {
                                                 return (
                                                     <div 
                                                         key={member._id}
-                                                        className="w-8 h-8 rounded-full border-2 border-[#1d1f25] flex items-center justify-center overflow-hidden shrink-0 bg-[#2a2c34] shadow-sm"
+                                                        className="w-8 h-8 rounded-full border-2 border-[#111318] flex items-center justify-center overflow-hidden shrink-0 bg-[#2a2c34] shadow-sm"
                                                         title={`${member.firstName} ${member.lastName}`}
                                                     >
                                                         {hasPhoto ? (
@@ -417,7 +454,7 @@ const Teams = () => {
                                                 );
                                             })}
                                             {team.memberCount > 5 && (
-                                                <div className="w-8 h-8 rounded-full border-2 border-[#1d1f25] flex items-center justify-center shrink-0 bg-[#2a2c34] shadow-sm">
+                                                <div className="w-8 h-8 rounded-full border-2 border-[#111318] flex items-center justify-center shrink-0 bg-[#2a2c34] shadow-sm">
                                                     <span className="text-[10px] font-extrabold tracking-tight text-zinc-300">
                                                         +{team.memberCount - 5}
                                                     </span>
@@ -446,13 +483,13 @@ const Teams = () => {
                                             {activeMenuId === team._id && (
                                                 <div 
                                                     onClick={(e) => e.stopPropagation()}
-                                                    className="absolute bottom-full left-0 mb-2 w-48 bg-[#1d1f25] shadow-2xl rounded-2xl overflow-hidden z-50 py-1"
+                                                    className="absolute bottom-full left-0 mb-2 w-48 bg-[#111318] shadow-2xl rounded-2xl overflow-hidden z-50 py-1"
                                                 >
                                                     <button 
                                                         onClick={(e) => { e.stopPropagation(); handlePinTeam(team._id); setActiveMenuId(null); }}
                                                         className="w-full text-left px-4 py-3 text-[13px] font-semibold text-zinc-200 hover:bg-white/[0.06] flex items-center gap-3 transition-colors cursor-pointer"
                                                     >
-                                                        <Pin size={16} className={team.isPinned ? "fill-amber-400 text-amber-400 -rotate-45" : "text-zinc-400 -rotate-45"} /> {team.isPinned ? 'Unpin Team' : 'Pin Team'}
+                                                        <Pin size={16} className={team.isPinned ? "fill-[#0070F3] text-[#3291FF] -rotate-45" : "text-zinc-400 -rotate-45"} /> {team.isPinned ? 'Unpin Team' : 'Pin Team'}
                                                     </button>
                                                     <button 
                                                         onClick={(e) => { 
@@ -491,6 +528,32 @@ const Teams = () => {
                     </div>
                 )}
             </div>
+
+            {!loading && (
+                <div
+                    title={
+                        uniqueTeamPresence.activeNames.length > 0
+                            ? `Unique active (${uniqueTeamPresence.activeCount} of ${uniqueTeamPresence.uniqueTotal} unique members): ${uniqueTeamPresence.activeNames.join(", ")}`
+                            : `${uniqueTeamPresence.uniqueTotal} unique members across ${sortedTeams.length} teams`
+                    }
+                    aria-label={`${uniqueTeamPresence.activeCount} unique active members across ${sortedTeams.length} joined teams`}
+                    className="fixed bottom-4 right-0 z-30 inline-flex items-center gap-2 rounded-l-full rounded-r-none bg-[#0b0c0f] border border-r-0 border-[#0070F3]/30 pl-3 pr-3.5 py-1.5 text-[11px] font-mono font-semibold text-[#3291FF] tabular-nums shadow-[-6px_4px_24px_rgba(0,0,0,0.65)] select-none"
+                >
+                    <span
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                            uniqueTeamPresence.activeCount > 0 ? "bg-[#0070F3] animate-pulse" : "bg-zinc-600"
+                        }`}
+                        aria-hidden="true"
+                    />
+                    <span>
+                        {uniqueTeamPresence.activeCount} active
+                    </span>
+                    <span className="text-zinc-600 font-normal" aria-hidden="true">·</span>
+                    <span className="text-[#3291FF]">
+                        {sortedTeams.length} {sortedTeams.length === 1 ? 'Team' : 'Teams'} joined
+                    </span>
+                </div>
+            )}
 
             {typeof document !== "undefined" && createPortal(
                 <AnimatePresence>
@@ -547,7 +610,7 @@ const Teams = () => {
                                             setActionModalOpen(false);
                                             setCreateModalOpen(true);
                                         }}
-                                        className="group relative aspect-square sm:aspect-[4/5] w-full min-w-0 rounded-[22px] bg-[#1d1f25] hover:bg-[#252830] active:scale-[0.98] p-3 min-[400px]:p-4 sm:p-6 flex flex-col items-center sm:items-start justify-center sm:justify-between text-center sm:text-left transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_28px_rgba(0,0,0,0.35)] cursor-pointer overflow-hidden"
+                                        className="group relative aspect-square sm:aspect-[4/5] w-full min-w-0 rounded-[22px] bg-[#111318] hover:bg-[#252830] active:scale-[0.98] p-3 min-[400px]:p-4 sm:p-6 flex flex-col items-center sm:items-start justify-center sm:justify-between text-center sm:text-left transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_28px_rgba(0,0,0,0.35)] cursor-pointer overflow-hidden"
                                     >
                                         <div className="w-full flex items-center justify-center sm:justify-between mb-2.5 sm:mb-0">
                                             <div className="w-10 h-10 min-[400px]:w-11 min-[400px]:h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/[0.08] group-hover:bg-white text-white group-hover:text-black flex items-center justify-center transition-colors duration-200 shrink-0">
@@ -576,7 +639,7 @@ const Teams = () => {
                                             setActionModalOpen(false);
                                             setJoinModalOpen(true);
                                         }}
-                                        className="group relative aspect-square sm:aspect-[4/5] w-full min-w-0 rounded-[22px] bg-[#1d1f25] hover:bg-[#252830] active:scale-[0.98] p-3 min-[400px]:p-4 sm:p-6 flex flex-col items-center sm:items-start justify-center sm:justify-between text-center sm:text-left transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_28px_rgba(0,0,0,0.35)] cursor-pointer overflow-hidden"
+                                        className="group relative aspect-square sm:aspect-[4/5] w-full min-w-0 rounded-[22px] bg-[#111318] hover:bg-[#252830] active:scale-[0.98] p-3 min-[400px]:p-4 sm:p-6 flex flex-col items-center sm:items-start justify-center sm:justify-between text-center sm:text-left transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_28px_rgba(0,0,0,0.35)] cursor-pointer overflow-hidden"
                                     >
                                         <div className="w-full flex items-center justify-center sm:justify-between mb-2.5 sm:mb-0">
                                             <div className="w-10 h-10 min-[400px]:w-11 min-[400px]:h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/[0.08] group-hover:bg-white text-white group-hover:text-black flex items-center justify-center transition-colors duration-200 shrink-0">

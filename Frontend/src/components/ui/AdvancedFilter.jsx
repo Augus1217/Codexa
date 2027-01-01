@@ -70,7 +70,7 @@ const AdvancedFilter = ({ config = [], value = {}, onChange, title = 'Filters', 
                 onClick={() => setIsOpen(prev => !prev)}
                 aria-haspopup="menu"
                 aria-expanded={isOpen}
-                className="h-11 px-4 rounded-2xl bg-[#15161a] hover:bg-[#1c1e24] text-sm font-semibold text-zinc-200 hover:text-white inline-flex items-center justify-between gap-2.5 transition-colors cursor-pointer max-w-[260px] sm:max-w-[300px]"
+                className="h-11 px-4 rounded-2xl bg-[#0b0c0f] hover:bg-[#12141a] text-sm font-semibold text-zinc-200 hover:text-white inline-flex items-center justify-between gap-2.5 transition-colors cursor-pointer max-w-[260px] sm:max-w-[300px]"
             >
                 <span className="inline-flex items-center gap-2 min-w-0">
                     <SlidersHorizontal size={15} className="shrink-0 text-zinc-400" />
@@ -98,7 +98,7 @@ const AdvancedFilter = ({ config = [], value = {}, onChange, title = 'Filters', 
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -6, scale: 0.98 }}
                         transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                        className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} top-full mt-2 z-50 ${panelWidthClass} rounded-2xl bg-[#15161a] shadow-[0_20px_56px_rgba(0,0,0,0.78)] p-2.5 overflow-hidden`}
+                        className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} top-full mt-2 z-50 ${panelWidthClass} rounded-2xl bg-[#0b0c0f] shadow-[0_20px_56px_rgba(0,0,0,0.78)] p-2.5 overflow-hidden`}
                     >
                         {/* Header */}
                         <div className="flex items-center justify-between px-2 py-1.5 mb-1.5">

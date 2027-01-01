@@ -2,6 +2,8 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import BASE_URL from "../Pages/auth/baseURL";
 import { addConnectionUser, removeConnectionUser } from "../utils/connectionSlice";
+import { setPresenceBatch } from "../utils/presenceSlice";
+import { computeDisplayPresence, resolveUserPresence } from "../utils/presenceFormat";
 import { useDispatch, useSelector } from "react-redux";
 
 import { Users } from "lucide-react";
@@ -13,6 +15,8 @@ import { WritingBenchContent, ExpandableMistBlock } from "../components/WritingB
 const Connections = () => {
     const Navigate = useNavigate()
     const connectionsARR = useSelector(state => state.connections?.users || []);
+    const livePresenceMap = useSelector(state => state.presence?.byUserId || {});
+    const [nowTs, setNowTs] = useState(() => Date.now());
 
     const navigate = useNavigate();
 
@@ -30,7 +34,13 @@ const Connections = () => {
                 `${BASE_URL}/user/connections`,
                 { withCredentials: true }
             );
-            dispatch(addConnectionUser(response.data.data));
+            const list = response.data.data || [];
+            dispatch(addConnectionUser(list));
+            const batch = {};
+            list.forEach((u) => {
+                if (u._id && u.presence) batch[String(u._id)] = u.presence;
+            });
+            if (Object.keys(batch).length > 0) dispatch(setPresenceBatch(batch));
 
 
         } catch (err) {
@@ -68,6 +78,11 @@ const Connections = () => {
     useEffect(() => {
         connectionUser();
     }, [dispatch]);
+
+    useEffect(() => {
+        const timer = window.setInterval(() => setNowTs(Date.now()), 30000);
+        return () => window.clearInterval(timer);
+    }, []);
     return (
         <div className="w-full min-h-screen bg-base-100 p-4 md:p-8">
             <div className="w-full/2 mx-auto">
@@ -172,7 +187,14 @@ text-blue-500
                     ) :
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                            {connectionsARR.map((item, index) => (
+                            {connectionsARR.map((item, index) => {
+                                const mergedPresence = resolveUserPresence(
+                                    livePresenceMap[String(item._id)],
+                                    item.presence,
+                                    item.lastActiveAt
+                                );
+                                const presenceUI = computeDisplayPresence(mergedPresence, nowTs);
+                                return (
                                 <div
                                     key={item.connectionId}
                                     className=" relative group bg-[#212121]   rounded-3xl border border-base-300 border-[3px] transition-all duration-500 hover:-translate-y-1 overflow-hidden before:absolute before:inset-0 before:rounded-3xl before:bg-gradient-to-br before:from-blue-500/[0.05] before:to-zinc-700/[0.05] before:opacity-0 group-hover:before:opacity-100 before:transition-opacity">
@@ -198,6 +220,10 @@ text-blue-500
                                                     </div>
 
                                                 </div>
+                                                <span
+                                                    className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-[#212121] ${presenceUI.dotClass} ${presenceUI.isLive ? "animate-pulse" : ""}`}
+                                                    title={presenceUI.label}
+                                                />
 
 
 
@@ -230,7 +256,7 @@ text-blue-500
                                                             {item.firstName} {item.middleName} {item.lastName}
                                                         </h1>
                                                         {item.isVerified && (
-                                                            <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24"><path fill="#44f53d" fillRule="evenodd" d="M13.11 13.5a1.71 1.71 0 0 0-2.22 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973a1.71 1.71 0 0 0 0 2.219a1.7 1.7 0 0 1 .403.973a1.71 1.71 0 0 0 1.57 1.57c.358.028.699.169.973.402a1.71 1.71 0 0 0 2.218 0a1.7 1.7 0 0 1 .973-.403a1.71 1.71 0 0 0 1.57-1.569c.028-.358.169-.7.402-.973a1.71 1.71 0 0 0 0-2.219a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403m.902 3.603a.75.75 0 1 0-1.024-1.097l-1.63 1.523l-.346-.323a.75.75 0 0 0-1.024 1.097l.857.8a.75.75 0 0 0 1.024 0z" clipRule="evenodd" /><path fill="#44f53d" d="M2 12V8c0-2.828 0-4.243.879-5.121C3.757 2 5.172 2 8 2h8c2.828 0 4.243 0 5.121.879C22 3.757 22 5.172 22 8v4c0 2.828 0 4.243-.879 5.121c-.835.836-2.156.877-4.717.879a1.71 1.71 0 0 0-.35-1.555a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403a1.71 1.71 0 0 0-2.219 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973A1.71 1.71 0 0 0 7.595 18c-2.56-.002-3.88-.043-4.716-.879C2 16.243 2 14.828 2 12" opacity="0.3" /><path fill="#44f53d" d="M8.25 6A.75.75 0 0 1 9 5.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 6M7 8.75a.75.75 0 0 0 0 1.5h10a.75.75 0 0 0 0-1.5z" /></svg>
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24"><path fill="#0070F3" fillRule="evenodd" d="M13.11 13.5a1.71 1.71 0 0 0-2.22 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973a1.71 1.71 0 0 0 0 2.219a1.7 1.7 0 0 1 .403.973a1.71 1.71 0 0 0 1.57 1.57c.358.028.699.169.973.402a1.71 1.71 0 0 0 2.218 0a1.7 1.7 0 0 1 .973-.403a1.71 1.71 0 0 0 1.57-1.569c.028-.358.169-.7.402-.973a1.71 1.71 0 0 0 0-2.219a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403m.902 3.603a.75.75 0 1 0-1.024-1.097l-1.63 1.523l-.346-.323a.75.75 0 0 0-1.024 1.097l.857.8a.75.75 0 0 0 1.024 0z" clipRule="evenodd" /><path fill="#0070F3" d="M2 12V8c0-2.828 0-4.243.879-5.121C3.757 2 5.172 2 8 2h8c2.828 0 4.243 0 5.121.879C22 3.757 22 5.172 22 8v4c0 2.828 0 4.243-.879 5.121c-.835.836-2.156.877-4.717.879a1.71 1.71 0 0 0-.35-1.555a1.7 1.7 0 0 1-.403-.973a1.71 1.71 0 0 0-1.569-1.569a1.7 1.7 0 0 1-.973-.403a1.71 1.71 0 0 0-2.219 0a1.7 1.7 0 0 1-.973.403a1.71 1.71 0 0 0-1.569 1.569c-.028.359-.17.7-.403.973A1.71 1.71 0 0 0 7.595 18c-2.56-.002-3.88-.043-4.716-.879C2 16.243 2 14.828 2 12" opacity="0.3" /><path fill="#0070F3" d="M8.25 6A.75.75 0 0 1 9 5.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 6M7 8.75a.75.75 0 0 0 0 1.5h10a.75.75 0 0 0 0-1.5z" /></svg>
                                                         )}
                                                     </div>
                                                     <div className="flex items-center gap-2 mt-1">
@@ -241,17 +267,21 @@ text-blue-500
                                                 </div>
 
                                                 {/* Connection status */}
+                                                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider shrink-0 self-start md:self-center ${presenceUI.badgeBgClass}`}>
+                                                    <span className={`w-1.5 h-1.5 rounded-full ${presenceUI.dotClass} ${presenceUI.isLive ? "animate-pulse" : ""}`} />
+                                                    {presenceUI.label}
+                                                </span>
 
                                             </div>
 
                                             {/* About section */}
-                                            <div className="rounded-xl p-4 flex bg-[#15161a]">
+                                            <div className="rounded-xl p-4 flex bg-[#0b0c0f]">
                                                 <div className="w-1 mr-3 bg-[#e4e4e7] rounded-full shrink-0"></div>
                                                 <div className="min-w-0 flex-1">
                                                     <div className="flex items-center gap-2 mb-1.5">
                                                         <h3 className="text-sm font-semibold text-theme-text-primary">About</h3>
                                                     </div>
-                                                    <ExpandableMistBlock collapsedHeight={120} mistColor="#15161a">
+                                                    <ExpandableMistBlock collapsedHeight={120} mistColor="#0b0c0f">
                                                         <WritingBenchContent
                                                             value={item.about}
                                                             fallbackMode="markdown"
@@ -307,7 +337,8 @@ text-blue-500
 
 
                                 </div>
-                            ))}
+                                );
+                            })}
                         </div>
 
                 }

@@ -5,10 +5,10 @@ export default function AlertBlock({ type = "info", title, children }) {
     const config = {
         warning: {
             icon: AlertTriangle,
-            borderColor: "border-amber-500/35",
-            bgColor: "bg-amber-500/[0.08]",
-            textColor: "text-amber-200",
-            iconColor: "text-amber-400",
+            borderColor: "border-[#0070F3]/35",
+            bgColor: "bg-[#0070F3]/[0.08]",
+            textColor: "text-[#3291FF]",
+            iconColor: "text-[#3291FF]",
             defaultTitle: "Important / Security Consideration",
         },
         tip: {
@@ -21,10 +21,10 @@ export default function AlertBlock({ type = "info", title, children }) {
         },
         success: {
             icon: CheckCircle2,
-            borderColor: "border-emerald-500/35",
-            bgColor: "bg-emerald-500/[0.08]",
-            textColor: "text-emerald-200",
-            iconColor: "text-emerald-400",
+            borderColor: "border-[#0070F3]/35",
+            bgColor: "bg-[#0070F3]/[0.08]",
+            textColor: "text-[#3291FF]",
+            iconColor: "text-[#3291FF]",
             defaultTitle: "Recommended Best Practice",
         },
         error: {

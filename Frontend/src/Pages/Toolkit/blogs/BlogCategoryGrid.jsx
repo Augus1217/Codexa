@@ -45,7 +45,7 @@ export default function BlogCategoryGrid({
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/[0.02] rounded-full blur-3xl pointer-events-none transition-all duration-700" />
 
         <div className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-widest text-theme-text-primary/90 mb-5 shadow-inner relative z-10">
-          <Sparkles size={13} className="text-amber-300" />
+          <Sparkles size={13} className="text-[#3291FF]" />
           <span>Toolkit Content Hub & Strategy Studio</span>
         </div>
 

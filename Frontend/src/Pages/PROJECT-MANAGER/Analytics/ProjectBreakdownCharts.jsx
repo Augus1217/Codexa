@@ -6,8 +6,8 @@ import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from 'recharts';
 const STATUS_COLORS = {
     planning: '#71717A', // zinc-500
     active: '#ffffff',    // primary accent
-    on_hold: '#F59E0B',   // amber
-    completed: '#10B981', // emerald
+    on_hold: '#0070F3',   // amber
+    completed: '#0070F3', // emerald
     default: '#e4e4e7'
 };
 

@@ -57,13 +57,13 @@ export function findWritingCommandAtSelection(selection) {
     return match ? { from: to - match.length, to, query: match.query } : null;
 }
 
-const WRITING_BENCH_SLASH_HINT = "Type / for blocks...";
+export const WRITING_BENCH_SLASH_HINT = "Type '/' for headings, lists, tables & code";
 
 export function formatWritingBenchPlaceholder(placeholder) {
     const trimmed = String(placeholder ?? "").trim();
     if (!trimmed) return WRITING_BENCH_SLASH_HINT;
-    if (/(?:^|\s)\/(?:\s|$)/.test(trimmed)) return trimmed;
-    return `${trimmed} · Type / for blocks`;
+    if (/(?:^|\s)\/(?:\s|$)|'\/'/.test(trimmed)) return trimmed;
+    return `${trimmed} · Type '/' for commands`;
 }
 
 export function writingCommandsFor(query) {

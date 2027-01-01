@@ -131,7 +131,7 @@ const CodebaseView = ({ architecture, repository }) => {
                           {mod.name}
                         </span>
                         <span className={`text-[10px] px-2 py-0.5 rounded uppercase font-bold border ${
-                          mod.type === 'backend' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
+                          mod.type === 'backend' ? 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20' :
                           mod.type === 'frontend' ? 'bg-blue-500/10 text-blue-400 border-blue-500/20' :
                           'bg-white/10 text-zinc-300 border-white/20'
                         }`}>
@@ -194,7 +194,7 @@ const CodebaseView = ({ architecture, repository }) => {
                   <div className="mb-8">
                     <div className="flex items-center gap-3 mb-3">
                       <span className={`text-xs px-2.5 py-1 uppercase font-bold rounded-lg border ${
-                        selectedModule.type === 'backend' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
+                        selectedModule.type === 'backend' ? 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20' :
                         selectedModule.type === 'frontend' ? 'bg-blue-500/10 text-blue-400 border-blue-500/20' :
                         'bg-white/10 text-zinc-300 border-white/20'
                       }`}>
@@ -219,7 +219,7 @@ const CodebaseView = ({ architecture, repository }) => {
                       </div>
 
                       <div className="bg-theme-bg-secondary border border-white/[0.05] rounded-xl p-4 flex-1 flex items-center gap-3">
-                        <div className="bg-theme-bg-primary p-2 rounded-lg"><Database className="w-5 h-5 text-emerald-400" /></div>
+                        <div className="bg-theme-bg-primary p-2 rounded-lg"><Database className="w-5 h-5 text-[#3291FF]" /></div>
                         <div>
                           <div className="text-xl font-black text-theme-text-primary">{moduleData.models.length}</div>
                           <div className="text-[10px] text-theme-text-muted uppercase font-bold">Data Models</div>
@@ -238,7 +238,7 @@ const CodebaseView = ({ architecture, repository }) => {
                       <div className="flex flex-wrap gap-2">
                         {moduleData.models.map((model, idx) => (
                           <div key={idx} className="flex items-center gap-2 bg-theme-bg-secondary border border-white/[0.05] rounded-lg px-3 py-2">
-                            <Table className="w-4 h-4 text-emerald-400" />
+                            <Table className="w-4 h-4 text-[#3291FF]" />
                             <span className="text-sm font-bold text-theme-text-primary">{model.name}</span>
                           </div>
                         ))}

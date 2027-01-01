@@ -16,8 +16,8 @@ export default function RoadmapLegend() {
                 </div>
                 
                 <div className="flex items-center gap-2">
-                    <div className="w-5 h-5 bg-green-50 border border-green-200 rounded-full flex items-center justify-center">
-                        <svg className="w-3 h-3 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <div className="w-5 h-5 bg-[#0070F3]/10 border border-[#3291FF] rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-[#0060DF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
                     </div>
@@ -25,8 +25,8 @@ export default function RoadmapLegend() {
                 </div>
                 
                 <div className="flex items-center gap-2">
-                    <div className="w-5 h-5 bg-emerald-100 border border-emerald-300 rounded flex items-center justify-center">
-                        <svg className="w-3 h-3 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <div className="w-5 h-5 bg-[#0070F3]/10 border border-[#3291FF] rounded flex items-center justify-center">
+                        <svg className="w-3 h-3 text-[#0060DF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
                     </div>
@@ -34,7 +34,7 @@ export default function RoadmapLegend() {
                 </div>
                 
                 <div className="flex items-center gap-2">
-                    <div className="w-5 h-5 bg-amber-50 border border-amber-300 rounded flex items-center justify-center animate-pulse-subtle"></div>
+                    <div className="w-5 h-5 bg-[#0070F3]/10 border border-[#3291FF] rounded flex items-center justify-center animate-pulse-subtle"></div>
                     <span className="text-xs text-gray-700 font-medium">In Progress</span>
                 </div>
 

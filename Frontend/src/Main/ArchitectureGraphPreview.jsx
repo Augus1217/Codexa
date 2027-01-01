@@ -543,8 +543,8 @@ const ArchitectureGraphPreview = () => {
                   isActive
                     ? "bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.22),0_12px_36px_rgba(255,255,255,0.14)] scale-[1.03]"
                     : isNear
-                    ? "bg-[#191a20] text-zinc-100 border border-white/[0.12] shadow-[0_10px_28px_rgba(0,0,0,0.65)] opacity-80"
-                    : "bg-[#14151a] text-zinc-300 border border-white/[0.07] shadow-[0_10px_28px_rgba(0,0,0,0.6)] opacity-45"
+                    ? "bg-[#0e1015] text-zinc-100 border border-white/[0.12] shadow-[0_10px_28px_rgba(0,0,0,0.65)] opacity-80"
+                    : "bg-[#0c0d11] text-zinc-300 border border-white/[0.07] shadow-[0_10px_28px_rgba(0,0,0,0.6)] opacity-45"
                 }`}
               >
                 <span className="flex items-center gap-2 min-w-0">
@@ -585,7 +585,7 @@ const ArchitectureGraphPreview = () => {
                       isActive
                         ? "bg-[#171920] text-white border border-white/30 shadow-[0_0_24px_rgba(255,255,255,0.06),0_10px_26px_rgba(0,0,0,0.68)] opacity-100"
                         : isNear
-                        ? "bg-[#111215] text-zinc-200 border border-white/[0.08] shadow-[0_6px_18px_rgba(0,0,0,0.45)] opacity-65"
+                        ? "bg-[#090a0d] text-zinc-200 border border-white/[0.08] shadow-[0_6px_18px_rgba(0,0,0,0.45)] opacity-65"
                         : "bg-[#0d0e12] text-zinc-400 border border-white/[0.05] shadow-[0_6px_18px_rgba(0,0,0,0.4)] opacity-35"
                     }`}
                   >

@@ -362,30 +362,30 @@ const GoalDetail = () => {
     }
 
     const statusColors = {
-        "Completed": "bg-green-500/20 text-green-400",
+        "Completed": "bg-[#0070F3]/20 text-[#3291FF]",
         "In Progress": "bg-blue-500/20 text-blue-400",
-        "On Track": "bg-teal-500/20 text-teal-400",
+        "On Track": "bg-[#0070F3]/20 text-[#3291FF]",
         "At Risk": "bg-red-500/20 text-red-400",
         "Not Started": "bg-gray-500/20 text-theme-text-secondary",
-        "On Hold": "bg-yellow-500/20 text-yellow-400"
+        "On Hold": "bg-[#0070F3]/20 text-[#3291FF]"
     };
 
     const statusIndicators = {
-        "Completed": "bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.8)]",
+        "Completed": "bg-[#0070F3] shadow-[0_0_8px_rgba(74,222,128,0.8)]",
         "In Progress": "bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)]",
-        "On Track": "bg-teal-400 shadow-[0_0_8px_rgba(45,212,191,0.8)]",
+        "On Track": "bg-[#0070F3] shadow-[0_0_8px_rgba(45,212,191,0.8)]",
         "At Risk": "bg-red-400 shadow-[0_0_8px_rgba(248,113,113,0.8)]",
         "Not Started": "bg-gray-400 shadow-[0_0_6px_rgba(156,163,175,0.5)]",
-        "On Hold": "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]"
+        "On Hold": "bg-[#0070F3] shadow-[0_0_8px_rgba(251,191,36,0.8)]"
     };
 
     const statusButtonStyles = {
-        "Completed": "bg-green-500/15 text-green-300 border border-green-500/40 shadow-[0_0_15px_rgba(34,197,94,0.15)] font-bold",
+        "Completed": "bg-[#0070F3]/15 text-[#3291FF] border border-[#0070F3]/40 shadow-[0_0_15px_rgba(34,197,94,0.15)] font-bold",
         "In Progress": "bg-blue-500/15 text-blue-300 border border-blue-500/40 shadow-[0_0_15px_rgba(59,130,246,0.15)] font-bold",
-        "On Track": "bg-teal-500/15 text-teal-300 border border-teal-500/40 shadow-[0_0_15px_rgba(20,184,166,0.15)] font-bold",
+        "On Track": "bg-[#0070F3]/15 text-[#3291FF] border border-[#0070F3]/40 shadow-[0_0_15px_rgba(20,184,166,0.15)] font-bold",
         "At Risk": "bg-red-500/15 text-red-300 border border-red-500/40 shadow-[0_0_15px_rgba(239,68,68,0.15)] font-bold",
         "Not Started": "bg-gray-500/15 text-gray-200 border border-gray-500/40 shadow-[0_0_15px_rgba(156,163,175,0.1)] font-bold",
-        "On Hold": "bg-amber-500/15 text-amber-300 border border-amber-500/40 shadow-[0_0_15px_rgba(245,158,11,0.15)] font-bold"
+        "On Hold": "bg-[#0070F3]/15 text-[#3291FF] border border-[#0070F3]/40 shadow-[0_0_15px_rgba(245,158,11,0.15)] font-bold"
     };
 
     return (
@@ -573,8 +573,8 @@ const GoalDetail = () => {
                                 )}
                             </div>
                             <h1 className="text-4xl font-bold tracking-tight mb-2">{goal.name}</h1>
-                            <div className="max-w-3xl rounded-2xl bg-[#15161a] px-5 py-4 mt-3">
-                                <ExpandableMistBlock collapsedHeight={180} mistColor="#15161a">
+                            <div className="max-w-3xl rounded-2xl bg-[#0b0c0f] px-5 py-4 mt-3">
+                                <ExpandableMistBlock collapsedHeight={180} mistColor="#0b0c0f">
                                     <WritingBenchContent
                                         value={goal.description}
                                         fallbackMode="markdown"
@@ -1362,8 +1362,8 @@ const GoalDetail = () => {
             {/* Custom Notice / Error Modal */}
             {noticeModal.show && (
                 <div className="fixed inset-0 z-[80] flex items-center justify-center bg-theme-bg-primary/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-                    <div className="bg-theme-bg-primary border border-amber-500/30 rounded-2xl w-full max-w-md p-4 md:p-6 overflow-hidden shadow-2xl text-center flex flex-col items-center">
-                        <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-4">
+                    <div className="bg-theme-bg-primary border border-[#0070F3]/30 rounded-2xl w-full max-w-md p-4 md:p-6 overflow-hidden shadow-2xl text-center flex flex-col items-center">
+                        <div className="w-12 h-12 rounded-full bg-[#0070F3]/10 border border-[#0070F3]/20 flex items-center justify-center text-[#3291FF] mb-4">
                             <AlertTriangle className="w-6 h-6" />
                         </div>
                         <h3 className="text-lg font-bold text-theme-text-primary mb-2">{noticeModal.title || 'Notice'}</h3>
@@ -1373,7 +1373,7 @@ const GoalDetail = () => {
                         <button
                             type="button"
                             onClick={() => setNoticeModal({ show: false, title: 'Notice', message: '' })}
-                            className="w-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold py-2.5 px-4 rounded-xl transition-all"
+                            className="w-full bg-[#0070F3]/20 hover:bg-[#0070F3]/30 text-[#3291FF] font-bold py-2.5 px-4 rounded-xl transition-all"
                         >
                             Understood
                         </button>

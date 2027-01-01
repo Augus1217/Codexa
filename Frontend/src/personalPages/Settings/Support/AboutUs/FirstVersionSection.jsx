@@ -12,7 +12,7 @@ const FirstVersionSection = () => {
       </div>
 
       {/* Atmospheric Focus Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#0070F3]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="text-xs font-mono text-theme-text-disabled uppercase tracking-[0.3em] mb-8">
         THE CRITICAL TURNING POINT
@@ -40,7 +40,7 @@ const FirstVersionSection = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 1.05 }}
-              className="text-6xl sm:text-8xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-cyan-300 tracking-tighter"
+              className="text-6xl sm:text-8xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#3291FF] to-[#3291FF] tracking-tighter"
             >
               ACTUALLY DONE.
             </motion.h2>

@@ -34,7 +34,7 @@ const getColorTheme = (str) => {
 
 // Components
 const MetricCard = ({ title, value, icon: Icon, colorClass }) => (
-    <div className="bg-[#15161a] hover:bg-[#191b21] rounded-2xl p-5 shadow-[0_4px_24px_rgba(0,0,0,0.45)] transition-colors">
+    <div className="bg-[#0b0c0f] hover:bg-[#101217] rounded-2xl p-5 shadow-[0_4px_24px_rgba(0,0,0,0.45)] transition-colors">
         <div className="flex justify-between items-start mb-2">
             <p className="text-theme-text-muted text-sm font-medium">{title}</p>
             <div className={`p-2 rounded-lg bg-theme-border-primary/5 ${colorClass}`}>
@@ -140,7 +140,7 @@ const ProjectCard = ({ project, navigate }) => {
 };
 
 const DeveloperCard = ({ dev, onConnect, pendingAction, isSent, isRemoving }) => (
-    <div className={`bg-[#15161a] hover:bg-[#191b21] rounded-2xl p-6 shadow-[0_4px_24px_rgba(0,0,0,0.45)] transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden group ${
+    <div className={`bg-[#0b0c0f] hover:bg-[#101217] rounded-2xl p-6 shadow-[0_4px_24px_rgba(0,0,0,0.45)] transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden group ${
         isRemoving ? 'opacity-0 scale-90 translate-y-4 pointer-events-none' : ''
     }`}>
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -202,9 +202,9 @@ const DeveloperCard = ({ dev, onConnect, pendingAction, isSent, isRemoving }) =>
 const LeaderboardRow = ({ dev, index }) => (
     <div className="flex items-center gap-4 p-4 hover:bg-theme-bg-tertiary border-b border-theme-border-primary/10 transition-colors group">
         <div className="w-8 text-center">
-            {index === 0 ? <Medal size={24} className="text-yellow-500 mx-auto" /> : 
+            {index === 0 ? <Medal size={24} className="text-[#0070F3] mx-auto" /> : 
              index === 1 ? <Medal size={24} className="text-theme-text-secondary mx-auto" /> : 
-             index === 2 ? <Medal size={24} className="text-amber-600 mx-auto" /> : 
+             index === 2 ? <Medal size={24} className="text-[#0060DF] mx-auto" /> : 
              <span className="text-theme-text-disabled font-bold text-lg">{index + 1}</span>}
         </div>
         
@@ -417,7 +417,7 @@ export default function Explore() {
                         >
                             <button 
                                 onClick={() => { setIsExpanded(true); setTimeout(() => searchInputRef.current?.focus(), 100); }} 
-                                className='h-[55px] w-full cursor-pointer flex items-center rounded-full bg-[#15161a] hover:bg-[#1b1d23] text-theme-text-primary font-medium shadow-[0_6px_24px_rgba(0,0,0,0.45)] px-4 overflow-hidden transition-colors'
+                                className='h-[55px] w-full cursor-pointer flex items-center rounded-full bg-[#0b0c0f] hover:bg-[#0e1015] text-theme-text-primary font-medium shadow-[0_6px_24px_rgba(0,0,0,0.45)] px-4 overflow-hidden transition-colors'
                             >
                                 <AnimatePresence>
                                     {!isExpanded && (
@@ -503,9 +503,9 @@ export default function Explore() {
                         {/* COMMUNITY OVERVIEW METRICS */}
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
                             <MetricCard title="Developers" value={metrics.totalDevelopers.toLocaleString()} icon={Users} colorClass="text-blue-400" />
-                            <MetricCard title="Total Projects" value={metrics.totalProjects.toLocaleString()} icon={FolderRoot} colorClass="text-emerald-400" />
+                            <MetricCard title="Total Projects" value={metrics.totalProjects.toLocaleString()} icon={FolderRoot} colorClass="text-[#3291FF]" />
                             <MetricCard title="Public Projects" value={metrics.publicProjects.toLocaleString()} icon={Globe} colorClass="text-zinc-300" />
-                            <MetricCard title="Active This Month" value={metrics.activeDevelopers.toLocaleString()} icon={Activity} colorClass="text-orange-400" />
+                            <MetricCard title="Active This Month" value={metrics.activeDevelopers.toLocaleString()} icon={Activity} colorClass="text-[#3291FF]" />
                         </div>
 
                         <div className="grid grid-cols-1 xl:grid-cols-3 gap-10 lg:gap-16">
@@ -542,7 +542,7 @@ export default function Explore() {
                                 <section>
                                     <div className="flex items-center justify-between mb-8">
                                         <h2 className="text-3xl font-bold text-theme-text-primary flex items-center gap-3">
-                                            <Code className="text-emerald-500" /> Developers to Discover
+                                            <Code className="text-[#0070F3]" /> Developers to Discover
                                         </h2>
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -574,11 +574,11 @@ export default function Explore() {
 
                             {/* RIGHT COLUMN: LEADERBOARD */}
                             <div className="xl:col-span-1">
-                                <div className="bg-[#15161a] rounded-3xl overflow-hidden sticky top-24 shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
+                                <div className="bg-[#0b0c0f] rounded-3xl overflow-hidden sticky top-24 shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
                                     <div className="p-6 border-b border-theme-border-primary/10 relative">
                                         <div className="flex items-center justify-between">
                                             <h2 className="text-2xl font-bold text-theme-text-primary flex items-center gap-2">
-                                                <Star className="text-yellow-500 fill-yellow-500/20" /> Codexa Builders
+                                                <Star className="text-[#0070F3] fill-[#0070F3]/20" /> Codexa Builders
                                             </h2>
                                             <button 
                                                 onClick={() => setShowRules(!showRules)}
@@ -602,7 +602,7 @@ export default function Explore() {
                                                         <span><strong>Quantity & Quality:</strong> Project count adds to your score with diminishing returns (up to 20 projects) so quality prevails.</span>
                                                     </li>
                                                     <li className="flex gap-2 items-start">
-                                                        <span className="text-emerald-400 font-bold mt-0.5">•</span>
+                                                        <span className="text-[#3291FF] font-bold mt-0.5">•</span>
                                                         <span><strong>Completion:</strong> Finished projects carry significantly more weight than abandoned ones.</span>
                                                     </li>
                                                     <li className="flex gap-2 items-start">
@@ -610,11 +610,11 @@ export default function Explore() {
                                                         <span><strong>Public Showcase:</strong> Publicly visible projects give a bonus over private ones.</span>
                                                     </li>
                                                     <li className="flex gap-2 items-start">
-                                                        <span className="text-orange-400 font-bold mt-0.5">•</span>
+                                                        <span className="text-[#3291FF] font-bold mt-0.5">•</span>
                                                         <span><strong>Recent Activity:</strong> Recent updates decay over time, rewarding consistent builders.</span>
                                                     </li>
                                                     <li className="flex gap-2 items-start">
-                                                        <span className="text-pink-400 font-bold mt-0.5">•</span>
+                                                        <span className="text-[#3291FF] font-bold mt-0.5">•</span>
                                                         <span><strong>Contributions:</strong> Active participation in team projects increases your rank.</span>
                                                     </li>
                                                 </ul>

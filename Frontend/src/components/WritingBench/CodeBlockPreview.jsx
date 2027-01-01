@@ -34,7 +34,7 @@ export function CodeBlockPreview({ code, language }) {
                     className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold text-zinc-400 hover:bg-white/[0.08] hover:text-zinc-100 transition-colors cursor-pointer"
                     aria-label="Copy code"
                 >
-                    {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                    {copied ? <Check size={12} className="text-[#3291FF]" /> : <Copy size={12} />}
                     <span>{copied ? "Copied" : "Copy"}</span>
                 </button>
             </div>

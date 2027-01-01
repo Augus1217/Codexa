@@ -2,7 +2,9 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { MoreVertical, Search, Shield, User, Clock, CheckCircle, AlertCircle, XCircle } from 'lucide-react';
 import BASE_URL from '../../auth/baseURL';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { setPresenceBatch } from '../../../utils/presenceSlice';
+import { computeDisplayPresence, resolveUserPresence } from '../../../utils/presenceFormat';
 import TransferOwnershipModal from './TransferOwnershipModal';
 import DeleteConfirmModal from '../DeleteConfirmModal';
 import AlertModal from '../AlertModal';
@@ -19,16 +21,31 @@ const TeamMembersPanel = ({ teamId }) => {
     const [removing, setRemoving] = useState(false);
     const [alertData, setAlertData] = useState(null);
 
+    const dispatch = useDispatch();
     const currentUser = useSelector(store => store.user?.user?.DATA || store.user);
+    const livePresenceMap = useSelector(store => store.presence?.byUserId || {});
     const [myRole, setMyRole] = useState(null);
+    const [nowTs, setNowTs] = useState(() => Date.now());
 
     const fetchMembers = async () => {
         try {
             const res = await axios.get(`${BASE_URL}/teams/${teamId}/capacity-heatmap`, { withCredentials: true });
-            setHeatmapData(res.data.heatmapData);
+            const rows = res.data.heatmapData || [];
+            setHeatmapData(rows);
+
+            // Seed Redux presence store from fresh server snapshot
+            const batch = {};
+            rows.forEach((m) => {
+                if (m.developer?._id && m.presence) {
+                    batch[String(m.developer._id)] = m.presence;
+                }
+            });
+            if (Object.keys(batch).length > 0) {
+                dispatch(setPresenceBatch(batch));
+            }
 
             if (currentUser) {
-                const me = res.data.heatmapData.find(m => m.developer && m.developer._id === currentUser._id);
+                const me = rows.find(m => m.developer && m.developer._id === currentUser._id);
                 if (me) setMyRole(me.role);
             }
         } catch (err) {
@@ -42,6 +59,12 @@ const TeamMembersPanel = ({ teamId }) => {
     useEffect(() => {
         fetchMembers();
     }, [teamId, currentUser]);
+
+    // Refresh relative "last seen" labels every 30s with zero network calls
+    useEffect(() => {
+        const timer = window.setInterval(() => setNowTs(Date.now()), 30000);
+        return () => window.clearInterval(timer);
+    }, []);
 
     // Close dropdown on outside click
     useEffect(() => {
@@ -73,13 +96,52 @@ const TeamMembersPanel = ({ teamId }) => {
         }
     };
 
-    const filteredMembers = heatmapData.filter(m => {
-        if (!m.developer) return false;
-        const search = searchQuery.toLowerCase();
-        return (m.developer.firstName?.toLowerCase().includes(search) ||
-            m.developer.lastName?.toLowerCase().includes(search) ||
-            m.developer.email?.toLowerCase().includes(search));
+    // Deduplicate strictly by unique userId so one user can never be counted twice
+    const uniqueMemberMap = new Map();
+    heatmapData.forEach(m => {
+        if (!m.developer?._id) return;
+        const uid = String(m.developer._id);
+        if (!uniqueMemberMap.has(uid)) uniqueMemberMap.set(uid, m);
     });
+
+    const enrichedMembers = Array.from(uniqueMemberMap.values())
+        .map(m => {
+            const uid = String(m.developer._id);
+            const merged = resolveUserPresence(
+                livePresenceMap[uid],
+                m.presence,
+                m.capacity?.lastActivityAt
+            );
+            const display = computeDisplayPresence(merged, nowTs);
+            return { ...m, presenceResolved: merged, presenceDisplay: display };
+        });
+
+    const liveCounts = enrichedMembers.reduce(
+        (acc, m) => {
+            if (m.presenceDisplay.status === 'online') acc.online += 1;
+            else if (m.presenceDisplay.status === 'idle') acc.idle += 1;
+            else acc.offline += 1;
+            return acc;
+        },
+        { online: 0, idle: 0, offline: 0 }
+    );
+
+    const statusRank = { online: 0, idle: 1, offline: 2 };
+    const filteredMembers = enrichedMembers
+        .filter(m => {
+            const search = searchQuery.toLowerCase();
+            return (
+                m.developer.firstName?.toLowerCase().includes(search) ||
+                m.developer.lastName?.toLowerCase().includes(search) ||
+                m.developer.email?.toLowerCase().includes(search)
+            );
+        })
+        .sort((a, b) => {
+            const ra = statusRank[a.presenceDisplay.status] ?? 2;
+            const rb = statusRank[b.presenceDisplay.status] ?? 2;
+            if (ra !== rb) return ra - rb;
+            return (b.capacity?.committedHours || 0) - (a.capacity?.committedHours || 0);
+        });
 
     if (loading) {
         return <div className="animate-pulse flex space-x-4"><div className="flex-1 space-y-4 py-1"><div className="h-4 bg-white/10 rounded w-3/4"></div><div className="space-y-2"><div className="h-4 bg-white/10 rounded"></div><div className="h-4 bg-white/10 rounded w-5/6"></div></div></div></div>;
@@ -93,8 +155,26 @@ const TeamMembersPanel = ({ teamId }) => {
 
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                 <div>
-                    <h2 className="text-xl font-bold text-theme-text-primary tracking-tight">Team Analytics & Members</h2>
-                    <p className="text-sm text-theme-text-disabled mt-1">Detailed productivity and quality metrics for all active members.</p>
+                    <div className="flex flex-wrap items-center gap-3">
+                        <h2 className="text-xl font-bold text-theme-text-primary tracking-tight">Team Analytics & Members</h2>
+                        <div className="inline-flex items-center gap-3 rounded-full bg-white/[0.04] border border-white/[0.08] px-3 py-1 text-[11px] font-mono tabular-nums">
+                            <span className="inline-flex items-center gap-1.5 text-[#3291FF]">
+                                <span className={`w-1.5 h-1.5 rounded-full bg-[#0070F3] ${liveCounts.online > 0 ? 'animate-pulse' : ''}`} />
+                                {liveCounts.online} live
+                            </span>
+                            {liveCounts.idle > 0 && (
+                                <span className="inline-flex items-center gap-1.5 text-[#3291FF]">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#0070F3]" />
+                                    {liveCounts.idle} idle
+                                </span>
+                            )}
+                            <span className="inline-flex items-center gap-1.5 text-zinc-500">
+                                <span className="w-1.5 h-1.5 rounded-full bg-zinc-600" />
+                                {liveCounts.offline} offline
+                            </span>
+                        </div>
+                    </div>
+                    <p className="text-sm text-theme-text-disabled mt-1">Real-time presence, workload, and quality metrics across your team.</p>
                 </div>
                 <div className="relative">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-theme-text-muted" />
@@ -116,11 +196,7 @@ const TeamMembersPanel = ({ teamId }) => {
                     const isAdmin = role === 'admin';
                     const capacity = item.capacity;
                     const stats = item.stats || { totalAssigned: 0, verified: 0, rejected: 0, pendingReview: 0, needsHumanReview: 0 };
-                    
-                    const now = new Date();
-                    const lastActive = capacity.lastActivityAt ? new Date(capacity.lastActivityAt) : null;
-                    const diffDays = lastActive ? Math.floor((now - lastActive) / (1000 * 60 * 60 * 24)) : Infinity;
-                    const isIdle = diffDays >= 3;
+                    const presenceUI = item.presenceDisplay;
 
                     return (
                         <div key={user._id} className="bg-theme-bg-primary border border-white/[0.08] rounded-xl p-5 hover:border-white/[0.15] transition-colors relative">
@@ -138,9 +214,9 @@ const TeamMembersPanel = ({ teamId }) => {
                                                 )}
                                             </div>
                                         </div>
-                                        <div 
-                                            className={`absolute -bottom-0.5 -right-0.5 w-4 h-4 border-2 border-[#0a0a0a] rounded-full ${isIdle ? 'bg-amber-500' : 'bg-emerald-500'}`} 
-                                            title={isIdle ? 'Idle' : 'Active'}
+                                        <div
+                                            className={`absolute -bottom-0.5 -right-0.5 w-4 h-4 border-2 border-[#0a0a0a] rounded-full ${presenceUI.dotClass} ${presenceUI.isLive ? 'animate-pulse' : ''}`}
+                                            title={presenceUI.label}
                                         />
                                     </div>
                                     <div>
@@ -152,14 +228,15 @@ const TeamMembersPanel = ({ teamId }) => {
                                                 </span>
                                             )}
                                             {isAdmin && (
-                                                <span className="flex items-center gap-1 text-[9px] uppercase tracking-wider font-bold text-emerald-400 bg-theme-bg-primary px-2 py-0.5 rounded shadow-inner border border-theme-border-primary/10">
+                                                <span className="flex items-center gap-1 text-[9px] uppercase tracking-wider font-bold text-[#3291FF] bg-theme-bg-primary px-2 py-0.5 rounded shadow-inner border border-theme-border-primary/10">
                                                     <User className="w-3 h-3" /> Admin
                                                 </span>
                                             )}
                                         </div>
                                         <span className="text-xs text-theme-text-disabled block mb-1.5">{user.email}</span>
-                                        <div className={`text-[10px] font-bold uppercase tracking-wider ${isIdle ? 'text-amber-500/80' : 'text-emerald-500/80'}`}>
-                                            {isIdle ? `Inactive for ${diffDays === Infinity ? 'Unknown' : diffDays} days` : 'Currently Active'}
+                                        <div className={`text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 ${presenceUI.textClass}`}>
+                                            <span className={`w-1.5 h-1.5 rounded-full ${presenceUI.dotClass}`} />
+                                            {presenceUI.label}
                                         </div>
                                     </div>
                                 </div>
@@ -175,7 +252,7 @@ const TeamMembersPanel = ({ teamId }) => {
                                             <span className="text-[10px] text-theme-text-disabled">/ {capacity.capacityCeiling}h</span>
                                         </div>
                                         <div className="w-full bg-theme-bg-primary rounded-full h-1 mt-2 border border-theme-border-primary/10 overflow-hidden">
-                                            <div className={`h-full rounded-full ${capacity.committedHours > capacity.capacityCeiling ? 'bg-amber-500' : 'bg-white/40'}`} style={{ width: `${Math.min(100, (capacity.committedHours / capacity.capacityCeiling) * 100)}%` }} />
+                                            <div className={`h-full rounded-full ${capacity.committedHours > capacity.capacityCeiling ? 'bg-[#0070F3]' : 'bg-white/40'}`} style={{ width: `${Math.min(100, (capacity.committedHours / capacity.capacityCeiling) * 100)}%` }} />
                                         </div>
                                     </div>
 
@@ -183,7 +260,7 @@ const TeamMembersPanel = ({ teamId }) => {
                                     <div className="bg-theme-bg-primary p-3.5 rounded-xl border border-theme-border-primary/10 flex flex-col justify-between">
                                         <div className="text-[10px] text-theme-text-disabled uppercase tracking-wider mb-2 flex items-center gap-1.5"><CheckCircle className="w-3 h-3" /> Verified Time</div>
                                         <div>
-                                            <span className="text-xl font-bold text-emerald-400">{capacity.verifiedHoursTotal.toFixed(1)}</span>
+                                            <span className="text-xl font-bold text-[#3291FF]">{capacity.verifiedHoursTotal.toFixed(1)}</span>
                                             <span className="text-[10px] text-theme-text-disabled ml-1">hrs total</span>
                                         </div>
                                         <div className="text-[10px] text-zinc-600 mt-2">Lifetime productive hours</div>
@@ -203,11 +280,11 @@ const TeamMembersPanel = ({ teamId }) => {
                                         <div className="text-[10px] text-theme-text-disabled uppercase tracking-wider mb-2">Code Quality</div>
                                         <div className="flex gap-2.5 items-end">
                                             <div className="flex flex-col items-center">
-                                                <span className="text-sm font-bold text-emerald-400">{stats.verified}</span>
+                                                <span className="text-sm font-bold text-[#3291FF]">{stats.verified}</span>
                                                 <span className="text-[8px] uppercase text-theme-text-disabled mt-0.5">Pass</span>
                                             </div>
                                             <div className="flex flex-col items-center">
-                                                <span className="text-sm font-bold text-amber-500">{stats.pendingReview + stats.needsHumanReview}</span>
+                                                <span className="text-sm font-bold text-[#0070F3]">{stats.pendingReview + stats.needsHumanReview}</span>
                                                 <span className="text-[8px] uppercase text-theme-text-disabled mt-0.5">Pend</span>
                                             </div>
                                             <div className="flex flex-col items-center">
@@ -242,7 +319,7 @@ const TeamMembersPanel = ({ teamId }) => {
                                                         Remove Admin
                                                     </button>
                                                 ) : (
-                                                    <button onClick={() => { handleRoleChange(user._id, 'admin'); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-emerald-400 hover:bg-theme-border-primary/5 hover:text-emerald-300 transition-colors">
+                                                    <button onClick={() => { handleRoleChange(user._id, 'admin'); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-[#3291FF] hover:bg-theme-border-primary/5 hover:text-[#3291FF] transition-colors">
                                                         Make Admin
                                                     </button>
                                                 )}
@@ -252,7 +329,7 @@ const TeamMembersPanel = ({ teamId }) => {
                                                     </button>
                                                 )}
                                                 <div className="h-px bg-[#333] my-1 mx-2"></div>
-                                                <button onClick={() => { setRemovingUserId(user._id); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-amber-500 hover:bg-theme-border-primary/5 hover:text-amber-400 transition-colors">
+                                                <button onClick={() => { setRemovingUserId(user._id); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-[#0070F3] hover:bg-theme-border-primary/5 hover:text-[#3291FF] transition-colors">
                                                     Remove
                                                 </button>
                                             </div>

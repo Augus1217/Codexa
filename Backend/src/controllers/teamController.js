@@ -7,6 +7,7 @@ const AssignmentEvent = require("../models/assignmentEvent");
 const Conversation = require("../models/conversation");
 const Message = require("../models/message");
 const { broadcastService } = require("../Socket/Services/BroadcastService");
+const PresenceService = require("../Socket/Services/PresenceService");
 const { handleRouteError } = require("../utils/handleRouteError");
 const { nanoid } = require("nanoid");
 const { executeSuccession } = require("../services/teamSuccession");
@@ -85,25 +86,47 @@ async function listMyTeams(req, res) {
     const teams = await Team.find({ _id: { $in: teamIds }, status: 'active' }).populate('ownerId', 'firstName lastName photoUrl');
     
     const allMembers = await TeamMember.find({ teamId: { $in: teamIds }, status: 'active' })
-      .populate('userId', 'firstName lastName photoUrl email');
+      .populate('userId', 'firstName lastName photoUrl email lastActiveAt lastSeenAt');
+
+    // Deduplicate unique users across all joined teams so one user in multiple teams counts ONCE
+    const uniqueUsersMap = new Map();
+    allMembers.forEach(m => {
+      if (m.userId) {
+        const uid = String(m.userId._id);
+        if (!uniqueUsersMap.has(uid)) uniqueUsersMap.set(uid, m.userId);
+      }
+    });
+    const uniquePresenceMap = PresenceService.getPresenceForUsers(
+      Array.from(uniqueUsersMap.keys()),
+      uniqueUsersMap
+    );
+    const uniqueLiveSummary = PresenceService.summarizePresence(uniquePresenceMap);
 
     const teamsWithRole = teams.map(team => {
         const membership = memberships.find(m => m.teamId.toString() === team._id.toString());
-        const teamMembers = allMembers
-          .filter(m => m.teamId.toString() === team._id.toString() && m.userId)
-          .map(m => ({
+        const seenInTeam = new Set();
+        const teamMembers = [];
+        allMembers.forEach(m => {
+          if (m.teamId.toString() !== team._id.toString() || !m.userId) return;
+          const uid = String(m.userId._id);
+          if (seenInTeam.has(uid)) return;
+          seenInTeam.add(uid);
+          teamMembers.push({
             _id: m.userId._id,
             firstName: m.userId.firstName,
             lastName: m.userId.lastName,
             photoUrl: m.userId.photoUrl,
             email: m.userId.email,
-            role: m.role
-          }));
+            role: m.role,
+            presence: uniquePresenceMap[uid] || null
+          });
+        });
 
         return {
             ...team.toObject(),
             myRole: membership ? membership.role : 'member',
             isPinned: membership ? Boolean(membership.isPinned) : false,
+            memberCount: teamMembers.length,
             members: teamMembers
         };
     });
@@ -115,7 +138,7 @@ async function listMyTeams(req, res) {
         return aPinned ? -1 : 1;
     });
 
-    res.json({ teams: teamsWithRole });
+    res.json({ teams: teamsWithRole, uniquePresence: uniquePresenceMap, uniqueLiveSummary });
   } catch (err) {
     return handleRouteError(err, res);
   }

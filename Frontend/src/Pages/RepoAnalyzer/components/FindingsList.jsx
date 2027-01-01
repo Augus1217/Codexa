@@ -8,13 +8,13 @@ const SEVERITY_BADGES = {
     label: "Critical",
   },
   high: {
-    bg: "bg-orange-500/10 text-orange-400 border-orange-500/25",
-    dot: "bg-orange-500",
+    bg: "bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/25",
+    dot: "bg-[#0070F3]",
     label: "High",
   },
   medium: {
-    bg: "bg-amber-500/10 text-amber-400 border-amber-500/25",
-    dot: "bg-amber-500",
+    bg: "bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/25",
+    dot: "bg-[#0070F3]",
     label: "Medium",
   },
   low: {
@@ -54,7 +54,7 @@ const FindingsList = ({ findings = [], onSelect, selectedId }) => {
   if (!findings || findings.length === 0) {
     return (
       <div className="p-12 text-center rounded-2xl bg-theme-bg-secondary border border-theme-border-primary/40">
-        <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+        <div className="w-12 h-12 rounded-xl bg-[#0070F3]/10 text-[#3291FF] flex items-center justify-center mx-auto mb-3">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -106,7 +106,7 @@ const FindingsList = ({ findings = [], onSelect, selectedId }) => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search findings by title, file path, rule ID, CWE..."
-            className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-theme-bg-secondary border border-theme-border-primary/50 text-theme-text-primary placeholder-theme-text-muted focus:outline-none focus:border-orange-500/60 transition-colors"
+            className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-theme-bg-secondary border border-theme-border-primary/50 text-theme-text-primary placeholder-theme-text-muted focus:outline-none focus:border-[#0070F3]/60 transition-colors"
           />
           {search && (
             <button
@@ -190,7 +190,7 @@ const FindingsList = ({ findings = [], onSelect, selectedId }) => {
                 onClick={() => onSelect(finding)}
                 className={`group p-4 rounded-xl border transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-theme-bg-secondary border-orange-500/50 shadow-md ring-1 ring-orange-500/20"
+                    ? "bg-theme-bg-secondary border-[#0070F3]/50 shadow-md ring-1 ring-[#0070F3]/20"
                     : isDismissed
                     ? "bg-theme-bg-secondary/40 border-theme-border-primary/20 opacity-60 hover:opacity-100"
                     : "bg-theme-bg-secondary border-theme-border-primary/40 hover:border-theme-border-primary/80 hover:shadow-xs"
@@ -222,7 +222,7 @@ const FindingsList = ({ findings = [], onSelect, selectedId }) => {
                         <span
                           className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium border ${
                             finding.aiTriage.assessment === "confirmed"
-                              ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/25"
+                              ? "bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/25"
                               : finding.aiTriage.assessment === "disputed"
                               ? "bg-white/10 text-zinc-300 border-white/25"
                               : "bg-zinc-500/10 text-zinc-400 border-zinc-500/25"
@@ -251,7 +251,7 @@ const FindingsList = ({ findings = [], onSelect, selectedId }) => {
                     </div>
 
                     {/* Finding Title */}
-                    <h4 className="text-sm font-semibold text-theme-text-primary group-hover:text-orange-400 transition-colors line-clamp-1">
+                    <h4 className="text-sm font-semibold text-theme-text-primary group-hover:text-[#3291FF] transition-colors line-clamp-1">
                       {finding.title}
                     </h4>
 
@@ -276,7 +276,7 @@ const FindingsList = ({ findings = [], onSelect, selectedId }) => {
                         <span className="truncate">
                           {finding.filePath}
                           {finding.startLine && (
-                            <span className="text-orange-400 font-semibold">
+                            <span className="text-[#3291FF] font-semibold">
                               :{finding.startLine}
                               {finding.endLine && finding.endLine !== finding.startLine
                                 ? `-${finding.endLine}`
@@ -289,7 +289,7 @@ const FindingsList = ({ findings = [], onSelect, selectedId }) => {
                   </div>
 
                   {/* Arrow Indicator */}
-                  <div className="shrink-0 text-theme-text-muted group-hover:text-orange-400 group-hover:translate-x-0.5 transition-all pt-1">
+                  <div className="shrink-0 text-theme-text-muted group-hover:text-[#3291FF] group-hover:translate-x-0.5 transition-all pt-1">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="16"

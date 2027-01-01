@@ -10,12 +10,12 @@ const RadioOption = ({ label, desc, selected, setSelected }) => {
         >
             <div
                 className={`w-5 h-5 rounded-full border flex items-center justify-center ${selected === label
-                    ? "border-cyan-500"
+                    ? "border-[#0070F3]"
                     : "border-zinc-600"
                     }`}
             >
                 {selected === label && (
-                    <div className="w-2.5 h-2.5 bg-cyan-500 rounded-full"></div>
+                    <div className="w-2.5 h-2.5 bg-[#0070F3] rounded-full"></div>
                 )}
             </div>
 
@@ -32,7 +32,7 @@ const Toggle = ({ enabled, setEnabled }) => {
     return (
         <div
             onClick={() => setEnabled(!enabled)}
-            className={`w-12 h-6 flex items-center rounded-full p-1 cursor-pointer transition-all duration-300 shadow-inner ${enabled ? "bg-cyan-500" : "bg-gray-600"
+            className={`w-12 h-6 flex items-center rounded-full p-1 cursor-pointer transition-all duration-300 shadow-inner ${enabled ? "bg-[#0070F3]" : "bg-gray-600"
                 }`}
         >
             <div
@@ -96,7 +96,7 @@ const ContentAndSocial = () => {
                         <div>
                             <p className="font-medium">Direct messages from friends</p>
                         </div>
-                        <CustomSelect className="bg-theme-bg-overlay border border-theme-border-subtle hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                        <CustomSelect className="bg-theme-bg-overlay border border-theme-border-subtle hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0070F3] transition">
                             <option>Show</option>
                             <option>Blur</option>
                             <option>Block</option>
@@ -107,7 +107,7 @@ const ContentAndSocial = () => {
                         <div>
                             <p className="font-medium">Direct messages from others</p>
                         </div>
-                        <CustomSelect className="bg-theme-bg-overlay border border-theme-border-subtle hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                        <CustomSelect className="bg-theme-bg-overlay border border-theme-border-subtle hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0070F3] transition">
                             <option>Show</option>
                             <option>Blur</option>
                             <option>Block</option>
@@ -118,7 +118,7 @@ const ContentAndSocial = () => {
                         <div>
                             <p className="font-medium">Messages in server channels</p>
                         </div>
-                        <CustomSelect className="bg-theme-bg-overlay border border-theme-border-subtle hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 transition">
+                        <CustomSelect className="bg-theme-bg-overlay border border-theme-border-subtle hover:border-zinc-600 text-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0070F3] transition">
                             <option>Show</option>
                             <option>Blur</option>
                             <option>Block</option>
@@ -140,7 +140,7 @@ const ContentAndSocial = () => {
                     <p className="text-gray-400 mb-6">
                         Automatically send DMs that may contain spam into a
                         separate spam inbox.
-                        <span className="text-cyan-400 ml-1 cursor-pointer">
+                        <span className="text-[#3291FF] ml-1 cursor-pointer">
                             Learn more
                         </span>
                     </p>

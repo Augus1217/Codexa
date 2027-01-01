@@ -87,14 +87,14 @@ const ScanHistory = ({ scans = [], onClose, onSelectScan }) => {
                 <div
                   key={scan._id}
                   onClick={() => onSelectScan(scan)}
-                  className="p-4 rounded-xl bg-theme-bg-secondary border border-theme-border-primary/40 hover:border-orange-500/40 hover:shadow-sm transition-all cursor-pointer space-y-2.5 group"
+                  className="p-4 rounded-xl bg-theme-bg-secondary border border-theme-border-primary/40 hover:border-[#0070F3]/40 hover:shadow-sm transition-all cursor-pointer space-y-2.5 group"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span
                         className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold ${
                           scan.status === "completed"
-                            ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                            ? "bg-[#0070F3]/10 text-[#3291FF] border border-[#0070F3]/20"
                             : scan.status === "failed"
                             ? "bg-red-500/10 text-red-400 border border-red-500/20"
                             : "bg-zinc-500/10 text-zinc-400 border border-zinc-500/20"
@@ -134,12 +134,12 @@ const ScanHistory = ({ scans = [], onClose, onSelectScan }) => {
                         </span>
                       )}
                       {summary.high > 0 && (
-                        <span className="px-1.5 py-0.5 rounded bg-orange-500/10 text-orange-400 text-[10px] font-semibold">
+                        <span className="px-1.5 py-0.5 rounded bg-[#0070F3]/10 text-[#3291FF] text-[10px] font-semibold">
                           {summary.high} high
                         </span>
                       )}
                       {summary.medium > 0 && (
-                        <span className="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 text-[10px] font-semibold">
+                        <span className="px-1.5 py-0.5 rounded bg-[#0070F3]/10 text-[#3291FF] text-[10px] font-semibold">
                           {summary.medium} med
                         </span>
                       )}
@@ -149,7 +149,7 @@ const ScanHistory = ({ scans = [], onClose, onSelectScan }) => {
                   {/* Date & CTA */}
                   <div className="flex items-center justify-between text-[11px] text-theme-text-muted pt-1 border-t border-theme-border-primary/20">
                     <span>{formatDate(scan.createdAt || scan.startedAt)}</span>
-                    <span className="text-orange-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-1 font-medium">
+                    <span className="text-[#3291FF] group-hover:translate-x-0.5 transition-transform flex items-center gap-1 font-medium">
                       Inspect
                       <svg
                         xmlns="http://www.w3.org/2000/svg"

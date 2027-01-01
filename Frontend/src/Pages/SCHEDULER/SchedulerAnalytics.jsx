@@ -19,7 +19,7 @@ const SchedulerAnalytics = ({ analytics }) => {
         value: parseFloat((item.totalHours || 0).toFixed(1))
     })).filter(item => item.value > 0);
 
-    const COLORS = ['#3b82f6', '#a1a1aa', '#ec4899', '#10b981', '#f59e0b', '#d4d4d8', '#14b8a6'];
+    const COLORS = ['#3b82f6', '#a1a1aa', '#0070F3', '#0070F3', '#0070F3', '#d4d4d8', '#0070F3'];
 
     // Overall stats
     const totalScheduledHours = barData.reduce((acc, curr) => acc + curr["Scheduled (hrs)"], 0);
@@ -48,9 +48,9 @@ const SchedulerAnalytics = ({ analytics }) => {
                     <h3 className="text-3xl font-bold text-theme-text-primary">{totalScheduledHours.toFixed(1)} <span className="text-lg text-theme-text-muted font-normal">hrs</span></h3>
                 </div>
                 <div className="bg-theme-bg-secondary border border-[#2a2a2a] rounded-2xl p-6 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-green-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
+                    <div className="absolute top-0 right-0 w-24 h-24 bg-[#0070F3]/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
                     <p className="text-theme-text-muted text-sm mb-1 relative z-10">Completed Time</p>
-                    <h3 className="text-3xl font-bold text-green-400 relative z-10">{totalCompletedHours.toFixed(1)} <span className="text-lg text-green-500/50 font-normal">hrs</span></h3>
+                    <h3 className="text-3xl font-bold text-[#3291FF] relative z-10">{totalCompletedHours.toFixed(1)} <span className="text-lg text-[#0070F3]/50 font-normal">hrs</span></h3>
                 </div>
                 <div className="bg-theme-bg-secondary border border-[#2a2a2a] rounded-2xl p-6">
                     <p className="text-theme-text-muted text-sm mb-1">Total Sessions</p>

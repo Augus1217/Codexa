@@ -175,7 +175,7 @@ export const ShastraThinking = ({ stages = DEFAULT_STAGES, customStatus }) => {
             {/* 3-Dot Motion Stage */}
             <div className="relative w-8 h-6 flex items-center justify-center shrink-0">
                 {/* Ambient Soft Glow Behind Dots */}
-                <div className="absolute inset-0 bg-gradient-to-r from-white/20 via-white/20 to-cyan-500/20 rounded-full blur-md opacity-70 pointer-events-none animate-pulse" />
+                <div className="absolute inset-0 bg-gradient-to-r from-white/20 via-white/20 to-[#0070F3]/20 rounded-full blur-md opacity-70 pointer-events-none animate-pulse" />
 
                 {/* Dot 1: Left / Top Apex */}
                 <div
@@ -184,12 +184,12 @@ export const ShastraThinking = ({ stages = DEFAULT_STAGES, customStatus }) => {
 
                 {/* Dot 2: Center / Bottom-Left */}
                 <div
-                    className="Codexa-dot-item-2 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-zinc-300 to-cyan-300 shadow-[0_0_8px_rgba(255, 255, 255,0.7)]"
+                    className="Codexa-dot-item-2 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-zinc-300 to-[#3291FF] shadow-[0_0_8px_rgba(255, 255, 255,0.7)]"
                 />
 
                 {/* Dot 3: Right / Bottom-Right */}
                 <div
-                    className="Codexa-dot-item-3 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-zinc-300 via-pink-300 to-zinc-300 shadow-[0_0_8px_rgba(236,72,153,0.7)]"
+                    className="Codexa-dot-item-3 absolute w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-zinc-300 via-[#3291FF] to-zinc-300 shadow-[0_0_8px_rgba(236,72,153,0.7)]"
                 />
             </div>
 

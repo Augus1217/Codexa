@@ -230,7 +230,7 @@ const Hero = () => {
                 transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
                 className="mt-8 flex flex-col items-center text-center"
             >
-                <h1 className="text-3xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-zinc-300 via-pink-400 to-zinc-300 sm:text-5xl lg:text-6xl pb-2">
+                <h1 className="text-3xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-zinc-300 via-[#0070F3] to-zinc-300 sm:text-5xl lg:text-6xl pb-2">
                     Hello there, {displayName}.
                 </h1>
                 <h2 className="mt-1 text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-theme-text-secondary">
@@ -460,7 +460,7 @@ export default function AetherAI() {
                                 className="flex items-center gap-2 rounded-full border border-white/15 bg-[#18181c]/80 px-4 py-2 text-xs sm:text-sm text-zinc-200 backdrop-blur-xl shadow-lg transition-all hover:bg-white/10 hover:border-white/25 hover:text-theme-text-primary"
                                 title="Share chat"
                             >
-                                <Share2 className="h-4 w-4 text-emerald-400" />
+                                <Share2 className="h-4 w-4 text-[#3291FF]" />
                                 <span className="font-semibold tracking-wide hidden sm:inline">Share</span>
                             </motion.button>
                             <motion.button

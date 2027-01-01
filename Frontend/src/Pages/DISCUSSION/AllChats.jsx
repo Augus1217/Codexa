@@ -568,7 +568,7 @@ const AllChats = ({ setNewConvoFinded, newConvoFinded, setForwardTabOpen, forwar
                                             <div className="flex justify-between items-center ">
                                                 <span className={`text-sm  pl-1 truncate ${selectedChatUser?.id === user._id ? "text-black/60" : "text-gray-400"}`}>Tap to start collabrating </span>
                                                 <div className="flex items-center gap-1">
-                                                    <span className="w-5 h-5 rounded-full bg-green-500 text-sm flex items-center justify-center">3</span>
+                                                    <span className="w-5 h-5 rounded-full bg-[#0070F3] text-sm flex items-center justify-center">3</span>
 
                                                 </div>
                                             </div>

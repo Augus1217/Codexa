@@ -104,7 +104,7 @@ const RepoSelector = ({ repositories, selected, onSelect }) => {
                       </div>
                     </div>
                     {selected?._id === repo._id && (
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-orange-400">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-[#3291FF]">
                         <path d="M20 6 9 17l-5-5" />
                       </svg>
                     )}

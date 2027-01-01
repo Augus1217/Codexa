@@ -109,7 +109,7 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             disabled={!isLeader}
-                            className="w-full bg-[#15161a] hover:bg-[#191b20] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:ring-1 focus:ring-white/25 transition-all disabled:opacity-50"
+                            className="w-full bg-[#0b0c0f] hover:bg-[#191b20] rounded-xl px-4 py-3 text-theme-text-primary focus:outline-none focus:ring-1 focus:ring-white/25 transition-all disabled:opacity-50"
                         />
                     </div>
                     <div>
@@ -124,7 +124,7 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
                                 placeholder="Describe what this team is building..."
                             />
                         ) : (
-                            <div className="rounded-2xl bg-[#15161a] px-4 py-3.5 min-h-[84px]">
+                            <div className="rounded-2xl bg-[#0b0c0f] px-4 py-3.5 min-h-[84px]">
                                 <WritingBenchContent
                                     value={description}
                                     fallbackMode="markdown"
@@ -137,11 +137,11 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
             </div>
 
             {canManageInvite && (
-                <div className="bg-[#15161a] rounded-2xl p-7 shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
+                <div className="bg-[#0b0c0f] rounded-2xl p-7 shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <h3 className="text-lg font-bold text-theme-text-primary">Invite Link</h3>
                         {pendingRegenerateInvite && (
-                            <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-semibold">
+                            <span className="px-2.5 py-1 rounded-full bg-[#0070F3]/15 text-[#3291FF] text-[11px] font-semibold">
                                 Pending new link — save to apply
                             </span>
                         )}
@@ -149,7 +149,7 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
                     <p className="text-sm text-theme-text-muted mb-6">Share this link with others so they can join your team.</p>
 
                     <div className="flex items-center gap-4">
-                        <div className={`bg-[#1d1f25] rounded-xl px-4 py-3.5 flex-1 flex items-center justify-between overflow-hidden transition-opacity ${pendingRegenerateInvite ? 'opacity-55' : ''}`}>
+                        <div className={`bg-[#111318] rounded-xl px-4 py-3.5 flex-1 flex items-center justify-between overflow-hidden transition-opacity ${pendingRegenerateInvite ? 'opacity-55' : ''}`}>
                             <span className={`font-mono text-sm text-theme-text-secondary truncate mr-2 ${pendingRegenerateInvite ? 'line-through' : ''}`}>
                                 {window.location.origin}/invite/{inviteCode}{currentUser?._id ? `?by=${currentUser._id}` : ''}
                             </span>
@@ -185,7 +185,7 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
                         </div>
                         <button
                             onClick={onArchive}
-                            className="bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/20 px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all hover:scale-105 active:scale-95 shrink-0"
+                            className="bg-[#0070F3]/10 hover:bg-[#0070F3]/20 text-[#3291FF] border border-[#0070F3]/20 px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all hover:scale-105 active:scale-95 shrink-0"
                         >
                             Archive Team
                         </button>
@@ -238,7 +238,7 @@ const TeamSettingsPanel = ({ team, myRole, onUpdate, onArchive, onDelete }) => {
                             transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.8 }}
                             className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9000] w-[min(560px,calc(100vw-2rem))]"
                         >
-                            <div className="bg-[#191a20]/95 backdrop-blur-2xl rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.85)] px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                            <div className="bg-[#0e1015]/95 backdrop-blur-2xl rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.85)] px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
                                 <div className="flex items-center gap-3 min-w-0">
                                     <span className="w-2 h-2 rounded-full bg-white shrink-0 animate-pulse" aria-hidden="true" />
                                     <div className="min-w-0">

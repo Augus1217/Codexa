@@ -8,12 +8,12 @@ import { Handle, Position } from '@xyflow/react';
 const TopicNode = memo(function TopicNode({ data, selected }) {
     const statusStyles = {
         'completed': {
-            container: 'bg-white border-emerald-300 opacity-90',
-            badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            container: 'bg-white border-[#3291FF] opacity-90',
+            badge: 'bg-[#0070F3]/10 text-[#0060DF] border-[#3291FF]',
         },
         'in-progress': {
-            container: 'bg-white border-amber-300 animate-pulse-subtle',
-            badge: 'bg-amber-50 text-amber-700 border-amber-200',
+            container: 'bg-white border-[#3291FF] animate-pulse-subtle',
+            badge: 'bg-[#0070F3]/10 text-[#0060DF] border-[#3291FF]',
         },
         'not-started': {
             container: 'bg-white border-gray-200',
@@ -57,7 +57,7 @@ const TopicNode = memo(function TopicNode({ data, selected }) {
                         </span>
                     )}
                     {data.isAlternative && (
-                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-green-50 text-green-600 border border-green-200">
+                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-[#0070F3]/10 text-[#0060DF] border border-[#3291FF]">
                             Alternative
                         </span>
                     )}
@@ -76,7 +76,7 @@ const TopicNode = memo(function TopicNode({ data, selected }) {
 
             {/* Status indicator */}
             {status === 'completed' && (
-                <div className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center">
+                <div className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-[#0070F3] rounded-full flex items-center justify-center">
                     <svg className="w-2.5 h-2.5 text-theme-text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>

@@ -18,33 +18,33 @@ const GitConnectionSection = () => {
       </h2>
 
       <p className="text-lg sm:text-xl text-theme-text-muted max-w-3xl leading-relaxed font-light mb-16">
-        Projects can now be associated with their actual codebases, allowing Codexa to look beyond what developers <span className="text-zinc-200 font-normal">say</span> they completed and start examining what they <span className="text-emerald-400 font-semibold">actually pushed</span>.
+        Projects can now be associated with their actual codebases, allowing Codexa to look beyond what developers <span className="text-zinc-200 font-normal">say</span> they completed and start examining what they <span className="text-[#3291FF] font-semibold">actually pushed</span>.
       </p>
 
       {/* Living Git Graph Visual (Thin Luminous Vector Paths) */}
       <div className="my-16 flex flex-col items-center justify-center font-mono select-none">
         {/* Main Branch Line */}
         <div className="flex items-center gap-3 text-xs text-theme-text-muted">
-          <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
+          <span className="w-2 h-2 rounded-full bg-[#0070F3] shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
           <span className="text-theme-text-primary font-bold">branch: main</span>
           <span className="text-zinc-600">─────────────────────────</span>
         </div>
 
         {/* Branching SVG Tree */}
-        <svg className="w-48 h-20 text-cyan-400/60 my-1" viewBox="0 0 160 80" fill="none">
+        <svg className="w-48 h-20 text-[#3291FF]/60 my-1" viewBox="0 0 160 80" fill="none">
           <path d="M20 0 V40 C20 60 50 70 80 70 H150" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" />
-          <circle cx="20" cy="0" r="3" fill="#06b6d4" />
-          <circle cx="80" cy="70" r="3" fill="#06b6d4" />
-          <circle cx="140" cy="70" r="3" fill="#10b981" />
+          <circle cx="20" cy="0" r="3" fill="#0070F3" />
+          <circle cx="80" cy="70" r="3" fill="#0070F3" />
+          <circle cx="140" cy="70" r="3" fill="#0070F3" />
         </svg>
 
         {/* Feature Branch & Commits */}
         <div className="flex flex-col sm:flex-row items-center gap-6 text-xs text-theme-text-secondary">
-          <span className="text-emerald-400 font-bold">branch: feat/authentication</span>
+          <span className="text-[#3291FF] font-bold">branch: feat/authentication</span>
           <span className="text-zinc-600 hidden sm:inline">•</span>
           <span className="text-theme-text-muted">linked to <strong className="text-theme-text-primary">Issue #142</strong></span>
           <span className="text-zinc-600 hidden sm:inline">•</span>
-          <div className="flex items-center gap-2 text-cyan-300">
+          <div className="flex items-center gap-2 text-[#3291FF]">
             <span>commit a82f91</span>
             <span className="text-zinc-600">→</span>
             <span>commit 9bf31e</span>

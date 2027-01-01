@@ -10,13 +10,13 @@ const SEVERITY_CONFIG = {
   },
   high: {
     label: "High",
-    badge: "bg-orange-500/10 text-orange-400 border-orange-500/25",
-    dot: "bg-orange-500",
+    badge: "bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/25",
+    dot: "bg-[#0070F3]",
   },
   medium: {
     label: "Medium",
-    badge: "bg-amber-500/10 text-amber-400 border-amber-500/25",
-    dot: "bg-amber-500",
+    badge: "bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/25",
+    dot: "bg-[#0070F3]",
   },
   low: {
     label: "Low",
@@ -152,7 +152,7 @@ const FindingDetail = ({ finding, onClose, onUpdate }) => {
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
-                  className="shrink-0 text-orange-400"
+                  className="shrink-0 text-[#3291FF]"
                 >
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                   <polyline points="14 2 14 8 20 8" />
@@ -160,7 +160,7 @@ const FindingDetail = ({ finding, onClose, onUpdate }) => {
                 <span>
                   {finding.filePath}
                   {finding.startLine && (
-                    <span className="text-orange-400 font-semibold">
+                    <span className="text-[#3291FF] font-semibold">
                       :{finding.startLine}
                       {finding.endLine && finding.endLine !== finding.startLine
                         ? `-${finding.endLine}`
@@ -198,7 +198,7 @@ const FindingDetail = ({ finding, onClose, onUpdate }) => {
               <h4 className="text-xs font-semibold text-theme-text-secondary uppercase tracking-wider text-[10px]">
                 Description & Vulnerability Details
               </h4>
-              <div className="bg-[#15161a] p-4 rounded-xl">
+              <div className="bg-[#0b0c0f] p-4 rounded-xl">
                 <WritingBenchContent
                   value={finding.description}
                   fallbackMode="markdown"
@@ -246,7 +246,7 @@ const FindingDetail = ({ finding, onClose, onUpdate }) => {
                   <span className="text-[11px] font-semibold text-zinc-300">
                     Suggested Code Fix:
                   </span>
-                  <div className="p-3 rounded-lg bg-[#0d1117] font-mono text-xs text-emerald-300 border border-white/20 overflow-x-auto">
+                  <div className="p-3 rounded-lg bg-[#0d1117] font-mono text-xs text-[#3291FF] border border-white/20 overflow-x-auto">
                     <pre>
                       <code>{finding.aiTriage.suggestedFix}</code>
                     </pre>
@@ -262,7 +262,7 @@ const FindingDetail = ({ finding, onClose, onUpdate }) => {
               <h4 className="text-xs font-semibold text-theme-text-secondary uppercase tracking-wider text-[10px]">
                 Recommended Remediation
               </h4>
-              <div className="text-xs text-theme-text-primary bg-emerald-500/5 border border-emerald-500/20 p-4 rounded-xl leading-relaxed whitespace-pre-wrap">
+              <div className="text-xs text-theme-text-primary bg-[#0070F3]/5 border border-[#0070F3]/20 p-4 rounded-xl leading-relaxed whitespace-pre-wrap">
                 {finding.remediation}
               </div>
             </div>
@@ -312,7 +312,7 @@ const FindingDetail = ({ finding, onClose, onUpdate }) => {
               </span>
               <button
                 onClick={handleReopen}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium text-orange-400 bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/20 transition-all"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium text-[#3291FF] bg-[#0070F3]/10 hover:bg-[#0070F3]/20 border border-[#0070F3]/20 transition-all"
               >
                 Reopen Finding
               </button>
@@ -321,7 +321,7 @@ const FindingDetail = ({ finding, onClose, onUpdate }) => {
             <div className="flex items-center gap-2">
               <button
                 onClick={handleResolve}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 transition-all flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium text-[#3291FF] bg-[#0070F3]/10 hover:bg-[#0070F3]/20 border border-[#0070F3]/20 transition-all flex items-center gap-1.5"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -400,7 +400,7 @@ const FindingDetail = ({ finding, onClose, onUpdate }) => {
                 placeholder="Optional notes or rationale..."
                 value={dismissNotes}
                 onChange={(e) => setDismissNotes(e.target.value)}
-                className="w-full text-xs p-2.5 rounded-lg bg-theme-bg-secondary border border-theme-border-primary/50 text-theme-text-primary focus:outline-none focus:border-orange-500/60"
+                className="w-full text-xs p-2.5 rounded-lg bg-theme-bg-secondary border border-theme-border-primary/50 text-theme-text-primary focus:outline-none focus:border-[#0070F3]/60"
                 rows="2"
               />
 
@@ -413,7 +413,7 @@ const FindingDetail = ({ finding, onClose, onUpdate }) => {
                 </button>
                 <button
                   onClick={handleDismissSubmit}
-                  className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-white bg-orange-500 hover:bg-orange-600 shadow-sm"
+                  className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-white bg-[#0070F3] hover:bg-[#0060DF] shadow-sm"
                 >
                   Confirm Dismiss
                 </button>

@@ -31,16 +31,16 @@ const GeneratingContractView = ({ status, stalled, handleForceRegenerate }) => {
     return (
         <div className="flex flex-col items-center justify-center h-full min-h-[400px] py-12 space-y-8 max-w-xl mx-auto text-center px-4">
             <div className="relative w-24 h-24 flex items-center justify-center">
-                <div className="absolute inset-0 border-t-2 border-r-2 border-emerald-500/30 rounded-full animate-[spin_3s_linear_infinite]" />
-                <div className="absolute inset-2 border-b-2 border-l-2 border-cyan-500/30 rounded-full animate-[spin_2s_linear_infinite_reverse]" />
-                <div className="absolute inset-4 border-t-2 border-l-2 border-teal-500/30 rounded-full animate-[spin_4s_linear_infinite]" />
+                <div className="absolute inset-0 border-t-2 border-r-2 border-[#0070F3]/30 rounded-full animate-[spin_3s_linear_infinite]" />
+                <div className="absolute inset-2 border-b-2 border-l-2 border-[#0070F3]/30 rounded-full animate-[spin_2s_linear_infinite_reverse]" />
+                <div className="absolute inset-4 border-t-2 border-l-2 border-[#0070F3]/30 rounded-full animate-[spin_4s_linear_infinite]" />
                 <div className="w-10 h-10 bg-theme-bg-elevated rounded-full flex items-center justify-center shadow-lg border border-white/5 relative z-10">
-                    <Activity className="w-5 h-5 text-emerald-400 animate-pulse" />
+                    <Activity className="w-5 h-5 text-[#3291FF] animate-pulse" />
                 </div>
             </div>
 
             <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold tracking-widest uppercase">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0070F3]/10 border border-[#0070F3]/20 text-[#3291FF] text-xs font-bold tracking-widest uppercase">
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                     {status || 'GENERATING'}
                 </div>
@@ -55,7 +55,7 @@ const GeneratingContractView = ({ status, stalled, handleForceRegenerate }) => {
                             transition={{ duration: 0.4, ease: "easeOut" }}
                             className="flex flex-col items-center justify-center gap-3"
                         >
-                            <CurrentIcon className="w-6 h-6 text-emerald-500/70" />
+                            <CurrentIcon className="w-6 h-6 text-[#0070F3]/70" />
                             <p className="text-base font-medium text-theme-text-secondary w-[500px] max-w-full">
                                 {GENERATING_MESSAGES[msgIndex].text}
                             </p>
@@ -69,7 +69,7 @@ const GeneratingContractView = ({ status, stalled, handleForceRegenerate }) => {
                     <div 
                         key={i} 
                         className={`h-1 rounded-full transition-all duration-500 ${
-                            i === msgIndex ? 'w-4 bg-emerald-500' : 'w-1.5 bg-white/10'
+                            i === msgIndex ? 'w-4 bg-[#0070F3]' : 'w-1.5 bg-white/10'
                         }`}
                     />
                 ))}
@@ -423,7 +423,7 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
     <div className="bg-[#0D0D0E] rounded-xl overflow-hidden border border-theme-border-subtle relative">
       {loading && contract && (
         <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#0D0D0E]/60 backdrop-blur-md rounded-xl">
-          <Loader2 className="w-8 h-8 animate-spin text-emerald-500 mb-3" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#0070F3] mb-3" />
           <p className="text-sm font-medium text-theme-text-primary">Generating new Verification Contract...</p>
         </div>
       )}
@@ -439,8 +439,8 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
                 v{version}
               </span>
               <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
-                status === 'ACTIVE' || status === 'APPROVED' ? 'bg-emerald-500/10 text-emerald-400' :
-                status === 'DRAFT' ? 'bg-amber-500/10 text-amber-400' : 'bg-theme-bg-overlay text-theme-text-muted'
+                status === 'ACTIVE' || status === 'APPROVED' ? 'bg-[#0070F3]/10 text-[#3291FF]' :
+                status === 'DRAFT' ? 'bg-[#0070F3]/10 text-[#3291FF]' : 'bg-theme-bg-overlay text-theme-text-muted'
               }`}>
                 {status.replace('_', ' ')}
               </span>
@@ -466,15 +466,15 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
       <div className="p-6 space-y-10">
         {/* Ambiguities - only show if there are any */}
         {ambiguities && ambiguities.length > 0 && (
-          <div className="bg-amber-500/5 border border-amber-500/10 rounded-lg p-5">
-            <div className="flex items-center gap-2 text-amber-400 mb-3">
+          <div className="bg-[#0070F3]/5 border border-[#0070F3]/10 rounded-lg p-5">
+            <div className="flex items-center gap-2 text-[#3291FF] mb-3">
               <AlertTriangle className="w-4 h-4" />
               <h3 className="text-sm font-medium">Ambiguity Detected</h3>
             </div>
             <ul className="space-y-2">
               {ambiguities.map((amb, idx) => (
                 <li key={idx} className="text-sm text-theme-text-secondary flex items-start gap-2">
-                  <span className="text-amber-500/50 mt-1">•</span>
+                  <span className="text-[#0070F3]/50 mt-1">•</span>
                   <span>{amb}</span>
                 </li>
               ))}
@@ -500,17 +500,17 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="bg-[#09090b]/80 backdrop-blur-xl border border-emerald-500/20 rounded-2xl overflow-hidden relative shadow-[0_0_40px_rgba(16,185,129,0.05)]"
+            className="bg-[#09090b]/80 backdrop-blur-xl border border-[#0070F3]/20 rounded-2xl overflow-hidden relative shadow-[0_0_40px_rgba(16,185,129,0.05)]"
           >
             {/* Ambient Background Glow */}
-            <div className="absolute top-0 left-1/4 w-1/2 h-32 bg-emerald-500/10 blur-[100px] pointer-events-none" />
+            <div className="absolute top-0 left-1/4 w-1/2 h-32 bg-[#0070F3]/10 blur-[100px] pointer-events-none" />
 
-            <div className="p-5 border-b border-emerald-500/10 flex items-center justify-between bg-gradient-to-r from-emerald-500/10 to-transparent relative z-10">
+            <div className="p-5 border-b border-[#0070F3]/10 flex items-center justify-between bg-gradient-to-r from-[#0070F3]/10 to-transparent relative z-10">
               <div className="flex items-center gap-2.5">
-                <div className="p-1.5 bg-emerald-500/20 rounded-md">
-                  <Sparkles className="w-4 h-4 text-emerald-400" />
+                <div className="p-1.5 bg-[#0070F3]/20 rounded-md">
+                  <Sparkles className="w-4 h-4 text-[#3291FF]" />
                 </div>
-                <h3 className="text-[15px] font-semibold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-cyan-400">
+                <h3 className="text-[15px] font-semibold bg-clip-text text-transparent bg-gradient-to-r from-[#0070F3] to-[#0070F3]">
                   AI Recommended Plan
                 </h3>
               </div>
@@ -527,7 +527,7 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
                             <Clock className="w-3.5 h-3.5" /> Estimated Total Effort
                           </p>
                           <p className="text-4xl font-light text-theme-text-primary tracking-tight">
-                            {totalEstimatedMinutes ? (totalEstimatedMinutes / 60).toFixed(1) : 0}<span className="text-emerald-500 text-3xl font-normal ml-1">h</span>
+                            {totalEstimatedMinutes ? (totalEstimatedMinutes / 60).toFixed(1) : 0}<span className="text-[#0070F3] text-3xl font-normal ml-1">h</span>
                           </p>
                       </div>
                   </div>
@@ -537,7 +537,7 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
                      {subtasks.map((task, i) => {
                          const pct = totalEstimatedMinutes ? ((task.estimatedMinutes || 0) / totalEstimatedMinutes) * 100 : 0;
                          if (pct === 0) return null;
-                         const colors = ['bg-emerald-400', 'bg-emerald-500', 'bg-teal-400', 'bg-cyan-500', 'bg-emerald-300'];
+                         const colors = ['bg-[#0070F3]', 'bg-[#0070F3]', 'bg-[#0070F3]', 'bg-[#0070F3]', 'bg-[#0070F3]'];
                          return (
                            <motion.div 
                              key={i} 
@@ -559,21 +559,21 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3, delay: 0.1 * idx }}
                     key={idx} 
-                    className="group flex flex-col h-full bg-[#121214] border border-theme-border-subtle/80 rounded-xl p-5 hover:border-emerald-500/30 hover:shadow-[0_0_30px_rgba(16,185,129,0.05)] hover:-translate-y-0.5 transition-all duration-300"
+                    className="group flex flex-col h-full bg-[#121214] border border-theme-border-subtle/80 rounded-xl p-5 hover:border-[#0070F3]/30 hover:shadow-[0_0_30px_rgba(16,185,129,0.05)] hover:-translate-y-0.5 transition-all duration-300"
                   >
                     <div className="flex gap-4 h-full">
-                      <div className="font-mono text-sm text-zinc-600 font-medium mt-0.5 group-hover:text-emerald-500/50 transition-colors">
+                      <div className="font-mono text-sm text-zinc-600 font-medium mt-0.5 group-hover:text-[#0070F3]/50 transition-colors">
                         {String(idx + 1).padStart(2, '0')}
                       </div>
                       <div className="flex-1 flex flex-col">
                         <div className="flex items-start justify-between gap-4 mb-2.5">
-                          <h4 className="text-[15px] font-medium text-zinc-100 group-hover:text-emerald-50 transition-colors leading-snug">{task.title}</h4>
+                          <h4 className="text-[15px] font-medium text-zinc-100 group-hover:text-[#3291FF] transition-colors leading-snug">{task.title}</h4>
                           <div className="flex items-center gap-2 shrink-0">
                             {task.priority && (
                               <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold tracking-wide border flex items-center gap-1 ${
                                 task.priority === 'Critical' ? 'bg-red-500/10 text-red-400 border-red-500/20 shadow-[0_0_10px_rgba(239,68,68,0.2)]' :
-                                task.priority === 'High' ? 'bg-amber-500/10 text-amber-400 border-amber-500/20 shadow-[0_0_10px_rgba(245,158,11,0.1)]' :
-                                'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                                task.priority === 'High' ? 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20 shadow-[0_0_10px_rgba(245,158,11,0.1)]' :
+                                'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20'
                               }`}>
                                 <AlertCircle className="w-3 h-3" />
                                 {task.priority}
@@ -595,9 +595,9 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
                                 <div className="flex items-center gap-1.5 mt-0.5">
                                   <span className="text-zinc-200 font-medium text-sm">{(task.estimatedMinutes / 60).toFixed(1)}h</span>
                                   {task.estimateSource === 'manual' ? (
-                                      <span className="text-[9px] text-amber-500 uppercase tracking-wider font-bold ml-1">Manual</span>
+                                      <span className="text-[9px] text-[#0070F3] uppercase tracking-wider font-bold ml-1">Manual</span>
                                   ) : (
-                                      <span className="text-[9px] text-emerald-500 uppercase tracking-wider font-bold ml-1">AI</span>
+                                      <span className="text-[9px] text-[#0070F3] uppercase tracking-wider font-bold ml-1">AI</span>
                                   )}
                                 </div>
                               </div>
@@ -626,13 +626,13 @@ const VerificationContractView = ({ teamId, issueId, myRole, onContractChange })
         {/* Strategic Directives */}
         {strategicDirectives && strategicDirectives.length > 0 && (
           <section>
-            <h3 className="text-xs font-semibold text-emerald-500/80 uppercase tracking-wider mb-4">Strategic Directives</h3>
+            <h3 className="text-xs font-semibold text-[#0070F3]/80 uppercase tracking-wider mb-4">Strategic Directives</h3>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {strategicDirectives.map((directive, idx) => (
-                  <div key={idx} className="bg-emerald-500/5 rounded-lg p-4 border border-emerald-500/10">
+                  <div key={idx} className="bg-[#0070F3]/5 rounded-lg p-4 border border-[#0070F3]/10">
                     <div className="flex justify-between items-start mb-2">
-                      <span className="text-sm font-medium text-emerald-100">{directive.description}</span>
-                      <span className={`text-xs px-2 py-0.5 rounded-full ${directive.priority === 'Critical' ? 'bg-red-500/20 text-red-400' : directive.priority === 'High' ? 'bg-amber-500/20 text-amber-400' : 'bg-emerald-500/20 text-emerald-400'}`}>
+                      <span className="text-sm font-medium text-[#3291FF]">{directive.description}</span>
+                      <span className={`text-xs px-2 py-0.5 rounded-full ${directive.priority === 'Critical' ? 'bg-red-500/20 text-red-400' : directive.priority === 'High' ? 'bg-[#0070F3]/20 text-[#3291FF]' : 'bg-[#0070F3]/20 text-[#3291FF]'}`}>
                         {directive.priority || 'Medium'}
                       </span>
                     </div>

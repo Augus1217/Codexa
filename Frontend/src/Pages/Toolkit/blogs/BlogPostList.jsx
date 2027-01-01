@@ -37,7 +37,7 @@ export default function BlogPostList({ category, onBack, onSelectPost, bookmarke
 
           <div className="space-y-4 relative z-10 max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-widest text-theme-text-primary/90">
-              <Trophy size={13} className="text-amber-400" />
+              <Trophy size={13} className="text-[#3291FF]" />
               <span>{category.name} Pillar</span>
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-theme-text-primary">
@@ -139,7 +139,7 @@ export default function BlogPostList({ category, onBack, onSelectPost, bookmarke
                         </span>
                         {post.author?.credential && (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/[0.06] text-theme-text-primary/90 text-[10px] font-mono font-extrabold tracking-wide">
-                            <Award size={11} className="text-amber-400 shrink-0" />
+                            <Award size={11} className="text-[#3291FF] shrink-0" />
                             <span>{post.author.credential}</span>
                           </span>
                         )}

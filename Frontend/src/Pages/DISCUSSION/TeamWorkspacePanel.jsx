@@ -416,7 +416,7 @@ const TeamWorkspacePanel = () => {
             <div className="space-y-4">
               <div>
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-theme-text-disabled mb-1.5">Description / About</span>
-                <div className="bg-[#15161a] p-4 rounded-xl min-h-[60px]">
+                <div className="bg-[#0b0c0f] p-4 rounded-xl min-h-[60px]">
                   <WritingBenchContent
                     value={team.description}
                     fallbackMode="markdown"

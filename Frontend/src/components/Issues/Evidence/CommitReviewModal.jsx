@@ -80,7 +80,7 @@ const CommitReviewModal = ({ isOpen, onClose, selectedCommits, issueId, projectI
                                     className="bg-[#000000] border border-white/[0.05] hover:border-theme-border-primary/10 rounded-xl p-3 flex items-center justify-between gap-3 cursor-pointer group transition-colors"
                                 >
                                     <div className="flex items-center gap-3 min-w-0">
-                                        <div className="w-5 h-5 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+                                        <div className="w-5 h-5 rounded-full bg-[#0070F3]/10 border border-[#0070F3]/20 flex items-center justify-center text-[#3291FF] shrink-0">
                                             <Check className="w-3 h-3" />
                                         </div>
                                         <div className="flex-1 min-w-0">

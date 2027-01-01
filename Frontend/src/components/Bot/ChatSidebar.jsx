@@ -27,10 +27,10 @@ import ShastraSettings from "./ShastraSettings";
  */
 const TOPIC_COLORS = {
     Resume: "bg-zinc-300 border-white/30 text-zinc-300",
-    Interview: "bg-emerald-400 border-emerald-500/30 text-emerald-300",
+    Interview: "bg-[#0070F3] border-[#0070F3]/30 text-[#3291FF]",
     DevConnect: "bg-blue-400 border-blue-500/30 text-blue-300",
-    ProjectManager: "bg-pink-400 border-pink-500/30 text-pink-300",
-    DevToolkit: "bg-amber-400 border-amber-500/30 text-amber-300",
+    ProjectManager: "bg-[#0070F3] border-[#0070F3]/30 text-[#3291FF]",
+    DevToolkit: "bg-[#0070F3] border-[#0070F3]/30 text-[#3291FF]",
     General: "bg-zinc-400 border-zinc-500/30 text-theme-text-secondary",
 };
 
@@ -153,7 +153,7 @@ const ConversationItem = ({
                 />
                 <button
                     onClick={handleRenameSubmit}
-                    className="p-1 text-emerald-400 hover:bg-emerald-500/20 rounded-lg transition-colors"
+                    className="p-1 text-[#3291FF] hover:bg-[#0070F3]/20 rounded-lg transition-colors"
                 >
                     <Check className="w-3.5 h-3.5" />
                 </button>
@@ -247,7 +247,7 @@ const ConversationItem = ({
                                     }}
                                     className="w-full flex items-center gap-2 px-3 py-1.5 hover:bg-white/10 text-left transition-colors"
                                 >
-                                    <Pin className="w-3.5 h-3.5 text-amber-400" />
+                                    <Pin className="w-3.5 h-3.5 text-[#3291FF]" />
                                     <span>{convo.isPinned ? "Unpin chat" : "Pin chat"}</span>
                                 </button>
                                 <button

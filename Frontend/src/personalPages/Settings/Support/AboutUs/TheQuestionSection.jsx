@@ -15,7 +15,7 @@ const TheQuestionSection = () => {
           A project board can tell you something was marked <span className="text-zinc-200 font-semibold underline decoration-zinc-700 underline-offset-8">Done</span>.
         </p>
         <p className="text-3xl sm:text-5xl lg:text-6xl font-black text-theme-text-primary leading-tight">
-          But can it tell you what <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300">actually happened</span> in the code?
+          But can it tell you what <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#3291FF] to-[#3291FF]">actually happened</span> in the code?
         </p>
       </div>
 
@@ -31,28 +31,28 @@ const TheQuestionSection = () => {
             <span className="text-rose-400 font-bold">UNVERIFIED CLAIM</span>
           </div>
           <div className="text-lg font-bold text-theme-text-primary mb-1">Issue #142 — Implement Authentication Flow</div>
-          <div className="text-xs text-theme-text-muted">Assigned: Ankit Sharma • Status: <span className="text-emerald-400 font-bold">Done ✓</span></div>
+          <div className="text-xs text-theme-text-muted">Assigned: Ankit Sharma • Status: <span className="text-[#3291FF] font-bold">Done ✓</span></div>
         </motion.div>
 
         {/* Luminous Connector extending down */}
         <div className="flex flex-col items-center my-2">
-          <div className="w-[1px] h-12 bg-gradient-to-b from-white/30 via-cyan-400 to-cyan-400" />
-          <div className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(6,182,212,0.8)]" />
-          <div className="w-[1px] h-12 bg-gradient-to-b from-cyan-400 to-emerald-400" />
+          <div className="w-[1px] h-12 bg-gradient-to-b from-white/30 via-[#0070F3] to-[#0070F3]" />
+          <div className="w-2 h-2 rounded-full bg-[#0070F3] shadow-[0_0_10px_rgba(6,182,212,0.8)]" />
+          <div className="w-[1px] h-12 bg-gradient-to-b from-[#0070F3] to-[#0070F3]" />
         </div>
 
         {/* Code Reality Fragment */}
         <motion.div
           whileHover={{ y: -2 }}
-          className="w-full p-6 bg-gradient-to-b from-emerald-500/[0.06] to-transparent rounded-2xl backdrop-blur-md"
+          className="w-full p-6 bg-gradient-to-b from-[#0070F3]/[0.06] to-transparent rounded-2xl backdrop-blur-md"
         >
           <div className="flex justify-between items-center text-xs text-theme-text-disabled mb-2">
             <span>REPOSITORY REALITY</span>
-            <span className="text-emerald-400 font-bold">GROUND TRUTH SIGNAL</span>
+            <span className="text-[#3291FF] font-bold">GROUND TRUTH SIGNAL</span>
           </div>
           <div className="text-lg font-bold text-theme-text-primary mb-1">commit a82f91c — JWT auth & refresh token rotation</div>
           <div className="text-xs text-theme-text-muted">
-            17 files changed • <span className="text-emerald-400">+421</span> / <span className="text-rose-400">-182</span> lines
+            17 files changed • <span className="text-[#3291FF]">+421</span> / <span className="text-rose-400">-182</span> lines
           </div>
         </motion.div>
       </div>

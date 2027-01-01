@@ -358,11 +358,11 @@ const EditProfile = () => {
                 {/* ================= HERO HEADER ================= */}
                 <div className="w-full flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 pb-6 border-b border-theme-border-primary/10 z-10">
                     <div>
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-3">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0070F3]/10 border border-[#0070F3]/20 mb-3">
                             <Sparkles className="text-theme-text-primary w-4 h-4" />
-                            <span className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Identity Hub</span>
+                            <span className="text-xs font-semibold uppercase tracking-wider text-[#3291FF]">Identity Hub</span>
                         </div>
-                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black bg-gradient-to-r from-white via-gray-100 to-cyan-400 bg-clip-text text-transparent tracking-tight">
+                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black bg-gradient-to-r from-white via-gray-100 to-[#0070F3] bg-clip-text text-transparent tracking-tight">
                             Edit Main Profile
                         </h1>
                         <p className="text-base sm:text-lg text-gray-400 mt-2 max-w-2xl font-normal leading-relaxed">
@@ -431,7 +431,7 @@ const EditProfile = () => {
                                 title="Copy Email"
                                 className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-theme-text-primary transition-all duration-200 shrink-0"
                             >
-                                {copiedEmail ? <Check className="w-4 h-4 text-emerald-400 animate-in zoom-in-50" /> : <Copy className="w-4 h-4" />}
+                                {copiedEmail ? <Check className="w-4 h-4 text-[#3291FF] animate-in zoom-in-50" /> : <Copy className="w-4 h-4" />}
                             </button>
                         </div>
 
@@ -476,11 +476,11 @@ const EditProfile = () => {
                             </div>
 
                             {/* About Bio */}
-                            <div className="p-4 rounded-2xl bg-[#15161a] space-y-2">
+                            <div className="p-4 rounded-2xl bg-[#0b0c0f] space-y-2">
                                 <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
                                     <FileText className="w-3.5 h-3.5 text-theme-text-primary" /> Bio & About
                                 </span>
-                                <ExpandableMistBlock collapsedHeight={140} mistColor="#15161a">
+                                <ExpandableMistBlock collapsedHeight={140} mistColor="#0b0c0f">
                                     <WritingBenchContent
                                         value={user?.about}
                                         fallbackMode="markdown"

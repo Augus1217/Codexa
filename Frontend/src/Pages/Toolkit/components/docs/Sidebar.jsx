@@ -96,7 +96,7 @@ export default function Sidebar({ topics = [], categories = null, activeTopic, o
           <Layers size={13} className="text-blue-400" />
           Table of Contents
         </p>
-        <span className="text-[11px] font-mono text-orange-400 border border-orange-500/30 bg-orange-500/10 px-2 py-0.5 rounded-full">
+        <span className="text-[11px] font-mono text-[#3291FF] border border-[#0070F3]/30 bg-[#0070F3]/10 px-2 py-0.5 rounded-full">
           {topics.length} topics
         </span>
       </div>

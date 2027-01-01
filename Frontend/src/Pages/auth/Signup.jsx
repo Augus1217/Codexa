@@ -419,8 +419,8 @@ const Signup = () => {
   const getPasswordStrengthColor = () => {
     if (passwordStrength === 0) return 'bg-gray-600';
     if (passwordStrength <= 2) return 'bg-red-500';
-    if (passwordStrength === 3) return 'bg-yellow-500';
-    return 'bg-green-500';
+    if (passwordStrength === 3) return 'bg-[#0070F3]';
+    return 'bg-[#0070F3]';
   };
 
 
@@ -699,7 +699,7 @@ bg-[size:100%_100%,130px_130px,130px_130px]
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-secondary-content">Password strength:</span>
-                  <span className={`font-medium ${passwordStrength <= 2 ? 'text-white' : passwordStrength === 3 ? 'text-yellow-400' : 'text-green-400'}`}>
+                  <span className={`font-medium ${passwordStrength <= 2 ? 'text-white' : passwordStrength === 3 ? 'text-[#3291FF]' : 'text-[#3291FF]'}`}>
                     {passwordStrength <= 2 ? 'Weak' : passwordStrength === 3 ? 'Medium' : 'Strong'}
                   </span>
                 </div>
@@ -710,19 +710,19 @@ bg-[size:100%_100%,130px_130px,130px_130px]
                   />
                 </div>
                 <ul className="text-xs text-info space-y-1 ml-3">
-                  <li className={`flex items-center gap-2 ${formData.password.length >= 8 ? 'text-green-600' : ''}`}>
+                  <li className={`flex items-center gap-2 ${formData.password.length >= 8 ? 'text-[#0060DF]' : ''}`}>
                     <span>{formData.password.length >= 8 ? '✓' : '○'}</span>
                     At least 8 characters
                   </li>
-                  <li className={`flex items-center gap-2 ${/[A-Z]/.test(formData.password) ? 'text-green-600' : ''}`}>
+                  <li className={`flex items-center gap-2 ${/[A-Z]/.test(formData.password) ? 'text-[#0060DF]' : ''}`}>
                     <span>{/[A-Z]/.test(formData.password) ? '✓' : '○'}</span>
                     One uppercase letter
                   </li>
-                  <li className={`flex items-center gap-2 ${/[0-9]/.test(formData.password) ? 'text-green-600' : ''}`}>
+                  <li className={`flex items-center gap-2 ${/[0-9]/.test(formData.password) ? 'text-[#0060DF]' : ''}`}>
                     <span>{/[0-9]/.test(formData.password) ? '✓' : '○'}</span>
                     One number
                   </li>
-                  <li className={`flex items-center gap-2 ${/[^A-Za-z0-9]/.test(formData.password) ? 'text-green-600' : ''}`}>
+                  <li className={`flex items-center gap-2 ${/[^A-Za-z0-9]/.test(formData.password) ? 'text-[#0060DF]' : ''}`}>
                     <span>{/[^A-Za-z0-9]/.test(formData.password) ? '✓' : '○'}</span>
                     One special character
                   </li>

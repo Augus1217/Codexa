@@ -36,10 +36,10 @@ export default function RoadmapHeader({ title, description, overallScore, onBack
                             <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Readiness Score</span>
                             <span className="text-lg font-bold text-gray-900 leading-none">{overallScore.score}<span className="text-gray-400 text-sm">/100</span></span>
                         </div>
-                        <div className="w-10 h-10 rounded-full border-4 border-emerald-100 flex items-center justify-center relative">
+                        <div className="w-10 h-10 rounded-full border-4 border-[#3291FF] flex items-center justify-center relative">
                             <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 36 36">
                                 <path
-                                    className="text-emerald-500"
+                                    className="text-[#0070F3]"
                                     strokeDasharray={`${overallScore.score}, 100`}
                                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                                     fill="none"

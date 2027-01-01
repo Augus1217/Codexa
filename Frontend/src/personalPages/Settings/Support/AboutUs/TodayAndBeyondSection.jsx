@@ -33,7 +33,7 @@ const TodayAndBeyondSection = () => {
       <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 max-w-3xl mx-auto font-mono text-xs text-theme-text-muted my-12">
         {visions.map((v, i) => (
           <div key={v} className="flex items-center gap-3 group hover:text-theme-text-primary transition-colors cursor-default">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/80" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0070F3]/80" />
             <span>{v}</span>
             {i < visions.length - 1 && <span className="text-zinc-700 hidden sm:inline">•</span>}
           </div>

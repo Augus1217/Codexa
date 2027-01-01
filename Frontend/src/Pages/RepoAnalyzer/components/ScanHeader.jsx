@@ -11,8 +11,8 @@ const ScanHeader = ({
   const getStatusBadge = () => {
     if (scanning) {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#0070F3]/10 text-[#3291FF] border border-[#0070F3]/20">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#0070F3] animate-pulse" />
           Scanning...
         </span>
       );
@@ -29,8 +29,8 @@ const ScanHeader = ({
     switch (scan.status) {
       case "completed":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#0070F3]/10 text-[#3291FF] border border-[#0070F3]/20">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0070F3]" />
             Scan Complete
           </span>
         );
@@ -184,7 +184,7 @@ const ScanHeader = ({
           ) : (
             <button
               onClick={onStartScan}
-              className="px-4 py-2 rounded-xl text-xs font-medium text-white bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 shadow-md shadow-orange-500/20 active:scale-[0.98] transition-all flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl text-xs font-medium text-white bg-gradient-to-r from-[#0070F3] to-[#0070F3] hover:from-[#0060DF] hover:to-[#0060DF] shadow-md shadow-[#0070F3]/20 active:scale-[0.98] transition-all flex items-center gap-1.5"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

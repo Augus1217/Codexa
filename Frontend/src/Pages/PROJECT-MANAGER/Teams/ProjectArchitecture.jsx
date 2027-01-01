@@ -340,10 +340,10 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
         className="mb-2"
         tabClassName="text-[13px]"
         rightContent={
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center shrink-0">
             {generationAllowed && (
               <ArchitectureRegenerateTip
-                key={`${projectId}-${meta?.commitSha || meta?.analyzedAt || 'tip'}`}
+                key={projectId}
                 architecture={architecture}
                 meta={meta}
                 isStale={isStale}
@@ -356,7 +356,7 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
               disabled={!generationAllowed}
               aria-label="Regenerate architecture (N + R)"
               aria-keyshortcuts="n r"
-              className={`h-11 px-4 rounded-xl inline-flex items-center justify-center gap-2 text-[13px] font-bold tracking-tight transition-all duration-200 shrink-0 ${
+              className={`relative z-10 h-11 px-4 rounded-xl inline-flex items-center justify-center gap-2 text-[13px] font-bold tracking-tight transition-all duration-200 shrink-0 ${
                 generationAllowed
                   ? 'bg-white hover:bg-zinc-200 active:scale-95 text-black cursor-pointer shadow-[0_6px_20px_rgba(255,255,255,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black'
                   : 'bg-white/[0.05] text-zinc-500 cursor-not-allowed'
@@ -394,10 +394,10 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
 
       {/* Disconnected Repository Warning */}
       {architecture && repoState.status !== 'SYNCED' && (
-        <div className="flex items-start gap-3 p-4 mt-4 bg-amber-500/10 rounded-xl">
-          <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 p-4 mt-4 bg-[#0070F3]/10 rounded-xl">
+          <AlertCircle className="w-4 h-4 text-[#3291FF] shrink-0 mt-0.5" />
           <div className="flex-1">
-            <h4 className="text-xs font-semibold text-amber-300">Repository disconnected</h4>
+            <h4 className="text-xs font-semibold text-[#3291FF]">Repository disconnected</h4>
             <p className="text-xs text-zinc-400 mt-0.5">
               This architecture was generated from a repository that is no longer synced. You can still browse it, but regeneration requires an active sync.
             </p>
@@ -418,7 +418,7 @@ const ProjectArchitecture = ({ teamId, projectId, repository }) => {
 
       {/* Stale Warning */}
       {isStale && generationAllowed && (
-        <div className="flex items-center justify-between gap-3 p-4 mt-4 bg-[#111215] rounded-xl">
+        <div className="flex items-center justify-between gap-3 p-4 mt-4 bg-[#090a0d] rounded-xl">
           <div className="flex items-start gap-3">
             <AlertCircle className="w-4 h-4 text-zinc-300 shrink-0 mt-0.5" />
             <div>

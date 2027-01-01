@@ -419,8 +419,8 @@ const PrivacyPolicyHub = () => {
                             <span className="text-xl font-bold text-white tracking-tight block">
                                 April 20, 2026
                             </span>
-                            <span className="text-xs text-emerald-400 font-mono flex items-center gap-1.5 mt-1">
-                                <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse" />
+                            <span className="text-xs text-[#3291FF] font-mono flex items-center gap-1.5 mt-1">
+                                <span className="w-2 h-2 rounded-full bg-[#0070F3] inline-block animate-pulse" />
                                 Effective Immediately
                             </span>
                         </div>
@@ -435,8 +435,8 @@ const PrivacyPolicyHub = () => {
                                 {[
                                     { dot: '#fff', label: 'DPDP Act 2023 compliant' },
                                     { dot: '#6ba3ff', label: 'GDPR ready (EU users)' },
-                                    { dot: '#f59e0b', label: 'IT Act 2000 & SPI Rules' },
-                                    { dot: '#a78bfa', label: 'No data sold ever' },
+                                    { dot: '#0070F3', label: 'IT Act 2000 & SPI Rules' },
+                                    { dot: '#3291FF', label: 'No data sold ever' },
                                 ].map(item => (
                                     <div key={item.label} className="flex items-center gap-2">
                                         <div style={{ backgroundColor: item.dot }} className="w-1.5 h-1.5 rounded-full shrink-0" />

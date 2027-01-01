@@ -156,7 +156,7 @@ const MessageBubble = React.memo(function MessageBubble({
                             <button
                                 onClick={handleEditSubmit}
                                 disabled={!editText.trim() || editText.trim() === message.text || isStreaming}
-                                className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-zinc-700 to-pink-600 hover:from-zinc-700 hover:to-pink-500 disabled:opacity-50 disabled:cursor-not-allowed text-theme-text-primary text-xs font-bold transition-all shadow-md"
+                                className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-zinc-700 to-[#0060DF] hover:from-zinc-700 hover:to-[#0070F3] disabled:opacity-50 disabled:cursor-not-allowed text-theme-text-primary text-xs font-bold transition-all shadow-md"
                             >
                                 Save & Submit
                             </button>
@@ -312,11 +312,11 @@ const MessageBubble = React.memo(function MessageBubble({
                             if (isExternal) window.open(href, "_blank", "noopener,noreferrer");
                             else navigate(href);
                         }}
-                        className="inline-flex items-center gap-1 font-semibold text-zinc-300 hover:text-pink-400 transition-colors border-b border-white/30 hover:border-pink-400 cursor-pointer group/link align-baseline"
+                        className="inline-flex items-center gap-1 font-semibold text-zinc-300 hover:text-[#3291FF] transition-colors border-b border-white/30 hover:border-[#0070F3] cursor-pointer group/link align-baseline"
                     >
                         {children}
                         {isExternal ? (
-                            <ExternalLink className="w-3 h-3 text-zinc-300/70 group-hover/link:text-pink-400" />
+                            <ExternalLink className="w-3 h-3 text-zinc-300/70 group-hover/link:text-[#3291FF]" />
                         ) : (
                             <ArrowRight className="w-3.5 h-3.5 opacity-70 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 transition-all" />
                         )}
@@ -367,7 +367,7 @@ const MessageBubble = React.memo(function MessageBubble({
             code: ({ className, children, ...props }) => {
                 // Since block code is intercepted by `pre`, anything reaching `code` is strictly inline code.
                 return (
-                    <code className="px-1.5 py-0.5 rounded-md bg-[#121216] text-pink-300 font-mono text-[13px] shadow-sm mx-0.5 align-baseline" {...props}>
+                    <code className="px-1.5 py-0.5 rounded-md bg-[#121216] text-[#3291FF] font-mono text-[13px] shadow-sm mx-0.5 align-baseline" {...props}>
                         {children}
                     </code>
                 );
@@ -450,8 +450,8 @@ const MessageBubble = React.memo(function MessageBubble({
                     >
                         {copied ? (
                             <>
-                                <Check className="w-3.5 h-3.5 text-emerald-400" />
-                                <span className="text-emerald-400">Copied</span>
+                                <Check className="w-3.5 h-3.5 text-[#3291FF]" />
+                                <span className="text-[#3291FF]">Copied</span>
                             </>
                         ) : (
                             <>
@@ -525,7 +525,7 @@ const MessageBubble = React.memo(function MessageBubble({
                             <div className="flex items-center justify-between text-xs font-semibold text-rose-300">
                                 <span>What was unsatisfying about this answer? (Optional)</span>
                                 {feedbackSubmitted && (
-                                    <span className="text-emerald-400 text-[11px] font-medium animate-pulse">
+                                    <span className="text-[#3291FF] text-[11px] font-medium animate-pulse">
                                         Thank you for your feedback!
                                     </span>
                                 )}

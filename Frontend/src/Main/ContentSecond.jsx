@@ -4,7 +4,7 @@ import React from "react";
 const ACCENTS = {
   blue: { icon: "text-[#e4e4e7]", soft: "bg-[#e4e4e7]/10", glow: "bg-[#e4e4e7]" },
   purple: { icon: "text-[#a1a1aa]", soft: "bg-[#a1a1aa]/10", glow: "bg-[#a1a1aa]" },
-  orange: { icon: "text-[#F59E0B]", soft: "bg-[#F59E0B]/10", glow: "bg-[#F59E0B]" },
+  orange: { icon: "text-[#0070F3]", soft: "bg-[#0070F3]/10", glow: "bg-[#0070F3]" },
 };
 
 
@@ -80,7 +80,7 @@ const DashboardMockup = () => (
   <div className="relative h-full w-full overflow-hidden rounded-[28px] bg-gradient-to-br from-[#F6F5FF] via-[#FAFAFC] to-white p-4 shadow-[0_1px_2px_rgba(15,15,35,0.04),0_24px_48px_-16px_rgba(67,56,202,0.18)] ring-1 ring-black/[0.04]">
     {/* ambient glow */}
     <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gradient-to-br from-white/30 to-white/10 blur-3xl" />
-    <div className="pointer-events-none absolute -left-8 bottom-0 h-32 w-32 rounded-full bg-amber-200/20 blur-3xl" />
+    <div className="pointer-events-none absolute -left-8 bottom-0 h-32 w-32 rounded-full bg-[#0070F3]/20 blur-3xl" />
 
     {/* top bar */}
     <div className="relative flex items-center gap-2.5 rounded-2xl bg-white/90 px-3.5 py-2.5 shadow-[0_1px_2px_rgba(15,15,35,0.04),0_8px_20px_-8px_rgba(15,15,35,0.08)] ring-1 ring-black/[0.04] backdrop-blur">
@@ -109,7 +109,7 @@ const DashboardMockup = () => (
       {[
         { tint: "from-zinc-200 to-zinc-200", w: "w-[85%]" },
         { tint: "from-zinc-200 to-zinc-200", w: "w-[65%]" },
-        { tint: "from-amber-100 to-amber-50", w: "w-[75%]" },
+        { tint: "from-[#3291FF] to-[#3291FF]", w: "w-[75%]" },
       ].map((row, i) => (
         <div key={i} className="flex items-center gap-2.5">
           <div className={`h-7 w-7 shrink-0 rounded-xl bg-gradient-to-br ${row.tint} ring-1 ring-black/[0.03]`} />
@@ -128,7 +128,7 @@ const DashboardMockup = () => (
     <div className="absolute bottom-4 right-4 flex items-center gap-1 rounded-full bg-white/95 px-2 py-1.5 shadow-[0_8px_20px_-6px_rgba(15,15,35,0.18)] ring-1 ring-black/[0.04] backdrop-blur">
       <div className="h-5 w-5 rounded-full bg-gradient-to-br from-zinc-700 to-zinc-700 ring-2 ring-white" />
       <div className="h-5 w-5 rounded-full bg-gradient-to-br from-zinc-300 to-zinc-700 ring-2 ring-white" />
-      <div className="h-5 w-5 rounded-full bg-gradient-to-br from-amber-400 to-amber-500 ring-2 ring-white" />
+      <div className="h-5 w-5 rounded-full bg-gradient-to-br from-[#0070F3] to-[#0070F3] ring-2 ring-white" />
     </div>
   </div>
 );
@@ -141,8 +141,8 @@ const ChatMockup = () => (
     <div className="relative flex items-center justify-between border-b border-black/[0.05] pb-3">
       <div className="flex items-center gap-1.5">
         <span className="h-2.5 w-2.5 rounded-full bg-rose-300" />
-        <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
-        <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#0070F3]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#0070F3]" />
       </div>
       <div className="h-5 w-24 rounded-full bg-gray-50 ring-1 ring-black/[0.04]" />
       <div className="flex -space-x-1.5">
@@ -202,8 +202,8 @@ const ChatMockup = () => (
 const PHONE_ROWS = [
   { grad: "from-zinc-300 to-zinc-700", unread: true, time: "9:41" },
   { grad: "from-zinc-300 to-zinc-700", unread: false, time: "9:24" },
-  { grad: "from-amber-400 to-amber-500", unread: true, time: "Mon" },
-  { grad: "from-emerald-400 to-emerald-500", unread: false, time: "Sun" },
+  { grad: "from-[#0070F3] to-[#0070F3]", unread: true, time: "Mon" },
+  { grad: "from-[#0070F3] to-[#0070F3]", unread: false, time: "Sun" },
 ];
 
 const PhoneMockup = () => (
@@ -217,7 +217,7 @@ const PhoneMockup = () => (
 
           <div className="flex items-center justify-between px-4 pt-8">
             <span className="text-[10px] font-semibold tracking-wide text-gray-900">Messages</span>
-            <div className="relative h-5 w-5 rounded-full bg-gradient-to-br from-amber-300 to-amber-400 shadow-[0_2px_6px_rgba(251,191,36,0.5)]">
+            <div className="relative h-5 w-5 rounded-full bg-gradient-to-br from-[#3291FF] to-[#0070F3] shadow-[0_2px_6px_rgba(251,191,36,0.5)]">
               <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white" />
             </div>
           </div>
@@ -310,7 +310,7 @@ const CollaborationSection = () => {
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-[8%] top-[52%] h-[420px] w-[420px] rounded-full bg-white/10 blur-3xl" />
         <div className="absolute right-[10%] top-[38%] h-[380px] w-[380px] rounded-full bg-white/10 blur-3xl" />
-        <div className="absolute bottom-0 left-1/2 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-amber-500/10 blur-3xl" />
+        <div className="absolute bottom-0 left-1/2 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-[#0070F3]/10 blur-3xl" />
       </div>
 
       <div className="relative mx-auto max-w-[1500px] px-5 py-16 md:px-8 md:py-24">

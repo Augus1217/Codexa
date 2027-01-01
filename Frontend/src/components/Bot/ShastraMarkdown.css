@@ -125,7 +125,7 @@
 .Codexa-roadmap-layout > h1, 
 .Codexa-roadmap-layout > h2:first-child {
     text-align: center;
-    background: linear-gradient(135deg, #e4e4e7, #e4e4e7, #f472b6);
+    background: linear-gradient(135deg, #e4e4e7, #e4e4e7, #3291FF);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     font-size: 1.75rem;
@@ -135,7 +135,7 @@
 
 .Codexa-roadmap-layout h2 {
     font-size: 1.1rem;
-    color: #a78bfa; /* purple-400 */
+    color: #3291FF; /* purple-400 */
     text-transform: uppercase;
     letter-spacing: 0.05em;
     border-bottom: none;
@@ -219,7 +219,7 @@
     width: 0.75rem;
     height: 0.75rem;
     background: #111116;
-    border: 2px solid #ec4899; /* pink-500 */
+    border: 2px solid #0070F3; /* pink-500 */
     border-radius: 50%;
     z-index: 10;
 }

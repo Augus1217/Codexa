@@ -81,7 +81,7 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                             <h2 className="text-sm font-bold text-theme-text-primary tracking-tight leading-tight flex items-center gap-2">
                                 Commit Details
                                 {details?.commit?.verification?.verified && (
-                                    <span className="flex items-center gap-1 text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 rounded-full">
+                                    <span className="flex items-center gap-1 text-[10px] text-[#3291FF] bg-[#0070F3]/10 border border-[#0070F3]/20 px-1.5 py-0.5 rounded-full">
                                         <CheckCircle2 className="w-3 h-3" />
                                         Verified
                                     </span>
@@ -181,7 +181,7 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                                     
                                     {details.stats && (
                                         <div className="flex items-center gap-4 text-xs font-mono">
-                                            <span className="text-emerald-400 flex items-center gap-1">
+                                            <span className="text-[#3291FF] flex items-center gap-1">
                                                 <PlusCircle className="w-3 h-3" />
                                                 {details.stats.additions}
                                             </span>
@@ -194,7 +194,7 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                                 </div>
 
                                 {!details.hasFullDiff && details.diffError && (
-                                    <div className="flex gap-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-500 text-xs">
+                                    <div className="flex gap-3 p-4 rounded-xl bg-[#0070F3]/10 border border-[#0070F3]/20 text-[#0070F3] text-xs">
                                         <AlertCircle className="w-4 h-4 shrink-0" />
                                         <p>{details.diffError}</p>
                                     </div>
@@ -212,7 +212,7 @@ export default function CommitModal({ commit, projectId, repository, onClose }) 
                                                 </div>
                                                 <div className="flex items-center gap-3 shrink-0">
                                                     <div className="flex items-center text-xs font-mono">
-                                                        {file.additions > 0 && <span className="text-emerald-400">+{file.additions}</span>}
+                                                        {file.additions > 0 && <span className="text-[#3291FF]">+{file.additions}</span>}
                                                         {file.deletions > 0 && <span className="text-red-400 ml-2">-{file.deletions}</span>}
                                                     </div>
                                                 </div>

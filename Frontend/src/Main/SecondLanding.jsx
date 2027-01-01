@@ -45,9 +45,9 @@ const SecondLanding = () => {
             <div className="w-[95%] max-w-[1500px] mx-auto flex flex-col items-center justify-between">
                 <div className="w-full flex flex-col items-start mb-6 lg:mb-8">
                     <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-[1.06] tracking-[-0.035em] text-white text-left">
-                        The Smartest Way to Prepare for{" "}
+                        Map Every Repo. Ship{" "}
                         <span className="font-editorial italic font-normal tracking-[-0.01em] text-zinc-300">
-                            Every Job.
+                            Verified Code.
                         </span>
                     </h2>
                 </div>
@@ -67,14 +67,14 @@ const SecondLanding = () => {
                             {/* Content */}
                             <div className="relative z-10 w-full sm:w-1/2 lg:w-full flex-1 flex flex-col justify-center px-1 pb-1">
                                 <h3 className="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-white font-display mb-4">
-                                    Deep Analysis
+                                    Architecture Intelligence
                                 </h3>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
-                                    <BulletItem dark text="Auditing your project goals at several levels" />
-                                    <BulletItem dark text="Generating the deep analysis report" />
-                                    <BulletItem dark text="Instant feedback for the strengths and weaknesses" />
-                                    <BulletItem dark text="Plan a strategy to execute your architecture" />
+                                    <BulletItem dark text="Auto-map apps, APIs, queues & infra from GitHub" />
+                                    <BulletItem dark text="Trace Mongoose, Prisma & SQL schema relations live" />
+                                    <BulletItem dark text="Detect unresolved refs, drift & stale snapshots" />
+                                    <BulletItem dark text="Re-scan every graph and model view on demand" />
                                 </div>
                             </div>
                         </div>
@@ -109,14 +109,14 @@ const SecondLanding = () => {
                             {/* Content */}
                             <div className="relative z-10 w-full sm:w-1/2 lg:w-full flex-1 flex flex-col justify-center px-1 pb-1">
                                 <h3 className="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-white font-display mb-4">
-                                    ATS Optimized Content Generation
+                                    AI-Verified Execution
                                 </h3>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
-                                    <BulletItem dark text="Keyword Optimization" />
-                                    <BulletItem dark text="Achievement-Driven Content" />
-                                    <BulletItem dark text="Better ATS Score & Focused on Results" />
-                                    <BulletItem dark text="Role-Specific Tailoring" />
+                                    <BulletItem dark text="3-agent adversarial verification before issue closure" />
+                                    <BulletItem dark text="AI-generated contracts tied directly to PR evidence" />
+                                    <BulletItem dark text="Automated checks across commits, diffs & artifacts" />
+                                    <BulletItem dark text="Human-review escalation when confidence runs low" />
                                 </div>
                             </div>
                         </div>

@@ -1,11 +1,21 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 import BASE_URL from '../../auth/baseURL';
 
-const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
+const WEAK_TITLES = new Set(["fix", "bug", "problem", "update", "test", "asdf", "hello", "issue"]);
+
+const DescriptionGenerator = ({
+    title,
+    currentDescription,
+    onGenerated,
+    headerLeft = null,
+    projectContext = null,
+    className = "",
+}) => {
     const [isGenerating, setIsGenerating] = useState(false);
     const [generationError, setGenerationError] = useState(null);
+    const [lastForceFlag, setLastForceFlag] = useState(false);
     const [draftStatus, setDraftStatus] = useState(null); // 'draft', 'edited'
     const [meta, setMeta] = useState(null);
     const [showConfirmModal, setShowConfirmModal] = useState(false);
@@ -19,9 +29,20 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
         latestTitleRef.current = title;
     }, [title]);
 
-    // Detect user edits
     useEffect(() => {
-        if (draftStatus === 'draft' && currentDescription !== meta?.originalMarkdown) {
+        return () => {
+            if (activeRequestRef.current) {
+                activeRequestRef.current.abort();
+            }
+        };
+    }, []);
+
+    // Detect user edits (trimmed to avoid false positives from editor newline normalization)
+    useEffect(() => {
+        if (
+            draftStatus === 'draft' &&
+            String(currentDescription ?? '').trim() !== String(meta?.originalMarkdown ?? '').trim()
+        ) {
             setDraftStatus('edited');
         }
     }, [currentDescription, draftStatus, meta]);
@@ -40,7 +61,7 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
 
         if (data.functionalRequirements?.length) {
             md += `### FUNCTIONAL REQUIREMENTS\n`;
-            data.functionalRequirements.forEach((r, i) => {
+            data.functionalRequirements.forEach((r) => {
                 md += `- [ ] **${r.text}** *(Source: ${r.source})*\n`;
             });
             md += `\n`;
@@ -48,8 +69,8 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
 
         if (data.edgeCases?.length) {
             md += `### EDGE CASES\n`;
-            data.edgeCases.forEach((e, i) => {
-                md += `- [ ] ${e.text} ${e.type === 'suggested' ? '*(Suggested)*' : ''}\n`;
+            data.edgeCases.forEach((e) => {
+                md += `- [ ] ${e.text}${e.type ? ` *(${e.type})*` : ''}\n`;
             });
             md += `\n`;
         }
@@ -61,7 +82,7 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
         if (data.dependencies?.length) {
             md += `### DEPENDENCIES\n`;
             data.dependencies.forEach(d => {
-                md += `- ${d.text} ${d.type === 'suggested' ? '*(Suggested)*' : ''}\n`;
+                md += `- ${d.text}${d.type ? ` *(${d.type})*` : ''}\n`;
             });
             md += `\n`;
         }
@@ -73,18 +94,18 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
     };
 
     const handleGenerateClick = (force = false) => {
-        if (!title || title.trim() === '') {
+        const trimmedTitle = String(title ?? '').trim();
+        if (!trimmedTitle) {
             setShowMissingTitleModal(true);
             return;
         }
 
-        const weakTitles = ["fix", "bug", "problem", "update", "test", "asdf", "hello", "issue"];
-        if (!force && (weakTitles.includes(title.trim().toLowerCase()) || title.trim().length < 5)) {
+        if (!force && (WEAK_TITLES.has(trimmedTitle.toLowerCase()) || trimmedTitle.length < 5)) {
             setShowBroadTitleModal(true);
             return;
         }
 
-        if (draftStatus === 'edited' && currentDescription.trim().length > 0) {
+        if (draftStatus !== 'draft' && String(currentDescription ?? '').trim().length > 0) {
             setShowConfirmModal(true);
             return;
         }
@@ -97,24 +118,33 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
         setShowBroadTitleModal(false);
         setIsGenerating(true);
         setGenerationError(null);
+        setLastForceFlag(force);
+
+        if (activeRequestRef.current) {
+            activeRequestRef.current.abort();
+        }
 
         const controller = new AbortController();
         activeRequestRef.current = controller;
 
-        const requestTitle = latestTitleRef.current.trim();
+        const requestTitle = String(latestTitleRef.current ?? '').trim();
 
         try {
-            const res = await axios.post(`${BASE_URL}/issues/generate-description`, {
+            const payload = {
                 title: requestTitle,
-                forceGenerate: force
-            }, {
+                forceGenerate: force,
+            };
+            if (projectContext && typeof projectContext === 'object') {
+                payload.projectContext = projectContext;
+            }
+
+            const res = await axios.post(`${BASE_URL}/issues/generate-description`, payload, {
                 withCredentials: true,
                 signal: controller.signal
             });
 
             // Stale response protection
-            if (latestTitleRef.current.trim() !== requestTitle) {
-                console.log("Ignoring stale AI response.");
+            if (String(latestTitleRef.current ?? '').trim() !== requestTitle) {
                 return;
             }
 
@@ -131,45 +161,51 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                 onGenerated(md);
             }
         } catch (err) {
-            if (axios.isCancel(err)) {
-                console.log('Generation cancelled');
-            } else {
+            if (!axios.isCancel(err)) {
                 setGenerationError(err.response?.data?.error || "Codexa couldn't generate the description right now.");
             }
         } finally {
-            setIsGenerating(false);
-            activeRequestRef.current = null;
+            if (activeRequestRef.current === controller) {
+                setIsGenerating(false);
+                activeRequestRef.current = null;
+            }
         }
     };
 
     const cancelGeneration = () => {
         if (activeRequestRef.current) {
             activeRequestRef.current.abort();
+            activeRequestRef.current = null;
         }
         setIsGenerating(false);
     };
 
     return (
-        <div className="mt-4">
-            <div className="flex items-center justify-between">
-                <button
-                    type="button"
-                    onClick={() => handleGenerateClick(false)}
-                    disabled={isGenerating}
-                    className="flex items-center gap-2 bg-theme-bg-tertiary hover:bg-white/[0.1] text-theme-text-secondary font-semibold py-2 px-4 rounded-xl transition-all text-sm border border-theme-border-primary/10 hover:border-white/[0.15]"
-                >
-                    {draftStatus ? "Regenerate Draft" : "Generate AI Description"}
-                    <svg className="w-4 h-4 text-theme-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                </button>
+        <div className={className}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                {headerLeft}
 
-                {draftStatus === 'draft' && (
-                    <span className="text-xs text-theme-text-disabled font-medium tracking-wide">by Shastra Ai</span>
-                )}
-                {draftStatus === 'edited' && (
-                    <span className="text-xs text-amber-500/80 font-medium tracking-wide">User edited draft</span>
-                )}
+                <div className="flex items-center gap-2.5">
+                    {draftStatus === 'draft' && (
+                        <span className="text-xs text-theme-text-disabled font-medium tracking-wide">by Shastra Ai</span>
+                    )}
+                    {draftStatus === 'edited' && (
+                        <span className="text-xs text-[#0070F3]/80 font-medium tracking-wide">User edited draft</span>
+                    )}
+
+                    <button
+                        type="button"
+                        onClick={() => handleGenerateClick(false)}
+                        disabled={isGenerating}
+                        aria-label={draftStatus ? "Regenerate description" : "Generate description"}
+                        className="group flex items-center gap-1.5 bg-theme-bg-tertiary hover:bg-white/[0.1] text-theme-text-secondary hover:text-theme-text-primary font-semibold py-1.5 px-3.5 rounded-xl transition-all text-xs border border-theme-border-primary/10 hover:border-white/[0.15] disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                        <svg className="w-3.5 h-3.5 text-[#3291FF] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span>{draftStatus ? "Regenerate" : "Generate"}</span>
+                    </button>
+                </div>
             </div>
 
             {/* Inline Loading State */}
@@ -179,12 +215,12 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="overflow-hidden mt-3 "
+                        className="overflow-hidden mt-3"
                     >
                         <div className="bg-theme-bg-primary border border-theme-border-primary/10 rounded-xl p-4 flex justify-between items-center">
                             <div className="space-y-2 text-sm text-theme-text-muted">
                                 <div className="flex items-center gap-2 text-theme-text-primary">
-                                    <svg className="animate-spin h-4 w-4 text-theme-text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <svg className="animate-spin h-4 w-4 text-theme-text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
                                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                     </svg>
@@ -210,9 +246,9 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
 
             {/* Inline Error State */}
             {generationError && (
-                <div className="mt-3 bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-xl text-sm flex justify-between items-center">
+                <div className="mt-3 bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-xl text-sm flex justify-between items-center gap-3">
                     <span>{generationError}</span>
-                    <button type="button" onClick={() => triggerGeneration(false)} className="text-xs hover:text-red-300">Retry</button>
+                    <button type="button" onClick={() => triggerGeneration(lastForceFlag)} className="text-xs font-semibold hover:text-red-300 shrink-0">Retry</button>
                 </div>
             )}
 
@@ -226,7 +262,7 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                     {meta.ambiguities?.length > 0 && (
                         <div className="bg-theme-bg-tertiary border border-theme-border-primary/10 rounded-lg px-3 py-2 flex-1">
                             <span className="text-theme-text-disabled block text-xs uppercase tracking-wider mb-0.5">Ambiguities</span>
-                            <span className="text-amber-400/90 font-medium">{meta.ambiguities.length} items need clarification</span>
+                            <span className="text-[#3291FF]/90 font-medium">{meta.ambiguities.length} items need clarification</span>
                         </div>
                     )}
                 </div>
@@ -271,11 +307,11 @@ const DescriptionGenerator = ({ title, currentDescription, onGenerated }) => {
                     <div className="fixed inset-0 z-[300] flex items-center justify-center p-4">
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-theme-bg-primary/60 backdrop-blur-sm" onClick={() => setShowConfirmModal(false)} />
                         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-sm bg-[#0f0f0f] border border-white/[0.08] rounded-2xl p-4 md:p-6 shadow-2xl">
-                            <h3 className="text-xl font-bold text-theme-text-primary mb-2">Regenerate description?</h3>
-                            <p className="text-theme-text-muted text-sm mb-6">Your current description contains manual edits. Regenerating may replace those changes.</p>
+                            <h3 className="text-xl font-bold text-theme-text-primary mb-2">Replace description?</h3>
+                            <p className="text-theme-text-muted text-sm mb-6">Your current description contains existing text. Generating a new draft may replace those changes.</p>
                             <div className="flex justify-end gap-3">
                                 <button type="button" onClick={() => setShowConfirmModal(false)} className="bg-theme-bg-primary border border-white/[0.1] text-theme-text-primary py-2.5 px-4 rounded-xl hover:bg-theme-bg-tertiary transition-all text-sm font-semibold">Keep Current</button>
-                                <button type="button" onClick={() => triggerGeneration(true)} className="bg-theme-text-primary text-theme-bg-primary font-bold py-2.5 px-4 rounded-xl hover:opacity-90 transition-all text-sm">Regenerate</button>
+                                <button type="button" onClick={() => triggerGeneration(true)} className="bg-theme-text-primary text-theme-bg-primary font-bold py-2.5 px-4 rounded-xl hover:opacity-90 transition-all text-sm">Generate</button>
                             </div>
                         </motion.div>
                     </div>

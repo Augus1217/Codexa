@@ -30,15 +30,15 @@ const CommitStreamSection = () => {
       {/* Floating Code Diff Fragment (Natural, Borderless) */}
       <div className="my-12 max-w-2xl mx-auto bg-gradient-to-b from-white/[0.03] to-transparent p-6 sm:p-8 rounded-2xl backdrop-blur-md font-mono text-xs sm:text-sm select-none">
         <div className="flex items-center justify-between text-xs text-theme-text-disabled pb-4 mb-4 border-b border-white/[0.04]">
-          <span className="text-cyan-400">authController.js</span>
+          <span className="text-[#3291FF]">authController.js</span>
           <span>commit a82f91 • 17 files • +421 -182</span>
         </div>
 
         <div className="space-y-1.5 leading-relaxed text-theme-text-secondary">
-          <div className="text-emerald-400/90">+ export function authenticateUser(token) &#123;</div>
-          <div className="text-emerald-400/90">+   const user = validateToken(token);</div>
-          <div className="text-emerald-400/90">+   return createSession(user);</div>
-          <div className="text-emerald-400/90">+ &#125;</div>
+          <div className="text-[#3291FF]/90">+ export function authenticateUser(token) &#123;</div>
+          <div className="text-[#3291FF]/90">+   const user = validateToken(token);</div>
+          <div className="text-[#3291FF]/90">+   return createSession(user);</div>
+          <div className="text-[#3291FF]/90">+ &#125;</div>
         </div>
       </div>
 
@@ -47,12 +47,12 @@ const CommitStreamSection = () => {
         {commits.map((c) => (
           <div key={c.time} className="flex items-center justify-between gap-4 text-theme-text-muted group hover:text-theme-text-primary transition-colors">
             <div className="flex items-center gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-zinc-600 group-hover:bg-cyan-400 group-hover:shadow-[0_0_8px_rgba(6,182,212,0.8)] transition-all" />
+              <span className="w-1.5 h-1.5 rounded-full bg-zinc-600 group-hover:bg-[#0070F3] group-hover:shadow-[0_0_8px_rgba(6,182,212,0.8)] transition-all" />
               <span className="text-theme-text-disabled">{c.time}</span>
               <span className="text-theme-text-secondary font-bold">{c.author}</span>
             </div>
             <div className="truncate text-theme-text-muted text-right">{c.msg}</div>
-            <span className="text-emerald-400 shrink-0">{c.diff}</span>
+            <span className="text-[#3291FF] shrink-0">{c.diff}</span>
           </div>
         ))}
       </div>

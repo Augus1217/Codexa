@@ -42,8 +42,8 @@ const TTSButton = ({ messageId, text }) => {
         } else if (status === 'paused') {
             Icon = Play;
             tooltip = "Resume";
-            buttonClass = "text-pink-400 bg-pink-500/15 border border-pink-500/30 hover:bg-pink-500/25";
-            iconClass = "w-3.5 h-3.5 text-pink-400 fill-pink-400";
+            buttonClass = "text-[#3291FF] bg-[#0070F3]/15 border border-[#0070F3]/30 hover:bg-[#0070F3]/25";
+            iconClass = "w-3.5 h-3.5 text-[#3291FF] fill-[#0070F3]";
         } else if (status === 'error') {
             tooltip = "Unable to play audio. Try again.";
             buttonClass = "text-rose-400 hover:bg-white/10";

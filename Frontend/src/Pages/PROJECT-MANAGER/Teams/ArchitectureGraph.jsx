@@ -79,7 +79,7 @@ const HubNode = ({ data }) => {
       className={`relative px-4 py-3 rounded-2xl flex items-center justify-between gap-3 cursor-pointer select-none transition-all duration-200 ${
         active
           ? 'bg-white text-black shadow-[0_12px_36px_rgba(255,255,255,0.16)] scale-[1.03]'
-          : 'bg-[#191a20] hover:bg-[#21232b] text-white shadow-[0_10px_28px_rgba(0,0,0,0.65)]'
+          : 'bg-[#0e1015] hover:bg-[#161922] text-white shadow-[0_10px_28px_rgba(0,0,0,0.65)]'
       }`}
     >
       <div className="flex items-center gap-2.5 min-w-0">
@@ -118,8 +118,8 @@ const LeafNode = ({ data }) => {
       style={{ width: LEAF_WIDTH, minHeight: LEAF_HEIGHT }}
       className={`relative px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2.5 select-none transition-all duration-200 ${
         active
-          ? 'bg-[#1f2128] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.28),0_10px_28px_rgba(0,0,0,0.65)]'
-          : 'bg-[#111215] hover:bg-[#18191f] text-zinc-200 shadow-[0_6px_20px_rgba(0,0,0,0.45)]'
+          ? 'bg-[#14171f] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.28),0_10px_28px_rgba(0,0,0,0.65)]'
+          : 'bg-[#090a0d] hover:bg-[#111318] text-zinc-200 shadow-[0_6px_20px_rgba(0,0,0,0.45)]'
       }`}
     >
       <div className="flex items-center gap-2.5 min-w-0">

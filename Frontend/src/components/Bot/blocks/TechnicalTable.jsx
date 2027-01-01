@@ -46,8 +46,8 @@ export default function TechnicalTable({ rawMarkdownTable }) {
                 >
                     {copied ? (
                         <>
-                            <Check className="w-3.5 h-3.5 text-emerald-400" />
-                            <span className="text-emerald-400 font-semibold">Copied</span>
+                            <Check className="w-3.5 h-3.5 text-[#3291FF]" />
+                            <span className="text-[#3291FF] font-semibold">Copied</span>
                         </>
                     ) : (
                         <>

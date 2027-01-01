@@ -27,11 +27,11 @@ const PRIORITY_OPTIONS = [
 
 const pastelCards = [
     { topBg: 'bg-[#211e1d]', text: 'text-zinc-100', tagBg: 'bg-white/[0.06]', tagText: 'text-zinc-300' }, // Subtle Warm Charcoal
-    { topBg: 'bg-[#1a221f]', text: 'text-zinc-100', tagBg: 'bg-emerald-400/10', tagText: 'text-emerald-200/90' }, // Subtle Sage Charcoal
+    { topBg: 'bg-[#1a221f]', text: 'text-zinc-100', tagBg: 'bg-[#0070F3]/10', tagText: 'text-[#3291FF]/90' }, // Subtle Sage Charcoal
     { topBg: 'bg-[#1c1d22]', text: 'text-zinc-100', tagBg: 'bg-white/[0.08]', tagText: 'text-zinc-200' }, // Subtle Charcoal
     { topBg: 'bg-[#1a2026]', text: 'text-zinc-100', tagBg: 'bg-sky-400/10', tagText: 'text-sky-200/90' }, // Subtle Slate Blue
     { topBg: 'bg-[#231c20]', text: 'text-zinc-100', tagBg: 'bg-rose-400/10', tagText: 'text-rose-200/90' }, // Subtle Rose Charcoal
-    { topBg: 'bg-[#1d1f25]', text: 'text-zinc-100', tagBg: 'bg-white/[0.06]', tagText: 'text-zinc-300' }  // Neutral Graphite
+    { topBg: 'bg-[#111318]', text: 'text-zinc-100', tagBg: 'bg-white/[0.06]', tagText: 'text-zinc-300' }  // Neutral Graphite
 ];
 
 const getColorTheme = (str) => {
@@ -203,7 +203,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                         onClick={() => setFilterOpen(prev => !prev)}
                         aria-haspopup="menu"
                         aria-expanded={filterOpen}
-                        className="h-11 px-4 rounded-2xl bg-[#15161a] hover:bg-[#1c1e24] text-sm font-semibold text-zinc-200 hover:text-white inline-flex items-center justify-between gap-2.5 transition-colors cursor-pointer max-w-[240px] sm:max-w-[280px]"
+                        className="h-11 px-4 rounded-2xl bg-[#0b0c0f] hover:bg-[#12141a] text-sm font-semibold text-zinc-200 hover:text-white inline-flex items-center justify-between gap-2.5 transition-colors cursor-pointer max-w-[240px] sm:max-w-[280px]"
                     >
                         <span className="inline-flex items-center gap-2 min-w-0">
                             <SlidersHorizontal size={15} className="shrink-0 text-zinc-400" />
@@ -231,7 +231,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: -6, scale: 0.98 }}
                                 transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                                className="absolute left-0 top-full mt-2 z-50 w-[min(460px,calc(100vw-2rem))] sm:max-w-[calc(100vw-7.5rem)] rounded-2xl bg-[#15161a] shadow-[0_20px_56px_rgba(0,0,0,0.78)] p-2.5 overflow-hidden"
+                                className="absolute left-0 top-full mt-2 z-50 w-[min(460px,calc(100vw-2rem))] sm:max-w-[calc(100vw-7.5rem)] rounded-2xl bg-[#0b0c0f] shadow-[0_20px_56px_rgba(0,0,0,0.78)] p-2.5 overflow-hidden"
                             >
                                 <div className="flex items-center justify-between px-2 py-1.5 mb-1.5">
                                     <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
@@ -346,7 +346,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                     {[1, 2, 3].map(i => <div key={i} className="h-40 bg-theme-bg-primary border border-theme-border-primary/10 rounded-2xl animate-pulse"></div>)}
                 </div>
             ) : projects.length === 0 ? (
-                <div className="text-center py-12 bg-[#15161a] rounded-2xl space-y-3">
+                <div className="text-center py-12 bg-[#0b0c0f] rounded-2xl space-y-3">
                     <p className="text-zinc-400 font-medium">
                         {activeFilterCount > 0 ? 'No projects match the selected filters.' : 'No projects found. Create one to get started.'}
                     </p>
@@ -376,7 +376,7 @@ const ProjectListView = ({ teamId, onProjectSelect }) => {
                             <div
                                 key={project._id}
                                 onClick={() => onProjectSelect(project)}
-                                className="flex flex-col bg-[#15161a] hover:bg-[#1b1c21] rounded-[32px] cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1 shadow-[0_4px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.65)] p-2 group"
+                                className="flex flex-col bg-[#0b0c0f] hover:bg-[#1b1c21] rounded-[32px] cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1 shadow-[0_4px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.65)] p-2 group"
                             >
                                 {/* Inner Colored Top Section */}
                                 <div className={`${theme.topBg} p-6 flex-1 flex flex-col rounded-[24px]`}>

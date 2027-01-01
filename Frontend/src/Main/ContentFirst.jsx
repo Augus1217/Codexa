@@ -61,10 +61,10 @@ const ContentFirst = () => {
                             </h3>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
-                                <BulletItem dark text="One workspace. Endless possibilities." />
-                                <BulletItem dark text="Communities built to connect." />
-                                <BulletItem dark text="Collaborate in real time." />
-                                <BulletItem dark text="Meet, message, and create together." />
+                                <BulletItem dark text="One unified workspace for code, tasks, and notes." />
+                                <BulletItem dark text="Real-time WebSocket chat powered by DevConnect." />
+                                <BulletItem dark text="Turn Dev Diary notes straight into tracked issues." />
+                                <BulletItem dark text="Curated tech docs and flashcards built into flow." />
                             </div>
                         </div>
                     </div>
@@ -98,10 +98,10 @@ const ContentFirst = () => {
                             </h3>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
-                                <BulletItem dark text="Self-managed teams. Better outcomes." />
-                                <BulletItem dark text="Tasks, timelines, and dashboards in one place." />
-                                <BulletItem dark text="Real-time visibility and team alignment." />
-                                <BulletItem dark text="Identify blockers before they become delays." />
+                                <BulletItem dark text="Self-claiming workflows for autonomous teams." />
+                                <BulletItem dark text="AI-verified milestones — proof over status updates." />
+                                <BulletItem dark text="Live GitHub sync across commits, PRs, and issues." />
+                                <BulletItem dark text="Spot bottlenecks early with real-time heatmaps." />
                             </div>
                         </div>
                     </div>
@@ -113,25 +113,25 @@ const ContentFirst = () => {
                     <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.08),transparent_42%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.06),transparent_42%)]" />
 
                     {/* Live Project & Team Analytics Showcase */}
-                    <div className="relative z-10 w-full sm:w-[55%] lg:w-[58%] flex">
+                    <div className="relative z-10 w-full sm:w-[58%] lg:w-[62%] flex">
                         <ProjectTeamAnalyticsPreview />
                     </div>
 
                     {/* Content */}
-                    <div className="relative z-10 w-full sm:w-[45%] lg:w-[42%] flex flex-col justify-center rounded-2xl bg-white/[0.04] px-6 sm:px-8 py-6 sm:py-8">
+                    <div className="relative z-10 w-full sm:w-[42%] lg:w-[38%] flex flex-col justify-center rounded-2xl bg-white/[0.04] px-6 sm:px-8 py-6 sm:py-8">
                         <h3 className="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white font-display">
                             Time is Precious
                         </h3>
 
                         <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-3">
-                            <BulletItem dark text="Everything in one workspace." />
-                            <BulletItem dark text="See every task. Track every hour." />
-                            <BulletItem dark text="Accountability made effortless." />
-                            <BulletItem dark text="Visibility that keeps projects moving." />
-                            <BulletItem dark text="Insights that drive better decisions." />
-                            <BulletItem dark text="Stay aligned from start to finish." />
-                            <BulletItem dark text="Identify issues before they grow." />
-                            <BulletItem dark text="Built for teams that move fast." />
+                            <BulletItem dark text="Live commit, PR & sprint velocity at a glance." />
+                            <BulletItem dark text="Skip status meetings with automated activity feeds." />
+                            <BulletItem dark text="Track code churn, merge time, and review coverage." />
+                            <BulletItem dark text="Surface idle gaps before delivery deadlines slip." />
+                            <BulletItem dark text="Turn every merged PR into verifiable output." />
+                            <BulletItem dark text="Keep repos, schemas, and issues always in sync." />
+                            <BulletItem dark text="Actionable engineering telemetry, zero clutter." />
+                            <BulletItem dark text="Built for high-velocity shipping teams." />
                         </div>
                     </div>
                 </div>

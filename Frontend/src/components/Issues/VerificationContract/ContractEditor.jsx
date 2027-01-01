@@ -69,7 +69,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
             <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider">Recommended Subtasks</h3>
             <button
               onClick={() => handleAddArrayItem('subtasks', { title: '', description: '', estimatedMinutes: 0, priority: 'Medium', source: 'manual', estimateSource: 'manual' })}
-              className="text-xs flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+              className="text-xs flex items-center gap-1 text-[#3291FF] hover:text-[#3291FF] transition-colors"
             >
               <Plus className="w-3 h-3" /> Add Subtask
             </button>
@@ -96,7 +96,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
                               <label className="text-[10px] text-theme-text-disabled uppercase tracking-wider mb-1 block flex justify-between">
                                 Estimated Time
                                 {task.estimateSource === 'manual' && task.aiEstimatedMinutes && (
-                                    <span className="text-[9px] text-amber-500 normal-case">(AI predicted {(task.aiEstimatedMinutes/60).toFixed(1)}h)</span>
+                                    <span className="text-[9px] text-[#0070F3] normal-case">(AI predicted {(task.aiEstimatedMinutes/60).toFixed(1)}h)</span>
                                 )}
                               </label>
                               <div className="flex rounded-md overflow-hidden border border-theme-border-subtle focus-within:border-zinc-600">
@@ -171,7 +171,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
             {draft.subtasks.length > 0 && (
                 <div className="flex items-center justify-between bg-theme-bg-elevated/30 p-3 rounded-lg border border-theme-border-subtle mt-2">
                     <span className="text-sm text-theme-text-muted font-semibold">Total Estimated Effort</span>
-                    <span className="text-sm text-emerald-400 font-bold">
+                    <span className="text-sm text-[#3291FF] font-bold">
                         {(draft.subtasks.reduce((acc, t) => acc + (t.estimatedMinutes || 0), 0) / 60).toFixed(1)}h
                     </span>
                 </div>
@@ -185,7 +185,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
             <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider">Strategic Directives</h3>
             <button
               onClick={() => handleAddArrayItem('strategicDirectives', { description: '', category: 'architecture', priority: 'Medium' })}
-              className="text-xs flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+              className="text-xs flex items-center gap-1 text-[#3291FF] hover:text-[#3291FF] transition-colors"
             >
               <Plus className="w-3 h-3" /> Add Directive
             </button>
@@ -250,7 +250,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
             <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider">Checkpoints</h3>
             <button
               onClick={() => handleAddArrayItem('checkpoints', { description: '', expectedOutcome: '', verificationMethod: '' })}
-              className="text-xs flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+              className="text-xs flex items-center gap-1 text-[#3291FF] hover:text-[#3291FF] transition-colors"
             >
               <Plus className="w-3 h-3" /> Add Checkpoint
             </button>
@@ -310,7 +310,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
             <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider">Requirements</h3>
             <button
               onClick={() => handleAddArrayItem('requirements', { description: '', expectedOutcome: '' })}
-              className="text-xs flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+              className="text-xs flex items-center gap-1 text-[#3291FF] hover:text-[#3291FF] transition-colors"
             >
               <Plus className="w-3 h-3" /> Add Requirement
             </button>
@@ -348,7 +348,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
             <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider">Expected Behaviors</h3>
             <button
               onClick={() => handleAddArrayItem('expectedBehaviors', { condition: '', expectedBehavior: '' })}
-              className="text-xs flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+              className="text-xs flex items-center gap-1 text-[#3291FF] hover:text-[#3291FF] transition-colors"
             >
               <Plus className="w-3 h-3" /> Add Behavior
             </button>
@@ -387,7 +387,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
               <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider">Edge Cases</h3>
               <button
                 onClick={() => handleAddArrayItem('edgeCases', { description: '' })}
-                className="text-xs flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+                className="text-xs flex items-center gap-1 text-[#3291FF] hover:text-[#3291FF] transition-colors"
               >
                 <Plus className="w-3 h-3" /> Add
               </button>
@@ -416,7 +416,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
               <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider">Evidence Requirements</h3>
               <button
                 onClick={() => handleAddArrayItem('evidenceRequirements', { description: '', type: 'HUMAN_CONFIRMATION' })}
-                className="text-xs flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+                className="text-xs flex items-center gap-1 text-[#3291FF] hover:text-[#3291FF] transition-colors"
               >
                 <Plus className="w-3 h-3" /> Add
               </button>
@@ -446,7 +446,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
             <h3 className="text-xs font-semibold text-theme-text-disabled uppercase tracking-wider">Custom Fields</h3>
             <button
               onClick={() => handleAddArrayItem('customFields', { key: '', value: '' })}
-              className="text-xs flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+              className="text-xs flex items-center gap-1 text-[#3291FF] hover:text-[#3291FF] transition-colors"
             >
               <Plus className="w-3 h-3" /> Add Field
             </button>
@@ -492,7 +492,7 @@ const ContractEditor = ({ contract, onSave, onCancel, isSaving }) => {
         <button
           onClick={() => onSave(draft)}
           disabled={isSaving}
-          className="px-6 py-2 rounded-lg text-sm font-medium bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 transition-colors border border-emerald-500/20"
+          className="px-6 py-2 rounded-lg text-sm font-medium bg-[#0070F3]/10 text-[#3291FF] hover:bg-[#0070F3]/20 transition-colors border border-[#0070F3]/20"
         >
           {isSaving ? "Saving..." : "Save Changes"}
         </button>

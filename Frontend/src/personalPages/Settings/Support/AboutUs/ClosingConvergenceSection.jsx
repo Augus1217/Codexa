@@ -13,7 +13,7 @@ const ClosingConvergenceSection = () => {
         whileInView={{ scale: 1, opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 1 }}
-        className="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-cyan-500/20 via-blue-500/20 to-white/20 flex items-center justify-center mb-10 shadow-[0_0_60px_rgba(6,182,212,0.3)]"
+        className="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-[#0070F3]/20 via-blue-500/20 to-white/20 flex items-center justify-center mb-10 shadow-[0_0_60px_rgba(6,182,212,0.3)]"
       >
         <img
           src="https://res.cloudinary.com/dggoaxqxl/image/upload/v1776693732/image_wxefat.png"
@@ -42,9 +42,9 @@ const ClosingConvergenceSection = () => {
       <div className="flex flex-wrap items-center justify-center gap-10 font-mono text-xs sm:text-sm">
         <button
           onClick={() => navigate('/app/dashboard')}
-          className="text-theme-text-primary hover:text-cyan-300 transition-colors flex items-center gap-2 group cursor-pointer"
+          className="text-theme-text-primary hover:text-[#3291FF] transition-colors flex items-center gap-2 group cursor-pointer"
         >
-          <span className="underline decoration-white/20 underline-offset-8 group-hover:decoration-cyan-400">
+          <span className="underline decoration-white/20 underline-offset-8 group-hover:decoration-[#0070F3]">
             Explore Dashboard
           </span>
           <span className="group-hover:translate-x-1 transition-transform">→</span>

@@ -13,7 +13,7 @@ const pastelCards = [
     { topBg: 'bg-[#1c1d22]', text: 'text-zinc-100' }, // Subtle Charcoal
     { topBg: 'bg-[#1a2026]', text: 'text-zinc-100' }, // Subtle Slate Blue
     { topBg: 'bg-[#231c20]', text: 'text-zinc-100' }, // Subtle Rose Charcoal
-    { topBg: 'bg-[#1d1f25]', text: 'text-zinc-100' }  // Neutral Graphite
+    { topBg: 'bg-[#111318]', text: 'text-zinc-100' }  // Neutral Graphite
 ];
 
 const getColorTheme = (str) => {
@@ -91,7 +91,7 @@ const TeamOnboardingPanel = ({ teamId }) => {
                     <div
                         key={project._id}
                         onClick={() => handleProjectSelect(project)}
-                        className="flex flex-col bg-[#15161a] hover:bg-[#1b1c21] rounded-[32px] cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1 shadow-[0_4px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.65)] p-2 group"
+                        className="flex flex-col bg-[#0b0c0f] hover:bg-[#1b1c21] rounded-[32px] cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1 shadow-[0_4px_24px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.65)] p-2 group"
                     >
                         {/* Inner Colored Top Section */}
                         <div className={`${theme.topBg} p-6 flex-1 flex flex-col rounded-[24px]`}>

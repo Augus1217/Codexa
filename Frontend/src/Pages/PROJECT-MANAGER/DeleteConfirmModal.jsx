@@ -34,13 +34,13 @@ const DeleteConfirmModal = ({
     };
 
     const isAmber = theme === 'amber';
-    const accentLine = isAmber ? 'from-amber-500 to-orange-500' : 'from-red-500 to-rose-600';
-    const borderClass = isAmber ? 'border-amber-500/30' : 'border-red-500/30';
-    const iconBoxClass = isAmber ? 'bg-amber-500/10 border-amber-500/20 text-amber-400' : 'bg-red-500/10 border-red-500/20 text-red-400';
-    const warningBoxClass = isAmber ? 'bg-amber-500/10 border-amber-500/20 text-amber-400/90' : 'bg-red-500/10 border-red-500/20 text-red-400/90';
-    const focusClass = isAmber ? 'focus:border-amber-500/60 focus:ring-amber-500/20' : 'focus:border-red-500/60 focus:ring-red-500/20';
+    const accentLine = isAmber ? 'from-[#0070F3] to-[#0070F3]' : 'from-red-500 to-rose-600';
+    const borderClass = isAmber ? 'border-[#0070F3]/30' : 'border-red-500/30';
+    const iconBoxClass = isAmber ? 'bg-[#0070F3]/10 border-[#0070F3]/20 text-[#3291FF]' : 'bg-red-500/10 border-red-500/20 text-red-400';
+    const warningBoxClass = isAmber ? 'bg-[#0070F3]/10 border-[#0070F3]/20 text-[#3291FF]/90' : 'bg-red-500/10 border-red-500/20 text-red-400/90';
+    const focusClass = isAmber ? 'focus:border-[#0070F3]/60 focus:ring-[#0070F3]/20' : 'focus:border-red-500/60 focus:ring-red-500/20';
     const submitBtnClass = isAmber
-        ? 'bg-amber-600 hover:bg-amber-500 active:bg-amber-700  disabled:hover:bg-amber-600'
+        ? 'bg-[#0060DF] hover:bg-[#0070F3] active:bg-[#0060DF]  disabled:hover:bg-[#0060DF]'
         : 'bg-red-600 hover:bg-red-500 active:bg-red-700  disabled:hover:bg-red-600';
 
     const defaultTitle = requiredText === 'DELETE' ? `Delete ${itemType}` : `${requiredText.charAt(0) + requiredText.slice(1).toLowerCase()} ${itemType}`;

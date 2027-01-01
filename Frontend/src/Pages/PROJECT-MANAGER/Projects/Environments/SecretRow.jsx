@@ -95,7 +95,7 @@ const SecretRow = ({ secret, environmentId, teamId, projectId, hasRevealAccess, 
         <tr className="hover:bg-theme-bg-tertiary transition-colors group">
             <td className="px-6 py-5">
                 <div className="flex flex-col gap-1">
-                    <span className="font-mono text-sm font-bold text-emerald-400">{secret.key}</span>
+                    <span className="font-mono text-sm font-bold text-[#3291FF]">{secret.key}</span>
                     {secret.description && (
                         <span className="text-xs text-theme-text-disabled truncate max-w-xs">{secret.description}</span>
                     )}
@@ -138,7 +138,7 @@ const SecretRow = ({ secret, environmentId, teamId, projectId, hasRevealAccess, 
                                 className="w-9 h-9 rounded-lg bg-theme-border-primary/5 hover:bg-white/10 flex items-center justify-center text-theme-text-muted hover:text-theme-text-primary transition-all disabled:opacity-50"
                                 title="Copy to clipboard"
                             >
-                                {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                                {copied ? <Check className="w-4 h-4 text-[#3291FF]" /> : <Copy className="w-4 h-4" />}
                             </button>
                         </>
                     )}

@@ -59,13 +59,13 @@ const ImportPreviewModal = ({ isOpen, onClose, onImport, parsedData, existingKey
                                     <div className="text-sm text-theme-text-muted mb-1">Total Detected</div>
                                     <div className="text-2xl font-bold text-theme-text-primary">{parsedData.variables.length}</div>
                                 </div>
-                                <div className="bg-emerald-500/10 rounded-lg p-4 border border-emerald-500/20">
-                                    <div className="text-sm text-emerald-400 mb-1">New Variables</div>
-                                    <div className="text-2xl font-bold text-emerald-400">{newVars.length}</div>
+                                <div className="bg-[#0070F3]/10 rounded-lg p-4 border border-[#0070F3]/20">
+                                    <div className="text-sm text-[#3291FF] mb-1">New Variables</div>
+                                    <div className="text-2xl font-bold text-[#3291FF]">{newVars.length}</div>
                                 </div>
-                                <div className={`rounded-lg p-4 border ${duplicates.length > 0 ? 'bg-amber-500/10 border-amber-500/20' : 'bg-theme-bg-tertiary border-theme-border-primary/5'}`}>
-                                    <div className={`text-sm mb-1 ${duplicates.length > 0 ? 'text-amber-400' : 'text-theme-text-muted'}`}>Conflicts</div>
-                                    <div className={`text-2xl font-bold ${duplicates.length > 0 ? 'text-amber-400' : 'text-theme-text-primary'}`}>{duplicates.length}</div>
+                                <div className={`rounded-lg p-4 border ${duplicates.length > 0 ? 'bg-[#0070F3]/10 border-[#0070F3]/20' : 'bg-theme-bg-tertiary border-theme-border-primary/5'}`}>
+                                    <div className={`text-sm mb-1 ${duplicates.length > 0 ? 'text-[#3291FF]' : 'text-theme-text-muted'}`}>Conflicts</div>
+                                    <div className={`text-2xl font-bold ${duplicates.length > 0 ? 'text-[#3291FF]' : 'text-theme-text-primary'}`}>{duplicates.length}</div>
                                 </div>
                             </div>
 
@@ -87,7 +87,7 @@ const ImportPreviewModal = ({ isOpen, onClose, onImport, parsedData, existingKey
                             {duplicates.length > 0 && (
                                 <div className="mb-6">
                                     <h4 className="text-sm font-medium text-theme-text-primary mb-3 flex items-center gap-2">
-                                        <AlertCircle className="w-4 h-4 text-amber-400" />
+                                        <AlertCircle className="w-4 h-4 text-[#3291FF]" />
                                         Duplicate Keys Detected
                                     </h4>
                                     <div className="bg-theme-bg-tertiary rounded-lg border border-theme-border-primary/5 p-4">
@@ -96,7 +96,7 @@ const ImportPreviewModal = ({ isOpen, onClose, onImport, parsedData, existingKey
                                         </p>
                                         <div className="flex flex-wrap gap-2 mb-4">
                                             {duplicates.map(d => (
-                                                <span key={d.key} className="px-2 py-1 bg-amber-500/20 text-amber-300 text-xs font-mono rounded">
+                                                <span key={d.key} className="px-2 py-1 bg-[#0070F3]/20 text-[#3291FF] text-xs font-mono rounded">
                                                     {d.key}
                                                 </span>
                                             ))}
@@ -109,7 +109,7 @@ const ImportPreviewModal = ({ isOpen, onClose, onImport, parsedData, existingKey
                                                     checked={overrideDuplicates}
                                                     onChange={(e) => setOverrideDuplicates(e.target.checked)}
                                                 />
-                                                <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${overrideDuplicates ? 'bg-[#a78bfa] border-[#a78bfa]' : 'border-theme-border-primary/30 group-hover:border-[#a78bfa]'}`}>
+                                                <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${overrideDuplicates ? 'bg-[#3291FF] border-[#3291FF]' : 'border-theme-border-primary/30 group-hover:border-[#3291FF]'}`}>
                                                     {overrideDuplicates && <CheckCircle2 className="w-3.5 h-3.5 text-black" />}
                                                 </div>
                                             </div>

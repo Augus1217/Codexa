@@ -1,8 +1,14 @@
 const Groq = require("groq-sdk");
 
-const groq = new Groq({
-  apiKey: process.env.GROQ_DESCRIPTION_API_KEY,
-});
+let groqClient = null;
+function getGroqClient() {
+  if (!groqClient) {
+    groqClient = new Groq({
+      apiKey: process.env.GROQ_DESCRIPTION_API_KEY,
+    });
+  }
+  return groqClient;
+}
 
 const MODEL_NAME = "openai/gpt-oss-20b";
 
@@ -194,6 +200,41 @@ Limit sizes strictly to:
 If information is missing, prefer [] over invented content. Keep all text strings very short.
 `;
 
+const DEFAULT_DESCRIPTION_CONTRACT = {
+  title: "Unknown Title",
+  type: "Feature",
+  context: "",
+  problem: "",
+  objective: "",
+  currentBehavior: "",
+  expectedBehavior: "",
+  scope: [],
+  outOfScope: [],
+  functionalRequirements: [],
+  edgeCases: [],
+  technicalConstraints: [],
+  acceptanceConditions: [],
+  testExpectations: [],
+  dependencies: [],
+  notes: [],
+  implementationDetails: [],
+  ambiguities: [],
+  assumptions: [],
+  confidence: 50,
+  verificationReadiness: 50,
+};
+
+function mergeWithDefaults(parsed) {
+  let candidate = parsed;
+  if (Array.isArray(candidate) && candidate.length > 0) {
+    candidate = candidate[0];
+  }
+  if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) {
+    throw new Error("LLM response is not a JSON object.");
+  }
+  return { ...DEFAULT_DESCRIPTION_CONTRACT, ...candidate };
+}
+
 function extractJsonObject(content) {
   if (!content || typeof content !== "string") {
     throw new Error("LLM returned empty or invalid content.");
@@ -208,38 +249,9 @@ function extractJsonObject(content) {
   cleaned = cleaned.replace(/\s*```$/i, "");
   cleaned = cleaned.trim();
 
-  // Defaults to prevent validation crashes
-  const defaults = {
-      title: "Unknown Title",
-      type: "Feature",
-      context: "",
-      problem: "",
-      objective: "",
-      currentBehavior: "",
-      expectedBehavior: "",
-      scope: [],
-      outOfScope: [],
-      functionalRequirements: [],
-      edgeCases: [],
-      technicalConstraints: [],
-      acceptanceConditions: [],
-      testExpectations: [],
-      dependencies: [],
-      notes: [],
-      implementationDetails: [],
-      ambiguities: [],
-      assumptions: [],
-      confidence: 50,
-      verificationReadiness: 50
-  };
-
   // First attempt: parse directly.
   try {
-    let parsed = JSON.parse(cleaned);
-    if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
-       parsed = parsed[0];
-    }
-    return { ...defaults, ...parsed };
+    return mergeWithDefaults(JSON.parse(cleaned));
   } catch (_) {
     // Continue with recovery.
   }
@@ -282,11 +294,7 @@ function extractJsonObject(content) {
       const candidate = cleaned.slice(start, i + 1);
 
       try {
-        let parsed = JSON.parse(candidate);
-        if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
-           parsed = parsed[0];
-        }
-        return { ...defaults, ...parsed };
+        return mergeWithDefaults(JSON.parse(candidate));
       } catch (_) {
         // Continue searching only if needed.
       }
@@ -296,47 +304,13 @@ function extractJsonObject(content) {
   // Last-resort repair. We only want to repair the JSON part, not conversational text.
   try {
     let textToRepair = cleaned;
-    if (start !== -1) {
-       // Try to extract from the first { to the last }
-       const end = cleaned.lastIndexOf("}");
-       if (end > start) {
-         textToRepair = cleaned.substring(start, end + 1);
-       }
+    const end = cleaned.lastIndexOf("}");
+    if (end > start) {
+      textToRepair = cleaned.substring(start, end + 1);
     }
     const { jsonrepair } = require("jsonrepair");
     const repaired = jsonrepair(textToRepair);
-    let parsed = JSON.parse(repaired);
-    
-    // If the LLM returned an array of objects by mistake, take the first one
-    if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
-       parsed = parsed[0];
-    }
-    // Merge with defaults to ensure required fields always exist even if LLM omits them
-    const defaults = {
-      title: "Unknown Title",
-      type: "Feature",
-      context: "",
-      problem: "",
-      objective: "",
-      currentBehavior: "",
-      expectedBehavior: "",
-      scope: [],
-      outOfScope: [],
-      functionalRequirements: [],
-      edgeCases: [],
-      technicalConstraints: [],
-      acceptanceConditions: [],
-      testExpectations: [],
-      dependencies: [],
-      notes: [],
-      implementationDetails: [],
-      ambiguities: [],
-      assumptions: [],
-      confidence: 50,
-      verificationReadiness: 50
-    };
-    
-    return { ...defaults, ...parsed };
+    return mergeWithDefaults(JSON.parse(repaired));
   } catch (error) {
     throw new Error(
       `Failed to parse JSON response from LLM: ${error.message}`
@@ -453,7 +427,7 @@ Generate the structured engineering description from only this information.
 
   while (retries > 0) {
     try {
-      response = await groq.chat.completions.create({
+      response = await getGroqClient().chat.completions.create({
         model: MODEL_NAME,
         messages: [
           {
@@ -486,21 +460,15 @@ Generate the structured engineering description from only this information.
     }
   }
 
-  try {
-    const rawContent = response.choices?.[0]?.message?.content;
+  const rawContent = response.choices?.[0]?.message?.content;
 
-    if (!rawContent) {
-      throw new Error("No content returned from Groq.");
-    }
-
-    console.log("Raw LLM Output:", rawContent);
-
-    const parsed = extractJsonObject(rawContent);
-
-    return validateContract(parsed);
-  } catch (error) {
-    throw error;
+  if (!rawContent) {
+    throw new Error("No content returned from Groq.");
   }
+
+  const parsed = extractJsonObject(rawContent);
+
+  return validateContract(parsed);
 }
 
 module.exports = {

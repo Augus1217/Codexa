@@ -52,7 +52,7 @@ const PublicProjectPage = () => {
         return (
             <div className="min-h-screen bg-theme-bg-primary flex items-center justify-center">
                 <div className="flex flex-col items-center gap-4">
-                    <Loader2 className="w-12 h-12 text-emerald-500 animate-spin" />
+                    <Loader2 className="w-12 h-12 text-[#0070F3] animate-spin" />
                     <span className="text-theme-text-muted font-medium animate-pulse">Loading project details...</span>
                 </div>
             </div>
@@ -75,9 +75,9 @@ const PublicProjectPage = () => {
 
     const getStatusColor = (status) => {
         switch (status) {
-            case 'completed': return 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20';
+            case 'completed': return 'bg-[#0070F3]/10 text-[#0070F3] border-[#0070F3]/20';
             case 'active': return 'bg-blue-500/10 text-blue-500 border-blue-500/20';
-            case 'on_hold': return 'bg-amber-500/10 text-amber-500 border-amber-500/20';
+            case 'on_hold': return 'bg-[#0070F3]/10 text-[#0070F3] border-[#0070F3]/20';
             default: return 'bg-zinc-500/10 text-theme-text-muted border-zinc-500/20';
         }
     };
@@ -85,7 +85,7 @@ const PublicProjectPage = () => {
     const getPriorityColor = (priority) => {
         switch (priority) {
             case 'urgent': return 'bg-rose-500/10 text-rose-500 border-rose-500/20';
-            case 'high': return 'bg-orange-500/10 text-orange-500 border-orange-500/20';
+            case 'high': return 'bg-[#0070F3]/10 text-[#0070F3] border-[#0070F3]/20';
             case 'medium': return 'bg-blue-500/10 text-blue-500 border-blue-500/20';
             default: return 'bg-zinc-500/10 text-theme-text-muted border-zinc-500/20';
         }
@@ -119,7 +119,7 @@ const PublicProjectPage = () => {
     );
 
     return (
-        <div className="min-h-screen bg-theme-bg-primary text-theme-text-primary selection:bg-emerald-500/30">
+        <div className="min-h-screen bg-theme-bg-primary text-theme-text-primary selection:bg-[#0070F3]/30">
             <Helmet>
                 <title>{project.title} | Codexa Public Project</title>
                 <meta name="description" content={writingToPlainText(project.description) || 'A public project on Codexa'} />
@@ -142,7 +142,7 @@ const PublicProjectPage = () => {
                         </a>
                     </div>
                     <div className="flex items-center gap-4">
-                        <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-widest">
+                        <span className="px-3 py-1 rounded-full bg-[#0070F3]/10 border border-[#0070F3]/20 text-[#3291FF] text-xs font-bold uppercase tracking-widest">
                             Public Project
                         </span>
                     </div>
@@ -181,8 +181,8 @@ const PublicProjectPage = () => {
                                 {project.priority}
                             </span>
                         </div>
-                        <div className="max-w-3xl rounded-2xl bg-[#15161a] px-5 py-4">
-                            <ExpandableMistBlock collapsedHeight={180} mistColor="#15161a">
+                        <div className="max-w-3xl rounded-2xl bg-[#0b0c0f] px-5 py-4">
+                            <ExpandableMistBlock collapsedHeight={180} mistColor="#0b0c0f">
                                 <WritingBenchContent
                                     value={project.description}
                                     fallbackMode="markdown"

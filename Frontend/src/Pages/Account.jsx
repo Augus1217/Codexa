@@ -172,8 +172,8 @@ const Account = () => {
                                     <span className="text-[10px] font-bold text-theme-text-muted tracking-[0.2em] uppercase flex items-center gap-2">
                                         <FileText size={14} className="opacity-60" /> Bio
                                     </span>
-                                    <div className="max-w-md rounded-2xl bg-[#15161a] px-4 py-3">
-                                        <ExpandableMistBlock collapsedHeight={140} mistColor="#15161a">
+                                    <div className="max-w-md rounded-2xl bg-[#0b0c0f] px-4 py-3">
+                                        <ExpandableMistBlock collapsedHeight={140} mistColor="#0b0c0f">
                                             <WritingBenchContent
                                                 value={user.about}
                                                 fallbackMode="markdown"

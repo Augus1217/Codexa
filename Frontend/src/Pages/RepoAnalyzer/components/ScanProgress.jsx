@@ -30,12 +30,12 @@ const ScanProgress = ({ progress, onCancel }) => {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
-      className="p-6 rounded-2xl bg-theme-bg-secondary border border-orange-500/30 shadow-lg mb-6 space-y-6"
+      className="p-6 rounded-2xl bg-theme-bg-secondary border border-[#0070F3]/30 shadow-lg mb-6 space-y-6"
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400">
+          <div className="w-9 h-9 rounded-xl bg-[#0070F3]/10 border border-[#0070F3]/20 flex items-center justify-center text-[#3291FF]">
             <svg
               className="animate-spin"
               xmlns="http://www.w3.org/2000/svg"
@@ -94,9 +94,9 @@ const ScanProgress = ({ progress, onCancel }) => {
               key={step.key}
               className={`p-3 rounded-xl border transition-all text-xs space-y-1.5 ${
                 isRunning
-                  ? "bg-orange-500/10 border-orange-500/40 ring-1 ring-orange-500/20"
+                  ? "bg-[#0070F3]/10 border-[#0070F3]/40 ring-1 ring-[#0070F3]/20"
                   : isDone
-                  ? "bg-theme-bg-tertiary/40 border-emerald-500/30 text-theme-text-secondary"
+                  ? "bg-theme-bg-tertiary/40 border-[#0070F3]/30 text-theme-text-secondary"
                   : isFailed
                   ? "bg-red-500/10 border-red-500/40 text-red-400"
                   : "bg-theme-bg-tertiary/20 border-theme-border-primary/20 text-theme-text-muted opacity-60"
@@ -115,12 +115,12 @@ const ScanProgress = ({ progress, onCancel }) => {
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="3"
-                    className="text-emerald-400"
+                    className="text-[#3291FF]"
                   >
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 ) : isRunning ? (
-                  <span className="w-2 h-2 rounded-full bg-orange-400 animate-ping" />
+                  <span className="w-2 h-2 rounded-full bg-[#0070F3] animate-ping" />
                 ) : isFailed ? (
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -169,9 +169,9 @@ const ScanProgress = ({ progress, onCancel }) => {
                 <span
                   className={`text-[10px] font-medium px-2 py-0.5 rounded-md ${
                     t.status === "completed"
-                      ? "bg-emerald-500/10 text-emerald-400"
+                      ? "bg-[#0070F3]/10 text-[#3291FF]"
                       : t.status === "running"
-                      ? "bg-orange-500/10 text-orange-400 animate-pulse"
+                      ? "bg-[#0070F3]/10 text-[#3291FF] animate-pulse"
                       : t.status === "failed"
                       ? "bg-red-500/10 text-red-400"
                       : "bg-zinc-500/10 text-zinc-400"
@@ -200,7 +200,7 @@ const ScanProgress = ({ progress, onCancel }) => {
           {progress.frameworks?.map((fw) => (
             <span
               key={fw}
-              className="px-2 py-0.5 rounded bg-orange-500/10 text-orange-400 border border-orange-500/20 text-[11px]"
+              className="px-2 py-0.5 rounded bg-[#0070F3]/10 text-[#3291FF] border border-[#0070F3]/20 text-[11px]"
             >
               {fw}
             </span>

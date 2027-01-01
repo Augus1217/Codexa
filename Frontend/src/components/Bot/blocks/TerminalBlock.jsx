@@ -39,8 +39,8 @@ export default function TerminalBlock({ rawCode }) {
                 >
                     {copied ? (
                         <>
-                            <Check className="w-3.5 h-3.5 text-emerald-400" />
-                            <span className="text-emerald-400 font-semibold">Copied</span>
+                            <Check className="w-3.5 h-3.5 text-[#3291FF]" />
+                            <span className="text-[#3291FF] font-semibold">Copied</span>
                         </>
                     ) : (
                         <>
@@ -65,7 +65,7 @@ export default function TerminalBlock({ rawCode }) {
                                     <span className="text-zinc-300/80 select-none font-bold">
                                         {hasPrompt ? "" : "$"}
                                     </span>
-                                    <span className="text-emerald-300/90 font-medium">{line}</span>
+                                    <span className="text-[#3291FF]/90 font-medium">{line}</span>
                                 </>
                             )}
                         </div>

@@ -118,7 +118,7 @@ export default function ShareConversationModal({ isOpen, onClose, conversationId
                                     className="p-2 bg-white/10 hover:bg-white/20 rounded-lg text-zinc-200 transition-colors"
                                     title="Copy link"
                                 >
-                                    {isCopied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                                    {isCopied ? <Check className="w-4 h-4 text-[#3291FF]" /> : <Copy className="w-4 h-4" />}
                                 </button>
                             </div>
                             

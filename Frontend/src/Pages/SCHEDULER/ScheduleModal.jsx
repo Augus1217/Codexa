@@ -175,7 +175,7 @@ const ScheduleModal = ({ isOpen, onClose, scheduleToEdit, initialDate, goals, on
                                         type="button"
                                         onClick={() => setFormData({ ...formData, status: s })}
                                         className={`flex-1 py-2 rounded-lg text-sm font-medium transition-all duration-200 border ${formData.status === s
-                                            ? (s === 'Completed' ? 'bg-green-600/20 border-green-500 text-green-400' : s === 'Missed' ? 'bg-red-600/20 border-red-500 text-red-400' : 'bg-blue-600/20 border-blue-500 text-blue-400')
+                                            ? (s === 'Completed' ? 'bg-[#0060DF]/20 border-[#0070F3] text-[#3291FF]' : s === 'Missed' ? 'bg-red-600/20 border-red-500 text-red-400' : 'bg-blue-600/20 border-blue-500 text-blue-400')
                                             : 'bg-theme-bg-primary border-[#333] text-theme-text-muted hover:bg-[#222]'
                                             }`}
                                     >

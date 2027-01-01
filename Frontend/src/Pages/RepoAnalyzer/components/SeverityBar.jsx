@@ -11,19 +11,19 @@ const SEVERITY_CONFIG = {
   },
   high: {
     label: "High",
-    color: "bg-orange-500",
-    textColor: "text-orange-400",
-    badgeBg: "bg-orange-500/10",
-    border: "border-orange-500/25",
-    hoverBorder: "hover:border-orange-500/40",
+    color: "bg-[#0070F3]",
+    textColor: "text-[#3291FF]",
+    badgeBg: "bg-[#0070F3]/10",
+    border: "border-[#0070F3]/25",
+    hoverBorder: "hover:border-[#0070F3]/40",
   },
   medium: {
     label: "Medium",
-    color: "bg-amber-500",
-    textColor: "text-amber-400",
-    badgeBg: "bg-amber-500/10",
-    border: "border-amber-500/25",
-    hoverBorder: "hover:border-amber-500/40",
+    color: "bg-[#0070F3]",
+    textColor: "text-[#3291FF]",
+    badgeBg: "bg-[#0070F3]/10",
+    border: "border-[#0070F3]/25",
+    hoverBorder: "hover:border-[#0070F3]/40",
   },
   low: {
     label: "Low",
@@ -98,7 +98,7 @@ const SeverityBar = ({
         {hasActiveFilters && (
           <button
             onClick={handleClearFilters}
-            className="text-xs text-orange-400 hover:text-orange-300 font-medium flex items-center gap-1 transition-colors"
+            className="text-xs text-[#3291FF] hover:text-[#3291FF] font-medium flex items-center gap-1 transition-colors"
           >
             <span>Reset filters</span>
             <svg
@@ -189,12 +189,12 @@ const SeverityBar = ({
                 onClick={() => handleScannerClick(t.tool)}
                 className={`px-2.5 py-1 rounded-lg border text-xs flex items-center gap-1.5 transition-all ${
                   isSelected
-                    ? "bg-orange-500/10 text-orange-400 border-orange-500/30 ring-1 ring-orange-500/20 font-medium"
+                    ? "bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/30 ring-1 ring-[#0070F3]/20 font-medium"
                     : "bg-theme-bg-tertiary/50 text-theme-text-secondary border-theme-border-primary/30 hover:border-theme-border-primary/60"
                 }`}
               >
                 {t.status === "completed" ? (
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0070F3]" />
                 ) : t.status === "failed" ? (
                   <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
                 ) : (

@@ -5,7 +5,7 @@ import BASE_URL from '../../auth/baseURL';
 
 const getDeadlineSlang = (deadline, status) => {
     if (!deadline) return { text: "No rush... for now 👀", color: "text-theme-text-disabled bg-zinc-500/10 border-zinc-500/20" };
-    if (status === 'done') return { text: "Done & dusted! ✅", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20" };
+    if (status === 'done') return { text: "Done & dusted! ✅", color: "text-[#3291FF] bg-[#0070F3]/10 border-[#0070F3]/20" };
 
     const now = new Date();
     now.setHours(0, 0, 0, 0);
@@ -36,7 +36,7 @@ const getDeadlineSlang = (deadline, status) => {
             "Tick tock! ⏰"
         ];
         const idx = Math.abs(target.getTime()) % slangs.length;
-        return { text: slangs[idx], color: "text-amber-500 bg-amber-500/10 border-amber-500/20 font-bold" };
+        return { text: slangs[idx], color: "text-[#0070F3] bg-[#0070F3]/10 border-[#0070F3]/20 font-bold" };
     }
 
     if (diffDays === 1) {
@@ -46,11 +46,11 @@ const getDeadlineSlang = (deadline, status) => {
             "Panic mode: active! 😱"
         ];
         const idx = Math.abs(target.getTime()) % slangs.length;
-        return { text: slangs[idx], color: "text-orange-400 bg-orange-400/10 border-orange-400/20 font-semibold" };
+        return { text: slangs[idx], color: "text-[#3291FF] bg-[#0070F3]/10 border-[#0070F3]/20 font-semibold" };
     }
 
     if (diffDays <= 3) {
-        return { text: `${diffDays} days left! Hurry! 🏃‍♂️`, color: "text-yellow-400 bg-yellow-400/10 border-yellow-400/20 font-medium" };
+        return { text: `${diffDays} days left! Hurry! 🏃‍♂️`, color: "text-[#3291FF] bg-[#0070F3]/10 border-[#0070F3]/20 font-medium" };
     }
 
     return { text: `${diffDays} days left. Cool 😎`, color: "text-theme-text-muted bg-zinc-400/10 border-zinc-400/20" };
@@ -80,7 +80,7 @@ const KanbanCard = ({ issue, teamId, onRefresh }) => {
     const getStatusColor = (status) => {
         switch ((status || '').toLowerCase()) {
             case 'open': return 'bg-theme-bg-secondary text-theme-text-secondary border-white/[0.08]';
-            case 'in_progress': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+            case 'in_progress': return 'bg-[#0070F3]/10 text-[#3291FF] border-[#0070F3]/20';
             case 'done': return 'bg-white/[0.08] text-theme-text-primary border-white/[0.12]';
             default: return 'bg-theme-bg-secondary text-theme-text-muted border-theme-border-primary/10';
         }
@@ -88,7 +88,7 @@ const KanbanCard = ({ issue, teamId, onRefresh }) => {
 
     const getTypeIcon = (type) => {
         switch ((type || '').toLowerCase()) {
-            case 'feature': return <span className="text-emerald-400 font-sans">Feature</span>;
+            case 'feature': return <span className="text-[#3291FF] font-sans">Feature</span>;
             case 'problem': return <span className="text-rose-400 font-sans">Problem</span>;
             default: return <span className="text-blue-400 font-sans">Task</span>;
         }
@@ -213,8 +213,8 @@ const ProjectKanbanBoard = ({ issues, teamId, onRefresh }) => {
         <div className="flex gap-4 overflow-x-auto pb-4 pt-2 snap-x custom-scrollbar w-full">
             <KanbanColumn title="Low Priority" priority="low" issues={columns.low} colorClass="border-t-2 border-t-[#e4e4e7] bg-gradient-to-b from-[#e4e4e7]/5 to-transparent" teamId={teamId} onRefresh={onRefresh} />
             <KanbanColumn title="Medium Priority" priority="medium" issues={columns.medium} colorClass="border-t-2 border-t-[#ffffff] bg-gradient-to-b from-[#ffffff]/5 to-transparent" teamId={teamId} onRefresh={onRefresh} />
-            <KanbanColumn title="High Priority" priority="high" issues={columns.high} colorClass="border-t-2 border-t-emerald-500 bg-gradient-to-b from-emerald-500/5 to-transparent" teamId={teamId} onRefresh={onRefresh} />
-            <KanbanColumn title="Urgent" priority="urgent" issues={columns.urgent} colorClass="border-t-2 border-t-[#D9A441] bg-gradient-to-b from-[#D9A441]/5 to-transparent" teamId={teamId} onRefresh={onRefresh} />
+            <KanbanColumn title="High Priority" priority="high" issues={columns.high} colorClass="border-t-2 border-t-emerald-500 bg-gradient-to-b from-[#0070F3]/5 to-transparent" teamId={teamId} onRefresh={onRefresh} />
+            <KanbanColumn title="Urgent" priority="urgent" issues={columns.urgent} colorClass="border-t-2 border-t-[#0070F3] bg-gradient-to-b from-[#0070F3]/5 to-transparent" teamId={teamId} onRefresh={onRefresh} />
         </div>
     );
 };

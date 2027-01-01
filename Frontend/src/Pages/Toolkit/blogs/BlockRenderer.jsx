@@ -17,15 +17,15 @@ export const slugify = (text = "") => {
 function scoreColor(total) {
   const n = parseInt(total, 10);
   // 27-30 → emerald green (elite)
-  if (n >= 27) return { bar: "#4ADE80", barRgb: "74,222,128", label: "text-emerald-400", badge: "bg-emerald-500/20 text-emerald-300", ring: "#4ADE80" };
+  if (n >= 27) return { bar: "#3291FF", barRgb: "74,222,128", label: "text-[#3291FF]", badge: "bg-[#0070F3]/20 text-[#3291FF]", ring: "#3291FF" };
   // 25-26 → teal
-  if (n >= 25) return { bar: "#2DD4BF", barRgb: "45,212,191", label: "text-teal-400", badge: "bg-teal-500/20 text-teal-300", ring: "#2DD4BF" };
+  if (n >= 25) return { bar: "#3291FF", barRgb: "45,212,191", label: "text-[#3291FF]", badge: "bg-[#0070F3]/20 text-[#3291FF]", ring: "#3291FF" };
   // 23-24 → yellow-green
-  if (n >= 23) return { bar: "#A3E635", barRgb: "163,230,53", label: "text-lime-400", badge: "bg-lime-500/20 text-lime-300", ring: "#A3E635" };
+  if (n >= 23) return { bar: "#3291FF", barRgb: "163,230,53", label: "text-[#3291FF]", badge: "bg-[#0070F3]/20 text-[#3291FF]", ring: "#3291FF" };
   // 21-22 → amber
-  if (n >= 21) return { bar: "#FBBF24", barRgb: "251,191,36", label: "text-amber-400", badge: "bg-amber-500/20 text-amber-300", ring: "#FBBF24" };
+  if (n >= 21) return { bar: "#3291FF", barRgb: "251,191,36", label: "text-[#3291FF]", badge: "bg-[#0070F3]/20 text-[#3291FF]", ring: "#3291FF" };
   // 19-20 → orange
-  if (n >= 19) return { bar: "#F97316", barRgb: "249,115,22", label: "text-orange-400", badge: "bg-orange-500/20 text-orange-300", ring: "#F97316" };
+  if (n >= 19) return { bar: "#0070F3", barRgb: "249,115,22", label: "text-[#3291FF]", badge: "bg-[#0070F3]/20 text-[#3291FF]", ring: "#0070F3" };
   // ≤18   → red
   return { bar: "#F87171", barRgb: "248,113,113", label: "text-red-400", badge: "bg-red-500/20 text-red-300", ring: "#F87171" };
 }
@@ -67,12 +67,12 @@ function TooltipCard({ row, tooltips, pos }) {
   const pct = Math.round((parseInt(total, 10) / 30) * 100);
 
   const metrics = [
-    { label: "Innovation", value: innov, color: "#A78BFA" },
+    { label: "Innovation", value: innov, color: "#3291FF" },
     { label: "Feasibility", value: feas, color: "#38BDF8" },
-    { label: "Impact", value: impact, color: "#34D399" },
-    { label: "Tech Depth", value: depth, color: "#F472B6" },
-    { label: "Sustainability", value: sust, color: "#FBBF24" },
-    { label: "Scalability", value: scale, color: "#FB923C" },
+    { label: "Impact", value: impact, color: "#0070F3" },
+    { label: "Tech Depth", value: depth, color: "#3291FF" },
+    { label: "Sustainability", value: sust, color: "#3291FF" },
+    { label: "Scalability", value: scale, color: "#3291FF" },
   ];
 
   return createPortal(
@@ -397,9 +397,9 @@ export default function BlockRenderer({ blocks = [] }) {
               <div key={index} className="grid grid-cols-1 gap-4">
                 {(block.items || []).map((item, idx) => {
                   let IconComponent = Globe;
-                  let badgeColor = "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
-                  let glowGradient = "from-emerald-500/10 via-teal-500/5 to-transparent";
-                  let linkStyle = "from-emerald-500/20 to-teal-500/20 hover:from-emerald-500/30 hover:to-teal-500/30 text-emerald-300 hover:text-emerald-200 border-emerald-500/40 hover:border-emerald-400";
+                  let badgeColor = "bg-[#0070F3]/15 text-[#3291FF] border-[#0070F3]/30";
+                  let glowGradient = "from-[#0070F3]/10 via-[#0070F3]/5 to-transparent";
+                  let linkStyle = "from-[#0070F3]/20 to-[#0070F3]/20 hover:from-[#0070F3]/30 hover:to-[#0070F3]/30 text-[#3291FF] hover:text-[#3291FF] border-[#0070F3]/40 hover:border-[#0070F3]";
 
                   if (item.type === "github" || (item.displayUrl && item.displayUrl.includes("github"))) {
                     IconComponent = Github;
@@ -413,14 +413,14 @@ export default function BlockRenderer({ blocks = [] }) {
                     linkStyle = "from-white/20 to-blue-500/20 hover:from-white/30 hover:to-blue-500/30 text-zinc-300 hover:text-zinc-100 border-white/40 hover:border-zinc-400";
                   } else if (item.type === "slides" || (item.displayUrl && (item.displayUrl.includes("scribd") || item.displayUrl.includes("slideshare")))) {
                     IconComponent = Presentation;
-                    badgeColor = "bg-amber-500/15 text-amber-300 border-amber-500/30";
-                    glowGradient = "from-amber-500/10 via-orange-500/5 to-transparent";
-                    linkStyle = "from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 text-amber-300 hover:text-amber-200 border-amber-500/40 hover:border-amber-400";
+                    badgeColor = "bg-[#0070F3]/15 text-[#3291FF] border-[#0070F3]/30";
+                    glowGradient = "from-[#0070F3]/10 via-[#0070F3]/5 to-transparent";
+                    linkStyle = "from-[#0070F3]/20 to-[#0070F3]/20 hover:from-[#0070F3]/30 hover:to-[#0070F3]/30 text-[#3291FF] hover:text-[#3291FF] border-[#0070F3]/40 hover:border-[#0070F3]";
                   } else if (item.type === "official" || (item.displayUrl && item.displayUrl.includes("sih.gov.in"))) {
                     IconComponent = Award;
-                    badgeColor = "bg-cyan-500/15 text-cyan-300 border-cyan-500/30";
-                    glowGradient = "from-cyan-500/10 via-blue-500/5 to-transparent";
-                    linkStyle = "from-cyan-500/20 to-blue-500/20 hover:from-cyan-500/30 hover:to-blue-500/30 text-cyan-300 hover:text-cyan-200 border-cyan-500/40 hover:border-cyan-400";
+                    badgeColor = "bg-[#0070F3]/15 text-[#3291FF] border-[#0070F3]/30";
+                    glowGradient = "from-[#0070F3]/10 via-blue-500/5 to-transparent";
+                    linkStyle = "from-[#0070F3]/20 to-blue-500/20 hover:from-[#0070F3]/30 hover:to-blue-500/30 text-[#3291FF] hover:text-[#3291FF] border-[#0070F3]/40 hover:border-[#0070F3]";
                   }
 
                   const targetUrl = item.url || (item.displayUrl ? (item.displayUrl.startsWith("http") ? item.displayUrl : `https://${item.displayUrl}`) : "#");
@@ -530,7 +530,7 @@ export default function BlockRenderer({ blocks = [] }) {
             if (variant === "warning") {
               IconComp = AlertTriangle;
               bgStyle = "bg-[#110B0B] text-theme-text-primary/90";
-              iconStyle = "text-amber-400 bg-amber-500/15";
+              iconStyle = "text-[#3291FF] bg-[#0070F3]/15";
               label = "Critical Caution";
             } else if (variant === "tip") {
               IconComp = Sparkles;

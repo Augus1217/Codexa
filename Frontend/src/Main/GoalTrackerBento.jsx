@@ -5,7 +5,7 @@ const GoalTrackerBento = () => {
   return (
     <section className="w-full bg-black text-white py-24 px-4 md:px-8 font-display relative overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute -bottom-40 right-1/4 w-[800px] h-[600px] bg-gradient-to-tl from-emerald-500/10 via-teal-500/5 to-transparent blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-40 right-1/4 w-[800px] h-[600px] bg-gradient-to-tl from-[#0070F3]/10 via-[#0070F3]/5 to-transparent blur-[120px]" />
 
       <div className="max-w-[1500px] mx-auto relative flex flex-col">
 
@@ -59,21 +59,21 @@ const GoalTrackerBento = () => {
 
               {/* Block 2: Progress (Compact) */}
               <div className="bg-[#0a0a0a] border border-white/10 rounded-3xl p-6 relative overflow-hidden group hover:border-white/20 transition-all cursor-pointer shadow-2xl flex-1 flex flex-col justify-between">
-                <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl group-hover:bg-emerald-500/20 transition-all" />
+                <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-[#0070F3]/10 rounded-full blur-2xl group-hover:bg-[#0070F3]/20 transition-all" />
 
                 <div className="flex justify-between items-center mb-6 relative z-10">
                   <h4 className="text-sm font-bold text-white">Weekly Targets</h4>
-                  <div className="px-2 py-1 rounded bg-white/5 text-[10px] font-mono font-bold text-emerald-400 border border-white/10">82%</div>
+                  <div className="px-2 py-1 rounded bg-white/5 text-[10px] font-mono font-bold text-[#3291FF] border border-white/10">82%</div>
                 </div>
 
                 <div className="space-y-5 relative z-10">
                   <div>
                     <div className="flex justify-between text-[11px] font-semibold mb-2 text-gray-400">
-                      <span className="flex items-center gap-1.5 text-white/80"><CheckCircle2 size={12} className="text-emerald-400" /> Ship MVP</span>
+                      <span className="flex items-center gap-1.5 text-white/80"><CheckCircle2 size={12} className="text-[#3291FF]" /> Ship MVP</span>
                       <span>90%</span>
                     </div>
                     <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                      <div className="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 rounded-full w-[90%]" />
+                      <div className="h-full bg-gradient-to-r from-[#0060DF] to-[#0070F3] rounded-full w-[90%]" />
                     </div>
                   </div>
 
